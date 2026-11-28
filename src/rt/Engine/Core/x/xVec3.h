@@ -81,6 +81,7 @@ struct xVec3
     F32 right_normalize() { return safe_normalize(m_UnitAxisX); }
     F32 up_normalize() { return safe_normalize(m_UnitAxisY); }
     F32 at_normalize() { return safe_normalize(m_UnitAxisZ); }
+    xVec3& rotateY(const F32& fRadians);
     void AddScale(const xVec3& p, const xVec3& d, F32 s);
     void AddScale(const xVec3& d, F32 s);
     void Sub(const xVec3& a);
@@ -249,6 +250,20 @@ F32 xVec3DistFast(const xVec3* a, const xVec3* b);
 F32 xVec3Dist2(const xVec3* a, const xVec3* b);
 void xVec3Lerp(xVec3* o, const xVec3* a, const xVec3* b, F32 f);
 F32 xVec3NormalizeSafe(xVec3& v);
+
+inline xVec3& xVec3::rotateY(const F32& fRadians)
+{
+    F32 fSin = isin(fRadians);
+    F32 fCos = icos(fRadians);
+
+    F32 fTemp10 = z * fSin + x * fCos;
+    F32 fTemp20 = z * fCos - x * fSin;
+
+    x = fTemp10;
+    z = fTemp20;
+
+    return *this;
+}
 
 inline void xVec3::AddScale(const xVec3& p, const xVec3& d, F32 s)
 {
