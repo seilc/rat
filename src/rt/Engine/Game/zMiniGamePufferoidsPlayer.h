@@ -30,6 +30,20 @@ public:
 
     virtual bool IsJumping() const { return false; }
 
+    void AddScore()
+    {
+        score++;
+    }
+
+    S32 GetScore() { return score; }
+
+    void SetLives(S32 l)
+    {
+        lives = l;
+    }
+
+    S32 GetLives() { return lives; }
+
 protected:
     S32 state;
     xMat3x3 restoreMat;

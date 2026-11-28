@@ -86,6 +86,7 @@ struct ztextbox : xBase
     ztextbox* prev;
     RwRaster* bgtex;
 
+    void set_text(const char* s);
     void refresh();
     void get_text(char* buffer, size_t buffer_size) const;
 };

@@ -3,6 +3,7 @@
 
 #include "zMiniGameBase.h"
 #include "zMiniGamePickups.h"
+#include "zPlayerContainer.h"
 #include "xMath3.h"
 
 struct pointer_asset;
@@ -26,6 +27,8 @@ public:
     void ProjectileHit(S32 owner, S32 value);
     void Kill();
 
+    bool IsActive() { return state != 3; }
+
     void GetSphere(xSphere& sph)
     {
         sph.center = mat.pos;
@@ -38,7 +41,7 @@ protected:
     F32 speed;
     F32 bounceTime;
     xMat4x3 mat;
-    xModelInstance* models[5];
+    xModelInstance* models[MAX_PLAYERS_PER_SCENE + 1];
     S32 state;
 
 public:
@@ -59,6 +62,8 @@ struct zMiniGameAssetPufferoidsStage : zMiniGameAsset
 
 struct zMiniGameAssetPufferoids : zMiniGameAsset
 {
+    enum { VERSION = 1 };
+
     U32 playerLives;
     U32 firstStageID;
 };
@@ -66,7 +71,21 @@ struct zMiniGameAssetPufferoids : zMiniGameAsset
 class zMiniGamePufferoids : public zMiniGameBase
 {
 public:
+    zMiniGamePufferoids(zMiniGameAsset* a);
+
     static void CreatePlayers(xDynAsset*); // UNUSED
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    void SpawnPuffs(S32 num);
+    void SetupStage(U32 id, bool resetPickup);
+    virtual void SceneSetup();
+    void CheckWinLoseConditions();
+    void SetWinLoseDisplay();
+    virtual void Update(F32 dt);
+    virtual void Render();
+    virtual void Reset();
+#if DEBUG || RELEASE
+    virtual void AddTweaks(const char*);
+#endif
 
     zMiniGameAssetPufferoids* GetAsset() const { return (zMiniGameAssetPufferoids*)asset; }
 
