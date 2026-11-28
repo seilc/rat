@@ -57,7 +57,7 @@ void zNPCNavigationMesh::draw_all_meshes()
                 xVec3 center = currentCircle->center;
                 center.y += 0.1f;
 
-                if (center.Distance2(camMat.pos) > 3600.0f) {
+                if (center.Distance2(camMat.pos) > xsqr(60.0f)) {
                     continue;
                 }
 

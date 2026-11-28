@@ -1141,7 +1141,7 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
         ccmd.acc = 1.0f;
         ccmd.gravity = 1.0f;
         ccmd.epsilon = 0.001f;
-        ccmd.radiusSqr = 4.0f;
+        ccmd.radiusSqr = xsqr(2.0f);
     }
         break;
     case eParCmdKillOld:
@@ -1170,7 +1170,7 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
         ccmd.center = 0.0f;
         ccmd.gravity = 1.0f;
         ccmd.epsilon = 0.001f;
-        ccmd.maxRadiusSqr = 9.0f;
+        ccmd.maxRadiusSqr = xsqr(3.0f);
     }
         break;
     case eParCmdOrbitLine:
@@ -1180,7 +1180,7 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
         ccmd.axis.assign(0.0f, 1.0f, 0.0f);
         ccmd.gravity = 1.0f;
         ccmd.epsilon = 0.001f;
-        ccmd.maxRadiusSqr = 9.0f;
+        ccmd.maxRadiusSqr = xsqr(3.0f);
     }
         break;
     case eParCmdScale3rdPolyReg:
@@ -1229,7 +1229,7 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
     case eParCmdKillDistance:
     {
         xParCmdKillDistance& ccmd = (xParCmdKillDistance&)cmd;
-        ccmd.dSqr = 100.0f;
+        ccmd.dSqr = xsqr(10.0f);
         ccmd.kill_greater_than = TRUE;
     }
         break;

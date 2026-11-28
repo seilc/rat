@@ -23,7 +23,7 @@ void zCompLogicAlarmer::Update(xScene*, F32)
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
     const xVec3* myPos = compNPCEntity->GetPosition();
     F32 playerDist2 = myPos->Distance2(*playerPos);
-    F32 CheckDist = 625.0f;
+    F32 CheckDist = xsqr(25.0f);
     bool PlayerInDetection = playerDist2 < CheckDist;
 
     switch (curState) {

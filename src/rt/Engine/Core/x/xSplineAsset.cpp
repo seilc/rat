@@ -286,7 +286,7 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
             minU = guess;
         }
 
-        if (xsqr(guess - last_guess) * curve_tangent.length2() < 0.0001f) {
+        if (xsqr(guess - last_guess) * curve_tangent.length2() < xsqr(0.01f)) {
             if (u)
                 *u = minU;
             if (distance) {

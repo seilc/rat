@@ -243,7 +243,7 @@ void xParCmdJet_Update(xParCmd* c, xParGroup* ps, F32 dt)
         xVec3 dir;
         xVec3Sub(&dir, &center, &p->m_pos);
 
-        F32 rSqr = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+        F32 rSqr = xsqr(dir.x) + xsqr(dir.y) + xsqr(dir.z);
 
         if (rSqr < cmd->radiusSqr) {
             F32 oorSqr = mdt / xsqrt(rSqr + cmd->epsilon);
@@ -274,7 +274,7 @@ void xParCmdCustom_Grass_Update(xParCmd*, xParGroup* ps, F32 dt)
         xVec3 dir;
         xVec3Sub(&dir, &center, &p->m_pos);
 
-        F32 rSqr = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+        F32 rSqr = xsqr(dir.x) + xsqr(dir.y) + xsqr(dir.z);
 
         if (rSqr < radSqr) {
             p->m_size -= 4.0f * dt;
@@ -354,7 +354,7 @@ void xParCmdCustom_Update(xParCmd* c, xParGroup* ps, F32 dt)
     switch (cmd->user_id) {
     case 0:
     {
-        F32 mdt = 4.0f * dt, radSqr = 16.0f, epsilon = 0.001f;
+        F32 mdt = 4.0f * dt, radSqr = xsqr(4.0f), epsilon = 0.001f;
 
         xVec3 center;
         center.x = CURPLAYERS[0]->model->Mat->pos.x;
@@ -365,7 +365,7 @@ void xParCmdCustom_Update(xParCmd* c, xParGroup* ps, F32 dt)
             xVec3 dir;
             xVec3Sub(&dir, &center, &p->m_pos);
 
-            F32 rSqr = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+            F32 rSqr = xsqr(dir.x) + xsqr(dir.y) + xsqr(dir.z);
 
             if (rSqr < radSqr) {
                 F32 oorSqr = mdt / xsqrt(rSqr + epsilon);

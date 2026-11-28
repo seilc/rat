@@ -648,7 +648,7 @@ void zFrozoneBlast::emitSplashMist(const xVec3* pos, const xVec3*, F32 dt)
 void zFrozoneBlast::emitSplashParticles(const xVec3* pos, const xVec3* normal, F32 dt)
 {
     mGlintSplashTimer -= dt;
-    if (mGlintSplashTimer > 0.0f || !normal || normal->length2() < 0.25f) {
+    if (mGlintSplashTimer > 0.0f || !normal || normal->length2() < xsqr(0.5f)) {
         return;
     }
 

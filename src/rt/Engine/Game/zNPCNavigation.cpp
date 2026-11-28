@@ -196,7 +196,7 @@ void zNPCNavigate::collide(F32 dt)
 
     xVec3 endingDpos = npc->frame->dpos;
     F32 endingDposLength2 = endingDpos.length2();
-    if (endingDposLength2 < 0.0001f && initialDpos.length2() > endingDposLength2) {
+    if (endingDposLength2 < xsqr(0.01f) && initialDpos.length2() > endingDposLength2) {
         stuck = true;
     }
 }

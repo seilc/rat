@@ -422,7 +422,7 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
     segmentV.Sub(hiPt, loPt);
 
     F32 segmentLen2 = segmentV.length2();
-    while (segmentLen2 > 0.0625f) {
+    while (segmentLen2 > xsqr(0.25f)) {
         guess = 0.5f * (loU + hiU);
 
         xVec3 guessPt;

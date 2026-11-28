@@ -560,7 +560,7 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
             add_vel.Sub(emitPosition, pe->last_attach_loc);
             pe->last_attach_loc = emitPosition;
 
-            if (add_vel.length2() > 25.0f)
+            if (add_vel.length2() > xsqr(5.0f))
                 add_vel = 0.0f;
         } else {
             add_vel = 0.0f;

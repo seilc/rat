@@ -188,7 +188,7 @@ void zSwarmOwlWander::Update(zNPCBase* owner, F32)
     zCompSteeringFlockingBrain* flockingBrain = (zCompSteeringFlockingBrain*)owner->GetSteeringComponent();
     const xVec3* swarmPos = flockingBrain->GetFlockingCenter();
 
-    if (swarmPos->Distance2(*playerPos) < 100.0f) {
+    if (swarmPos->Distance2(*playerPos) < xsqr(10.0f)) {
         SwitchState(1);
     }
 }
@@ -225,7 +225,7 @@ void zSwarmOwlBlock::Update(zNPCBase* owner, F32)
     zCompSteeringFlockingBrain* flockingBrain = (zCompSteeringFlockingBrain*)owner->GetSteeringComponent();
     const xVec3* swarmPos = flockingBrain->GetFlockingCenter();
 
-    if (swarmPos->Distance2(*playerPos) > 225.0f) {
+    if (swarmPos->Distance2(*playerPos) > xsqr(15.0f)) {
         SwitchState(0);
     }
 }

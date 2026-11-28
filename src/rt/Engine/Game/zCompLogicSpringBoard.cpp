@@ -103,7 +103,7 @@ bool zCompLogicSpringBoard::IsPlayerInRange(zNPCBase* owner, zCompState*, zCompS
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
     xVec3* NPCPos = &compNPCEntity->frame->mat.pos;
 
-    if (NPCPos->Distance2(*playerPos) > 100.0f) {
+    if (NPCPos->Distance2(*playerPos) > xsqr(10.0f)) {
         return false;
     }
 
@@ -116,7 +116,7 @@ bool zCompLogicSpringBoard::IsPlayerOutRange(zNPCBase* owner, zCompState*, zComp
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
     xVec3* NPCPos = &compNPCEntity->frame->mat.pos;
 
-    if (NPCPos->Distance2(*playerPos) < 225.0f) {
+    if (NPCPos->Distance2(*playerPos) < xsqr(15.0f)) {
         return false;
     }
 

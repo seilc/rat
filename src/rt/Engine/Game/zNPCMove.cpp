@@ -58,7 +58,7 @@ void zNPCMove::check_movement(F32 dt)
     }
 
     xVec3 position = owner->frame->mat.pos, dpos = owner->frame->getDpos();
-    move_to(owner->navigation_behavior->get_destination(), dt, owner->navigation_behavior->get_move_away(), false, false, 0.4f * 0.4f);
+    move_to(owner->navigation_behavior->get_destination(), dt, owner->navigation_behavior->get_move_away(), false, false, xsqr(0.4f));
     owner->navigation_behavior->dont_apply_dpos();
 }
 
@@ -202,7 +202,7 @@ bool zNPCMove::physics_move(F32 dt)
 
 void zNPCMove::move_away_from(const xVec3& point, F32 dt)
 {
-    move_to(point, dt, true, true, true, 0.4f * 0.4f);
+    move_to(point, dt, true, true, true, xsqr(0.4f));
 }
 
 bool zNPCMove::is_stuck() const
@@ -229,5 +229,5 @@ void zNPCMove::step_move(const xVec3& direction, F32 distance, F32 dt)
 
     xVec3 pos;
     pos.AddScale(owner->frame->mat.pos, direction, 0.404f + move_dist);
-    move_to(pos, dt, false, false, true, 0.4f * 0.4f);
+    move_to(pos, dt, false, false, true, xsqr(0.4f));
 }

@@ -43,7 +43,7 @@ struct ANMKey {
 namespace {
 inline F32 QUAT_DECOMPRESS(S16 x, S16 y, S16 z, F32 scale)
 {
-    return xsqrt(std::fabsf(1.0f - scale * (x * x) - scale * (y * y) - scale * (z * z)));
+    return xsqrt(std::fabsf(1.0f - scale * xsqr(x) - scale * xsqr(y) - scale * xsqr(z)));
 }
 } // namespace
 
@@ -102,7 +102,7 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
             quat->v.x = (1.0f / 32767.0f) * k->Quat[0];
             quat->v.y = (1.0f / 32767.0f) * k->Quat[1];
             quat->v.z = (1.0f / 32767.0f) * k->Quat[2];
-            quat->s = QUAT_DECOMPRESS(k->Quat[0], k->Quat[1], k->Quat[2], 1.0f / (32767.0f * 32767.0f));
+            quat->s = QUAT_DECOMPRESS(k->Quat[0], k->Quat[1], k->Quat[2], 1.0f / xsqr(32767.0f));
             quat->s = (k->Frame & 0x8000) ? -quat->s : quat->s;
 
             S16* tmpTran = tran1 + k->TranIndex * 3;
@@ -133,13 +133,13 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
             q1.imag.x = (1.0f / 32767.0f) * k[0].Quat[0];
             q1.imag.y = (1.0f / 32767.0f) * k[0].Quat[1];
             q1.imag.z = (1.0f / 32767.0f) * k[0].Quat[2];
-            q1.real = QUAT_DECOMPRESS(k[0].Quat[0], k[0].Quat[1], k[0].Quat[2], 1.0f / (32767.0f * 32767.0f));
+            q1.real = QUAT_DECOMPRESS(k[0].Quat[0], k[0].Quat[1], k[0].Quat[2], 1.0f / xsqr(32767.0f));
             q1.real = (k[0].Frame & 0x8000) ? -q1.real : q1.real;
 
             q2.imag.x = (1.0f / 32767.0f) * k[1].Quat[0];
             q2.imag.y = (1.0f / 32767.0f) * k[1].Quat[1];
             q2.imag.z = (1.0f / 32767.0f) * k[1].Quat[2];
-            q2.real = QUAT_DECOMPRESS(k[1].Quat[0], k[1].Quat[1], k[1].Quat[2], 1.0f / (32767.0f * 32767.0f));
+            q2.real = QUAT_DECOMPRESS(k[1].Quat[0], k[1].Quat[1], k[1].Quat[2], 1.0f / xsqr(32767.0f));
             q2.real = (k[1].Frame & 0x8000) ? -q2.real : q2.real;
 
             RtQuatSetupSlerpCache(&q1, &q2, &qcache);
@@ -372,7 +372,7 @@ F32 QuatToYaw(xQuat* q)
 
     x = 2.0f * (q->s * q->v.y - q->v.x * q->v.z);
     // BUG: z + z, not z * z
-    y = q->s * q->s + q->v.x * q->v.x - q->v.y * q->v.y - (q->v.z + q->v.z);
+    y = xsqr(q->s) + xsqr(q->v.x) - xsqr(q->v.y) - (q->v.z + q->v.z);
 
     yaw = xatan2(x, y);
     return yaw;
@@ -423,7 +423,7 @@ S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32 yawCo
         currQuat.v.x = (1.0f / 32767.0f) * keys[i].Quat[0];
         currQuat.v.y = (1.0f / 32767.0f) * keys[i].Quat[1];
         currQuat.v.z = (1.0f / 32767.0f) * keys[i].Quat[2];
-        currQuat.s = QUAT_DECOMPRESS(keys[i].Quat[0], keys[i].Quat[1], keys[i].Quat[2], 1.0f / (32767.0f * 32767.0f));
+        currQuat.s = QUAT_DECOMPRESS(keys[i].Quat[0], keys[i].Quat[1], keys[i].Quat[2], 1.0f / xsqr(32767.0f));
         currQuat.s = (keys[i].Frame & 0x8000) ? -currQuat.s : currQuat.s;
 
         currYaw = QuatToYaw(&currQuat);
@@ -497,7 +497,7 @@ void _iAnimSKBAdjustYaw(iAnimSKBHeader* data, U32 bone, F32 yawStart, F32 yawEnd
             quatA.v.x = (1.0f / 32767.0f) * keys[i].Quat[0];
             quatA.v.y = (1.0f / 32767.0f) * keys[i].Quat[1];
             quatA.v.z = (1.0f / 32767.0f) * keys[i].Quat[2];
-            quatA.s = QUAT_DECOMPRESS(keys[i].Quat[0], keys[i].Quat[1], keys[i].Quat[2], 1.0f / (32767.0f * 32767.0f));
+            quatA.s = QUAT_DECOMPRESS(keys[i].Quat[0], keys[i].Quat[1], keys[i].Quat[2], 1.0f / xsqr(32767.0f));
             quatA.s = (keys[i].Frame & 0x8000) ? -quatA.s : quatA.s;
 
             yaw = yawStart + invTimeDiff * ((yawEnd - yawStart) *

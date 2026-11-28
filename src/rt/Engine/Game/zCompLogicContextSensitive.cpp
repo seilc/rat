@@ -115,7 +115,7 @@ bool zCompLogicContextSensitive::GoToChase(zNPCBase* owner, zCompState*, zCompSt
 
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
 
-    if (playerPos->Distance2(logicComp->zoneCenter) < 2500.0f) {
+    if (playerPos->Distance2(logicComp->zoneCenter) < xsqr(50.0f)) {
         return true;
     }
 
@@ -128,7 +128,7 @@ bool zCompLogicContextSensitive::BackToPatrol(zNPCBase* owner, zCompState*, zCom
 
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
 
-    if (playerPos->Distance2(logicComp->zoneCenter) > 4225.0f) {
+    if (playerPos->Distance2(logicComp->zoneCenter) > xsqr(65.0f)) {
         return true;
     }
 
@@ -146,7 +146,7 @@ bool zCompLogicContextSensitive::IsInAttackDistance(zNPCBase* owner, zCompState*
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
     const xVec3* NPCPos = compNPCEntity->GetPosition();
 
-    if (NPCPos->Distance2(*playerPos) < 64.0f) {
+    if (NPCPos->Distance2(*playerPos) < xsqr(8.0f)) {
         return true;
     }
 
@@ -183,7 +183,7 @@ bool zCompLogicContextSensitive::GroundAttackMissed(zNPCBase* owner, zCompState*
 
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
 
-    if (compNPCEntity->GetPosition()->Distance2(*playerPos) < 144.0f) {
+    if (compNPCEntity->GetPosition()->Distance2(*playerPos) < xsqr(12.0f)) {
         return false;
     }
 
@@ -200,7 +200,7 @@ bool zCompLogicContextSensitive::GroundAttackHit(zNPCBase* owner, zCompState*, z
 
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
 
-    if (compNPCEntity->GetPosition()->Distance2(*playerPos) < 144.0f) {
+    if (compNPCEntity->GetPosition()->Distance2(*playerPos) < xsqr(12.0f)) {
         return true;
     }
 
