@@ -28,6 +28,7 @@ public:
     bool CanMount(zCommonPlayer* player, MountData& mountData, F32& priority) const;
     bool Mount(zCommonPlayer* player, MountData& mountData, F32 dt);
     zContextObjectType GetType() const { return ezContextObjectType_PoleSwing; }
+    xEnt* GetPole() { return pole; }
 
 protected:
     xEnt* pole;

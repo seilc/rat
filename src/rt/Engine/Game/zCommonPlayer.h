@@ -294,6 +294,7 @@ private:
 public:
     zPlayerCarryInfo carry;
 
+    virtual bool IsFloorColliding() const;
     virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
     virtual void BreakGrab();
     virtual void BeforeAnimMatrices(xAnimPlay*, xQuat*, xVec3*, S32);

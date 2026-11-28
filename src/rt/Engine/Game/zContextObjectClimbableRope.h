@@ -33,6 +33,10 @@ public:
     bool Descend(F32 dt);
     void SwingInput(F32 stickMagnitude);
     void UpdateClimberFrame();
+    void Update(F32 dt);
+    void Setup();
+    bool CanMount(zCommonPlayer* player, MountData&, F32& priority) const;
+    void Reset();
     void ClearCollisionFlags();
     void RestoreCollisionFlags();
 

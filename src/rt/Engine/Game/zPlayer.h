@@ -154,6 +154,7 @@ struct zPlayer : zEnt
 
     bool CanSayOneLiner(); // UNUSED
 
+    void Set_collisionOn() { zPlayerFlags |= (1 << 3); }
     void Set_gravityDisabled() { zPlayerFlags |= (1 << 4); }
     void Set_cutsceneReady() { zPlayerFlags |= (1 << 14); }
 
@@ -169,6 +170,7 @@ struct zPlayer : zEnt
 
     bool Get_useBaseSphere() const { return (zPlayerFlags >> 22) & 0x1; }
 
+    void Clear_collisionOn() { zPlayerFlags &= ~(1 << 3); }
     void Clear_gravityDisabled() { zPlayerFlags &= ~(1 << 4); }
     void Clear_cutsceneReady() { zPlayerFlags &= ~(1 << 14); }
 

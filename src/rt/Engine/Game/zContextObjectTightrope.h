@@ -35,6 +35,7 @@ public:
     zContextObjectTightrope(zContextObjectTightropeAsset* theAsset);
 
     void Setup();
+    const xNurbs* GetCurve() const { return curve; }
     bool Advance(F32 dist, F32& u, bool forward) const;
     bool CanMount(zCommonPlayer* player, MountData& mountData, F32& priority) const;
     bool Mount(zCommonPlayer* player, MountData& mountData, F32);

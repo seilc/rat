@@ -7,7 +7,9 @@
 
 struct xEnt;
 struct xEntFrame;
+struct xModelInstance;
 struct zCommonPlayer;
+struct zPlayer;
 
 enum zContextObjectType
 {
@@ -49,13 +51,25 @@ public:
 class zContextObjectManager
 {
 public:
+    static void Setup();
+    static void AddEntFX(xEnt* ent);
+    void SetTransitionType(zContextObjectType type);
     void Dismount(zCommonPlayer* player);
+    void BeginUpdate(zCommonPlayer* player, F32);
+    void MountReset();
+    void Reset();
+    static void Render();
+    void UpdateProximityFX(zPlayer* player, F32 dt);
+    void Update(zCommonPlayer* player, F32 dt);
     bool CheckObjectType(zContextObjectType objectType);
     zContextObject* GetCurrentObject() { return currentObject; }
-    static void AddEntFX(xEnt* ent);
-    void Reset();
+
+    bool Mounting() const { return !mounted && currentObject; }
+    bool Mounted() const { return mounted && currentObject; }
 
 protected:
+    void EmitSparks(F32& emitCount, xVec3& refPos, xModelInstance* model, F32 randR, F32 dt);
+
     zContextObject::MountData mountData;
     zContextObject* currentObject;
     bool mounted;
