@@ -6,6 +6,7 @@
 
 struct xBase;
 struct xCollis;
+struct xModelInstance;
 struct RwTexture;
 struct xSurface;
 
@@ -55,6 +56,7 @@ struct zSurfaceProps
 
 void zSurfaceRegisterMapper(U32 assetId);
 xSurface* zSurfaceGetSurface(U32 mat_id);
+xSurface* zSurfaceGetSurface(U32 oid, void* optr, xModelInstance* mptr);
 xSurface* zSurfaceGetSurface(const xCollis* coll);
 U32 zSurfaceGetStandOn(const xSurface* surf);
 

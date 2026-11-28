@@ -11,6 +11,7 @@ public:
     PLAYER_ACTION_DEST_CHECK(zCommonPlayerAction, LandCheck)
 };
 
+void zCommonPlayerActionsNormalTransitions(zPlayerActionManager* manager, xAnimTable* table, const char* fromState, U16 priority, F32 blend, U32 flags, U32 userFlags);
 void zCommonPlayerActionsAirTransitions(zPlayerActionManager* manager, xAnimTable* table, const char* transitionString);
 
 #endif

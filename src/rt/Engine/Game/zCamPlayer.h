@@ -20,6 +20,7 @@ struct zCamPlayer : xCam
     void set_rest_dist(F32 dist, bool lazy, F32 blend_time);
     F32 get_rest_dist_default() const;
     void get_rest_default(rest_config& cfg) const;
+    void set_mount_min_offset_tweak(F32 tweak);
 
 private:
     struct target_traits

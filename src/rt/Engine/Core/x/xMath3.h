@@ -156,7 +156,31 @@ public:
     }
 
     void Project(xVec3& proj, const xVec3& pt, F32 dist_above) const;
+    void BestFit(const xVec3* points, S32 count);
 };
+
+inline void xPlane::BestFit(const xVec3* points, S32 count)
+{
+    norm.assign(0.0f);
+    const xVec3* prevPoint = &points[count - 1];
+
+    xVec3 pointsSum = xVec3::m_Null;
+
+    for (S32 i = 0; i < count; i++) {
+        const xVec3* currentPoint = &points[i];
+
+        norm.x += (prevPoint->z + currentPoint->z) * (prevPoint->y - currentPoint->y);
+        norm.y += (prevPoint->x + currentPoint->x) * (prevPoint->z - currentPoint->z);
+        norm.z += (prevPoint->y + currentPoint->y) * (prevPoint->x - currentPoint->x);
+
+        prevPoint = currentPoint;
+        pointsSum.Add(*currentPoint);
+    }
+
+    norm.normalize();
+
+    d = pointsSum.dot(norm) / count;
+}
 
 extern const xVec3 g_O3;
 extern const xVec3 g_X3;
@@ -343,6 +367,11 @@ inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
     mat.up.cross(mat.right, mat.at);
 
     return mag;
+}
+
+inline F32 xMat3x3LookVec5(xMat3x3& mat, const xVec3& at, const xVec3& hint_up)
+{
+    return xMat3x3LookVec5(mat, at.x, at.y, at.z, hint_up);
 }
 
 inline void xMat4x3Copy(xMat4x3* o, const xMat4x3* m)
