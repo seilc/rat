@@ -4,6 +4,7 @@
 #include "xColor.h"
 #include "xMath2.h"
 #include "xMath3.h"
+#include "iDraw.h"
 
 struct xOBB;
 class xCone;
@@ -73,6 +74,8 @@ void xDrawCard(RwRaster* raster, F32 x, F32 y, F32 w, F32 h, bool zwrite);
 void xDrawCard(RwTexture* texture, F32 x, F32 y, F32 w, F32 h, bool zwrite); // UNUSED
 void xDrawFrustumEdges(RwCamera* cam, bool); // UNUSED
 #else
+inline void xDrawBegin() { iDrawBegin(); }
+inline void xDrawEnd() { iDrawEnd(); }
 inline void xDrawSetColor(xColor color) {}
 inline void xDrawSetColor(U8 r, U8 g, U8 b, U8 a) {}
 inline void xDrawLine(const xVec3* a, const xVec3* b) {}

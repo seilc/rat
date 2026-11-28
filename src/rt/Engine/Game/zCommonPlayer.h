@@ -297,6 +297,7 @@ public:
     virtual bool IsFloorColliding() const;
     virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
     virtual void BreakGrab();
+    void DisableGravity(bool gravityDisabled) { if (gravityDisabled) Set_gravityDisabled(); else Clear_gravityDisabled(); }
     virtual void BeforeAnimMatrices(xAnimPlay*, xQuat*, xVec3*, S32);
     virtual void LoadUpgrades();
     virtual U8 DoCriticalCollisionCheck() const;

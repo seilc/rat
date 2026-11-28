@@ -37,6 +37,16 @@ do {                                                                            
     }                                                                                                                                               \
 } while (0)
 
+#define xTRACE_FUNCTION_TIME_L(line, name)                                                                                                          \
+{                                                                                                                                                   \
+    if (xOutTrumps((name), xOutSevInfo) || (xOutEnabled((name)) && xOutGetSev() >= xOutSevInfo)) {                                                  \
+        iTime t = iTimeGet();                                                                                                                       \
+        iprintf("~~ entering %s in %s(%d)", __FUNCTION__, __FILE__, (line));                                                                        \
+        iprintf(" at %f (%ld)", iTimeDiffSec(t), t);                                                                                                \
+        iprintf("\n");                                                                                                                              \
+    }                                                                                                                                               \
+}
+
 void xOutputMgrInit(); // UNUSED
 void xOutputMgrExit(); // UNUSED
 S32 xOutputMgrInited(); // UNUSED
@@ -70,6 +80,7 @@ void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 #define xFUNCTION_FMT(fmt) "%s: " fmt
 
 #define xTRACE_FUNCTION_L(line, name)
+#define xTRACE_FUNCTION_TIME_L(line, name)
 
 #define xOutSetSev(sev)
 #define xOutGetSev 0
@@ -84,5 +95,6 @@ void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 #endif
 
 #define xTRACE_FUNCTION(name) xTRACE_FUNCTION_L(__LINE__, name)
+#define xTRACE_FUNCTION_TIME(name) xTRACE_FUNCTION_TIME_L(__LINE__, name)
 
 #endif

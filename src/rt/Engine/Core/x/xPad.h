@@ -28,6 +28,7 @@
 #define k_XPAD_DOWN 0x40
 #define k_XPAD_RIGHT 0x20
 #define k_XPAD_LEFT 0x80
+#define k_XPAD_ANY 0x3f77f3
 
 typedef struct _tagPadAnalog
 {

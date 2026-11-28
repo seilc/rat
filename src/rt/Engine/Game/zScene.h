@@ -62,10 +62,15 @@ extern U32 all_texture_count;
 extern S32 g_idx_reloadTweaks;
 #endif
 extern bool gInSceneResetOrInit;
+extern zEnv* gCurEnv;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSet(xBase* b, S32 idx);
+void zSceneInit(U32 theSceneID, S32 reloadInProgress);
+void zSceneExit(S32 beginReload);
 void zSceneSwitch(zPortal* p, S32 forceSameScene, bool sameScene, S32 playerNum);
+void zSceneSetup();
+void zSceneUpdate(F32 elapsedSec);
 void zSceneObjHashtableAdd(U32 id, xBase* base);
 xBase* zSceneFindObject(U32 gameID);
 bool zSceneLoadPackFile(U32 id, S32 options, bool noLocalized, const char* filename);

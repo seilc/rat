@@ -17,6 +17,7 @@ void zEntSave(zEnt* ent, xSerial* s);
 void zEntLoad(zEnt* ent, xSerial* s);
 void zEntReset(zEnt* ent);
 void zEntUpdate(zEnt* ent, zScene* scene, F32 elapsedSec);
+void zEntEventAll(xBase* from, U32 fromEvent, U32 toEvent, F32* toParam);
 void zEntParseModelInfo(xEnt* ent, U32 assetID);
 xModelInstance* zEntRecurseModelInfo(void* info, xEnt* ent);
 void zEntAnimEventCore(xModelInstance* model, xAnimTable* atbl, U32 animEvent, const F32* animParam, xEnt*);
