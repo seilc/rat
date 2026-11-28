@@ -22,6 +22,22 @@ public:
     }
 
     static bool IsNPCEntity(xBase* base) { return base->baseType == eBaseTypeNPCEntity; }
+
+    static zNPCBase* GetNPCBase(xEnt* ent)
+    {
+#if DEBUG
+        xASSERT_FMT_L(66, ent->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
+#endif
+        return ((zICompNPCEntity*)ent)->owner;
+    }
+
+    static zICompLogic* GetNPCLogic(xEnt* ent)
+    {
+#if DEBUG
+        xASSERT_FMT_L(67, ent->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
+#endif
+        return GetNPCBase(ent)->GetLogicComponent();
+    }
 };
 
 #endif
