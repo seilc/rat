@@ -62,9 +62,9 @@ void zUICustomSceneImage::UpdateTexture()
         SCENEIDSTR(xglobals->sceneCur->sceneID, sceneStr);
         sprintf(full, "%s %s", sceneBaseImage, sceneStr);
         U32 imageID = xStrHash(full);
-        ((zUIImage*)ui)->SetTexture(imageID, false);
+        ((zUIImage*)ui)->SetTexture(imageID);
     } else {
         Scene* sceneCur = zUIIncrediblesGetScene(scene);
-        ((zUIImage*)ui)->SetTexture(sceneCur->imageID, false);
+        ((zUIImage*)ui)->SetTexture(sceneCur->imageID);
     }
 }

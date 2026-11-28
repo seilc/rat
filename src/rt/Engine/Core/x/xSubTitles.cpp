@@ -66,7 +66,7 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
     }
 
     if (!m_pCurrentAsset || m_pCurrentAsset->id != aid) {
-        m_pCurrentAsset = (xSubtitlesAsset*)xSTFindAsset(aid, NULL);
+        m_pCurrentAsset = (xSubtitlesAsset*)xSTFindAsset(aid);
         m_uLastTimeKey = 0;
     }
 
@@ -123,7 +123,7 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
     tbSubtitles.bounds.h = subtitleSize;
     tbSubtitles.bounds.y = 1.0f - tbSubtitles.bounds.h;
     tbSubtitles.font.clip = tbSubtitles.bounds;
-    tbSubtitles.render(true);
+    tbSubtitles.render();
 
     return true;
 }

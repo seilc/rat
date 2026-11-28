@@ -327,7 +327,7 @@ void xSerial::wrbit(S32 is_on)
     xVALIDATE_L(767, clt->idtag == this->idtag);
 
     if (this->bittally + 1 > clt->actsize * 8) {
-        xASSERT_FMT_L(785, this->warned, "XSER: Client %s playing in someone else's sandbox\nPersistent data will be lost.", xUtil_idtag2string(this->idtag, 0));
+        xASSERT_FMT_L(785, this->warned, "XSER: Client %s playing in someone else's sandbox\nPersistent data will be lost.", xUtil_idtag2string(this->idtag));
         this->warned = TRUE;
         return;
     }
@@ -355,7 +355,7 @@ S32 xSerial::rdbit()
 
     if (this->bittally + 1 > clt->actsize * 8) {
         if (!this->warned)
-            DBprintf(DBML_WARN, "XSER: Client %s playing in someone else's sandbox\n", xUtil_idtag2string(this->idtag, 0));
+            DBprintf(DBML_WARN, "XSER: Client %s playing in someone else's sandbox\n", xUtil_idtag2string(this->idtag));
         this->warned = TRUE;
         return is_on;
     }
@@ -424,7 +424,7 @@ static void xSER_init_buffers(S32 count, st_SERIAL_PERCID_SIZE* sizeinfo)
 
     xVALIDATE_L(961, (s=sizeof(S32)) == XSER_BITOP_ELESIZE);
 
-    XOrdInit(&g_xserdata.cltlist, count, eMemMgrTag_Serializer, FALSE);
+    XOrdInit(&g_xserdata.cltlist, count, eMemMgrTag_Serializer);
     xsd->cltbuf = (st_SERIAL_CLIENTINFO*)xMEMALLOC_L((U32)count * sizeof(st_SERIAL_CLIENTINFO), 0, eMemMgrTag_Serializer, 'SERC', 967);
     memset(xsd->cltbuf, 0, count * sizeof(st_SERIAL_CLIENTINFO));
     xsd->cltnext = xsd->cltbuf;
@@ -451,7 +451,7 @@ static void xSER_init_buffers(S32 count, st_SERIAL_PERCID_SIZE* sizeinfo)
     sitmp = sizeinfo;
     tally = 0;
     while (sitmp->idtag) {
-        DBprintf(DBML_VDBG, "XSER: Registering custom client '%s'\n", xUtil_idtag2string(sitmp->idtag, 0));
+        DBprintf(DBML_VDBG, "XSER: Registering custom client '%s'\n", xUtil_idtag2string(sitmp->idtag));
 
         tmp_clt->idtag = sitmp->idtag;
         tmp_clt->trueoff = tally;
@@ -528,7 +528,7 @@ static st_SERIAL_CLIENTINFO* XSER_get_client(U32 idtag)
 
     idx = XOrdLookup(&xsd->cltlist, (void*)idtag, xSER_ord_test);
     if (idx < 0) {
-        DBprintf(DBML_VDBG, "XSER: Adding client '%s'\n", xUtil_idtag2string(idtag, 0));
+        DBprintf(DBML_VDBG, "XSER: Adding client '%s'\n", xUtil_idtag2string(idtag));
 
         clt = xsd->cltnext;
         xsd->cltnext++;
@@ -540,7 +540,7 @@ static st_SERIAL_CLIENTINFO* XSER_get_client(U32 idtag)
         xVALIDATE_L(1125, clt->membuf);
         XOrdInsert(&xsd->cltlist, clt, xSER_ord_compare);
     } else {
-        DBprintf(DBML_VDBG, "XSER: Found existing client '%s'\n", xUtil_idtag2string(idtag, 0));
+        DBprintf(DBML_VDBG, "XSER: Found existing client '%s'\n", xUtil_idtag2string(idtag));
         clt = (st_SERIAL_CLIENTINFO*)xsd->cltlist.list[idx];
         xVALIDATE_L(1132, clt->membuf);
     }
@@ -593,7 +593,7 @@ static S32 xSER_xsgclt_svproc_ver(void*, st_XSAVEGAME_DATA* xsg, st_XSAVEGAME_WR
 {
     S32 ver = 1;
 
-    xSGWriteData(xsg, wctxt, &ver, 1);
+    xSGWriteData(xsg, wctxt, &ver);
 
     return TRUE;
 }
@@ -603,7 +603,7 @@ static S32 xSER_xsgclt_ldproc_ver(void*, st_XSAVEGAME_DATA* xsg, st_XSAVEGAME_RE
     st_XSERIAL_DATA_PRIV* xsd = &g_xserdata;
     S32 ver = 0;
 
-    xSGReadData(xsg, rctxt, &ver, 1);
+    xSGReadData(xsg, rctxt, &ver);
 
     if (ver != 1)
         xsd->flg_info |= 1;
@@ -715,7 +715,7 @@ void xSerial::DBBitDump(S32 ashex) const
         S32 start_ele = this->ctxtdata->trueoff / 4;
         S32 stop_ele = start_ele + this->ctxtdata->actsize / 4;
 
-        DBprintf(DBML_DBG, "XSER: Client %s Sandbox (size %d bytes)\n", xUtil_idtag2string(this->idtag, 0), (stop_ele - start_ele) * 4);
+        DBprintf(DBML_DBG, "XSER: Client %s Sandbox (size %d bytes)\n", xUtil_idtag2string(this->idtag), (stop_ele - start_ele) * 4);
 
         pct = (F32)this->bittally / (this->ctxtdata->actsize * 8);
         pct *= 100.0f;
@@ -740,7 +740,7 @@ void xSerial_DB_dumpWatermarks()
     for (i = 0; i < xsd->cltlist.cnt; i++) {
         clt = (st_SERIAL_CLIENTINFO*)xsd->cltlist.list[i];
         xVALIDATE_L(1474, clt);
-        DBprintf(DBML_DBG, "%8s: Sandbox watermark is %5d (of %5d)\n", xUtil_idtag2string(clt->idtag, 0), clt->watermark, clt->actsize * 8);
+        DBprintf(DBML_DBG, "%8s: Sandbox watermark is %5d (of %5d)\n", xUtil_idtag2string(clt->idtag), clt->watermark, clt->actsize * 8);
     }
     DBprintf(DBML_DBG, "---- Persistence Watermarks ----\n");
 }

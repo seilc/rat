@@ -80,7 +80,7 @@ void xTextureHandle::dereference(bool clearPrev)
 void xTextureHandle::Reference(U32 assetID, bool clearPrev)
 {
     if (assetID) {
-        RwTexture* pTexture = (RwTexture*)xSTFindAsset(assetID, NULL);
+        RwTexture* pTexture = (RwTexture*)xSTFindAsset(assetID);
         if (!pTexture) {
             dereference(clearPrev);
 
@@ -327,7 +327,7 @@ void xTextureManager::reload(xTextureHandle* pHandle)
     xASSERT_L(469, !res &&"error opening file");
     iFileSeek(pFile, pNode->info.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD), 0);
 
-    S32 result = iFileReadAsync(pFile, pNode->pAssetMemory, size, fileCallback, 0);
+    S32 result = iFileReadAsync(pFile, pNode->pAssetMemory, size, fileCallback);
     if (result == -1) {
         xFAIL_MSG_L(476, "Async read has failed probably because there are too many streams at once.");
         pNode->state = xInternalTextureNode::UNLOADED;

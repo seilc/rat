@@ -104,9 +104,9 @@ void zUICustomUpgrade::SelectActive()
     return;
 
     if (activeItem >= 0) {
-        upgrades[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select, NULL, NULL, 0);
+        upgrades[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select);
         upgrades[activeItem]->Signal(eEventUIFocusOn_Select);
-        counts[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select, NULL, NULL, 0);
+        counts[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select);
         counts[activeItem]->Signal(eEventUIFocusOn_Select);
     }
 }
@@ -116,8 +116,8 @@ void zUICustomUpgrade::DeselectActive()
     return;
 
     if (activeItem >= 0) {
-        upgrades[activeItem]->HandleEvent(ui, eEventUIFocusOff_Unselect, NULL, NULL, 0);
-        counts[activeItem]->HandleEvent(ui, eEventUIFocusOff_Unselect, NULL, NULL, 0);
+        upgrades[activeItem]->HandleEvent(ui, eEventUIFocusOff_Unselect);
+        counts[activeItem]->HandleEvent(ui, eEventUIFocusOff_Unselect);
         upgrades[activeItem]->Signal(eEventUIFocusOff_Unselect);
         counts[activeItem]->Signal(eEventUIFocusOff_Unselect);
     }
@@ -132,7 +132,7 @@ void zUICustomUpgrade::PreUpdate(F32 dt)
     for (S32 i = 0; i < numItems; i++) {
         zCommonPlayerUpgradeLevel meleeUpgrade = ((zCommonPlayer*)pPlayer)->GetUpgradeLevel((zCommonPlayerUpgradeType)i);
         sprintf(temp, "UPGRADE ICON %d", meleeUpgrade);
-        counts[i]->SetText(xTextFindString(xStrHash(temp), NULL));
+        counts[i]->SetText(xTextFindString(xStrHash(temp)));
     }
 }
 

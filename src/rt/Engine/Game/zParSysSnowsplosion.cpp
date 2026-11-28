@@ -121,7 +121,7 @@ void zParSysSnowsplosionConfig::AddTweaks(const char* prefix)
 
 void zParSysSnowsplosionSceneSetup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_nuke_fro_flake"), NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_nuke_fro_flake"));
 
     xParticleBatchSystem batchSystem;
 
@@ -141,7 +141,7 @@ void zParSysSnowsplosionSceneSetup()
 void zParSysSnowsplosionEmit(const xVec3& pos, const zParSysSnowsplosionConfig& config)
 {
     S32 emitCount = xrand_RandomRange(config.minParticles, config.maxParticles);
-    emitCount = xParticleBatchRequest(systemID, emitCount, 0);
+    emitCount = xParticleBatchRequest(systemID, emitCount);
 
     while (emitCount > 0) {
         Particle* p;

@@ -164,7 +164,7 @@ void zParticleGeneratorPuffer::update(F32 dt)
     }
 
     if (isParticlesOn) {
-        emitted += xParticleBatchRequest(batch_id, asset->rate * dt, 0);
+        emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
         S32 emit = emitted;
 
 #if DEBUG || RELEASE
@@ -231,7 +231,7 @@ void zParticleGeneratorPuffer::create(zParticleSystemPuffer& system, zParticleAs
 
     xParticleBatchSystem batch;
     batch.pool_type = PGT_POS_COLOR_SIZE_ROT_UV2;
-    batch.rs.texture = !asset.texture ? NULL : (RwTexture*)xSTFindAsset(asset.texture, NULL);
+    batch.rs.texture = !asset.texture ? NULL : (RwTexture*)xSTFindAsset(asset.texture);
     batch.rs.src_blend = rwBLENDSRCALPHA;
     batch.rs.dst_blend = rwBLENDINVSRCALPHA;
     batch.rs.flags = ptank_pool::FLAG_ORDERED;
@@ -246,12 +246,12 @@ void zParticleGeneratorPuffer::create(zParticleSystemPuffer& system, zParticleAs
     const zParticleSystemPuffer::asset_data& a = *(zParticleSystemPuffer::asset_data*)(&asset + 1);
 
     if (a.shrap.shrapID) {
-        shrapAsset = (zShrapnelAsset*)xSTFindAsset(a.shrap.shrapID, NULL);
+        shrapAsset = (zShrapnelAsset*)xSTFindAsset(a.shrap.shrapID);
         xASSERT_FMT_L(237, shrapAsset, "Could not find shrapnel object for Puffer effect 0x%X", a.shrap.shrapID);
 
-        RpAtomic* m = (RpAtomic*)xSTFindAsset(HASH_light_card_b_tl, NULL);
+        RpAtomic* m = (RpAtomic*)xSTFindAsset(HASH_light_card_b_tl);
         xASSERT_L(240, m);
-        tempModel = xModelInstanceAlloc(m, NULL, 0, 0, NULL);
+        tempModel = xModelInstanceAlloc(m, NULL, 0);
         xModelInstanceSetID_L(242, tempModel, HASH_light_card_b_tl);
     }
 
@@ -279,7 +279,7 @@ void zParticleGeneratorPuffer::activate(xEnt*)
     isParticlesOn = false;
     nextTimeEvent = 0.0f;
     timer = 0.0f;
-    zParticleGenerator::activate(NULL);
+    zParticleGenerator::activate();
     locator.activate(*asset, attach_to);
 }
 
@@ -287,7 +287,7 @@ void zParticleGeneratorPuffer::deactivate(xEnt*)
 {
     isParticlesOn = false;
     locator.deactivate();
-    zParticleGenerator::deactivate(NULL);
+    zParticleGenerator::deactivate();
 }
 
 bool zParticleGeneratorPuffer::cullUpdate()

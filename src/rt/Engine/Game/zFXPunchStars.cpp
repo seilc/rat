@@ -48,7 +48,7 @@ S32 zFX::punch_stars::system_id = -1;
 
 void zFX::punch_stars::scene_setup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_PunchStars, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_PunchStars);
 
     xParticleBatchSystem batch_system;
     batch_system.context = NULL;

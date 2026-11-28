@@ -41,9 +41,9 @@ zUICustomJoinScreenManager::zUICustomJoinScreenManager(zUI* ui) : zUICustom(ui)
 void zUICustomJoinScreenManager::SetDropJoinText(S32 trccount)
 {
     if (trccount == 2)
-        textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN DROP TXT"), NULL));
+        textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN DROP TXT")));
     else
-        textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN GAME TXT"), NULL));
+        textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN GAME TXT")));
 }
 
 void zUICustomJoinScreenManager::SetLockPauseText(bool value)
@@ -62,9 +62,9 @@ bool zUICustomJoinScreenManager::HandleEvent(xBase* from, U32 toEvent, const F32
     {
         xASSERT_L(81, zUIGetPadPortInitiatedPause() != -1);
         if (zUIGetActivePlayersAtInitiatedPause() == 2)
-            textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN DROP TXT"), NULL));
+            textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN DROP TXT")));
         else
-            textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN GAME TXT"), NULL));
+            textJoinDrop->SetText(xTextFindString(xStrHash("UI TXT JOIN GAME TXT")));
         bJoinDropActionConfirmed = false;
         S32 port = zUIGetPadPortInitiatedPause();
         if (xTRCPadGetStatePort(port) == TRC_PadInserted && xTRCPadGetPadStatePort(port) == TRC_PadStatePresent &&
@@ -82,11 +82,11 @@ bool zUICustomJoinScreenManager::HandleEvent(xBase* from, U32 toEvent, const F32
         if (zUIGetActivePlayersAtInitiatedPause() == 2) {
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0,
-                xTextFindString(xStrHash("UI TXT JOIN DROP MSG"), NULL));
+                xTextFindString(xStrHash("UI TXT JOIN DROP MSG")));
         } else {
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0,
-                xTextFindString(xStrHash("UI TXT JOIN GAME MSG"), NULL));
+                xTextFindString(xStrHash("UI TXT JOIN GAME MSG")));
         }
         ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
         break;

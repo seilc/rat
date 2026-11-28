@@ -49,7 +49,7 @@ void zFX::light_dust::setup()
 
 void zFX::light_dust::scene_setup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_bot_dust"), NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_bot_dust"));
 
     xParticleBatchSystem batch_system;
     batch_system.context = NULL;
@@ -102,7 +102,7 @@ void zFX::light_dust::emit(const xVec3& position, const xVec3& normal, F32& emit
     else
         time_passed = 1.0f - emit_remaining;
 
-    emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * emit_scale * dt, 0);
+    emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * emit_scale * dt);
 
     S32 emit = emit_remaining;
     emit_remaining -= emit;

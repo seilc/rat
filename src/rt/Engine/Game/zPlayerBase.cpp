@@ -93,7 +93,7 @@ void zPlayerLoadHIP(U32 gameSceneID)
 
         if (!playerHipLoaded[zConfig_getPlayerEnumIdx(tagPlayer)]) {
             bool result = false;
-            result = zSceneLoadPackFile(tagPlayer, XST_OPTS_HIP, false, NULL);
+            result = zSceneLoadPackFile(tagPlayer, XST_OPTS_HIP, false);
             if (result) {
                 playerHipLoaded[zConfig_getPlayerEnumIdx(tagPlayer)] = true;
             }
@@ -109,7 +109,7 @@ void zPlayerUnloadHIP()
 
     for (S32 i = 0; i < PLAYER_COUNT; i++) {
         if (globals.playerTag[i]) {
-            iprintf("Unloading Player File %s...\n", xUtil_idtag2string(globals.playerTag[i], 0));
+            iprintf("Unloading Player File %s...\n", xUtil_idtag2string(globals.playerTag[i]));
             xSTUnLoadSceneMany(globals.playerTag[i], 0x1 | 0x4);
         }
     }

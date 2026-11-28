@@ -26,7 +26,7 @@ const char* xSTAssetName(void* raw_HIP_asset);
 const char* xSTAssetNameFromPointer(void* model);
 U32 xSTGetAssetID(void* raw_HIP_asset); // UNUSED
 en_pkrfindmyass xSTRandMemToAsset(PKRAssetTOCInfo* ainfo, const void* addr);
-void* xSTFindAsset(U32 aid, U32* size);
+void* xSTFindAsset(U32 aid, U32* size = NULL);
 st_PACKER_ATOC_NODE* xSTFindAssetNode(U32 aid, U32* size);
 S32 xSTAssetCountByType(U32 type);
 void* xSTFindAssetByType(U32 type, S32 idx, U32* size);

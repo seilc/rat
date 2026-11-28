@@ -52,7 +52,7 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
     zEnv* zen = globals.sceneCur->zen;
     xEnvAsset* easset = zen->easset;
     xASSERT_L(51, easset->objectLightKit);
-    xLightKit* lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
+    xLightKit* lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
 
     for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE + 1; i++) {
         RpAtomic* data = xModelFindAtomic(PUFF_MODEL_IDS[i], NULL);
@@ -61,7 +61,7 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
             return;
         }
 
-        models[i] = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+        models[i] = xModelInstanceAlloc(data, NULL, 0);
         xModelInstanceSetIDSafe_L(62, models[i], PUFF_MODEL_IDS[i]);
     }
 
@@ -268,7 +268,7 @@ void zMiniGamePufferoids::SpawnPuffs(S32 num)
 
 void zMiniGamePufferoids::SetupStage(U32 id, bool resetPickup)
 {
-    currStage = (zMiniGameAssetPufferoidsStage*)xSTFindAsset(id, NULL);
+    currStage = (zMiniGameAssetPufferoidsStage*)xSTFindAsset(id);
     puffSpawned = 0;
     puffSpawnGroup = (xGroup*)zSceneFindObject(currStage->puffSpawnGroupID);
     SpawnPuffs(currStage->initialPuffs);
@@ -317,7 +317,7 @@ void zMiniGamePufferoids::SetWinLoseDisplay()
 {
     for (S32 i = 0; i < playerCount; i++) {
         if (statsText[i]) {
-            zEntEvent(statsText[i], eEventInvisible, 0.0f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(statsText[i], eEventInvisible, 0.0f);
         }
     }
 
@@ -338,8 +338,8 @@ void zMiniGamePufferoids::SetWinLoseDisplay()
         }
     }
 
-    resultImage->SetTexture(texID, false);
-    zEntEvent(resultImage, eEventVisible, 0.0f, 0.0f, 0.0f, 0.0f);
+    resultImage->SetTexture(texID);
+    zEntEvent(resultImage, eEventVisible, 0.0f);
 }
 
 void zMiniGamePufferoids::Update(F32 dt)
@@ -459,11 +459,11 @@ void zMiniGamePufferoids::Reset()
 
     for (S32 i = 0; i < playerCount; i++) {
         if (statsText[i]) {
-            zEntEvent(statsText[i], eEventVisible, 0.0f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(statsText[i], eEventVisible, 0.0f);
         }
     }
 
-    zEntEvent(resultImage, eEventInvisible, 0.0f, 0.0f, 0.0f, 0.0f);
+    zEntEvent(resultImage, eEventInvisible, 0.0f);
 }
 
 #if DEBUG || RELEASE

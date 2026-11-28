@@ -249,26 +249,26 @@ void zGameModeSwitch(eGameMode modeNew)
 
     if ((modeOld == eGameMode_Game && modeNew == eGameMode_Pause) ||
         (modeOld == eGameMode_Game && modeNew == eGameMode_Save)) {
-        xSndMgrPauseSounds(xSndCat_CUTSCENE, true, true);
+        xSndMgrPauseSounds(xSndCat_CUTSCENE, true);
         xSndMgrPauseSounds(xSndCat_DIALOG, true, false);
-        xSndMgrPauseSounds(xSndCat_DIALOG_3D, true, true);
-        xSndMgrPauseSounds(xSndCat_GAME_2D, true, true);
-        xSndMgrPauseSounds(xSndCat_GAME_3D, true, true);
+        xSndMgrPauseSounds(xSndCat_DIALOG_3D, true);
+        xSndMgrPauseSounds(xSndCat_GAME_2D, true);
+        xSndMgrPauseSounds(xSndCat_GAME_3D, true);
         xSndMgrPauseSounds(xSndCat_MUSIC, true, false);
     }
     else if ((modeOld == eGameMode_Pause || modeOld == eGameMode_Save || modeOld == eGameMode_Load) &&
              modeNew == eGameMode_Game) {
         if (globals.sceneCur->sceneID != SCENE_ID_MNU_START) {
-            xSndMgrStopSounds(xSndCat_DIALOG, true, false);
+            xSndMgrStopSounds(xSndCat_DIALOG, true);
         }
 
         if (globals.sceneCur->pendingPortal == NULL) {
-            xSndMgrPauseSounds(xSndCat_CUTSCENE, false, true);
-            xSndMgrPauseSounds(xSndCat_DIALOG, false, true);
-            xSndMgrPauseSounds(xSndCat_DIALOG_3D, false, true);
-            xSndMgrPauseSounds(xSndCat_GAME_2D, false, true);
-            xSndMgrPauseSounds(xSndCat_GAME_3D, false, true);
-            xSndMgrPauseSounds(xSndCat_MUSIC, false, true);
+            xSndMgrPauseSounds(xSndCat_CUTSCENE, false);
+            xSndMgrPauseSounds(xSndCat_DIALOG, false);
+            xSndMgrPauseSounds(xSndCat_DIALOG_3D, false);
+            xSndMgrPauseSounds(xSndCat_GAME_2D, false);
+            xSndMgrPauseSounds(xSndCat_GAME_3D, false);
+            xSndMgrPauseSounds(xSndCat_MUSIC, false);
         }
     }
 

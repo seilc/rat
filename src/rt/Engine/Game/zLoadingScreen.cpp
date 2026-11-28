@@ -47,7 +47,7 @@ void zLoadingScreen::Init()
 
     controlCount = 0;
 
-    xGroupAsset* group = (xGroupAsset*)xSTFindAsset(HASH_LOADING_SCREEN, NULL);
+    xGroupAsset* group = (xGroupAsset*)xSTFindAsset(HASH_LOADING_SCREEN);
 
     show_stats = true;
 
@@ -98,7 +98,7 @@ void zLoadingScreen::Init()
     zUIMgrSortList(controls, controlCount);
 
     for (S32 i = 0; i < controlCount; i++) {
-        controls[i]->HandleEvent(controls[i], eEventVisible, NULL, NULL, 0);
+        controls[i]->HandleEvent(controls[i], eEventVisible);
         controls[i]->Signal(eEventVisible);
     }
 }

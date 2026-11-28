@@ -141,7 +141,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
                     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                         NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                        xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM EO MSG"), NULL));
+                        xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM EO MSG")));
                     isBreak = true;
                 }
                 break;
@@ -172,15 +172,15 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
 
             if (vibrationOnP1 != (globals.option_vibration_p1 ? true : false)) {
                 if (vibrationOnP1)
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P1, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P1);
                 else
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P1, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P1);
             }
             if (vibrationOnP2 != (globals.option_vibration_p2 ? true : false)) {
                 if (vibrationOnP2)
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P2, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P2);
                 else
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P2, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P2);
             }
 
             screenIsInSystemMessage = false;
@@ -204,15 +204,15 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
 
             if (vibrationOnP1 != (globals.option_vibration_p1 ? true : false)) {
                 if (vibrationOnP1)
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P1, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P1);
                 else
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P1, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P1);
             }
             if (vibrationOnP2 != (globals.option_vibration_p2 ? true : false)) {
                 if (vibrationOnP2)
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P2, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOn_P2);
                 else
-                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P2, NULL, NULL, 0);
+                    ZDSP_elcb_event(ui, d, eEventDispatcher_PadVibrateOff_P2);
             }
 
             screenIsInSystemMessage = false;
@@ -268,7 +268,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                     NULL, eEventUISysMessageWaitConfirm, 0, NULL, from, NULL, 0,
-                    xTextFindString(xStrHash("UI TXT OPTIONS SCREEN ADJUST INFO TXT"), NULL));
+                    xTextFindString(xStrHash("UI TXT OPTIONS SCREEN ADJUST INFO TXT")));
                 break;
             }
 
@@ -287,7 +287,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
                     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                         NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                        xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM CC MSG"), NULL));
+                        xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM CC MSG")));
                     break;
                 }
 
@@ -314,13 +314,13 @@ void zUICustomOptionsManager::PreUpdate(F32 dt)
         optionVibP2Text->locked = true;
         zEntEvent(optionVibP2Text, eEventInvisible);
         zEntEvent(optionVibP2Box, eEventInvisible);
-        optionVibP1Text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS VIBRATION"), NULL));
+        optionVibP1Text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS VIBRATION")));
     } else {
         optionVibP2Text->locked = false;
         zEntEvent(optionVibP2Text, eEventVisible);
         zEntEvent(optionVibP2Box, eEventVisible);
-        optionVibP1Text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS VIBRATION P1"), NULL));
-        optionVibP2Text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS VIBRATION P2"), NULL));
+        optionVibP1Text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS VIBRATION P1")));
+        optionVibP2Text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS VIBRATION P2")));
     }
 }
 
@@ -329,8 +329,8 @@ void zUICustomOptionsManager::AdjustScreenOnOff()
     zUIText* textField = (zUIText*)zSceneFindObject(xStrHash("UI OPTIONS SCREEN ADJUST TEXT"));
     if (textField->focus) {
         if (zScene_ScreenAdjustMode())
-            ZDSP_elcb_event(ui, ui, eEventDispatcherScreenAdjustOFF, NULL, NULL, 0);
+            ZDSP_elcb_event(ui, ui, eEventDispatcherScreenAdjustOFF);
         else
-            ZDSP_elcb_event(ui, ui, eEventDispatcherScreenAdjustON, NULL, NULL, 0);
+            ZDSP_elcb_event(ui, ui, eEventDispatcherScreenAdjustON);
     }
 }

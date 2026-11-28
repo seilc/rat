@@ -60,7 +60,7 @@ void zStirringRemyIdle::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("IDLE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("IDLE01");
     }
 
     arrived = false;
@@ -102,7 +102,7 @@ void zStirringRemyRun::Update(zNPCBase* owner, F32 dt)
 
     if (curPatrolPoint->pos->Distance2(*curPos) < xsqr(mpArriveDistance)) {
         if (curIdx == runIdx) {
-            compNPCEntity->SetAnimState("IDLE01", 0.3f, NULL);
+            compNPCEntity->SetAnimState("IDLE01");
             arrived = true;
             if (replyToID)
                 zEntEvent(replyToID, eEventUIMotionFinished);
@@ -131,7 +131,7 @@ void zStirringRemyRun::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("RUN01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("RUN01");
         xModelInstance* model = compNPCEntity->GetModel();
         model->Anim->Single->CurrentSpeed = sRemyAnimSpeed;
     }
@@ -162,7 +162,7 @@ void zStirringRemyPush::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("PUSH01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("PUSH01");
     }
 
     gotPush = false;
@@ -218,9 +218,9 @@ void zCompLogicStirringRemy::AddStaticTweaks()
 
 void zCompLogicStirringRemy::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "RUN01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "PUSH01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "RUN01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "PUSH01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }

@@ -116,7 +116,7 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
         xASSERT_L(179, (sid & 0xFFFFFF00) != IDTAG('M','N','U','4'));
 
         sdata = XST_lock_next();
-        xASSERT_FMT_L(183, sdata, "No pack manager instance for '%s'\n", xUtil_idtag2string(sid, 0));
+        xASSERT_FMT_L(183, sdata, "No pack manager instance for '%s'\n", xUtil_idtag2string(sid));
 
         sdata->scnid = sid;
         sdata->userdata = userdata;
@@ -647,7 +647,7 @@ static char* XST_translate_sid(U32 sid, char* exten, bool local)
         strcat(fname, "\\");
     }
 
-    strcat(fname, xUtil_idtag2string(sid, 0));
+    strcat(fname, xUtil_idtag2string(sid));
     if (local)
         strcat(fname, g_localCode);
     strcat(fname, exten);
@@ -668,12 +668,12 @@ static char* XST_translate_sid_path(U32 sid, char* exten, bool local)
         strcat(fname, "\\");
     }
 
-    subdir[0] = xUtil_idtag2string(sid, 0)[0];
-    subdir[1] = xUtil_idtag2string(sid, 0)[1];
+    subdir[0] = xUtil_idtag2string(sid)[0];
+    subdir[1] = xUtil_idtag2string(sid)[1];
     subdir[2] = '\0';
     strcat(fname, subdir);
     strcat(fname, path_delimiter);
-    strcat(fname, xUtil_idtag2string(sid, 0));
+    strcat(fname, xUtil_idtag2string(sid));
     if (local)
         strcat(fname, g_localCode);
     strcat(fname, exten);

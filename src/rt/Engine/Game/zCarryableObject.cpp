@@ -26,7 +26,7 @@ void EventWrapper(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase
 
 zCarryableObject::zCarryableObject(zCarryableObjectAsset& asset) : carryAsset(asset)
 {
-    property = (const zCarryableProperty*)xSTFindAsset(asset.propertyAsset, NULL);
+    property = (const zCarryableProperty*)xSTFindAsset(asset.propertyAsset);
 
     U32 tempSize, assetID = xStrHashCat(asset.entAsset.modelInfoID, ".MINF");
     if (xSTFindAsset(assetID, &tempSize)) {

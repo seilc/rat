@@ -94,8 +94,8 @@ public:
         bool attachToParent;
     };
 
-    static void Emit(F32& emit_remaining, const ArcConfig* cfg, xModelInstance* model, zNPCProjectile* ownerGrub, F32 dt,
-                     S32 sysID);
+    static void Emit(F32& emit_remaining, const ArcConfig* cfg, xModelInstance* model, zNPCProjectile* ownerGrub = NULL,
+                     F32 dt = -1.0f, S32 sysID = -1);
 };
 
 extern zNPCProjectileGrubSparks::SparkConfig burstSparkConfig;

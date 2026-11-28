@@ -110,7 +110,7 @@ void zEnvRender(xEnv* env)
                     xGroup* g = (xGroup*)pp->texanim[tdx].group_ptr;
                     if (g) {
                         U32 texid = xGroupGetItem(g, pp->texanim[tdx].group_idx);
-                        RwTexture* texptr = (RwTexture*)xSTFindAsset(texid, NULL);
+                        RwTexture* texptr = (RwTexture*)xSTFindAsset(texid);
                         if (texptr) {
                             RpMaterialSetTexture(mp, texptr);
                         }
@@ -191,7 +191,7 @@ xLightKit* zEnvGetGlobalObjectLightKit()
     xEnvAsset* easset = zen->easset;
 
     if (easset->objectLightKit) {
-        return (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
+        return (xLightKit*)xSTFindAsset(easset->objectLightKit);
     } else {
         return NULL;
     }

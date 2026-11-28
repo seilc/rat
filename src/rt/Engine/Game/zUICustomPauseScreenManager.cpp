@@ -51,7 +51,7 @@ bool zUICustomPauseScreenManager::HandleEvent(xBase* from, U32 toEvent, const F3
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
         ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
             ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0,
-            xTextFindString(strHash, NULL));
+            xTextFindString(strHash));
         ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
         pauseSysType_old = pauseSysType_cur;
         pauseSysType_cur = PAUSE_QUIT;
@@ -82,7 +82,7 @@ bool zUICustomPauseScreenManager::HandleEvent(xBase* from, U32 toEvent, const F3
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->GetPortInititatedSystemMessage();
             zUIIncrediblesSetSceneCurrent(1);
             if (globals.demoType == zDT_OPM)
-                ZDSP_elcb_event(ui, ui, eEventUIXboxDemoExitToLauncher, NULL, NULL, 0);
+                ZDSP_elcb_event(ui, ui, eEventUIXboxDemoExitToLauncher);
             if (globals.demoType == zDT_PUBLICITY) {
                 xTextureManager::Get().FreeMemory();
                 globals.firstStartPressed = false;

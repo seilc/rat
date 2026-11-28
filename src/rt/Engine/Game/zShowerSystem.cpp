@@ -55,7 +55,7 @@ void zShowerParticle::Setup(const ConfigType* cfg, xLightKit* lightKit)
 
     RpAtomic* iModel = xModelFindAtomic(config->modelID, NULL);
     if (iModel) {
-        model = xModelInstanceAlloc(iModel, NULL, 0, 0, NULL);
+        model = xModelInstanceAlloc(iModel, NULL, 0);
         model->modelID = config->modelID;
         xModelSetLightKit(model, lightKit, 0.0f);
     }
@@ -63,7 +63,7 @@ void zShowerParticle::Setup(const ConfigType* cfg, xLightKit* lightKit)
     xShadowSimple_CacheInit(&shadow, 0x50);
 
     if (config->shrapnelID) {
-        shrapnel = (zShrapnelAsset*)xSTFindAsset(config->shrapnelID, NULL);
+        shrapnel = (zShrapnelAsset*)xSTFindAsset(config->shrapnelID);
     } else {
         shrapnel = NULL;
     }
@@ -118,7 +118,7 @@ void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterfac
                 }
 
                 if (config->shockwaveConfig) {
-                    zFXShockwaveStart(config->shockwaveConfig, sws.worldContact, 1.0f, false);
+                    zFXShockwaveStart(config->shockwaveConfig, sws.worldContact, 1.0f);
                 }
 
                 if (collideCallback) {
@@ -139,7 +139,7 @@ void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterfac
         }
 
         F32 shadowRadius = config->radius * MIN(1.0f, time * speed / Y_HEIGHT_SHIFT);
-        xShadowSimple_Add(&shadow, (xMat4x3*)model->Mat, shadowRadius, 1.0f);
+        xShadowSimple_Add(&shadow, (xMat4x3*)model->Mat, shadowRadius);
 
         xVec3Copy((xVec3*)&model->Mat->pos, &end);
 
@@ -207,7 +207,7 @@ xLightKit* GetGlobalLightKit()
     zEnv* zen = globals.sceneCur->zen;
     if (globals.sceneCur->sceneID != IDTAG('M','N','U','S')) {
         xASSERT(zen->easset);
-        return (xLightKit*)xSTFindAsset(zen->easset->objectLightKit, NULL);
+        return (xLightKit*)xSTFindAsset(zen->easset->objectLightKit);
     }
     return NULL;
 }

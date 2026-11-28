@@ -33,7 +33,7 @@ enum ezNPCOneLinerPriority
 
 void zNPCOneLinerSystemPreUpdate(F32 dt);
 void zNPCOneLinerSystemPostUpdate(F32 dt);
-void zNPCOneLinerPlayInternal(zNPC::zNPCCommon* inSource, ezNPCOneLinerType inType, ezNPCOneLinerPriority inPriority);
+void zNPCOneLinerPlayInternal(zNPC::zNPCCommon* inSource, ezNPCOneLinerType inType, ezNPCOneLinerPriority inPriority = ezOLP_Medium);
 void zNPCOneLinerPlayExternal(zNPC::zNPCCommon* inSource, xSndGroupHandle inSoundGroup, F32 inTime);
 void zNPCOneLinerSceneReset();
 

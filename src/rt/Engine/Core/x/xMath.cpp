@@ -629,7 +629,7 @@ void xResponseCurve::update_node_tweaks()
 
     for (size_t i = _nodes; i < 16; i++) {
         sprintf(tail, "%d ", i);
-        xDebugRemoveTweaks(prefix, NULL, NULL);
+        xDebugRemoveTweaks(prefix);
     }
 }
 

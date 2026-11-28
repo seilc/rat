@@ -43,42 +43,42 @@ bool zCompLogicContextSensitive::SystemEvent(xBase*, xBase*, U32, const F32*, xB
 
 void zCompLogicContextSensitive::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "TEMP05_L_IDLE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_MOVE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_PLAYERDAM", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_PLAYERHIT", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_PLAYERON", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_TAUNT", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_ATTACKBEGIN", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_ATTACKCYCLE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_ATTACKDONE", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP05_L_ATTACKHIT", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_IDLE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_MOVE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_PLAYERDAM", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_PLAYERHIT", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_PLAYERON", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_TAUNT", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_ATTACKBEGIN", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_ATTACKCYCLE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_ATTACKDONE", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP05_L_ATTACKHIT", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }
 
 void zCompLogicContextSensitive::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, GoToChase, 0.0f);
-    AddSwitchTest(1, 0, BackToPatrol, 0.0f);
-    AddSwitchTest(1, 2, IsInAttackDistance, 0.0f);
+    AddSwitchTest(0, 1, GoToChase);
+    AddSwitchTest(1, 0, BackToPatrol);
+    AddSwitchTest(1, 2, IsInAttackDistance);
 
-    AddSwitchTest(2, 3, GroundAttackHit, 0.0f);
-    AddSwitchTest(2, 4, GroundAttackMissed, 0.0f);
+    AddSwitchTest(2, 3, GroundAttackHit);
+    AddSwitchTest(2, 4, GroundAttackMissed);
 
     zAnimWTimerState* TauntState = (zAnimWTimerState*)GetState(3);
     TauntState->Setup(1, "TEMP05_L_TAUNT", 2.0f);
 
     zAnimWTimerState* VulnerableState = (zAnimWTimerState*)GetState(4);
     VulnerableState->Setup(5, "TEMP05_L_ATTACKCYCLE", 2.0f);
-    AddSwitchTest(4, 6, ButtonPressed, 0.0f);
+    AddSwitchTest(4, 6, ButtonPressed);
 
     zAnimPlayState* AttackDoneState = (zAnimPlayState*)GetState(5);
     AttackDoneState->Setup(1, "TEMP05_L_ATTACKDONE");
 
     zAnimPlayState* PlayerGoesOnTop = (zAnimPlayState*)GetState(6);
     PlayerGoesOnTop->Setup(7, "TEMP05_L_PLAYERON");
-    AddSwitchTest(6, 8, ButtonPressLast, 0.0f);
+    AddSwitchTest(6, 8, ButtonPressLast);
 
     zAnimPlayState* PlayerHit = (zAnimPlayState*)GetState(7);
     PlayerHit->Setup(1, "TEMP05_L_PLAYERHIT");
@@ -280,7 +280,7 @@ void zConSenPatrol::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP05_L_MOVE", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP05_L_MOVE");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
@@ -327,7 +327,7 @@ void zConSenChase::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP05_L_MOVE", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP05_L_MOVE");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
@@ -341,7 +341,7 @@ void zConSenAttack1::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP05_L_ATTACKBEGIN", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP05_L_ATTACKBEGIN");
     }
 }
 

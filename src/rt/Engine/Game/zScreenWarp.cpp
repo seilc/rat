@@ -192,7 +192,7 @@ void zScreenWarp::UpdateState()
 void zScreenWarp::Render()
 {
     if (renderDebugSphere)
-        xDrawSphere(&asset->pos, asset->radius, 0xC0006);
+        xDrawSphere(&asset->pos, asset->radius);
 }
 #endif
 

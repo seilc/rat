@@ -128,7 +128,7 @@ void zRatBallPlayer::DefaultBeginUpdate(F32 dt)
     Update_FlyCheatMode(dt);
     zPlayer::DefaultBeginUpdate(dt);
 
-    xEntDriveUpdate(GetDrive(), sc, dt, NULL);
+    xEntDriveUpdate(GetDrive(), sc, dt);
 
     BoundUpdate((xVec3*)&model->Mat->pos);
 
@@ -364,16 +364,16 @@ const char** zRatBallPlayer::GetBoneNames() const
 void zRatBallPlayer::DrawBounds() const
 {
     if (Get_collisionOn())
-        xDrawSetColor(0, 0, 0xFF, 0xFF);
+        xDrawSetColor(0, 0, 0xFF);
     else
-        xDrawSetColor(0, 0xFF, 0, 0xFF);
+        xDrawSetColor(0, 0xFF, 0);
 
     if (Get_useBaseSphere())
-        xDrawSphere(&bound.sph, 0xC0006);
+        xDrawSphere(&bound.sph);
 
     xDrawSetColor(g_MAGENTA);
     for (S32 i = 0; i < numExtraSpheres; i++)
-        xDrawSphere(&extraSpheres[i], 0xC0006);
+        xDrawSphere(&extraSpheres[i]);
 }
 #endif
 

@@ -282,7 +282,7 @@ void xFXHighDynamicRangeStartRender()
     HDR_brightening = false;
 
     U32 mask = iDrawGetFBMSK();
-    iDrawSetFBMSK(0xFFFFFF, 0xFFFFFFFF, true);
+    iDrawSetFBMSK(0xFFFFFF);
 
     RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, 0);
 
@@ -310,7 +310,7 @@ void xFXHighDynamicRangeStartRender()
     set_vert(verts[3], FB_XRES, FB_YRES, 0.0f, 0.0f, clearcolor, rcz, nsz);
     RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, verts, 4);
 
-    iDrawSetFBMSK(mask, 0xFFFFFFFF, true);
+    iDrawSetFBMSK(mask);
 
     zRenderState(eRenderStateHDRBeginRender);
 
@@ -751,7 +751,7 @@ U32 xFXHighDynamicRangeBrightenPtank(RpAtomic*, bool bright, S32)
     RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTIONREF, &old_alpha_discard_value_gc);
 
     if (bright) {
-        iDrawSetFBMSK(0, 0xFFFFFFFF, true);
+        iDrawSetFBMSK(0);
         RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, background_glow.value);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, background_glow.value);
         if (background_glow.value > 0) {
@@ -762,7 +762,7 @@ U32 xFXHighDynamicRangeBrightenPtank(RpAtomic*, bool bright, S32)
             GXSetZCompLoc(GX_TRUE);
         }
     } else {
-        iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+        iDrawSetFBMSK(0xFF000000);
         RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, 0);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, 0);
 
@@ -778,7 +778,7 @@ void xFXHighDynamicRangeRestorePtank(RpAtomic*, U32 oldtest)
     if (!tweak::render)
         return;
 
-    iDrawSetFBMSK(0, 0xFFFFFFFF, true);
+    iDrawSetFBMSK(0);
     RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, oldtest);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, oldtest);
     if ((U8)oldtest > 0) {

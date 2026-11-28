@@ -140,9 +140,9 @@ void xLightInit(xBase* b, xLightAsset* tasset)
     light->lightEffect = NULL;
     light->lightCard = NULL;
     if (light->tasset->lightCardID) {
-        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID, NULL);
+        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID);
         if (imodel) {
-            light->lightCard = xModelInstanceAlloc(imodel, light, 0, 0, NULL);
+            light->lightCard = xModelInstanceAlloc(imodel, light, 0);
             xModelInstanceSetID_L(181, light->lightCard, light->tasset->lightCardID);
         }
     }
@@ -196,7 +196,7 @@ void xLightInit(xBase* b, xLightAsset* tasset)
 
 void xLightInitTempLights()
 {
-    RpAtomic* lightCardModel = (RpAtomic*)xSTFindAsset(HASH_light_card_b_tl, NULL);
+    RpAtomic* lightCardModel = (RpAtomic*)xSTFindAsset(HASH_light_card_b_tl);
     for (S32 i = 0; i < k_MAX_TEMP_LIGHTS; i++) {
         xBaseInit(&sTempLights[i], &sTempLightAssets[i]);
 
@@ -217,7 +217,7 @@ void xLightInitTempLights()
 
         if (lightCardModel) {
             sTempLights[i].lightCardScale = 1.0f;
-            sTempLightCards[i] = xModelInstanceAlloc(lightCardModel, &sTempLights[i], 0, 0, NULL);
+            sTempLightCards[i] = xModelInstanceAlloc(lightCardModel, &sTempLights[i], 0);
             xModelInstanceSetID_L(267, sTempLightCards[i], HASH_light_card_b_tl);
         } else {
             sTempLightCards[i] = NULL;
@@ -901,11 +901,11 @@ void xLightDebugRender()
         iLightGetPos(&xlight->light, pos);
 
         if (xlight->drawDebugSphereRange) {
-            xDrawSphere(&pos, xlight->tasset->lightSphere.r, 0xC0006);
+            xDrawSphere(&pos, xlight->tasset->lightSphere.r);
         }
 
         if (xlight->drawDebugSpherePos) {
-            xDrawSphere(&pos, 0.1f, 0xC0006);
+            xDrawSphere(&pos, 0.1f);
         }
     }
 }
@@ -927,9 +927,9 @@ void xLightDebugReset(xLight* light)
 
     light->lightCard = NULL;
     if (light->tasset->lightCardID) {
-        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID, NULL);
+        RpAtomic* imodel = (RpAtomic*)xSTFindAsset(light->tasset->lightCardID);
         if (imodel) {
-            light->lightCard = xModelInstanceAlloc(imodel, light, 0, 0, NULL);
+            light->lightCard = xModelInstanceAlloc(imodel, light, 0);
             xModelInstanceSetID_L(1142, light->lightCard, light->tasset->lightCardID);
         }
     }

@@ -75,22 +75,22 @@ void zPlayerActionRopeClimb::AddActionTransitions(xAnimTable* table)
 
 void zPlayerActionRopeClimb::AddInternalTransitions(xAnimTable* table)
 {
-    xAnimTableNewTransition(table, "RopeClimbReach01", "RopeClimbGrab01", anMountedCheck, anMountedCB, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbGrab01", "RopeClimbUpIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "RopeClimbReach01", "RopeClimbGrab01", anMountedCheck, anMountedCB, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbGrab01", "RopeClimbUpIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 
-    xAnimTableNewTransition(table, "RopeClimbUpIdle01", "RopeClimbUpMove01", anStickUpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbUpMove01", "RopeClimbUpIdle01", anStickNeutralCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbFlipUp01", "RopeClimbUpMove01", anStickUpCheck, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbFlipUp01", "RopeClimbUpIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbUp*", "RopeClimbFlipDown01", anStickDownCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbUpMove01", "RopeClimbDismountUp01", anDismountCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "RopeClimbUpIdle01", "RopeClimbUpMove01", anStickUpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbUpMove01", "RopeClimbUpIdle01", anStickNeutralCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbFlipUp01", "RopeClimbUpMove01", anStickUpCheck, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbFlipUp01", "RopeClimbUpIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbUp*", "RopeClimbFlipDown01", anStickDownCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbUpMove01", "RopeClimbDismountUp01", anDismountCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 
-    xAnimTableNewTransition(table, "RopeClimbDownIdle01", "RopeClimbDownMove01", anStickDownCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbDownMove01", "RopeClimbDownIdle01", anStickNeutralCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbFlipDown01", "RopeClimbDownMove01", anStickDownCheck, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbFlipDown01", "RopeClimbDownIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbDown*", "RopeClimbFlipUp01", anStickUpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "RopeClimbDownMove01", "RopeClimbDismountDown01", anDismountCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "RopeClimbDownIdle01", "RopeClimbDownMove01", anStickDownCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbDownMove01", "RopeClimbDownIdle01", anStickNeutralCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbFlipDown01", "RopeClimbDownMove01", anStickDownCheck, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbFlipDown01", "RopeClimbDownIdle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbDown*", "RopeClimbFlipUp01", anStickUpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "RopeClimbDownMove01", "RopeClimbDismountDown01", anDismountCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 }
 
 void zPlayerActionRopeClimb::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -112,7 +112,7 @@ void zPlayerActionRopeClimb::Move(xScene* s, F32 dt, xEntFrame* frame)
     const xVec3& pos = player->frame->mat.pos;
     xVec3& dpos = player->frame->dpos;
     xDrawSetColor(g_BLUE);
-    xDrawSphere(&pos, 0.5f, 0xC0006);
+    xDrawSphere(&pos, 0.5f);
 
     if (!(animFlags & 0x20000)) {
         if ((animFlags & 0x14000) == 0x14000) {

@@ -120,7 +120,7 @@ inline RwRaster* xFXRingFindRWRaster(U32 aid_texture)
 {
     if (!aid_texture)
         return NULL;
-    RwTexture* txtr = (RwTexture*)xSTFindAsset(aid_texture, NULL);
+    RwTexture* txtr = (RwTexture*)xSTFindAsset(aid_texture);
     if (!txtr)
         return NULL;
     RwRaster* rast = RwTextureGetRaster(txtr);
@@ -264,7 +264,7 @@ void xFX_SceneEnter(RpWorld* world)
             gFXSurfaceFlags = fxp->flags;
 
             if (fxp->flags & 0x1) {
-                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID, NULL);
+                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID);
                 if (!env) {
                     iprintf("ERROR:  env map %08X not found!\n", fxp->envmapID);
                     continue;
@@ -275,7 +275,7 @@ void xFX_SceneEnter(RpWorld* world)
             }
 
             if (fxp->flags & 0x2) {
-                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID, NULL);
+                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID);
                 if (!bump) {
                     iprintf("ERROR:  bump map %08X not found!\n", fxp->bumpmapID);
                     continue;
@@ -286,8 +286,8 @@ void xFX_SceneEnter(RpWorld* world)
             }
 
             if (fxp->flags & 0x4) {
-                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID, NULL);
-                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID, NULL);
+                RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID);
+                RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID);
                 if (!env || !bump) {
                     if (!env)
                         iprintf("ERROR:  env map %08X not found!\n", fxp->envmapID);
@@ -342,7 +342,7 @@ U32 xFXEnvMap(RpMaterial* mat, U32 envmapID, F32 coeff)
         return 0;
     }
 
-    RwTexture* env = (RwTexture*)xSTFindAsset(envmapID, NULL);
+    RwTexture* env = (RwTexture*)xSTFindAsset(envmapID);
     if (!env) {
         iprintf("xFXEnvMap:  envmapID %08X (%s) not found!\n", envmapID, xSTAssetName(envmapID));
         return 0;
@@ -359,7 +359,7 @@ U32 xFXBumpMap(RpMaterial* mat, U32 bumpmapID, F32 coeff)
         return 0;
     }
 
-    RwTexture* bump = (RwTexture*)xSTFindAsset(bumpmapID, NULL);
+    RwTexture* bump = (RwTexture*)xSTFindAsset(bumpmapID);
     if (!bump) {
         iprintf("xFXBumpMap:  envmapID %08X (%s) not found!\n", bumpmapID, xSTAssetName(bumpmapID));
         return 0;
@@ -856,7 +856,7 @@ void xFXRibbon::render()
     xASSERT_L(2036, valid());
 
     RwIm3DVertex* verts = gRenderBuffer.m_vertex;
-    xFXHighDynamicRangeBrighten((cfg->flags >> 2) & 1, false);
+    xFXHighDynamicRangeBrighten((cfg->flags >> 2) & 1);
 
     act->curve_index = cfg->curve_size - 2;
     S32 size = act->joints.size();
@@ -889,7 +889,7 @@ RwRaster* xFXRibbon::get_raster(const char* name)
 RwRaster* xFXRibbon::get_raster(U32 id)
 {
     if (!id) return NULL;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(id, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(id);
     return (texture == NULL) ? NULL : RwTextureGetRaster(texture);
 }
 
@@ -1130,14 +1130,14 @@ void xFXRibbon::debug_scene_enter()
     for (S32 i = 0; i < raster_map_size; i++) {
         U32 id = texture_ids[i];
         raster_map[i].id = id;
-        RwTexture* texture = (id == 0) ? NULL : (RwTexture*)xSTFindAsset(texture_ids[i], NULL);
+        RwTexture* texture = (id == 0) ? NULL : (RwTexture*)xSTFindAsset(texture_ids[i]);
         raster_map[i].raster = (texture == NULL) ? NULL : RwTextureGetRaster(texture);
     }
     quicksort_int(raster_map, raster_map_size, sizeof(raster_pair), 0);
 
     static xFXRibbon dummy_ribbon;
     static config_type dummy_cfg;
-    dummy_ribbon.create(FALSE);
+    dummy_ribbon.create();
     load_default_config(dummy_cfg);
     dummy_ribbon.set_config(&dummy_cfg);
     dummy_ribbon.add_tweaks("Dummy", NULL, NULL, NULL);
@@ -1490,5 +1490,5 @@ void xFXRibbon::render_all()
         xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
     }
 
-    xFXHighDynamicRangeBrighten(false, false);
+    xFXHighDynamicRangeBrighten(false);
 }

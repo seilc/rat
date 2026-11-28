@@ -126,7 +126,7 @@ static const zFMVFile zFMVFileTable[] = {
 
 const zFMVFile* zFMVFileGetFile(eFMVFile fmvId);
 const char* zFMVFileGetName(eFMVFile fmvId);
-U32 zFMVPlay(const char* name, U32 buttons, F32 time, U32 uSubtitlesAID, bool skippable, bool lockController,
-             bool displayDemoBlink);
+U32 zFMVPlay(const char* name, U32 buttons, F32 time, U32 uSubtitlesAID = 0, bool skippable = true,
+             bool lockController = false, bool displayDemoBlink = false);
 
 #endif

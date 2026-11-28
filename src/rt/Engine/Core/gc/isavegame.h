@@ -75,7 +75,7 @@ S32 iSGTgtPhysSlotIdx(st_ISGSESSION* isgdata, S32 tidx);
 S32 iSGTgtPhysSlotInfo(st_ISGSESSION*, S32 physslot); // UNUSED
 char* iSGTgtDispName(st_ISGSESSION*, S32 tgtidx, S32 form); // UNUSED
 S32 iSGTgtFormat(st_ISGSESSION* isgdata, S32 tgtidx, S32 async, S32* canRecover);
-U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char* dpath);
+U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char* dpath = NULL);
 S32 iSGStateError(st_ISGSESSION*, char* errbuf, S32 flagcode); // UNUSED
 S32 iSGTgtFreeSpace(st_ISGSESSION* isgdata, S32 tgtidx, S32* clustsize, S32* availFile);
 S32 iSGTgtSetActive(st_ISGSESSION* isgdata, S32 tgtidx);
@@ -106,7 +106,7 @@ S32 iSGLoadFile(st_ISGSESSION* isgdata, const char* fname, char* databuf, S32 as
 S32 iSGReadLeader(st_ISGSESSION* isgdata, const char* fname, char* databuf, S32 numbytes, S32 async);
 en_ASYNC_OPSTAT iSGPollStatus(st_ISGSESSION* isgdata, en_ASYNC_OPCODE* curop, S32 block);
 en_ASYNC_OPERR iSGOpError(st_ISGSESSION* isgdata, char* errbuf);
-S32 iSG_mcidx2slot(S32 mcidx, S32* slot, S32* concnt);
+S32 iSG_mcidx2slot(S32 mcidx, S32* slot, S32* concnt = NULL);
 void CheckExCallback(s32, s32 result);
 void CardCreateCallback(s32, s32 result);
 void CardDeleteCallback(s32, s32 result);

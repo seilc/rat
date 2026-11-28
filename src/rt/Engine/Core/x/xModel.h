@@ -270,7 +270,7 @@ inline void xModelAnimCollRestore(const xModelInstance& cm)
     mt->verts = anim_coll_old_mt.verts;
 }
 
-inline xModelInstance* xModelInstanceAlloc(RpAtomic* data, void* object, U16 flags, U8 boneIndex, U8* boneRemap)
+inline xModelInstance* xModelInstanceAlloc(RpAtomic* data, void* object, U16 flags, U8 boneIndex = 0, U8* boneRemap = NULL)
 {
     return xModelInstanceAllocReuse(data, object, flags, boneIndex, boneRemap, NULL);
 }

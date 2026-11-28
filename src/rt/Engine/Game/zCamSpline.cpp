@@ -51,7 +51,7 @@ void zCamSpline::start()
     mPitch.Reset();
     mYaw.Reset();
     xMat3x3Euler(&coll_mat, mYaw.Goal(), mPitch.Goal(), 0.0f);
-    const zCameraCurve::BeadInfo& bead = mCurveFollower.InterpBeadInfo(false);
+    const zCameraCurve::BeadInfo& bead = mCurveFollower.InterpBeadInfo();
     CalcXOffsetGoal(bead.mLeadOffset);
     mXOffset.Reset();
     mYOffset.SetGoal(bead.mYOffset);
@@ -158,7 +158,7 @@ void zCamSpline::update(xScene&, F32 dt)
 
     UpdateFloorMount(dt);
     UpdatePaths(dt);
-    const zCameraCurve::BeadInfo* bead = &mCurveFollower.InterpBeadInfo(false);
+    const zCameraCurve::BeadInfo* bead = &mCurveFollower.InterpBeadInfo();
     ApplyBeadSettings(*bead);
     coll_mat.pos = mCurveFollower.CameraPathPos();
     mCameraPathPosSprung.SetGoal(coll_mat.pos);
@@ -174,7 +174,7 @@ void zCamSpline::update(xScene&, F32 dt)
         F32 cBaseU = lastGoodFollower.PlayerU();
         for (S32 i = 0; i < 10; i++) {
             mCurveFollower.UpdatePosition(cBaseU + cIncU * i);
-            bead = &mCurveFollower.InterpBeadInfo(false);
+            bead = &mCurveFollower.InterpBeadInfo();
             ApplyBeadSettings(*bead);
             coll_mat.pos = mCurveFollower.CameraPathPos();
             CalcOrientGoals(coll_mat.pos);
@@ -183,7 +183,7 @@ void zCamSpline::update(xScene&, F32 dt)
             flags = zPlayerConstrainer::PlayersOOB(extent, *this, coll_mat.at, 0);
             if (flags & zPlayerConstrainer::flag_OOBCameraFlags) {
                 mCurveFollower = lastGoodFollower;
-                mCurveFollower.InterpBeadInfo(false);
+                mCurveFollower.InterpBeadInfo();
                 coll_mat.pos = mCurveFollower.CameraPathPos();
                 mCameraPathPosSprung.SetGoal(coll_mat.pos);
                 CalcOrientGoals(coll_mat.pos);
@@ -198,7 +198,7 @@ void zCamSpline::update(xScene&, F32 dt)
     mYaw.Update(dt);
     mPitch.Update(dt);
 
-    bead = &mCurveFollower.InterpBeadInfo(false);
+    bead = &mCurveFollower.InterpBeadInfo();
     spatial.coord.cart = mCameraPathPosSprung;
     xMat3x3Euler(&mat, mYaw, mPitch, 0.0f);
     xQuatFromMat(&spatial.orient.quat, &mat);
@@ -235,7 +235,7 @@ void zCamSpline::debug_mode_draw()
     xprintf("Curve Rail\n");
     xCam::debug_mode_draw();
     DM_Draw();
-    const zCameraCurve::BeadInfo& beadValues = mCurveFollower.InterpBeadInfo(false);
+    const zCameraCurve::BeadInfo& beadValues = mCurveFollower.InterpBeadInfo();
     xprintf("Near Wall:%3.1f      Far Wall:%3.1f\n", beadValues.mNearWallScale, beadValues.mFarWallScale);
 }
 

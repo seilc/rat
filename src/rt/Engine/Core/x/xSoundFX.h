@@ -17,7 +17,7 @@ void xSoundFXSave(xSoundFX* ent, xSerial* s); // UNUSED
 void xSoundFXLoad(xSoundFX* ent, xSerial* s); // UNUSED
 void xSoundFXReset(xSoundFX* ent);
 void xSoundFXUpdate(xSoundFX* pSoundFX); // UNUSED
-void xSoundFXEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32);
+void xSoundFXEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam = NULL, xBase* = NULL, U32 = 0);
 xSoundFX* xSoundFXGet(U32 soundfxID);
 
 #endif

@@ -95,7 +95,7 @@ void zInstaKillPatrolXZ::Activate(zNPCBase* owner)
 
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP05_L_MOVE", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP05_L_MOVE");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
@@ -183,7 +183,7 @@ void zInstaKillChase::Activate(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP05_L_MOVE", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP05_L_MOVE");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();

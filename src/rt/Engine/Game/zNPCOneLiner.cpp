@@ -83,15 +83,15 @@ void zNPCOneLinerSystemPostUpdate(F32 dt)
             // BUG: reads sInternal, not sExternal
             sLastPlayed = sInternal.line[0].soundGroup;
             if (sExternal.line[0].source)
-                xSndMgrPlay(sLastPlayed, 0, &sExternal.line[0].source->frame->mat.pos, NULL, sExternal.line[0].source, NULL, NULL);
+                xSndMgrPlay(sLastPlayed, 0, &sExternal.line[0].source->frame->mat.pos, NULL, sExternal.line[0].source);
             else
-                xSndMgrPlay(sLastPlayed, 0, &globals.cam->mat.pos, NULL, sExternal.line[0].source, NULL, NULL);
+                xSndMgrPlay(sLastPlayed, 0, &globals.cam->mat.pos, NULL, sExternal.line[0].source);
         }
         else if (sInternal.total > 0) {
             if (sLastPlayed == ISND_INVALID_SND_GROUP_HANDLE || !xSndMgrIsPlaying(sLastPlayed)) {
                 sTimeSinceLastOneLiner = xrand_RandomFloatRange(50.0f, 70.0f);
                 sLastPlayed = sInternal.line[0].soundGroup;
-                xSndMgrPlay(sLastPlayed, 0, &sInternal.line[0].source->frame->mat.pos, NULL, sInternal.line[0].source, NULL, NULL);
+                xSndMgrPlay(sLastPlayed, 0, &sInternal.line[0].source->frame->mat.pos, NULL, sInternal.line[0].source);
             }
         }
     }

@@ -109,7 +109,7 @@ S32 xSweptSphereToStatDyn(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collTyp
 S32 xNPCSweptSphereToStatDyn(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collType, S32 penby, bool ignoreGoo);
 S32 xSweptSphereToPlayer(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collType, S32 penby);
 S32 xSweptSphereToPlayer(xSweptSphere* sws, xScene* sc, xEnt* mover, zPlayer** player, U8 collType, S32 penby);
-S32 xSweptSphereToNPC(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collType, S32 penby);
+S32 xSweptSphereToNPC(xSweptSphere* sws, xScene* sc, xEnt* mover, U8 collType, S32 penby = 0);
 #if DEBUG || RELEASE
 void xSweptSphereDrawContact(xSweptSphere* sws); // UNUSED
 #endif

@@ -47,7 +47,7 @@ void zNPCProjectileMetalSheet::PlayDestroySound()
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(HASH_TANK_SHEET_DESTROY_SOUND_GROUP);
         if (soundGroupHandle) {
             xMat4x3* modelFrame = (xMat4x3*)model->Mat;
-            xSndMgrPlay(soundGroupHandle, 0, &modelFrame->pos, NULL, NULL, NULL, NULL);
+            xSndMgrPlay(soundGroupHandle, 0, &modelFrame->pos);
         }
     }
 }
@@ -96,7 +96,7 @@ void zNPCProjectileMetalSheet::Update(F32 dt)
 
     xMat4x3 shadowMat;
     xMat4x3Copy(&shadowMat, (xMat4x3*)model->Mat);
-    xShadowSimple_Add(&simpShadow, &shadowMat, METAL_SHEET_SHADOW_R, 1.0f);
+    xShadowSimple_Add(&simpShadow, &shadowMat, METAL_SHEET_SHADOW_R);
     position = ((xMat4x3*)model->Mat)->pos;
 }
 
@@ -127,7 +127,7 @@ bool zNPCProjectileMetalSheet::Setup(void* configData)
 
     owner = config->owner;
     if (!model) {
-        model = xModelInstanceAlloc(modelFile, NULL, 0, 0, NULL);
+        model = xModelInstanceAlloc(modelFile, NULL, 0);
         xASSERT_FMT_L(140, model || xModelPoolStressTesting(), "Can't allocate model for metal sheet. Will fail gracefully.");
         if (!model)
             return false;
@@ -137,7 +137,7 @@ bool zNPCProjectileMetalSheet::Setup(void* configData)
         xEnvAsset* easset = zen->easset;
 
         xASSERT_L(148, easset->objectLightKit);
-        xModelSetLightKit(model, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
+        xModelSetLightKit(model, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }
 
     xASSERT_L(152, model);
@@ -241,13 +241,13 @@ void zNPCProjectileMetalSheet::StaticSetup()
     if (modelFile) {
         xModelPoolStressTestDisable(eModelPoolStressor_NPCProjectileInit);
         modelOOBBound.type = k_XBOUNDTYPE_OBB;
-        xModelInstance* tempInst = xModelInstanceAlloc(modelFile, NULL, 0, 0, NULL);
+        xModelInstance* tempInst = xModelInstanceAlloc(modelFile, NULL, 0);
         xModelInstanceSetID_L(295, tempInst, HASH_fx_tank_sheet_a);
         xBoxForModel(modelOOBBound.box.box, tempInst, true);
         xModelInstanceFree_L(tempInst, true, 297);
         xModelPoolStressTestEnable(eModelPoolStressor_NPCProjectileInit);
         radius = 0.5f * modelOOBBound.box.box.upper.Distance(modelOOBBound.box.box.lower);
-        explosion_shrapnel = (zShrapnelAsset*)xSTFindAsset(HASH_tank_sheet_explode_shrapnel, NULL);
+        explosion_shrapnel = (zShrapnelAsset*)xSTFindAsset(HASH_tank_sheet_explode_shrapnel);
     }
 }
 

@@ -276,11 +276,11 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
         if (!p)
             return;
 
-        life = xParInterpCompute(prop->life.interp, &prop->life, pe->rate_time, TRUE, 0.0f);
+        life = xParInterpCompute(prop->life.interp, &prop->life, pe->rate_time);
 
-        size_birth = xParInterpCompute(prop->size_birth.interp, &prop->size_birth, pe->rate_time, TRUE, 0.0f);
+        size_birth = xParInterpCompute(prop->size_birth.interp, &prop->size_birth, pe->rate_time);
 
-        size_death = xParInterpCompute(prop->size_death.interp, &prop->size_death, pe->rate_time, TRUE, 0.0f);
+        size_death = xParInterpCompute(prop->size_death.interp, &prop->size_death, pe->rate_time);
 
         p->m_lifetime = life;
         p->totalLifespan = life;
@@ -295,9 +295,9 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
         p->m_rotdeg[2] = pe->rot[2];
 
         for (S32 c = 0; c < 4; c++) {
-            F32 fc1 = xParInterpCompute(prop->color_birth[c].interp, &prop->color_birth[c], pe->rate_time, TRUE, 0.0f);
+            F32 fc1 = xParInterpCompute(prop->color_birth[c].interp, &prop->color_birth[c], pe->rate_time);
 
-            F32 fc2 = xParInterpCompute(prop->color_death[c].interp, &prop->color_death[c], pe->rate_time, TRUE, 0.0f);
+            F32 fc2 = xParInterpCompute(prop->color_death[c].interp, &prop->color_death[c], pe->rate_time);
 
             p->m_cfl[c] = fc1;
             p->m_c[c] = fc1;

@@ -21,23 +21,23 @@ void zAvoidTheStuffPlayerMove::AddStates(xAnimTable* table)
     NewState(table, "BlockLeft01", AnimState_EndTransition, 0);
     NewState(table, "BlockRight01", AnimState_EndTransition, 0);
 
-    xAnimTableNewTransition(table, "Jump01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "Duck01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "BlockLeft01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
-    xAnimTableNewTransition(table, "BlockRight01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f, NULL);
+    xAnimTableNewTransition(table, "Jump01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "Duck01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "BlockLeft01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
+    xAnimTableNewTransition(table, "BlockRight01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.1f);
 }
 
 void zAvoidTheStuffPlayerMove::AddInternalTransitions(xAnimTable* table)
 {
-    xAnimTableNewTransition(table, "Idle01", "Jump01", anStartJumpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "Idle01", "Duck01", anStartDuckCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "Idle01", "BlockLeft01", anStartBlockLeftCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "Idle01", "BlockRight01", anStartBlockRightCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "Idle01", "Jump01", anStartJumpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "Idle01", "Duck01", anStartDuckCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "Idle01", "BlockLeft01", anStartBlockLeftCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "Idle01", "BlockRight01", anStartBlockRightCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 }
 
 void zAvoidTheStuffPlayerMove::Reset()
 {
-    xAnimPlaySetState(player->model->Anim->Single, xAnimTableGetState(player->model->Anim->Table, "Idle01"), 0.0f);
+    xAnimPlaySetState(player->model->Anim->Single, xAnimTableGetState(player->model->Anim->Table, "Idle01"));
     manager->SetCurrentAction(this);
 }
 

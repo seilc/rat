@@ -32,7 +32,7 @@ void zMiniGameDefendTheBasePlayerShot::Init(void* data)
         return;
     }
 
-    model = xModelInstanceAlloc(file, NULL, 0, 0, NULL);
+    model = xModelInstanceAlloc(file, NULL, 0);
     xModelInstanceSetIDSafe_L(36, model, SHOT_MODEL_ID);
     active = false;
 }

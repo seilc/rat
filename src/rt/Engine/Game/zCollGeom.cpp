@@ -52,24 +52,24 @@ U32 zCollGeom_EntSetup(xEnt* ent)
 
                 RpAtomic* imodel = tableList[i].colModel[0];
                 if (imodel) {
-                    xModelInstance* model = xModelInstanceAlloc(imodel, ent, 0x2000, 0, NULL);
+                    xModelInstance* model = xModelInstanceAlloc(imodel, ent, 0x2000);
                     ent->collModel = model;
                     ent->collModel->Mat = ent->model->Mat;
 
                     while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-                        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x2000, 0, NULL), model);
+                        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x2000), model);
                     }
                 } else {
                     imodel = tableList[i].camcolModel;
                     if (imodel) {
                         xOutInfo("COLLIS", xFUNCTION_FMT("adding camcoll model to ent (ent->id 0x%08X).\n"), ent->id);
 
-                        xModelInstance* model = xModelInstanceAlloc(imodel, ent, 0x2000, 0, NULL);
+                        xModelInstance* model = xModelInstanceAlloc(imodel, ent, 0x2000);
                         ent->camcollModel = model;
                         ent->camcollModel->Mat = ent->model->Mat;
 
                         while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-                            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x2000, 0, NULL), model);
+                            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x2000), model);
                         }
                     } else {
                         auto_cam_coll = false;
@@ -122,25 +122,25 @@ void zCollGeom_Init()
         for (i = 0; i < sCollisionGeomTable[k].sTableCount; i++) {
             if (sCollisionGeomTable[k].sTableList[i].baseModel) {
                 U32 hash = (U32)sCollisionGeomTable[k].sTableList[i].baseModel;
-                sCollisionGeomTable[k].sTableList[i].baseModel = (RpAtomic*)xSTFindAsset(hash, NULL);
+                sCollisionGeomTable[k].sTableList[i].baseModel = (RpAtomic*)xSTFindAsset(hash);
 
                 if (!sCollisionGeomTable[k].sTableList[i].baseModel) {
                     hash = xStrHashCat(hash, ".dff");
-                    sCollisionGeomTable[k].sTableList[i].baseModel = (RpAtomic*)xSTFindAsset(hash, NULL);
+                    sCollisionGeomTable[k].sTableList[i].baseModel = (RpAtomic*)xSTFindAsset(hash);
                 }
             }
 
             for (j = 0; j < 1; j++) {
                 if (sCollisionGeomTable[k].sTableList[i].colModel[j]) {
                     sCollisionGeomTable[k].sTableList[i].colModel[j] =
-                        (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].colModel[j], NULL);
+                        (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].colModel[j]);
                 }
             }
 
             if (!sCollisionGeomTable[k].sTableList[i].colModel[0]) {
                 if (sCollisionGeomTable[k].sTableList[i].camcolModel) {
                     U32 aid = (U32)sCollisionGeomTable[k].sTableList[i].camcolModel;
-                    sCollisionGeomTable[k].sTableList[i].camcolModel = (RpAtomic*)xSTFindAsset(aid, NULL);
+                    sCollisionGeomTable[k].sTableList[i].camcolModel = (RpAtomic*)xSTFindAsset(aid);
                     xASSERT_L(193, sCollisionGeomTable[ k ].sTableList[i].camcolModel);
                     xOutInfo("COLLIS", xFUNCTION_FMT("found cam col model (for aid 0x%08X)!\n"), aid);
                 } else {

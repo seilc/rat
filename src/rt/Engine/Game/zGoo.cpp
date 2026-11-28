@@ -110,7 +110,7 @@ void zGooCollsBegin()
     for (S32 i = 0; i < zgoo_nused; i++) {
         xEnt* gooey = zgoo_gps[i].goo_ent;
         F32 ignoredepth;
-        zGooIs(gooey, ignoredepth, FALSE);
+        zGooIs(gooey, ignoredepth);
         if (gooey->transl) {
             xVec3 change;
             change.x = 0.0f;
@@ -126,7 +126,7 @@ void zGooMeltFinished(RpAtomic* atomic)
     for (S32 i = 0; i < zgoo_nused; i++) {
         xEnt* gooey = zgoo_gps[i].goo_ent;
         if (gooey->model->Data == atomic) {
-            zEntEvent(gooey, eEventPlatUnpause, 0.25f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(gooey, eEventPlatUnpause, 0.25f);
         }
     }
 }

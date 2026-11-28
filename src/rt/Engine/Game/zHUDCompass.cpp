@@ -119,7 +119,7 @@ zHUDCompassSystem::zHUDCompassSystem(zHUDCompassSystemAsset* theAsset)
     compassRadius = theAsset->radius;
 
     xASSERT_FMT_L(144, theAsset->textureId, "The compass system \"%s\" doesn't have a texture specified", xSceneID2Name(xglobals->sceneCur, theAsset->id));
-    compassTexture = (RwTexture*)xSTFindAsset(theAsset->textureId, NULL);
+    compassTexture = (RwTexture*)xSTFindAsset(theAsset->textureId);
     xASSERT_FMT_L(146, compassTexture, "The compass system \"%s\" can't find its texture (ID=0x%08x)", xSceneID2Name(xglobals->sceneCur, theAsset->id), theAsset->textureId);
 
     systemArrayIdx = zHUDCompassController::AddToSystemCount();
@@ -205,7 +205,7 @@ zHUDCompassObject::zHUDCompassObject(zHUDCompassObjectAsset* theAsset)
     xASSERT_FMT_L(244, compassSystem, "The compass object \"%s\" can't find its compass system (ID=0x%08x)", xSceneID2Name(xglobals->sceneCur, theAsset->id), theAsset->compassSystemId);
 
     xASSERT_FMT_L(246, theAsset->textureId, "The compass object \"%s\" doesn't have a texture specified", xSceneID2Name(xglobals->sceneCur, theAsset->id));
-    objectTexture = (RwTexture*)xSTFindAsset(theAsset->textureId, NULL);
+    objectTexture = (RwTexture*)xSTFindAsset(theAsset->textureId);
     xASSERT_FMT_L(248, objectTexture, "The compass object \"%s\" can't find its texture (ID=0x%08x)", xSceneID2Name(xglobals->sceneCur, theAsset->id), theAsset->textureId);
 
     location = theAsset->location;

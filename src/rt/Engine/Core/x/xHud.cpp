@@ -574,7 +574,7 @@ void widget::add_tweaks()
 {
     char name[128];
     sprintf(name, "HUD|%s|%s", category(), xSTAssetName((void*)a));
-    static tweak_callback cb_explode = tweak_callback::create_expand(on_expand, NULL);
+    static tweak_callback cb_explode = tweak_callback::create_expand(on_expand);
     xTWEAK_BRANCH(name, &cb_explode, this, 2);
 }
 
@@ -613,7 +613,7 @@ xModelInstance* load_model(U32 id)
         return NULL;
 
     xModelInstance* loaded_model = NULL;
-    loaded_model = xModelInstanceAlloc(imodel, NULL, 0, 0, NULL);
+    loaded_model = xModelInstanceAlloc(imodel, NULL, 0);
     xModelInstanceSetID_L(850, loaded_model, modelID);
     return loaded_model;
 }
@@ -633,7 +633,7 @@ void render_one_model(xModelInstance& m, F32 alpha, const basic_rect<F32>& r, co
     xModelRender2D(m, r, from, to);
 
     if (m.LightKit) {
-        xLightKit_Enable(NULL, xglobals->currWorld, NULL, 0.0f);
+        xLightKit_Enable(NULL, xglobals->currWorld);
     }
 
     xModelSetMaterialAlpha(&m, 255);

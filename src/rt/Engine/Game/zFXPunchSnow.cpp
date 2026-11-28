@@ -15,7 +15,7 @@
 // UNUSED: needed to match (code from RotU GC)
 void zFX::punch_snow::scene_setup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_snowflakes, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_snowflakes);
 
     xParticleBatchSystem batch_system;
     batch_system.context = NULL;

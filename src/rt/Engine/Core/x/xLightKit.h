@@ -42,7 +42,7 @@ void xLightKit_GetBlendInfo(xLightKitBlendInfo& lkitInfo, xModelInstance* model)
 S32 xLightKit_Compare(xLightKitBlendInfo& lkitInfo1, xLightKitBlendInfo& lkitInfo2);
 S32 xLightKit_Compare(xLightKitBlendInfo& lkitInfo, xModelInstance* model); // UNUSED
 void xLightKit_Enable(const xModelInstance& model, RpWorld* world);
-void xLightKit_Enable(xLightKit* lkit, RpWorld* world, xLightKit* lkit_blend, RwReal blendPercentage);
+void xLightKit_Enable(xLightKit* lkit, RpWorld* world, xLightKit* lkit_blend = NULL, RwReal blendPercentage = 0.0f);
 xLightKitBlendInfo* xLightKit_GetCurrent(RpWorld*);
 void xLightKit_Destroy(xLightKit* lkit);
 

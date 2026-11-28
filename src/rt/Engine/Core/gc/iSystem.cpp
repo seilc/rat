@@ -415,7 +415,7 @@ static U32 iRenderWareInit2()
 #endif
     RwTextureSetMipmapping(TRUE);
     RwTextureSetAutoMipmapping(TRUE);
-    RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES, 0);
+    RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES);
     RwRGBA bg = { 0, 0, 0, 0 };
     RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);
     RwCameraShowRaster(cam, NULL, 1);

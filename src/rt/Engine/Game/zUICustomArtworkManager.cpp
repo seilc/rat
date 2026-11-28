@@ -170,11 +170,11 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             AddArtworkIndex(textBuffer, selectedArtwork);
             activeItem = i;
 
-            control->SetTexture(xStrHash(buffer), false);
+            control->SetTexture(xStrHash(buffer));
             if (bigControl)
-                bigControl->SetTexture(xStrHash(buffer), false);
+                bigControl->SetTexture(xStrHash(buffer));
             if (bigTextControl) {
-                nextDescription = xTextFindString(textBuffer, NULL);
+                nextDescription = xTextFindString(textBuffer);
                 if (!nextDescription)
                     nextDescription = "";
                 lastDescriptionValid = nextDescription[0] != '\0';
@@ -184,7 +184,7 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
 
         UpdateImages();
 
-        items[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select, NULL, NULL, 0);
+        items[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select);
         items[activeItem]->Signal(eEventUIFocusOn_Select);
         break;
 
@@ -201,7 +201,7 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             displayIndex--;
             UpdateImages();
 
-            items[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select, NULL, NULL, 0);
+            items[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select);
             items[activeItem]->Signal(eEventUIFocusOn_Select);
 
             items[activeItem]->Signal(eEventSuccess);
@@ -222,7 +222,7 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             displayIndex++;
             UpdateImages();
 
-            items[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select, NULL, NULL, 0);
+            items[activeItem]->HandleEvent(ui, eEventUIFocusOn_Select);
             items[activeItem]->Signal(eEventUIFocusOn_Select);
 
             items[activeItem]->Signal(eEventSuccess);
@@ -278,7 +278,7 @@ void zUICustomArtworkManager::UpdateImages()
         strcpy(buffer, "UI BONUS THUMB ");
         AddArtworkIndex(buffer, realItem);
 
-        items[i]->SetTexture(xStrHash(buffer), false);
+        items[i]->SetTexture(xStrHash(buffer));
     }
 
     ui->Signal(displayIndex > 0 ? eEventUISignalLess : eEventUISignalNoLess);

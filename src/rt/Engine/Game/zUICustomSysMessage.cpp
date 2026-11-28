@@ -125,7 +125,7 @@ bool zUICustomSysMessageManager::HandleEvent(xBase* from, U32 toEvent, const F32
         enablePrevScreenHandler = true;
         fromUI->focus = false;
         if (toParamWidgetID) {
-            itemMsg->SetText(xTextFindString(toParamWidgetID, NULL));
+            itemMsg->SetText(xTextFindString(toParamWidgetID));
         }
 
         xPadClear();
@@ -133,7 +133,7 @@ bool zUICustomSysMessageManager::HandleEvent(xBase* from, U32 toEvent, const F32
     case eEventPadPressX:
         if (itemOk->focus || itemYes->focus || (itemOkExtra && itemOkExtra->focus) ||
             (itemYesExtra && itemYesExtra->focus)) {
-            fromUI->HandleEvent(ui, eEventUISysMessageActionConfirmed, NULL, NULL, 0);
+            fromUI->HandleEvent(ui, eEventUISysMessageActionConfirmed);
             if (cb_function) {
                 cb_function(from, toCBto, toCBEvent, toCBParams, toCBParamWidget, toCBParamWidgetID);
             }
@@ -141,7 +141,7 @@ bool zUICustomSysMessageManager::HandleEvent(xBase* from, U32 toEvent, const F32
 
         if (!(itemOk->focus || itemYes->focus || (itemOkExtra && itemOkExtra->focus) ||
               (itemYesExtra && itemYesExtra->focus))) {
-            fromUI->HandleEvent(ui, eEventUISysMessageActionDeclined, NULL, NULL, 0);
+            fromUI->HandleEvent(ui, eEventUISysMessageActionDeclined);
         }
     case eEventSceneEnd:
         if (!gSysMessageManager_active) {
@@ -158,8 +158,8 @@ bool zUICustomSysMessageManager::HandleEvent(xBase* from, U32 toEvent, const F32
     case eEventUIMotionFinishedOut:
         invisibleUICount = 0;
 
-        itemYes->SetText(xTextFindString(xStrHash("UI TXT YES"), NULL));
-        itemNo->SetText(xTextFindString(xStrHash("UI TXT NO"), NULL));
+        itemYes->SetText(xTextFindString(xStrHash("UI TXT YES")));
+        itemNo->SetText(xTextFindString(xStrHash("UI TXT NO")));
 
         for (S32 i = 0; i < MAX_INVISIBLE_UI; i++) {
             if (invisibleUI[i]) {
@@ -177,7 +177,7 @@ bool zUICustomSysMessageManager::HandleEvent(xBase* from, U32 toEvent, const F32
         }
 
         if (toEvent == eEventPadPressTriangle) {
-            fromUI->HandleEvent(ui, eEventUISysMessageActionCanceled, NULL, NULL, 0);
+            fromUI->HandleEvent(ui, eEventUISysMessageActionCanceled);
         }
 
         if (fromUI->IsRestoreFocus()) {

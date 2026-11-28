@@ -23,7 +23,7 @@ struct rgba_node
 
 void zCompLogicStirringPlayer::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "STIRRINGPLAYER_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "STIRRINGPLAYER_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }
@@ -69,7 +69,7 @@ void zCompLogicStirringPlayer::Update(xScene*, F32 dt)
 
     if (!init) {
         if (compNPCEntity)
-            compNPCEntity->SetAnimState("STIRRINGPLAYER_L_MOVE01", 0.3f, NULL);
+            compNPCEntity->SetAnimState("STIRRINGPLAYER_L_MOVE01");
 
         whichPot = targetPot = 1;
         for (S32 i = 0; i < 4; i++) {

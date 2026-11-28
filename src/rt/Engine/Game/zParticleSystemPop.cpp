@@ -170,7 +170,7 @@ void zParticleGeneratorPop::update(F32 dt)
         }
 
         const zParticleSystemPop::asset_data& a = *(zParticleSystemPop::asset_data*)(asset + 1);
-        emitted += xParticleBatchRequest(batch_id, asset->rate * dt, 0);
+        emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
         S32 emit = emitted;
 
 #if DEBUG || RELEASE
@@ -238,7 +238,7 @@ void zParticleGeneratorPop::create(zParticleSystemPop& system, zParticleAsset& a
 
     xParticleBatchSystem batch;
     batch.pool_type = PGT_POS_COLOR_SIZE_ROT_UV2;
-    batch.rs.texture = !asset.texture ? NULL : (RwTexture*)xSTFindAsset(asset.texture, NULL);
+    batch.rs.texture = !asset.texture ? NULL : (RwTexture*)xSTFindAsset(asset.texture);
     batch.rs.src_blend = rwBLENDSRCALPHA;
     batch.rs.dst_blend = rwBLENDINVSRCALPHA;
     batch.rs.flags = ptank_pool::FLAG_ORDERED;
@@ -292,7 +292,7 @@ void freeLocator(zParticleLocator* locator)
 
 void zParticleGeneratorPop::activate(xEnt* ent)
 {
-    zParticleGenerator::activate(NULL);
+    zParticleGenerator::activate();
     if (ent) {
         activateEnt(ent);
     }
@@ -327,7 +327,7 @@ void zParticleGeneratorPop::deactivate(xEnt* ent)
             locators[i] = NULL;
         }
         numLocators = 1;
-        zParticleGenerator::deactivate(NULL);
+        zParticleGenerator::deactivate();
     }
 }
 

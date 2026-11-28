@@ -25,7 +25,7 @@ static void AddAnimCustom(zAnimListAsset* a)
             U32 size;
             void* buf = xSTFindAsset(a->ids[i], &size);
             if (buf) {
-                xAnimFile* afile = xAnimFileNew(buf, "", 0, NULL);
+                xAnimFile* afile = xAnimFileNew(buf, "");
                 afile->ID = a->ids[i];
                 zAnimCustomAdd(a->stateHashes[i], afile, a->hasPhysics[i]);
             }
@@ -58,7 +58,7 @@ void zAnimListInit()
                 continue;
             }
 
-            xAnimTable* atbl = xAnimTableNew("", 0);
+            xAnimTable* atbl = xAnimTableNew("");
             xASSERT_L(103, atbl);
 
             aids[i] = ainfo.aid;
@@ -68,10 +68,10 @@ void zAnimListInit()
             xASSERT_FMT_L(109, zala->ids[0] != 0, "Anim list 0x%08X (%s) has no animations", ainfo.aid, ainfo.assetname);
             void* buf = zala->ids[0] == 0 ? NULL : xSTFindAsset(zala->ids[0], &size);
             if (buf) {
-                xAnimFile* afile = xAnimFileNew(buf, "", 0, NULL);
+                xAnimFile* afile = xAnimFileNew(buf, "");
                 xASSERT_L(113, afile);
 
-                xAnimTableNewState(atbl, "idle", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter, NULL, NULL);
+                xAnimTableNewState(atbl, "idle", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
                 xAnimTableAddFile(atbl, afile, "idle");
 
                 anused[i]++;
@@ -82,20 +82,20 @@ void zAnimListInit()
                 if (zala->ids[j]) {
                     buf = xSTFindAsset(zala->ids[j], &size);
                     if (buf) {
-                        xAnimFile* afile = xAnimFileNew(buf, "", 0, NULL);
+                        xAnimFile* afile = xAnimFileNew(buf, "");
                         xASSERT_L(128, afile);
 
                         if (idle_exists) {
-                            xAnimTableNewState(atbl, astnames[j], AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter, NULL, NULL);
+                            xAnimTableNewState(atbl, astnames[j], AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
                             xAnimTable* table = atbl;
-                            xAnimTableNewTransition(table, astnames[j], "idle", AlwaysConditional, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
+                            xAnimTableNewTransition(table, astnames[j], "idle", AlwaysConditional, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
                         } else {
-                            xAnimTableNewState(atbl, astnames[j], AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter, NULL, NULL);
+                            xAnimTableNewState(atbl, astnames[j], AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
                         }
 
                         xAnimTableAddFile(atbl, afile, astnames[j]);
 
-                        xAnimTableNewState(atbl, astnames[j + 10], AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter, NULL, NULL);
+                        xAnimTableNewState(atbl, astnames[j + 10], AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
                         xAnimTableAddFile(atbl, afile, astnames[j + 10]);
 
                         anused[i]++;

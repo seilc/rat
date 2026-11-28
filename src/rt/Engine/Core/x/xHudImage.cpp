@@ -44,7 +44,7 @@ image_widget::image_widget(const image_asset& a)
     , m_VertexMax(0)
     , m_IndexMax(0)
 {
-    RwTexture* pTexture = (RwTexture*)xSTFindAsset(a.image, NULL);
+    RwTexture* pTexture = (RwTexture*)xSTFindAsset(a.image);
     xASSERT_FMT_L(60, pTexture != 0, "Could not load hud image: %s", xSTAssetNameOrID(a.image));
 
     m_pRaster = RwTextureGetRaster(pTexture);
@@ -121,8 +121,8 @@ void image_widget::render()
         F32 rc_x1 = (rc_x0 + rc_x2) * 0.5f;
         F32 rc_y1 = (rc_y0 + rc_y2) * 0.5f;
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)NULL);
-        xScrFxDrawBox(rc_x0, rc_y0, rc_x1, rc_y2, 192, 128, 128, 200, false);
-        xScrFxDrawBox(rc_x1, rc_y0, rc_x2, rc_y2, 144, 144, 192, 200, false);
+        xScrFxDrawBox(rc_x0, rc_y0, rc_x1, rc_y2, 192, 128, 128, 200);
+        xScrFxDrawBox(rc_x1, rc_y0, rc_x2, rc_y2, 144, 144, 192, 200);
         return;
     }
 #endif
@@ -169,20 +169,20 @@ void image_widget::render()
             eLayerMode = (LAYER_FLAGS)uNewMode;
             if (uNewMode == BLEND) {
                 xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
-                iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0xFF000000);
             }
             else if (uNewMode == ADDITIVE) {
                 xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDONE);
-                iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0xFF000000);
             }
             else if (uNewMode == SET_DEST_ALPHA) {
                 xRenderStateBlendModesSet(rwBLENDONE, rwBLENDZERO);
-                iDrawSetFBMSK(0x00FFFFFF, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0x00FFFFFF);
                 RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
             }
             else if (uNewMode == USE_DEST_ALPHA) {
                 xRenderStateBlendModesSet(rwBLENDDESTALPHA, rwBLENDONE);
-                iDrawSetFBMSK(0xFF000000, 0xFFFFFFFF, true);
+                iDrawSetFBMSK(0xFF000000);
             }
         }
 

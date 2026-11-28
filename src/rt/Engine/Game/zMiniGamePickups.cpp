@@ -31,9 +31,9 @@ void zMiniGamePickupController::SetAvailablePickup(S32 idx)
     }
 
     U32 modelID = type[idx].modelID;
-    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID, NULL);
+    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID);
     if (imodel) {
-        available.modelInstance = xModelInstanceAlloc(imodel, NULL, 0, 0, NULL);
+        available.modelInstance = xModelInstanceAlloc(imodel, NULL, 0);
         xModelInstanceSetIDSafe_L(42, available.modelInstance, modelID);
         xModelSetLightKit(available.modelInstance, zEnvGetGlobalObjectLightKit(), 0.0f);
     }
@@ -129,7 +129,7 @@ bool zMiniGamePickupController::Test(xVec3* pos, F32 radius, S32* availableIdx)
                 xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(testType->soundID);
                 xASSERT_L(177, soundGroupHandle);
                 if (soundGroupHandle) {
-                    xSndMgrPlay(soundGroupHandle, 0, pos, NULL, NULL, NULL, NULL);
+                    xSndMgrPlay(soundGroupHandle, 0, pos);
                 }
             }
 

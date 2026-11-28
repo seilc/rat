@@ -35,7 +35,7 @@ void zEditorLinkRefresh()
 
         char asset_filename[256];
         sprintf(asset_filename, "%d.ASS", asset_id);
-        iFileLoad(asset_filename, ingame_asset, &asset_size, 0);
+        iFileLoad(asset_filename, ingame_asset, &asset_size);
     } else {
         iFileClose(&file);
     }

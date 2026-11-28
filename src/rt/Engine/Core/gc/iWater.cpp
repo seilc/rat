@@ -301,7 +301,7 @@ static void iWaterObjectSetup(xEnt* ent)
     RpAtomic* atomic = ent->model->Data;
     RpGeometry* geom = RpAtomicGetGeometry(atomic);
 
-    RwTexture* newtex = (RwTexture*)xSTFindAsset(waterTexID, NULL);
+    RwTexture* newtex = (RwTexture*)xSTFindAsset(waterTexID);
     if (newtex) {
         for (S32 i = 0; i < geom->matList.numMaterials; i++) {
             RpMaterial* material = geom->matList.materials[i];
@@ -520,11 +520,11 @@ static S32 iWaterUpdateEMBM(F32, S32 check)
 #endif
 
         if (override_bump) {
-            bump = (RwTexture*)xSTFindAsset(override_bump, NULL);
+            bump = (RwTexture*)xSTFindAsset(override_bump);
         }
 
         if (override_env) {
-            env = (RwTexture*)xSTFindAsset(override_env, NULL);
+            env = (RwTexture*)xSTFindAsset(override_env);
         }
 
         if (!saveBump) {
@@ -715,7 +715,7 @@ void iWaterReset()
         return;
     }
 
-    waterLightKit = (xLightKit*)xSTFindAsset(HASH_gc_water_lightkit, NULL);
+    waterLightKit = (xLightKit*)xSTFindAsset(HASH_gc_water_lightkit);
     if (!waterLightKit)
         return;
 

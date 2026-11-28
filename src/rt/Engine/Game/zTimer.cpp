@@ -8,7 +8,7 @@ static xBase* zTimeDebugModeIteratorCB(xBase* b, zScene* s, void*);
 
 void zTimerDebugModeCB()
 {
-    zSceneForAllBase(zTimeDebugModeIteratorCB, eBaseTypeTimer, NULL);
+    zSceneForAllBase(zTimeDebugModeIteratorCB, eBaseTypeTimer);
 }
 
 static xBase* zTimeDebugModeIteratorCB(xBase* b, zScene* s, void*)

@@ -869,7 +869,7 @@ static void ShadowRenderCachePolys(ProjectionParam* param, xShadowPoly* poly, S3
         if ((vShad[0].z < 0.0f && vShad[1].z < 0.0f && vShad[2].z < 0.0f) || (vShad[0].x < 0.0f && vShad[1].x < 0.0f && vShad[2].x < 0.0f) || (vShad[0].x > 1.0f && vShad[1].x > 1.0f && vShad[2].x > 1.0f) || (vShad[0].y < 0.0f && vShad[1].y < 0.0f && vShad[2].y < 0.0f) || (vShad[0].y > 1.0f && vShad[1].y > 1.0f && vShad[2].y > 1.0f)) {
 #if DEBUG || RELEASE
             if (shadow_tri_reject) {
-                xDrawSetColor(255, 255, 255, 255);
+                xDrawSetColor(255, 255, 255);
                 RenderShadowPolyOutline(poly);
             }
 #endif
@@ -878,7 +878,7 @@ static void ShadowRenderCachePolys(ProjectionParam* param, xShadowPoly* poly, S3
 
 #if DEBUG || RELEASE
         if (shadow_tri_accept) {
-            xDrawSetColor(255, 0, 255, 255);
+            xDrawSetColor(255, 0, 255);
             RenderShadowPolyOutline(poly);
         }
 #endif
@@ -1024,7 +1024,7 @@ void GCRestoreFrameBuffer()
 
 #if DEBUG || RELEASE
     if (xDebugModeGet() == 7) {
-        xDrawSetColor(255, 255, 255, 255);
+        xDrawSetColor(255, 255, 255);
         xDrawLine2D(size, 2.0f + size, size, 18.0f + size);
         xDrawLine2D(2.0f + size, size, 18.0f + size, size);
     }
@@ -1806,7 +1806,7 @@ void xShadowModelFileRender(RpAtomic* model, RwMatrix* animMat)
     RwMatrix oldMatrix;
     oldMatrix = *animMat;
 
-    xSphere* center = iModelWorldBoundSphere(model, animMat, NULL);
+    xSphere* center = iModelWorldBoundSphere(model, animMat);
 
     RwV3d scl;
     scl.x = 0.5f / center->r;
@@ -1890,7 +1890,7 @@ static void xShadowModelRender(xModelInstance* minst)
                 iModelSetWorldBoundFromBox(minst->Data, &minst->animBound);
                 RwMatrixScale(minst->Mat, &scl, rwCOMBINEPOSTCONCAT);
             } else {
-                xSphere* center = iModelWorldBoundSphere(minst->Data, minst->Mat, NULL);
+                xSphere* center = iModelWorldBoundSphere(minst->Data, minst->Mat);
 
                 scl.x = 0.5f / center->r;
                 scl.y = 0.5f / center->r;
@@ -1976,7 +1976,7 @@ void xShadowManager_PreRender()
                 ent->entShadow->vec.x = 0.0f;
                 ent->entShadow->vec.y = -1.0f;
                 ent->entShadow->vec.z = 0.0f;
-                xShadowSetLight(&ent->entShadow->pos, &ent->entShadow->vec, 1.0f);
+                xShadowSetLight(&ent->entShadow->pos, &ent->entShadow->vec);
 
                 zEntGetShadowParams(ent, &center, &radius, &shadow_strength, xEntShadow::RADIUS_RASTER);
 
@@ -1989,7 +1989,7 @@ void xShadowManager_PreRender()
                     ent->model->Next = NULL;
                 }
 
-                xLightKit_Enable(NULL, xglobals->currWorld, NULL, 0.0f);
+                xLightKit_Enable(NULL, xglobals->currWorld);
 
                 xShadowCameraUpdatePreRendered(ent->model, (void (*)(void*))xShadowModelRender, &center, &radius, sMgrList[i].preRenderedSlot, 0);
 
@@ -2135,7 +2135,7 @@ void xShadowManager_Render()
                 ent->entShadow->vec.x = 0.0f;
                 ent->entShadow->vec.y = -1.0f;
                 ent->entShadow->vec.z = 0.0f;
-                xShadowSetLight(&ent->entShadow->pos, &ent->entShadow->vec, 1.0f);
+                xShadowSetLight(&ent->entShadow->pos, &ent->entShadow->vec);
 
                 zEntGetShadowParams(ent, &center, &radius, &shadow_strength, xEntShadow::RADIUS_RASTER);
 
@@ -2149,7 +2149,7 @@ void xShadowManager_Render()
                         ent->model->Next = NULL;
                     }
 
-                    xLightKit_Enable(NULL, xglobals->currWorld, NULL, 0.0f);
+                    xLightKit_Enable(NULL, xglobals->currWorld);
 
                     xShadowCameraUpdate(ent->model, (void (*)(void*))xShadowModelRender, &center, &radius, 0);
 
@@ -2217,7 +2217,7 @@ void xShadowManager_Render()
                     rad = 0.167f * (upper->x + upper->y + upper->z - lower->x - lower->y - lower->z);
                 }
 
-                xShadowSimple_Add(ent->simpShadow, ent, rad, 1.0f);
+                xShadowSimple_Add(ent->simpShadow, ent, rad);
             }
         }
     }

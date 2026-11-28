@@ -65,7 +65,7 @@ void zCamSplineCommonMix::DM_Draw()
             playersDistanceApart = v.length();
         }
 
-        const zCameraCurve::BeadInfo& curBeadInfo = mCurveFollower.InterpBeadInfo(false);
+        const zCameraCurve::BeadInfo& curBeadInfo = mCurveFollower.InterpBeadInfo();
 
         xprintf("Bead Index:%.3f  Player U:%.4f\n", curBeadInfo.mBeadIndex + curBeadInfo.mBeadIndexFrac, curBeadInfo.mCurveU[eCamCurve_Player]);
         xprintf("Players Distance:%.2f\n", playersDistanceApart);

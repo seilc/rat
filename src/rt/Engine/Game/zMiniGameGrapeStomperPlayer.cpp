@@ -218,7 +218,7 @@ void zMiniGameGrapeStomperPlayer::Init(xEntAsset* asset)
             return;
         }
 
-        models[i] = xModelInstanceAlloc(file, NULL, 0, 0, NULL);
+        models[i] = xModelInstanceAlloc(file, NULL, 0);
         xModelInstanceSetIDSafe_L(286, models[i], modelIDs[i]);
         models[i]->Scale.assign(2.0f);
     }
@@ -266,7 +266,7 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
     }
 
     if (curStomp == 1) {
-        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "StompL01"), 0.0f);
+        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "StompL01"));
         xVec3 vel = { 0.0f, 0.0f, 0.0f };
         // BUG: 0..3 inclusive, reads past the 3 splashes
         S32 randomIndex = xrand_RandomRange(0, 3);
@@ -274,7 +274,7 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
             leftSplash[randomIndex]->initCB(leftSplash[randomIndex], model, NULL, &vel, NULL);
     }
     else if (curStomp == 2) {
-        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "StompR01"), 0.0f);
+        xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "StompR01"));
         xVec3 vel = { 0.0f, 0.0f, 0.0f };
         // BUG: 0..3 inclusive, reads past the 3 splashes
         S32 randomIndex = xrand_RandomRange(0, 3);
@@ -308,8 +308,8 @@ void zMiniGameGrapeStomperPlayer::SceneSetup()
 {
     zPlayer::SceneSetup();
     for (S32 i = 0; i < 3; i++) {
-        leftSplash[i] = (zShrapnelAsset*)xSTFindAsset(LEFT_STOMP_SPLASH_IDS[index][i], NULL);
-        rightSplash[i] = (zShrapnelAsset*)xSTFindAsset(RIGHT_STOMP_SPLASH_IDS[index][i], NULL);
+        leftSplash[i] = (zShrapnelAsset*)xSTFindAsset(LEFT_STOMP_SPLASH_IDS[index][i]);
+        rightSplash[i] = (zShrapnelAsset*)xSTFindAsset(RIGHT_STOMP_SPLASH_IDS[index][i]);
     }
     Reset();
 }
@@ -321,7 +321,7 @@ void zMiniGameGrapeStomperPlayer::Reset()
     prevStomp = 0;
     frameCount = 0;
     whichModel = 0;
-    xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "Idle01"), 0.0f);
+    xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "Idle01"));
 }
 
 void zMiniGameGrapeStomperPlayer::Exit()
@@ -331,12 +331,12 @@ void zMiniGameGrapeStomperPlayer::Exit()
 
 void zMiniGameGrapeStomperPlayer::AddStates(xAnimTable* table)
 {
-    xAnimTableNewState(table, "Idle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "Win01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "Lose01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "StompL01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "StompR01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "Idle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "Win01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "Lose01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "StompL01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "StompR01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
-    xAnimTableNewTransition(table, "StompL01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "StompR01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
+    xAnimTableNewTransition(table, "StompL01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
+    xAnimTableNewTransition(table, "StompR01", "Idle01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
 }

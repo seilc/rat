@@ -150,7 +150,7 @@ void zRightArmIdle::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("RIGHTARM_R_IDLE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("RIGHTARM_R_IDLE01");
     }
 }
 
@@ -176,7 +176,7 @@ void zRightArmLR::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("RIGHTARM_R_LR01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("RIGHTARM_R_LR01");
     }
 }
 
@@ -202,7 +202,7 @@ void zRightArmUR::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("RIGHTARM_R_UR01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("RIGHTARM_R_UR01");
     }
 }
 
@@ -271,10 +271,10 @@ void zCompLogicRightArm::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicRightArm::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, LRTriggered, 0.0f);
-    AddSwitchTest(0, 2, URTriggered, 0.0f);
-    AddSwitchTest(1, 2, URTriggered, 0.0f);
-    AddSwitchTest(2, 1, LRTriggered, 0.0f);
+    AddSwitchTest(0, 1, LRTriggered);
+    AddSwitchTest(0, 2, URTriggered);
+    AddSwitchTest(1, 2, URTriggered);
+    AddSwitchTest(2, 1, LRTriggered);
     AddSwitchTest(1, 0, IsAnimationStopped, 0.1f);
     AddSwitchTest(2, 0, IsAnimationStopped, 0.1f);
 }

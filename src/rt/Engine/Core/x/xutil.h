@@ -10,7 +10,7 @@
 
 S32 xUtilStartup();
 S32 xUtilShutdown();
-char* xUtil_idtag2string(U32 srctag, S32 bufidx);
+char* xUtil_idtag2string(U32 srctag, S32 bufidx = 0);
 #if DEBUG
 void xUtil_niceBufDump(char* membuf, S32 bytcnt, S32 ashex, S32 rptoff);
 #else
@@ -42,7 +42,7 @@ void quicksort_int(void* base, size_t num, size_t width, size_t key_offset);
 void quicksort_uint(void* base, size_t num, size_t width, size_t key_offset);
 void quicksort_float(void* base, size_t num, size_t width, size_t key_offset);
 void quicksort_str(void* base, size_t num, size_t width, size_t key_offset); // UNUSED
-void quicksort_istr(void* base, size_t num, size_t width, size_t key_offset);
+void quicksort_istr(void* base, size_t num, size_t width, size_t key_offset = 0);
 void isort_int(void* base, size_t num, size_t width, size_t key_offset); // UNUSED
 void isort_float(void* base, size_t num, size_t width, size_t key_offset);
 void isort_str(void* base, size_t num, size_t width, size_t key_offset); // UNUSED

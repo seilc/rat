@@ -163,7 +163,7 @@ void zAnimCustomPlay(U32 id, xModelInstance* model, U32 outStateID, bool loopAni
             state.BeforeAnimMatrices = NULL;
 
             if (outStateID) {
-                xAnimTransition* tran = xAnimTempTransitionAlloc(NULL);
+                xAnimTransition* tran = xAnimTempTransitionAlloc();
                 tran->Dest = xAnimTableGetStateID(model->Anim->Table, outStateID);
                 xASSERT_L(207, tran->Dest);
 
@@ -189,7 +189,7 @@ void zAnimCustomPlay(U32 id, xModelInstance* model, U32 outStateID, bool loopAni
                 state.Default = &sDummyList;
             }
 
-            xAnimTransition* transition = xAnimTempTransitionAlloc(NULL);
+            xAnimTransition* transition = xAnimTempTransitionAlloc();
             transition->BlendRecip = inBlend == 0.0f ? 0.0f : 1.0f / inBlend;
             transition->Dest = &state;
             xAnimPlayStartTransition(model->Anim, transition);

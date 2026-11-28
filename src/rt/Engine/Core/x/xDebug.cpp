@@ -1667,7 +1667,7 @@ void xDebugReportLoadStats(char* msg, U32 flags)
 void xDebugTimestampScreen()
 {
 #if DEBUG || RELEASE
-    RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES, FALSE);
+    RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES);
     RwRGBA bg = { 0, 0, 0, 0 };
 
     xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(21.0f), NSCREENY(22.0f), 0.0f, g_WHITE), screen_bounds, 0);
@@ -1677,7 +1677,7 @@ void xDebugTimestampScreen()
     tb.bounds.contract(0.01f);
 
     tb.set_text(timestamp);
-    tb.bounds.h = tb.yextent(true);
+    tb.bounds.h = tb.yextent();
     tb.bounds.y = 0.5f - 0.5f * tb.bounds.h;
     tb.font.clip = tb.bounds;
     tb.font.clip.expand(0.01f);
@@ -1721,7 +1721,7 @@ OldRenderState sOldRenderState;
 
 void xDebugAssertStartup()
 {
-    g_visass_cam = iCameraCreate(FB_XRES, FB_YRES, FALSE);
+    g_visass_cam = iCameraCreate(FB_XRES, FB_YRES);
 }
 
 void xDebugAssertShutdown()
@@ -1777,7 +1777,7 @@ void xDebugAssertScreen(const char* str1, const char* str2, const char* pretty_s
     tb.bounds.assign(0.0f, 0.4125f, 1.0f, 0.25f);
     tb.bounds.contract(0.025f);
     tb.set_text(str);
-    tb.bounds.h = tb.yextent(true);
+    tb.bounds.h = tb.yextent();
     tb.bounds.y = 0.5f - 0.5f * tb.bounds.h;
     tb.font.clip = tb.bounds;
     tb.font.clip.expand(0.025f);

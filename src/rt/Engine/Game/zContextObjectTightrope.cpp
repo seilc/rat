@@ -86,7 +86,7 @@ zContextObjectTightrope::zContextObjectTightrope(zContextObjectTightropeAsset* t
 {
     asset = theAsset;
     xBaseInit(this, asset);
-    curve = (const xNurbs*)xSTFindAsset(asset->curveID, NULL);
+    curve = (const xNurbs*)xSTFindAsset(asset->curveID);
     xASSERT_FMT_L(111, curve, "Tightrope object %s cannot find its curve %s (0x%08x)", xSceneID2Name(xglobals->sceneCur, id), xSceneID2Name(xglobals->sceneCur, asset->curveID), asset->curveID);
 
 #if DEBUG || RELEASE
@@ -146,7 +146,7 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
     F32 curvePosU;
     xVec3 curvePos = curve->project_point(pos, &curvePosU, NULL, HUGE);
     xDrawSetColor(g_RED);
-    xDrawSphere(&curvePos, 0.3f, 0xC0006);
+    xDrawSphere(&curvePos, 0.3f);
     if (pos.y < curvePos.y) {
         return false;
     }
@@ -176,7 +176,7 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
 
     for (U32 i = 0; i < LOOK_AHEAD_POINTS; i++) {
         xVec3 predictPos;
-        player->Predict(&predictPos, checkTime, 1.0f, true, true);
+        player->Predict(&predictPos, checkTime, 1.0f, true);
 
         curvePos = curve->project_point(predictPos, &curvePosU, NULL, HUGE);
 
@@ -211,7 +211,7 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
 
             xDrawSetColor(colors[i % ARRAY_LENGTH(colors)]);
             xDrawMarker(&curvePos, 0.5f, 1);
-            xDrawSphere(&predictPos, 0.5f, 0xC0006);
+            xDrawSphere(&predictPos, 0.5f);
         }
 #endif
     }

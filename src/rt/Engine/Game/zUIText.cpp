@@ -103,7 +103,7 @@ void zUIText::DoRender() const
         return;
 
     if (!text) {
-        text = xTextFindString(GetAsset()->textID, NULL);
+        text = xTextFindString(GetAsset()->textID);
         if (!text)
             text = "";
     }
@@ -171,7 +171,7 @@ void zUIText::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase*
 {
     switch (toEvent) {
     case eEventSetText:
-        text = xTextFindString(toParamWidgetID, NULL);
+        text = xTextFindString(toParamWidgetID);
         if (!text)
             text = "";
         break;

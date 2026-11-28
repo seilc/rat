@@ -63,7 +63,7 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
         return;
     }
 
-    shortModel = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+    shortModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(67, shortModel, SHOT_MODEL_ID);
 
     data = xModelFindAtomic(SHOT_LONG_MODEL_ID, NULL);
@@ -72,7 +72,7 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
         return;
     }
 
-    longModel = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+    longModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(75, longModel, SHOT_LONG_MODEL_ID);
 
     active = false;
@@ -439,6 +439,6 @@ void zMiniGamePufferoidsPlayer::Exit()
 
 void zMiniGamePufferoidsPlayer::AddStates(xAnimTable* table)
 {
-    xAnimTableNewState(table, "Idle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "Walk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "Idle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "Walk01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }

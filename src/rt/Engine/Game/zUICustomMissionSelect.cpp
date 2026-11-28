@@ -87,18 +87,18 @@ void zUICustomMissionSelect::Setup()
     soundFXPing = zSceneFindObject(xStrHash("SFX_LEFT"));
     soundFXConfirm = zSceneFindObject(xStrHash("SFX_CONFIRM"));
 
-    motionOutLeft = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, LEFT 03"), NULL);
-    motionInLeft = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, LEFT 03"), NULL);
-    motionOutRight = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, RIGHT 03"), NULL);
-    motionInRight = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, RIGHT 03"), NULL);
+    motionOutLeft = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, LEFT 03"));
+    motionInLeft = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, LEFT 03"));
+    motionOutRight = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, RIGHT 03"));
+    motionInRight = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, RIGHT 03"));
 
-    motionOutUp = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, DOWN 03"), NULL);
-    motionInUp = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, DOWN 03"), NULL);
-    motionOutDown = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, UP 03"), NULL);
-    motionInDown = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, UP 03"), NULL);
+    motionOutUp = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, DOWN 03"));
+    motionInUp = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, DOWN 03"));
+    motionOutDown = (xBase*)xSTFindAsset(xStrHash("UIM FADE OUT, UP 03"));
+    motionInDown = (xBase*)xSTFindAsset(xStrHash("UIM FADE IN, UP 03"));
 
-    motionInvisible = (xBase*)xSTFindAsset(xStrHash("UIM INVISIBLE"), NULL);
-    motionBlink = (xBase*)xSTFindAsset(xStrHash("UIM BLINK 02"), NULL);
+    motionInvisible = (xBase*)xSTFindAsset(xStrHash("UIM INVISIBLE"));
+    motionBlink = (xBase*)xSTFindAsset(xStrHash("UIM BLINK 02"));
 }
 
 void zUICustomMissionSelect::Reset()
@@ -113,7 +113,7 @@ void zUICustomMissionSelect::PreUpdate(F32 dt)
     return;
 
     for (S32 i = numStoryScenes + numArenaScenes / 3; i < MAX_BUBBLES; i++)
-        bubbles[i]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+        bubbles[i]->HandleEvent(NULL, eEventInvisible);
 
     for (S32 j = 0; j < 3; j++)
         bubblesExtraGlow[j]->visible = false;
@@ -122,39 +122,39 @@ void zUICustomMissionSelect::PreUpdate(F32 dt)
         for (S32 j = 0; j < 3; j++)
             bubblesExtra[j]->visible = false;
 
-        arrows[0]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
-        arrows[1]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+        arrows[0]->HandleEvent(NULL, eEventInvisible);
+        arrows[1]->HandleEvent(NULL, eEventInvisible);
     } else if (selectedStage >= numStoryScenes + 1) {
         if (ui->focus)
             for (S32 j = 0; j < 3; j++)
                 bubblesExtra[j]->visible = true;
 
-        arrows[0]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
-        arrows[1]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
+        arrows[0]->HandleEvent(NULL, eEventVisible);
+        arrows[1]->HandleEvent(NULL, eEventVisible);
 
         if (selectedMission % 3 == 0)
-            arrows[0]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+            arrows[0]->HandleEvent(NULL, eEventInvisible);
         else
-            arrows[0]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
+            arrows[0]->HandleEvent(NULL, eEventVisible);
 
         if (selectedMission % 3 == 2)
-            arrows[1]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+            arrows[1]->HandleEvent(NULL, eEventInvisible);
         else
-            arrows[1]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
+            arrows[1]->HandleEvent(NULL, eEventVisible);
 
         if (ui->focus)
             bubblesExtraGlow[selectedMission % 3]->visible = true;
     }
 
     if (selectedStage == 1)
-        arrows[3]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+        arrows[3]->HandleEvent(NULL, eEventInvisible);
     else
-        arrows[3]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
+        arrows[3]->HandleEvent(NULL, eEventVisible);
 
     if (selectedStage == numStoryScenes + numArenaScenes / 3)
-        arrows[2]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+        arrows[2]->HandleEvent(NULL, eEventInvisible);
     else
-        arrows[2]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
+        arrows[2]->HandleEvent(NULL, eEventVisible);
 
     FormatLevelGoals(descBuff);
     levelGoals->SetText(descBuff);
@@ -285,7 +285,7 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
         }
 
         selectedMission = 0;
-        blinkyLights[selectedStage - 1]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+        blinkyLights[selectedStage - 1]->HandleEvent(NULL, eEventInvisible);
         zEntEvent(soundFXPing, eEventPlay);
 
         F32 params[4] = { 0.0f, 1.0f, 0.0f, 0.0f };
@@ -302,7 +302,7 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
         bool allUnlocked = false;
         SetLevelBubblesExtraState(selectedStage, allComplete, allUnlocked, selectedStage >= numStoryScenes + 1);
 
-        blinkyLights[selectedStage - 1]->HandleEvent(NULL, eEventVisible, NULL, NULL, 0);
+        blinkyLights[selectedStage - 1]->HandleEvent(NULL, eEventVisible);
 
         inactiveDesc->SetText(zUIIncrediblesGetScene(count)->levelDescription);
         inactiveName->SetText(zUIIncrediblesGetScene(count)->levelName);
@@ -330,14 +330,14 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
         break;
     case eEventInvisible:
         for (U16 i = 0; i < MAX_BUBBLES; i++)
-            blinkyLights[i]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+            blinkyLights[i]->HandleEvent(NULL, eEventInvisible);
         break;
     case eEventPadPressX:
         if (zUIIncrediblesSceneIsUnlocked(counter->count)) {
             zEntEvent(soundFXConfirm, eEventPlay);
             F32 toParams[4] = { counter->count };
             if (globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
-                ZDSP_elcb_event(from, from, eEventWarpGo, toParams, NULL, 0);
+                ZDSP_elcb_event(from, from, eEventWarpGo, toParams);
             } else {
                 U32 missionTextHash = 0;
                 if (globals.demoType != zDT_NONE)
@@ -349,7 +349,7 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
                 pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                     ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0,
-                    xTextFindString(missionTextHash, NULL));
+                    xTextFindString(missionTextHash));
                 ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
             }
         } else
@@ -386,8 +386,8 @@ void zUICustomMissionSelect::FormatLevelGoals(char* buffer)
     buffer[0] = '\0';
     S32 count = counter->count;
     Scene* sceneCur = zUIIncrediblesGetScene(count);
-    const char* checkBox = xTextFindString(xStrHash("UI CHECKBOX ICON"), NULL);
-    const char* uncheckBox = xTextFindString(xStrHash("UI UNCHECKBOX ICON"), NULL);
+    const char* checkBox = xTextFindString(xStrHash("UI CHECKBOX ICON"));
+    const char* uncheckBox = xTextFindString(xStrHash("UI UNCHECKBOX ICON"));
     sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s", sceneCur->flags & 0x4 ? checkBox : uncheckBox,
             sceneCur->flags & 0x8 ? checkBox : uncheckBox, sceneCur->flags & 0x10 ? checkBox : uncheckBox,
             sceneCur->flags & 0x20 ? checkBox : uncheckBox);

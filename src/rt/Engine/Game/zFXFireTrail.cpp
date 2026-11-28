@@ -40,7 +40,7 @@ S32 fire_trail::system_id;
 
 void fire_trail::scene_setup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("ExplosionFlash_Tan_64"), NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("ExplosionFlash_Tan_64"));
 
     if (!texture) {
         return;
@@ -91,7 +91,7 @@ void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_rema
     }
 
     F32 time_passed = emit_remaining / cfg->emit_rate;
-    emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * dt, 0);
+    emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * dt);
 
     dt -= time_passed;
 

@@ -63,7 +63,7 @@ xFunctionGenerator::xFunctionGenerator(const xFunctionGeneratorAsset* asset)
     char name[128];
     sprintf(name, "Widgets|Function Generator|%s", xSceneID2Name((xScene*)xglobals->sceneCur, asset->id));
 
-    static tweak_callback cb = tweak_callback::create_expand(FunctionGeneratorExpandTweaks, NULL);
+    static tweak_callback cb = tweak_callback::create_expand(FunctionGeneratorExpandTweaks);
     xTWEAK_BRANCH(name, &cb, this, 0x2);
 #endif
 }

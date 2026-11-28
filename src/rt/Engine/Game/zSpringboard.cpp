@@ -76,21 +76,21 @@ U32 zSpringboard::CompressedCB(xAnimTransition*, xAnimSingle*)
 
 xAnimTable* zSpringboard::CreateAnimTable()
 {
-    xAnimTable* table = xAnimTableNew("Springboard", 0);
+    xAnimTable* table = xAnimTableNew("Springboard");
 
-    xAnimTableNewState(table, "SpringboardIdle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SpringboardCompress01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SpringboardCompressed01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SpringboardLaunch01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SpringboardIdle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SpringboardCompress01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SpringboardCompressed01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SpringboardLaunch01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
-    xAnimTableNewTransition(table, "SpringboardLaunch01", "SpringboardCompress01", anCompressCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "SpringboardIdle01", "SpringboardCompress01", anCompressCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "SpringboardIdle01", "SpringboardLaunch01", anLaunchCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "SpringboardCompress*", "SpringboardLaunch01", anLaunchCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "SpringboardLaunch01", "SpringboardCompress01", anCompressCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.15f);
+    xAnimTableNewTransition(table, "SpringboardIdle01", "SpringboardCompress01", anCompressCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.0f);
+    xAnimTableNewTransition(table, "SpringboardIdle01", "SpringboardLaunch01", anLaunchCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.0f);
+    xAnimTableNewTransition(table, "SpringboardCompress*", "SpringboardLaunch01", anLaunchCheck, NULL, 0, 0, 0.0f, 0.0f, 0, 0, 0.15f);
 
-    xAnimTableNewTransition(table, "SpringboardCompress01", "SpringboardCompressed01", anChargeboardCheck, anCompressedCB, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "SpringboardCompress01", "SpringboardLaunch01", NULL, anLaunchCB, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "SpringboardLaunch01", "SpringboardIdle01", NULL, anIdleCB, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
+    xAnimTableNewTransition(table, "SpringboardCompress01", "SpringboardCompressed01", anChargeboardCheck, anCompressedCB, AnimTransition_Default, 0, 0.0f, 0.0f, 1, 0, 0.0f);
+    xAnimTableNewTransition(table, "SpringboardCompress01", "SpringboardLaunch01", NULL, anLaunchCB, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
+    xAnimTableNewTransition(table, "SpringboardLaunch01", "SpringboardIdle01", NULL, anIdleCB, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
 
     return table;
 }

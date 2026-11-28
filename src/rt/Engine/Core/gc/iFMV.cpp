@@ -454,7 +454,7 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
     MovieRect.x = iHorizPad / 2;
     MovieRect.y = iVertPad / 2;
 
-    RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES, 0);
+    RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES);
     RwRGBA bg = { 0, 0, 0, 0 };
     RwCameraClear(cam, &bg, rwCAMERACLEARIMAGE | rwCAMERACLEARZ);
     RwCameraShowRaster(cam, NULL, 1);

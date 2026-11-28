@@ -143,7 +143,7 @@ struct zPlayer : zEnt
     S32 GetCameraFocus();
     xVec3 get_bone_world_position(S32 bone);
     void UpdatePlayerDrive(F32 dt);
-    void Predict(xVec3* pos, F32 timeIntoFuture, F32 leadFactor, bool useTurn, bool useY);
+    void Predict(xVec3* pos, F32 timeIntoFuture, F32 leadFactor, bool useTurn, bool useY = true);
     void CollideTrigger(xScene* sc);
     void QuickCullMergeExtraSpheres();
     void GetParameterList(const char* name, F32* value, S32 count, const F32* default_value);

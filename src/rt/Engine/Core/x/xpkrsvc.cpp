@@ -502,13 +502,13 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
         PKR_oldlaynode(laynode);
     }
 
-    XOrdDone(&pr->asstoc, FALSE);
-    XOrdDone(&pr->laytoc, FALSE);
+    XOrdDone(&pr->asstoc);
+    XOrdDone(&pr->laytoc);
 
     for (i = 0; i < PKR_MAX_TYPES+1; i++) {
         tmplist = &pr->typelist[i];
         if (tmplist->max)
-            XOrdDone(tmplist, FALSE);
+            XOrdDone(tmplist);
     }
 
     if (pr->pkg) {
@@ -559,7 +559,7 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
             xASSERT_L(902, assnode->typeref);
             if (!assnode->typeref) {
                 xOutWarn("PACKER", "PKR: Asset '%s' has unhandled type %s (default support: Retrieve asset by ID only!)\n",
-                         assnode->name, xUtil_idtag2string(assnode->asstype, 0));
+                         assnode->name, xUtil_idtag2string(assnode->asstype));
                 continue;
             }
 
@@ -604,10 +604,10 @@ static S32 PKR_parse_TOC(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
             xASSERT_L(971, pr->laycnt>0);
             if (is_ok) {
                 if (pr->asscnt > 0) {
-                    XOrdInit(&pr->asstoc, pr->asscnt, eMemMgrTag_PackerTOC, FALSE);
+                    XOrdInit(&pr->asstoc, pr->asscnt, eMemMgrTag_PackerTOC);
                     PKR_makepool_anode(pr, pr->asscnt);
                 }
-                if (pr->laycnt > 0) XOrdInit(&pr->laytoc, pr->laycnt, eMemMgrTag_PackerTOC, FALSE);
+                if (pr->laycnt > 0) XOrdInit(&pr->laytoc, pr->laycnt, eMemMgrTag_PackerTOC);
             }
             break;
         case 'DICT':
@@ -1065,7 +1065,7 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
     if (!(assnode->infoflag & PKR_INFO_READ_TRANSFORM)) {
         if (assnode->typeref && assnode->typeref->readXForm) {
             xOutWarn("PACKER", "PKR: Asset '%s', (of type %s) supports read transformations but was not flagged for transform processing during loading - is this intentional?\n",
-                     assnode->name, xUtil_idtag2string(assnode->asstype, 0));
+                     assnode->name, xUtil_idtag2string(assnode->asstype));
         } else {
             return;
         }
@@ -1086,7 +1086,7 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
 
     if (assnode->d_size == 0) {
         xOutWarn("PACKER", "PKR: Read XForm of %s (%s) has no data - processing anyway\n", assnode->name,
-                 xUtil_idtag2string(assnode->asstype, 0));
+                 xUtil_idtag2string(assnode->asstype));
         assnode->memloc = NULL;
     }
 
@@ -1546,31 +1546,31 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
         }
 
         xOutWarn("PACKER", "PKR: Dupe Game Asset 0x%08X '%s' (%s)\n\t(Orig: '%s' Dupe: '%s')\n", tmp_ass->aid, tmp_ass->name,
-                 xUtil_idtag2string(tmp_ass->asstype, 0), tmp_pr->packfile, !skippr ? "<unknown>" : skippr->packfile);
+                 xUtil_idtag2string(tmp_ass->asstype), tmp_pr->packfile, !skippr ? "<unknown>" : skippr->packfile);
 
         if (is_a_sound) {
             xASSERT_FMT_L(3138, !is_a_sound, "PKR: Dupe Game Asset 0x%08X '%s' (%s)\n(Orig: '%s' Dupe: '%s')", tmp_ass->aid,
-                          tmp_ass->name, xUtil_idtag2string(tmp_ass->asstype, 0), tmp_pr->packfile, skippr->packfile);
+                          tmp_ass->name, xUtil_idtag2string(tmp_ass->asstype), tmp_pr->packfile, skippr->packfile);
         }
 
         xVALIDATE_L(3148, ourtype!=0);
         if (ourtype != 0 && ourtype != tmp_ass->asstype) {
             xOutCrit("PACKER", "---: ---- '%s' - inconsistent types (%s/%s)\n", tmp_ass->name,
-                     xUtil_idtag2string(tmp_ass->asstype, 0), xUtil_idtag2string(ourtype, 1));
+                     xUtil_idtag2string(tmp_ass->asstype), xUtil_idtag2string(ourtype, 1));
             bonus++;
         }
 
         xVALIDATE_L(3157, oursize>=0);
         if (oursize >= 0 && oursize != tmp_ass->d_size) {
             xOutErr("PACKER", "---: ---- '%s' - inconsistent sizes (%d/%d) (%s)\n", tmp_ass->name, tmp_ass->d_size, oursize,
-                    xUtil_idtag2string(tmp_ass->asstype, 0));
+                    xUtil_idtag2string(tmp_ass->asstype));
             bonus++;
         }
 
         xVALIDATE_L(3167, chksum!=0);
         if (chksum != 0 && chksum != tmp_ass->d_chksum) {
             xOutErr("PACKER", "---: ---- '%s' - inconsistent data (0x%08X/0x%08X) (%s)\n", tmp_ass->name, tmp_ass->d_chksum,
-                    chksum, xUtil_idtag2string(tmp_ass->asstype, 0));
+                    chksum, xUtil_idtag2string(tmp_ass->asstype));
             bonus++;
         }
 
@@ -1584,8 +1584,8 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
 
         xASSERT_FMT_L(3195, (ourtype==0) || (ourtype == tmp_ass->asstype),
                       "Asset 0x%08X '%s' type '%s' in '%s' conflicts with asset 0x%08X '%s' type '%s' in '%s'\n", aid,
-                      our_fnam ? (our_fnam[0] ? our_fnam : "<unknown>") : "<unknown>", xUtil_idtag2string(ourtype, 0),
-                      skippr ? skippr->packfile : "??", tmp_ass->aid, tmp_ass->name, xUtil_idtag2string(tmp_ass->asstype, 0),
+                      our_fnam ? (our_fnam[0] ? our_fnam : "<unknown>") : "<unknown>", xUtil_idtag2string(ourtype),
+                      skippr ? skippr->packfile : "??", tmp_ass->aid, tmp_ass->name, xUtil_idtag2string(tmp_ass->asstype),
                       tmp_ass->ownpr->packfile);
 
         is_dup = TRUE;
@@ -1666,7 +1666,7 @@ static st_PACKER_LTOC_NODE* PKR_newlaynode(en_LAYER_TYPE laytyp, S32 refcnt)
     memset(laynode, 0, sizeof(st_PACKER_LTOC_NODE));
 
     laynode->laytyp = laytyp;
-    XOrdInit(&laynode->assref, (refcnt > 1) ? refcnt : 2, PKR_lookupMemtag(laytyp), FALSE);
+    XOrdInit(&laynode->assref, (refcnt > 1) ? refcnt : 2, PKR_lookupMemtag(laytyp));
 
     return laynode;
 }
@@ -1675,7 +1675,7 @@ static void PKR_oldlaynode(st_PACKER_LTOC_NODE* laynode)
 {
     xVALIDATE_L(3343, laynode);
     xVALIDATE_L(3344, !laynode->danglecnt);
-    XOrdDone(&laynode->assref, FALSE);
+    XOrdDone(&laynode->assref);
     PKR_relmem('LNOD', sizeof(st_PACKER_LTOC_NODE), laynode, 0x8000 + laynode->laytyp, FALSE);
 }
 
@@ -2055,13 +2055,13 @@ static S32 LOD_r_AHDR(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
         if (!assnode->aid) {
             xOutWarn("PACKER", "PKR: Asset '%s' (type: %s) has no Asset ID!!!\n",
                      assnode->name[0] ? assnode->name : "Unnamed?!? (Bingo! Problem++)",
-                     xUtil_idtag2string(assnode->asstype, 0));
+                     xUtil_idtag2string(assnode->asstype));
         }
 
         if (!assnode->d_size) {
             xOutWarn("PACKER", "PKR: Asset '%s' (type: %s) has data size of 0\n",
                      assnode->name[0] ? assnode->name : "Unnamed?!? (Bingo! Problem++)",
-                     xUtil_idtag2string(assnode->asstype, 0));
+                     xUtil_idtag2string(assnode->asstype));
         }
 
         if (assnode->d_size >= 500000) {
@@ -2309,7 +2309,7 @@ PKRAssetType* PKR_type2typeref(U32 type, PKRAssetType* typelist)
 
     xVALIDATE_L(4741, da_type);
     if (!da_type) {
-        xOutErr("PACKER", "PKR: Unknown asset type '%s'\n", xUtil_idtag2string(type, 0));
+        xOutErr("PACKER", "PKR: Unknown asset type '%s'\n", xUtil_idtag2string(type));
         xFAIL_MSG_L(4744, "Unknown Asset Type detected");
     }
 
@@ -2375,7 +2375,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
 
             if (idx < 0) {
                 xOutWarn("PACKER", "PKR: Unknown asset type '%s' for AID: 0x%08X (%s)\n",
-                         xUtil_idtag2string(assnode->asstype, 0), assnode->aid, assnode->name);
+                         xUtil_idtag2string(assnode->asstype), assnode->aid, assnode->name);
                 typcnt[PKR_MAX_TYPES]++;
             } else {
                 typcnt[idx]++;
@@ -2391,7 +2391,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
         DBprintf(DBML_VDBG, "PKR: Asset Type List %3d had %6d entries\n", i, typcnt[i]);
 
         tmplist = &pr->typelist[i];
-        XOrdInit(tmplist, (typcnt[i] > 1) ? typcnt[i] : 2, PKR_lookupMemtag((en_LAYER_TYPE)i), FALSE);
+        XOrdInit(tmplist, (typcnt[i] > 1) ? typcnt[i] : 2, PKR_lookupMemtag((en_LAYER_TYPE)i));
     }
 
     for (j = 0; j < pr->laytoc.cnt; j++) {
@@ -2485,7 +2485,7 @@ void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp,
     xASSERT_L(5023, id);
     xASSERT_L(5024, aid);
 
-    xASSERT_FMT_L(5026, (amount>0), "PKR: Zero byte allocation for %s\n", xUtil_idtag2string(id, 0));
+    xASSERT_FMT_L(5026, (amount>0), "PKR: Zero byte allocation for %s\n", xUtil_idtag2string(id));
     if (amount == 0) return memptr;
 
     xASSERT_L(5031, !isTemp||(isTemp&&memtru));
@@ -2513,10 +2513,10 @@ void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp,
     if (g_memalloc_runtot < 0) g_memalloc_runtot = amount;
 
     if (memptr) {
-        xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X grab at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id, 0), aid,
+        xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X grab at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id), aid,
                  memptr, amount, g_memalloc_pair);
     } else {
-        xOutWarn("PACKER", "PKR: Allocation for %s size %d failed\n", xUtil_idtag2string(id, 0), amount);
+        xOutWarn("PACKER", "PKR: Allocation for %s size %d failed\n", xUtil_idtag2string(id), amount);
     }
 
     return memptr;
@@ -2533,7 +2533,7 @@ void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp)
     g_memalloc_runfree += blksize;
     if (g_memalloc_runfree < 0) g_memalloc_runfree = blksize;
 
-    xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X free at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id, 0), aid,
+    xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X free at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id), aid,
              memptr, blksize, g_memalloc_pair);
 
     if (memptr) {
@@ -2589,7 +2589,7 @@ static void PKR_r_rpt_stats(st_PACKER_READ_DATA* pr)
     DBprintf(DBML_USER, "Package File    : %s\n", pr->packfile);
     DBprintf(DBML_USER, "Created         : %s", ctime(&pr->time_made));
     DBprintf(DBML_USER, "Modified        : %s", ctime(&pr->time_mod));
-    DBprintf(DBML_USER, "Package Version : %s\n", xUtil_idtag2string(pr->pkgver, 0));
+    DBprintf(DBML_USER, "Package Version : %s\n", xUtil_idtag2string(pr->pkgver));
     DBprintf(DBML_USER, "Sub-Version     : %d\n", pr->subver);
     DBprintf(DBML_USER, "Compatible      : %d\n", pr->compatver);
 
@@ -2618,7 +2618,7 @@ static void PKR_r_rpt_typeInfo(st_PACKER_READ_DATA* pr)
     DBprintf(DBML_USER, "------------------------\n");
     if (atype) {
         while (atype->typetag) {
-            DBprintf(DBML_USER, "\t%s::Flags%08LX\n\t{\n", xUtil_idtag2string(atype->typetag, 0), atype->tflags);
+            DBprintf(DBML_USER, "\t%s::Flags%08LX\n\t{\n", xUtil_idtag2string(atype->typetag), atype->tflags);
             DBprintf(DBML_USER, "\t\tDefault Align: %d\n", atype->typalign);
 
             DBprintf(DBML_USER, "\t\tCallbacks:\n");
@@ -2721,7 +2721,7 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
 
         if (idx < 0) {
             idx = num_types;
-            DBprintf(DBML_USER, "%s(!unknown type!)", xUtil_idtag2string(curass->asstype, 0));
+            DBprintf(DBML_USER, "%s(!unknown type!)", xUtil_idtag2string(curass->asstype));
         }
 
         cnt_tally[idx]++;
@@ -2801,7 +2801,7 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
     DBprintf(DBML_USER, "  %4s: %6s %10s %10s %10s %10s %10s\n", "----", "-----", "----------", "---------", "-------",
              "-------", "--------");
     while (atype->typetag) {
-        DBprintf(DBML_USER, "  %4s: %6d %10d %10d %10d %10d %10d\n", xUtil_idtag2string(atype->typetag, 0), cnt_tally[j],
+        DBprintf(DBML_USER, "  %4s: %6d %10d %10d %10d %10d %10d\n", xUtil_idtag2string(atype->typetag), cnt_tally[j],
                  cnt_bytes[j], cnt_padin[j], cnt_load[j], cnt_dump[j], cnt_skip[j]);
 
         atype++; j++;
@@ -2862,7 +2862,7 @@ static void PKR_r_rpt_layers(st_PACKER_READ_DATA* pr)
             curass = (st_PACKER_ATOC_NODE*)curlay->assref.list[j];
             xVALIDATE_L(5708, curass);
 
-            DBprintf(DBML_USER, "\t0x%08X  (%s)  %-32s  (%12d)\n", curass->aid, xUtil_idtag2string(curass->asstype, 0),
+            DBprintf(DBML_USER, "\t0x%08X  (%s)  %-32s  (%12d)\n", curass->aid, xUtil_idtag2string(curass->asstype),
                      curass->name, curass->d_size);
 
             sum_assdata += curass->d_size;
@@ -2905,7 +2905,7 @@ static void PKR_r_rpt_assets(st_PACKER_READ_DATA* pr)
         DBprintf(DBML_USER, "AID: 0x%08X  (%s)\n", curass->aid, curass->name);
         DBprintf(DBML_USER, "{\n");
 
-        DBprintf(DBML_USER, "\t    Type:  %10s\n", xUtil_idtag2string(curass->asstype, 0));
+        DBprintf(DBML_USER, "\t    Type:  %10s\n", xUtil_idtag2string(curass->asstype));
         DBprintf(DBML_USER, "\t    Size:  %10d\n", curass->d_size);
         DBprintf(DBML_USER, "\t  Offset:  %10d\n", curass->d_off);
         DBprintf(DBML_USER, "\t    Plus:  %10d\n", curass->d_pad);
@@ -2994,7 +2994,7 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
             bogus = (st_PACKER_ATOC_NODE*)curlay->assref.list[0];
 
             DBprintf(DBML_USER, "Asset '%s' (AID:0x%08X Type:'%s') has size %d!\n", bogus->name, bogus->aid,
-                     xUtil_idtag2string(bogus->asstype, 0), bogus->d_size);
+                     xUtil_idtag2string(bogus->asstype), bogus->d_size);
 
             DBprintf(DBML_USER, "\n\n\n\n\n");
             DBprintf(DBML_USER, "ERROR ERROR ERROR ERROR ERROR ERROR ERROR\n");
@@ -3236,10 +3236,10 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
                 if (!(cntout % 3)) DBprintf(mlvl, "%s", nice ? "\t" : "#####");
 
                 if (nice) {
-                    DBprintf(mlvl, "%4s %7.3f (%.3f)  || ", xUtil_idtag2string(pr->types[i].typetag, 0),
+                    DBprintf(mlvl, "%4s %7.3f (%.3f)  || ", xUtil_idtag2string(pr->types[i].typetag),
                              pr->dbg_typlodtym[i], pr->dbg_typxformtym[i]);
                 } else {
-                    DBprintf(mlvl, "%4s %7.3f : ", xUtil_idtag2string(pr->types[i].typetag, 0), pr->dbg_typlodtym[i]);
+                    DBprintf(mlvl, "%4s %7.3f : ", xUtil_idtag2string(pr->types[i].typetag), pr->dbg_typlodtym[i]);
                 }
 
                 cntout++;

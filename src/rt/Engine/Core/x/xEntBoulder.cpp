@@ -72,7 +72,7 @@ void xEntBoulder_Render(xEnt* ent)
         shadVec.x = ent->frame->mat.pos.x;
         shadVec.y = ent->frame->mat.pos.y - 10.0f;
         shadVec.z = ent->frame->mat.pos.z;
-        if (!xModelSphereCullPlusShadow(iModelWorldBoundSphere(model->Data, (RwMatrix*)ent->frame, NULL), &shadVec, &shadowResult)) {
+        if (!xModelSphereCullPlusShadow(iModelWorldBoundSphere(model->Data, (RwMatrix*)ent->frame), &shadVec, &shadowResult)) {
             xModelRender(model);
         }
 
@@ -83,7 +83,7 @@ void xEntBoulder_Render(xEnt* ent)
                 F32 radius = ent->model->Data->boundingSphere.radius;
                 if (radius > 0.75f)
                     radius = 0.75f;
-                xShadowSimple_Add(ent->simpShadow, ent, 2.0f * radius, 1.0f);
+                xShadowSimple_Add(ent->simpShadow, ent, 2.0f * radius);
             }
         }
     }
@@ -110,7 +110,7 @@ void xEntBoulder_InitNoEntInit(xEntBoulder* ent, xEntAsset* asset)
 
     ent->entShadow = &ent->entShadow_embedded;
     ent->simpShadow = &ent->simpShadow_embedded;
-    xShadowSimple_CacheInit(ent->simpShadow, ent, 0x50);
+    xShadowSimple_CacheInit(ent->simpShadow, ent);
     xVec3Copy(&ent->entShadow->pos, &asset->pos);
     xVec3Init(&ent->entShadow->vec, 0.0f, 1.0f, 0.0f);
     ent->entShadow->shadowModel = NULL;
@@ -512,7 +512,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
                 F32 vol = (-depenComp - ent->basset->minSoundVel) / (ent->basset->maxSoundVel - ent->basset->minSoundVel);
                 if (vol > 1.0f) vol = 1.0f;
 
-                ent->currSndFX = xSndMgrPlay(ent->basset->soundID, 0, NULL, NULL, ent, &vol, NULL);
+                ent->currSndFX = xSndMgrPlay(ent->basset->soundID, 0, NULL, NULL, ent, &vol);
             }
         }
     }
@@ -527,7 +527,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
     }
     else if (numDepens) {
         if (ent->rollingID) {
-            ent->currSndFX = xSndMgrPlay(xSndMgrGetSoundGroup(ent->rollingID), xSnd_FOLLOW, NULL, NULL, ent, NULL, NULL);
+            ent->currSndFX = xSndMgrPlay(xSndMgrGetSoundGroup(ent->rollingID), xSnd_FOLLOW, NULL, NULL, ent);
         }
     }
 
@@ -1220,7 +1220,7 @@ void xEntBoulderDebugModeCB()
                     xVec3SMulBy(&boul->vel, 0.5f);
                 }
 
-                xDrawSetColor(0, 0, 0xff, 0xff);
+                xDrawSetColor(0, 0, 0xff);
                 if (drawWire) {
                     if (!(boul->basset->flags & 0x400)) {
                         xBoundDraw(&boul->bound);
@@ -1228,14 +1228,14 @@ void xEntBoulderDebugModeCB()
                         xVec3 tmp;
                         xVec3Copy(&tmp, &boul->bound.sph.center);
                         tmp.AddScale(boul->rotVec, boul->angVel);
-                        xDrawSetColor(0xff, 0, 0, 0xff);
+                        xDrawSetColor(0xff, 0, 0);
                         xDrawLine(&boul->bound.sph.center, &tmp);
 
                         xVec3Add(&tmp, &boul->bound.sph.center, &boul->vel);
-                        xDrawSetColor(0, 0xff, 0, 0xff);
+                        xDrawSetColor(0, 0xff, 0);
                         xDrawLine(&boul->bound.sph.center, &tmp);
 
-                        xDrawSetColor(0, 0, 0xff, 0xff);
+                        xDrawSetColor(0, 0, 0xff);
                         xDrawLine(&boul->frame->mat.pos, &boul->bound.sph.center);
                     } else {
                         xMat4x3 baseMatrix;
@@ -1258,7 +1258,7 @@ void xEntBoulderDebugModeCB()
                         xDrawArrow(&baseMatrix.pos, &vForcedRotationAxis, false, 99.0f);
                         xDrawSetColor(g_WHITE);
                         if (boul->basset->fSphereRadius > 0.0f)
-                            xDrawSphere(&boul->bound.sph.center, boul->basset->fSphereRadius, 0xc0006);
+                            xDrawSphere(&boul->bound.sph.center, boul->basset->fSphereRadius);
                         else
                             xBoundDraw(&boul->bound);
                     }

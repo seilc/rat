@@ -117,9 +117,9 @@ void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, 
                 break;
 
             case zCheatStatus_HILogo:
-                xSndMgrPauseSounds(xSndCat_MUSIC, true, true);
+                xSndMgrPauseSounds(xSndCat_MUSIC, true);
                 zEntEvent(this, this, eEventUISignalHILogo);
-                xSndMgrPauseSounds(xSndCat_MUSIC, false, true);
+                xSndMgrPauseSounds(xSndCat_MUSIC, false);
                 break;
             }
         break;

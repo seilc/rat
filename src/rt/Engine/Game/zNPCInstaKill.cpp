@@ -51,13 +51,13 @@ void zNPCInstaKill::CompParametersInit()
 
 void zNPCInstaKill::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "INSTAKILL_ATTACK_BEGIN", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "INSTAKILL_ATTACK_HIT", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "INSTAKILL_ATTACK_MISS", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "INSTAKILL_IDLE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "INSTAKILL_MOVE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "INSTAKILL_MOVEALERT", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "INSTAKILL_NOTICE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_ATTACK_BEGIN", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_ATTACK_HIT", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_ATTACK_MISS", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_IDLE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_MOVE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_MOVEALERT", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "INSTAKILL_NOTICE", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }
@@ -222,7 +222,7 @@ void zInstaKillPatrol::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP03_L_MOVE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP03_L_MOVE01");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();

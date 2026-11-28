@@ -280,7 +280,7 @@ static xBase* _DumpLogCB(xBase* obj, zScene*, void*)
 static void zMissionDumpALog(const tweak_info&)
 {
     printf(" MISSION STATUS DUMP\n-=-=-=-=-=-=-=-=-=-=-\n");
-    zSceneForAllBase(_DumpLogCB, eBaseTypeMission, NULL);
+    zSceneForAllBase(_DumpLogCB, eBaseTypeMission);
 }
 
 void zMission::AddStaticTweaks()
@@ -416,12 +416,12 @@ void zMission::OnChangeInMissionConditions()
 {
     do {
         sConditionMadeChange = false;
-        zSceneForAllBase(_TaskIterator, eBaseTypeTask, NULL);
+        zSceneForAllBase(_TaskIterator, eBaseTypeTask);
     } while (sConditionMadeChange);
 
     do {
         sConditionMadeChange = false;
-        zSceneForAllBase(_MissionIterator, eBaseTypeMission, NULL);
+        zSceneForAllBase(_MissionIterator, eBaseTypeMission);
     } while (sConditionMadeChange);
 }
 

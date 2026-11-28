@@ -424,7 +424,7 @@ void zUIIncrediblesResetGame()
 
 void zUIIncrediblesSceneSetup()
 {
-    SCENE_STATUS_BONUS = xTextFindString("UI TXT SCENE STATUS BONUS", NULL);
+    SCENE_STATUS_BONUS = xTextFindString("UI TXT SCENE STATUS BONUS");
 }
 
 U32 zUIIncrediblesGetTotalCheckpoints()

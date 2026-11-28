@@ -107,7 +107,7 @@ bool zPlayerConstrainer::SweptSphereToCameraSideWalls(xSweptSphere& sws)
 
 #if DEBUG || RELEASE
     if (sDebugRender) {
-        xDrawSetColor(0, 0, 255, 255);
+        xDrawSetColor(0, 0, 255);
         DrawFrustrumPlanes(left.nPlane, right.nPlane, camMat, 0.0f);
     }
 #endif
@@ -348,11 +348,11 @@ U32 zPlayerConstrainer::PositionOOB(OOBExtent& extent, const xMat4x3& camMat, F3
     if (sDebugRender) {
         static U32 drawnFrame = -1;
         if (drawnFrame != gFrameCount) {
-            xDrawSetColor(0, 0, 255, 255);
+            xDrawSetColor(0, 0, 255);
             DrawFrustrumPlanes(nLeftPlane, nRightPlane, camMat, 0.0f);
-            xDrawSetColor(0, 0, 255, 255);
+            xDrawSetColor(0, 0, 255);
             myDrawArrow(&camMat.pos, &nLeftPlane, 4.0f);
-            xDrawSetColor(255, 0, 0, 255);
+            xDrawSetColor(255, 0, 0);
             myDrawArrow(&camMat.pos, &nRightPlane, 4.0f);
         }
         drawnFrame = gFrameCount;
@@ -371,11 +371,11 @@ U32 zPlayerConstrainer::PositionOOB(OOBExtent& extent, const xMat4x3& camMat, F3
             xVec3RotateOnAxis(left, camMat.at, camMat.up, 0.5f * fov);
             ReflectVector(right, left, camMat.at);
 
-            xDrawSetColor(0, 0, 255, 255);
+            xDrawSetColor(0, 0, 255);
             myDrawArrow(&camMat.pos, &left, 4.0f);
-            xDrawSetColor(255, 0, 0, 255);
+            xDrawSetColor(255, 0, 0);
             myDrawArrow(&camMat.pos, &right, 4.0f);
-            xDrawSetColor(255, 255, 255, 255);
+            xDrawSetColor(255, 255, 255);
             myDrawArrow(&camMat.pos, &camMat.at, 4.0f);
         }
         drawnFrame = gFrameCount;

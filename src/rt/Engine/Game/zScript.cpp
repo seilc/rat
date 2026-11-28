@@ -185,7 +185,7 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                         if (t->current->paramWidget) {
                             paramWidget = zSceneFindObject(t->current->paramWidget);
                             if (!paramWidget) {
-                                paramWidget = (xBase*)xSTFindAsset(t->current->paramWidget, NULL);
+                                paramWidget = (xBase*)xSTFindAsset(t->current->paramWidget);
                             }
                         }
 

@@ -43,7 +43,7 @@ struct xEntDriveSimple
 void xEntDriveInit(xEntDrive* drv, xEnt* driven);
 void xEntDriveMount(xEntDrive* drv, xEnt* driver, F32 mt, const xCollis* coll);
 void xEntDriveDismount(xEntDrive* drv, F32 dmt);
-void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*);
+void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis* = NULL);
 void xEntDriveSimpleInit(xEntDriveSimple* drv, xMat4x3* mat);
 void xEntDriveSimpleMount(xEntDriveSimple* drv, xEnt* driver);
 void xEntDriveSimpleDismount(xEntDriveSimple* drv); // UNUSED

@@ -55,11 +55,11 @@ void zEGenerator_Init(zEGenerator* egen, xEntAsset* asset)
         buf = xSTFindAsset(zasset->onAnimID, &size);
 
         if (buf) {
-            egen->afile = xAnimFileNew(buf, "", 0, NULL);
+            egen->afile = xAnimFileNew(buf, "");
             xASSERT_L(78, egen->afile);
 
-            egen->atbl = xAnimTableNew("", 0);
-            xAnimTableNewState(egen->atbl, "On", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter, NULL, NULL);
+            egen->atbl = xAnimTableNew("");
+            xAnimTableNewState(egen->atbl, "On", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
             xAnimTableAddFile(egen->atbl, egen->afile, "On");
             xAnimPoolAlloc(&globals.sceneCur->mempool, egen, egen->atbl, egen->model);
 
@@ -233,7 +233,7 @@ void zEGenerator_TurnOn(zEGenerator* egen)
 
     DBprintf(DBML_DBG, "zEGenerator_TurnOn: no dest links available!\n");
 
-    xDrawSphere(&egen->dst_pos, 2.0f, 0xC0006);
+    xDrawSphere(&egen->dst_pos, 2.0f);
 
 found:
     for (S32 i = 0; i < k_MAX_LFX; i++) {

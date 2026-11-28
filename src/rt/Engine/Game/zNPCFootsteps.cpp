@@ -59,7 +59,7 @@ void zNPCFootstepsManager::UpdateFootsteps(zNPCCommon* npc, F32 dt)
                 xMat4x3Mul(&boneInWorld, mat, (xMat4x3*)npc->model->Mat);
 
                 zFX::light_dust::emit(boneInWorld.pos, *xEntGetUpDirection(npc), table[i].emit_remaining, g_O3, dt,
-                                      table[i].config, 1.0f, 1.0f);
+                                      table[i].config);
             }
         }
     }

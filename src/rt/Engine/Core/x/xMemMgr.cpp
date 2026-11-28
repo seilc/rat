@@ -128,14 +128,14 @@ void xMemDebug_SoakLog(U32 SceneId)
         DBSLastSceneId = SceneId;
     }
     else if (SceneId != DBSLastSceneId) {
-        sprintf(soakbuf, "Scene = %s Memfree = %d\r\n", xUtil_idtag2string(DBSLastSceneId, 0), DBSSceneMemFree);
+        sprintf(soakbuf, "Scene = %s Memfree = %d\r\n", xUtil_idtag2string(DBSLastSceneId), DBSSceneMemFree);
         if (soakidx < soakcnt) {
 #if DEBUG || RELEASE
             char dfname[128];
-            strcpy(dfname, xUtil_idtag2string(DBSLastSceneId, 0));
+            strcpy(dfname, xUtil_idtag2string(DBSLastSceneId));
             strcpy(dfname + 4, "_Logfile.txt");
             xMemMgrUsageTrackerSetDumpFile(dfname);
-            xMemMgrUsageTrackerDumpLog("Scene = %s Memfree = %d\n", xUtil_idtag2string(DBSLastSceneId, 0), DBSSceneMemFree);
+            xMemMgrUsageTrackerDumpLog("Scene = %s Memfree = %d\n", xUtil_idtag2string(DBSLastSceneId), DBSSceneMemFree);
             xMemMgrUsageTrackerCloseLog();
 #endif
             soakidx++;

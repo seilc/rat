@@ -619,7 +619,7 @@ static S32 BFD_AsyncRead(st_FILELOADINFO* fli, S32 pos, void* data, S32 size, S3
     xVALIDATE_L(2015, rc==pos);
 
     xFileSetUserData(file, fli);
-    rc = iFileReadAsync(file, data, size * n, BFD_cb_GCP2_readasync, 0);
+    rc = iFileReadAsync(file, data, size * n, BFD_cb_GCP2_readasync);
     xVALIDATE_L(2021, rc>=0);
     if (rc < 0) result = FALSE;
     else {

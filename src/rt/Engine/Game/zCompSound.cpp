@@ -45,7 +45,7 @@ void zCompSound::PreUpdate(xScene*, F32)
         loopingSoundPlaying = XSNDMGR_INVALID_SND_HANDLE;
 
         if (Params()->loopingSoundGroup != ISND_INVALID_SND_GROUP_HANDLE) {
-            loopingSoundPlaying = xSndMgrPlay(Params()->loopingSoundGroup, 0, Params()->loopingSoundPosition, NULL, NULL, NULL, NULL);
+            loopingSoundPlaying = xSndMgrPlay(Params()->loopingSoundGroup, 0, Params()->loopingSoundPosition);
             xASSERT_L(86, loopingSoundPlaying != XSNDMGR_INVALID_SND_HANDLE);
             loopingSoundGroupPlaying = Params()->loopingSoundGroup;
         }

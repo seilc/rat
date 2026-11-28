@@ -492,7 +492,7 @@ namespace
 
         if (i != count) {
             xASSERT_FMT_L(979, zDestructibleGetFromEntity(&ent), "The stacked item \"%s\" fell and hit the player, but it is not destructible, so it will fall through the player. Please make it destructible", xSceneID2Name(xglobals->sceneCur, ent.id));
-            zEntEvent(&ent, eEventHit, 1000000.0f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(&ent, eEventHit, 1000000.0f);
             loc = ((xMat4x3*)ent.model->Mat)->pos;
             loc.y -= coll.dist - lower_bound_extent;
             hit = CURPLAYERS[0];
@@ -938,13 +938,13 @@ void xEntLoadModelFromDisk(xEnt* ent, const char* filename, xMemPool*)
 
     RpAtomic* imodel;
     U32 modelID = xStrHash(fullfilename);
-    imodel = (RpAtomic*)xSTFindAsset(modelID, NULL);
+    imodel = (RpAtomic*)xSTFindAsset(modelID);
 
-    ent->model = xModelInstanceAlloc(imodel, ent, 0, 0, NULL);
+    ent->model = xModelInstanceAlloc(imodel, ent, 0);
     xModelInstanceSetID(ent->model, modelID);
 
     while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x8, 0, NULL), ent->model);
+        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x8), ent->model);
     }
 }
 
@@ -969,7 +969,7 @@ xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuse
             nextModel = reuseInstance->Next;
             xModelInstanceAttach(xModelInstanceAllocReuse(imodel, ent, 0x8, 0, NULL, reuseInstance), model);
         } else {
-            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x8, 0, NULL), model);
+            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x8), model);
         }
     }
 
@@ -1883,7 +1883,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
             U8 ncolls = 0;
             if (p->bound.type == k_XBOUNDTYPE_SPHERE) {
                 xModelInstance* collModel = ent->collModel ? ent->collModel : ent->model;
-                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, PI / 4.0f);
+                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx);
             } else if (p->bound.type == k_XBOUNDTYPE_BOX || p->bound.type == k_XBOUNDTYPE_OBB) {
                 tmp.type = k_XBOUNDTYPE_SPHERE; xVec3* upper = &p->bound.box.box.upper, *lower = &p->bound.box.box.lower;
                 xVec3Add(&tmp.sph.center, upper, lower);
@@ -1891,7 +1891,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
                 tmp.sph.r = 0.167f * (upper->x + upper->y + upper->z - lower->x - lower->y - lower->z);
 
                 xModelInstance* collModel = ent->collModel ? ent->collModel : ent->model;
-                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx, PI / 4.0f);
+                ncolls = xSphereHitsModel3(&p->bound.sph, collModel, coll, 15 - p->collis->idx);
             } else {
                 xFAIL_MSG_L(3415, "Expecting bound to be sphere or box");
             }
@@ -2438,13 +2438,13 @@ static void xEntDebugDraw(const xEnt* xent)
     }
 
     xVec3Add(&v, &t.pos, &t.right);
-    xDrawSetColor(255, 0, 0, 255);
+    xDrawSetColor(255, 0, 0);
     xDrawLine(&t.pos, &v);
     xVec3Add(&v, &t.pos, &t.up);
-    xDrawSetColor(0, 255, 0, 255);
+    xDrawSetColor(0, 255, 0);
     xDrawLine(&t.pos, &v);
     xVec3Add(&v, &t.pos, &t.at);
-    xDrawSetColor(0, 0, 255, 255);
+    xDrawSetColor(0, 0, 255);
     xDrawLine(&t.pos, &v);
 
     xDrawSetColor(g_PIMP_GOLD);

@@ -48,11 +48,11 @@ void zCamTargetSpline::post_update(xScene&)
 
 void zCamTargetSpline::ApplyBeadValues(bool lazy)
 {
-    const zCameraCurve::BeadInfo& beadInfo = mCurveFollower.InterpBeadInfo(false);
+    const zCameraCurve::BeadInfo& beadInfo = mCurveFollower.InterpBeadInfo();
 
     set_secondary_target(mCameraPathPosSprung, beadInfo.mTargetRadius, (PI / 180.0f) * beadInfo.mTargetMarginAngle);
 
-    mYOffset = mCurveFollower.InterpBeadInfo(false).mYOffset;
+    mYOffset = mCurveFollower.InterpBeadInfo().mYOffset;
 
     rest_config newRest;
     get_rest_default(newRest);
@@ -87,7 +87,7 @@ void zCamTargetSpline::update(xScene& scene, F32 dt)
 #if DEBUG || RELEASE
     if (mDebugDraw) {
         xDrawSetColor(g_GRAY50);
-        xDrawSphere2(&mCurveFollower.CameraPathPos(), mCurveFollower.InterpBeadInfo(false).mTargetRadius, 12);
+        xDrawSphere2(&mCurveFollower.CameraPathPos(), mCurveFollower.InterpBeadInfo().mTargetRadius, 12);
     }
 #endif
 }
@@ -101,7 +101,7 @@ void zCamTargetSpline::debug_mode_draw()
     xprintf("Curve POI\n");
     xCam::debug_mode_draw();
     DM_Draw();
-    const zCameraCurve::BeadInfo& beadValues = mCurveFollower.InterpBeadInfo(false);
+    const zCameraCurve::BeadInfo& beadValues = mCurveFollower.InterpBeadInfo();
     xprintf("Target Radius:%3.1f  Target Margin Angle:%3.1f\n", beadValues.mTargetRadius, beadValues.mTargetMarginAngle);
     xprintf("Distance:%3.2f       Y Offset:%3.1f\n", beadValues.mDistanceScale, beadValues.mYOffset);
     xprintf("Yaw Offset:%3.1f     Pitch Offset:%3.1f\n", beadValues.mLeadOffset, beadValues.mPitchOffset);

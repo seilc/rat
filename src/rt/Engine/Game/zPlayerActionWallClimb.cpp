@@ -145,9 +145,9 @@ void zPlayerActionWallClimb::AddStates(xAnimTable* table)
 
 void zPlayerActionWallClimb::AddInternalTransitions(xAnimTable* table)
 {
-    xAnimTableNewTransition(table, "WallGrab01", "WallClimbing01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "WallClimbUp01", "WallClimbLand01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1001, 0, 0.0f, NULL);
-    xAnimTableNewTransition(table, "WallClimbing01", "WallClimbUp01", anClimbUpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "WallGrab01", "WallClimbing01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "WallClimbUp01", "WallClimbLand01", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 1001, 0, 0.0f);
+    xAnimTableNewTransition(table, "WallClimbing01", "WallClimbUp01", anClimbUpCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 }
 
 void zPlayerActionWallClimb::AddActionTransitions(xAnimTable* table)
@@ -164,7 +164,7 @@ void zPlayerActionWallClimb::AddActionTransitions(xAnimTable* table)
     manager->AddStandardTransitionsTo(0xE, table, "WallClimbLand01");
     manager->AddStandardTransitionsTo(0x10, table, "WallClimbLand01");
 
-    zCommonPlayerActionsNormalTransitions(manager, table, "WallClimbLand01", 1000, 0.1f, 0, 0);
+    zCommonPlayerActionsNormalTransitions(manager, table, "WallClimbLand01", 1000, 0.1f);
 }
 
 void zPlayerActionWallClimb::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -222,7 +222,7 @@ void zPlayerActionWallClimb::Move(xScene* s, F32 dt, xEntFrame* frame)
         return;
     }
 
-    xDrawSphere(&player->frame->mat.pos, 0.5f, 0xC0006);
+    xDrawSphere(&player->frame->mat.pos, 0.5f);
 
     U32 animFlags = xEntGetAnimFlags(player);
     if (!mount) {

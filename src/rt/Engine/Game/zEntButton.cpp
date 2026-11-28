@@ -224,7 +224,7 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
                 xEntMotionStop(&ent->motion);
             if (ent->basset->actMethod == 1) {
                 zEntEvent(ent, ent, eEventUnpress);
-                xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos, NULL, NULL, NULL, NULL);
+                xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos);
             }
             break;
         }
@@ -239,7 +239,7 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
 
         if (ent->counter > ent->basset->resetDelay && ent->state == 3) {
             zEntEvent(ent, ent, eEventUnpress);
-            xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos, NULL, NULL, NULL, NULL);
+            xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos);
         }
     }
     else if (ent->basset->actMethod == 1) {
@@ -295,7 +295,7 @@ static void zEntButton_Press(zEntButton* ent)
 
 static void _PressButtonSound(zEntButton* ent, U32)
 {
-    xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, &((xMat4x3*)ent->model->Mat)->pos, NULL, NULL, NULL, NULL);
+    xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, &((xMat4x3*)ent->model->Mat)->pos);
 }
 
 void zEntButton_Press(zEntButton* ent, U32 mask)
@@ -398,10 +398,10 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
     case eEventToggle:
         if (s->state) {
             zEntEvent(s, s, eEventUnpress);
-            xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)s->model->Mat)->pos, NULL, NULL, NULL, NULL);
+            xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)s->model->Mat)->pos);
         } else {
             zEntEvent(s, s, eEventPress);
-            xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, &((xMat4x3*)s->model->Mat)->pos, NULL, NULL, NULL, NULL);
+            xSndMgrPlay(xSndMgrGetSoundGroup("Button_press"), 0, &((xMat4x3*)s->model->Mat)->pos);
         }
         break;
 

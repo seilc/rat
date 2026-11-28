@@ -442,7 +442,7 @@ bool xModelBlur::update(F32 dt)
                 U32 alpha = MIN((U32)(255.9f * card.alpha), 255);
                 xColor color = { 255, i * 5, alpha, 255 };
                 xDrawSetColor(color);
-                xDrawSphere(&card.center, activity->cfg->radius, 0xC0006);
+                xDrawSphere(&card.center, activity->cfg->radius);
             }
         }
     }
@@ -496,7 +496,7 @@ void xModelBlur::render()
 
     U32 oldFBMSK = iDrawGetFBMSK();
 
-    xLightKit_Enable(NULL, globals.currWorld, NULL, 0.0f);
+    xLightKit_Enable(NULL, globals.currWorld);
 
     RwRaster* draw_raster = RwCameraGetRaster(RwCameraGetCurrentCamera());
 
@@ -629,7 +629,7 @@ void xModelBlur::render()
 
     GXEnd();
 
-    iDrawSetFBMSK(oldFBMSK, 0xFFFFFFFF, true);
+    iDrawSetFBMSK(oldFBMSK);
 
     if (tweak::render_texture) {
         xDrawCard(camtex.raster, tex_rect, scr_rect, true);

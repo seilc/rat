@@ -44,7 +44,7 @@ zUICustomCheckpoints::zUICustomCheckpoints(zUI* ui) : zUICustom(ui)
 
 void zUICustomCheckpoints::Reset()
 {
-    texture = (RwTexture*)xSTFindAsset(ui->asset->customWidget, NULL);
+    texture = (RwTexture*)xSTFindAsset(ui->asset->customWidget);
 }
 
 bool zUICustomCheckpoints::PreRender()

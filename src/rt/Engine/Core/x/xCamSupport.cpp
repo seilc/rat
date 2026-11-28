@@ -1052,7 +1052,7 @@ bool xCamSupportLOSBar::collide_pivot()
             xDrawSetColor(g_YELLOW);
             xDrawCapsule(&from_cap.start, &from_cap.end, from_cap.r, 8);
             xDrawSetColor(g_RED);
-            xDrawSphere(&impact, 0.05f, 0xC0006);
+            xDrawSphere(&impact, 0.05f);
             tohit0.Lerp(from_cap.start, from_cap.end, from_t);
             tohit1.Add(tohit0, from_tohit);
             xDrawLine(&tohit0, &tohit1);
@@ -1129,7 +1129,7 @@ bool xCamSupportLOSBar::collide_compress()
     sphere_hits_scene(o, coll);
     if (losbar_tweak::render_coll_compress && (coll.flags & k_HIT_IT)) {
         xDrawSetColor(g_MAGENTA);
-        xDrawSphere(&o, 0xC0006);
+        xDrawSphere(&o);
     }
 
     start.assign(origin.x, origin.y + rail_yoffset, origin.z);
@@ -1149,7 +1149,7 @@ bool xCamSupportLOSBar::collide_compress()
         xDrawCapsule(&sws.start, &sws.end, sws.radius, 10);
         xDrawSetColor(g_LAVENDER);
         xSweptSphereGetResults(&sws);
-        xDrawSphere(&sws.worldContact, 0.25f, 0xC0006);
+        xDrawSphere(&sws.worldContact, 0.25f);
     }
 
     F32 dist = sws.curdist;

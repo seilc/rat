@@ -289,7 +289,7 @@ void xParSysSetup(xParSys* t)
         t->parent = (xParSys*)zSceneFindObject(t->tasset->parentParSysID);
     }
 
-    t->txtr_particle = (RwTexture*)xSTFindAsset(t->tasset->textureID, NULL);
+    t->txtr_particle = (RwTexture*)xSTFindAsset(t->tasset->textureID);
 }
 
 void xParSysReset(xParSys* t)

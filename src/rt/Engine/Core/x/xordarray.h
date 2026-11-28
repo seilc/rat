@@ -14,9 +14,9 @@ struct st_XORDEREDARRAY
 typedef S32(*XOrdCompareCallback)(void*, void*);
 typedef S32(*XOrdTestCallback)(const void*, void*);
 
-void XOrdInit(st_XORDEREDARRAY* array, S32 size, U32 memtag, S32 tempAlloc);
+void XOrdInit(st_XORDEREDARRAY* array, S32 size, U32 memtag, S32 tempAlloc = FALSE);
 void XOrdReset(st_XORDEREDARRAY* array); // UNUSED
-void XOrdDone(st_XORDEREDARRAY* array, S32 wasTempAlloc);
+void XOrdDone(st_XORDEREDARRAY* array, S32 wasTempAlloc = FALSE);
 void XOrdAppend(st_XORDEREDARRAY* array, void* elt);
 void XOrdInsert(st_XORDEREDARRAY* array, void* elt, XOrdCompareCallback compare);
 S32 XOrdInsIdx(st_XORDEREDARRAY* array, void* elt, S32 idx); // UNUSED

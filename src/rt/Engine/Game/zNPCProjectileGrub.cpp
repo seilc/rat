@@ -130,12 +130,12 @@ void zNPCProjectileGrub::Update(F32 dt)
     zNPCProjectileGrubSparks::Emit(spark_emit_remaining, trail_pos, velocity, dt, NULL);
 
     if (flyingSound == XSNDMGR_INVALID_SND_HANDLE && flyingSoundGroup != ISND_INVALID_SND_GROUP_HANDLE)
-        flyingSound = xSndMgrPlay(flyingSoundGroup, xSnd_FOLLOW, &position, &velocity, NULL, NULL, NULL);
+        flyingSound = xSndMgrPlay(flyingSoundGroup, xSnd_FOLLOW, &position, &velocity);
 
     xMat4x3 shadowMat;
     xMat4x3Copy(&shadowMat, (xMat4x3*)bugModel->Mat);
     shadowMat.pos.AddScale(((xMat4x3*)bugModel->Mat)->at, GRUB_SHADOW_OFFSET);
-    xShadowSimple_Add(&simpShadow, &shadowMat, 0.5f, 1.0f);
+    xShadowSimple_Add(&simpShadow, &shadowMat, 0.5f);
 }
 
 void zNPCProjectileGrub::Render()
@@ -174,7 +174,7 @@ bool zNPCProjectileGrub::Setup(void* configData)
         if (!data)
             return false;
 
-        bugModel = xModelInstanceAlloc(data, NULL, 0, 0, NULL);
+        bugModel = xModelInstanceAlloc(data, NULL, 0);
         xModelInstanceSetIDSafe_L(236, bugModel, GRUB_BUG_MODEL_ID);
         if (!bugModel)
             return false;
@@ -183,7 +183,7 @@ bool zNPCProjectileGrub::Setup(void* configData)
         xEnvAsset* easset = zen->easset;
 
         xASSERT_L(243, easset->objectLightKit);
-        xModelSetLightKit(bugModel, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
+        xModelSetLightKit(bugModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }
 
     position = config->startPos;
@@ -214,7 +214,7 @@ bool zNPCProjectileGrub::Setup(void* configData)
     decalContext.curve = &decalResponseCurve;
     decalContext.uv[0].assign(0.0f, 0.0f);
     decalContext.uv[1].assign(1.0f, 1.0f);
-    decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_splat_reg"), NULL);
+    decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_splat_reg"));
 
     decalContext.life = 5.0f;
     decalContext.max_dist = 3.0f;
@@ -226,15 +226,15 @@ bool zNPCProjectileGrub::Setup(void* configData)
     emit_remaining = 0.0f;
     spark_emit_remaining = 0.0f;
     arc_emit_remaining = 0.0f;
-    launchGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("grub_launch_goo"), NULL);
-    hitGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("grub_hit_goo"), NULL);
+    launchGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("grub_launch_goo"));
+    hitGoo = (zShrapnelAsset*)xSTFindAsset(xStrHash("grub_hit_goo"));
 
     xVec3 vel = { 0.0f, 0.0f, 0.0f };
     if (launchGoo && false)
         launchGoo->initCB(launchGoo, bugModel, NULL, &vel, NULL);
 
     flyingSound = XSNDMGR_INVALID_SND_HANDLE;
-    xSndMgrPlay(launchSoundGroup, 0, NULL, NULL, NULL, NULL, NULL);
+    xSndMgrPlay(launchSoundGroup, 0, NULL);
     active = true;
     return true;
 }
@@ -277,7 +277,7 @@ void zNPCProjectileGrub::Collide(const xVec3& dpos, F32)
         return;
     }
 
-    if (xSweptSphereToNPC(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC, 0)) {
+    if (xSweptSphereToNPC(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC)) {
         xSweptSphereGetResults(&sws);
 
         Explode(false, (xEnt*)sws.optr);
@@ -301,12 +301,12 @@ void zNPCProjectileGrub::Explode(bool inflictDamage, const xEnt* ent)
 {
     if (inflictDamage)
         sphere_damage(owner, position, GRUB_EXPLOSION_RADIUS, damage, damage, damage, GRUB_AWAY_KNOCKBACK,
-                      GRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE, zHT_GENERAL);
+                      GRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE);
 
     if (ent && ent->baseType == eBaseTypePlayer)
-        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model, NULL, -1.0f, -1);
+        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model);
     else if (ent && ent->baseType == eBaseTypeNPC)
-        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcNPCConfig, ent->model, NULL, -1.0f, -1);
+        zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcNPCConfig, ent->model);
 
     xVec3 vel = { 0.0f, 0.0f, 0.0f };
     xMat4x3* frame = (xMat4x3*)bugModel->Mat;
@@ -320,7 +320,7 @@ void zNPCProjectileGrub::Explode(bool inflictDamage, const xEnt* ent)
         hitGoo->initCB(hitGoo, bugModel, NULL, &vel, NULL);
     if (flyingSound != XSNDMGR_INVALID_SND_HANDLE && xSndMgrIsLooping(flyingSound))
         xSndMgrStop(flyingSound);
-    xSndMgrPlay(splatSoundGroup, 0, NULL, NULL, NULL, NULL, NULL);
+    xSndMgrPlay(splatSoundGroup, 0, NULL);
     active = false;
 }
 

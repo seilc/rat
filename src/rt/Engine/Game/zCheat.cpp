@@ -137,16 +137,16 @@ void newDiscoColor()
 
     switch (xrand_RandomChoice(4)) {
     case 0:
-        xFXHighDynamicRangeSetColorize(val, 0.0f, 0.0f, 1.0f);
+        xFXHighDynamicRangeSetColorize(val, 0.0f, 0.0f);
         break;
     case 1:
-        xFXHighDynamicRangeSetColorize(0.0f, 0.0f, val, 1.0f);
+        xFXHighDynamicRangeSetColorize(0.0f, 0.0f, val);
         break;
     case 2:
-        xFXHighDynamicRangeSetColorize(0.0f, val, 0.0f, 1.0f);
+        xFXHighDynamicRangeSetColorize(0.0f, val, 0.0f);
         break;
     case 3:
-        xFXHighDynamicRangeSetColorize(val, val, 0.0f, 1.0f);
+        xFXHighDynamicRangeSetColorize(val, val, 0.0f);
         break;
     }
     discoTimer = xrand_RandomFloatRange(0.5f, 3.0f);

@@ -68,7 +68,7 @@ void zUICustomVolume::RefreshBars()
     S32 volume = GetVolume() * 11.0f + 0.25f;
 
     for (S32 i = 0; i < numItems; i++) {
-        bars[i]->HandleEvent(NULL, i < volume ? eEventVisible : eEventInvisible, NULL, NULL, 0);
+        bars[i]->HandleEvent(NULL, i < volume ? eEventVisible : eEventInvisible);
     }
 }
 
@@ -79,7 +79,7 @@ void zUICustomVolume::HideBars()
     }
 
     for (S32 i = 0; i < numItems; i++) {
-        bars[i]->HandleEvent(NULL, eEventInvisible, NULL, NULL, 0);
+        bars[i]->HandleEvent(NULL, eEventInvisible);
     }
 }
 

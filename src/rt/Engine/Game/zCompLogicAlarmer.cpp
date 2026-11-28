@@ -89,16 +89,16 @@ void zCompLogicAlarmer::ChangeState(eAlarmerStates nextState)
 
     switch (curState) {
     case eAlarmerStates_SearchPlayer:
-        compNPCEntity->SetAnimState("TEMP03_L_IDLE01", 0.5f, NULL);
+        compNPCEntity->SetAnimState("TEMP03_L_IDLE01", 0.5f);
         break;
     case eAlarmerStates_ActivatingAlarm:
-        compNPCEntity->SetAnimState("TEMP03_L_ALARMREADY01", 1.0f, NULL);
+        compNPCEntity->SetAnimState("TEMP03_L_ALARMREADY01", 1.0f);
         break;
     case eAlarmerStates_Alarm:
-        compNPCEntity->SetAnimState("TEMP03_L_ALARMIDLE01", 0.5f, NULL);
+        compNPCEntity->SetAnimState("TEMP03_L_ALARMIDLE01", 0.5f);
         break;
     case eAlarmerStates_DeactivatingAlarm:
-        compNPCEntity->SetAnimState("TEMP03_L_IDLE01", 2.0f, NULL);
+        compNPCEntity->SetAnimState("TEMP03_L_IDLE01", 2.0f);
         break;
     }
 }

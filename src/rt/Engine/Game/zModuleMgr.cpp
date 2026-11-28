@@ -19,9 +19,9 @@ static st_XORDEREDARRAY g_modlistRenderSort;
 
 void zModule::Mgr_Startup()
 {
-    XOrdInit(&g_modlist, MAX_MODULES, eMemMgrTag_OrdArrayMgr, FALSE);
-    XOrdInit(&g_modlistUpdateSort, MAX_MODULES, eMemMgrTag_OrdArrayMgr, FALSE);
-    XOrdInit(&g_modlistRenderSort, MAX_MODULES, eMemMgrTag_OrdArrayMgr, FALSE);
+    XOrdInit(&g_modlist, MAX_MODULES, eMemMgrTag_OrdArrayMgr);
+    XOrdInit(&g_modlistUpdateSort, MAX_MODULES, eMemMgrTag_OrdArrayMgr);
+    XOrdInit(&g_modlistRenderSort, MAX_MODULES, eMemMgrTag_OrdArrayMgr);
 
     zModuleMgr_Registry_Startup();
 }
@@ -30,9 +30,9 @@ void zModule::Mgr_Shutdown()
 {
     zModuleMgr_Registry_Shutdown();
 
-    XOrdDone(&g_modlistRenderSort, FALSE);
-    XOrdDone(&g_modlistUpdateSort, FALSE);
-    XOrdDone(&g_modlist, FALSE);
+    XOrdDone(&g_modlistRenderSort);
+    XOrdDone(&g_modlistUpdateSort);
+    XOrdDone(&g_modlist);
 }
 
 S32 OrdComp_updatePriority(void* vkey, void* vitem)

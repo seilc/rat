@@ -19,7 +19,7 @@ void zPlayerAction::NewStateMany(xAnimTable* table, const char* name, S32 howMan
 void zPlayerAction::AddActionTransition(xAnimTable* table, const char* source, const char* dest, xAnimTransitionCallback condition, U16 priority, F32 blend, U32 flags, U32 userFlags)
 {
     xAnimTableNewTransition(
-        table, source, dest, condition, ActionChange, flags, userFlags, 0.0f, 0.0f, priority, 0, blend, NULL);
+        table, source, dest, condition, ActionChange, flags, userFlags, 0.0f, 0.0f, priority, 0, blend);
 }
 
 U32 zPlayerAction::ActionChange(xAnimTransition* tran, xAnimSingle*, void*)

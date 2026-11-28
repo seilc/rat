@@ -105,7 +105,7 @@ void zNPCInstance::ExitingSpawnState()
 
         zNPCCommon* npc_common = (zNPCCommon*)npc_data;
         zMeshPosition localMeshPos = npc_common->navigation_behavior->GetMeshPosition();
-        bool result = localMeshPos.UpdatePositionAutoY(moveRadiusCenter, 0x400);
+        bool result = localMeshPos.UpdatePositionAutoY(moveRadiusCenter);
         xASSERT_FMT_L(139, result, "Why cant we find the navmesh after spawning for %s?", xSceneID2Name(xglobals->sceneCur, id));
         xVec3Copy(&moveRadiusCenter, &localMeshPos.GetPoint());
     }

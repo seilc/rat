@@ -59,7 +59,7 @@ void smoke_trail::setup()
 
 void smoke_trail::scene_setup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("rocket_smoke"), NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("rocket_smoke"));
 
     xParticleBatchSystem batch_system;
     batch_system.context = NULL;
@@ -142,7 +142,7 @@ void smoke_trail::emit(F32& emit_remaining, const xVec3 position, const xVec3& v
     }
 
     F32 time_passed = emit_remaining / emit_rate;
-    emit_remaining += xParticleBatchRequest(system_id, emit_rate * dt, 0);
+    emit_remaining += xParticleBatchRequest(system_id, emit_rate * dt);
 
     dt -= time_passed;
 

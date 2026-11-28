@@ -269,12 +269,12 @@ FreezableObjectEffect::FreezableObjectEffect()
 // UNUSED: needed to match (code from RotU GC)
 void FreezableObjectEffect::Init(U32 sphereEmitterID)
 {
-    mDefaultSphericalEmitterAsset = (sphericalEmitterAsset*)xSTFindAsset(sphereEmitterID, NULL);
+    mDefaultSphericalEmitterAsset = (sphericalEmitterAsset*)xSTFindAsset(sphereEmitterID);
     if (!mDefaultSphericalEmitterAsset) {
         xFAIL_MSG("Unable to find FREEZABLE_OBJECT_RUMBLE_EMIT. Please repack BOOT.SDF");
         return;
     }
-    pEffectAsset = (effectAsset*)xSTFindAsset(mDefaultSphericalEmitterAsset->effectID, NULL);
+    pEffectAsset = (effectAsset*)xSTFindAsset(mDefaultSphericalEmitterAsset->effectID);
     if (!pEffectAsset) {
         xFAIL_MSG("Unable to find FREEZABLE_OBJECT_RUMBLE. Please repack BOOT.SDF");
         return;

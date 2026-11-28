@@ -152,7 +152,7 @@ bool zConversationManager::Play(xSndGroupHandle groupHandle, const xBase* otherS
                   "Conversations no longer interrupt each other, so you shouldn't queue one up when the previous one is playing");
 
     currentVoicePosition = &gSnd.pos;
-    soundHandle = xSndMgrPlay(groupHandle, xSnd_FOLLOW, currentVoicePosition, NULL, NULL, NULL, NULL);
+    soundHandle = xSndMgrPlay(groupHandle, xSnd_FOLLOW, currentVoicePosition);
     if (soundHandle != XSNDMGR_INVALID_SND_HANDLE) {
         U32 soundID = xSndMgrGetSoundId(soundHandle);
         currentJawData = xJawData::Find(soundID);

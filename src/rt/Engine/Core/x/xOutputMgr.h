@@ -53,7 +53,7 @@ S32 xOutputMgrInited(); // UNUSED
 S32 xOutputMgrExited(); // UNUSED
 void xOutSetSev(S32 sev);
 S32 xOutGetSev();
-void xOutEnable(char* name, xOutSeverity trumpsev);
+void xOutEnable(char* name, xOutSeverity trumpsev = xOutSevIgnore);
 void xOutDisable(char* name); // UNUSED
 S32 xOutEnabled(char* name);
 S32 xOutTrumps(char* name, xOutSeverity usersev);

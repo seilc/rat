@@ -55,7 +55,7 @@ static void _zMusicStart(U32 uWhichSlot, U32 uTune)
     xSndGroupHandle hSoundGroup = xSndMgr_GetHandle(spMusicGroup);
 
     sMusicTrack[uWhichSlot].sndAssetID = uTune;
-    sMusicTrack[uWhichSlot].sndHandle = xSndMgrPlay(hSoundGroup, uPlayFlags, NULL, NULL, NULL, &sMusicTrack[uWhichSlot].volume, NULL);
+    sMusicTrack[uWhichSlot].sndHandle = xSndMgrPlay(hSoundGroup, uPlayFlags, NULL, NULL, NULL, &sMusicTrack[uWhichSlot].volume);
 }
 
 static void _zMusicPause(U32 uWhichSlot, bool bPause)

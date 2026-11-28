@@ -83,7 +83,7 @@ void xScrFxDrawScreenSizeRectangle()
     RwVideoMode video_mode;
     RwEngineGetVideoModeInfo(&video_mode, RwEngineGetCurrentVideoMode());
 
-    xScrFxDrawBox(0.0f, 0.0f, video_mode.width, video_mode.height, 0, 0, 0, 255, false);
+    xScrFxDrawBox(0.0f, 0.0f, video_mode.width, video_mode.height, 0, 0, 0, 255);
 }
 
 void xScrFxDrawBox(F32 x1, F32 y1, F32 x2, F32 y2, U8 red, U8 green, U8 blue, U8 alpha, bool clear_z_to_far)
@@ -331,9 +331,9 @@ void xScrFxRenderLetterBox(RwCamera*)
         RwVideoMode video_mode;
         RwEngineGetVideoModeInfo(&video_mode, RwEngineGetCurrentVideoMode());
 
-        xScrFxDrawBox(0.0f, 0.0f, video_mode.width, y_offset, 0, 0, 0, sLetterBoxAlpha, false);
+        xScrFxDrawBox(0.0f, 0.0f, video_mode.width, y_offset, 0, 0, 0, sLetterBoxAlpha);
 
-        xScrFxDrawBox(0.0f, video_mode.height - y_offset, video_mode.width, video_mode.height, 0, 0, 0, sLetterBoxAlpha, false);
+        xScrFxDrawBox(0.0f, video_mode.height - y_offset, video_mode.width, video_mode.height, 0, 0, 0, sLetterBoxAlpha);
     } else {
         if (zUIMgrGetScreenLetterBox()) {
             zUIMgrSetScreenLetterBox(false);
@@ -369,10 +369,10 @@ void xScrFxDrawSafeArea()
     S32 right = screenWidth - xMargin;
     S32 width = 2;
 
-    xScrFxDrawBox((F32)left - width, (F32)top - width, (F32)right + width, top, 255, 0, 0, 255, false);
-    xScrFxDrawBox((F32)left - width, bottom, (F32)right + width, (F32)bottom + width, 255, 0, 0, 255, false);
-    xScrFxDrawBox((F32)left - width, top, left, bottom, 255, 0, 0, 255, false);
-    xScrFxDrawBox(right, top, (F32)right + width, bottom, 255, 0, 0, 255, false);
+    xScrFxDrawBox((F32)left - width, (F32)top - width, (F32)right + width, top, 255, 0, 0, 255);
+    xScrFxDrawBox((F32)left - width, bottom, (F32)right + width, (F32)bottom + width, 255, 0, 0, 255);
+    xScrFxDrawBox((F32)left - width, top, left, bottom, 255, 0, 0, 255);
+    xScrFxDrawBox(right, top, (F32)right + width, bottom, 255, 0, 0, 255);
 }
 
 struct xGlare
@@ -466,7 +466,7 @@ void xScrFXFullScreenGlareRender()
             color.alpha = alpha;
 
             if (!sFullScreenGlareTexturePtr)
-                sFullScreenGlareTexturePtr = (RwTexture*)xSTFindAsset(sFullScreenGlareTextureID, NULL);
+                sFullScreenGlareTexturePtr = (RwTexture*)xSTFindAsset(sFullScreenGlareTextureID);
             if (sFullScreenGlareTexturePtr) {
                 RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(sFullScreenGlareTexturePtr));
             } else {
@@ -1018,7 +1018,7 @@ static void LensFlareSourceCB(void* obj, U32 type, void* data)
         for (S32 i = 0; i < (S32)source->asset->numElements; i++) {
             xScrFxLensFlareElement* element = source->asset->elementArray[i];
             if (!element->texture) {
-                RwTexture* tex = (RwTexture*)xSTFindAsset(element->textureID, NULL);
+                RwTexture* tex = (RwTexture*)xSTFindAsset(element->textureID);
                 element->texture = tex;
                 RwRaster* raster = RwTextureGetRaster(element->texture);
 
@@ -1204,7 +1204,7 @@ static void xScrFxLensFlare_RenderElements(RwRaster*, RwFrame* frame, U8 vCol, v
     xTEMPTWEAKS_END
 
     if (override_texture) {
-        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster((RwTexture*)xSTFindAsset(override_texture, NULL)));
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster((RwTexture*)xSTFindAsset(override_texture)));
     } else
 #endif
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gxFlareTexture));

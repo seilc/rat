@@ -123,7 +123,7 @@ void zLOD_Setup(F32 fadeDistance)
     for (i = 0; i < sLODTableCount; i++) {
         sLODTableList[i].noRenderDist *= sLODTableList[i].noRenderDist;
         if (sLODTableList[i].baseBucket) {
-            RpAtomic* model = (RpAtomic*)xSTFindAsset((U32)sLODTableList[i].baseBucket, NULL);
+            RpAtomic* model = (RpAtomic*)xSTFindAsset((U32)sLODTableList[i].baseBucket);
             if (model) {
                 sLODTableList[i].baseBucket = xModelBucket_GetBuckets(model);
             } else {
@@ -134,7 +134,7 @@ void zLOD_Setup(F32 fadeDistance)
 
         for (j = 0; j < 3; j++) {
             if (sLODTableList[i].lodBucket[j]) {
-                RpAtomic* model = (RpAtomic*)xSTFindAsset((U32)sLODTableList[i].lodBucket[j], NULL);
+                RpAtomic* model = (RpAtomic*)xSTFindAsset((U32)sLODTableList[i].lodBucket[j]);
                 if (model) {
                     sLODTableList[i].lodBucket[j] = xModelBucket_GetBuckets(model);
                 } else {

@@ -98,7 +98,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
         zUIIncrediblesSetPauseType(PAUSE_MAINMENU);
         if (xTRCPadCountWereActiveTotal() == 1) {
             secondPlayerPort = -1;
-            infoText->SetText(xTextFindString(xStrHash("UIS TXT SELECT PLYR 2"), NULL));
+            infoText->SetText(xTextFindString(xStrHash("UIS TXT SELECT PLYR 2")));
         }
         break;
     case eEventUISignalDeactivatedScreen:
@@ -138,7 +138,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
                 secondPlayerText->current.color.r = 220;
                 secondPlayerText->current.color.g = 140;
                 secondPlayerText->current.color.b = 40;
-                infoText->SetText(xTextFindString(xStrHash("UIS TXT PRESS START TO DROP"), NULL));
+                infoText->SetText(xTextFindString(xStrHash("UIS TXT PRESS START TO DROP")));
                 zEntEvent(infoImage, eEventVisible);
                 secondPlayerPort = pUICustomControllerManager->portPressedStart;
             } else {
@@ -147,7 +147,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
                 secondPlayerText->current.color.r = 0;
                 secondPlayerText->current.color.g = 0;
                 secondPlayerText->current.color.b = 0;
-                infoText->SetText(xTextFindString(xStrHash("UIS TXT SELECT PLYR 2"), NULL));
+                infoText->SetText(xTextFindString(xStrHash("UIS TXT SELECT PLYR 2")));
                 zEntEvent(infoImage, eEventInvisible);
             }
             zUIAutoScreenManagerFocusOffUnselect();
@@ -170,7 +170,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                xTextFindString(xStrHash("UIS TXT RETURN TO MAIN MENU TXT"), NULL));
+                xTextFindString(xStrHash("UIS TXT RETURN TO MAIN MENU TXT")));
         } else {
             ResetMriOnLeft();
             zUIAutoScreenManagerFocusOnSelect();
@@ -191,5 +191,5 @@ void zUICustomControllerManager::ShowSystemMessage(xBase* from, U32 strHash)
     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetPortInititatedSystemMessage(portPressedStart);
     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
         zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0,
-        xTextFindString(strHash, NULL));
+        xTextFindString(strHash));
 }

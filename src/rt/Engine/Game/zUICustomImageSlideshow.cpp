@@ -70,7 +70,7 @@ void zUICustomImageSlideshow::UpdateTexture()
     U32 textureID = xGroupGetItem(m_TextureGroup, m_CurrentImage);
 
     zUIImage* image = (zUIImage*)ui;
-    image->SetTexture(textureID, false);
+    image->SetTexture(textureID);
 }
 
 #if DEBUG || RELEASE

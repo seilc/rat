@@ -26,7 +26,7 @@ class xParticleBatchGroup
 public:
     void create();
 #if DEBUG || RELEASE
-    S32 create_system(const xParticleBatchSystem& system, const char* dbgFile, S32 dbgLine);
+    S32 create_system(const xParticleBatchSystem& system, const char* dbgFile, S32 dbgLine = 0);
     void add_tweaks(S32* system_id, const char* prefix);
     static void on_reload(const tweak_info& info);
 #else
@@ -36,7 +36,7 @@ public:
 
 #if DEBUG || RELEASE
 #define xPARTICLEBATCHGROUP_CREATE_SYSTEM_L(group, system, line) (group).create_system((system), __FILE__, (line))
-#define xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(group, system, name) (group).create_system((system), (name), 0)
+#define xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(group, system, name) (group).create_system((system), (name))
 #else
 #define xPARTICLEBATCHGROUP_CREATE_SYSTEM_L(group, system, line) (group).create_system((system))
 #define xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(group, system, name) (group).create_system((system))
@@ -61,7 +61,7 @@ S32 xParticleBatchAddSystem(const xParticleBatchSystem& system);
 
 #define xPARTICLEBATCHADDSYSTEM(system) xPARTICLEBATCHADDSYSTEM_L(system, __LINE__)
 void xParticleBatchReplaceSystem(S32 system_id, const xParticleBatchSystem& system);
-F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks);
+F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks = 0);
 S32 xParticleBatchEmit(S32 system_id, S32 amount, U8** mem);
 U8* xParticleBatchEmit(S32 system_id); // UNUSED
 

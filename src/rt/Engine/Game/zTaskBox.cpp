@@ -219,7 +219,7 @@ void ztaskbox::load(xBase& data, xDynAsset& asset, size_t asset_size)
 bool ztaskbox::exists(state_enum state)
 {
     U32 id = asset->stages[state];
-    return id && xSTFindAsset(id, NULL);
+    return id && xSTFindAsset(id);
 }
 
 void ztaskbox::set_state(state_enum state)
@@ -297,7 +297,7 @@ const char* ztaskbox::get_text(U32 id)
     }
 
     if (!id) return NULL;
-    const char* text = xTextFindString(id, NULL);
+    const char* text = xTextFindString(id);
     if (text == NULL) return NULL;
     else return text;
 }

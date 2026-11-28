@@ -521,7 +521,7 @@ void xSndMgr_CutscenePause(xSndVoiceInfo* pVoice, bool bPaused)
             xSndMgr_Pause(pVoice, bPaused);
         }
         else if (bPaused) {
-            xSndMgr_Stop(pVoice, true);
+            xSndMgr_Stop(pVoice);
         }
 }
 
@@ -624,7 +624,7 @@ void xSndMgrUpdate(F32 dt)
 
 void xSndMgrSceneExit()
 {
-    xSndMgrStopSounds(xSndCat_ALL, false, false);
+    xSndMgrStopSounds(xSndCat_ALL, false);
 
     xSndMgrUpdate(0.0f);
 
@@ -660,7 +660,7 @@ void xSndMgrStopSounds(S16 eSoundCategory, bool bSkipPaused, bool bInReset)
             done = true;
             for (S32 i = 0; i < XSND_TOTAL_VOICES; i++) {
                 if (((gSnd.voice[i].flags & xSnd_ACTIVE) || (gSnd.voice[i].flags & xSnd_INAUDIBLE)) && (!bSkipPaused || !(gSnd.voice[i].flags & xSnd_PAUSED))) {
-                    xSndMgr_Stop(&gSnd.voice[i], true);
+                    xSndMgr_Stop(&gSnd.voice[i]);
                     if (gSnd.voice[i].flags != 0)
                         done = false;
                 }
@@ -677,13 +677,13 @@ void xSndMgrStopSounds(S16 eSoundCategory, bool bSkipPaused, bool bInReset)
         for (S32 i = 0; i < XSND_TOTAL_VOICES; i++) {
             if (((gSnd.voice[i].flags & xSnd_ACTIVE) || (gSnd.voice[i].flags & xSnd_INAUDIBLE)) && (!bSkipPaused || !(gSnd.voice[i].flags & xSnd_PAUSED)))
                 if (gSnd.voice[i].category != xSndCat_MUSIC)
-                    xSndMgr_Stop(&gSnd.voice[i], true);
+                    xSndMgr_Stop(&gSnd.voice[i]);
         }
     } else {
         for (S32 i = 0; i < XSND_TOTAL_VOICES; i++) {
             if (((gSnd.voice[i].flags & xSnd_ACTIVE) || (gSnd.voice[i].flags & xSnd_INAUDIBLE)) && (!bSkipPaused || !(gSnd.voice[i].flags & xSnd_PAUSED)))
                 if (eSoundCategory == gSnd.voice[i].category)
-                    xSndMgr_Stop(&gSnd.voice[i], true);
+                    xSndMgr_Stop(&gSnd.voice[i]);
         }
     }
 }
@@ -693,7 +693,7 @@ void xSndMgrStopPausedSounds(S16 eSoundCategory)
     if (eSoundCategory == xSndCat_ALL) {
         for (S32 i = 0; i < XSND_TOTAL_VOICES; i++) {
             if (((gSnd.voice[i].flags & xSnd_ACTIVE) || (gSnd.voice[i].flags & xSnd_INAUDIBLE)) && (gSnd.voice[i].flags & xSnd_PAUSED)) {
-                xSndMgr_Stop(&gSnd.voice[i], true);
+                xSndMgr_Stop(&gSnd.voice[i]);
             }
         }
         FSOUND_AUXFX_ShutdownEffect(0);
@@ -703,13 +703,13 @@ void xSndMgrStopPausedSounds(S16 eSoundCategory)
         for (S32 i = 0; i < XSND_TOTAL_VOICES; i++) {
             if (((gSnd.voice[i].flags & xSnd_ACTIVE) || (gSnd.voice[i].flags & xSnd_INAUDIBLE)) && (gSnd.voice[i].flags & xSnd_PAUSED))
                 if (gSnd.voice[i].category != xSndCat_MUSIC)
-                    xSndMgr_Stop(&gSnd.voice[i], true);
+                    xSndMgr_Stop(&gSnd.voice[i]);
         }
     } else {
         for (S32 i = 0; i < XSND_TOTAL_VOICES; i++) {
             if (((gSnd.voice[i].flags & xSnd_ACTIVE) || (gSnd.voice[i].flags & xSnd_INAUDIBLE)) && (gSnd.voice[i].flags & xSnd_PAUSED))
                 if (eSoundCategory == gSnd.voice[i].category)
-                    xSndMgr_Stop(&gSnd.voice[i], true);
+                    xSndMgr_Stop(&gSnd.voice[i]);
         }
     }
 }
@@ -855,7 +855,7 @@ xSndGroupHandle xSndMgrGetSoundGroup(U32 uSoundGroupNameHash)
         if (gShowSoundMessages) iprintf("bAD HASH\n");
         return ISND_INVALID_SND_GROUP_HANDLE;
     }
-    xSndGroupHandle retHandle = (xSndGroupHandle)xSTFindAsset(uSoundGroupNameHash, NULL);
+    xSndGroupHandle retHandle = (xSndGroupHandle)xSTFindAsset(uSoundGroupNameHash);
     if (!retHandle) {
         if (gShowSoundMessages) iprintf("No group by ID %X\n", uSoundGroupNameHash);
         return ISND_INVALID_SND_GROUP_HANDLE;
@@ -1017,12 +1017,12 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
     }
 
     if (pSnd->eSoundCategory == xSndCat_CUTSCENE) {
-        xSndMgrStopSounds(xSndCat_DIALOG, false, false);
-        xSndMgrStopSounds(xSndCat_DIALOG_3D, false, false);
+        xSndMgrStopSounds(xSndCat_DIALOG, false);
+        xSndMgrStopSounds(xSndCat_DIALOG_3D, false);
     }
     else if (pSnd->eSoundCategory == xSndCat_DIALOG || pSnd->eSoundCategory == xSndCat_DIALOG_3D) {
-        xSndMgrStopSounds(xSndCat_DIALOG, true, false);
-        xSndMgrStopSounds(xSndCat_DIALOG_3D, true, false);
+        xSndMgrStopSounds(xSndCat_DIALOG, true);
+        xSndMgrStopSounds(xSndCat_DIALOG_3D, true);
     }
 
     xSndVoiceInfo* vp = xSndGetFreeVoiceInfo(pSnd, iFlags);
@@ -1255,7 +1255,7 @@ void xSndMgrStop(xSndHandle& hSound)
     }
     xSndVoiceInfo* voice = xSndMgrGetVoice(hSound);
     if (voice) {
-        xSndMgr_Stop(voice, true);
+        xSndMgr_Stop(voice);
     }
     hSound = XSNDMGR_INVALID_SND_HANDLE;
 }
@@ -1319,7 +1319,7 @@ void xSndMgrStopChildren(xEnt* pParentEnt)
 {
     for (U32 i = 0; i < XSND_TOTAL_VOICES; i++) {
         if ((gSnd.voice[i].flags & xSnd_ACTIVE) && gSnd.voice[i].pParent == pParentEnt) {
-            xSndMgr_Stop(&gSnd.voice[i], true);
+            xSndMgr_Stop(&gSnd.voice[i]);
         }
     }
 }

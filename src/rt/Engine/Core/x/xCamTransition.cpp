@@ -256,7 +256,7 @@ xCamPathBias::xCamPathBias(zEntTrigger* triggerEnt)
 
 void xCamPathBias::ResetCurve()
 {
-    mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID, NULL);
+    mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID);
     xASSERT_FMT_L(327, mCurve,
         "Cannot Find Control Curve ID %x for Camera Transition Volume %s. This is BAD!",
         mTrigger->Asset().camTransition.curveID,
@@ -457,7 +457,7 @@ void xCamPathBias::DebugRender()
 
     const xNurbs* pCurve = mCurve;
 
-    xDrawSetColor(255, 0, 255, 255);
+    xDrawSetColor(255, 0, 255);
     
     F32 step = mRenderIncU;
     F32 end = pCurve->end();
@@ -477,9 +477,9 @@ void xCamPathBias::DebugRender()
 
         bool p1OutOfBounds = !mTrigger->PointIntersects(p1);
         if (p0OutOfBounds || p1OutOfBounds)
-            xDrawSetColor(255, 255, 0, 255);
+            xDrawSetColor(255, 255, 0);
         else
-            xDrawSetColor(255, 0, 255, 255);
+            xDrawSetColor(255, 0, 255);
 
         xDrawLine(&p0, &p1);
         
@@ -489,9 +489,9 @@ void xCamPathBias::DebugRender()
     
     xVec3 end1 = p1;
 
-    xDrawSetColor(255, 255, 255, 255);
+    xDrawSetColor(255, 255, 255);
     pCurve->evaluate(mBias.Goal(), p0);
-    xDrawSphere(&p0, 0.1f, 0xC0006);
+    xDrawSphere(&p0, 0.1f);
 
     end0.y = end1.y = 0.5f * (end0.y + end1.y);
 
@@ -503,12 +503,12 @@ void xCamPathBias::DebugRender()
 
     end0.AddScale(perp, 2.0f);
     end1.AddScale(perp, 2.0f);
-    xDrawSetColor(128, 128, 128, 255);
+    xDrawSetColor(128, 128, 128);
     xDrawLine(&end0, &end1);
 
     xVec3 bead;
     bead.AddScale(end0, toEnd1, mBias);
-    xDrawSetColor(255, 255, 255, 255);
-    xDrawSphere(&bead, 0.1f, 0xC0006);
+    xDrawSetColor(255, 255, 255);
+    xDrawSphere(&bead, 0.1f);
 }
 #endif

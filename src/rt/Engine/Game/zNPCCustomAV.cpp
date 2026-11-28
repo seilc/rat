@@ -53,7 +53,7 @@ void zNPCCustomAV::Reset()
         soundState = eCUSTOMAVSTATE_Finished;
 
     if (asset->faceTargetID > 1)
-        movepointAsset = (xMovePointAsset*)xSTFindAsset(asset->faceTargetID, NULL);
+        movepointAsset = (xMovePointAsset*)xSTFindAsset(asset->faceTargetID);
     else
         movepointAsset = NULL;
 }
@@ -112,7 +112,7 @@ void zNPCCustomAV::Update(zNPC::zNPCCommon* npc, F32 dt)
         if (soundDelay <= 0.0f) {
             soundGroupHandle = xSndMgrGetSoundGroup(asset->soundGroupID);
             if (soundGroupHandle) {
-                soundHandle = xSndMgrPlay(soundGroupHandle, 0, NULL, NULL, NULL, NULL, NULL);
+                soundHandle = xSndMgrPlay(soundGroupHandle, 0, NULL);
             }
 
             soundState = eCUSTOMAVSTATE_Playing;

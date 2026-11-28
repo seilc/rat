@@ -36,24 +36,24 @@ bool zCompLogicSpringBoard::SystemEvent(xBase*, xBase*, U32, const F32*, xBase*,
 
 void zCompLogicSpringBoard::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "TEMP01_L_CARRY01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_PUTDOWN01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_SPRINGBEGIN01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_SPRINGBOUNCE01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_SPRINGDONE01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP01_L_SPRINGIDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_CARRY01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_PUTDOWN01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_SPRINGBEGIN01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_SPRINGBOUNCE01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_SPRINGDONE01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP01_L_SPRINGIDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }
 
 void zCompLogicSpringBoard::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, IsPlayerInRange, 0.0f);
-    AddSwitchTest(1, 2, IsAnimationStopped, 0.0f);
-    AddSwitchTest(2, 3, IsPlayerOutRange, 0.0f);
-    AddSwitchTest(3, 0, IsAnimationStopped, 0.0f);
+    AddSwitchTest(0, 1, IsPlayerInRange);
+    AddSwitchTest(1, 2, IsAnimationStopped);
+    AddSwitchTest(2, 3, IsPlayerOutRange);
+    AddSwitchTest(3, 0, IsAnimationStopped);
 
     AddPopTest(4, IsAnimationStopped, 0.0f);
 }
@@ -251,7 +251,7 @@ void zSpringBoardPatrol::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP01_L_MOVE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP01_L_MOVE01");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
@@ -291,7 +291,7 @@ void zSpringBoardTurnAround::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP01_L_SPRINGBEGIN01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP01_L_SPRINGBEGIN01");
     }
 }
 
@@ -312,7 +312,7 @@ void zSpringBoardIdle::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP01_L_SPRINGIDLE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP01_L_SPRINGIDLE01");
     }
 }
 
@@ -333,7 +333,7 @@ void zSpringBoardLaunch::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP01_L_SPRINGBOUNCE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP01_L_SPRINGBOUNCE01");
     }
 }
 
@@ -354,6 +354,6 @@ void zSpringBoardGoToPatrol::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("TEMP01_L_SPRINGDONE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("TEMP01_L_SPRINGDONE01");
     }
 }

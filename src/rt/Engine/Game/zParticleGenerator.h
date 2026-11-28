@@ -82,8 +82,8 @@ struct zParticleGenerator : xBase
 
     void create(zParticleSystem&, zParticleAsset& asset);
     virtual void reset();
-    virtual void activate(xEnt*);
-    virtual void deactivate(xEnt*);
+    virtual void activate(xEnt* = NULL);
+    virtual void deactivate(xEnt* = NULL);
     virtual bool cullUpdate();
     virtual void pause();
     virtual void resume();

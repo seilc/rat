@@ -83,7 +83,7 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
 
     t->eventFunc = xParEmitterEventCB;
     t->tasset = pea;
-    t->prop = (xParEmitterPropsAsset*)xSTFindAsset(pea->propID, NULL);
+    t->prop = (xParEmitterPropsAsset*)xSTFindAsset(pea->propID);
     if (!t->prop) {
         t->prop = &sDummyProp;
     }
@@ -498,14 +498,14 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                     emitAgain = FALSE;
 
                     if (!emitObj) {
-                        emitObj = (xBase*)xSTFindAsset(xGroupGetItem(g, get_rnd_group_idx), NULL);
+                        emitObj = (xBase*)xSTFindAsset(xGroupGetItem(g, get_rnd_group_idx));
                         if (emitObj)
                             marker = TRUE;
                     }
                 } else {
                     emitObj = xGroupGetItemPtr(g, attachGroupIndex);
                     if (!emitObj) {
-                        emitObj = (xBase*)xSTFindAsset(xGroupGetItem(g, attachGroupIndex), NULL);
+                        emitObj = (xBase*)xSTFindAsset(xGroupGetItem(g, attachGroupIndex));
                         if (emitObj) {
                             marker = TRUE;
                         }
@@ -586,10 +586,10 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
             if (p) {
                 last_p = p;
 
-                life = xParInterpCompute(prop->life.interp, &prop->life, pe->rate_time, TRUE, 0.0f);
+                life = xParInterpCompute(prop->life.interp, &prop->life, pe->rate_time);
 
-                size_birth = xParInterpCompute(prop->size_birth.interp, &prop->size_birth, pe->rate_time, TRUE, 0.0f);
-                size_death = xParInterpCompute(prop->size_death.interp, &prop->size_death, pe->rate_time, TRUE, 0.0f);
+                size_birth = xParInterpCompute(prop->size_birth.interp, &prop->size_birth, pe->rate_time);
+                size_death = xParInterpCompute(prop->size_death.interp, &prop->size_death, pe->rate_time);
 
                 p->m_lifetime = life;
                 p->totalLifespan = life;
@@ -607,8 +607,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                 p->m_rotdeg[2] = pe->rot[2];
 
                 for (S32 c = 0; c < 4; c++) {
-                    F32 fc1 = xParInterpCompute(prop->color_birth[c].interp, &prop->color_birth[c], pe->rate_time, TRUE, 0.0f);
-                    F32 fc2 = xParInterpCompute(prop->color_death[c].interp, &prop->color_death[c], pe->rate_time, TRUE, 0.0f);
+                    F32 fc1 = xParInterpCompute(prop->color_birth[c].interp, &prop->color_birth[c], pe->rate_time);
+                    F32 fc2 = xParInterpCompute(prop->color_death[c].interp, &prop->color_death[c], pe->rate_time);
 
                     p->m_cfl[c] = fc1;
                     p->m_c[c] = fc1;
@@ -1114,7 +1114,7 @@ void on_change_texture(const tweak_info& info)
     if (!asys.textureID)
         sys.txtr_particle = NULL;
     else
-        sys.txtr_particle = (RwTexture*)xSTFindAsset(asys.textureID, NULL);
+        sys.txtr_particle = (RwTexture*)xSTFindAsset(asys.textureID);
 }
 
 }
@@ -1134,7 +1134,7 @@ static void add_tweaks(xParEmitter& emit)
 
     char name[128];
     sprintf(name, "Particle Emitters|%s", get_asset_name(emit.tasset));
-    static tweak_callback cb_explode = tweak_callback::create_expand(on_expand_emitter, NULL);
+    static tweak_callback cb_explode = tweak_callback::create_expand(on_expand_emitter);
     xTWEAK_BRANCH(name, &cb_explode, &emit, 2);
 }
 

@@ -228,7 +228,7 @@ void zParticleSetup()
         for (; gen != end_gen; gen++) {
             sprintf(prefix, "FX|Particles|%s|%s", (*sys)->name, xSTAssetNameOrID((*gen)->asset->id));
             sprintf((*gen)->tweakPrefix, "%s|", prefix);
-            static tweak_callback tweakCallback = tweak_callback::create_expand(zParticleGenerator::addTweaksCB, NULL);
+            static tweak_callback tweakCallback = tweak_callback::create_expand(zParticleGenerator::addTweaksCB);
             xTWEAK_BRANCH(prefix, &tweakCallback, *gen, 2);
         }
     }
@@ -347,11 +347,11 @@ void zParticleGenerator::event_handler(xBase*, xBase* to, U32 event, const F32* 
         gen.reset();
         break;
     case eEventOn:
-        gen.activate(NULL);
+        gen.activate();
         gen.lifetime = argf[0];
         break;
     case eEventOff:
-        gen.deactivate(NULL);
+        gen.deactivate();
         break;
     }
 }
@@ -403,9 +403,9 @@ void zParticleGenerator::on_tweaked(const tweak_info& info)
 {
     zParticleGenerator* gen = (zParticleGenerator*)info.context;
     if (*(S32*)info.value & info.flag_context.mask)
-        gen->activate(NULL);
+        gen->activate();
     else
-        gen->deactivate(NULL);
+        gen->deactivate();
 }
 
 void zParticleGenerator::add_tweaks(const char* prefix)

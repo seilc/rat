@@ -164,9 +164,9 @@ void zParticleGeneratorRain::update(F32 dt)
     F32 height = locator.get_height();
 
     if (firstEmit) {
-        emitted += xParticleBatchRequest(batch_id, height * (asset->rate * locator.get_area() * 0.01f) / a.gravity, 0);
+        emitted += xParticleBatchRequest(batch_id, height * (asset->rate * locator.get_area() * 0.01f) / a.gravity);
     } else {
-        emitted += xParticleBatchRequest(batch_id, dt * (asset->rate * locator.get_area() * 0.01f), 0);
+        emitted += xParticleBatchRequest(batch_id, dt * (asset->rate * locator.get_area() * 0.01f));
     }
 
     S32 emit = emitted;
@@ -216,7 +216,7 @@ void zParticleGeneratorRain::create(zParticleSystemRain& system, zParticleAsset&
 
     xParticleBatchSystem batch;
     batch.pool_type = PGT_COLOR_MAT;
-    batch.rs.texture = !asset.texture ? NULL : (RwTexture*)xSTFindAsset(asset.texture, NULL);
+    batch.rs.texture = !asset.texture ? NULL : (RwTexture*)xSTFindAsset(asset.texture);
     batch.rs.src_blend = rwBLENDSRCALPHA;
     batch.rs.dst_blend = rwBLENDINVSRCALPHA;
     batch.rs.flags = ptank_pool::FLAG_ORDERED;
@@ -249,7 +249,7 @@ void zParticleGeneratorRain::reset()
 
 void zParticleGeneratorRain::activate(xEnt*)
 {
-    zParticleGenerator::activate(NULL);
+    zParticleGenerator::activate();
     locator.activate(*asset, attach_to);
 
     xASSERT_FMT_L(230, asset->volume_type == zParticleAsset::VOLUME_BOX || asset->volume_type == zParticleAsset::VOLUME_CIRCLE, "Must use a Box or Circle volume with Rain.");
@@ -260,7 +260,7 @@ void zParticleGeneratorRain::deactivate(xEnt*)
 {
     pause();
     locator.deactivate();
-    zParticleGenerator::deactivate(NULL);
+    zParticleGenerator::deactivate();
 }
 
 void zParticleGeneratorRain::resume()

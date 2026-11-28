@@ -194,13 +194,13 @@ void xHierarchyBoundInit(xHierarchyBound* bound, const xHierarchyBoundInitData* 
 void xHierarchyBoundDraw(const xHierarchyBound* bound, U8 mR, U8 mG, U8 mB, U8 mA, U8 sR, U8 sG, U8 sB, U8 sA, S8 hilight, U8 hR, U8 hG, U8 hB, U8 hA)
 {
     xDrawSetColor(mR, mG, mB, mA);
-    xDrawSphere(&bound->master, 0xC0006);
+    xDrawSphere(&bound->master);
 
     xDrawSetColor(sR, sG, sB, sA);
     for (U32 i = 0; i < bound->count; i++) {
         if ((S32)i == hilight)
             xDrawSetColor(hR, hG, hB, hA);
-        xDrawSphere(&bound->nodes[i].sphere, 0xC0006);
+        xDrawSphere(&bound->nodes[i].sphere);
         if ((S32)i == hilight)
             xDrawSetColor(sR, sG, sB, sA);
     }

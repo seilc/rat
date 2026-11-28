@@ -21,7 +21,7 @@ public:
     F32 get_angle_difference(const xVec3* direction) const;
     F32 get_angle_difference(const xVec3* startDir, const xVec3* endDir) const; // UNUSED
     void turn(F32 angle_difference); // UNUSED
-    F32 turn_to_face(const xVec3* direction, F32 dt, F32 turning_speed);
+    F32 turn_to_face(const xVec3* direction, F32 dt, F32 turning_speed = -1.0f);
     F32 turn_to_face_pos(xVec3* pos, F32 dt, F32 turning_speed); // UNUSED
     F32 apply_angle_diff(F32 angle_difference, F32 dt, F32 turning_speed);
     F32 turn_to_face(F32 angle, F32 dt, F32 turning_speed); // UNUSED

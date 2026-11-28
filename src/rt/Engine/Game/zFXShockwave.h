@@ -11,6 +11,6 @@ void zFXShockwaveSceneReset();
 void zFXShockwaveUpdate(F32 dt);
 void zFXShockwaveRender();
 void zFXShockwaveSceneExit();
-bool zFXShockwaveStart(zFXShockwaveConfig* config, const xVec3& pos, F32 scale, bool killproj);
+bool zFXShockwaveStart(zFXShockwaveConfig* config, const xVec3& pos, F32 scale, bool killproj = false);
 
 #endif

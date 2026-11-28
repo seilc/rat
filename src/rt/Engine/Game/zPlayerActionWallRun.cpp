@@ -42,8 +42,8 @@ void zPlayerActionWallRun::AddActionTransitions(xAnimTable* table)
 
 void zPlayerActionWallRun::AddInternalTransitions(xAnimTable* table)
 {
-    xAnimTableNewTransition(table, "WallRunningLeft01", "WallRunningLeftFall01", anFallCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
-    xAnimTableNewTransition(table, "WallRunningRight01", "WallRunningRightFall01", anFallCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f, NULL);
+    xAnimTableNewTransition(table, "WallRunningLeft01", "WallRunningLeftFall01", anFallCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
+    xAnimTableNewTransition(table, "WallRunningRight01", "WallRunningRightFall01", anFallCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 }
 
 void zPlayerActionWallRun::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)

@@ -36,53 +36,53 @@ void zUICustomControlOverlay::Init()
 void zUICustomControlOverlay::UpdatePlayerText()
 {
     zUIText* text = (zUIText*)zSceneFindObject(xStrHash("UI PLY LSTICK TEXT"));
-    text->SetText(xTextFindString(xStrHash("MRI TXT LEFTSTICK"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT LEFTSTICK")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY RIGHTSTICK TEXT"));
     xASSERT_L(34, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT RIGHTSTICK"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT RIGHTSTICK")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY LTRIGGER TEXT"));
     xASSERT_L(38, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT LTRIGGER"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT LTRIGGER")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY RTRIGGER TEXT"));
     xASSERT_L(42, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT RTRIGGER"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT RTRIGGER")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY START TEXT"));
     xASSERT_L(46, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT START"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT START")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY Y TEXT"));
     xASSERT_L(50, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT Y"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT Y")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY X TEXT"));
     xASSERT_L(54, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT X"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT X")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY A TEXT"));
     xASSERT_L(58, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT A"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT A")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY B TEXT"));
     xASSERT_L(62, text);
     if (currPlayer)
-        text->SetText(xTextFindString(xStrHash("FRO TXT B"), NULL));
+        text->SetText(xTextFindString(xStrHash("FRO TXT B")));
     else
-        text->SetText(xTextFindString(xStrHash("MRI TXT B"), NULL));
+        text->SetText(xTextFindString(xStrHash("MRI TXT B")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI PLY WHITE TEXT"));
     xASSERT_L(69, text);
-    text->SetText(xTextFindString(xStrHash("MRI TXT WHITE"), NULL));
+    text->SetText(xTextFindString(xStrHash("MRI TXT WHITE")));
 
     text = (zUIText*)zSceneFindObject(xStrHash("UI MAIN TITLE TEXT"));
     xASSERT_L(73, text);
     if (currPlayer)
-        text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS-CONTROLS TITLE FRO"), NULL));
+        text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS-CONTROLS TITLE FRO")));
     else
-        text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS-CONTROLS TITLE MRI"), NULL));
+        text->SetText(xTextFindString(xStrHash("UI TXT OPTIONS-CONTROLS TITLE MRI")));
 }
 
 void zUICustomControlOverlay::PreUpdate(F32)

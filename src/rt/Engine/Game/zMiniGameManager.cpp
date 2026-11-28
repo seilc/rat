@@ -129,7 +129,7 @@ void zMiniGameManager::Exit()
     mgr->UnregisterMiniGame();
 
 #if DEBUG || RELEASE
-    xDebugRemoveTweaks(TWEAK_PREFIX, NULL, NULL);
+    xDebugRemoveTweaks(TWEAK_PREFIX);
 #endif
 }
 

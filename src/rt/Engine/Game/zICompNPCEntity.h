@@ -62,7 +62,7 @@ class zICompNPCEntity : public zIComponent<zNPCBase>, public xEnt
 public:
     void Render();
     void SetAnimState(U32 new_stateID, F32 blend, xModelInstance* model);
-    void SetAnimState(const char* new_state, F32 blend, xModelInstance* model);
+    void SetAnimState(const char* new_state, F32 blend = 0.3f, xModelInstance* model = NULL);
     void SetAnimState(const char* new_state, F32 blend, F32 dest_time, xModelInstance* model);
     void SetAnimSpeed(F32 speed);
     F32 GetAnimTime();

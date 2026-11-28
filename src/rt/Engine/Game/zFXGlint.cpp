@@ -36,7 +36,7 @@ void zFX::glint::setup()
 
 void zFX::glint::scene_setup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_glare_hit_64, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_glare_hit_64);
     xASSERT_FMT_L(57, texture != NULL, "Missing glint texture 0x%08X\n", HASH_glare_hit_64);
 
     xParticleBatchSystem batch_system;
@@ -78,7 +78,7 @@ void zFX::glint::emit(const xVec3& position, F32& emit_remaining, F32 dt, config
     }
 
     F32 time_passed = (1.0f - emit_remaining) / cfg->emit_rate;
-    emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * dt, 0);
+    emit_remaining += xParticleBatchRequest(system_id, cfg->emit_rate * dt);
 
     S32 emit = emit_remaining;
     emit_remaining -= emit;

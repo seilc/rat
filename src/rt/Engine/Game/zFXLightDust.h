@@ -52,7 +52,7 @@ public:
     static void scene_setup();
     static void add_tweaks(const char* prefix, config* dust);
     static void emit(const xVec3& position, const xVec3& normal, F32& emit_remaining, const xVec3& velocity, F32 dt,
-                     config* cfg, F32 velocity_scale, F32 emit_scale);
+                     config* cfg, F32 velocity_scale = 1.0f, F32 emit_scale = 1.0f);
     static void emit_line(const xVec3& startPos, const xVec3& endPos, const xVec3& normal, F32& emit_remaining,
                           const xVec3& velocity, F32 dt, config* cfg); // UNUSED
     static S32 update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*);

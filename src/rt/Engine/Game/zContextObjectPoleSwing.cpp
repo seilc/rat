@@ -75,7 +75,7 @@ bool zContextObjectPoleSwing::CanMount(zCommonPlayer* player, MountData& mountDa
 #if DEBUG || RELEASE
     if (debugDraw) {
         xDrawSetColor(g_PINK);
-        xDrawSphere(&handPos, 0.3f, 0xC0006);
+        xDrawSphere(&handPos, 0.3f);
     }
 #endif
 

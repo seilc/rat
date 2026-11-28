@@ -11,7 +11,7 @@
 
 #include <string.h>
 
-static void CLAMP021(F32 min, F32* test, F32 max)
+static void CLAMP021(F32 min, F32* test, F32 max = 1.0f)
 {
     if (*test < min)
         *test = min;
@@ -93,7 +93,7 @@ void zNPCPerceptionTarget::UpdatePriorityHealth(zNPC::zNPCCommon*, F32 importanc
         if (player->IsDead())
             hpPriority = -10.0f;
         else
-            CLAMP021(0.0f, &hpPriority, 1.0f);
+            CLAMP021(0.0f, &hpPriority);
     }
     AddToPriority("Health", hpPriority, importance);
 }
@@ -106,7 +106,7 @@ void zNPCPerceptionTarget::UpdatePriorityDistance(zNPC::zNPCCommon* owner, F32 i
         distPriority = 1.0f;
     else {
         F32 tempPriority = distSq / 900.0f;
-        CLAMP021(0.0f, &tempPriority, 1.0f);
+        CLAMP021(0.0f, &tempPriority);
         distPriority = 1.0f - tempPriority;
     }
     AddToPriority("Distance", distPriority, importance);
@@ -123,7 +123,7 @@ void zNPCPerceptionTarget::UpdatePriorityFacing(zNPC::zNPCCommon* owner, F32 imp
     if (toTargetDir.length2() > 0.0f) {
         toTargetDir.normalize();
         facingPriority = toTargetDir.dot(*ownerDir);
-        CLAMP021(0.0f, &facingPriority, 1.0f);
+        CLAMP021(0.0f, &facingPriority);
     }
     AddToPriority("Facing", facingPriority, importance);
 }
@@ -145,7 +145,7 @@ void zNPCPerceptionTarget::UpdatePriorityEquallyDivide(zNPC::zNPCCommon*, F32 im
     }
     S32 diff = otherTotal - ourTotal;
     F32 maxDiff = 5.0f, dividePriority = diff / maxDiff;
-    CLAMP021(0.0f, &dividePriority, 1.0f);
+    CLAMP021(0.0f, &dividePriority);
     AddToPriority("EquallyDivide", dividePriority, importance);
 }
 
@@ -178,7 +178,7 @@ void zNPCPerceptionTarget::UpdatePriorityInaction(zNPC::zNPCCommon*, F32 importa
     if (targetEnt->baseType == eBaseTypePlayer) {
         zPlayerInput playerInput = ((zPlayer*)targetEnt)->GetPlayerInput();
         inactionPriority = playerInput.GetActionTimer() / 30.0f;
-        CLAMP021(0.0f, &inactionPriority, 1.0f);
+        CLAMP021(0.0f, &inactionPriority);
         inactionPriority = 1.0f - inactionPriority;
     }
     AddToPriority("Inaction", inactionPriority, importance);

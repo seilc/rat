@@ -112,7 +112,7 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
         bool FROCounting = FormatLastNumberLine(numbers2, numBuff2, 1, CurLine, fraction);
 
         if (CurLine != lastLine) {
-            xSndMgrPlay(xSndMgrGetSoundGroup("STATS_STOP_SGRP"), 0, NULL, NULL, NULL, NULL, NULL);
+            xSndMgrPlay(xSndMgrGetSoundGroup("STATS_STOP_SGRP"), 0, NULL);
         }
 
         if (xSndMgrIsPlaying(statCycleSound)) {
@@ -120,7 +120,7 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
                 xSndMgrStop(statCycleSound);
         }
         else if (MRICounting || FROCounting) {
-            statCycleSound = xSndMgrPlay(xSndMgrGetSoundGroup("STATS_CYCLE_SGRP"), 0, NULL, NULL, NULL, NULL, NULL);
+            statCycleSound = xSndMgrPlay(xSndMgrGetSoundGroup("STATS_CYCLE_SGRP"), 0, NULL);
         }
 
         lastLine = CurLine;
@@ -144,7 +144,7 @@ void zUICustomStatsScreen::FormatTextLines(zUIText** lines, S32 playerIndex, S32
         else
             sprintf(temp, "%s STAT STRING %d", playerString, i + 1);
 
-        const char* line = xTextFindString(xStrHash(temp), NULL);
+        const char* line = xTextFindString(xStrHash(temp));
 
         if (!line) {
             break;

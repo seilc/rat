@@ -129,11 +129,11 @@ void zMenuExit()
     xTRACE_FUNCTION_TIME_L(200, __FILE__);
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        zEntEvent(CURPLAYERS[i], eEventVisible, 0.0f, 0.0f, 0.0f, 0.0f);
+        zEntEvent(CURPLAYERS[i], eEventVisible, 0.0f);
     }
 
     zMusicKill();
-    xSndMgrStopSounds(xSndCat_ALL, false, false);
+    xSndMgrStopSounds(xSndCat_ALL, false);
 
     zCamSceneExit();
 
@@ -156,8 +156,8 @@ void zMenuSetup()
 
     for (i = 0; i < CURPLAYERS.size(); i++) {
         xAnimPlaySetState(CURPLAYERS[i]->model->Anim->Single,
-                          xAnimTableGetState(CURPLAYERS[i]->model->Anim->Table, "Menu01"), 0.0f);
-        zEntEvent(CURPLAYERS[i], eEventInvisible, 0.0f, 0.0f, 0.0f, 0.0f);
+                          xAnimTableGetState(CURPLAYERS[i]->model->Anim->Table, "Menu01"));
+        zEntEvent(CURPLAYERS[i], eEventInvisible, 0.0f);
     }
 
     xASSERT_L(248, gCurEnv);
@@ -165,12 +165,12 @@ void zMenuSetup()
 
     xSkyDome_Setup();
 
-    zEntEventAll(NULL, 0, eEventSceneBegin, NULL);
+    zEntEventAll(NULL, 0, eEventSceneBegin);
 
-    zEntEventAll(NULL, 0, eEventRoomBegin, NULL);
+    zEntEventAll(NULL, 0, eEventRoomBegin);
 
     if (globals.updateMgr) {
-        xUpdateCull_Update(globals.updateMgr, 100);
+        xUpdateCull_Update(globals.updateMgr);
     }
 
     for (i = 0; i < CURPLAYERS.size(); i++) {
@@ -179,7 +179,7 @@ void zMenuSetup()
     }
 
     if (xSTGetLocalizationEnum() == eRegionKR) {
-        zUITextAsset* asset = (zUITextAsset*)xSTFindAsset(xStrHash("UI CREATESAVE TEXT"), NULL);
+        zUITextAsset* asset = (zUITextAsset*)xSTFindAsset(xStrHash("UI CREATESAVE TEXT"));
         if (asset && asset->fontSizeW == 16) {
             asset->fontSizeW = 21;
             asset->fontSizeH = 21;
@@ -230,22 +230,22 @@ U32 zMenuLoop(S32 force_draw_black)
             case eIntroState_License:
                 if (IsPS2Demo()) {
                     draw_black = TRUE;
-                    zFMVPlay(zFMVFileGetName(eFMVFile_PixarLOGO), k_XPAD_A | k_XPAD_START, 0.1f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_DisneyLOGO), k_XPAD_A | k_XPAD_START, 0.1f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_THQLOGO), k_XPAD_A | k_XPAD_START, 0.1f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_HeavyIronLOGO), k_XPAD_A | k_XPAD_START, 0.1f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_Title), k_XPAD_A | k_XPAD_START, 0.1f, 0, true, false, false);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_PixarLOGO), k_XPAD_A | k_XPAD_START, 0.1f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_DisneyLOGO), k_XPAD_A | k_XPAD_START, 0.1f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_THQLOGO), k_XPAD_A | k_XPAD_START, 0.1f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_HeavyIronLOGO), k_XPAD_A | k_XPAD_START, 0.1f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_Title), k_XPAD_A | k_XPAD_START, 0.1f);
                     xglobals->PS2demo->inactive_timer = xglobals->PS2demo->inactive_timeout;
                     xglobals->PS2demo->gameplay_timer = xglobals->PS2demo->gameplay_timeout;
                 } else {
                     draw_black = TRUE;
-                    zFMVPlay(zFMVFileGetName(eFMVFile_PixarLOGO), k_XPAD_A | k_XPAD_START, 0.0f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_DisneyLOGO), k_XPAD_A | k_XPAD_START, 0.0f, 0, true, false, false);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_PixarLOGO), k_XPAD_A | k_XPAD_START, 0.0f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_DisneyLOGO), k_XPAD_A | k_XPAD_START, 0.0f);
                     if (xSTGetLocalizationEnum() == eRegionJP)
-                        zFMVPlay(zFMVFileGetName(eFMVFile_D3), k_XPAD_A | k_XPAD_START, 0.0f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_THQLOGO), k_XPAD_A | k_XPAD_START, 0.0f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_HeavyIronLOGO), k_XPAD_A | k_XPAD_START, 0.0f, 0, true, false, false);
-                    zFMVPlay(zFMVFileGetName(eFMVFile_Title), k_XPAD_A | k_XPAD_START, 0.0f, 0, true, false, false);
+                        zFMVPlay(zFMVFileGetName(eFMVFile_D3), k_XPAD_A | k_XPAD_START, 0.0f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_THQLOGO), k_XPAD_A | k_XPAD_START, 0.0f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_HeavyIronLOGO), k_XPAD_A | k_XPAD_START, 0.0f);
+                    zFMVPlay(zFMVFileGetName(eFMVFile_Title), k_XPAD_A | k_XPAD_START, 0.0f);
                 }
                 holdTmr = 10.0f;
                 zGameModeSwitch(eGameMode_Title);
@@ -280,8 +280,8 @@ U32 zMenuLoop(S32 force_draw_black)
             }
 
             if (sOneLiner_timer < 0.0f) {
-                frozone_speaks = xSndMgrPlay(xSndMgrGetSoundGroup("FROZONE_START_MENU_IDLE_GRP"), 0, NULL, NULL, NULL,
-                                             NULL, NULL);
+                frozone_speaks = xSndMgrPlay(
+                    xSndMgrGetSoundGroup("FROZONE_START_MENU_IDLE_GRP"), 0, NULL);
                 sOneLiner_timer = ONELINER_WAITTIME;
                 ONELINER_WAITTIME = xrand_RandomFloatRange(ATTRACTMODE_WAITTIME * 0.5f, ATTRACTMODE_WAITTIME - 12.0f);
                 ONELINER_WAITTIME = CLAMP(ONELINER_WAITTIME, 10.0f, ATTRACTMODE_WAITTIME);
@@ -377,7 +377,7 @@ U32 zMenuLoop(S32 force_draw_black)
 
         if (IsPS2Demo() && xglobals->PS2demo->quit) {
             zMusicKill();
-            xSndMgrStopSounds(xSndCat_ALL, false, false);
+            xSndMgrStopSounds(xSndCat_ALL, false);
             xSndMgrUpdate(0.0f);
             for (S32 j = 0; j < k_XPAD_MAX; j++) {
                 if (xTRCPadIsPort(j, TRC_PadActive))
@@ -427,9 +427,9 @@ U32 zMenuLoop(S32 force_draw_black)
             fmvTime = 0.1f;
         }
 
-        U32 retval = zFMVPlay(zFMVFileGetName(eFMVFile_IntroText), k_XPAD_A | k_XPAD_START, fmvTime, 0, true, false, false);
+        U32 retval = zFMVPlay(zFMVFileGetName(eFMVFile_IntroText), k_XPAD_A | k_XPAD_START, fmvTime);
         if (!retval) {
-            zFMVPlay(zFMVFileGetName(eFMVFile_Intro), k_XPAD_A | k_XPAD_START, fmvTime, 0, true, false, false);
+            zFMVPlay(zFMVFileGetName(eFMVFile_Intro), k_XPAD_A | k_XPAD_START, fmvTime);
         }
     }
 

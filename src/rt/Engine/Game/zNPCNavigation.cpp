@@ -156,7 +156,7 @@ void zNPCNavigate::collide(F32 dt)
 
     zMeshPosition updatedPosition = *meshPosition;
 
-    bool result = updatedPosition.UpdatePositionAutoY(npc->frame->mat.pos, 0x400);
+    bool result = updatedPosition.UpdatePositionAutoY(npc->frame->mat.pos);
 
     if (!result) {
         npc->frame->dpos.assign(0.0f);
@@ -230,7 +230,7 @@ void zNPCNavigate::apply_dpos(F32 dt)
         zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(newPos, npc->bound.sph.r, 0x4, 0x400);
 
         if (isectrigger == NULL) {
-            bool result = meshPosition->UpdatePositionAutoY(newPos, 0x400);
+            bool result = meshPosition->UpdatePositionAutoY(newPos);
 
             if (result == true) {
                 npc->frame->mat.pos = newPos;
@@ -239,7 +239,7 @@ void zNPCNavigate::apply_dpos(F32 dt)
             }
         } else {
             if (!npc->manager.getCurrentBehavior()->TreatNoEnterAsCollision()) {
-                bool result = meshPosition->UpdatePositionAutoY(newPos, 0x400);
+                bool result = meshPosition->UpdatePositionAutoY(newPos);
 
                 if (result == true) {
                     npc->frame->mat.pos = newPos;
@@ -276,7 +276,7 @@ void zNPCNavigate::GetDirection(const xVec3& destination, F32, xVec3& direction)
 
     zMeshPosition destinationMeshPos = *meshPosition;
 
-    bool result = destinationMeshPos.UpdatePositionAutoY(destination, 0x400);
+    bool result = destinationMeshPos.UpdatePositionAutoY(destination);
 
     if (!result) {
         return;

@@ -114,7 +114,7 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
     xASSERT_L(162, valid());
 
     oldworld = globals.currWorld;
-    xLightKit_Enable(NULL, oldworld, NULL, 0.0f);
+    xLightKit_Enable(NULL, oldworld);
 
     globals.currWorld = world;
 
@@ -137,7 +137,7 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
     }
 
     if (fbmsk_write != iDrawGetFBMSK())
-        iDrawSetFBMSK(fbmsk_write, 0xFFFFFFFF, true);
+        iDrawSetFBMSK(fbmsk_write);
 
     cam->frameBuffer->width--;
     cam->frameBuffer->height--;
@@ -157,7 +157,7 @@ void xFXCameraTexture::begin_render(S32 clear_flags, U32 fbmsk_write, U32, F32 n
 
 void xFXCameraTexture::end_render()
 {
-    xLightKit_Enable(NULL, world, NULL, 0.0f);
+    xLightKit_Enable(NULL, world);
 
     globals.currWorld = oldworld;
 

@@ -214,26 +214,26 @@ extern U32 gxAnimUseGrowAlloc;
 
 void xAnimInit();
 void xAnimTempTransitionInit(U32 count);
-xAnimTransition* xAnimTempTransitionAlloc(const xAnimTransition* source);
+xAnimTransition* xAnimTempTransitionAlloc(const xAnimTransition* source = NULL);
 void xAnimTempTransitionFree(xAnimTransition* tran);
 void xAnimTempStateInit(U32 count);
 xAnimState* xAnimTempStateAlloc(const xAnimState* source);
 void xAnimCalcPhysicsData(xAnimFile* afile, xAnimFile* endPose);
 xAnimFile* xAnimFileNewBilinear(void** rawData, const char* name, U32 hashed_name_id, U32 flags, xAnimFile** linkedList, U32 numX, U32 numY);
-xAnimFile* xAnimFileNew(void* rawData, const char* name, U32 flags, xAnimFile** linkedList);
+xAnimFile* xAnimFileNew(void* rawData, const char* name, U32 flags = 0, xAnimFile** linkedList = NULL);
 void xAnimFileSetTime(xAnimFile* data, F32 duration, F32 timeOffset);
-void xAnimFileEval(xAnimFile* data, F32 time, F32* bilinear, U32 flags, xVec3* tran, xQuat* quat, F32*);
+void xAnimFileEval(xAnimFile* data, F32 time, F32* bilinear, U32 flags, xVec3* tran, xQuat* quat, F32* = NULL);
 xAnimEffect* xAnimStateNewEffect(xAnimState* state, U16 flags, U16 probability, F32 startTime, F32 endTime, xAnimEffectCallback callback, U32 userDataSize);
 void xAnimStateRemoveEffectByCB(xAnimState* state, xAnimEffectCallback callback); // UNUSED
-xAnimTable* xAnimTableNew(const char* name, U32 userFlags);
+xAnimTable* xAnimTableNew(const char* name, U32 userFlags = 0);
 void xAnimDefaultBeforeEnter(xAnimPlay*, xAnimState* state, void*);
-xAnimState* xAnimTableNewState(xAnimTable* table, const char* name, U32 flags, U32 userFlags, F32 speed, F32* boneBlend, F32* timeSnap, F32 fadeRecip, U16* fadeOffset, void* callbackData, xAnimBeforeEnterCallback beforeEnter, xAnimStateCallback stateCallback, xAnimBeforeAnimMatricesCallback beforeAnimMatrices);
+xAnimState* xAnimTableNewState(xAnimTable* table, const char* name, U32 flags, U32 userFlags, F32 speed, F32* boneBlend, F32* timeSnap, F32 fadeRecip, U16* fadeOffset, void* callbackData, xAnimBeforeEnterCallback beforeEnter, xAnimStateCallback stateCallback = NULL, xAnimBeforeAnimMatricesCallback beforeAnimMatrices = NULL);
 #if DEBUG
 U32 xAnimTableCountStatesWithTransitions(xAnimTable* table, xAnimState** states, U32 num_states, U32& total_states, xAnimState** no_transition_states); // UNUSED
 #endif
-void xAnimTableNewStateMany(xAnimTable* table, const char* name, S32 howMany, U32 flags, U32 userFlags, F32 speed, F32* boneBlend, F32* timeSnap, F32 fadeRecip, U16* fadeOffset, void* callbackData, xAnimBeforeEnterCallback beforeEnter, xAnimStateCallback stateCallback, xAnimBeforeAnimMatricesCallback beforeAnimMatrices);
+void xAnimTableNewStateMany(xAnimTable* table, const char* name, S32 howMany, U32 flags, U32 userFlags, F32 speed, F32* boneBlend, F32* timeSnap, F32 fadeRecip, U16* fadeOffset, void* callbackData, xAnimBeforeEnterCallback beforeEnter, xAnimStateCallback stateCallback = NULL, xAnimBeforeAnimMatricesCallback beforeAnimMatrices = NULL);
 void xAnimTableAddTransition(xAnimTable* table, xAnimTransition* tran, const char* source); // UNUSED
-xAnimTransition* xAnimTableNewTransition(xAnimTable* table, const char* source, const char* dest, xAnimTransitionCallback conditional, xAnimTransitionCallback callback, U32 flags, U32 userFlags, F32 srcTime, F32 destTime, U16 priority, U16 queuePriority, F32 fBlendTime, U16* blendOffset);
+xAnimTransition* xAnimTableNewTransition(xAnimTable* table, const char* source, const char* dest, xAnimTransitionCallback conditional, xAnimTransitionCallback callback, U32 flags, U32 userFlags, F32 srcTime, F32 destTime, U16 priority, U16 queuePriority, F32 fBlendTime, U16* blendOffset = NULL);
 void xAnimTableAddFile(xAnimTable* table, xAnimFile* file, const char* states);
 xAnimState* xAnimTableAddFileID(xAnimTable* table, xAnimFile* file, U32 stateID, U32 subStateID, U32 subStateCount);
 xAnimState* xAnimTableGetStateID(xAnimTable* table, U32 ID);
@@ -241,7 +241,7 @@ void xAnimTableRemoveEffectByCB(xAnimTable* table, xAnimEffectCallback callback)
 xAnimState* xAnimTableGetState(xAnimTable* table, const char* name);
 void EffectSingleStart_ForceEffect(xAnimSingle* single, xAnimEffect* force_effect); // UNUSED
 void xAnimPhysicsEval(xAnimPhysicsData* phys, F32 time, xVec3* disp, F32* yaw);
-void xAnimPlaySetState(xAnimSingle* single, xAnimState* state, F32 startTime);
+void xAnimPlaySetState(xAnimSingle* single, xAnimState* state, F32 startTime = 0.0f);
 void xAnimPlaySetup(xAnimPlay* play, void* object, xAnimTable* table, xModelInstance* modelInst);
 void xAnimPlayChooseTransition(xAnimPlay* play);
 void xAnimPlayStartTransition(xAnimPlay* play, xAnimTransition* transition);

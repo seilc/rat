@@ -134,18 +134,18 @@ bool zUICustomSecretsScreenControl::HandleEvent(xBase* from, U32 toEvent, const 
     case eEventPadPressX:
         if (currFocus < 26) {
             F32 param = currFocus + 'A';
-            zEntEvent(input, eEventUIAddChar, param, 0.0f, 0.0f, 0.0f);
+            zEntEvent(input, eEventUIAddChar, param);
         }
         else if (currFocus == 26) {
-            zEntEvent(input, eEventUISendStringAsCheat, 0.0f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(input, eEventUISendStringAsCheat, 0.0f);
         }
         else if (currFocus == 27) {
-            zEntEvent(input, eEventUIDelChar, 0.0f, 0.0f, 0.0f, 0.0f);
+            zEntEvent(input, eEventUIDelChar, 0.0f);
         }
         break;
     case eEventUIReset:
         Reset();
-        zEntEvent(input, eEventUIReset, 0.0f, 0.0f, 0.0f, 0.0f);
+        zEntEvent(input, eEventUIReset, 0.0f);
         break;
     }
 

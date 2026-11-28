@@ -326,7 +326,7 @@ void xPTankPoolRender()
 
     xASSERT_L(594, inited);
     zRenderState(eRenderStateXPTankPool);
-    xFXHighDynamicRangeBrighten(true, false);
+    xFXHighDynamicRangeBrighten(true);
 
     ptank_context* ptanks = (ptank_context*)xMEMPUSHTEMP_L(MAX_PTANKS * sizeof(ptank_context), 0, 606);
     xASSERT_L(607, ptanks);
@@ -370,7 +370,7 @@ void xPTankPoolRender()
 
     current_sequence_index = 0;
 
-    xFXHighDynamicRangeBrighten(false, false);
+    xFXHighDynamicRangeBrighten(false);
 }
 
 void ptank_pool::grab_block(ptank_group_type type)

@@ -49,13 +49,13 @@ void zUIModel::InitModel()
         return;
     }
 
-    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(asset->model, NULL);
+    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(asset->model);
     if (imodel) {
-        model = xModelInstanceAlloc(imodel, this, 0, 0, NULL);
+        model = xModelInstanceAlloc(imodel, this, 0);
         xModelInstanceSetID_L(66, model, asset->model);
 
         while (imodel = iModelFile_RWMultiAtomic(imodel))
-            xModelInstanceAttach(xModelInstanceAlloc(imodel, this, 0x8, 0, NULL), model);
+            xModelInstanceAttach(xModelInstanceAlloc(imodel, this, 0x8), model);
 
         if (asset->animationList && zAnimListGetNumUsed(asset->animationList) > 0) {
             atbl = zAnimListGetTable(asset->animationList);
@@ -63,7 +63,7 @@ void zUIModel::InitModel()
 
             xAnimState* state = xAnimTableGetState(atbl, "idle");
             if (state) {
-                xAnimPlaySetState(model->Anim->Single, state, 0.0f);
+                xAnimPlaySetState(model->Anim->Single, state);
             }
         }
 
@@ -181,7 +181,7 @@ void zUIModel::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase
     case eEventUIResetMotion:
         zUI::DoHandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
         if (model->Anim && model->Anim->Single->State)
-            xAnimPlaySetState(model->Anim->Single, model->Anim->Single->State, 0.0f);
+            xAnimPlaySetState(model->Anim->Single, model->Anim->Single->State);
         break;
 
     default:

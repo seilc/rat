@@ -124,7 +124,7 @@ void zNPCMove::move_to(const xVec3& destination, F32 dt, bool move_away, bool fa
 
 #if DEBUG || RELEASE
     if (draw_move_to) {
-        xDrawSetColor(0, 0x80, 0, 0xFF);
+        xDrawSetColor(0, 0x80, 0);
         xDrawLine(&destination, xEntGetPos(owner));
     }
 #endif
@@ -147,7 +147,7 @@ void zNPCMove::move_to(const xVec3& destination, F32 dt, bool move_away, bool fa
     }
 
     if (face_dir) {
-        turn_to_face(&desired_facing, dt, -1.0f);
+        turn_to_face(&desired_facing, dt);
     }
 
     owner->navigation_behavior->set_destination(destination);

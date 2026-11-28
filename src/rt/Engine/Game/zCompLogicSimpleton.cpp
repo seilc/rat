@@ -112,8 +112,8 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
 
 void zCompLogicSimpleton::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "SIMPLETON_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
-    xAnimTableNewState(table, "SIMPLETON_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SIMPLETON_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "SIMPLETON_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }
@@ -196,7 +196,7 @@ void zSimpletonMoveTo::Resume(zNPCBase* owner)
 
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
@@ -220,7 +220,7 @@ bool zSimpletonMoveTo::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
             isPaused = TRUE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
-                compNPCEntity->SetAnimState("SIMPLETON_L_IDLE01", 0.3f, NULL);
+                compNPCEntity->SetAnimState("SIMPLETON_L_IDLE01");
             }
         }
         return false;
@@ -230,7 +230,7 @@ bool zSimpletonMoveTo::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
             isPaused = FALSE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
-                compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01", 0.3f, NULL);
+                compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01");
             }
         }
         return false;
@@ -317,7 +317,7 @@ void zSimpletonPatrol::Resume(zNPCBase* owner)
 
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01");
     }
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
@@ -341,7 +341,7 @@ bool zSimpletonPatrol::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
             isPaused = TRUE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
-                compNPCEntity->SetAnimState("SIMPLETON_L_IDLE01", 0.3f, NULL);
+                compNPCEntity->SetAnimState("SIMPLETON_L_IDLE01");
             }
         }
         return false;
@@ -351,7 +351,7 @@ bool zSimpletonPatrol::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
             isPaused = FALSE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
-                compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01", 0.3f, NULL);
+                compNPCEntity->SetAnimState("SIMPLETON_L_MOVE01");
             }
         }
         return false;
@@ -383,7 +383,7 @@ void zSimpletonIdle::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
     if (compNPCEntity) {
-        compNPCEntity->SetAnimState("SIMPLETON_L_IDLE01", 0.3f, NULL);
+        compNPCEntity->SetAnimState("SIMPLETON_L_IDLE01");
     }
 }
 
@@ -413,7 +413,7 @@ void zSimpletonPlayCustomAnim::Resume(zNPCBase* owner)
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
 
     if (!animListAsset) {
-        animListAsset = (zAnimListAsset*)xSTFindAsset(compNPCEntity->asset->animListID, NULL);
+        animListAsset = (zAnimListAsset*)xSTFindAsset(compNPCEntity->asset->animListID);
     }
 
     xASSERT_L(DEBUG ? 592 : 550, animListAsset);

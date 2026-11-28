@@ -649,7 +649,7 @@ void xParticleBatchGroup::on_reload(const tweak_info& info)
     const xParticleBatchSystem& isys = systems[*system_id];
 
     xParticleBatchSystem system = isys;
-    system.rs.texture = context.texture == 0 ? 0 : (RwTexture*)xSTFindAsset(context.texture, 0);
+    system.rs.texture = context.texture == 0 ? 0 : (RwTexture*)xSTFindAsset(context.texture);
     system.rs.src_blend = context.blend_src;
     system.rs.dst_blend = context.blend_dst;
     system.rs.flags &= ~(ptank_pool::FLAG_NOZTEST | ptank_pool::FLAG_BRIGHT);
