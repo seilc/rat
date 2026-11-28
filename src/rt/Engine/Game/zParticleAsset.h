@@ -6,6 +6,25 @@
 
 struct zParticleAsset : xDynAsset
 {
+    enum { VERSION = 1 };
+
+    static const char* type_name() { return "Effect:particle_generator"; }
+
+    enum
+    {
+        ATTACH_FIXED,
+        ATTACH_ENTITY,
+        ATTACH_ENTITY_TAG,
+        MAX_ATTACH
+    };
+
+    enum
+    {
+        MOTION_NONE,
+        MOTION_SPIRAL,
+        MAX_MOTION
+    };
+
     enum
     {
         SYSTEM_DUMMY,
@@ -28,7 +47,8 @@ struct zParticleAsset : xDynAsset
         VOLUME_CIRCLE,
         VOLUME_LINE,
         VOLUME_MODEL,
-        VOLUME_BOX
+        VOLUME_BOX,
+        MAX_VOLUME
     };
 
     struct attach_fixed_data

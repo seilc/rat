@@ -69,6 +69,13 @@ public:
 
 struct zParticleGenerator : xBase
 {
+    // flags
+    enum
+    {
+        FLAG_ON = 0x1,
+        FLAG_RUNNING = 0x2
+    };
+
     zParticleAsset* asset;
     S32 flags;
     F32 lifetime;
@@ -91,6 +98,8 @@ struct zParticleGenerator : xBase
     virtual void add_tweaks(const char* prefix);
     virtual void debug_render(bool all);
     virtual void asset_tweaked(const zParticleAsset& asset) {}
+
+    friend void zParticleSetup();
 
 protected:
     char tweakPrefix[128];
@@ -133,5 +142,13 @@ inline void zParticleSystem::update_generators(F32 dt)
         }
     }
 }
+
+void zParticleSceneEnter();
+void zParticleSceneExit();
+void zParticleSetup();
+void zParticleReset();
+void zParticleUpdate(F32 dt);
+void zParticlePreRender();
+void zParticleRender();
 
 #endif
