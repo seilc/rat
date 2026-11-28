@@ -85,6 +85,9 @@ public:
 
     bool GetParameter(const char* name, F32* value, F32 defaultValue);
     zCombat* get_combat();
+    void SetRandomAnimSpeed(F32 inMin, F32 inMax);
+    void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
+    void SetRandomAnimTime();
 
     virtual ~zNPCCommon();
     virtual void init(zNPCInstance* init_inst);

@@ -9,6 +9,9 @@ struct zEntTrigger;
 struct SphereCollisionResults;
 struct zPlayer;
 
+// behavior::behaviorFlags
+static const U32 zBEHAVIORFLAG_Jumping = 0x10;
+
 enum GrabType
 {
     eGrabTypeRemyStanding,
