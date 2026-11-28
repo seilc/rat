@@ -443,8 +443,8 @@ void zHumanVehiclePlayer::Update_FlyCheatMode(F32)
     if (!globals.bAllowMasterCheats)
         return;
 
-    if ((globals.enableFriendlyFly && pad->Pressed(0x200)) ||
-        (!globals.enableFriendlyFly && pad->On(0x100) && pad->On(0x1000) && pad->Pressed(0x40))) {
+    if ((globals.enableFriendlyFly && pad->Pressed(k_XPAD_L2)) ||
+        (!globals.enableFriendlyFly && pad->On(k_XPAD_L1) && pad->On(k_XPAD_R1) && pad->Pressed(k_XPAD_DOWN))) {
         if (cheatMode) {
             collis->chk = k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV;
             cheatMode = 0;

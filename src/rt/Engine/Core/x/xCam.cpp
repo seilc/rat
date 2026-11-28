@@ -949,15 +949,15 @@ void xCamDebug::refresh_input()
     }
 #endif
 
-    if (zPad::GetDebugPad()->On(0x80))
+    if (zPad::GetDebugPad()->On(k_XPAD_LEFT))
         dpad.x = -1.0f;
-    else if (zPad::GetDebugPad()->On(0x20))
+    else if (zPad::GetDebugPad()->On(k_XPAD_RIGHT))
         dpad.x = 1.0f;
     else dpad.x = 0.0f;
 
-    if (zPad::GetDebugPad()->On(0x10))
+    if (zPad::GetDebugPad()->On(k_XPAD_UP))
         dpad.y = -1.0f;
-    else if (zPad::GetDebugPad()->On(0x40))
+    else if (zPad::GetDebugPad()->On(k_XPAD_DOWN))
         dpad.y = 1.0f;
     else dpad.y = 0.0f;
 }

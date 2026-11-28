@@ -230,7 +230,7 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
         xAUTOTWEAK(prefix, "script_accel", &script_accel, 1.0f, 1000000000.0f, NULL, NULL, 0, true);
     xTEMPTWEAKS_END
 
-    if (globals.settings.AccelScripts && (padToCheck->on & 0x100)) {
+    if (globals.settings.AccelScripts && (padToCheck->on & k_XPAD_L1)) {
         if (to == globals.sceneCur->baseList[eBaseTypeScript])
             xprintf("{g=0}AccelScripts = %.2f{~:g}\n", script_accel);
         dt *= script_accel;

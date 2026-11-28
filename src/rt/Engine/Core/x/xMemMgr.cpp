@@ -75,7 +75,7 @@ static void xMemDebugModeCB()
 {
     iMemMgrXPrintDebugInfo();
 
-    if (zPad::GetDebugPad()->Pressed(0x10000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         xMemHeap* heap = gxHeap;
         for (S32 i = 0; i < XMEM_MAX_HEAPS; i++, heap++) {
         }
@@ -83,7 +83,7 @@ static void xMemDebugModeCB()
     }
 
 #if DEBUG
-    if (zPad::GetDebugPad()->Pressed(0x20000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
         iMemMgrDumpActiveList();
     }
 #endif
@@ -452,13 +452,13 @@ static void xMemMgrUsageTrackerPrintTotals()
 
 static void xMemMgrUsageTrackerGetInput()
 {
-    if (zPad::GetDebugPad()->On(0x10) && sMemMgrUsageTrackerTopLine > 0) {
+    if (zPad::GetDebugPad()->On(k_XPAD_UP) && sMemMgrUsageTrackerTopLine > 0) {
         sMemMgrUsageTrackerTopLine--;
     }
-    else if (zPad::GetDebugPad()->On(0x40) && sMemMgrUsageTrackerTopLine < 91) {
+    else if (zPad::GetDebugPad()->On(k_XPAD_DOWN) && sMemMgrUsageTrackerTopLine < 91) {
         sMemMgrUsageTrackerTopLine++;
     }
-    else if (zPad::GetDebugPad()->Pressed(0x10000)) {
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         xMemMgrUsageTrackerDumpLog("Dumped by request at tweak menu\n");
         sMemMgrTrckLogDisplayDumpedDelay = 100;
     }

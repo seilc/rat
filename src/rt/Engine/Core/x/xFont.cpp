@@ -3097,7 +3097,7 @@ void debug_mode_fontperf()
     xprintf("FPS=%2.2f CPU(ms) %2.2f (%%) %2.2f%%\n", dbloop_fps, avg_cpu_time, avg_frame_percent);
 
     static bool on = true;
-    if (zPad::GetDebugPad()->Pressed(0x10000))
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_A))
         on = !on;
     if (on) {
         xprintf("The following text loads up the font rendering with lots of work\n");

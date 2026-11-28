@@ -2459,17 +2459,17 @@ static void xEntDebugIPad(xEnt* xent)
     dbg_ltm = now;
 
     if (xent->model) {
-        if (zPad::GetDebugPad()->Pressed(0x10000)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
             sBoneIndex++;
             if (sBoneIndex > xent->model->BoneCount) sBoneIndex = 0;
-        } else if (zPad::GetDebugPad()->Pressed(0x80000)) {
+        } else if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) {
             sBoneIndex--;
             if (sBoneIndex < 0) sBoneIndex = xent->model->BoneCount;
         }
     }
 
-    if (zPad::GetDebugPad()->On(0x20)) {
-        if (zPad::GetDebugPad()->Pressed(0x20)) {
+    if (zPad::GetDebugPad()->On(k_XPAD_RIGHT)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT)) {
             dbg_holding_inc = TRUE;
             dbg_tmr = 0.0f;
         }
@@ -2490,8 +2490,8 @@ static void xEntDebugIPad(xEnt* xent)
         if (dbg_idx >= dbg_num) {
             dbg_idx = 0;
         }
-    } else if (zPad::GetDebugPad()->On(0x80)) {
-        if (zPad::GetDebugPad()->Pressed(0x80)) {
+    } else if (zPad::GetDebugPad()->On(k_XPAD_LEFT)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
             dbg_holding_dec = TRUE;
             dbg_tmr = 0.0f;
         }
@@ -2514,7 +2514,7 @@ static void xEntDebugIPad(xEnt* xent)
         }
     }
 
-    if (zPad::GetDebugPad()->Pressed(0x40000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
         if (dbg_mode == 1) {
             dbg_mode = 2;
             dbg_xents[dbg_idx]->miscflags |= 0x4;
@@ -2667,7 +2667,7 @@ static void xModCollCB()
                     xSceneID2Name(globals.sceneCur, mc->owner->id));
         }
 
-        if (zPad::GetDebugPad()->Pressed(0x40000))
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_C))
             mcmode = eModCollMode_LTime;
     }
     else if (mcmode == eModCollMode_LTime) {
@@ -2680,10 +2680,10 @@ static void xModCollCB()
                     xSceneID2Name(globals.sceneCur, mc->owner->id));
         }
 
-        if (zPad::GetDebugPad()->Pressed(0x40000))
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_C))
             mcmode = eModCollMode_None;
     } else {
-        if (zPad::GetDebugPad()->Pressed(0x40000)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
             mcmode = eModCollMode_CTime;
         }
     }

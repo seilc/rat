@@ -162,7 +162,7 @@ zPad* zPad::GetTriggeredPad(U32 key1, U32 key2)
 zPad* zPad::GetDebugPad()
 {
     if (!debugPad) {
-        debugPad = GetTriggeredPad(0x100000, 0x1);
+        debugPad = GetTriggeredPad(k_XPAD_E, k_XPAD_START);
     }
 
     return debugPad;

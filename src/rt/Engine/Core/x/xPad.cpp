@@ -106,16 +106,16 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
         if (p->flags & 0x1) {
             U32 fake_dpad = 0;
             if (p->analog1.x >= 50) {
-                fake_dpad |= 0x20;
+                fake_dpad |= k_XPAD_RIGHT;
             }
             else if (p->analog1.x <= -50) {
-                fake_dpad |= 0x80;
+                fake_dpad |= k_XPAD_LEFT;
             }
             if (p->analog1.y >= 50) {
-                fake_dpad |= 0x40;
+                fake_dpad |= k_XPAD_DOWN;
             }
             else if (p->analog1.y <= -50) {
-                fake_dpad |= 0x10;
+                fake_dpad |= k_XPAD_UP;
             }
             if (fake_dpad == 0) {
                 p->al2d_timer = 0.0f;
@@ -152,23 +152,23 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
     }
 
     if (p->flags & 0x10) {
-        if (!(p->on & 0x10) && !(p->on & 0x40) && !(p->on & 0x80) && !(p->on & 0x20)) {
+        if (!(p->on & k_XPAD_UP) && !(p->on & k_XPAD_DOWN) && !(p->on & k_XPAD_LEFT) && !(p->on & k_XPAD_RIGHT)) {
             p->d_timer = 0.0f;
         } else {
             p->d_timer -= time_passed;
             if (p->d_timer <= 0.0f) {
                 p->d_timer = 0.35f;
-                if (p->on & 0x10) {
-                    p->pressed |= 0x10;
+                if (p->on & k_XPAD_UP) {
+                    p->pressed |= k_XPAD_UP;
                 }
-                else if (p->on & 0x40) {
-                    p->pressed |= 0x40;
+                else if (p->on & k_XPAD_DOWN) {
+                    p->pressed |= k_XPAD_DOWN;
                 }
-                if (p->on & 0x80) {
-                    p->pressed |= 0x80;
+                if (p->on & k_XPAD_LEFT) {
+                    p->pressed |= k_XPAD_LEFT;
                 }
-                else if (p->on & 0x20) {
-                    p->pressed |= 0x20;
+                else if (p->on & k_XPAD_RIGHT) {
+                    p->pressed |= k_XPAD_RIGHT;
                 }
             }
         }
@@ -192,21 +192,21 @@ void SubMapAll(S32* neuon, xPad* xp)
     
     *neuon &= 0xFFF0880F;
 
-    if (old & 0x10) keys |= 0x40;
-    if (old & 0x40) keys |= 0x10;
-    if (old & 0x80) keys |= 0x20;
-    if (old & 0x20) keys |= 0x80;
-    if (old & 0x10000) keys |= 0x80000;
-    if (old & 0x20000) keys |= 0x10000;
-    if (old & 0x40000) keys |= 0x20000;
-    if (old & 0x80000) keys |= 0x40000;
-    if (old & 0x100) keys |= 0x1000;
-    if (old & 0x200) keys |= 0x2000;
-    if (old & 0x400) keys |= 0x4000;
+    if (old & k_XPAD_UP) keys |= k_XPAD_DOWN;
+    if (old & k_XPAD_DOWN) keys |= k_XPAD_UP;
+    if (old & k_XPAD_LEFT) keys |= k_XPAD_RIGHT;
+    if (old & k_XPAD_RIGHT) keys |= k_XPAD_LEFT;
+    if (old & k_XPAD_A) keys |= k_XPAD_D;
+    if (old & k_XPAD_B) keys |= k_XPAD_A;
+    if (old & k_XPAD_C) keys |= k_XPAD_B;
+    if (old & k_XPAD_D) keys |= k_XPAD_C;
+    if (old & k_XPAD_L1) keys |= k_XPAD_R1;
+    if (old & k_XPAD_L2) keys |= k_XPAD_R2;
+    if (old & k_XPAD_L3) keys |= k_XPAD_R3;
     if (old & 0x800) keys |= 0x8000;
-    if (old & 0x1000) keys |= 0x100;
-    if (old & 0x2000) keys |= 0x200;
-    if (old & 0x4000) keys |= 0x400;
+    if (old & k_XPAD_R1) keys |= k_XPAD_L1;
+    if (old & k_XPAD_R2) keys |= k_XPAD_L2;
+    if (old & k_XPAD_R3) keys |= k_XPAD_L3;
     if (old & 0x8000) keys |= 0x800;
 
     xp->analog1.x = -xp->analog1.x;

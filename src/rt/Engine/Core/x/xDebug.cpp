@@ -479,7 +479,7 @@ static F32 s_visass_y[2];
 
 static S32 SkipButtonPressedAnyPad()
 {
-    S32 skipButton = 0x100000;
+    S32 skipButton = k_XPAD_E;
     S32 pressed = FALSE;
     S32 i;
 
@@ -527,7 +527,7 @@ U32 xDebugBoing()
         }
     } while (!SkipButtonPressedAnyPad());
 
-    if (zPad::GetDebugPad()->Pressed(0x20000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
         return 1;
     }
     return 0;
@@ -1008,7 +1008,7 @@ void xDebugModeService()
 
     if (zPad::GetDebugPad()->Active()) {
         if (xglobals->PlaybackMode <= 2) {
-            if (zPad::GetDebugPad()->Pressed(0x1)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_START)) {
                 xprintf_display = (xprintf_display + 1) % xprintf_display_modes;
             }
         } else {
@@ -1046,25 +1046,25 @@ void xDebugModeService()
         }
 
         static S32 delay_switch = 0;
-        if (zPad::GetDebugPad()->Pressed(0x100) && zPad::GetDebugPad()->Pressed(0x1000)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_L1) && zPad::GetDebugPad()->Pressed(k_XPAD_R1)) {
             xDebugModeSet(1);
             delay_switch = 0;
         }
-        else if (zPad::GetDebugPad()->Pressed(0x100)) {
+        else if (zPad::GetDebugPad()->Pressed(k_XPAD_L1)) {
             xDebugModePrev();
             delay_switch = 0;
         }
-        else if (zPad::GetDebugPad()->Pressed(0x1000)) {
+        else if (zPad::GetDebugPad()->Pressed(k_XPAD_R1)) {
             xDebugModeNext();
             delay_switch = 0;
         }
-        else if (zPad::GetDebugPad()->On(0x100)) {
+        else if (zPad::GetDebugPad()->On(k_XPAD_L1)) {
             if (delay_switch++ > 12) {
                 xDebugModePrev();
                 delay_switch = 0;
             }
         }
-        else if (zPad::GetDebugPad()->On(0x1000)) {
+        else if (zPad::GetDebugPad()->On(k_XPAD_R1)) {
             if (delay_switch++ > 12) {
                 xDebugModeNext();
                 delay_switch = 0;
@@ -1072,7 +1072,7 @@ void xDebugModeService()
         }
         else delay_switch = 0;
 
-        if (xDebugModeGet() == 12 && zPad::GetDebugPad()->Pressed(0x10000)) {
+        if (xDebugModeGet() == 12 && zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
             U32 usage = iMemSniffStackUsage();
             iprintf("maximum stack usage:  %d bytes (%6.2f KB)\n", usage, usage / 1024.0f);
         }
@@ -1082,9 +1082,9 @@ void xDebugModeService()
         }
 
         if (xDebugModeGet() == 16) {
-            if (zPad::GetDebugPad()->Pressed(0x10000))
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_A))
                 gxLensFlareDebug ^= 1;
-            if (zPad::GetDebugPad()->Pressed(0x20000)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
                 gxLensFlareDebug ^= 2;
             }
         }
@@ -1108,28 +1108,28 @@ void xDebugModeService()
             RwTexture* tex;
             S32 i;
 
-            if (zPad::GetDebugPad()->Pressed(0x80))
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT))
                 matno--;
-            if (zPad::GetDebugPad()->Pressed(0x20))
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT))
                 matno++;
             if (matno < 0)
                 matno = nmat - 1;
             if (matno > nmat - 1)
                 matno = 0;
-            if (zPad::GetDebugPad()->On(0x10))
+            if (zPad::GetDebugPad()->On(k_XPAD_UP))
                 coeff *= 1.01f;
-            if (zPad::GetDebugPad()->On(0x40))
+            if (zPad::GetDebugPad()->On(k_XPAD_DOWN))
                 coeff /= 1.01f;
             coeff = CLAMP(coeff, 0.0f, 100.0f);
-            if (zPad::GetDebugPad()->Pressed(0x200))
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_L2))
                 texno--;
-            if (zPad::GetDebugPad()->Pressed(0x2000))
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_R2))
                 texno++;
             if (texno < 0)
                 texno = ntex - 1;
             if (texno > ntex - 1)
                 texno = 0;
-            if (zPad::GetDebugPad()->Pressed(0x40000)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
                 drawsize ^= 1;
             }
 
@@ -1153,7 +1153,7 @@ void xDebugModeService()
                     mat = RpWorldGetMaterial(world, matno);
                     S32 fx = RpMatFXMaterialGetEffects(mat);
 
-                    if (zPad::GetDebugPad()->Pressed(0x20000)) {
+                    if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
                         envmode++;
                         if (envmode == 1 || envmode == 2) {
                             U32 flags = 0x1;
@@ -1168,7 +1168,7 @@ void xDebugModeService()
                         }
                     }
 
-                    if (zPad::GetDebugPad()->Pressed(0x40000)) {
+                    if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
                         if (fx == rpMATFXEFFECTNULL) {
                             xFXBumpMap(mat, xinfo.aid, coeff);
                         } else {
@@ -1497,17 +1497,17 @@ void xDebugGraphService()
     U32 stack, val, stack_it, n;
 
     if (xDebugModeGet() == 9) {
-        if (zPad::GetDebugPad()->Pressed(0x2000)) g_xgdb_usage = !g_xgdb_usage;
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_R2)) g_xgdb_usage = !g_xgdb_usage;
 
-        if (zPad::GetDebugPad()->Pressed(0x200)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_L2)) {
             if (gDG.flags & 0x8) gDG.flags &= ~0x8;
             else gDG.flags |= 0x8;
         }
 
         if (gDG.flags & 0x8) {
-            if (zPad::GetDebugPad()->Pressed(0x10))
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_UP))
                 gDG.pick = (gDG.pick == 0) ? 3 : gDG.pick - 1;
-            if (zPad::GetDebugPad()->Pressed(0x40)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_DOWN)) {
                 gDG.pick = (gDG.pick == 3) ? 0 : gDG.pick + 1;
             }
 
@@ -1520,16 +1520,16 @@ void xDebugGraphService()
                 }
             }
 
-            if (zPad::GetDebugPad()->Pressed(0x20000)) gDG.field[gDG.pick]++;
-            if (zPad::GetDebugPad()->Pressed(0x80000)) gDG.field[gDG.pick]--;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) gDG.field[gDG.pick]++;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) gDG.field[gDG.pick]--;
             if (gDG.field[gDG.pick] < 0) gDG.field[gDG.pick] = mag - 1.0f;
             if (gDG.field[gDG.pick] >= mag) gDG.field[gDG.pick] = 0;
 
-            if (zPad::GetDebugPad()->Pressed(0x10000)) gDG.draw ^= 1 << gDG.pick;
-            if (zPad::GetDebugPad()->Pressed(0x40000)) xDebugGraphSort();
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) gDG.draw ^= 1 << gDG.pick;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) xDebugGraphSort();
         } else {
-            if (zPad::GetDebugPad()->On(0x10) || zPad::GetDebugPad()->On(0x40)) {
-                scale = zPad::GetDebugPad()->On(0x10) ? 1.05f : 0.952381f;
+            if (zPad::GetDebugPad()->On(k_XPAD_UP) || zPad::GetDebugPad()->On(k_XPAD_DOWN)) {
+                scale = zPad::GetDebugPad()->On(k_XPAD_UP) ? 1.05f : 0.952381f;
                 for (i = 0; i < XDG_MAX_GRAPHS; i++) {
                     dg[i].scale *= scale;
                     for (j = 0; j < XDG_MAX_VALUES; j++)
@@ -1537,9 +1537,9 @@ void xDebugGraphService()
                 }
             }
 
-            if (zPad::GetDebugPad()->Pressed(0x20000)) gDG.flags ^= 0x4;
-            if (zPad::GetDebugPad()->Pressed(0x40000)) gDG.flags ^= 0x2;
-            if (zPad::GetDebugPad()->Pressed(0x80000)) gDG.flags ^= 0x1;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) gDG.flags ^= 0x4;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) gDG.flags ^= 0x2;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) gDG.flags ^= 0x1;
         }
 
         if (gDG.flags & 0x2)
@@ -1847,39 +1847,39 @@ void debug_mode_page()
     }
 
     static S32 delay_switch = 0;
-    if (zPad::GetDebugPad()->Pressed(0x10)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_UP)) {
         selected--;
         delay_switch = 0;
     }
-    else if (zPad::GetDebugPad()->Pressed(0x40)) {
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_DOWN)) {
         selected++;
         delay_switch = 0;
     }
-    else if (zPad::GetDebugPad()->On(0x10)) {
+    else if (zPad::GetDebugPad()->On(k_XPAD_UP)) {
         if (delay_switch++ > 12) {
             selected--;
             delay_switch = 0;
         }
     }
-    else if (zPad::GetDebugPad()->On(0x40)) {
+    else if (zPad::GetDebugPad()->On(k_XPAD_DOWN)) {
         if (delay_switch++ > 12) {
             selected++;
             delay_switch = 0;
         }
     }
-    else if (zPad::GetDebugPad()->Pressed(0x80)) {
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
         selected -= 20;
         delay_switch = 0;
     }
-    else if (zPad::GetDebugPad()->Pressed(0x20)) {
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT)) {
         selected += 20;
         delay_switch = 0;
     }
-    else if (zPad::GetDebugPad()->Pressed(0x200)) {
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_L2)) {
         page += 2;
         delay_switch = 0;
     }
-    else if (zPad::GetDebugPad()->Pressed(0x2000)) {
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_R2)) {
         page += 2;
         delay_switch = 0;
     }
@@ -1916,7 +1916,7 @@ void debug_mode_page()
         page = numPages - 1;
     }
 
-    if (zPad::GetDebugPad()->Pressed(0x10000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         S32 mode = selected + page * 20;
         xDebugModeSet(sDebugModeData[mode].virtualID);
         return;

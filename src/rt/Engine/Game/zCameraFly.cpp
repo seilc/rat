@@ -95,7 +95,7 @@ void zCamFlyThrough::update(xScene&, F32 dt)
         return;
     }
 
-    if (CURPLAYERS[0]->GetPad()->Pressed(0x50000) && mFlyTime > skipTimeFlythrough) {
+    if (CURPLAYERS[0]->GetPad()->Pressed(k_XPAD_A | k_XPAD_C) && mFlyTime > skipTimeFlythrough) {
         mStopFly = true;
         return;
     }

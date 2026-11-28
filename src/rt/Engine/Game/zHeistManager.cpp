@@ -60,27 +60,27 @@ void zHeistManager::HandleInput(zPad* currPad, F32 dt, zHeistLookoutPoint* looko
 {
     inputTimer += dt;
     if (inputTimer > 0.2f) {
-        if (currPad->On(0x10)) {
+        if (currPad->On(k_XPAD_UP)) {
             inputTimer = 0.0f;
             heistNPCInterfaceManager->SelectNextGangMember(lookoutPoint);
         }
 
-        if (currPad->On(0x40)) {
+        if (currPad->On(k_XPAD_DOWN)) {
             inputTimer = 0.0f;
             heistNPCInterfaceManager->SelectPrevGangMember(lookoutPoint);
         }
 
-        if (currPad->On(0x20)) {
+        if (currPad->On(k_XPAD_RIGHT)) {
             inputTimer = 0.0f;
             heistNPCInterfaceManager->SelectNextPath();
         }
 
-        if (currPad->On(0x80)) {
+        if (currPad->On(k_XPAD_LEFT)) {
             inputTimer = 0.0f;
             heistNPCInterfaceManager->SelectPrevPath();
         }
 
-        if (currPad->On(0x10000)) {
+        if (currPad->On(k_XPAD_A)) {
             inputTimer = 0.0f;
             heistNPCInterfaceManager->ExecuteCommand();
         }

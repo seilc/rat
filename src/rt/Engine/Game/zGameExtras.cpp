@@ -297,16 +297,16 @@ static F32 sCheatTimer;
 static S32 sCheatInputCount;
 
 U32 sCheatTestCheats[CHEAT_COUNT] = {
-    0x40000, 0x20000, 0x40000, 0x20000, 0x20000, 0x40000, 0x20000, 0x20000,
-    0x20000, 0x40000, 0x40000, 0x40000, 0x40000, 0x20000, 0x20000, 0x40000
+    k_XPAD_C, k_XPAD_B, k_XPAD_C, k_XPAD_B, k_XPAD_B, k_XPAD_C, k_XPAD_B, k_XPAD_B,
+    k_XPAD_B, k_XPAD_C, k_XPAD_C, k_XPAD_C, k_XPAD_C, k_XPAD_B, k_XPAD_B, k_XPAD_C
 };
 U32 sCheatSwapCCLR[CHEAT_COUNT] = {
     0, 0, 0, 0, 0, 0, 0, 0,
-    0x40000, 0x40000, 0x20000, 0x20000, 0x20000, 0x20000, 0x40000, 0x40000
+    k_XPAD_C, k_XPAD_C, k_XPAD_B, k_XPAD_B, k_XPAD_B, k_XPAD_B, k_XPAD_C, k_XPAD_C
 };
 U32 sCheatSwapCCUD[CHEAT_COUNT] = {
     0, 0, 0, 0, 0, 0, 0, 0,
-    0x40000, 0x20000, 0x20000, 0x20000, 0x20000, 0x20000, 0x20000, 0x40000
+    k_XPAD_C, k_XPAD_B, k_XPAD_B, k_XPAD_B, k_XPAD_B, k_XPAD_B, k_XPAD_B, k_XPAD_C
 };
 
 struct GECheat
@@ -367,8 +367,8 @@ void zGameCheatsUpdate(F32 dt)
         xprintf("\n\n\n\n");
         for (S32 i = 0; i < CHEAT_COUNT; i++) {
             switch (sCheatPressed[i]) {
-            case 0x20000: xprintf("R"); break;
-            case 0x40000: xprintf("L"); break;
+            case k_XPAD_B: xprintf("R"); break;
+            case k_XPAD_C: xprintf("L"); break;
             default: xprintf("-"); break;
             }
         }
@@ -377,11 +377,11 @@ void zGameCheatsUpdate(F32 dt)
 #endif
 
     S32 startover = FALSE, i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
-    if ((mPad[i].pressed & ~0x61100) || (mPad[i].on & ~0x61100))
+    if ((mPad[i].pressed & ~(k_XPAD_B | k_XPAD_C | k_XPAD_L1 | k_XPAD_R1)) || (mPad[i].on & ~(k_XPAD_B | k_XPAD_C | k_XPAD_L1 | k_XPAD_R1)))
         startover = TRUE;
-    else if ((mPad[i].on & 0x1100) != 0x1100)
+    else if ((mPad[i].on & (k_XPAD_L1 | k_XPAD_R1)) != (k_XPAD_L1 | k_XPAD_R1))
         startover = TRUE;
-    else if (!(mPad[i].pressed & 0x60000)) {
+    else if (!(mPad[i].pressed & (k_XPAD_B | k_XPAD_C))) {
         sCheatTimer -= dt;
         if (sCheatTimer <= 0.0f) startover = TRUE;
         else return;
@@ -401,7 +401,7 @@ void zGameCheatsUpdate(F32 dt)
 
     {
         S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
-        AddToCheatPressed(mPad[i].pressed & 0x60000);
+        AddToCheatPressed(mPad[i].pressed & (k_XPAD_B | k_XPAD_C));
         sCheatTimer = k_CHEATTIMER_START;
     }
 

@@ -1481,28 +1481,28 @@ static void xEntMotionDebugDraw(const xEntMotion* xem)
 
 static void xEntMotionDebugIPad(xEntMotion* xem)
 {
-    if (zPad::GetDebugPad()->Pressed(0x20)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT)) {
         ent_motion_dbg_idx++;
         if (ent_motion_dbg_idx >= ent_motion_dbg_num) {
             ent_motion_dbg_idx = 0;
         }
     }
 
-    if (zPad::GetDebugPad()->Pressed(0x80)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
         ent_motion_dbg_idx--;
         if (ent_motion_dbg_idx < 0) {
             ent_motion_dbg_idx = ent_motion_dbg_num - 1;
         }
     }
 
-    if (zPad::GetDebugPad()->Pressed(0x10000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         if (xem->owner) {
             xEntReset(xem->owner);
         }
         xEntMotionReset(xem, globals.sceneCur);
     }
 
-    if (zPad::GetDebugPad()->Pressed(0x20000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
         if (xEntMotionIsStopped(xem)) {
             xEntMotionRun(xem);
         } else {

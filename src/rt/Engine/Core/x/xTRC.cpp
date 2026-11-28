@@ -342,7 +342,8 @@ void xTRCUpdate(S32 i)
         case TRC_PadPreInserted:
             switch (gTrcPad[i].padstate) {
             case TRC_PadStateMissingDuringGameplay:
-                if ((mPad[gTrcPad[i].id].released & 0x1) || (!mPad[gTrcPad[i].id].pressed & 0x1)) {
+                // BUG: !pressed & mask, not !(pressed & mask)
+                if ((mPad[gTrcPad[i].id].released & k_XPAD_START) || (!mPad[gTrcPad[i].id].pressed & k_XPAD_START)) {
                     gTrcPad[i].state = TRC_PadInserted;
                     mPad[gTrcPad[i].id].pressed = 0;
                     mPad[gTrcPad[i].id].released = 0;

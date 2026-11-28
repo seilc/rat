@@ -944,18 +944,18 @@ xTWEAKABLE F32 zamt = 0.05f;
 #if DEBUG || RELEASE
 void xShadowDebug()
 {
-    if (zPad::GetDebugPad()->Pressed(0x10000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         shadow_tri_outline ^= 1;
     }
-    if (zPad::GetDebugPad()->Pressed(0x20000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
         shadow_zone ^= 1;
         shadow_preview ^= 1;
     }
-    if (zPad::GetDebugPad()->Pressed(0x40000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
         shadow_showcam ^= 1;
         enable_shadowmap_pipeline ^= 1;
     }
-    if (zPad::GetDebugPad()->Pressed(0x80000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) {
         SHADOW_BIAS_AMT *= -1.0f;
         shadow_normal_flip ^= 1;
     }
@@ -966,9 +966,9 @@ void xShadowDebug()
         xprintf("shadowmap pipeline enabled\n");
     }
 
-    if (zPad::GetDebugPad()->On(0x80))
+    if (zPad::GetDebugPad()->On(k_XPAD_LEFT))
         zlim -= zamt;
-    if (zPad::GetDebugPad()->On(0x20)) {
+    if (zPad::GetDebugPad()->On(k_XPAD_RIGHT)) {
         zlim += zamt;
     }
 

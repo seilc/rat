@@ -45,7 +45,7 @@ void zEditorLinkInitCB()
 {
     xprintf("Hit X to refresh data\n");
     
-    if (zPad::GetDebugPad()->Pressed(0x10000)) {
+    if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         zEditorLinkRefresh();
     }
 }
@@ -55,7 +55,8 @@ void zEditorLinkUpdate()
     S32 i = -1;
     xTRCPadGetPadPort(i, TRC_PadActive);
 
-    if ((mPad[i].on & 0x7700) == 0x7700) {
+    if ((mPad[i].on & (k_XPAD_L1 | k_XPAD_L2 | k_XPAD_L3 | k_XPAD_R1 | k_XPAD_R2 | k_XPAD_R3)) ==
+        (k_XPAD_L1 | k_XPAD_L2 | k_XPAD_L3 | k_XPAD_R1 | k_XPAD_R2 | k_XPAD_R3)) {
         zEditorLinkRefresh();
     }
 }

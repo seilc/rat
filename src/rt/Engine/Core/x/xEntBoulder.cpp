@@ -1126,10 +1126,10 @@ void xEntBoulderDebugModeCB()
         zScene* zsc = globals.sceneCur;
         xprintf("\n  L2    Toggle usage\n");
 
-        if (zPad::GetDebugPad()->Pressed(0x200)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_L2)) {
             showUsage = !showUsage;
         }
-        if (zPad::GetDebugPad()->Pressed(0x2000)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_R2)) {
             drawWire = !drawWire;
         }
 
@@ -1153,10 +1153,10 @@ void xEntBoulderDebugModeCB()
             xprintf("\n< %2.2f , %2.2f , %2.2f >\n", selectedBoulder->bound.sph.center.x, selectedBoulder->bound.sph.center.y, selectedBoulder->bound.sph.center.z);
         }
 
-        if (zPad::GetDebugPad()->Pressed(0x80)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
             selectPrev = true;
             selectNext = false;
-        } else if (zPad::GetDebugPad()->Pressed(0x20)) {
+        } else if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT)) {
             selectNext = true;
             selectPrev = false;
         } else {
@@ -1164,7 +1164,7 @@ void xEntBoulderDebugModeCB()
             selectPrev = false;
         }
 
-        if (zPad::GetDebugPad()->Pressed(0x4000)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_R3)) {
             if (cameraSnap) cameraSnap = FALSE;
             else if (selectedBoulder) {
                 cameraSnap = TRUE;
@@ -1201,7 +1201,7 @@ void xEntBoulderDebugModeCB()
                 selectNext = false;
             }
 
-            if (zPad::GetDebugPad()->Pressed(0x20000) || (selectedBoulder && selectedBoulder->bound.sph.center.y < -300.0f)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_B) || (selectedBoulder && selectedBoulder->bound.sph.center.y < -300.0f)) {
                 xEntBoulder_Reset(boul, zsc);
             }
 
@@ -1210,13 +1210,13 @@ void xEntBoulderDebugModeCB()
             }
 
             if (!selectedBoulder || boul == selectedBoulder) {
-                if (zPad::GetDebugPad()->Pressed(0x10000)) {
+                if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
                     xVec3SMulBy(&boul->vel, 2.0f);
                 }
-                if (zPad::GetDebugPad()->Pressed(0x40000)) {
+                if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
                     xVec3SMulBy(&boul->vel, -1.0f);
                 }
-                if (zPad::GetDebugPad()->Pressed(0x80000)) {
+                if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) {
                     xVec3SMulBy(&boul->vel, 0.5f);
                 }
 

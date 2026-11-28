@@ -618,10 +618,10 @@ namespace {
         {
             flush_and_relink();
             if (!values_size) return;
-            bool edit_pad = zPad::GetDebugPad()->Pressed(0x10000);
+            bool edit_pad = zPad::GetDebugPad()->Pressed(k_XPAD_A);
             value_type& sv = values[selected];
 
-            if (zPad::GetDebugPad()->Pressed(0x80000)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) {
                 expand_help = !expand_help;
             }
 
@@ -629,7 +629,7 @@ namespace {
                 if (edit_pad) {
                     switch (sv.type) {
                     case DT_BRANCH:
-                        if (zPad::GetDebugPad()->On(0x200)) {
+                        if (zPad::GetDebugPad()->On(k_XPAD_L2)) {
                             if (sv.flags & DTF_EXPANDED)
                                 collapse_all((U16)selected);
                             else
@@ -689,25 +689,25 @@ namespace {
                         break;
                     }
                 }
-                else if (zPad::GetDebugPad()->Pressed(0x40000)) {
+                else if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
                     if (reset_value(sv, true))
                         autosave_patch();
                 }
-                else if (zPad::GetDebugPad()->On(0x40)) {
+                else if (zPad::GetDebugPad()->On(k_XPAD_DOWN)) {
                     S32 inc = timed_move(dt);
                     for (S32 i = 0; i < inc; i++)
                         move_down();
                 }
-                else if (zPad::GetDebugPad()->On(0x10)) {
+                else if (zPad::GetDebugPad()->On(k_XPAD_UP)) {
                     S32 inc = timed_move(dt);
                     for (S32 i = 0; i < inc; i++)
                         move_up();
                 }
                 else moving = false;
 
-                if (zPad::GetDebugPad()->Pressed(0x20)) {
+                if (zPad::GetDebugPad()->Pressed(k_XPAD_RIGHT)) {
                     if (sv.type == DT_BRANCH) {
-                        if (zPad::GetDebugPad()->On(0x200)) {
+                        if (zPad::GetDebugPad()->On(k_XPAD_L2)) {
                             expand_all((U16)selected);
                         }
                         else if (sv.flags & DTF_EXPANDED) {
@@ -720,8 +720,8 @@ namespace {
                         }
                     }
                 }
-                else if (zPad::GetDebugPad()->Pressed(0x80)) {
-                    if (zPad::GetDebugPad()->On(0x200) && sv.type == DT_BRANCH) {
+                else if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
+                    if (zPad::GetDebugPad()->On(k_XPAD_L2) && sv.type == DT_BRANCH) {
                         collapse_all((U16)selected);
                     }
                     else if (sv.type == DT_BRANCH && (sv.flags & DTF_EXPANDED)) {
@@ -741,31 +741,31 @@ namespace {
                     on_stop_edit(sv);
                     autosave_patch();
                 }
-                else if (zPad::GetDebugPad()->Pressed(0x20000)) {
+                else if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
                     restore_value(sv);
                     editting = false;
                     on_stop_edit(sv);
                 }
-                else if (zPad::GetDebugPad()->Pressed(0x40000)) {
+                else if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
                     bool changed = reset_value(sv, true);
                     editting = false;
                     on_stop_edit(sv);
                     if (changed) autosave_patch();
                 }
-                else if (zPad::GetDebugPad()->On(0x40)) {
+                else if (zPad::GetDebugPad()->On(k_XPAD_DOWN)) {
                     S32 inc = timed_move(dt);
                     modify_value(sv, -inc);
                 }
-                else if (zPad::GetDebugPad()->On(0x10)) {
+                else if (zPad::GetDebugPad()->On(k_XPAD_UP)) {
                     S32 inc = timed_move(dt);
                     modify_value(sv, inc);
                 }
-                else if (zPad::GetDebugPad()->On(0x80)) {
+                else if (zPad::GetDebugPad()->On(k_XPAD_LEFT)) {
                     S32 inc = timed_move(dt);
                     sv.edit_digit += (S16)inc;
                     clip_edit_digit(sv);
                 }
-                else if (zPad::GetDebugPad()->On(0x20)) {
+                else if (zPad::GetDebugPad()->On(k_XPAD_RIGHT)) {
                     S32 inc = timed_move(dt);
                     sv.edit_digit -= (S16)inc;
                     clip_edit_digit(sv);
@@ -1374,7 +1374,7 @@ namespace {
         {
             fit_value(value_box, v, y, zNPCAnimViewer::IsPresent() ? 0.2f : 0.6f, 0.98f, 0.0f, DTF_NO_SCALE_VALUE);
 
-            if ((v.flags & DTF_SELECTED) && zPad::GetDebugPad()->Pressed(0x10000) &&
+            if ((v.flags & DTF_SELECTED) && zPad::GetDebugPad()->Pressed(k_XPAD_A) &&
                 !(v.flags & DTF_READ_ONLY))
                 value_box.font.color = tweak_box_value_press_color[v.type];
             else if ((v.flags & DTF_SELECTED) && editting)
@@ -2037,7 +2037,7 @@ namespace {
 
             move_time += dt;
 
-            F32 move_speed = zPad::GetDebugPad()->On(0x200) ? tweak_move_super_speed : tweak_move_speed;
+            F32 move_speed = zPad::GetDebugPad()->On(k_XPAD_L2) ? tweak_move_super_speed : tweak_move_speed;
 
             F32 inc_time = 1.0f / move_speed;
             if (move_time < inc_time)

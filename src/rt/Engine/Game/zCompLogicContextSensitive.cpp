@@ -157,7 +157,7 @@ bool zCompLogicContextSensitive::ButtonPressed(zNPCBase*, zCompState*, zCompStat
 {
     xPad* pad = &mPad[0];
 
-    return (pad->pressed & 0x80000) ? true : false;
+    return (pad->pressed & k_XPAD_D) ? true : false;
 }
 
 bool zCompLogicContextSensitive::ButtonPressLast(zNPCBase* owner, zCompState*, zCompState*)
@@ -170,7 +170,7 @@ bool zCompLogicContextSensitive::ButtonPressLast(zNPCBase* owner, zCompState*, z
 
     xPad* pad = &mPad[0];
 
-    return (pad->pressed & 0x80000) ? true : false;
+    return (pad->pressed & k_XPAD_D) ? true : false;
 }
 
 bool zCompLogicContextSensitive::GroundAttackMissed(zNPCBase* owner, zCompState*, zCompState*)
