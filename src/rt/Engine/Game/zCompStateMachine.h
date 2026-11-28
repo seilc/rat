@@ -94,6 +94,7 @@ public:
     void AddPushTest(S32 fromStateEnum, S32 toStateEnum, zCompStateTestFunc test, F32 testPeriod);
     void AddPopTest(S32 fromStateEnum, zCompStateTestFunc test, F32 testPeriod);
     void SwitchState(S32 fromStateEnum, S32 toStateEnum);
+    void PopState(S32 stateEnum);
     void PushStateOnLast(S32 toStateEnum);
     void SwitchLastState(S32 toStateEnum);
 };
@@ -124,6 +125,7 @@ public:
     virtual bool SystemEvent(xBase*, xBase*, U32, const F32*, xBase*, U32) { return false; }
 
     void SwitchState(S32 newStateEnum) { stateMachine->SwitchState(stateEnum, newStateEnum); }
+    void PopState() { stateMachine->PopState(stateEnum); }
 };
 
 inline S32 zCompStateMachine::GetCurrentStateEnum()
