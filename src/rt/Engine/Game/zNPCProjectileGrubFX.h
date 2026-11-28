@@ -33,6 +33,29 @@ public:
     static void Emit(F32& emit_remaining, xVec3 position, const xVec3& velocity, F32 dt, F32 scale, TrailConfig* cfg);
 };
 
+class zNPCProjectileTGrubTrail
+{
+public:
+    struct TrailConfig
+    {
+        F32 floor;
+        F32 SMOKE_ALPHA_DELTA;
+        F32 SMOKE_SIZE_DELTA;
+        F32 SMOKE_START_SIZE;
+        xVec3 SMOKE_VELOCITY;
+        F32 SMOKE_EMIT_RATE;
+        F32 SMOKE_ROTATION_DELTA_MIN;
+        F32 SMOKE_ROTATION_DELTA_MAX;
+        F32 SMOKE_COLOR;
+        F32 VELOCITY_RANDOM;
+        F32 START_ALPHA;
+        bool distance_emit;
+    };
+
+    static void SceneSetup();
+    static void Emit(F32& emit_remaining, xVec3 position, const xVec3& velocity, F32 dt, F32 scale, TrailConfig* cfg);
+};
+
 class zNPCProjectileGrubSparks
 {
 public:

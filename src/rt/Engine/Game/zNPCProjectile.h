@@ -17,6 +17,7 @@ class zNPCProjectile
 {
 public:
     virtual void Freeze() = 0;
+    const xVec3& GetPosition() const { return position; }
     virtual F32 GetRadius() { return 0.0f; }
     virtual bool IsActive() const { return active; }
 
