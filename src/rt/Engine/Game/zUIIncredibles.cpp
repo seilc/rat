@@ -466,7 +466,7 @@ void zUIIncrediblesWarp(U32 sceneCode)
 {
     zLoadingScreen::UnSetShowStats();
 
-    if (globals.demoType != zDT_NONE && globals.sceneCur->sceneID == IDTAG('M', 'N', 'U', 'S')) {
+    if (globals.demoType != zDT_NONE && globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
         globals.sceneStart[0] = (sceneCode & 0xFF000000) >> 24;
         globals.sceneStart[1] = (sceneCode & 0xFF0000) >> 16;
         globals.sceneStart[2] = (sceneCode & 0xFF00) >> 8;
