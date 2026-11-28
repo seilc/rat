@@ -108,13 +108,13 @@ Scene* zUIIncrediblesFindCurrentScene()
 bool zUIIncrediblesSceneIsCompleted(U32 level)
 {
     xASSERT_L(120, level < Scene::MAX_SCENES);
-    return scenes[level].flags & 0x1 ? true : false;
+    return scenes[level].flags & SCENEFLAGS_COMPLETED ? true : false;
 }
 
 bool zUIIncrediblesSceneIsUnlocked(U32 level)
 {
     xASSERT_L(127, level < Scene::MAX_SCENES);
-    return scenes[level].flags & 0x2 ? true : false;
+    return scenes[level].flags & SCENEFLAGS_UNLOCKED ? true : false;
 }
 
 #if DEBUG || RELEASE
