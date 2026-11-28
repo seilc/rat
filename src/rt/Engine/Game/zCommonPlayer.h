@@ -318,6 +318,11 @@ public:
     void DoCollision(F32 dt);
     F32 GetHealthPercentage();
     zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
+
+    void Set_UseMidSphere() { uCommonPlayerFlags |= (1 << 14); }
+
+    void Clear_UseMidSphere() { uCommonPlayerFlags &= ~(1 << 14); }
+
     void GiveExperiencePoints(U32 points);
     U32 GetExperiencePoints() { return expPoints; }
     F32 GetNoiseLevel();
