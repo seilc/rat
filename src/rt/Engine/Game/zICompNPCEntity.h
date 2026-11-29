@@ -60,15 +60,42 @@ class zICompNPCEntity : public zIComponent<zNPCBase>, public xEnt
     bool accUpdated;
 
 public:
+    static void BupdateWrapper(xEnt* ent, xVec3*);
+    static void NPCBeforeAnimMatrices(xAnimPlay* play, xQuat* quat, xVec3* tran, S32 boneCount);
+    static void EventWrapper(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
+    static void MoveWrapper(xEnt*, xScene*, F32, xEntFrame*); // UNUSED
+
+    virtual void Attached();
+    virtual void Detached();
+    virtual S32 Initialize();
+#if RT_FIRST_PLAYABLE
+    virtual void Reset();
+    void InitializeShadowFlag();
+#else
+    void Reset(zNPCBase* ownerNPC);
+#endif
+    void BeforeAnimMatrices(xAnimPlay*, xQuat*, xVec3*, S32);
+    void InitializeBounds(xVec3& modelScale);
+    void UpdateBounds();
+    xVec3 GetBoneWorldPosition(S32 bone);
+    xVec3 GetBoneWorldDirection(S32 bone, const xVec3& aim_direction); // UNUSED
+    xVec3 GetBoneWorldPositionOffset(S32 bone, const xVec3& bone_local_offset); // UNUSED
     void Render();
+    void SetDefaultLightKit(zNPCBase* ownerNPC);
     void SetAnimState(U32 new_stateID, F32 blend, xModelInstance* model);
     void SetAnimState(const char* new_state, F32 blend = 0.3f, xModelInstance* model = NULL);
     void SetAnimState(const char* new_state, F32 blend, F32 dest_time, xModelInstance* model);
+    void SetAnimState(U32 new_stateID, F32 blend, F32 dest_time, xModelInstance* model);
     void SetAnimSpeed(F32 speed);
     F32 GetAnimTime();
     F32 GetAnimDuration();
     bool IsAnimationStopped(U32 AnimationID);
     bool IsAnimationTranstitionFinished(U32 AnimationID);
+    virtual bool SystemEvent(xBase*, xBase*, U32 to_event, const F32*, xBase*, U32);
+    void ApplyAnimPhysics();
+    virtual void PreUpdate(xScene* xscn, F32 dt);
+    virtual void Update(xScene*, F32 dt);
+    virtual void PostUpdate(xScene* xscn, F32 dt);
     void ApplyAcc(xVec3& dAcc);
     void UpdateVelocity(F32 speedLimit, F32 dt);
     void ApplyVelConstraints(xVec3& dVel);
@@ -80,19 +107,29 @@ public:
 #endif
     bool TurnToVelocityXZ(F32 dt, F32 turnSpringK);
     bool TurnToFaceXZ(const xVec3* target, F32 dt, F32 turnSpringK);
+    void KillVelocity();
+    void SetFrameFromHeading(xVec3& heading);
+    void SetFrameFromYaw(F32 yaw);
+    bool IsCollidingPlayer(); // UNUSED
+
     xVec3* GetPosition() { return &frame->mat.pos; }
     xVec3* GetOldPosition() { return &frame->oldmat.pos; }
     xVec3* GetVelocity() { return &frame->vel; }
     xVec3* GetOldVelocity() { return &frame->oldvel; }
     xVec3* GetHeading() { return &frame->mat.at; }
+    F32 GetYaw() { return xatan2(frame->mat.at.x, frame->mat.at.z); }
     xEntFrame* GetFrame() { return frame; }
     xModelInstance* GetModel() { return model; }
     F32 GetModelScale() { return Params()->modelScale; }
     F32 GetDistance2(const xVec3* v) { return v->Distance2(frame->mat.pos); }
     virtual void AllAttached() {}
+    virtual void SetParameters(const zCompParameters* parameters) { this->parameters = (const zICompNPCEntityParams*)parameters; }
+    U32 GetShadowBoneIndex() { return 0; }
 
 private:
     const zICompNPCEntityParams* Params() { return parameters; }
 };
+
+void zICompNPCEntity_ScaleModel(xModelInstance* modelInst, xVec3& scale);
 
 #endif

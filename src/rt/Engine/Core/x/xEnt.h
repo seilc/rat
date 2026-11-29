@@ -315,6 +315,11 @@ inline U32 xEntGetAnimFlags(const xEnt* ent)
     return ent->model->Anim->Single->State->UserFlags;
 }
 
+inline void xEntEnable(xEnt* ent)
+{
+    xBaseEnable(ent);
+}
+
 inline void xEntDisable(xEnt* ent)
 {
     xBaseDisable(ent);
