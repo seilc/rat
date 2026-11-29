@@ -103,7 +103,7 @@ struct zPlayer : zEnt
 
     zPlayerCheckPoint& GetCheckPoint() { return checkPoint; }
 
-    virtual void SetCamera();
+    virtual void SetCamera() {}
     virtual void RenderEffects();
 
 #if DEBUG || RELEASE
@@ -140,6 +140,7 @@ struct zPlayer : zEnt
     virtual F32 PredictY(F32 time) const;
 
     S32 GetCollisionSpheres(const xSphere** sphereArray);
+    static bool IsAnyCheating();
     S32 GetCameraFocus();
     xVec3 get_bone_world_position(S32 bone);
     void UpdatePlayerDrive(F32 dt);
@@ -190,6 +191,8 @@ struct zPlayer : zEnt
     {
         controlOff |= owner;
     }
+
+    bool IsCheating() const { return cheatMode; }
 
     U32 GetControlOff() const { return controlOff; }
 

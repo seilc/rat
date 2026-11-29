@@ -104,6 +104,7 @@ struct xVec3
     void Combine(const xVec3& a, F32 scale0, const xVec3& b, F32 scale1);
     void AddCombine(const xVec3& v, const xVec3& a, F32 scale0, const xVec3& b, F32 scale1);
     void Average(const xVec3& a, const xVec3& b, const xVec3& c);
+    void Average(const xVec3& a, const xVec3& b);
     inline F32 NormalizeSafe(); // UNUSED
 };
 
@@ -251,6 +252,7 @@ F32 xVec3DistFast(const xVec3* a, const xVec3* b);
 F32 xVec3Dist2(const xVec3* a, const xVec3* b);
 void xVec3Lerp(xVec3* o, const xVec3* a, const xVec3* b, F32 f);
 F32 xVec3NormalizeSafe(xVec3& v);
+F32 xVec3NormalizeSafe(xVec3& o, const xVec3& v);
 
 inline xVec3& xVec3::rotateY(const F32& fRadians)
 {
@@ -410,6 +412,13 @@ inline void xVec3::Average(const xVec3& a, const xVec3& b, const xVec3& c)
     x = (a.x + b.x + c.x) * 0.3333333f;
     y = (a.y + b.y + c.y) * 0.3333333f;
     z = (a.z + b.z + c.z) * 0.3333333f;
+}
+
+inline void xVec3::Average(const xVec3& a, const xVec3& b)
+{
+    x = (a.x + b.x) * 0.5f;
+    y = (a.y + b.y) * 0.5f;
+    z = (a.z + b.z) * 0.5f;
 }
 
 #if !DEBUG

@@ -9,7 +9,8 @@ class xCamTransition;
 
 enum
 {
-    eEntTriggerTypeBox
+    eEntTriggerTypeBox,
+    eEntTriggerTypeSphere
 };
 
 struct zEntTrigger : zEnt
@@ -31,12 +32,19 @@ struct zEntTrigger : zEnt
 
     bool PointIntersects(const xVec3& chkPos) const;
 
-    xTriggerAsset& Asset() const;
+    xTriggerAsset& Asset() const { return *(xTriggerAsset*)(asset + 1); }
 };
+
+inline xTriggerAsset& zEntTriggerAsset(const zEntTrigger& trig) { return trig.Asset(); }
+
+bool zEntTriggerHitsSphere(const zEntTrigger& trig, const xSphere& o, const xVec3& dir);
+bool xRayHitsTrigger(const xVec3& start, const xVec3& end, const xBox& b, bool& end_inside);
+bool xRayHitsTrigger(const xVec3& start, const xVec3& end, const xVec3& dir, F32 dist, const xSphere& s, bool& end_inside);
 
 class zSpecialTriggersTree
 {
 public:
+    static S32 IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter, S32 maxTriggers, zEntTrigger** triggerList);
     static zEntTrigger* IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter);
     static void GetTolerance(zEntTrigger* trigger, F32& toleranceLow, F32& toleranceHigh);
 };

@@ -16,6 +16,8 @@ struct location_asset : xDynAsset
 
 struct pointer_asset : xDynAsset
 {
+    enum { VERSION = 1 };
+
     xVec3 loc;
     F32 yaw;
     F32 pitch;

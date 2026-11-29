@@ -51,6 +51,7 @@ public:
         BeadInfo mInfo;
     };
 
+    static void SceneExit();
     void Start(xCam&);
     void Stop(xCam&);
     bool Activate(const xCamTransitionParams* transition, bool forceRestart);

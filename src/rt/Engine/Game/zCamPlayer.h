@@ -16,6 +16,10 @@ struct zCamPlayer : xCam
         F32 pitch_offset;
     };
 
+    virtual void create();
+    virtual void start();
+    virtual void update(xScene&, F32 dt);
+
     void set_rest(const rest_config& cfg, bool lazy, F32 blend_time);
     void set_rest_dist(F32 dist, bool lazy, F32 blend_time);
     F32 get_rest_dist_default() const;
@@ -150,6 +154,9 @@ public:
     struct debug_info;
 
     debug_info* debug;
+
+    virtual void debug_render();
+    virtual void add_tweaks(const char* prefix);
 #endif
 
     void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= 4; }

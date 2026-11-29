@@ -9,6 +9,7 @@ struct xEnt;
 
 struct zCamBinaryPOI : xBase
 {
+    static void SceneExit();
     bool Activate(const xCamTransitionParams* transitionParams, bool forceRestart);
 };
 
