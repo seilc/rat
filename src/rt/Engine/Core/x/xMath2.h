@@ -49,10 +49,34 @@ struct xVec2
         y *= s;
     }
 
+    void Scale(const xVec2& d, F32 s)
+    {
+        x = d.x * s;
+        y = d.y * s;
+    }
+
+    void Add(const xVec2& a, const xVec2& b)
+    {
+        x = a.x + b.x;
+        y = a.y + b.y;
+    }
+
     void AddScale(const xVec2& p, const xVec2& d, F32 s)
     {
         x = p.x + d.x * s;
         y = p.y + d.y * s;
+    }
+
+    void AddScale(const xVec3& p, const xVec2& d, F32 s)
+    {
+        x = p.x + d.x * s;
+        y = p.z + d.y * s;
+    }
+
+    void AddScale(const xVec2& d, F32 s)
+    {
+        x += d.x * s;
+        y += d.y * s;
     }
 
     void Sub(const xVec2& a, const xVec2& b)
@@ -65,6 +89,24 @@ struct xVec2
     {
         x = a.x - b.x;
         y = a.z - b.z;
+    }
+
+    void Sub(const xVec2& a, const xVec3& b)
+    {
+        x = a.x - b.x;
+        y = a.y - b.z;
+    }
+
+    void ScaleDiff(const xVec3& a, const xVec3& b, F32 s)
+    {
+        x = s * (a.x - b.x);
+        y = s * (a.z - b.z);
+    }
+
+    void Lerp(const xVec2& start, const xVec2& end, F32 percent)
+    {
+        x = percent * (end.x - start.x) + start.x;
+        y = percent * (end.y - start.y) + start.y;
     }
 };
 

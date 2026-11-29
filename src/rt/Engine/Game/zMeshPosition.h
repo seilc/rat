@@ -52,6 +52,10 @@ public:
 
     xNavigationMeshAsset* GetMesh() const { return mesh; }
 
+    S32 GetTriangleIndex() const { return currentTriangle; }
+
+    S32 GetSubMeshIndex() const { return currentSubMesh; }
+
     const xVec3& GetPoint() const { return currentPosition; }
 
     void GetPoint2D(xVec2& position) const
