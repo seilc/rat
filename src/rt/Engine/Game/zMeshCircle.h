@@ -61,6 +61,11 @@ public:
         return center;
     }
 
+    const xVec2& GetCenter2() const
+    {
+        return center2;
+    }
+
     F32 GetRadius() const { return radius; }
 
     xNavigationMeshAsset* GetMesh() const { return mesh; }

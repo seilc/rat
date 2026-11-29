@@ -1,10 +1,10 @@
 #ifndef ZMESHPOSITION_H
 #define ZMESHPOSITION_H
 
+#include "xMath2.h"
 #include "xVec3.h"
 
 struct xEnt;
-struct xVec2;
 class xNavigationMeshAsset;
 
 class zMeshPosition
@@ -53,6 +53,12 @@ public:
     xNavigationMeshAsset* GetMesh() const { return mesh; }
 
     const xVec3& GetPoint() const { return currentPosition; }
+
+    void GetPoint2D(xVec2& position) const
+    {
+        position.x = currentPosition.x;
+        position.y = currentPosition.z;
+    }
 };
 
 #endif

@@ -11,6 +11,8 @@ struct xVec2
     xVec2& assign(F32 x, F32 y) { this->x = x; this->y = y; return *this; }
     xVec2& assign(F32 v) { return assign(v, v); }
     xVec2& operator=(F32 f) { x = y = f; return *this; }
+    xVec2& operator+=(const xVec2& v) { x += v.x; y += v.y; return *this; }
+    xVec2 operator+(const xVec2& v) const { xVec2 temp = *this; temp += v; return temp; }
     xVec2& operator-=(const xVec2& v) { x -= v.x; y -= v.y; return *this; }
     xVec2 operator-(const xVec2& v) const { xVec2 temp = *this; temp -= v; return temp; }
     xVec2& operator*=(F32 f) { x *= f; y *= f; return *this; }
@@ -20,6 +22,15 @@ struct xVec2
     F32 length() const { return xsqrt(length2()); }
     F32 length2() const { return x * x + y * y; }
     xVec2& normalize() { *this *= xinvsqrt(length2()); return *this; }
+
+    xVec2& safe_normalize(const xVec2& safety)
+    {
+        F32 len2 = length2();
+        if (len2 < 0.0000001f) {
+            return *this = safety;
+        }
+        return *this *= 1.0f / xsqrt(len2);
+    }
 
     F32 SafeNormalize()
     {
@@ -160,9 +171,31 @@ inline void xVec2Init(xVec2* v, F32 x, F32 y)
     v->y = y;
 }
 
+inline void xVec2Copy(xVec2* dst, const xVec2* src)
+{
+    *dst = *src;
+}
+
+inline void xVec2Sub(xVec2* o, const xVec2* v1, const xVec2* v2)
+{
+    o->x = v1->x - v2->x;
+    o->y = v1->y - v2->y;
+}
+
+inline void xVec2SMul(xVec2* o, const xVec2* v, F32 s)
+{
+    o->x = v->x * s;
+    o->y = v->y * s;
+}
+
 inline F32 xVec2Dot(const xVec2* v1, const xVec2* v2)
 {
     return v1->x * v2->x + v1->y * v2->y;
+}
+
+inline void xVec2Inv(xVec2* o, const xVec2* v)
+{
+    xVec2SMul(o, v, -1.0f);
 }
 
 inline F32 xVec2Dist(F32 x1, F32 y1, F32 x2, F32 y2)
