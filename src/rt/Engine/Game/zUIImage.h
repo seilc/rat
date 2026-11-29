@@ -18,13 +18,14 @@ public:
     ImageState currentImage;
     ImageState startMovementImage;
 
+    virtual U32 GetSortKey() const { return GetAsset()->image; }
+
     zUIImageAsset* GetAsset() const { return (zUIImageAsset*)zUI::GetAsset(); }
-    xTextureHandle& GetTexture() const { return (xTextureHandle&)texture; }
+    xTextureHandle& GetTexture() const { return texture; }
     void SetTexture(U32 id, bool clearPrev = false);
     void PlayMovie(U32 id, bool loop, bool stopFrame, U32 startFrame, U32 endFrame);
     void StopMovie();
 
-    virtual U32 GetSortKey() const;
     virtual bool Blends() const;
     virtual void DoInit();
     virtual void DoReset();
@@ -40,7 +41,7 @@ public:
 #endif
 
 private:
-    xTextureHandle texture;
+    mutable xTextureHandle texture;
     U32 currentID;
 };
 

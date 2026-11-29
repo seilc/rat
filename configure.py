@@ -761,7 +761,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zTransient.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zUI.cpp"),
             GameObject(Matching, "rt/Engine/Game/zUIBox.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zUIImage.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zUIImage.cpp"),
             GameObject(Matching, "rt/Engine/Game/zUIMgr.cpp"),
             GameObject(Matching, "rt/Engine/Game/zUIModel.cpp"),
             GameObject(Matching, "rt/Engine/Game/zUIText.cpp"),

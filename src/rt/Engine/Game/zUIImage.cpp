@@ -1,0 +1,440 @@
+#include "xCommon.h"
+#include "zUIImage.h"
+
+#include "containers.h"
+#include "xCam.h"
+#include "xDebugTweak.h"
+#include "xFont.h"
+#include "xRenderState.h"
+#include "xstransvc.h"
+#include "zEvent.h"
+#include "zGlobals.h"
+#include "zScene.h"
+
+#include <new>
+#include <stdio.h>
+
+#if DEBUG || RELEASE
+namespace
+{
+    void OnUIImageUpdateTexture(const tweak_info& info)
+    {
+        zUIImage* ui = (zUIImage*)info.context;
+        ui->SetTexture(ui->GetAsset()->image);
+    }
+} // namespace
+#endif
+
+void zUIImage::SetTexture(U32 id, bool clearPrev)
+{
+    if (!id) {
+        texture = xTextureHandle();
+        currentID = 0;
+        return;
+    }
+
+    if (currentID != id) {
+        PKRAssetTOCInfo info;
+        bool isMovie = xSTGetAssetInfo(id, &info) && info.typeref->typetag == 'BINK';
+        if (isMovie) {
+            PlayMovie(id, true, false, 0, 0);
+        } else {
+            texture.Reference(id, clearPrev);
+        }
+
+        currentID = id;
+    }
+}
+
+void zUIImage::DoInit()
+{
+    zUI::DoInit();
+    link = (const xLinkAsset*)(GetAsset() + 1);
+}
+
+void zUIImage::DoReset()
+{
+    zUI::DoReset();
+    currentID = 0;
+    SetTexture(GetAsset()->image);
+}
+
+void zUIImage::DoResetMotion()
+{
+    zUI::DoResetMotion();
+    currentImage.rotation = GetAsset()->rotation;
+    currentImage.offsetU = 0.0f;
+    currentImage.offsetV = 0.0f;
+}
+
+void zUIImage::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID)
+{
+    switch (toEvent) {
+    case eEventUIChangeTexture:
+    {
+        RwTexture* pTexture = (RwTexture*)toParamWidget;
+        if (pTexture) {
+            texture.Reference(pTexture);
+        } else {
+            SetTexture(toParamWidgetID, toParam[0] != 0.0f);
+        }
+        break;
+    }
+    case eEventPlayMovie:
+        PlayMovie(toParamWidgetID, toParam[0] != 0.0f, toParam[1] != 0.0f, toParam[2], toParam[3]);
+        break;
+
+    case eEventUISetBoxMapping:
+    {
+        xASSERT_L(135, toParam);
+
+        F32 u0 = toParam[0], v0 = toParam[1], u1 = toParam[2], v1 = toParam[3];
+
+        zUIImageAsset* pAsset = (zUIImageAsset*)asset;
+        xASSERT_L(143, pAsset);
+        pAsset->u1 = u0;
+        pAsset->v1 = v0;
+        pAsset->u2 = u1;
+        pAsset->v2 = v0;
+        pAsset->u3 = u0;
+        pAsset->v3 = v1;
+        pAsset->u4 = u1;
+        pAsset->v4 = v1;
+        break;
+    }
+    default:
+        zUI::DoHandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
+        break;
+    }
+}
+
+void zUIImage::PlayMovie(U32 id, bool loop, bool stopFrame, U32 startFrame, U32 endFrame)
+{
+    if (currentID == id)
+        return;
+
+    currentID = id;
+    texture.PlayMovie(id, loop, stopFrame, startFrame, endFrame);
+}
+
+void zUIImage::StopMovie()
+{
+    texture.StopMovie();
+    currentID = 0;
+}
+
+void zUIImage::DoRender() const
+{
+    RwTexture* pTexture = texture.GetTexture();
+    if (!pTexture) {
+        return;
+    }
+
+    xASSERT_L(193, ( pTexture != NULL ));
+
+    RwRaster* raster = RwTextureGetRaster(pTexture);
+    bool bBlendROP = !texture.IsMoviePlaying() && (GetAsset()->iflags & 0x2);
+    xASSERT_L(198, raster);
+
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
+    void* oldAlphaFunction = NULL;
+    RwBlendFunction srcBlend, destBlend;
+    RwIm2DVertex vertex[4];
+    xRenderStateBlendModesGet(&srcBlend, &destBlend);
+
+    if (bBlendROP) {
+        xRenderStateBlendAndZModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, FALSE, FALSE);
+    } else {
+        xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDZERO, FALSE, FALSE);
+        RwRenderStateGet(rwRENDERSTATEALPHATESTFUNCTION, &oldAlphaFunction);
+        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void*)rwALPHATESTFUNCTIONALWAYS);
+    }
+
+    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)rwSHADEMODEGOURAUD);
+    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
+
+    static void* modeTranslate[] = {
+        (void*)rwTEXTUREADDRESSWRAP,
+        (void*)rwTEXTUREADDRESSCLAMP,
+        (void*)rwTEXTUREADDRESSMIRROR,
+    };
+    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESSU, modeTranslate[GetAsset()->addressModeU]);
+    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESSV, modeTranslate[GetAsset()->addressModeV]);
+
+    const zUIImageAsset* asset = GetAsset();
+
+    F32 x1 = current.x;
+    F32 y1 = current.y;
+    F32 x2 = current.x + current.width;
+    F32 y2 = y1 + current.height;
+
+    F32 ulx, uly, urx, ury, llx, lly, lrx, lry;
+
+    if (currentImage.rotation != 0.0f) {
+        F32 rotation;
+        if (currentImage.rotation > 0.0f)
+            rotation = currentImage.rotation - (S32)currentImage.rotation / 360 * 360;
+        else
+            rotation = 360.0f + (currentImage.rotation - (S32)currentImage.rotation / 360 * 360);
+        rotation = PI / 180.0f * (360.0f - rotation);
+
+        F32 offx = (x1 + x2) / 2.0f;
+        F32 offy = (y1 + y2) / 2.0f;
+
+        x1 -= offx;
+        x2 -= offx;
+        y1 -= offy;
+        y2 -= offy;
+
+        F32 sinA = isin(rotation);
+        F32 cosA = icos(rotation);
+
+        ulx = offx + (x1 * cosA + y1 * sinA);
+        uly = offy + (-x1 * sinA + y1 * cosA);
+
+        urx = offx + (x2 * cosA + y1 * sinA);
+        ury = offy + (-x2 * sinA + y1 * cosA);
+
+        llx = offx + (x1 * cosA + y2 * sinA);
+        lly = offy + (-x1 * sinA + y2 * cosA);
+
+        lrx = offx + (x2 * cosA + y2 * sinA);
+        lry = offy + (-x2 * sinA + y2 * cosA);
+    } else {
+        ulx = x1;
+        uly = y1;
+
+        urx = x2;
+        ury = y1;
+
+        llx = x1;
+        lly = y2;
+
+        lrx = x2;
+        lry = y2;
+    }
+
+    ulx = 1.0f / SCREEN_WIDTH * (ulx * FB_XRES);
+    uly = 1.0f / SCREEN_HEIGHT * (uly * FB_YRES);
+    urx = 1.0f / SCREEN_WIDTH * (urx * FB_XRES);
+    ury = 1.0f / SCREEN_HEIGHT * (ury * FB_YRES);
+    llx = 1.0f / SCREEN_WIDTH * (llx * FB_XRES);
+    lly = 1.0f / SCREEN_HEIGHT * (lly * FB_YRES);
+    lrx = 1.0f / SCREEN_WIDTH * (lrx * FB_XRES);
+    lry = 1.0f / SCREEN_HEIGHT * (lry * FB_YRES);
+
+    const xColor* color = &current.color;
+
+    RwReal z = RwIm2DGetNearScreenZ();
+    if (xabs(z) <= EPSILON) {
+        z = (z >= 0.0f) ? EPSILON : -EPSILON;
+    }
+
+    F32 u1, v1, u2, v2, u3, v3, u4, v4;
+
+    if ((asset->iflags & 0x1) && raster) {
+        F32 texwidth = RwRasterGetWidth(raster);
+        F32 texheight = RwRasterGetHeight(raster);
+        u1 = 0.0f;
+        v1 = 0.0f;
+        u2 = asset->width / texwidth;
+        v2 = 0.0f;
+        u3 = 0.0f;
+        v3 = asset->height / texheight;
+        u4 = asset->width / texwidth;
+        v4 = asset->height / texheight;
+    } else {
+        u1 = asset->u1;
+        v1 = asset->v1;
+        u2 = asset->u2;
+        v2 = asset->v2;
+        u3 = asset->u3;
+        v3 = asset->v3;
+        u4 = asset->u4;
+        v4 = asset->v4;
+    }
+
+    if (currentImage.offsetU != 0.0f) {
+        u1 += currentImage.offsetU;
+        u2 += currentImage.offsetU;
+        u3 += currentImage.offsetU;
+        u4 += currentImage.offsetU;
+    }
+
+    if (currentImage.offsetV != 0.0f) {
+        v1 += currentImage.offsetV;
+        v2 += currentImage.offsetV;
+        v3 += currentImage.offsetV;
+        v4 += currentImage.offsetV;
+    }
+
+    RwCamera* camera = !globals.screen ? RwCameraGetCurrentCamera() : globals.screen->icam;
+    RwReal cz = camera ? RwCameraGetNearClipPlane(camera) : 1.0f, cooz = 1.0f / z;
+
+    F32 offset_x = 0.0f;
+    F32 offset_y = 0.0f;
+    F32 offset_cx = 0.0f;
+    F32 offset_cy = 0.0f;
+    F32 x_sign = 1.0f;
+    F32 y_sign = 1.0f;
+    F32 g_center_x = 1000.0f;
+    F32 g_center_y = 1000.0f;
+    F32 colorAlphaMulti = 1.0f;
+
+    RwIm2DVertexSetScreenX(&vertex[0], ulx + offset_x + x_sign * offset_cx);
+    RwIm2DVertexSetScreenY(&vertex[0], uly + offset_y + y_sign * offset_cy);
+    RwIm2DVertexSetScreenZ(&vertex[0], z);
+    RwIm2DVertexSetCameraZ(&vertex[0], cz);
+    RwIm2DVertexSetRecipCameraZ(&vertex[0], cooz);
+    RwIm2DVertexSetU(&vertex[0], u1, cooz);
+    RwIm2DVertexSetV(&vertex[0], v1, cooz);
+    RwIm2DVertexSetIntRGBA(&vertex[0], color->r * asset->color1.r / 255, color->g * asset->color1.g / 255, color->b * asset->color1.b / 255, asset->color1.a * (colorAlphaMulti * color->a) / 255.0f);
+
+    x_sign = (llx < g_center_x) ? 1.0f : -1.0f;
+    y_sign = (lly < g_center_y) ? 1.0f : -1.0f;
+
+    RwIm2DVertexSetScreenX(&vertex[1], llx + offset_x + x_sign * offset_cx);
+    RwIm2DVertexSetScreenY(&vertex[1], lly - offset_y + y_sign * offset_cy);
+    RwIm2DVertexSetScreenZ(&vertex[1], z);
+    RwIm2DVertexSetCameraZ(&vertex[1], cz);
+    RwIm2DVertexSetRecipCameraZ(&vertex[1], cooz);
+    RwIm2DVertexSetU(&vertex[1], u3, cooz);
+    RwIm2DVertexSetV(&vertex[1], v3, cooz);
+    RwIm2DVertexSetIntRGBA(&vertex[1], color->r * asset->color3.r / 255, color->g * asset->color3.g / 255, color->b * asset->color3.b / 255, asset->color3.a * (colorAlphaMulti * color->a) / 255.0f);
+
+    x_sign = (urx < g_center_x) ? 1.0f : -1.0f;
+    y_sign = (ury < g_center_y) ? 1.0f : -1.0f;
+
+    RwIm2DVertexSetScreenX(&vertex[2], urx - offset_x + x_sign * offset_cx);
+    RwIm2DVertexSetScreenY(&vertex[2], ury + offset_y + y_sign * offset_cy);
+    RwIm2DVertexSetScreenZ(&vertex[2], z);
+    RwIm2DVertexSetCameraZ(&vertex[2], cz);
+    RwIm2DVertexSetRecipCameraZ(&vertex[2], cooz);
+    RwIm2DVertexSetU(&vertex[2], u2, cooz);
+    RwIm2DVertexSetV(&vertex[2], v2, cooz);
+    RwIm2DVertexSetIntRGBA(&vertex[2], color->r * asset->color2.r / 255, color->g * asset->color2.g / 255, color->b * asset->color2.b / 255, asset->color2.a * (colorAlphaMulti * color->a) / 255.0f);
+
+    x_sign = (lrx < g_center_x) ? 1.0f : -1.0f;
+    y_sign = (lry < g_center_y) ? 1.0f : -1.0f;
+
+    RwIm2DVertexSetScreenX(&vertex[3], lrx - offset_x + x_sign * offset_cx);
+    RwIm2DVertexSetScreenY(&vertex[3], lry - offset_y + y_sign * offset_cy);
+    RwIm2DVertexSetScreenZ(&vertex[3], z);
+    RwIm2DVertexSetCameraZ(&vertex[3], cz);
+    RwIm2DVertexSetRecipCameraZ(&vertex[3], cooz);
+    RwIm2DVertexSetU(&vertex[3], u4, cooz);
+    RwIm2DVertexSetV(&vertex[3], v4, cooz);
+    RwIm2DVertexSetIntRGBA(&vertex[3], color->r * asset->color4.r / 255, color->g * asset->color4.g / 255, color->b * asset->color4.b / 255, asset->color4.a * (colorAlphaMulti * color->a) / 255.0f);
+
+    RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, vertex, 4);
+
+    if (!bBlendROP) {
+        if (!oldAlphaFunction)
+            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void*)rwALPHATESTFUNCTIONGREATEREQUAL);
+        else
+            RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, oldAlphaFunction);
+        xRenderStateBlendModesSet(srcBlend, destBlend);
+    }
+}
+
+#if DEBUG || RELEASE
+void zUIImage::DoAddTweaks(const char* baseName)
+{
+    zUI::DoAddTweaks(baseName);
+
+    zUIImageAsset* asset = GetAsset();
+    char buffer[128];
+
+    sprintf(buffer, "%s|U1", baseName);
+    xTWEAK(buffer, &asset->u1, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|V1", baseName);
+    xTWEAK(buffer, &asset->v1, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|U2", baseName);
+    xTWEAK(buffer, &asset->u2, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|V2", baseName);
+    xTWEAK(buffer, &asset->v2, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|U3", baseName);
+    xTWEAK(buffer, &asset->u3, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|V3", baseName);
+    xTWEAK(buffer, &asset->v3, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|U4", baseName);
+    xTWEAK(buffer, &asset->u4, -15.0f, 15.0f, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|V4", baseName);
+    xTWEAK(buffer, &asset->v4, -15.0f, 15.0f, NULL, NULL, 0x2);
+
+    sprintf(buffer, "%s|Color 1", baseName);
+    xTWEAK_COLOR(buffer, &asset->color1, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|Color 2", baseName);
+    xTWEAK_COLOR(buffer, &asset->color2, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|Color 3", baseName);
+    xTWEAK_COLOR(buffer, &asset->color3, NULL, NULL, 0x2);
+    sprintf(buffer, "%s|Color 4", baseName);
+    xTWEAK_COLOR(buffer, &asset->color4, NULL, NULL, 0x2);
+
+    sprintf(buffer, "%s|Rotation", baseName);
+    xTWEAK(buffer, &currentImage.rotation, -36000.0f, 36000.0f, NULL, NULL, 0x2);
+
+    sprintf(buffer, "%s|Texture", baseName);
+    static tweak_callback textureCB = tweak_callback::create_change(OnUIImageUpdateTexture);
+    xTWEAK_SELECT(buffer, &asset->image, all_texture_labels, all_texture_ids, all_texture_count, &textureCB, this, 0x2);
+}
+#endif
+
+void zUIImage::DoInitMotion()
+{
+    zUI::DoInitMotion();
+    startMovementImage = currentImage;
+}
+
+void zUIImage::DoApplyMotionFrame(const zUIMotionFrame* frame)
+{
+    zUI::DoApplyMotionFrame(frame);
+    currentImage.rotation = startMovementImage.rotation + frame->rotation;
+    currentImage.offsetU = startMovementImage.offsetU + frame->offsetU;
+    if (GetAsset()->addressModeU != 1) {
+        if (currentImage.offsetU >= 1.0f)
+            currentImage.offsetU -= (S32)currentImage.offsetU;
+        else if (currentImage.offsetU < 0.0f)
+            currentImage.offsetU += 1 - (S32)currentImage.offsetU;
+    }
+
+    currentImage.offsetV = startMovementImage.offsetV + frame->offsetV;
+    if (GetAsset()->addressModeV != 1) {
+        // BUG: truncates offsetU instead of offsetV
+        if (currentImage.offsetV >= 1.0f)
+            currentImage.offsetV -= (S32)currentImage.offsetU;
+        else if (currentImage.offsetV < 0.0f)
+            currentImage.offsetV += 1 - (S32)currentImage.offsetU;
+    }
+}
+
+void zUIImage::Visible()
+{
+    zUI::Visible();
+}
+
+void zUIImage::Invisible()
+{
+    if (texture.IsMoviePlaying()) {
+        texture.Reference((RwTexture*)NULL);
+        currentID = 0;
+    }
+
+    zUI::Invisible();
+}
+
+bool zUIImage::Blends() const
+{
+    return GetAsset()->iflags & 0x2;
+}
+
+void zUIImage_Init(xBase& data, xDynAsset& asset, size_t)
+{
+    zUIImage_Init((zUIImage*)&data, (zUIImageAsset*)&asset);
+}
+
+void zUIImage_Init(zUIImage* image, zUIImageAsset* asset)
+{
+    new (image) zUIImage();
+    zUI_Init(image, asset);
+}
