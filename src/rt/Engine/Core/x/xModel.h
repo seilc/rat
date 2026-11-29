@@ -206,7 +206,7 @@ void xModelSetLightKit(xModelInstance* minst, xLightKit* lightKit, F32 transitio
 void xModelCloneAtomic(RpAtomic** out, S32 out_size, RpAtomic* in); // UNUSED
 bool xModelIsPreinstanced(const xModelInstance* model);
 bool xModelGetPipe(U32 modelID, U32 atomicNumber, xModelPipe** pipe);
-RpAtomic* xModelFindAtomic(U32 id, U32* actual_id);
+RpAtomic* xModelFindAtomic(U32 id, U32* actual_id = NULL);
 #if DEBUG || RELEASE
 void xModelRenderLogSetup();
 void xModelRenderLogBegin();

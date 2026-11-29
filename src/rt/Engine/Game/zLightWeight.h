@@ -2,6 +2,7 @@
 #define ZLIGHTWEIGHT_H
 
 #include "xMemMgr.h"
+#include "containers.h"
 
 class zLightweightSystemBase
 {
@@ -169,6 +170,104 @@ public:
     {
         used = value;
     }
+};
+
+template <class T>
+class zLightweightList : public zLightweightSystemBase
+{
+protected:
+    typedef typename pool_list<T>::node_type node_type;
+
+public:
+    void Init(S32 size)
+    {
+        zLightweightManager::RegisterLightweight(this);
+        list.create(size, eMemMgrTag_Lightweight, NULL);
+    }
+
+    void Reset()
+    {
+        node_type* itr = list.begin(), * end = list.end();
+        while (itr != end) {
+            if (itr->value.IsActive()) {
+                itr->value.Reset();
+            }
+            itr = itr->next;
+        }
+        list.clear();
+    }
+
+    void SceneSetup()
+    {
+        T::SceneSetup();
+
+        node_type* currentNode = list.get_buffer(), * const endNode = currentNode + list.max_size();
+        for (; currentNode != endNode; currentNode++) {
+            currentNode->value.Setup();
+        }
+    }
+
+    void Update(F32 dt)
+    {
+        node_type* itr = list.begin(), * end = list.end();
+        while (itr != end) {
+            if (itr->value.IsActive()) {
+                itr->value.Update(dt);
+                itr = itr->next;
+            } else {
+                node_type* next = itr->next;
+                list.erase(itr);
+                itr = next;
+            }
+        }
+    }
+
+    void Render()
+    {
+        for (node_type* itr = list.begin(), * end = list.end(); itr != end; itr = itr->next) {
+            if (itr->value.IsActive()) {
+                itr->value.Render();
+            }
+        }
+    }
+
+    void PostRender2d() const
+    {
+        for (node_type* itr = list.begin(), * end = list.end(); itr != end; itr = itr->next) {
+            if (itr->value.IsActive()) {
+                itr->value.PostRender2d();
+            }
+        }
+    }
+
+    void PostRender3d() const
+    {
+        for (node_type* itr = list.begin(), * end = list.end(); itr != end; itr = itr->next) {
+            if (itr->value.IsActive()) {
+                itr->value.PostRender3d();
+            }
+        }
+    }
+
+    void Exit()
+    {
+        node_type* currentNode = list.get_buffer(), * const endNode = currentNode + list.max_size();
+        for (; currentNode != endNode; currentNode++) {
+            currentNode->value.Exit();
+        }
+    }
+
+    T* GetFree()
+    {
+        if (list.size() >= list.max_size()) {
+            return NULL;
+        }
+        list.push_front();
+        return &list.front();
+    }
+
+protected:
+    pool_list<T> list;
 };
 
 #endif
