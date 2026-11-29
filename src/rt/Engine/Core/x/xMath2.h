@@ -9,6 +9,7 @@ struct xVec2
     F32 x, y;
 
     xVec2& assign(F32 x, F32 y) { this->x = x; this->y = y; return *this; }
+    xVec2& assign(F32 v) { return assign(v, v); }
     xVec2& operator=(F32 f) { x = y = f; return *this; }
     xVec2& operator-=(const xVec2& v) { x -= v.x; y -= v.y; return *this; }
     xVec2 operator-(const xVec2& v) const { xVec2 temp = *this; temp -= v; return temp; }
