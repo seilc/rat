@@ -13,7 +13,7 @@ struct zContextObjectTightropeAsset : xDynAsset
 
     U32 curveID;
     U32 objectID;
-    U8 fallBelow;
+    bool fallBelow;
     U8 flags;
 
     bool NoRender() const { return flags & 0x1; }

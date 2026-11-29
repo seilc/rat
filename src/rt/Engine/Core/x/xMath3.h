@@ -239,7 +239,7 @@ void xQuatInv(xQuat* o, const xQuat* q); // UNUSED
 void xQuatSlerp(xQuat* o, const xQuat* a, const xQuat* b, F32 t);
 void xQuatMul(xQuat* o, const xQuat* a, const xQuat* b);
 void xQuatDiff(xQuat* o, const xQuat* a, const xQuat* b); // UNUSED
-U8 xVec3Rotate(xVec3* o, const xVec3* a, const xVec3* b, F32 l); // UNUSED
+bool xVec3Rotate(xVec3* o, const xVec3* a, const xVec3* b, F32 l); // UNUSED
 bool xVec3Rotate(xMat3x3* o, const xVec3* a, const xVec3* b, F32 l);
 void xVec3RotateOnAxis(xVec3& o, const xVec3& v, const xVec3& axis, F32 theta);
 U8 xConicSolver(xConic* conic, xVec3* planePoint, xVec3* planeNorm, xVec3* conePoint, xVec3* coneNorm,

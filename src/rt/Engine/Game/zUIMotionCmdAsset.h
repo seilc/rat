@@ -33,7 +33,7 @@ struct zUIMotionCmdScale : zUIMotionCmdAsset
 {
     F32 amountX;
     F32 amountY;
-    U8 centerPivot;
+    bool centerPivot;
     F32 centerOffsetX;
     F32 centerOffsetY;
 };
@@ -57,8 +57,8 @@ struct zUIMotionCmdAbsoluteScale : zUIMotionCmdAsset
     F32 startY;
     F32 endX;
     F32 endY;
-    U8 centerPivot;
-    U8 textScale;
+    bool centerPivot;
+    bool textScale;
 };
 
 struct zUIMotionCmdBrightness : zUIMotionCmdAsset

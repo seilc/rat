@@ -248,7 +248,7 @@ protected:
     U32 controlOff;
     U32 controlOnEvent;
     zPlayerCheckPoint checkPoint;
-    U8 cheatMode;
+    bool cheatMode;
     zPlayerInput playerInput;
     xVec3 lastDeltaPos;
     F32 update_dt;

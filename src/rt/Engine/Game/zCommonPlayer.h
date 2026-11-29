@@ -114,7 +114,7 @@ struct zCommonPlayer : zPlayer
     struct MoveSupressParams
     {
         Point points[3];
-        U8 pointsInitialized[3];
+        bool pointsInitialized[3];
         bool verified_init;
         U32 num_segments;
         F32 cur_time;
@@ -300,7 +300,7 @@ public:
     void DisableGravity(bool gravityDisabled) { if (gravityDisabled) Set_gravityDisabled(); else Clear_gravityDisabled(); }
     virtual void BeforeAnimMatrices(xAnimPlay*, xQuat*, xVec3*, S32);
     virtual void LoadUpgrades();
-    virtual U8 DoCriticalCollisionCheck() const;
+    virtual bool DoCriticalCollisionCheck() const;
     virtual xHierarchyBoundInitData* GetHierarchyBoundInitData() const;
     virtual F32 GetHierarchyMasterRadius() const;
     virtual void AbsControl(F32 x, F32 z, F32 dt);

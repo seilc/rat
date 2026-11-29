@@ -9,10 +9,10 @@ struct zCarryableProperty : xDynAsset
     U32 animCode;
     struct
     {
-        U8 destroyDrop;
-        U8 pad1;
-        U8 pad2;
-        U8 pad3;
+        bool destroyDrop;
+        bool pad1;
+        bool pad2;
+        bool pad3;
     } flags;
 };
 

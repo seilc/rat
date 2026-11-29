@@ -447,11 +447,11 @@ void zHumanVehiclePlayer::Update_FlyCheatMode(F32)
         (!globals.enableFriendlyFly && pad->On(k_XPAD_L1) && pad->On(k_XPAD_R1) && pad->Pressed(k_XPAD_DOWN))) {
         if (cheatMode) {
             collis->chk = k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV;
-            cheatMode = 0;
+            cheatMode = false;
         } else {
             xVec3Copy(&frame->vel, &g_O3);
             collis->chk = k_XENT_COLLTYPE_NONE;
-            cheatMode = 1;
+            cheatMode = true;
 
             if (currAction) {
                 zEntEvent(currAction, eEventStop);

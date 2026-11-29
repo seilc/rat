@@ -18,7 +18,7 @@ struct zTaskAsset : xDynAsset
     static const S32 VERSION = 2;
 
     U32 checkpointID;
-    U8 required;
+    bool required;
     ezTaskAvailability initialAvailability;
     U32 requiredTask[MAX_REQUIRED_TASKS];
 };
