@@ -233,7 +233,7 @@ void zParticleGeneratorRain::create(zParticleSystemRain& system, zParticleAsset&
 
 void zParticleGeneratorRain::reset()
 {
-    if (flags & 0x2) {
+    if (flags & FLAG_RUNNING) {
         pause();
     }
 
@@ -241,7 +241,7 @@ void zParticleGeneratorRain::reset()
     emitted = 0.0f;
     locator.restart();
     locator.deactivate();
-    if (flags & 0x1) {
+    if (flags & FLAG_ON) {
         locator.activate(*asset, attach_to);
         resume();
     }

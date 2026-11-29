@@ -117,12 +117,12 @@ inline void zParticleSystem::update_generators(F32 dt)
     T** it = (T**)generators, **end_it = it + generators_size;
     for (; it != end_it; it++) {
         T& gen = **it;
-        if (!(gen.flags & 0x1)) {
+        if (!(gen.flags & gen.FLAG_ON)) {
             continue;
         }
 
         bool cullUpdate = gen.cullUpdate();
-        S32 isRunning = gen.flags & 0x2;
+        S32 isRunning = gen.flags & gen.FLAG_RUNNING;
 
         if (gen.lifetime > 0.0f) {
             gen.lifetime -= dt;
@@ -137,7 +137,7 @@ inline void zParticleSystem::update_generators(F32 dt)
         else if (!cullUpdate && !isRunning)
             gen.resume();
 
-        if (gen.flags & 0x2) {
+        if (gen.flags & gen.FLAG_RUNNING) {
             gen.update(dt);
         }
     }

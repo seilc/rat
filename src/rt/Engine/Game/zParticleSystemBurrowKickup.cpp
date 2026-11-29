@@ -271,7 +271,7 @@ void zParticleGeneratorBurrowKickup::reset()
     shrapEmitted = 0.0f;
     locator.restart();
     locator.deactivate();
-    if (flags & 0x1) {
+    if (flags & FLAG_ON) {
         locator.activate(*asset, attach_to);
         resume();
     }

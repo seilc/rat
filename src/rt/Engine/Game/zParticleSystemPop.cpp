@@ -263,7 +263,7 @@ void zParticleGeneratorPop::reset()
 
     deactivate(NULL);
     zParticleGenerator::reset();
-    if (flags & 0x1) {
+    if (flags & FLAG_ON) {
         locators[0]->activate(*asset, attach_to);
         resume();
     }
