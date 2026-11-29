@@ -7,6 +7,7 @@
 #include "xNavigationMeshAsset.h"
 #include "xPtankPool.h"
 #include "xstransvc.h"
+#include "zMeshCircle.h"
 #include "zNPCMgr.h"
 #include "zPlayerContainer.h"
 

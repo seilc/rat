@@ -3,7 +3,9 @@
 
 #include "xBaseAsset.h"
 #include "xMath3.h"
-#include "zMeshCircle.h"
+
+class zMeshCircle;
+struct xEnt;
 
 enum { NO_TRIANGLE = 0xFF };
 #define MAX_TRIANGLES_PER_SUB_MESH ((U32)(NO_TRIANGLE-1))
@@ -27,7 +29,9 @@ public:
 
         U32 vertex(S32 i)
         {
+#if DEBUG
             xFAIL_RETURN_VALUE_IF_L(219, i < 0 || i > 2, 0);
+#endif
             return ((U8*)&a)[i];
         }
     };
@@ -122,8 +126,10 @@ inline F32 xNavigationMeshAssetSubMesh::getHeight(S32 triangle, F32 x, F32 z) co
 
 inline S32 xNavigationMeshAssetSubMesh::GetNeighbor(S32 triangle, S32 neighborNumber) const
 {
+#if DEBUG
     xFAIL_RETURN_VALUE_IF_L(314, triangle < 0 || triangle >= numTriangles, NO_TRIANGLE);
     xFAIL_RETURN_VALUE_IF_L(315, neighborNumber < 0 || neighborNumber > 2, NO_TRIANGLE);
+#endif
     return portal[triangle * 3 + neighborNumber];
 }
 

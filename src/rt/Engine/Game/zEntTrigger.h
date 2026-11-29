@@ -38,6 +38,7 @@ class zSpecialTriggersTree
 {
 public:
     static zEntTrigger* IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter);
+    static void GetTolerance(zEntTrigger* trigger, F32& toleranceLow, F32& toleranceHigh);
 };
 
 #if DEBUG || RELEASE

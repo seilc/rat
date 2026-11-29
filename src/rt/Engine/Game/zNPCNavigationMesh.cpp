@@ -13,6 +13,7 @@
 #include "xScene.h"
 #include "xstransvc.h"
 #include "zCam.h"
+#include "zMeshCircle.h"
 #include "zNPCCommon.h"
 #include "zScene.h"
 

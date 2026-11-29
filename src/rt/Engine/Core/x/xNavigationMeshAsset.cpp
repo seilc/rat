@@ -7,6 +7,7 @@
 #include "xHud.h"
 #include "xPad.h"
 #include "xPtankPool.h"
+#include "zMeshCircle.h"
 #include "zScene.h"
 #include "xGlobals.h"
 #include "zNPCCommon.h"
