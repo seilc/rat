@@ -703,7 +703,7 @@ config.libs = [
             GameObject(NonMatching, "rt/Engine/Game/zCommonPlayer.cpp"),
             GameObject(Matching, "rt/Engine/Game/zConditional.cpp"),
             GameObject(Matching, "rt/Engine/Game/zConfiguration.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zCutsceneMgr.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zCutsceneMgr.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zDestructible.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zDispatcher.cpp"),
             GameObject(Matching, "rt/Engine/Game/zEditorLink.cpp"),

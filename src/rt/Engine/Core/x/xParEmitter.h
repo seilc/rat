@@ -11,6 +11,9 @@ struct xParSys;
 struct xSerial;
 struct xScene;
 
+// xParEmitter::emit_flags
+#define k_XPAREMITTER_ACTIVE ((U8)(1 << 0))
+
 struct xParEmitter : xBase
 {
     xParEmitterAsset* tasset;

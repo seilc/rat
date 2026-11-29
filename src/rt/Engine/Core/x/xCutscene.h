@@ -36,6 +36,10 @@ struct xCutsceneInfo
     xCutsceneAudioTrack AudioTracks[32];
 };
 
+// xCutsceneData::DataType
+#define k_XCUTSCENEDATA_TYPE_MASK 0x0FFFFFFF
+#define k_XCUTSCENEDATA_NOSHADOW ((U32)(1 << 28))
+
 struct xCutsceneData
 {
     U32 DataType;
