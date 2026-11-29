@@ -11,6 +11,8 @@ namespace xScreenWarp {
 struct warper;
 }
 
+struct zFlame;
+
 namespace zFire {
 
 struct property_set
@@ -38,7 +40,12 @@ struct spawn_data
 struct handle
 {
     xSpacePartitionTree2D::entry_data* node;
+
+    bool valid() const { return node != NULL; }
+    zFlame* operator->() const { return (zFlame*)node->value; }
 };
+
+extern bool _enabled;
 
 void scene_enter();
 void scene_exit();
@@ -46,6 +53,10 @@ void setup();
 void reset();
 void update(F32 dt);
 void render();
+handle emit(const spawn_data& params, bool* success);
+void destroy(handle h);
+
+inline bool enabled() { return _enabled; }
 
 }
 

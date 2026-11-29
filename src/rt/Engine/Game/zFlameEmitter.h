@@ -13,6 +13,12 @@ struct zFlameEmitter : public xBase
 {
     struct asset_type;
 
+    // flags
+    enum
+    {
+        FLAG_ON = 0x2
+    };
+
 #if DEBUG || RELEASE
     struct debug_data
     {
@@ -57,9 +63,9 @@ struct zFlameEmitter : public xBase
     void start_flames_sound();
     void end_flames_sound();
     static void cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32);
+#if DEBUG || RELEASE
     void debug_init();
     void debug_render();
-#if DEBUG || RELEASE
     void add_tweaks();
     static void enable_hilight(const tweak_info& info);
     static void disable_hilight(const tweak_info&);
@@ -70,6 +76,9 @@ struct zFlameEmitter : public xBase
     void update_heat_stats();
     static void on_update_flame_heat(const tweak_info& info);
     static void on_refresh_props(const tweak_info& info);
+#else
+    void debug_init() {}
+    void debug_render() {}
 #endif
 
 private:
@@ -78,7 +87,7 @@ private:
     zFire::property_set props;
     S32 flames_size;
     S32 flames_allocated;
-    iSndGroupHandle sound_group;
+    xSndGroupHandle sound_group;
     xSndHandle sound_playing;
     F32 oscil;
     xVec3 driverOffset;
