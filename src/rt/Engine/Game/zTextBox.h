@@ -5,10 +5,16 @@
 #include "xDynAsset.h"
 #include "xFont.h"
 
+struct xScene;
+
 struct ztextbox : xBase
 {
     struct asset_type : xDynAsset
     {
+        static const char* type_name() { return "game_object:text_box"; }
+
+        enum { VERSION = 4 };
+
         struct color_type
         {
             U8 r, g, b, a;
@@ -72,6 +78,8 @@ struct ztextbox : xBase
         F32 shadowOffsetY;
     };
 
+    enum { MAX_SEGMENTS = 16 };
+
     struct
     {
         bool active : 1;
@@ -80,15 +88,37 @@ struct ztextbox : xBase
     } flag;
     const asset_type* asset;
     xtextbox tb;
-    char* segments[16];
+    char* segments[MAX_SEGMENTS];
     size_t segments_size;
     ztextbox* next;
     ztextbox* prev;
     RwRaster* bgtex;
 
+    static void init();
+    static void load(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void update_all(xScene& s, F32 dt);
+    static void render_all();
+    void load(const asset_type& a);
+    void update(xScene&, F32);
+    void reset();
+    void render();
+    void render_backdrop();
+    void activate();
+    void deactivate();
     void set_text(const char* s);
+    void set_text(U32 id);
+    void add_text(const char* s);
+    void add_text(U32 id);
+    void clear_text();
     void refresh();
     void get_text(char* buffer, size_t buffer_size) const;
 };
+
+inline xColor convert(const ztextbox::asset_type::color_type& c)
+{
+    xColor oc;
+    oc.r = c.r; oc.g = c.g; oc.b = c.b; oc.a = c.a;
+    return oc;
+}
 
 #endif

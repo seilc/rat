@@ -755,7 +755,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zSymbol.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zTalkBox.cpp"),
             GameObject(Matching, "rt/Engine/Game/zTaskBox.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zTextBox.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zTextBox.cpp"),
             GameObject(Matching, "rt/Engine/Game/zTimer.cpp"),
             GameObject(Matching, "rt/Engine/Game/zTrainCar.cpp"),
             GameObject(Matching, "rt/Engine/Game/zTransient.cpp"),
