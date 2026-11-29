@@ -12,6 +12,8 @@ class zIComponent
 public:
     T* owner;
 
+    T* GetOwner() { xASSERT_L(37, owner); return owner; }
+
     virtual S32 Initialize() { return 0; }
     virtual void Attached() = 0;
     virtual void Detached() = 0;

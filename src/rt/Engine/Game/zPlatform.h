@@ -3,13 +3,13 @@
 
 #include "xEntDrive.h"
 #include "xEntMotion.h"
-#include "xPlatformAsset.h"
 #include "zDestructible.h"
 #include "zEnt.h"
 #include "zEntSimpleObj.h"
 #include "xSnd.h"
 
 struct xMovePoint;
+struct xPlatformAsset;
 struct zPlatFMRunTime;
 
 struct zPlatform : zEnt, zEntAnimData

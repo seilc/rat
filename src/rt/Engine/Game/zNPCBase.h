@@ -70,6 +70,7 @@ public:
     void GetChildren(zNPCBase** children, S32* number) { *children = this->children; *number = numChildren; }
     S32 GetNumberOfChildren() { return numChildren; }
     zNPCBase* GetParent() { return parent; }
+    bool isActivated() { return activated; }
     zICompLogic* GetLogicComponent() { return npcLogicComp; }
     zICompNPCEntity* GetEntityComponent() { return npcEntityComp; }
     zICompSteering* GetSteeringComponent() { return npcSteeringComp; }
