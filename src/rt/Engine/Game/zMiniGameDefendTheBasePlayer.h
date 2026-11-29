@@ -45,9 +45,23 @@ public:
 
     virtual bool IsJumping() const { return false; }
 
+    S32 GetEnemiesKilled() { return enemiesKilled; }
+
     void RegisterEnemyKill()
     {
         enemiesKilled++;
+    }
+
+    void SetMaxBaseHP(S32 hp)
+    {
+        maxBaseHP = hp;
+    }
+
+    S32 GetCurrentBaseHP() { return currentBaseHP; }
+
+    void RegisterBaseDamage()
+    {
+        currentBaseHP--;
     }
 
 protected:

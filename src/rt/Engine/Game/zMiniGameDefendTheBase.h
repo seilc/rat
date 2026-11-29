@@ -2,6 +2,7 @@
 #define ZMINIGAMEDEFENDTHEBASE_H
 
 #include "zMiniGameBase.h"
+#include "zPlayerContainer.h"
 #include "xMath3.h"
 
 struct pointer_asset;
@@ -12,6 +13,7 @@ class zUIImage;
 class zMiniGameDefendTheBaseEnemy : public zMiniGameObject
 {
 public:
+    virtual void Init(void*) {}
     void Spawn(pointer_asset* pointer, F32 speed, S32 pIdx);
     virtual void Update(F32 dt);
     virtual void Render();
@@ -19,6 +21,7 @@ public:
     virtual void Kill();
 
     xVec3& GetPosition() { return mat.pos; }
+    S32 GetPlayerIdx() { return playerIdx; }
 
 protected:
     S32 playerIdx;
@@ -42,6 +45,8 @@ struct zMiniGameAssetDefendTheBaseWave : zMiniGameAsset
 
 struct zMiniGameAssetDefendTheBase : zMiniGameAsset
 {
+    enum { VERSION = 1 };
+
     U32 playerModelGroupID;
     F32 coolDown;
     U32 p1BaseGroupID;
@@ -66,17 +71,41 @@ public:
         zMiniGameAssetDefendTheBaseWave* asset;
         zMiniGameDefendTheBaseEnemy* activeEnemyList;
         S32 playerCount;
-        PlayerData plyrData[4];
+        PlayerData plyrData[MAX_PLAYERS_PER_SCENE];
 
     public:
         Wave* next;
 
+        void Init(zMiniGameAssetDefendTheBaseWave* a, S32 pc);
+        zMiniGameObject* Spawn(pointer_asset** pointers, S32 count, S32 playerIdx);
+        void Start();
+        void Update(F32 dt);
+        void Render();
+        bool WaveIsDone();
+        void ForceDone();
+        void Reset(); // UNUSED
+
         zMiniGameDefendTheBaseEnemy* GetActiveEnemyList() { return activeEnemyList; }
     };
 
+    zMiniGameDefendTheBase(zMiniGameAsset* a);
+
     static void CreatePlayers(xDynAsset*);
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    void InitWaves();
 
     zMiniGameAssetDefendTheBase* GetAsset() const { return (zMiniGameAssetDefendTheBase*)asset; }
+
+    virtual void SceneSetup();
+    void EndGame();
+    virtual void Update(F32 dt);
+    void SetWinLoseDisplay();
+    virtual void Render();
+    virtual void Reset();
+    S32 WhichPlayerBase(U32 id);
+#if DEBUG || RELEASE
+    virtual void AddTweaks(const char*);
+#endif
 
     zMiniGameDefendTheBaseEnemy* GetActiveEnemyList()
     {
@@ -98,8 +127,8 @@ protected:
     bool waitingForWaveDone;
     F32 waveDoneTimer;
     S32 winner;
-    xGroup* baseGroups[4];
-    ztextbox* statsText[4];
+    xGroup* baseGroups[MAX_PLAYERS_PER_SCENE];
+    ztextbox* statsText[MAX_PLAYERS_PER_SCENE];
     ztextbox* waveText;
     ztextbox* waveDoneText;
     zUIImage* resultImage;
