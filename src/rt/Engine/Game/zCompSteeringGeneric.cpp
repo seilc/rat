@@ -10,7 +10,7 @@
 #include "zNPCHelper.h"
 #include "zNPCWalls.h"
 #include "zScene.h"
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 #include "zGlobals.h"
 #endif
 
@@ -19,7 +19,7 @@
 
 static zCompSteeringGenericParams gDefaultSteeringBasicParams;
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompSteeringGenericParams::AddTweaks(const char* parentName, const char* branchName)
 {
     char prefix[256];
@@ -84,7 +84,7 @@ zCompSteeringGeneric::zCompSteeringGeneric()
 {
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompSteeringGeneric::Attached()
 {
     const zNPCAssetRATS* npcAsset = owner->GetNPCAsset();
@@ -152,7 +152,7 @@ void zCompSteeringGeneric::Detached()
 {
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompSteeringGeneric::Reset()
 {
 }
@@ -167,7 +167,7 @@ bool zCompSteeringGeneric::SystemEvent(xBase*, xBase*, U32 to_event, const F32*,
     switch (to_event) {
     case eEventSwitchNPCWalls:
         if (!to_param_widget || to_param_widget->baseType != eBaseTypeNPCWalls) {
-            xFAIL_MSG_L(DEBUG ? 152 : 167, "Switch NPC Walls event sent with a wrong to_param_widget parameter");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 167 : 152, "Switch NPC Walls event sent with a wrong to_param_widget parameter");
             return true;
         }
 
@@ -181,14 +181,14 @@ bool zCompSteeringGeneric::SystemEvent(xBase*, xBase*, U32 to_event, const F32*,
 #if DEBUG || RELEASE
 namespace
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 bool renderWallAvoidenceForce = true;
 #else
 bool renderWallAvoidenceForce;
 #endif
 bool renderSphereAvoidenceForce;
 bool renderWanderForce;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 bool renderDestForce = true;
 #else
 bool renderDestForce;
@@ -207,7 +207,7 @@ void zCompSteeringGeneric::AddStaticTweaks()
     xAUTOTWEAK_BOOL(prefix, "renderTotalForce", &renderTotalForce, NULL, NULL, 0, true);
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompSteeringGeneric::DebugRenderForce(const xVec3* entPos, xVec3* Force, bool render, xColor color)
 {
     if (!render)
@@ -239,7 +239,7 @@ void zCompSteeringGeneric::DebugRenderForce(const xVec3* entPos, xVec3* Force, b
 #endif
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompSteeringGeneric::ApplySteering(zICompNPCEntity* npcEnt, F32 dt)
 {
     xASSERT_L(221, npcEnt);
@@ -509,7 +509,7 @@ F32 zCompSteeringGeneric::GetWanderAcc(xVec3& wanderAcc, zSteeringGenericDynamic
     prevWanderDir.normalize();
 
     F32 magForward = params->maxAcc * params->wanderRatio;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     xVec3 wanderForceLocal;
     wanderForceLocal.Scale(prevWanderDir, magForward * params->wanderFOV);
 #else
@@ -526,7 +526,7 @@ F32 zCompSteeringGeneric::GetWanderAcc(xVec3& wanderAcc, zSteeringGenericDynamic
     return wanderAcc.length();
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 F32 zCompSteeringGeneric::GetWallAvoidenceAcc(xVec3& avoidenceForce, zSteeringGenericDynamics&, F32)
 {
     avoidenceForce = xVec3::m_Null;

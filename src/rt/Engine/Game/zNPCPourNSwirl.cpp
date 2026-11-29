@@ -18,7 +18,7 @@ bool zNPCPourNSwirl::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCPourNSwirl::Deactivate()
 {
     DetachAllComponents();

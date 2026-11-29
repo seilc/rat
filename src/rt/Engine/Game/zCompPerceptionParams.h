@@ -11,7 +11,7 @@
 #define k_ZCOMPPERCEPTIONPARAMS_CONE 0x8
 #define k_ZCOMPPERCEPTIONPARAMS_TRI 0x10
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 class zCompPerceptionParams : public zCompParameters, public xDynAsset
 #else
 class zCompPerceptionParams : public xDynAsset, public zCompParameters
@@ -45,7 +45,7 @@ public:
     U32 detectionAction;
     U32 lostAction;
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     static const zCompPerceptionParams* spNPCGenericDefault;
     static const zCompPerceptionParams* spNPCInstaKillDefault;
     static zCompPerceptionParams sNPCGenericDefault;
@@ -53,7 +53,7 @@ public:
 #endif
 
     zCompPerceptionParams();
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     static void InitializeDefaults();
 #endif
     static zCompPerceptionParams* GetParamsFromAsset(U32 aid);

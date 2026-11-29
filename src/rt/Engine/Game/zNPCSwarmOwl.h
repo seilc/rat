@@ -9,7 +9,7 @@ public:
     static S32 CountChildrenInAsset(const xDynAsset* dynAsset, U32, const char*);
 
     virtual bool Activate();
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     virtual void Deactivate();
 #endif
     virtual void Update(xScene* xscn, F32 dt);

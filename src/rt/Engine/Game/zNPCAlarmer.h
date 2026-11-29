@@ -2,12 +2,12 @@
 #define ZNPCALARMER_H
 
 #include "zNPCBase.h"
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 #include "zICompLogic.h"
 #endif
 
 struct xAnimTable;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 class zCompSteeringGenericParams;
 class zCompPerceptionParams;
 class zICompNPCEntityParams;
@@ -16,27 +16,27 @@ class zICompNPCEntityParams;
 class zNPCAlarmer : public zNPCBase
 {
 public:
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     static void CompParametersInit();
     static void AddTweaks(const char*); // UNUSED
 #endif
     static void CreateAnimTable(xAnimTable* table);
 
     virtual bool Activate();
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     virtual void Deactivate();
 #endif
     virtual void Update(xScene* xscn, F32 dt);
     virtual void Render();
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     static zICompNPCEntityParams sEntParams;
     static zCompPerceptionParams sPerceptionParams;
     static zCompSteeringGenericParams sSteeringPatrolParams;
 #endif
 };
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 class zCompLogicAlarmer : public zICompLogic
 {
 public:

@@ -6,7 +6,7 @@
 
 class zICompPerception : public zIComponent<zNPCBase>
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 public:
     virtual bool IsPerceived() = 0;
     virtual bool IsRemembered() = 0;

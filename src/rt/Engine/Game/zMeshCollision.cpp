@@ -25,7 +25,7 @@ struct CircleCollisionResults
     xVec2 normal;
 };
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 class zMeshSweptCircle
 #else
 class zSweptCircle
@@ -51,7 +51,7 @@ public:
     void GetResults();
 };
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 typedef zMeshSweptCircle zSweptCircle;
 #endif
 

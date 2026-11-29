@@ -8,7 +8,7 @@
 #include "zNPCHelper.h"
 #include "zScene.h"
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 static zCompPerceptionParams gDefaultPerceptionParams;
 
 zCompPerceptionParams::zCompPerceptionParams()
@@ -180,7 +180,7 @@ void zCompPerception::Attached()
     const zNPCAssetRATS* npcAsset = ownerNPC->GetNPCAsset();
 
     if (!params)
-#if RELEASE
+#if RT_FIRST_PLAYABLE
         params = &gDefaultPerceptionParams;
 #else
         params = zCompPerceptionParams::spNPCGenericDefault;
@@ -198,7 +198,7 @@ void zCompPerception::AllAttached()
         xBase* b = zSceneFindObject(params->perceivedEntity);
 
         if (!b || !xBaseIsEntity(b)) {
-            xFAIL_MSG_L(DEBUG ? 258 : 314, "There is a problem with the perceived object!");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 314 : 258, "There is a problem with the perceived object!");
             return;
         }
 
@@ -226,7 +226,7 @@ void zCompPerception::Detached()
     tanLosHTheta = 0.0f;
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompPerception::Reset()
 {
     updateTimer = 0.0f;
@@ -276,7 +276,7 @@ void zCompPerception::PreUpdate(xScene*, F32 dt)
     updateTimer = 0.0f;
 
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
-    xASSERT_L(DEBUG ? 335 : 402, compNPCEntity);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 402 : 335, compNPCEntity);
 
     zCompPerceptionDynamics perceptionDynamics;
     if (!perceptionDynamics.Reset(compNPCEntity, perceivedEntity))
@@ -335,7 +335,7 @@ bool zCompPerception::CheckSpherePerception(zCompPerceptionDynamics& percpDyn)
 bool zCompPerception::CheckSoundSpherePerception(zCompPerceptionDynamics& percpDyn)
 {
     if (params->perceivedEntity) {
-        xFAIL_MSG_L(DEBUG ? 430 : 497, "sound sphere perception works against only player!");
+        xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 497 : 430, "sound sphere perception works against only player!");
         return false;
     }
 

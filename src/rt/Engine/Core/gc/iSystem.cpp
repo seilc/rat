@@ -129,7 +129,7 @@ public:
     void Dump(); // UNUSED
 };
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 DECOMP_FORCEACTIVE("%08x: %s + 0x%X\n", "%08x\n")
 #endif
 DECOMP_FORCEACTIVE(" ", "-- Build %d Exception %d (context %08X) --", "-- Build %d Exception %d (context %08X) --\n",
@@ -224,7 +224,7 @@ void iSystemExit()
     iFileExit();
     iTimeExit();
     xMemExit();
-    OSHalt_L("bye", RELEASE ? 836 : 794);
+    OSHalt_L("bye", RT_FIRST_PLAYABLE ? 836 : 794);
 }
 
 #if DEBUG || RELEASE

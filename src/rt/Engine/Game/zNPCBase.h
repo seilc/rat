@@ -40,13 +40,13 @@ protected:
 public:
     zNPCBase();
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual bool SystemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
     virtual void UpdateNPCBaseData();
     virtual void Load(eNPCType type, const xModelAssetInfo* modelAsset, zNPCAssetRATS* npcAsset, U32 npcAssetSize);
 #endif
     virtual bool Activate() = 0;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Deactivate();
 #else
     virtual void Deactivate() = 0;
@@ -55,7 +55,7 @@ public:
     virtual bool Kill() { return true; }
     virtual void Update(xScene* xscn, F32 dt) = 0;
     virtual void Render() = 0;
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     virtual void UpdateNPCBaseData();
     virtual void SceneEnter() {}
     virtual void SceneReset() {}
@@ -79,13 +79,13 @@ public:
 
     static void EventWrapper(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void BaseTimeStep(xVec3* cullOrigin, xScene* xscn, F32 dt);
 #else
     void TimeStep(xVec3* cullOrigin, xScene* xscn, F32 dt);
 #endif
     void BaseRender();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void BaseReset();
 #endif
     void BaseUpdate(xScene* xscn, F32 dt);
@@ -101,7 +101,7 @@ public:
     void DebugRenderAllComponents();
     bool ForwardEventToComponents(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
     void DetachAllComponents();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void ResetAllComponents();
 #endif
 

@@ -9,7 +9,7 @@
 #include "xutil.h"
 #include "zGame.h"
 #include "zPad.h"
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 #include "zConfiguration.h"
 #include "zGlobals.h"
 #include "zScene.h"
@@ -545,7 +545,7 @@ void xMemMgrPackerStaticRemove(U32, U32)
 
 void xMemMgrPackerMallocTally(U32 size, U32 tag)
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     if (xMemMgrDeptLookupTable[xMemMgrUsageTrackerLookupTable[tag].deptID].maxMem) {
         U32 deptTotals[eMemMgrDeptTag_NumDepts];
         xMemMgrUsageTrackerGetDeptTotals(deptTotals);
@@ -570,7 +570,7 @@ void xMemMgrPackerMallocRemove(U32 size, U32 tag)
 
 void xMemMgrPackerApproxRWMallocTally(U32 size, U32 tag)
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     if (xMemMgrDeptLookupTable[xMemMgrUsageTrackerLookupTable[tag].deptID].maxMem) {
         U32 deptTotals[eMemMgrDeptTag_NumDepts];
         xMemMgrUsageTrackerGetDeptTotals(deptTotals);
@@ -595,7 +595,7 @@ void xMemMgrPackerApproxRWMallocRemove(U32 size, U32 tag)
 
 void xMemMgrGenericMallocTally(U32 size, U32 tag)
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     if (xMemMgrDeptLookupTable[xMemMgrUsageTrackerLookupTable[tag].deptID].maxMem) {
         U32 deptTotals[eMemMgrDeptTag_NumDepts];
         xMemMgrUsageTrackerGetDeptTotals(deptTotals);
@@ -631,7 +631,7 @@ void xMemMgrGenericMallocPushTag(U32 tag)
         }
     }
 
-    xASSERT_L(DEBUG ? 1150 : 1156, 0 &&"sMemMgrGenericMallocTag stack full, can't push another tag");
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1156 : 1150, 0 &&"sMemMgrGenericMallocTag stack full, can't push another tag");
 }
 
 U32 xMemMgrGenericMallocGetTag()
@@ -651,7 +651,7 @@ void xMemMgrGenericMallocPopTag()
 {
     for (U8 i = 0; i < MAX_GENERIC_MALLOC_TAGS; i++) {
         if (sMemMgrGenericMallocTag[i] == eMemMgrTag_NumTags) {
-            xASSERT_L(DEBUG ? 1174 : 1180, i &&"Tried to pop without a corresponding push");
+            xASSERT_L(RT_FIRST_PLAYABLE ? 1180 : 1174, i &&"Tried to pop without a corresponding push");
             if (i != 0) {
                 sMemMgrGenericMallocTag[i - 1] = eMemMgrTag_NumTags;
                 return;
@@ -674,9 +674,9 @@ void xMemMgrUsageTracker::Init()
 
 void xMemMgrUsageTracker::TrackAllocation(U32 size, U32 tag)
 {
-    xASSERT_L(DEBUG ? 1195 : 1201, tag < eMemMgrTag_NumTags);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1201 : 1195, tag < eMemMgrTag_NumTags);
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     if (xMemMgrDeptLookupTable[xMemMgrUsageTrackerLookupTable[tag].deptID].maxMem) {
         U32 deptTotals[eMemMgrDeptTag_NumDepts];
         xMemMgrUsageTrackerGetDeptTotals(deptTotals);
@@ -700,7 +700,7 @@ void xMemMgrUsageTracker::TrackAllocation(U32 size, U32 tag)
 
 U32 xMemMgrUsageTracker::GetMemUsageByTag(U32 tag) const
 {
-    xASSERT_L(DEBUG ? 1226 : 1232, tag < eMemMgrTag_NumTags);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1232 : 1226, tag < eMemMgrTag_NumTags);
     return usageByTag[tag] + sMemMgrUsageTrackerPackerApproxRWMallocMem[tag] + sMemMgrUsageTrackerPackerMallocMem[tag] + sMemMgrUsageTrackerGenericMallocMem[tag];
 }
 
@@ -714,8 +714,8 @@ void xMemInitHeap(xMemHeap* heap, U32 base, U32 size, U32 flags)
 {
     U32 old_base = base;
 
-    xASSERT_L(DEBUG ? 1253 : 1259, heap);
-    xASSERT_L(DEBUG ? 1254 : 1260, base);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1259 : 1253, heap);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1260 : 1254, base);
 
     S32 align = 1 << ((flags >> 9) & 0x1F);
     if (flags & eMemHeapGrowsDown) {
@@ -726,8 +726,8 @@ void xMemInitHeap(xMemHeap* heap, U32 base, U32 size, U32 flags)
         size -= base - old_base;
     }
 
-    xASSERT_L(DEBUG ? 1270 : 1276, (base & (align-1)) == 0);
-    xASSERT_L(DEBUG ? 1271 : 1277, size >= (U32)align);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1276 : 1270, (base & (align-1)) == 0);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1277 : 1271, size >= (U32)align);
 
     heap->state_idx = 0;
     heap->hard_base = base;
@@ -752,7 +752,7 @@ void xMemInitHeap(xMemHeap* heap, U32 base, U32 size, U32 flags)
     if (flags & eMemHeapBlockList) {
         heap->max_blks = 1 << ((flags >> 14) & 1);
         heap->blk = (xMemBlock*)malloc(heap->max_blks * sizeof(xMemBlock));
-        xASSERT_L(DEBUG ? 1302 : 1308, heap->blk != NULL);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 1308 : 1302, heap->blk != NULL);
         memset(heap->blk, 0, heap->max_blks * sizeof(xMemBlock));
     } else {
         heap->max_blks = 0xFFFF;
@@ -770,8 +770,8 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
 #endif
     S32 header_size, total, hdr, pre, block, post, dir;
 
-    xASSERT_L(DEBUG ? 1324 : 1330, heap != NULL);
-    xASSERT_L(DEBUG ? 1325 : 1331, info != NULL);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1330 : 1324, heap != NULL);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1331 : 1325, info != NULL);
 
     xHeapState* sp = &heap->state[heap->state_idx];
     dir = (heap->flags & eMemHeapGrowsDown) ? -1 : 1;
@@ -817,8 +817,8 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
 
     total = (total + 3) & ~3;
 
-    xASSERT_L(DEBUG ? 1376 : 1382, ((sp->curr + block) & (align-1)) == 0);
-    xASSERT_L(DEBUG ? 1377 : 1383, total >= 0);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1382 : 1376, ((sp->curr + block) & (align-1)) == 0);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1383 : 1377, total >= 0);
 
     if (heap->flags & eMemHeapBlockList) {
         info->header = &heap->blk[sp->blk_ct];
@@ -854,25 +854,25 @@ void* xMemGrowAlloc(U32 heapID, U32 size)
     U32 guard;
 #endif
 
-    xASSERT_L(DEBUG ? 1434 : 1440, !iMemHasTempAllocated());
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1440 : 1434, !iMemHasTempAllocated());
 
     size = (size + 3) & ~3;
 
-    xASSERT_L(DEBUG ? 1440 : 1446, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1446 : 1440, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
     heap = &gxHeap[heapID];
     sp = &heap->state[heap->state_idx];
     hdr = heap->lastblk;
 #if DEBUG
     align = hdr->align;
 #endif
-    xASSERT_L(DEBUG ? 1445 : 1451, hdr);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1451 : 1445, hdr);
 
     oldalignsize = hdr->size;
     newalignsize = hdr->size + size;
 
     if (sp->used + (newalignsize - oldalignsize) > heap->size) {
         iprintf("ERROR grow-allocating %d bytes:  over by %d bytes\n", size, sp->used + size - heap->size);
-        xASSERT_FMT_L(DEBUG ? 1457 : 1463, sp->used + size <= heap->size, "out of memory grow-allocating %d bytes\n(over by %d bytes)\n", size, sp->used + size - heap->size);
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1463 : 1457, sp->used + size <= heap->size, "out of memory grow-allocating %d bytes\n(over by %d bytes)\n", size, sp->used + size - heap->size);
         return NULL;
     }
 
@@ -914,7 +914,7 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align, U32 tag)
 void* xMemAlloc(U32 heapID, U32 size, S32 align)
 #endif
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     S32 reservedMem, availMem;
 #endif
     xMemHeap* heap;
@@ -927,7 +927,7 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     assetID = 0;
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     if (globals.sceneCur && globals.sceneCur->parameters) {
         reservedMem = (zConfigGetSceneMemReserve(globals.sceneCur->sceneID) + globals.sceneCur->parameters->piggybank) * 1024;
         availMem = iMemMgrGetMinFreeSpace();
@@ -936,14 +936,14 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     }
 #endif
 
-    xASSERT_L(DEBUG ? 1560 : 1566, !iMemHasTempAllocated());
-    xASSERT_L(DEBUG ? 1563 : 1569, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1566 : 1560, !iMemHasTempAllocated());
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1569 : 1563, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
     heap = &gxHeap[heapID];
     sp = &heap->state[heap->state_idx];
 
-    xASSERT_L(DEBUG ? 1568 : 1574, heap->flags & eMemActive);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1574 : 1568, heap->flags & eMemActive);
     align = MAX(align, 1 << ((heap->flags >> 9) & 0x1F));
-    xASSERT_L(DEBUG ? 1572 : 1578, (align & (align - 1)) == 0);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1578 : 1572, (align & (align - 1)) == 0);
 
     if (size == 0) {
         xVALIDATE_L(1579, size != 0);
@@ -978,12 +978,12 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
             other = &gxHeap[idx];
             xHeapState* op = &other->state[other->state_idx];
             U32 collision = FALSE;
-            xASSERT_L(DEBUG ? 1637 : 1647, (((heap->flags ^ other->flags) & eMemHeapGrowsDown) != 0,"xMemMgr internal error"));
+            xASSERT_L(RT_FIRST_PLAYABLE ? 1647 : 1637, (((heap->flags ^ other->flags) & eMemHeapGrowsDown) != 0,"xMemMgr internal error"));
             collision = (heap->flags & eMemHeapGrowsDown) ? (sp->curr < op->curr) : (sp->curr > op->curr);
             if (collision) {
                 iprintf("Heap collision detected between heap %d and heap %d (%08X <?> %08X)\n", gActiveHeap, idx, sp->curr, op->curr);
             }
-            xASSERT_L(DEBUG ? 1644 : 1654, !collision);
+            xASSERT_L(RT_FIRST_PLAYABLE ? 1654 : 1644, !collision);
         }
 #endif
     }
@@ -991,7 +991,7 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     sp->curr = info.curr;
     sp->blk_ct++;
     if (heap->flags & eMemHeapBlockList) {
-        xASSERT_L(DEBUG ? 1652 : 1662, sp->blk_ct <= heap->max_blks);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 1662 : 1652, sp->blk_ct <= heap->max_blks);
         if (sp->blk_ct > heap->max_blks)
             iprintf("xMemAlloc ERROR:  too many blocks\n");
         return NULL;
@@ -1022,7 +1022,7 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     sp->used += total;
     sp->wasted += info.waste;
 
-    xASSERT_L(DEBUG ? 1704 : 1714, sp->used == (U32)abs((S32)sp->curr - (S32)heap->hard_base));
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1714 : 1704, sp->used == (U32)abs((S32)sp->curr - (S32)heap->hard_base));
 
     memset((void*)hdr->addr, 0, size);
     heap->lastblk = hdr;
@@ -1198,13 +1198,13 @@ S32 xMemPushBase(U32 heapID)
     DBprintf(DBML_VDBG, "xMemCheck:\n", xMemCheck());
 #endif
 
-    xASSERT_L(DEBUG ? 2242 : 2252, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2252 : 2242, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
     xMemHeap* heap = &gxHeap[heapID];
 
 #if DEBUG || RELEASE
     if (heap->state_idx >= XMEMMAXSTACK-1) {
         iprintf("xMemPushBase: ERROR: stack overflow (idx == %d)\n", heap->state_idx);
-        xASSERT_L(DEBUG ? 2249 : 2259, heap->state_idx < XMEMMAXSTACK-1);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 2259 : 2249, heap->state_idx < XMEMMAXSTACK-1);
     }
 #endif
 
@@ -1249,7 +1249,7 @@ S32 xMemPopBase(U32 heapID, S32 depth)
     DBprintf(DBML_VDBG, "xMemCheck:\n", xMemCheck());
 #endif
 
-    xASSERT_L(DEBUG ? 2318 : 2328, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2328 : 2318, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
     heap = &gxHeap[heapID];
 
     if (depth < 0) {
@@ -1261,7 +1261,7 @@ S32 xMemPopBase(U32 heapID, S32 depth)
 #if DEBUG || RELEASE
     if (new_idx < 0 || new_idx >= XMEMMAXSTACK-1) {
         iprintf("xMemPopBase:  invalid depth (idx == %d)\n", new_idx);
-        xASSERT_L(DEBUG ? 2331 : 2341, new_idx >= 0 && new_idx < XMEMMAXSTACK-1);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 2341 : 2331, new_idx >= 0 && new_idx < XMEMMAXSTACK-1);
     }
 #endif
 
@@ -1290,7 +1290,7 @@ S32 xMemPopBase(S32 depth)
 
 S32 xMemGetBase(U32 heapID)
 {
-    xASSERT_L(DEBUG ? 2377 : 2387, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2387 : 2377, heapID >= 0 && heapID <= XMEM_MAX_HEAPS);
 
     return gxHeap[heapID].state_idx;
 }
@@ -1347,7 +1347,7 @@ void* xMemPoolAlloc(xMemPool* pool, U32 memtag)
     U32 flags = pool->Flags;
 
     if (!retval) {
-        xASSERT_L(DEBUG ? 2467 : 2477, pool->NumRealloc);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 2477 : 2467, pool->NumRealloc);
         xMemPoolAddElements(pool, xMEMALLOC_L(pool->NumRealloc * pool->Size, 0, memtag, 0, 2469), pool->NumRealloc);
         retval = pool->FreeList;
     }
@@ -1418,8 +1418,8 @@ static S32 scratch_allocations;
 
 void* xMemScratchPush(U32 size, U32 align)
 {
-    xASSERT_L(DEBUG ? 2566 : 2576, size > 0);
-    xASSERT_FMT_L(DEBUG ? 2568 : 2578, scratch_allocations < MAX_SCRATCH_ALLOC, "Reached scratch-pad allocation limit.  Try not to make so many tiny allocations.");
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2576 : 2566, size > 0);
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 2578 : 2568, scratch_allocations < MAX_SCRATCH_ALLOC, "Reached scratch-pad allocation limit.  Try not to make so many tiny allocations.");
 
 #if DEBUG
     bool rendering = xglobals->inLoadingScreen || RwCameraGetCurrentCamera() != NULL;
@@ -1430,7 +1430,7 @@ void* xMemScratchPush(U32 size, U32 align)
     if (align < 4)
         align = 4;
     U32 align_mask = align - 1;
-    xASSERT_L(DEBUG ? 2602 : 2612, (align & align_mask) == 0);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2612 : 2602, (align & align_mask) == 0);
 
     U8* mem = (U8*)((U32)(scratch + scratch_mem_used + align_mask) & ~align_mask);
     U32 used = size + (mem - scratch);
@@ -1449,12 +1449,12 @@ void xMemScratchPop(void* mem)
 #if DEBUG || RELEASE
     U8* scratch = scratch_buffer;
 
-    xASSERT_L(DEBUG ? 2638 : 2648, scratch_allocations > 0);
-    xASSERT_L(DEBUG ? 2639 : 2649, (mem >= scratch) && (mem < (scratch + scratch_mem_used)));
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2648 : 2638, scratch_allocations > 0);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 2649 : 2639, (mem >= scratch) && (mem < (scratch + scratch_mem_used)));
 
     U16 last_size = scratch_stack[scratch_allocations - 1];
     U8* last_mem = scratch + scratch_mem_used - last_size;
-    xASSERT_FMT_L(DEBUG ? 2642 : 2652, mem == last_mem, "Out-of-order scratch-pad deallocation (I think)");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 2652 : 2642, mem == last_mem, "Out-of-order scratch-pad deallocation (I think)");
 #endif
 
     scratch_allocations--;

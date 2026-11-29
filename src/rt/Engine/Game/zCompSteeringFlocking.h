@@ -18,7 +18,7 @@ public:
     F32 alignmentMultiplier;
     F32 cohesionMultiplier;
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void AddTweaks(const char* parentName, const char* branchName); // UNUSED
 #elif DEBUG
     void AddTweaks(const char* name);
@@ -47,7 +47,7 @@ public:
     virtual void Attached();
     virtual void AllAttached();
     virtual void Detached();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Reset();
 #endif
     virtual void Update(xScene* xscn, F32 dt);

@@ -20,7 +20,7 @@ bool zNPCContextSensitive::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCContextSensitive::Deactivate()
 {
     DetachAllComponents();

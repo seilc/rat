@@ -13,7 +13,7 @@
 
 void zNPCWalls::InitDynamic(xBase& data, xDynAsset& asset, size_t asset_size)
 {
-    xDynAssetValidateMin_L(DEBUG ? 34 : 36, asset, asset_size, zNPCWallsAsset, "Enemy:NPC Walls");
+    xDynAssetValidateMin_L(RT_FIRST_PLAYABLE ? 36 : 34, asset, asset_size, zNPCWallsAsset, "Enemy:NPC Walls");
     new (&data) zNPCWalls((zNPCWallsAsset*)&asset, asset_size);
 }
 
@@ -28,14 +28,14 @@ zNPCWalls::zNPCWalls(zNPCWallsAsset* asset, U32)
 void zNPCWalls::Setup()
 {
     if (npcWallsAsset->npcWallsGroup == 0) {
-        xFAIL_MSG_L(DEBUG ? 54 : 56, "There are no walls group attached to NPC Walls widget");
+        xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 56 : 54, "There are no walls group attached to NPC Walls widget");
         return;
     }
 
     bool areWallsInverted = npcWallsAsset->flags & 0x1;
     xBase* b = zSceneFindObject(npcWallsAsset->npcWallsGroup);
     if (!b || b->baseType != eBaseTypeGroup) {
-        xFAIL_MSG_L(DEBUG ? 63 : 65, "The widget attached to the NPC walls is not a group!");
+        xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 65 : 63, "The widget attached to the NPC walls is not a group!");
         return;
     }
 
@@ -55,18 +55,18 @@ void zNPCWalls::Initialize(xGroup* group, bool invertWallNormals)
         }
 
         if (b->baseType != eBaseTypeMovePoint) {
-            xFAIL_MSG_L(DEBUG ? 91 : 93, "This NPC Walls group contains a non move point.");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 93 : 91, "This NPC Walls group contains a non move point.");
             continue;
         }
 
         xMovePoint* mp1 = (xMovePoint*)b;
         xMovePoint* mp2 = xMovePointGetPoint(mp1, 0);
         if (!mp2) {
-            xFAIL_MSG_L(DEBUG ? 100 : 102, "This NPC Wall point is not connected.");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 102 : 100, "This NPC Wall point is not connected.");
             continue;
         }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
         if (invertWallNormals)
             walls[i].InitializeXZ(*mp1->pos, *mp2->pos);
         else
@@ -80,7 +80,7 @@ void zNPCWalls::Initialize(xGroup* group, bool invertWallNormals)
     }
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 bool zNPCWalls::IntersectsRayXZ(const xVec3& iRayStart, const xVec3& iRayDelta, F32& oDistRatio, xVec3& oIPoint,
                                 xVec3& oNormal)
 {
@@ -158,7 +158,7 @@ bool zNPCWalls::Intersects(const xVec3& iPointA, const xVec3& iDirection, F32& o
 }
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zNPCWalls::zWall::Initialize(xVec2& point1, xVec2& point2)
 {
     start = point1;
@@ -186,7 +186,7 @@ void zNPCWalls::zWall::Initialize(xVec3* point1, xVec3* point2)
 }
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 bool zNPCWalls::zWall::IntersectsRay(const xVec2& iRayStart, const xVec2& iRayDelta, F32& oDistRatio, xVec2& oIPoint)
 {
     F32 dx = end.x - start.x, dy = end.y - start.y, dx2 = iRayDelta.x, dy2 = iRayDelta.y;

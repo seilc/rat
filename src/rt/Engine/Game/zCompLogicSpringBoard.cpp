@@ -91,7 +91,7 @@ bool zCompLogicSpringBoard::InteractionCheck(const SphereCollisionResults& resul
     if (GetCurrentStateEnum() == eSpringBoardState_Idle || GetCurrentStateEnum() == eSpringBoardState_Launch) {
         zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
 
-        xASSERT_FMT_L(DEBUG ? 137 : 129, compNPCEntity->bound.type == k_XBOUNDTYPE_OBB, "SpringBoard type NPC needs to have a OBB bounding box?");
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 129 : 137, compNPCEntity->bound.type == k_XBOUNDTYPE_OBB, "SpringBoard type NPC needs to have a OBB bounding box?");
         if (results.normal.dot(compNPCEntity->bound.mat->up) < 0.7f) {
             return false;
         }
@@ -231,7 +231,7 @@ void zSpringBoardPatrol::Update(zNPCBase* owner, F32 dt)
             xMovePointGetNext(curPatrolPoint, NULL, &nextPatrolPoint, NULL);
 
             if (!nextPatrolPoint) {
-                xASSERT_DESIGN_L(DEBUG ? 317 : 293, nextPatrolPoint, "Thief NPC %s has arrived its last move point. He will just wander around it.", xSceneID2Name(xglobals->sceneCur, owner->id));
+                xASSERT_DESIGN_L(RT_FIRST_PLAYABLE ? 293 : 317, nextPatrolPoint, "Thief NPC %s has arrived its last move point. He will just wander around it.", xSceneID2Name(xglobals->sceneCur, owner->id));
                 return;
             }
 
@@ -247,7 +247,7 @@ void zSpringBoardPatrol::Enter(zNPCBase* owner)
     zNPCSpringBoard* npcSpringBoard = (zNPCSpringBoard*)owner;
     zNPCAssetSpringBoard* npcassSpringBoard = (zNPCAssetSpringBoard*)npcSpringBoard->GetNPCAsset();
     if (npcassSpringBoard->firstMovePoint == 0) {
-        xFAIL_FMT_L(DEBUG ? 335 : 311, "SpringBoard NPC %s has no movepoints attached to it. He will just wander.", xSceneID2Name(xglobals->sceneCur, npcSpringBoard->id));
+        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 311 : 335, "SpringBoard NPC %s has no movepoints attached to it. He will just wander.", xSceneID2Name(xglobals->sceneCur, npcSpringBoard->id));
         curPatrolPoint = NULL;
     } else {
         curPatrolPoint = (xMovePoint*)zSceneFindObject(npcassSpringBoard->firstMovePoint);

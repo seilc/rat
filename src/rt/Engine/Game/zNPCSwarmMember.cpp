@@ -41,7 +41,7 @@ bool zNPCSwarmMember::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCSwarmMember::Deactivate()
 {
     DetachAllComponents();
@@ -73,7 +73,7 @@ void zNPCSwarmMember::Render()
 
 void zNPCSwarmMember::Reset()
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     zNPCBase::Reset();
 #endif
 

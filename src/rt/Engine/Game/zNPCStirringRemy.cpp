@@ -20,7 +20,7 @@ bool zNPCStirringRemy::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCStirringRemy::Deactivate()
 {
     DetachAllComponents();

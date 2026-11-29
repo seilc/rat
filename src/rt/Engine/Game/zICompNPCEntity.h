@@ -73,7 +73,7 @@ public:
     void UpdateVelocity(F32 speedLimit, F32 dt);
     void ApplyVelConstraints(xVec3& dVel);
     void UpdatePosition(F32 dt);
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void ApplyPosConstraints(xVec3& dPos, F32 velCorrectionRatio);
 #else
     void ApplyPosConstraints(xVec3& dPos);

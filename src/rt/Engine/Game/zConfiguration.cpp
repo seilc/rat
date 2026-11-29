@@ -66,7 +66,7 @@ struct zConfigSceneMemReserve
     bool enabled;
 };
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 zConfigSceneMemReserve sceneMemReserveMap[COUNT_MAX_SCENES];
 #endif
 
@@ -260,7 +260,7 @@ S32 zConfig_getPlayers(U32 sceneID, U32* players)
     return 1;
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zConfigInitMemReserveMap()
 {
     memset(sceneMemReserveMap, 0, sizeof(sceneMemReserveMap));

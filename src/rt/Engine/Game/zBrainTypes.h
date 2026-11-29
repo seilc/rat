@@ -18,7 +18,7 @@ enum eBrainType
     eBrainType_NPC_AnimViewer,
     eBrainType_NPC_SwarmOwl,
     eBrainType_NPC_Simpleton,
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     eBrainType_NPC_InstaKill,
 #endif
     eBrainType_Player_Remy,

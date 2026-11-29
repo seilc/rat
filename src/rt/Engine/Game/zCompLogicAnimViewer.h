@@ -27,7 +27,7 @@ public:
     static void CreateAnimTable(xAnimTable* table);
     virtual void Attached();
     virtual void Detached();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Reset();
 #endif
     static void AddAllTweaks();

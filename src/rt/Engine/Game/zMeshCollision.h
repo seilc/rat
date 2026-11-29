@@ -6,13 +6,13 @@
 struct xEntCollis;
 class zMeshCircle;
 class zMeshPosition;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 class zMeshSweptCircle;
 #else
 class zSweptCircle;
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 bool zMeshCollisionSweptCircleToMesh(zMeshSweptCircle& sweptCircle, zMeshPosition& meshPosition);
 bool zMeshCollisionSweptCircleToCircles(zMeshSweptCircle& sweptCircle, zMeshCircle* nearbyCircles);
 #else

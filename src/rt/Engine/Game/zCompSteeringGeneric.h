@@ -4,7 +4,7 @@
 #include "xColor.h"
 #include "zCompParameters.h"
 #include "zICompSteering.h"
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 #include "zSweptCircle.h"
 #endif
 
@@ -13,7 +13,7 @@ class zNPCWalls;
 enum eSteeringType
 {
     eSteeringType_Straight,
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     eSteeringType_Turn,
 #else
     eSteeringTyoe_Turn,
@@ -25,7 +25,7 @@ enum eSteeringType
     eSteeringType_Arrive,
     eSteeringType_Pursuit,
     eSteeringType_Evade,
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     eSteeringType_Jump
 #endif
 };
@@ -48,7 +48,7 @@ class zCompSteeringGenericParams : public zCompParameters
 public:
     zCompSteeringGenericParams() { SetDefaults(); }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void AddTweaks(const char* parentName, const char* branchName);
 #elif DEBUG
     void AddTweaks(const char* name); // UNUSED
@@ -57,7 +57,7 @@ public:
     F32 maxAcc;
     F32 maxSpeed;
     F32 turnSpringK;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     F32 gravity;
     F32 avoidenceTime;
     F32 wallAvoidenceRatio;
@@ -80,12 +80,12 @@ public:
     bool wallAvoidenceOn;
     bool sphereAvoidenceOn;
     bool wanderOn;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     bool frictionOn;
 #endif
     bool gravityOn;
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void SetDefaults()
     {
         maxAcc = 10.0f;
@@ -139,11 +139,11 @@ public:
     zCompSteeringGeneric();
 
     virtual void Attached();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void SetParameters(const zCompParameters* parameters);
 #endif
     virtual void Detached();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Reset();
 #endif
     virtual void AllAttached() {}
@@ -154,7 +154,7 @@ public:
 #endif
     virtual void ApplySteering(zICompNPCEntity* npcEnt, F32 dt);
     virtual void SetDestination(xVec3* vec) { destination = vec; }
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void SetFacing(xVec3* vec) { facingPos = vec; }
 #else
     virtual void SetFacing(xVec3* vec) { facing = vec; }
@@ -163,7 +163,7 @@ public:
 #endif
 
 protected:
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void CalculateAcc(xVec3& acc, zSteeringGenericDynamics& steeringDynamics, F32 dt);
     virtual bool CalculateVelConstraints(xVec3& dVel, zSteeringGenericDynamics& steeringDynamics, F32 dt);
     virtual bool CalculatePosConstraints(xVec3& dPos, F32& velCorrectionRatio, zSteeringGenericDynamics& steeringDynamics, F32 dt);
@@ -176,7 +176,7 @@ protected:
 #endif
 
     xVec3* destination;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     xVec3* facingPos;
 #else
     xVec3* facing;
@@ -189,19 +189,19 @@ private:
 #endif
     bool AccumulateVec(xVec3& curTotalVec, F32& curTotalMag, F32 maxMag, const xVec3& vecToAdd, F32 magToAdd);
     F32 GetWanderAcc(xVec3& wanderAcc, zSteeringGenericDynamics& steeringDynamics, F32 dt);
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     F32 GetWallAvoidenceAcc(xVec3& avoidenceForce, zSteeringGenericDynamics&, F32);
 #else
     void GetWallAvoidenceForce(xVec3& avoidenceForce, zSteeringGenericDynamics& steeringDynamics, F32); // UNUSED
 #endif
     void GetSphereAvoidenceForce(xVec3& avoidenceForce, zSteeringGenericDynamics& steeringDynamics, F32); // UNUSED
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     F32 GetVelCorrectionAcc(xVec3& corAcc, const xVec3& desiredVel, const zSteeringGenericDynamics& steeringDynamics, F32 dt);
 #endif
     F32 GetSeekAcc(xVec3& seekAcc, zSteeringGenericDynamics& steeringDynamics, F32 dt);
     void GetFleeForce(xVec3& fleeForce, zSteeringGenericDynamics& steeringDynamics, F32); // UNUSED
     void GetArriveForce(xVec3& arriveForce, zSteeringGenericDynamics& steeringDynamics, F32); // UNUSED
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     bool GetSweptCircleCollDPos(xVec3& collDPos, F32& velCorrectionRatio, zSteeringGenericDynamics& steeringDynamics, F32 dt);
 #else
     void GetSweptSphereCollDPos(xVec3& collDPos, zSteeringGenericDynamics& steeringDynamics, F32); // UNUSED
@@ -210,7 +210,7 @@ private:
     const zCompSteeringGenericParams* steeringParameters;
     xVec3 prevWanderDir;
     xVec3 prevRandomizerDir;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     zSweptCircle swCircle;
     S32 wallID;
 #endif

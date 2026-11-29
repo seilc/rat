@@ -22,7 +22,7 @@ public:
     void SetArriverV(xVec3*) {}
     void Attached() {}
     void Detached() {}
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     void Reset() {}
 #endif
     void Update(xScene*, F32) {}

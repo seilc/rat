@@ -17,7 +17,7 @@ public:
     virtual S32 Initialize() { return 0; }
     virtual void Attached() = 0;
     virtual void Detached() = 0;
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Reset() = 0;
 #endif
     virtual void AllAttached() = 0;
@@ -30,7 +30,7 @@ public:
 
     void Attach(T* owner, zCompParameters* parameters)
     {
-        xASSERT_L(DEBUG ? 70 : 72, !this->owner);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 72 : 70, !this->owner);
         if (!this->owner) {
             this->owner = owner;
             if (parameters) {

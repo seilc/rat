@@ -11,7 +11,7 @@
 
 static zCompSteeringFlockingParams gDefaultFlockingParams;
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 // UNUSED: needed to match (speculative code)
 void zCompSteeringFlockingParams::AddTweaks(const char* parentName, const char* branchName)
 {
@@ -67,11 +67,11 @@ void zCompSteeringFlocking::AllAttached()
     zNPCBase* ownerNPC = owner;
     zNPCBase* parentNPC = ownerNPC->GetParent();
 
-    xASSERT_FMT_L(DEBUG ? 86 : 89, parentNPC, "NPCs that are using the flocking steering, needs a parent NPC that controls them. This NPC has none.");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 89 : 86, parentNPC, "NPCs that are using the flocking steering, needs a parent NPC that controls them. This NPC has none.");
 
     flockingBrain = (zCompSteeringFlockingBrain*)parentNPC->GetSteeringComponent();
 
-    xASSERT_FMT_L(DEBUG ? 90 : 93, flockingBrain, "NPCs that are using the flocking steering, needs a parent NPC that have a steering brain component. This NPC has none.");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 93 : 90, flockingBrain, "NPCs that are using the flocking steering, needs a parent NPC that have a steering brain component. This NPC has none.");
 }
 
 void zCompSteeringFlocking::Detached()
@@ -79,7 +79,7 @@ void zCompSteeringFlocking::Detached()
     zCompSteeringBasic::Detached();
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompSteeringFlocking::Reset()
 {
     zCompSteeringBasic::Reset();

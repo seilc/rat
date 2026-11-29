@@ -8,7 +8,7 @@ class zNPCAnimViewer : public zNPCBase
 public:
     virtual bool Activate();
     virtual void Deactivate();
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     virtual void SceneExit();
 #endif
     virtual void Update(xScene* xscn, F32 dt);

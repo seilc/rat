@@ -12,12 +12,12 @@
 #include "iDebug.h"
 #include "xutil.h"
 
-#if GRC
+#if RT_GRC
 #include <revolution/kpad.h>
 #endif
 #include <string.h>
 
-#if GRC
+#if RT_GRC
 #define iPadControlMotor(chan, cmd) WPADControlMotor(chan, cmd)
 #else
 #define iPadControlMotor(chan, cmd) PADControlMotor(chan, cmd)
@@ -25,7 +25,7 @@
 
 F32 g_rumblingThreshold;
 
-#if GRC
+#if RT_GRC
 namespace {
 
 #define MAX_KPAD_READS 10
@@ -64,7 +64,7 @@ S32 iPadInit()
 
     S32 i;
 
-#if GRC
+#if RT_GRC
     xTWEAK_SELECT("Revolution controller|Player input source", &sPlayerInputSource, inputSources, NULL, ARRAY_LENGTH(inputSources), NULL, NULL, 0);
     xTWEAK_SELECT("Revolution controller|Camera input source", &sCameraInputSource, inputSources, NULL, ARRAY_LENGTH(inputSources), NULL, NULL, 0);
     xTWEAK_BOOL("Revolution controller|Player input flip X", &sPlayerFlipX, NULL, NULL, 0);
@@ -141,7 +141,7 @@ static S8 iPadConvStick(F32 in)
 
 void iPadWaitForRevolution()
 {
-#if GRC
+#if RT_GRC
     bool ready;
 
     do {
@@ -161,7 +161,7 @@ void iPadWaitForRevolution()
 #endif
 }
 
-#if GRC
+#if RT_GRC
 static U16 ConvertKPADButtons(U32 kbut)
 {
     U16 pbut = 0;
@@ -202,7 +202,7 @@ static void DeadZone(F32& x, F32 flip, F32 clampMin, F32 clampMax, bool nrmlz)
 
 void iPadUpdateDataAll()
 {
-#if GRC
+#if RT_GRC
     bool spew = gFrameCount > 100;
 
     for (S32 i = 0; i < PAD_MAX_CONTROLLERS; i++) {
@@ -294,7 +294,7 @@ S32 iPadUpdate(xPad* pad, U32* on)
     case PAD_ERR_NO_CONTROLLER:
         xTRCPadRemove(pad->port);
         mPad[pad->port].state = ePad_Disabled;
-#if GRC
+#if RT_GRC
         if (gFrameCount > 100)
             xprintf("port %d no pad\n", pad->port);
 #else
@@ -309,13 +309,13 @@ S32 iPadUpdate(xPad* pad, U32* on)
         break;
     case PAD_ERR_NOT_READY:
     case PAD_ERR_TRANSFER:
-#if GRC
+#if RT_GRC
     case WPAD_ERR_INVALID:
 #endif
         return FALSE;
     default:
         iprintf("iPadUpdate pad %d err %d\n", pad->port, sPadData[pad->port].err);
-        xFAIL_MSG_L(DEBUG ? 591 : 455, "damn, we missed a return code from GCN pad shiznit");
+        xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 455 : 591, "damn, we missed a return code from GCN pad shiznit");
         break;
     case PAD_ERR_NONE:
         goto read;

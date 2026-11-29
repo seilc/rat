@@ -45,7 +45,7 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
     switch (to_event) {
     case eEventNPCMoveTo:
     {
-        xASSERT_L(DEBUG ? 81 : 71, to_param_widget->baseType == eBaseTypeMovePoint);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 71 : 81, to_param_widget->baseType == eBaseTypeMovePoint);
         PushStateOnLast(eSimpletonState_MoveTo);
 
         zSimpletonMoveTo* moveState = (zSimpletonMoveTo*)GetState(eSimpletonState_MoveTo);
@@ -60,7 +60,7 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
     }
     case eEventNPCPatrol:
     {
-        xASSERT_L(DEBUG ? 99 : 89, to_param_widget->baseType == eBaseTypeMovePoint);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 89 : 99, to_param_widget->baseType == eBaseTypeMovePoint);
         SwitchLastState(eSimpletonState_Patrol);
         zSimpletonPatrol* patrolState = (zSimpletonPatrol*)GetState(eSimpletonState_Patrol);
         patrolState->SetMovePoint((xMovePoint*)to_param_widget);
@@ -73,19 +73,19 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
         return false;
     }
     case eEventSetBoundAvoidance:
-        xASSERT_L(DEBUG ? 115 : 105, to_param);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 105 : 115, to_param);
         gSimpletonMoveToSteeringParams.sphereAvoidenceOn = to_param[0] != 0.0f;
         return false;
     case eEventSetBoundSize:
     {
-        xASSERT_L(DEBUG ? 121 : 111, to_param);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 111 : 121, to_param);
         zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
         compNPCEntity->bound.sph.r = to_param[0];
         return false;
     }
     case eEventAnimPlay:
     {
-        xASSERT_L(DEBUG ? 128 : 118, to_param);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 118 : 128, to_param);
         zSimpletonPlayCustomAnim* animState = (zSimpletonPlayCustomAnim*)GetState(eSimpletonState_PlayCustomAnim);
         U32 animId = to_param[0];
 
@@ -96,7 +96,7 @@ bool zCompLogicSimpleton::SystemEvent(xBase* from, xBase* to, U32 to_event, cons
     }
     case eEventAnimPlayLoop:
     {
-        xASSERT_L(DEBUG ? 142 : 132, to_param);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 132 : 142, to_param);
         zSimpletonPlayCustomAnim* animState = (zSimpletonPlayCustomAnim*)GetState(eSimpletonState_PlayCustomAnim);
         U32 animId = to_param[0];
 
@@ -201,7 +201,7 @@ void zSimpletonMoveTo::Resume(zNPCBase* owner)
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
 
-    xASSERT_L(DEBUG ? 284 : 266, curMovePoint);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 266 : 284, curMovePoint);
     if (compSteering) {
         compSteering->SetParameters(&gSimpletonMoveToSteeringParams);
         compSteering->SetArriverV(curMovePoint->pos);
@@ -216,7 +216,7 @@ bool zSimpletonMoveTo::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
         return false;
     case eEventPause:
         if (!isPaused) {
-            xASSERT_L(DEBUG ? 306 : 288, zINPC::IsNPCBase(to));
+            xASSERT_L(RT_FIRST_PLAYABLE ? 288 : 306, zINPC::IsNPCBase(to));
             isPaused = TRUE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
@@ -226,7 +226,7 @@ bool zSimpletonMoveTo::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
         return false;
     case eEventUnpause:
         if (isPaused) {
-            xASSERT_L(DEBUG ? 320 : 302, zINPC::IsNPCBase(to));
+            xASSERT_L(RT_FIRST_PLAYABLE ? 302 : 320, zINPC::IsNPCBase(to));
             isPaused = FALSE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
@@ -322,7 +322,7 @@ void zSimpletonPatrol::Resume(zNPCBase* owner)
 
     zICompSteering* compSteering = owner->GetSteeringComponent();
 
-    xASSERT_L(DEBUG ? 441 : 416, curMovePoint);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 416 : 441, curMovePoint);
     if (compSteering) {
         compSteering->SetParameters(&gSimpletonMoveToSteeringParams);
         compSteering->SetArriverV(curMovePoint->pos);
@@ -337,7 +337,7 @@ bool zSimpletonPatrol::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
         return false;
     case eEventPause:
         if (!isPaused) {
-            xASSERT_L(DEBUG ? 464 : 439, zINPC::IsNPCBase(to));
+            xASSERT_L(RT_FIRST_PLAYABLE ? 439 : 464, zINPC::IsNPCBase(to));
             isPaused = TRUE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
@@ -347,7 +347,7 @@ bool zSimpletonPatrol::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
         return false;
     case eEventUnpause:
         if (isPaused) {
-            xASSERT_L(DEBUG ? 478 : 453, zINPC::IsNPCBase(to));
+            xASSERT_L(RT_FIRST_PLAYABLE ? 453 : 478, zINPC::IsNPCBase(to));
             isPaused = FALSE;
             zICompNPCEntity* compNPCEntity = ((zNPCBase*)to)->GetEntityComponent();
             if (compNPCEntity) {
@@ -394,7 +394,7 @@ zSimpletonPlayCustomAnim::zSimpletonPlayCustomAnim() : animListAsset(NULL)
 void zSimpletonPlayCustomAnim::Update(zNPCBase* owner, F32 dt)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
-    xASSERT_L(DEBUG ? 564 : 522, compNPCEntity);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 522 : 564, compNPCEntity);
 
     xAnimState* astate = compNPCEntity->model->Anim->Single->State;
     F32 duration = astate->Data->Duration;
@@ -416,9 +416,9 @@ void zSimpletonPlayCustomAnim::Resume(zNPCBase* owner)
         animListAsset = (zAnimListAsset*)xSTFindAsset(compNPCEntity->asset->animListID);
     }
 
-    xASSERT_L(DEBUG ? 592 : 550, animListAsset);
-    xASSERT_L(DEBUG ? 593 : 551, compNPCEntity);
-    xASSERT_L(DEBUG ? 594 : 552, animListAsset->stateHashes[animID]);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 550 : 592, animListAsset);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 551 : 593, compNPCEntity);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 552 : 594, animListAsset->stateHashes[animID]);
 
     bool loopThatAnim = looped != 0;
 

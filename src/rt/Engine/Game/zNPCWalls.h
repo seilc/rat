@@ -5,7 +5,7 @@
 #include "xDynAsset.h"
 #include "xVec3.h"
 #include "zNPCWallsAsset.h"
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 #include "zSweptCircle.h"
 #endif
 
@@ -17,7 +17,7 @@ public:
     class zWall
     {
     public:
-#if RELEASE
+#if RT_FIRST_PLAYABLE
         void Initialize(xVec2& point1, xVec2& point2);
 
         inline void InitializeXZ(xVec3& point1, xVec3& point2);
@@ -56,7 +56,7 @@ public:
 
     void Setup();
     void Initialize(xGroup* group, bool invertWallNormals);
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     bool IntersectsRayXZ(const xVec3& iRayStart, const xVec3& iRayDelta, F32& oDistRatio, xVec3& oIPoint,
                          xVec3& oNormal);
     void ProjectPointInFront(S32 wallID, xVec2& point, F32 distance); // UNUSED
@@ -81,7 +81,7 @@ private:
     S32 numberOfWalls;
 };
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 inline void zNPCWalls::zWall::InitializeXZ(xVec3& point1, xVec3& point2)
 {
     xVec2 p1, p2;

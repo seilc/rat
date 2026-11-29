@@ -3,7 +3,7 @@
 
 #include "zComponentPool.h"
 #include "zICompNPCEntity.h"
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 #include "zCompLogicAlarmer.h"
 #include "zCompPerception.h"
 #include "zCompPerceptionParams.h"
@@ -13,7 +13,7 @@
 #include "zPlayer.h"
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 zICompNPCEntityParams zNPCAlarmer::sEntParams;
 zCompPerceptionParams zNPCAlarmer::sPerceptionParams;
 zCompSteeringGenericParams zNPCAlarmer::sSteeringPatrolParams;
@@ -120,7 +120,7 @@ void zNPCAlarmer::Render()
     DebugRenderAllComponents();
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCAlarmer::CreateAnimTable(xAnimTable* table)
 {
     xAnimTableNewState(table, "TEMP03_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);

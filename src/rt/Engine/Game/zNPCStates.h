@@ -11,13 +11,13 @@ class zTimerState : public zCompState
 
 public:
     void Setup(S32 nextStateEnum, F32 time); // UNUSED
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Resume(zNPCBase*); // UNUSED
 #else
     virtual void Enter(zNPCBase* owner); // UNUSED
 #endif
     virtual void Update(zNPCBase*, F32 dt); // UNUSED
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void CheckTranstitions(zNPCBase*); // UNUSED
 #endif
 };
@@ -29,7 +29,7 @@ class zAnimPlayState : public zCompState
 
 public:
     void Setup(S32 nextStateEnum, const char* animationName);
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void CheckTranstitions(zNPCBase* owner);
     virtual void Activate(zNPCBase* owner);
 #else
@@ -47,7 +47,7 @@ class zAnimWTimerState : public zCompState
 
 public:
     void Setup(S32 nextStateEnum, const char* animationName, F32 time);
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Activate(zNPCBase* owner);
     virtual void Update(zNPCBase*, F32 dt);
     virtual void Resume(zNPCBase*);

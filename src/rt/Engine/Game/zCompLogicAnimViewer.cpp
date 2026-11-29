@@ -638,8 +638,8 @@ void zCompLogicAnimViewer::ReadINI(bool sequenceOnly)
 {
     const char* ANIMVIEWER_INI = "AnimViewer.ini";
     U32 size;
-    U32* buf = (U32*)xMEMPUSHTEMP_L(0x5000, 0, DEBUG ? 787 : 779);
-    xASSERT_FMT_L(DEBUG ? 788 : 780, buf, "Failed to allocate temp memory. Making a permanent allocation");
+    U32* buf = (U32*)xMEMPUSHTEMP_L(0x5000, 0, RT_FIRST_PLAYABLE ? 779 : 787);
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 780 : 788, buf, "Failed to allocate temp memory. Making a permanent allocation");
     U32* file = iFileLoad(ANIMVIEWER_INI, buf, &size);
 
     if (file) {
@@ -657,7 +657,7 @@ void zCompLogicAnimViewer::ReadINI(bool sequenceOnly)
         iniString = xIniGetString(ini, SEQKEY, "a");
         sAnimSequence.Init(iniString, sAnimViewerStates);
     } else {
-        xASSERT_FMT_L(DEBUG ? 818 : 810, 0, "No %s file found. Defaulting to first animation only", ANIMVIEWER_INI);
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 810 : 818, 0, "No %s file found. Defaulting to first animation only", ANIMVIEWER_INI);
         sAnimSequence.Init("a", sAnimViewerStates);
     }
 
@@ -674,17 +674,17 @@ void zCompLogicAnimViewer::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicAnimViewer::Attached()
 {
-    xASSERT_FMT_L(DEBUG ? 848 : 840, viewer == NULL, "Attached: Multiple AnimViewers not supported! (Should only be one in SDF");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 840 : 848, viewer == NULL, "Attached: Multiple AnimViewers not supported! (Should only be one in SDF");
     viewer = this;
 }
 
 void zCompLogicAnimViewer::Detached()
 {
-    xASSERT_FMT_L(DEBUG ? 854 : 846, viewer != NULL, "Detached: Multiple AnimViewers not supported! (Should only be one in SDF");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 846 : 854, viewer != NULL, "Detached: Multiple AnimViewers not supported! (Should only be one in SDF");
     viewer = NULL;
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zCompLogicAnimViewer::Reset()
 {
 }

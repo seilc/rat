@@ -5,7 +5,7 @@
 #include "zCompPerception.h"
 #include "zCompSteeringGeneric.h"
 #include "zICompNPCEntity.h"
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 #include "zCompLogicInstaKill.h"
 #include "zCompPerceptionParams.h"
 #else
@@ -15,7 +15,7 @@
 #include "zScene.h"
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 zICompNPCEntityParams zNPCInstaKill::sEntParams;
 zCompPerceptionParams zNPCInstaKill::sPerceptionParams;
 zCompSteeringGenericParams zNPCInstaKill::sSteeringPatrolParams;
@@ -158,7 +158,7 @@ void zNPCInstaKill::Render()
     DebugRenderAllComponents();
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 class zInstaKillPatrol : public zCompState
 {
     xMovePoint* curPatrolPoint;

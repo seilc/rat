@@ -270,15 +270,17 @@ void xShadowCameraFlushPreRendered(void* model, void (*renderCB)(void*), xVec3* 
 
 static void modelRenderCB(void* model); // UNUSED
 
-#if RELEASE
+#if !DEBUG
+#if RT_FIRST_PLAYABLE
 DECOMP_FORCEFLOAT(0.0f)
 DECOMP_FORCEFLOAT(100000.0f)
 DECOMP_FORCEFLOAT(0.00001f)
-#elif MASTERDEBUG || MASTER
+#else
 DECOMP_FORCEFLOAT(0.5f)
 DECOMP_FORCEFLOAT(0.0f)
 DECOMP_FORCEFLOAT(1.0f)
 DECOMP_FORCEFLOAT(0.00001f)
+#endif
 #endif
 
 #if DEBUG || RELEASE

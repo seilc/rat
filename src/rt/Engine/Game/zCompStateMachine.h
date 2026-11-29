@@ -75,7 +75,7 @@ public:
     virtual S32 Initialize();
     virtual void Attached();
     virtual void Detached();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void Reset();
 #endif
     virtual void AllAttached();
@@ -88,7 +88,7 @@ public:
     virtual S32 GetGlobalStateEnum() { return -1; }
     virtual S32 GetEventsBufferSize() { return 4; }
 
-    zCompState* GetState(S32 stateEnum) { xASSERT_L(DEBUG ? 243 : 244, stateEnum<numberOfStates); return states[stateEnum]; }
+    zCompState* GetState(S32 stateEnum) { xASSERT_L(RT_FIRST_PLAYABLE ? 244 : 243, stateEnum<numberOfStates); return states[stateEnum]; }
     S32 GetCurrentStateEnum();
     void AddSwitchTest(S32 fromStateEnum, S32 toStateEnum, zCompStateTestFunc test, F32 testPeriod = 0.0f);
     void AddPushTest(S32 fromStateEnum, S32 toStateEnum, zCompStateTestFunc test, F32 testPeriod);
@@ -118,7 +118,7 @@ public:
     virtual void Resume(zNPCBase*) {}
     virtual void Activate(zNPCBase*) {}
     virtual void Deactivate(zNPCBase*) {}
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     virtual void CheckTranstitions(zNPCBase*) {}
 #endif
     virtual void DebugRender(zNPCBase*) {}
@@ -130,7 +130,7 @@ public:
 
 inline S32 zCompStateMachine::GetCurrentStateEnum()
 {
-    xASSERT_L(DEBUG ? 297 : 301, currentState);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 301 : 297, currentState);
     return currentState->stateEnum;
 }
 

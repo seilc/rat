@@ -112,7 +112,7 @@ void zNPCBase::Reset()
     taggedForSpawn = (npcAsset->flags & k_ZNPCASSETRATS_SPAWN_AT_START) != 0;
     taggedForKill = false;
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     ResetAllComponents();
 #else
     for (S32 i = 0; i < numChildren; i++) {
@@ -121,7 +121,7 @@ void zNPCBase::Reset()
 #endif
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zNPCBase::BaseTimeStep(xVec3* cullOrigin, xScene* xscn, F32 dt)
 #else
 void zNPCBase::TimeStep(xVec3* cullOrigin, xScene* xscn, F32 dt)
@@ -174,7 +174,7 @@ void zNPCBase::BaseRender()
         }
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zNPCBase::BaseReset()
 {
     BaseDeactivate();
@@ -200,13 +200,13 @@ void zNPCBase::BaseUpdate(xScene* xscn, F32 dt)
 
 bool zNPCBase::BaseSpawn()
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     BaseReset();
 #endif
 
     if (!Activate()) {
         if (crossingUpdateDistance)
-            xFAIL_MSG_L(DEBUG ? 275 : 293, "Couldn't Activate the NPC!");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 293 : 275, "Couldn't Activate the NPC!");
         BaseDeactivate();
         return false;
     }
@@ -214,7 +214,7 @@ bool zNPCBase::BaseSpawn()
     for (S32 i = 0; i < numChildren; i++) {
         if (!children[i].Activate()) {
             if (crossingUpdateDistance)
-                xFAIL_MSG_L(DEBUG ? 286 : 304, "Couldn't Activate the NPC! One of the child NPCs failed!");
+                xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 304 : 286, "Couldn't Activate the NPC! One of the child NPCs failed!");
             BaseDeactivate();
             return false;
         }
@@ -241,7 +241,7 @@ bool zNPCBase::BaseActivate()
 {
     if (!Activate()) {
         if (crossingUpdateDistance)
-            xFAIL_MSG_L(DEBUG ? 318 : 336, "Couldn't Activate the NPC!");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 336 : 318, "Couldn't Activate the NPC!");
         BaseDeactivate();
         return false;
     }
@@ -249,7 +249,7 @@ bool zNPCBase::BaseActivate()
     for (S32 i = 0; i < numChildren; i++) {
         if (!children[i].Activate()) {
             if (crossingUpdateDistance)
-                xFAIL_MSG_L(DEBUG ? 329 : 347, "Couldn't Activate the NPC! One of the child NPCs failed!");
+                xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 347 : 329, "Couldn't Activate the NPC! One of the child NPCs failed!");
             BaseDeactivate();
             return false;
         }
@@ -280,7 +280,7 @@ void zNPCBase::BaseDeactivate()
 
 void zNPCBase::UpdateNPCBaseData()
 {
-    xASSERT_FMT_L(DEBUG ? 366 : 384, npcEntityComp, "This NPC has no entity. Its position and orientation cannot be determined. Please either add an entity or override the UpdateNPCBase function");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 384 : 366, npcEntityComp, "This NPC has no entity. Its position and orientation cannot be determined. Please either add an entity or override the UpdateNPCBase function");
 
     xVec3Copy(&lastPos, &npcEntityComp->frame->mat.pos);
     xMat3x3GetEuler(&npcEntityComp->frame->mat, &lastOrientation);
@@ -304,7 +304,7 @@ void zNPCBase::SetParent(zNPCBase* parent)
     this->parent = parent;
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zNPCBase::Deactivate()
 {
     DetachAllComponents();
@@ -428,7 +428,7 @@ void zNPCBase::DetachAllComponents()
     npcCombatComp = NULL;
 }
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zNPCBase::ResetAllComponents()
 {
     if (npcLogicComp)

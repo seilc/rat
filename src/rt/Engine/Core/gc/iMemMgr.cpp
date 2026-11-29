@@ -57,15 +57,15 @@ namespace {
 
 inline void* GetHeapTop()
 {
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     xASSERT_L(64, gActiveHeap < XMEM_MAX_HEAPS);
 #endif
     xMemHeap* heap = &gxHeap[gActiveHeap];
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     xASSERT_L(66, heap->state_idx < XMEMMAXSTACK);
 #endif
     xHeapState* sp = &heap->state[heap->state_idx];
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     xASSERT_L(68, sp);
     xASSERT_L(69, ((U32)sp & 3) == 0);
 #endif
@@ -75,8 +75,8 @@ inline void* GetHeapTop()
 void iMemClearStack()
 {
     U32 sp = GetStackPointer();
-    xASSERT_L(DEBUG ? 92 : 96, sp > StackBase);
-    xASSERT_L(DEBUG ? 93 : 97, sp < StackBase + StackSize);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 96 : 92, sp > StackBase);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 97 : 93, sp < StackBase + StackSize);
     S32 ei = OSDisableInterrupts();
     memset((void*)(StackBase + 4), 0x77, sp - StackBase);
     *(U32*)StackBase = 0xDEADBABE;
@@ -176,7 +176,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #endif
 
     if (size <= fixed4.GetElementSize()) {
-        void* test = fixed4.Allocate(size, options, __FILE__, __FUNCTION__, DEBUG ? 217 : 221);
+        void* test = fixed4.Allocate(size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 221 : 217);
         if (test) {
 #if DEBUG || RELEASE
             fixed4.SetOrigSize(test, size);
@@ -193,7 +193,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
     }
 
     if (size <= fixed8.GetElementSize()) {
-        void* test = fixed8.Allocate(size, options, __FILE__, __FUNCTION__, DEBUG ? 235 : 239);
+        void* test = fixed8.Allocate(size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 239 : 235);
         if (test) {
 #if DEBUG || RELEASE
             fixed8.SetOrigSize(test, size);
@@ -212,7 +212,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
     }
 
     if (size <= fixed32.GetElementSize()) {
-        void* test = fixed32.Allocate(size, options, __FILE__, __FUNCTION__, DEBUG ? 256 : 260);
+        void* test = fixed32.Allocate(size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 260 : 256);
         if (test) {
 #if DEBUG || RELEASE
             fixed32.SetOrigSize(test, size);
@@ -231,7 +231,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
     }
 
     if (size <= fixed48.GetElementSize()) {
-        void* test = fixed48.Allocate(size, options, __FILE__, __FUNCTION__, DEBUG ? 277 : 281);
+        void* test = fixed48.Allocate(size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 281 : 277);
         if (test) {
 #if DEBUG || RELEASE
             fixed48.SetOrigSize(test, size);
@@ -257,7 +257,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
         size -= 16;
     }
 
-    void* raw = heap.Allocate(size, options, __FILE__, __FUNCTION__, DEBUG ? 322 : 326);
+    void* raw = heap.Allocate(size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 326 : 322);
 
 #if DEBUG || RELEASE
     if (oldSize <= 48)
@@ -294,15 +294,15 @@ void* MemoryManagerMulti::DoReallocate(void* pointer, U32 size, U32 options, con
         return pointer;
 
     if (heap.Owns(pointer))
-        return heap.Reallocate(pointer, size, options, __FILE__, __FUNCTION__, DEBUG ? 366 : 370);
+        return heap.Reallocate(pointer, size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 370 : 366);
 
-    return xMemoryManager::DoReallocate(pointer, size, options, __FILE__, __FUNCTION__, DEBUG ? 369 : 373);
+    return xMemoryManager::DoReallocate(pointer, size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 373 : 369);
 }
 
 void MemoryManagerMulti::DoFree(void* pointer)
 {
     if (pointer < fixed4.GetArenaStart()) {
-        xASSERT_L(DEBUG ? 377 : 381, resourceArenaUsed && pointer == resourceArena);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 381 : 377, resourceArenaUsed && pointer == resourceArena);
         resourceArenaUsed = false;
     }
     else if (pointer < fixed4.GetArenaEnd())
@@ -344,22 +344,22 @@ void MemoryManagerMulti::DoFree(void* pointer)
         U32 size = heap.GetOrigSize(pointer);
         if (size) {
             if (size <= fixed4.GetElementSize()) {
-                xASSERT_L(DEBUG ? 426 : 430, fixed4Warn>0);
+                xASSERT_L(RT_FIRST_PLAYABLE ? 430 : 426, fixed4Warn>0);
                 fixed4Warn--;
                 heap.SetOrigSize(pointer, 0);
             }
             else if (size <= fixed8.GetElementSize()) {
-                xASSERT_L(DEBUG ? 432 : 436, fixed8Warn>0);
+                xASSERT_L(RT_FIRST_PLAYABLE ? 436 : 432, fixed8Warn>0);
                 fixed8Warn--;
                 heap.SetOrigSize(pointer, 0);
             }
             else if (size <= fixed32.GetElementSize()) {
-                xASSERT_L(DEBUG ? 438 : 442, fixed32Warn>0);
+                xASSERT_L(RT_FIRST_PLAYABLE ? 442 : 438, fixed32Warn>0);
                 fixed32Warn--;
                 heap.SetOrigSize(pointer, 0);
             }
             else if (size <= fixed48.GetElementSize()) {
-                xASSERT_L(DEBUG ? 444 : 448, fixed48Warn>0);
+                xASSERT_L(RT_FIRST_PLAYABLE ? 448 : 444, fixed48Warn>0);
                 fixed48Warn--;
                 heap.SetOrigSize(pointer, 0);
             }
@@ -373,7 +373,7 @@ void MemoryManagerMulti::DoFree(void* pointer)
 U32 MemoryManagerMulti::DoGetBlockSize(void* pointer) const
 {
     if (pointer < fixed4.GetArenaStart()) {
-        xASSERT_L(DEBUG ? 459 : 463, resourceArenaUsed);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 463 : 459, resourceArenaUsed);
         return resourceArenaSize;
     }
 
@@ -437,7 +437,7 @@ void MemoryManagerMulti::PrintMetrics() const
     printf(". FREE        = %5uk\n", iMEMMGR_KB(heap.GetFreeSpace()));
     printf(". RLC S/G/M/N = %5u/%5u/%5u/%5u\n", heap.GetReallocShrinks(), heap.GetReallocGrows(), heap.GetReallocMisses(), heap.GetReallocNOPs());
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     U32 minSpace = (U32)heap.GetCurrentEnd() - sp->curr;
     printf("MIN REM SPACE = %5uk\n", iMEMMGR_KB(minSpace));
     printf("MAX REM SPACE = %5uk\n", iMEMMGR_KB(minSpace + heap.GetFragmentedSpace()));
@@ -475,7 +475,7 @@ void MemoryManagerMulti::HandleOutOfMemory(U32 size, U32 options, const char* fi
 
     iExceptionMemCrash("xMemoryManager::Allocate", size, optional);
 
-    xFAIL_MSG_L(DEBUG ? 570 : 574, ("Out of memory allocating %d bytes", size));
+    xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 574 : 570, ("Out of memory allocating %d bytes", size));
 }
 
 MemoryManagerMulti memoryManager;
@@ -572,7 +572,7 @@ U32 iMemSniffStackUsage()
 
 void iMemExit()
 {
-    xASSERT_L(DEBUG ? 759 : 763, gMemInfo.DRAM.addr != NULL);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 763 : 759, gMemInfo.DRAM.addr != NULL);
 
     free((void*)gMemInfo.DRAM.addr);
     gMemInfo.DRAM.addr = NULL;
@@ -632,7 +632,7 @@ void* iMemMgrMalloc(unsigned long size, U32)
 #endif
 
     if (size > 48)
-        xASSERT_L(DEBUG ? 868 : 872, ((U32)ret & 0x0000001F) == 0);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 872 : 868, ((U32)ret & 0x0000001F) == 0);
 
     return ret;
 }
@@ -648,7 +648,7 @@ void* iMemMgrRealloc(void* mem, unsigned long newSize, U32)
 
 #if DEBUG || RELEASE
     if (debugMemoryManager.Owns(mem)) {
-        ret = debugMemoryManager.Reallocate(mem, newSize, 0, __FILE__, __FUNCTION__, DEBUG ? 894 : 898);
+        ret = debugMemoryManager.Reallocate(mem, newSize, 0, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 898 : 894);
         return ret;
     }
 #endif
@@ -660,7 +660,7 @@ void* iMemMgrRealloc(void* mem, unsigned long newSize, U32)
 #endif
 
     if (newSize > 48)
-        xASSERT_L(DEBUG ? 913 : 917, ((U32)ret & 0x0000001F) == 0);
+        xASSERT_L(RT_FIRST_PLAYABLE ? 917 : 913, ((U32)ret & 0x0000001F) == 0);
 
     return ret;
 }
@@ -679,7 +679,7 @@ void iMemMgrFree(void* mem)
 
 void* iMemMgrCalloc(unsigned long numObj, unsigned long sizeObj, U32)
 {
-    return memoryManager.Allocate(numObj * sizeObj, 1, __FILE__, __FUNCTION__, DEBUG ? 937 : 941);
+    return memoryManager.Allocate(numObj * sizeObj, 1, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 941 : 937);
 }
 
 bool iMemMgrCheckCollisionWithMallocHeap(void* mem, U32 size)
@@ -752,7 +752,7 @@ void iMemPopTemp(void* pointer)
                     tempCurrent--;
             }
         }
-    xASSERT_L(DEBUG ? 1025 : 1029, found);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 1029 : 1025, found);
 }
 
 #if DEBUG || RELEASE

@@ -70,7 +70,7 @@ bool zCompLogicSwarmOwl::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to
     switch (to_event) {
     case eEventSetAttractor:
         if (to_param_widget == NULL || !xBaseIsEntity(to_param_widget)) {
-            xFAIL_MSG_L(DEBUG ? 114 : 106, "Set attractor event sent with a wrong to_param_widget parameter");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 106 : 114, "Set attractor event sent with a wrong to_param_widget parameter");
         }
         gSwarmOwlSteeringParams.seekCheckObjectUsage = to_param[0] > 0.0f;
 
@@ -84,7 +84,7 @@ bool zCompLogicSwarmOwl::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to
         return true;
     case eEventSetRepeller:
         if (to_param_widget == NULL || !xBaseIsEntity(to_param_widget)) {
-            xFAIL_MSG_L(DEBUG ? 133 : 125, "Set repeller event sent with a wrong to_param_widget parameter");
+            xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 125 : 133, "Set repeller event sent with a wrong to_param_widget parameter");
         }
         gSwarmOwlSteeringParams.fleeCheckObjectUsage = to_param[0] > 0.0f;
 

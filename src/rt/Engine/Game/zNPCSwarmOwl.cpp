@@ -27,7 +27,7 @@ bool zNPCSwarmOwl::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCSwarmOwl::Deactivate()
 {
     DetachAllComponents();
@@ -50,7 +50,7 @@ void zNPCSwarmOwl::Update(xScene* xscn, F32 dt)
 void zNPCSwarmOwl::UpdateNPCBaseData()
 {
     zCompSteeringFlockingBrain* flockingBrain = (zCompSteeringFlockingBrain*)npcSteeringComp;
-    xASSERT_FMT_L(DEBUG ? 72 : 66, flockingBrain, "This Swarmer has no steering component attached. Its position and orientation cannot be determined. Please either add steering component or fix the UpdateNPCBase function");
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 66 : 72, flockingBrain, "This Swarmer has no steering component attached. Its position and orientation cannot be determined. Please either add steering component or fix the UpdateNPCBase function");
 
     xVec3Copy(&lastPos, flockingBrain->GetFlockingCenter());
 }

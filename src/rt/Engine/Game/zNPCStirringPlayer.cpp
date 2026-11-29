@@ -18,7 +18,7 @@ bool zNPCStirringPlayer::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCStirringPlayer::Deactivate()
 {
     DetachAllComponents();

@@ -448,7 +448,8 @@ cflags_rat_base = [
     "-DRELEASE=0",
     "-DMASTERDEBUG=0",
     "-DMASTER=0",
-    "-DGRC=0",
+    "-DRT_FIRST_PLAYABLE=0",
+    "-DRT_GRC=0",
     "-prefix prefix.mch",
 ]
 cflags_rat_d = [
@@ -465,7 +466,8 @@ cflags_rat_d = [
 cflags_rat_r = [
     *cflags_rat_base,
     "-DRELEASE=1",
-    "-DGRC=1",
+    "-DRT_FIRST_PLAYABLE=1",
+    "-DRT_GRC=1",
     r'-DBUILDNUM="\"135\""',
     r'-D__DATE__="\"Jan 18 2006\""',
     r'-D__TIME__="\"15:52:40\""',

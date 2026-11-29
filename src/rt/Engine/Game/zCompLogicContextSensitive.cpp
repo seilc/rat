@@ -264,7 +264,7 @@ void zConSenPatrol::Update(zNPCBase* owner, F32 dt)
             xMovePointGetNext(curPatrolPoint, NULL, &nextPatrolPoint, NULL);
 
             if (!nextPatrolPoint) {
-                xASSERT_DESIGN_L(DEBUG ? 334 : 318, nextPatrolPoint, "Thief NPC %s has arrived its last move point. He will just wander around it.", xSceneID2Name(xglobals->sceneCur, owner->id));
+                xASSERT_DESIGN_L(RT_FIRST_PLAYABLE ? 318 : 334, nextPatrolPoint, "Thief NPC %s has arrived its last move point. He will just wander around it.", xSceneID2Name(xglobals->sceneCur, owner->id));
                 return;
             }
 
@@ -280,7 +280,7 @@ void zConSenPatrol::Enter(zNPCBase* owner)
     zNPCContextSensitive* npcConSen = (zNPCContextSensitive*)owner;
     zNPCAssetContextSensitive* npcassConSen = (zNPCAssetContextSensitive*)npcConSen->GetNPCAsset();
     if (npcassConSen->firstMovePoint == 0) {
-        xFAIL_FMT_L(DEBUG ? 352 : 336, "SpringBoard NPC %s has no movepoints attached to it. He will just wander.", xSceneID2Name(xglobals->sceneCur, npcConSen->id));
+        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 336 : 352, "SpringBoard NPC %s has no movepoints attached to it. He will just wander.", xSceneID2Name(xglobals->sceneCur, npcConSen->id));
         curPatrolPoint = NULL;
     } else {
         curPatrolPoint = (xMovePoint*)zSceneFindObject(npcassConSen->firstMovePoint);

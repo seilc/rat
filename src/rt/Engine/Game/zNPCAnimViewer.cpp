@@ -23,7 +23,7 @@ bool zNPCAnimViewer::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCAnimViewer::Deactivate()
 {
     DetachAllComponents();

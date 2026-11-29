@@ -18,7 +18,7 @@ bool zNPCLeftArm::Activate()
     return true;
 }
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 void zNPCLeftArm::Deactivate()
 {
     DetachAllComponents();

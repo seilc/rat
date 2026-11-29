@@ -30,18 +30,18 @@ private:
 template <class T, class I, class O>
 inline I* zComponentPool<T, I, O>::AttachComponent(O* owner, zCompParameters* parameters)
 {
-    xASSERT_L(DEBUG ? 101 : 96, owner);
+    xASSERT_L(RT_FIRST_PLAYABLE ? 96 : 101, owner);
 
     zComponentPool* componentPool = GetComponentPool();
 
     if (componentPool->components == NULL) {
-        xFAIL_MSG_L(DEBUG ? 110 : 105, "This Component Pool is not Initialized. The pool has no data!");
+        xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 105 : 110, "This Component Pool is not Initialized. The pool has no data!");
         return NULL;
     }
 
     S32 nextFreeSpace = componentPool->FindNextUnused();
     if (nextFreeSpace == -1) {
-        xFAIL_MSG_L(DEBUG ? 117 : 112, "There is no component free. Not enough space in the pool. Please increase the pool size.");
+        xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 112 : 117, "There is no component free. Not enough space in the pool. Please increase the pool size.");
         return NULL;
     }
 

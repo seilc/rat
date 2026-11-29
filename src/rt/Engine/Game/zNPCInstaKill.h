@@ -2,11 +2,11 @@
 #define ZNPCINSTAKILL_H
 
 #include "zNPCBase.h"
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 #include "zCompStateMachine.h"
 #endif
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 struct xAnimTable;
 class zCompSteeringGenericParams;
 class zCompPerceptionParams;
@@ -17,7 +17,7 @@ class zNPCInstaKill : public zNPCBase
 {
 public:
     static void CompParametersInit();
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     static void CreateAnimTable(xAnimTable* table);
     static void InitCombatDamage();
 #endif
@@ -26,13 +26,13 @@ public:
 #endif
 
     virtual bool Activate();
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
     virtual void Deactivate();
 #endif
     virtual void Update(xScene* xscn, F32 dt);
     virtual void Render();
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
     static zICompNPCEntityParams sEntParams;
     static zCompPerceptionParams sPerceptionParams;
     static zCompSteeringGenericParams sSteeringPatrolParams;
@@ -41,7 +41,7 @@ public:
 #endif
 };
 
-#if !RELEASE
+#if !RT_FIRST_PLAYABLE
 class zCompLogicInstaKill : public zCompStateMachine
 {
 public:

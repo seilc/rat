@@ -29,7 +29,7 @@ S32 zConfig_getPlayerCount(U32 sceneID);
 PLAYER_ENUM zConfig_getPlayerEnum(U32 sceneID, S32 playerIdx);
 S32 zConfig_getPlayers(U32 sceneID, U32* players);
 
-#if RELEASE
+#if RT_FIRST_PLAYABLE
 void zConfigInitMemReserveMap();
 void zConfigSetSceneMemReserveMapEntry(U32 sceneID, S32 memRes);
 void zConfigDisableSceneMemReserveMapEntry(U32 sceneID);
