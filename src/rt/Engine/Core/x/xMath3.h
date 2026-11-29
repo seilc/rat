@@ -320,6 +320,11 @@ inline F32 xMat3x3LookAt(xMat3x3* m, const xVec3* from, const xVec3* to)
     return xMat3x3LookVec(m, &at);
 }
 
+inline void xMat3x3Scale(xMat3x3* m, const xVec3* s)
+{
+    xMat3x3ScaleC(m, s->x, s->y, s->z);
+}
+
 inline void xMat3x3MulScaleC(xMat3x3* o, const xMat3x3* m, F32 x, F32 y, F32 z)
 {
     xASSERT_L(2996, (o != 0) && (m != 0));

@@ -325,6 +325,7 @@ public:
 
     void GiveExperiencePoints(U32 points);
     U32 GetExperiencePoints() { return expPoints; }
+    inline U32 GetNukes(); // UNUSED
     F32 GetNoiseLevel();
 };
 

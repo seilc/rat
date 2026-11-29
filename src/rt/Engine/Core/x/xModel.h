@@ -149,6 +149,13 @@ inline bool xModelPoolStressTesting()
     xModelInstanceCheckAlloc_L(line, m, xSTAssetName(id));                                        \
     if (m) (m)->modelID = (id)
 
+#define xModelInstanceSetIDSafeDesign(m, id) xModelInstanceSetIDSafeDesign_L(__LINE__, m, id)
+#define xModelInstanceSetIDSafeDesign_L(line, m, id)                                              \
+    xASSERT_DESIGN_L(line, (m || xModelPoolStressTesting()),                                      \
+                     "xModelInstanceAlloc fn couldn't allocate pool space for Model %s !",        \
+                     xSTAssetName(id));                                                           \
+    if (m) (m)->modelID = (id)
+
 #if DEBUG || RELEASE
 S32 xModelPipeFlagsToString(U32 flags, char* buffer, char delimeter); // UNUSED
 S32 xModelPipeToString(const xModelPipe& pipe, char* buffer, char delimeter); // UNUSED

@@ -55,6 +55,7 @@
 #define HASH_fx_streak1                         0x9F681A2A // xStrHash("fx_streak1")
 #define HASH_fx_streak2                         0x9F681A2B // xStrHash("fx_streak2")
 #define HASH_fx_tank_sheet_a                    0x0C100ADD // xStrHash("fx_tank_sheet_a")
+#define HASH_Gallery                            0x3A73C72E // xStrHash("Gallery")
 #define HASH_gc_water_lightkit                  0x01092433 // xStrHash("gc_water_lightkit")
 #define HASH_gc_wbump                           0xBE266DB6 // xStrHash("gc_wbump")
 #define HASH_generator_switch_rs                0x2FB3EB28 // xStrHash("generator_switch_rs")
