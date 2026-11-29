@@ -13,19 +13,32 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+enum eContextSensitiveState
+{
+    eContextSensitiveState_Patrol,
+    eContextSensitiveState_Chase,
+    eContextSensitiveState_Attack1,
+    eContextSensitiveState_Taunt,
+    eContextSensitiveState_Vulnerable,
+    eContextSensitiveState_AttackDone,
+    eContextSensitiveState_PlayerGoesOnTop,
+    eContextSensitiveState_PlayerHit,
+    eContextSensitiveState_NPCMiss
+};
+
 static zCompSteeringBasicParams gConSenPatrolSteeringParams;
 static zCompSteeringBasicParams gConSenChaseSteeringParams;
 
 static zCompStateMachineTable gContextSensitiveStateMachineTable[] = {
-    { 0, zCompState_New<zConSenPatrol> },
-    { 1, zCompState_New<zConSenChase> },
-    { 2, zCompState_New<zConSenAttack1> },
-    { 3, zCompState_New<zAnimWTimerState> },
-    { 4, zCompState_New<zAnimWTimerState> },
-    { 5, zCompState_New<zAnimPlayState> },
-    { 6, zCompState_New<zAnimPlayState> },
-    { 7, zCompState_New<zAnimPlayState> },
-    { 8, zCompState_New<zAnimPlayState> },
+    { eContextSensitiveState_Patrol, zCompState_New<zConSenPatrol> },
+    { eContextSensitiveState_Chase, zCompState_New<zConSenChase> },
+    { eContextSensitiveState_Attack1, zCompState_New<zConSenAttack1> },
+    { eContextSensitiveState_Taunt, zCompState_New<zAnimWTimerState> },
+    { eContextSensitiveState_Vulnerable, zCompState_New<zAnimWTimerState> },
+    { eContextSensitiveState_AttackDone, zCompState_New<zAnimPlayState> },
+    { eContextSensitiveState_PlayerGoesOnTop, zCompState_New<zAnimPlayState> },
+    { eContextSensitiveState_PlayerHit, zCompState_New<zAnimPlayState> },
+    { eContextSensitiveState_NPCMiss, zCompState_New<zAnimPlayState> },
     { -1, NULL }
 };
 
@@ -59,37 +72,37 @@ void zCompLogicContextSensitive::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicContextSensitive::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, GoToChase);
-    AddSwitchTest(1, 0, BackToPatrol);
-    AddSwitchTest(1, 2, IsInAttackDistance);
+    AddSwitchTest(eContextSensitiveState_Patrol, eContextSensitiveState_Chase, GoToChase);
+    AddSwitchTest(eContextSensitiveState_Chase, eContextSensitiveState_Patrol, BackToPatrol);
+    AddSwitchTest(eContextSensitiveState_Chase, eContextSensitiveState_Attack1, IsInAttackDistance);
 
-    AddSwitchTest(2, 3, GroundAttackHit);
-    AddSwitchTest(2, 4, GroundAttackMissed);
+    AddSwitchTest(eContextSensitiveState_Attack1, eContextSensitiveState_Taunt, GroundAttackHit);
+    AddSwitchTest(eContextSensitiveState_Attack1, eContextSensitiveState_Vulnerable, GroundAttackMissed);
 
-    zAnimWTimerState* TauntState = (zAnimWTimerState*)GetState(3);
-    TauntState->Setup(1, "TEMP05_L_TAUNT", 2.0f);
+    zAnimWTimerState* TauntState = (zAnimWTimerState*)GetState(eContextSensitiveState_Taunt);
+    TauntState->Setup(eContextSensitiveState_Chase, "TEMP05_L_TAUNT", 2.0f);
 
-    zAnimWTimerState* VulnerableState = (zAnimWTimerState*)GetState(4);
-    VulnerableState->Setup(5, "TEMP05_L_ATTACKCYCLE", 2.0f);
-    AddSwitchTest(4, 6, ButtonPressed);
+    zAnimWTimerState* VulnerableState = (zAnimWTimerState*)GetState(eContextSensitiveState_Vulnerable);
+    VulnerableState->Setup(eContextSensitiveState_AttackDone, "TEMP05_L_ATTACKCYCLE", 2.0f);
+    AddSwitchTest(eContextSensitiveState_Vulnerable, eContextSensitiveState_PlayerGoesOnTop, ButtonPressed);
 
-    zAnimPlayState* AttackDoneState = (zAnimPlayState*)GetState(5);
-    AttackDoneState->Setup(1, "TEMP05_L_ATTACKDONE");
+    zAnimPlayState* AttackDoneState = (zAnimPlayState*)GetState(eContextSensitiveState_AttackDone);
+    AttackDoneState->Setup(eContextSensitiveState_Chase, "TEMP05_L_ATTACKDONE");
 
-    zAnimPlayState* PlayerGoesOnTop = (zAnimPlayState*)GetState(6);
-    PlayerGoesOnTop->Setup(7, "TEMP05_L_PLAYERON");
-    AddSwitchTest(6, 8, ButtonPressLast);
+    zAnimPlayState* PlayerGoesOnTop = (zAnimPlayState*)GetState(eContextSensitiveState_PlayerGoesOnTop);
+    PlayerGoesOnTop->Setup(eContextSensitiveState_PlayerHit, "TEMP05_L_PLAYERON");
+    AddSwitchTest(eContextSensitiveState_PlayerGoesOnTop, eContextSensitiveState_NPCMiss, ButtonPressLast);
 
-    zAnimPlayState* PlayerHit = (zAnimPlayState*)GetState(7);
-    PlayerHit->Setup(1, "TEMP05_L_PLAYERHIT");
+    zAnimPlayState* PlayerHit = (zAnimPlayState*)GetState(eContextSensitiveState_PlayerHit);
+    PlayerHit->Setup(eContextSensitiveState_Chase, "TEMP05_L_PLAYERHIT");
 
-    zAnimPlayState* NPCMiss = (zAnimPlayState*)GetState(8);
-    NPCMiss->Setup(1, "TEMP05_L_PLAYERDAM");
+    zAnimPlayState* NPCMiss = (zAnimPlayState*)GetState(eContextSensitiveState_NPCMiss);
+    NPCMiss->Setup(eContextSensitiveState_Chase, "TEMP05_L_PLAYERDAM");
 }
 
 S32 zCompLogicContextSensitive::GetInitialStateEnum()
 {
-    return 0;
+    return eContextSensitiveState_Patrol;
 }
 
 zCompStateMachineTable* zCompLogicContextSensitive::GetStateTable()

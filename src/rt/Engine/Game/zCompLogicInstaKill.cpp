@@ -14,22 +14,29 @@
 #include "zPlayerContainer.h"
 #include "zScene.h"
 
+enum eInstaKillState
+{
+    eInstaKillState_PatrolXZ,
+    eInstaKillState_Alert,
+    eInstaKillState_Chase
+};
+
 static zCompStateMachineTable gInstaKillStateMachineTable[] = {
-    { 0, zCompState_New<zInstaKillPatrolXZ> },
-    { 1, zCompState_New<zInstaKillAlertState> },
-    { 2, zCompState_New<zInstaKillChase> },
+    { eInstaKillState_PatrolXZ, zCompState_New<zInstaKillPatrolXZ> },
+    { eInstaKillState_Alert, zCompState_New<zInstaKillAlertState> },
+    { eInstaKillState_Chase, zCompState_New<zInstaKillChase> },
     { -1, NULL }
 };
 
 void zCompLogicInstaKill::SetupStateTranstitionTests()
 {
-    zAnimWTimerState* AlertState = (zAnimWTimerState*)GetState(1);
-    AlertState->Setup(2, "TEMP05_L_TAUNT", 2.0f);
+    zAnimWTimerState* AlertState = (zAnimWTimerState*)GetState(eInstaKillState_Alert);
+    AlertState->Setup(eInstaKillState_Chase, "TEMP05_L_TAUNT", 2.0f);
 }
 
 S32 zCompLogicInstaKill::GetInitialStateEnum()
 {
-    return 0;
+    return eInstaKillState_PatrolXZ;
 }
 
 zCompStateMachineTable* zCompLogicInstaKill::GetStateTable()
@@ -142,7 +149,7 @@ void zInstaKillPatrolXZ::CheckTranstitions(zNPCBase* owner)
 {
     zICompPerception* npcPerc = owner->GetPerceptionComponent();
     if (npcPerc->IsPerceived()) {
-        SwitchState(1);
+        SwitchState(eInstaKillState_Alert);
     }
 }
 

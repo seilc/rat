@@ -173,8 +173,13 @@ public:
     virtual void DebugRender(zNPCBase*);
 };
 
+enum eInstaKillState
+{
+    eInstaKillState_Patrol
+};
+
 static zCompStateMachineTable gInstaKillStateMachineTable[] = {
-    { 0, zCompState_New<zInstaKillPatrol> },
+    { eInstaKillState_Patrol, zCompState_New<zInstaKillPatrol> },
     { -1, NULL }
 };
 
@@ -184,7 +189,7 @@ void zCompLogicInstaKill::SetupStateTranstitionTests()
 
 S32 zCompLogicInstaKill::GetInitialStateEnum()
 {
-    return 0;
+    return eInstaKillState_Patrol;
 }
 
 zCompStateMachineTable* zCompLogicInstaKill::GetStateTable()

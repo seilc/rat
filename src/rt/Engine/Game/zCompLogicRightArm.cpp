@@ -48,10 +48,17 @@ namespace
     };
 } // namespace
 
+enum eRightArmState
+{
+    eRightArmState_Idle,
+    eRightArmState_LR,
+    eRightArmState_UR
+};
+
 static zCompStateMachineTable gRightArmStateMachineTable[] = {
-    { 0, zCompState_New<zRightArmIdle> },
-    { 1, zCompState_New<zRightArmLR> },
-    { 2, zCompState_New<zRightArmUR> },
+    { eRightArmState_Idle, zCompState_New<zRightArmIdle> },
+    { eRightArmState_LR, zCompState_New<zRightArmLR> },
+    { eRightArmState_UR, zCompState_New<zRightArmUR> },
     { -1, NULL }
 };
 
@@ -271,17 +278,17 @@ void zCompLogicRightArm::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicRightArm::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, LRTriggered);
-    AddSwitchTest(0, 2, URTriggered);
-    AddSwitchTest(1, 2, URTriggered);
-    AddSwitchTest(2, 1, LRTriggered);
-    AddSwitchTest(1, 0, IsAnimationStopped, 0.1f);
-    AddSwitchTest(2, 0, IsAnimationStopped, 0.1f);
+    AddSwitchTest(eRightArmState_Idle, eRightArmState_LR, LRTriggered);
+    AddSwitchTest(eRightArmState_Idle, eRightArmState_UR, URTriggered);
+    AddSwitchTest(eRightArmState_LR, eRightArmState_UR, URTriggered);
+    AddSwitchTest(eRightArmState_UR, eRightArmState_LR, LRTriggered);
+    AddSwitchTest(eRightArmState_LR, eRightArmState_Idle, IsAnimationStopped, 0.1f);
+    AddSwitchTest(eRightArmState_UR, eRightArmState_Idle, IsAnimationStopped, 0.1f);
 }
 
 S32 zCompLogicRightArm::GetInitialStateEnum()
 {
-    return 0;
+    return eRightArmState_Idle;
 }
 
 zCompStateMachineTable* zCompLogicRightArm::GetStateTable()

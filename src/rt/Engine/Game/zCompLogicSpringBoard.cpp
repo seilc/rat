@@ -11,14 +11,23 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+enum eSpringBoardState
+{
+    eSpringBoardState_Patrol,
+    eSpringBoardState_TurnAround,
+    eSpringBoardState_Idle,
+    eSpringBoardState_GoToPatrol,
+    eSpringBoardState_Launch
+};
+
 static zCompSteeringBasicParams gSpringBoardPatrolSteeringParams;
 
 static zCompStateMachineTable gSpringboardStateMachineTable[] = {
-    { 0, zCompState_New<zSpringBoardPatrol> },
-    { 1, zCompState_New<zSpringBoardTurnAround> },
-    { 2, zCompState_New<zSpringBoardIdle> },
-    { 3, zCompState_New<zSpringBoardGoToPatrol> },
-    { 4, zCompState_New<zSpringBoardLaunch> },
+    { eSpringBoardState_Patrol, zCompState_New<zSpringBoardPatrol> },
+    { eSpringBoardState_TurnAround, zCompState_New<zSpringBoardTurnAround> },
+    { eSpringBoardState_Idle, zCompState_New<zSpringBoardIdle> },
+    { eSpringBoardState_GoToPatrol, zCompState_New<zSpringBoardGoToPatrol> },
+    { eSpringBoardState_Launch, zCompState_New<zSpringBoardLaunch> },
     { -1, NULL }
 };
 
@@ -50,17 +59,17 @@ void zCompLogicSpringBoard::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicSpringBoard::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, IsPlayerInRange);
-    AddSwitchTest(1, 2, IsAnimationStopped);
-    AddSwitchTest(2, 3, IsPlayerOutRange);
-    AddSwitchTest(3, 0, IsAnimationStopped);
+    AddSwitchTest(eSpringBoardState_Patrol, eSpringBoardState_TurnAround, IsPlayerInRange);
+    AddSwitchTest(eSpringBoardState_TurnAround, eSpringBoardState_Idle, IsAnimationStopped);
+    AddSwitchTest(eSpringBoardState_Idle, eSpringBoardState_GoToPatrol, IsPlayerOutRange);
+    AddSwitchTest(eSpringBoardState_GoToPatrol, eSpringBoardState_Patrol, IsAnimationStopped);
 
-    AddPopTest(4, IsAnimationStopped, 0.0f);
+    AddPopTest(eSpringBoardState_Launch, IsAnimationStopped, 0.0f);
 }
 
 S32 zCompLogicSpringBoard::GetInitialStateEnum()
 {
-    return 0;
+    return eSpringBoardState_Patrol;
 }
 
 zCompStateMachineTable* zCompLogicSpringBoard::GetStateTable()
@@ -79,7 +88,7 @@ bool zCompLogicSpringBoard::InteractionCheck(const SphereCollisionResults& resul
         return false;
     }
 
-    if (GetCurrentStateEnum() == 2 || GetCurrentStateEnum() == 4) {
+    if (GetCurrentStateEnum() == eSpringBoardState_Idle || GetCurrentStateEnum() == eSpringBoardState_Launch) {
         zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
 
         xASSERT_FMT_L(DEBUG ? 137 : 129, compNPCEntity->bound.type == k_XBOUNDTYPE_OBB, "SpringBoard type NPC needs to have a OBB bounding box?");
@@ -138,7 +147,7 @@ void zCompLogicSpringBoard::GetLaunchVelocity(xVec3& vel)
 
 void zCompLogicSpringBoard::Launch()
 {
-    PushStateOnLast(4);
+    PushStateOnLast(eSpringBoardState_Launch);
 }
 
 void zCompLogicSpringBoard::StopNPC(F32 StopForceMag, F32 dt)

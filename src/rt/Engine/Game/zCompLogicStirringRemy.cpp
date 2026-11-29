@@ -28,10 +28,17 @@ static zMovePoint* mp[100];
 static S32 mp_count;
 static U32 replyToID;
 
+enum eStirringRemyState
+{
+    eStirringRemyState_Idle,
+    eStirringRemyState_Run,
+    eStirringRemyState_Push
+};
+
 static zCompStateMachineTable gStirringRemyStateMachineTable[] = {
-    { 0, zCompState_New<zStirringRemyIdle> },
-    { 1, zCompState_New<zStirringRemyRun> },
-    { 2, zCompState_New<zStirringRemyPush> },
+    { eStirringRemyState_Idle, zCompState_New<zStirringRemyIdle> },
+    { eStirringRemyState_Run, zCompState_New<zStirringRemyRun> },
+    { eStirringRemyState_Push, zCompState_New<zStirringRemyPush> },
     { -1, NULL }
 };
 
@@ -227,16 +234,16 @@ void zCompLogicStirringRemy::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicStirringRemy::SetupStateTranstitionTests()
 {
-    AddPushTest(0, 1, GotRunEvent, 0.0f);
-    AddPushTest(0, 2, GotPushEvent, 0.0f);
+    AddPushTest(eStirringRemyState_Idle, eStirringRemyState_Run, GotRunEvent, 0.0f);
+    AddPushTest(eStirringRemyState_Idle, eStirringRemyState_Push, GotPushEvent, 0.0f);
 
-    AddPopTest(1, AreWeThereYet, 0.1f);
-    AddPopTest(2, IsAnimationStopped, 0.5f);
+    AddPopTest(eStirringRemyState_Run, AreWeThereYet, 0.1f);
+    AddPopTest(eStirringRemyState_Push, IsAnimationStopped, 0.5f);
 }
 
 S32 zCompLogicStirringRemy::GetInitialStateEnum()
 {
-    return 0;
+    return eStirringRemyState_Idle;
 }
 
 zCompStateMachineTable* zCompLogicStirringRemy::GetStateTable()

@@ -17,10 +17,15 @@
 
 #include <float.h>
 
+enum eSwarmBugState
+{
+    eSwarmBugState_Wander
+};
+
 static zCompSteeringFlockingParams gSwarmBugSteeringParams;
 static zCompSoundParams gSwarmBugSoundParams;
 static zCompStateMachineTable gSwarmBugStateMachineTable[] = {
-    { 0, zCompState_New<zSwarmBugWander> },
+    { eSwarmBugState_Wander, zCompState_New<zSwarmBugWander> },
     { -1, NULL }
 };
 
@@ -37,7 +42,7 @@ void zCompLogicSwarmBug::SetupStateTranstitionTests()
 
 S32 zCompLogicSwarmBug::GetInitialStateEnum()
 {
-    return 0;
+    return eSwarmBugState_Wander;
 }
 
 zCompStateMachineTable* zCompLogicSwarmBug::GetStateTable()

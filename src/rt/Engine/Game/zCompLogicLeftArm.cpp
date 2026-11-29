@@ -49,11 +49,19 @@ namespace
     };
 } // namespace
 
+enum eLeftArmState
+{
+    eLeftArmState_Idle,
+    eLeftArmState_Stir,
+    eLeftArmState_LL,
+    eLeftArmState_UL
+};
+
 static zCompStateMachineTable gLeftArmStateMachineTable[] = {
-    { 0, zCompState_New<zLeftArmIdle> },
-    { 1, zCompState_New<zLeftArmStir> },
-    { 2, zCompState_New<zLeftArmLL> },
-    { 3, zCompState_New<zLeftArmUL> },
+    { eLeftArmState_Idle, zCompState_New<zLeftArmIdle> },
+    { eLeftArmState_Stir, zCompState_New<zLeftArmStir> },
+    { eLeftArmState_LL, zCompState_New<zLeftArmLL> },
+    { eLeftArmState_UL, zCompState_New<zLeftArmUL> },
     { -1, NULL }
 };
 
@@ -310,24 +318,24 @@ void zCompLogicLeftArm::CreateAnimTable(xAnimTable* table)
 
 void zCompLogicLeftArm::SetupStateTranstitionTests()
 {
-    AddSwitchTest(0, 1, IsPlayerStirring);
-    AddSwitchTest(0, 2, LLTriggered);
-    AddSwitchTest(0, 3, ULTriggered);
+    AddSwitchTest(eLeftArmState_Idle, eLeftArmState_Stir, IsPlayerStirring);
+    AddSwitchTest(eLeftArmState_Idle, eLeftArmState_LL, LLTriggered);
+    AddSwitchTest(eLeftArmState_Idle, eLeftArmState_UL, ULTriggered);
 
-    AddSwitchTest(1, 0, IsPlayerDoneStirring);
-    AddSwitchTest(1, 2, LLTriggered);
-    AddSwitchTest(1, 3, ULTriggered);
+    AddSwitchTest(eLeftArmState_Stir, eLeftArmState_Idle, IsPlayerDoneStirring);
+    AddSwitchTest(eLeftArmState_Stir, eLeftArmState_LL, LLTriggered);
+    AddSwitchTest(eLeftArmState_Stir, eLeftArmState_UL, ULTriggered);
 
-    AddSwitchTest(2, 0, IsAnimationStopped);
-    AddSwitchTest(2, 3, ULTriggered);
+    AddSwitchTest(eLeftArmState_LL, eLeftArmState_Idle, IsAnimationStopped);
+    AddSwitchTest(eLeftArmState_LL, eLeftArmState_UL, ULTriggered);
 
-    AddSwitchTest(3, 0, IsAnimationStopped);
-    AddSwitchTest(3, 2, LLTriggered);
+    AddSwitchTest(eLeftArmState_UL, eLeftArmState_Idle, IsAnimationStopped);
+    AddSwitchTest(eLeftArmState_UL, eLeftArmState_LL, LLTriggered);
 }
 
 S32 zCompLogicLeftArm::GetInitialStateEnum()
 {
-    return 0;
+    return eLeftArmState_Idle;
 }
 
 zCompStateMachineTable* zCompLogicLeftArm::GetStateTable()

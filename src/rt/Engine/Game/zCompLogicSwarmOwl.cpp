@@ -13,12 +13,19 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+enum eSwarmOwlState
+{
+    eSwarmOwlState_Wander,
+    eSwarmOwlState_Block,
+    eSwarmOwlState_Attracted
+};
+
 static zCompSteeringFlockingParams gSwarmOwlSteeringParams;
 static zCompSoundParams gSwarmOwlSoundParams;
 static zCompStateMachineTable gSwarmOwlStateMachineTable[] = {
-    { 0, zCompState_New<zSwarmOwlWander> },
-    { 1, zCompState_New<zSwarmOwlBlock> },
-    { 2, zCompState_New<zSwarmOwlAttracted> },
+    { eSwarmOwlState_Wander, zCompState_New<zSwarmOwlWander> },
+    { eSwarmOwlState_Block, zCompState_New<zSwarmOwlBlock> },
+    { eSwarmOwlState_Attracted, zCompState_New<zSwarmOwlAttracted> },
     { -1, NULL }
 };
 
@@ -44,7 +51,7 @@ void zCompLogicSwarmOwl::SetupStateTranstitionTests()
 
 S32 zCompLogicSwarmOwl::GetInitialStateEnum()
 {
-    return 0;
+    return eSwarmOwlState_Wander;
 }
 
 zCompStateMachineTable* zCompLogicSwarmOwl::GetStateTable()
@@ -71,8 +78,8 @@ bool zCompLogicSwarmOwl::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to
             neighbourNPCs[i].GetSteeringComponent()->SetAttractor((xEnt*)to_param_widget);
         }
 
-        if (GetCurrentStateEnum() != 2) {
-            SwitchLastState(2);
+        if (GetCurrentStateEnum() != eSwarmOwlState_Attracted) {
+            SwitchLastState(eSwarmOwlState_Attracted);
         }
         return true;
     case eEventSetRepeller:
@@ -189,7 +196,7 @@ void zSwarmOwlWander::Update(zNPCBase* owner, F32)
     const xVec3* swarmPos = flockingBrain->GetFlockingCenter();
 
     if (swarmPos->Distance2(*playerPos) < xsqr(10.0f)) {
-        SwitchState(1);
+        SwitchState(eSwarmOwlState_Block);
     }
 }
 
@@ -226,7 +233,7 @@ void zSwarmOwlBlock::Update(zNPCBase* owner, F32)
     const xVec3* swarmPos = flockingBrain->GetFlockingCenter();
 
     if (swarmPos->Distance2(*playerPos) > xsqr(15.0f)) {
-        SwitchState(0);
+        SwitchState(eSwarmOwlState_Wander);
     }
 }
 
