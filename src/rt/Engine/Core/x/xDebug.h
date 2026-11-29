@@ -159,6 +159,15 @@ do {                                                                            
 
 #define xASSERT_GT(a, b) _xASSERT_GT(__LINE__, a, b, #a ">" #b)
 #define xASSERT_GT_L(line, a, b) _xASSERT_GT(line, a, b, #a ">" #b)
+
+#define _xASSERT_GE(line, a, b, msg)                                                              \
+do {                                                                                              \
+    size_t il = (a), ir = (b);                                                                    \
+    _xASSERT(line, il >= ir, _xSTR(il >= ir), "%s", msg);                                         \
+} while (0)
+
+#define xASSERT_GE(a, b) _xASSERT_GE(__LINE__, a, b, #a ">=" #b)
+#define xASSERT_GE_L(line, a, b) _xASSERT_GE(line, a, b, #a ">=" #b)
 #else
 #define _xFAIL(line, condstr, ...)
 #define xASSERT(cond)
@@ -183,6 +192,8 @@ do {                                                                            
 #define xASSERT_LT_L(line, a, b)
 #define xASSERT_GT(a, b)
 #define xASSERT_GT_L(line, a, b)
+#define xASSERT_GE(a, b)
+#define xASSERT_GE_L(line, a, b)
 #endif
 
 #define xFAIL_L(line) xFAIL_MSG_L(line, "*always*")

@@ -2,7 +2,11 @@
 #define XCAMASSET_H
 
 #include "xBaseAsset.h"
+#include "xDebug.h"
+#include "xDynAsset.h"
 #include "xVec3.h"
+
+struct xLinkAsset;
 
 typedef enum _tagTransType
 {
@@ -81,6 +85,25 @@ struct xCamAsset : xBaseAsset
     U32 markerid[2];
     U8 cam_type;
     U8 pad[3];
+};
+
+struct xCamBinaryAsset : xDynAsset
+{
+    enum { VERSION = 0 };
+
+    U16 mVersion;
+    U16 mFlags;
+    U32 mTargetID;
+    F32 mTargetMarginAngle;
+    F32 mTargetRadiusScale;
+    F32 mDistanceScale;
+    F32 mPhiOffset;
+    F32 mYawOffset;
+    F32 mNearWallScale;
+    F32 mFarWallScale;
+
+    void Validate() const { xASSERT_FMT_L(127, mVersion == VERSION, "Binary POI Camera Asset version is %d, wanting %d. Repack.", mVersion, VERSION); }
+    const xLinkAsset* Links() const { return linkCount ? (const xLinkAsset*)(this + 1) : NULL; }
 };
 
 #endif

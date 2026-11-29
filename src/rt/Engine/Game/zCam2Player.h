@@ -26,6 +26,7 @@ public:
     virtual zCam2Player* get_zCam2Player() const { return (zCam2Player*)this; }
 
     void set_secondary_target(const xVec3& targetPos, F32 radius, F32 marginAngle);
+    void set_secondary_target(const xEnt& ent, F32 radius, F32 marginAngle);
     void start_position_aim();
     void get_rest_default(rest_config& cfg) const;
 
