@@ -9,6 +9,8 @@ class InputChecker;
 class zMiniGameGrapeStomperPlayer : public zMiniGamePlayer
 {
 public:
+    S32 GetScore() { return score; }
+
     virtual void Init(xEntAsset* asset);
     virtual void BeginUpdate(F32 dt);
     virtual void Update(F32 dt);
