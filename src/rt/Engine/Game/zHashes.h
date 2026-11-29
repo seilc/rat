@@ -165,6 +165,8 @@
 #define HASH_snowflakes                         0x97FB0169 // xStrHash("snowflakes")
 #define HASH_sound_info                         0x7AB6743A // xStrHash("sound_info")
 #define HASH_SoundMode                          0x4EA72AAA // xStrHash("SoundMode")
+#define HASH_spark_single2                      0xE2F60F70 // xStrHash("spark_single2")
+#define HASH_spark_single2_tail                 0x5FB8092B // xStrHash("spark_single2_tail")
 #define HASH_START                              0xBC44C2B2 // xStrHash("START")
 #define HASH_Static                             0x573021CA // xStrHash("Static")
 #define HASH_StatsManager                       0x8A36AD7E // xStrHash("StatsManager")
