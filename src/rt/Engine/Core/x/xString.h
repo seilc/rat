@@ -43,13 +43,19 @@ U32 atox(const substr& s, size_t& read_size);
 const char* find_char(const substr& s, const substr& cs);
 char* ifind_string(const substr& s, const substr& key); // UNUSED
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 inline U32 xStrHashVerify(const char* str, U32 hash)
 {
     U32 correct_hash = xStrHash(str);
     xASSERT_MSG_L(78, correct_hash == hash, "XSTRHASH macro has incorrect hard-coded hash value, please fix this code.");
     return correct_hash;
 }
+
+#define XSTRHASH(var, str, hash)                                                                  \
+    static U32 value = xStrHashVerify((str), (hash));                                             \
+    U32 var = value
+#else
+#define XSTRHASH(var, str, hash) U32 var = (hash)
 #endif
 
 inline U32 atox(const substr& s) { size_t read_size; return atox(s, read_size); }
