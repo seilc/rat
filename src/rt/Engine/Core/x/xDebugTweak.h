@@ -250,6 +250,7 @@ inline void _t_auto_tweak(const char* prefix, const char* name, xVec3* v, S32 vm
 #define xAUTOTWEAK_MESSAGE(prefix, name, message, cb, context, flags, process) _auto_tweak(prefix, name, message, cb, context, flags, process)
 #define xAUTOTWEAK_MEMBER(prefix, o, m, vmin, vmax, cb, context, flags, process) xAUTOTWEAK(prefix, _xSTR(o m), &o m, vmin, vmax, cb, context, flags, process)
 #define xAUTOTWEAK_SELECT_MEMBER(prefix, o, m, labels, values, labels_size, cb, context, flags, process) xAUTOTWEAK_SELECT(prefix, _xSTR(o m), &o m, labels, values, labels_size, cb, context, flags, process)
+#define xAUTOTWEAK_VAR(prefix, v, vmin, vmax, cb, context, flags, process) xAUTOTWEAK(prefix, #v, &v, vmin, vmax, cb, context, flags, process)
 
 #define xTEMPTWEAKS_BEGIN(prefix_name)                                                            \
     static bool _temp_tweaks_registered = false;                                                  \
@@ -286,6 +287,7 @@ inline void xDebugSelectTweak(const char*) {}
 #define xAUTOTWEAK_MESSAGE(prefix, name, message, cb, context, flags, process)
 #define xAUTOTWEAK_MEMBER(prefix, o, m, vmin, vmax, cb, context, flags, process)
 #define xAUTOTWEAK_SELECT_MEMBER(prefix, o, m, labels, values, labels_size, cb, context, flags, process)
+#define xAUTOTWEAK_VAR(prefix, v, vmin, vmax, cb, context, flags, process)
 #endif
 
 #endif
