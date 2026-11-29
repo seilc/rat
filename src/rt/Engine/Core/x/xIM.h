@@ -53,4 +53,26 @@ inline void xIMRenderIndexedLegacy(const RwIm3DVertex* verts, U32 count, const R
     }
 }
 
+class xIMVertexIterator
+{
+public:
+    xVec3* pos;
+    xVec2* uv;
+    xColor* color;
+
+    xIMVertexIterator(xIMLockContext& lock)
+    {
+        pos = lock.pos;
+        uv = lock.uv;
+        color = lock.color;
+    }
+
+    void Next()
+    {
+        pos++;
+        uv++;
+        color++;
+    }
+};
+
 #endif

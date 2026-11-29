@@ -3,6 +3,7 @@
 
 #include "xColor.h"
 
+#if DEBUG || RELEASE
 void xDebugGraphSceneEnter();
 void xDebugGraphSceneExit();
 void xDebugGraphUpdate(F32 dt);
@@ -21,5 +22,8 @@ void xDebugGraphAdd(const char* name, F32 value);
 void xDebugGraphAdd(const char* name, S32 value);
 void xDebugGraphBind(const char* name, const F32* value, F32 update_delay);
 void xDebugGraphBind(const char* name, const S32* value, F32 update_delay); // UNUSED
+#else
+inline void xDebugGraphAdd(const char* name, F32 value) {}
+#endif
 
 #endif

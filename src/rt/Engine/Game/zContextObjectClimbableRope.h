@@ -9,6 +9,16 @@ struct RwRaster;
 
 class zCollidable : public xEnt
 {
+public:
+    zCollidable();
+
+    void SetupCollision(const xBox& box);
+    void RemoveCollision(); // UNUSED
+    void UpdateCollision(const xMat4x3& mat);
+    void UpdateCollision(const xVec3& pos);
+    void ClearFlags() { chkby = k_XENT_COLLTYPE_NONE; penby = k_XENT_COLLTYPE_NONE; }
+    void RestoreFlags() { chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC; penby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC; }
+
 protected:
     xMat4x3 collisionMat;
 };
@@ -23,22 +33,34 @@ public:
         F32 yaw;
         U32 textureID;
         F32 textureLength;
+
+        enum { VERSION = 1 };
     };
 
 #if DEBUG || RELEASE
     static void AddStaticTweaks();
 #endif
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void RenderAll();
+
+    zContextObjectClimbableRope(Asset* theAsset);
 
     bool Ascend(F32 dt);
     bool Descend(F32 dt);
     void SwingInput(F32 stickMagnitude);
     void UpdateClimberFrame();
     void Update(F32 dt);
+    void Render() const;
     void Setup();
-    bool CanMount(zCommonPlayer* player, MountData&, F32& priority) const;
+    const xVec3& GetPos() const;
+    bool CanMount(zCommonPlayer* player, MountData& mountData, F32& priority) const;
+    bool Mount(zCommonPlayer* player, MountData& mountData, F32 dt);
+    void Dismount() { climberEnt = NULL; }
+    zContextObjectType GetType() const { return ezContextObjectType_ClimbableRope; }
     void Reset();
     void ClearCollisionFlags();
     void RestoreCollisionFlags();
+    F32 GetLength() const { return asset->length; }
 
 protected:
     zCollidable collidables[2];
