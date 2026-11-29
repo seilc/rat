@@ -9,7 +9,7 @@ struct xEnt;
 class zICompSteering : public zIComponent<zNPCBase>
 {
 public:
-    virtual void ApplySteering(zICompNPCEntity* npcEnt, F32 dt);
+    virtual void ApplySteering(zICompNPCEntity* npcEnt, F32 dt) = 0;
     virtual void SetAttractor(xEnt* ent) { xFAIL_MSG_L(38, "This function is not defined for this component"); }
     virtual void SetRepeller(xEnt* ent) { xFAIL_MSG_L(39, "This function is not defined for this component"); }
     virtual void SetArriver(xEnt* ent) { xFAIL_MSG_L(40, "This function is not defined for this component"); }

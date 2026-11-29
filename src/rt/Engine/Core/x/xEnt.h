@@ -61,6 +61,7 @@ typedef U32(*xEntCollisDepenQueryCallback)(xEnt*, xEnt*, xScene*, F32, xCollis*)
 #define k_XENT_IS_STACKED ((U8)(1 << 1))
 #define k_XENT_IS_VISIBILITY_CULLED ((U8)(1 << 2))
 #define k_XENT_NO_SHADOW ((U8)(1 << 5))
+#define k_XENT_IS_OBSTACLE ((U8)(1 << 6))
 #define k_XENT_IS_HIDDEN ((U8)(1 << 7))
 
 // xEnt::pflags
@@ -89,6 +90,7 @@ typedef U32(*xEntCollisDepenQueryCallback)(xEnt*, xEnt*, xScene*, F32, xCollis*)
 #define k_XENT_COLLLEV_MODEL 5
 
 // xEnt::moreFlags
+#define k_MORE_FLAGS_MAGNETIC ((U16)1<<9)
 #define k_MORE_FLAGS_ANIM_COLL ((U8)1<<5)
 #define k_MORE_FLAGS_HITTABLE ((U8)1<<4)
 #define k_MORE_FLAGS_THROWABLE ((U8)1<<3)
@@ -369,6 +371,11 @@ void on_select_debug_me(const tweak_info& info);
 void on_change_active_model(const tweak_info& info);
 void on_change_show_vertex(const tweak_info& info);
 #endif
+
+inline S32 xEntIsMagnetic(xEnt* ent)
+{
+    return ent->moreFlags & k_MORE_FLAGS_MAGNETIC;
+}
 
 inline bool xEntMoves(const xEnt& ent)
 {

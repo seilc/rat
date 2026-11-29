@@ -115,12 +115,16 @@ public:
     zCompSteeringBasic();
 
     virtual void Attached();
+    virtual void AllAttached() {}
     virtual void Detached();
 #if RT_FIRST_PLAYABLE
     virtual void Reset();
 #endif
     virtual void Update(xScene* xscn, F32 dt);
     virtual bool SystemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
+#if DEBUG || RELEASE
+    static void AddStaticTweaks();
+#endif
     virtual void ApplySteering(zICompNPCEntity* npcEnt, F32 dt);
 
     virtual void SetAttractor(xEnt* ent) { Attractor = ent; AttractorV = NULL; }
@@ -137,6 +141,7 @@ private:
     virtual void CalculateForce(xVec3& force, zSteeringBasicDynamics& steeringDynamics, F32 dt);
     virtual void CalculateVelConstraints(xVec3& dVel, zSteeringBasicDynamics& steeringDynamics, F32 dt);
     virtual void CalculatePosConstraints(xVec3& dPos, zSteeringBasicDynamics& steeringDynamics, F32 dt);
+    const zCompSteeringBasicParams* Params() { return steeringParameters; }
 
 protected:
 #if DEBUG || RELEASE
@@ -162,5 +167,8 @@ private:
     xVec3* ArriverV;
     zNPCWalls* npcWalls;
 };
+
+void ConvertLocalVectorToWorldVector(xVec3& oWorld, const xVec3& iLocal, const xVec3& iEntityHeading);
+void ConvertWorldVectorToLocalVector(xVec3& oLocal, const xVec3& iWorld, const xVec3& iEntityHeading);
 
 #endif

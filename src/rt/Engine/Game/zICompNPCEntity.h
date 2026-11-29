@@ -78,6 +78,7 @@ public:
 #else
     void ApplyPosConstraints(xVec3& dPos);
 #endif
+    bool TurnToVelocityXZ(F32 dt, F32 turnSpringK);
     bool TurnToFaceXZ(const xVec3* target, F32 dt, F32 turnSpringK);
     xVec3* GetPosition() { return &frame->mat.pos; }
     xVec3* GetOldPosition() { return &frame->oldmat.pos; }
