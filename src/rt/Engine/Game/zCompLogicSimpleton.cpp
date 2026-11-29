@@ -31,7 +31,7 @@ static zCompStateMachineTable gSimpletonStateMachineTable[] = {
     { -1, NULL }
 };
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicSimpleton::AddStaticTweaks()
 {
     zSimpletonMoveTo::AddStaticTweaks("NPC|Simpleton|Move To");
@@ -132,7 +132,7 @@ zCompStateMachineTable* zCompLogicSimpleton::GetStateTable()
     return gSimpletonStateMachineTable;
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zSimpletonMoveTo::AddStaticTweaks(const char* name)
 {
     gSimpletonMoveToSteeringParams.AddTweaks(name);
@@ -239,7 +239,7 @@ bool zSimpletonMoveTo::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
     return false;
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zSimpletonPatrol::AddStaticTweaks(const char*)
 {
 }
@@ -360,7 +360,7 @@ bool zSimpletonPatrol::SystemEvent(xBase*, xBase* to, U32 to_event, const F32*, 
     return false;
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zSimpletonIdle::AddStaticTweaks(const char*)
 {
 }

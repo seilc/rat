@@ -49,7 +49,7 @@ inline F32 QUAT_DECOMPRESS(S16 x, S16 y, S16 z, F32 scale)
 
 void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat* quat)
 {
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     xASSERT_L(423, tran);
     xASSERT_L(424, quat);
 #endif
@@ -88,7 +88,7 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
     F32 scalez = data->Scale[2];
 
     if (tcount == 1) {
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
         xASSERT_L(527, data->KeyCount==data->BoneCount*2);
 #endif
 

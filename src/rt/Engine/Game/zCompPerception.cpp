@@ -417,7 +417,7 @@ bool zCompPerception::CheckTriPerception(zCompPerceptionDynamics& percpDyn)
     return percpDyn.GetTanTheta2() < hTheta2;
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompPerception::AddStaticTweaks()
 {
 }

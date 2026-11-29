@@ -29,7 +29,7 @@ static zCompStateMachineTable gSwarmBugStateMachineTable[] = {
     { -1, NULL }
 };
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicSwarmBug::AddStaticTweaks()
 {
     gSwarmBugSteeringParams.AddTweaks("NPC|SwarmBug");

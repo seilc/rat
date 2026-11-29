@@ -15,7 +15,7 @@ class zSimpletonMoveTo : public zCompState
 public:
     zSimpletonMoveTo();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char* name);
 #endif
 
@@ -38,7 +38,7 @@ class zSimpletonPatrol : public zCompState
 public:
     zSimpletonPatrol();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char*);
 #endif
 
@@ -57,7 +57,7 @@ class zSimpletonIdle : public zCompState
 public:
     zSimpletonIdle();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char*);
 #endif
 
@@ -75,7 +75,7 @@ class zSimpletonPlayCustomAnim : public zCompState
 public:
     zSimpletonPlayCustomAnim();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char*); // UNUSED
 #endif
 
@@ -89,7 +89,7 @@ public:
 class zCompLogicSimpleton : public zCompStateMachine
 {
 public:
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
     static void CreateAnimTable(xAnimTable* table);

@@ -49,7 +49,7 @@ public:
         eAlarmerStates_DeactivatingAlarm
     };
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
 

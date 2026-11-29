@@ -31,7 +31,7 @@ static zCompStateMachineTable gSpringboardStateMachineTable[] = {
     { -1, NULL }
 };
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicSpringBoard::AddStaticTweaks()
 {
     zSpringBoardPatrol::AddStaticTweaks("NPC|SpringBoard|Patrol");
@@ -188,7 +188,7 @@ void zCompLogicSpringBoard::StopNPC(F32 StopForceMag, F32 dt)
     oldAcc = acc;
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zSpringBoardPatrol::AddStaticTweaks(const char* name)
 {
     gSpringBoardPatrolSteeringParams.AddTweaks(name);

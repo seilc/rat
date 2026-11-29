@@ -19,7 +19,7 @@ class zCompLogicAnimViewer : public zICompLogic
 
 public:
     zCompLogicAnimViewer();
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
     virtual bool SystemEvent(xBase*, xBase*, U32, const F32*, xBase*, U32);

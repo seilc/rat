@@ -52,7 +52,7 @@ void zCompSound::PreUpdate(xScene*, F32)
     }
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompSound::AddStaticTweaks()
 {
 }

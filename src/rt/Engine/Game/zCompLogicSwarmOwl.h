@@ -6,7 +6,7 @@
 class zCompLogicSwarmOwl : public zCompStateMachine
 {
 public:
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
     static void CreateAnimTable(xAnimTable* table);

@@ -623,7 +623,7 @@ zCompLogicAnimViewer::zCompLogicAnimViewer()
 {
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicAnimViewer::AddStaticTweaks()
 {
 }

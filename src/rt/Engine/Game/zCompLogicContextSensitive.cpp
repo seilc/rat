@@ -42,7 +42,7 @@ static zCompStateMachineTable gContextSensitiveStateMachineTable[] = {
     { -1, NULL }
 };
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicContextSensitive::AddStaticTweaks()
 {
     zConSenPatrol::AddStaticTweaks("NPC|Context Sensitive|Patrol");
@@ -220,7 +220,7 @@ bool zCompLogicContextSensitive::GroundAttackHit(zNPCBase* owner, zCompState*, z
     return false;
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zConSenPatrol::AddStaticTweaks(const char* name)
 {
     gConSenPatrolSteeringParams.AddTweaks(name);

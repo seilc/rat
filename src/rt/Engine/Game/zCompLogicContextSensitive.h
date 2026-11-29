@@ -13,7 +13,7 @@ class zConSenPatrol : public zCompState
 public:
     zConSenPatrol();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char* name);
 #endif
 
@@ -51,7 +51,7 @@ public:
     static bool ButtonPressLast(zNPCBase* owner, zCompState*, zCompState*);
     static bool GroundAttackMissed(zNPCBase* owner, zCompState*, zCompState*);
     static bool GroundAttackHit(zNPCBase* owner, zCompState*, zCompState*);
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
     static void CreateAnimTable(xAnimTable* table);

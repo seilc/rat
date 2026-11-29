@@ -29,7 +29,7 @@ static zCompStateMachineTable gSwarmOwlStateMachineTable[] = {
     { -1, NULL }
 };
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicSwarmOwl::AddStaticTweaks()
 {
     gSwarmOwlSteeringParams.AddTweaks("NPC|Swarm");

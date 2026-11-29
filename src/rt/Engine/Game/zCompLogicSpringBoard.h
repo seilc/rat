@@ -13,7 +13,7 @@ class zSpringBoardPatrol : public zCompState
 public:
     zSpringBoardPatrol();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char* name);
 #endif
 
@@ -28,7 +28,7 @@ class zSpringBoardTurnAround : public zCompState
 public:
     zSpringBoardTurnAround();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char*); // UNUSED
 #endif
 
@@ -42,7 +42,7 @@ class zSpringBoardIdle : public zCompState
 public:
     zSpringBoardIdle();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks(const char*); // UNUSED
 #endif
 
@@ -80,7 +80,7 @@ public:
     static bool IsPlayerInRange(zNPCBase* owner, zCompState*, zCompState*);
     static bool IsPlayerOutRange(zNPCBase* owner, zCompState*, zCompState*);
     static bool IsAnimationStopped(zNPCBase* owner, zCompState*, zCompState*);
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
     static void CreateAnimTable(xAnimTable* table);

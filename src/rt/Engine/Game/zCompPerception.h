@@ -22,7 +22,7 @@ class zCompPerception : public zICompPerception
 public:
     zCompPerception();
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif
 

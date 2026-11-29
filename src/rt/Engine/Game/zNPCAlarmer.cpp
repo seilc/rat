@@ -136,7 +136,7 @@ void zNPCAlarmer::CreateAnimTable(xAnimTable* table)
     zICompLogic::CreateAnimTable(table);
 }
 
-#if DEBUG
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
 void zCompLogicAlarmer::AddStaticTweaks()
 {
 }
