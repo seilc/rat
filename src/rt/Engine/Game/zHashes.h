@@ -188,6 +188,7 @@
 #define HASH_UI_OptionsManager                  0x00952EC6 // xStrHash("UI_OptionsManager")
 #define HASH_UI_SaveLoadManager                 0xAE77888F // xStrHash("UI_SaveLoadManager")
 #define HASH_ui_text                            0xBD7646D7 // xStrHash("ui:text")
+#define HASH_UIS_MAINM_FAMILY_OUTLINE           0x2F2D2C1F // xStrHash("UIS MAINM FAMILY OUTLINE")
 #define HASH_Upgrade                            0x8200E774 // xStrHash("Upgrade")
 #define HASH_vine_acrosspath_ft                 0x54922390 // xStrHash("vine_acrosspath_ft")
 #define HASH_vine_short_ft                      0x8A482156 // xStrHash("vine_short_ft")

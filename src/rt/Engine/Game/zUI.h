@@ -8,6 +8,7 @@
 #include "zUIMotion.h"
 
 struct zUIMotionAsset;
+struct tweak_info;
 
 class zUI : public xBase
 {
@@ -60,6 +61,20 @@ public:
     virtual void DoExit();
     virtual void DoInitMotion();
     virtual void DoApplyMotionFrame(const zUIMotionFrame* frame);
+    void Setup()
+    {
+        DoSetup();
+        if (custom) {
+            custom->Setup();
+        }
+    }
+    void Reset()
+    {
+        DoReset();
+        if (custom) {
+            custom->Reset();
+        }
+    }
     void HandleEvent(xBase* from, U32 toEvent, const F32* toParam = NULL, xBase* toParamWidget = NULL, U32 toParamWidgetID = 0)
     {
         if (!custom || custom->HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID)) {
@@ -88,6 +103,15 @@ public:
             custom->PostUpdate(dt);
         }
     }
+#if DEBUG || RELEASE
+    void AddTweaks(const char* baseName)
+    {
+        DoAddTweaks(baseName);
+        if (custom) {
+            custom->AddTweaks(baseName);
+        }
+    }
+#endif
     void Exit()
     {
         if (custom) {
@@ -122,6 +146,9 @@ S32 zUIGetActivePlayersAtInitiatedPause();
 S32 zUIGetPadPortInitiatedPause();
 void zUI_Init(zUI* text, zUIAsset* asset);
 void* zUIAllocStaticMemory(U32 size);
+#if DEBUG || RELEASE
+void zUI_ExpandMotionTweaks(const tweak_info& info);
+#endif
 
 typedef void* (*zUICustomStaticAllocator)(U32, void*);
 typedef void (*zUICustomSignalHandler)(zUI*, U32, U32, const F32*, xBase*, U32, void*);
