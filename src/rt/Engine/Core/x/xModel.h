@@ -36,6 +36,7 @@ enum eModelPoolStressor
 enum
 {
     ModelInstance_Render = 0x1,
+    ModelInstance_UpdateAnim = 0x4,
     ModelInstance_ChildTransform = 0x40,
     ModelInstance_NoRender = 0x400
 };
