@@ -20,7 +20,7 @@ static U32 AlwaysConditional(xAnimTransition*, xAnimSingle*, void*) { return TRU
 
 static void AddAnimCustom(zAnimListAsset* a)
 {
-    for (S32 i = 0; i < 10; i++) {
+    for (S32 i = 0; i < MAX_ANIM_LIST_ANIMS; i++) {
         if (a->ids[i] && a->stateHashes[i]) {
             U32 size;
             void* buf = xSTFindAsset(a->ids[i], &size);
@@ -78,7 +78,7 @@ void zAnimListInit()
             }
             S32 idle_exists = (S32)buf;
 
-            for (S32 j = 1; j < 10; j++) {
+            for (S32 j = 1; j < MAX_ANIM_LIST_ANIMS; j++) {
                 if (zala->ids[j]) {
                     buf = xSTFindAsset(zala->ids[j], &size);
                     if (buf) {
@@ -95,8 +95,8 @@ void zAnimListInit()
 
                         xAnimTableAddFile(atbl, afile, astnames[j]);
 
-                        xAnimTableNewState(atbl, astnames[j + 10], AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
-                        xAnimTableAddFile(atbl, afile, astnames[j + 10]);
+                        xAnimTableNewState(atbl, astnames[j + MAX_ANIM_LIST_ANIMS], AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
+                        xAnimTableAddFile(atbl, afile, astnames[j + MAX_ANIM_LIST_ANIMS]);
 
                         anused[i]++;
                     }

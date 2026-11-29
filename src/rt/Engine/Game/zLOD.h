@@ -6,13 +6,15 @@
 struct xEnt;
 struct xModelBucket;
 
+#define MAX_LOD_LEVELS 3
+
 struct zLODTable
 {
     xModelBucket** baseBucket;
     F32 noRenderDist;
     U32 flags;
-    xModelBucket** lodBucket[3];
-    F32 lodDist[3];
+    xModelBucket** lodBucket[MAX_LOD_LEVELS];
+    F32 lodDist[MAX_LOD_LEVELS];
 };
 
 // zLODTable::flags

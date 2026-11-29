@@ -132,7 +132,7 @@ void zLOD_Setup(F32 fadeDistance)
             }
         }
 
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < MAX_LOD_LEVELS; j++) {
             if (sLODTableList[i].lodBucket[j]) {
                 RpAtomic* model = (RpAtomic*)xSTFindAsset((U32)sLODTableList[i].lodBucket[j]);
                 if (model) {
@@ -215,7 +215,7 @@ void zLOD_Update(U32 percent_update)
                 model->Data = model->Bucket[0]->OriginalData;
             }
 
-            while (i < 3 && lod->lodBucket[i] && camdist2 > lod->lodDist[i]) {
+            while (i < MAX_LOD_LEVELS && lod->lodBucket[i] && camdist2 > lod->lodDist[i]) {
                 model->Bucket = lod->lodBucket[i];
                 model->Data = model->Bucket[0]->OriginalData;
                 i++;

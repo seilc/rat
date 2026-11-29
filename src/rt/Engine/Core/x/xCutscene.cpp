@@ -766,8 +766,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
 
                                     xASSERT_L(1297, mphRun[numRun-1].VertIdx + mphRun[numRun-1].VertCt - 1 < (S32)iModelVertCount(model));
 
-                                    S16* v_array[4] = { 0 };
-                                    S16 weight[4] = { 0 };
+                                    S16* v_array[MAX_MORPH_TARGETS] = { 0 };
+                                    S16 weight[MAX_MORPH_TARGETS] = { 0 };
 
                                     for (i = 1; i < numFrame - 1; i++) {
                                         if (mphFrame[i].Time >= breakTime) break;
