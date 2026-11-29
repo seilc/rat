@@ -109,16 +109,16 @@ void zCompSteeringFlocking::AddStaticTweaks()
 {
     const char* prefix = "Components|Steering Flocking|";
 
-    xAUTOTWEAK_BOOL(prefix, "renderSeperationForce", &renderSeperationForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderPlayerAvoidenceForce", &renderPlayerAvoidenceForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderAlignmentForce", &renderAlignmentForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderCohesionForce", &renderCohesionForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderSeperationForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderPlayerAvoidenceForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderAlignmentForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderCohesionForce, NULL, NULL, 0, true);
 
-    xAUTOTWEAK_BOOL(prefix, "renderWallAvoidenceForce", &renderWallAvoidenceForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderSphereAvoidenceForce", &renderSphereAvoidenceForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderWanderForce", &renderWanderForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderSeekForce", &renderSeekForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderFleeForce", &renderFleeForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderWallAvoidenceForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderSphereAvoidenceForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderWanderForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderSeekForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderFleeForce, NULL, NULL, 0, true);
 }
 #endif
 

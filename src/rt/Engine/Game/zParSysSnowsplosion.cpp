@@ -112,10 +112,10 @@ void zParSysSnowsplosionConfig::AddTweaks(const char* prefix)
     xAUTOTWEAK(prefix, "Speed|Max", &maxSpeed, 0.0f, 1000.0f, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "Particles|Min", &minParticles, 0, 255, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "Particles|Max", &maxParticles, 0, 255, NULL, NULL, 0, false);
-    xAUTOTWEAK(prefix, "deceleration", &deceleration, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "fadeStartTime", &fadeStartTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "speedDown", &speedDown, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "startAlpha", &startAlpha, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, deceleration, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, fadeStartTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, speedDown, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, startAlpha, 0, 255, NULL, NULL, 0, true);
 }
 #endif
 

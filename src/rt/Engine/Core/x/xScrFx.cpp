@@ -721,12 +721,12 @@ static const F32 SHAKE_FOREVER = FLT_MAX;
 // UNUSED: needed to match (speculative code)
 void xCameraFXShakeParams::AddTweaks(const char* prefix)
 {
-    xAUTOTWEAK(prefix, "maxTime", &maxTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "magnitude", &magnitude, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cycleMax", &cycleMax, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "rotateMagnitude", &rotateMagnitude, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "radius", &radius, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "shakeY", &shakeY, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, maxTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, magnitude, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cycleMax, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, rotateMagnitude, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, radius, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, shakeY, NULL, NULL, 0, true);
 }
 #endif
 
@@ -1200,7 +1200,7 @@ static void xScrFxLensFlare_RenderElements(RwRaster*, RwFrame* frame, U8 vCol, v
 #if DEBUG || RELEASE
     static U32 override_texture = 0;
     xTEMPTWEAKS_BEGIN(prefix)
-        xAUTOTWEAK_SELECT(prefix, "override_texture", &override_texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
+        xAUTOTWEAK_SELECT_VAR(prefix, override_texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
     xTEMPTWEAKS_END
 
     if (override_texture) {

@@ -33,8 +33,8 @@ namespace {
 
         void add_tweaks(const char* prefix)
         {
-            xAUTOTWEAK_BOOL(prefix, "render_all", &render_all, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "render_none", &render_none, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render_all, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render_none, NULL, NULL, 0, true);
         }
     }
 

@@ -39,30 +39,30 @@ const char* defaultTweakPrefix = "FX|Spark Emitters";
 
 void zSparkEmitterAsset::AddTweaks(const char* prefix)
 {
-    xAUTOTWEAK(prefix, "update_distance", &update_distance, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "position", &position, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dir_vary", &dir_vary, 0.0f, 360.0f, &cb_tweak_convert_degrees, NULL, 0, true);
-    xAUTOTWEAK(prefix, "period", &period, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "period_rand", &period_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "lifetime_min", &lifetime_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "lifetime_rand", &lifetime_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "size_min", &size_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "size_rand", &size_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "velocity_min", &velocity_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "velocity_rand", &velocity_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "gravity", &gravity, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "num_sparks", &num_sparks, 0, 10000, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint.length_min", &glint.length_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint.length_rand", &glint.length_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint.length_max", &glint.length_max, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.lightColor.r", &light.lightColor.r, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.lightColor.g", &light.lightColor.g, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.lightColor.b", &light.lightColor.b, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.radius", &light.radius, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.up", &light.up, 0.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.max", &light.max, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "light.down", &light.down, 0.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "soundAsset", &soundAsset, 0, 0, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, update_distance, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, position, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dir_vary, 0.0f, 360.0f, &cb_tweak_convert_degrees, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, period, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, period_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, lifetime_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, lifetime_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, size_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, size_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, velocity_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, velocity_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, gravity, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, num_sparks, 0, 10000, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint.length_min, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint.length_rand, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint.length_max, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.lightColor.r, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.lightColor.g, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.lightColor.b, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.radius, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.up, 0.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.max, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, light.down, 0.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, soundAsset, 0, 0, NULL, NULL, 1, true);
 }
 #endif
 
@@ -406,9 +406,9 @@ void zSparkEmitter::AddTweaks(const tweak_info& info)
 
 void zSparkEmitter::AddTweaks(const char* prefix)
 {
-    xAUTOTWEAK(prefix, "emit_dir", &emit_dir, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "is_on", &is_on, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "mRenderLastEmitPoint", &mRenderLastEmitPoint, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, emit_dir, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, is_on, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, mRenderLastEmitPoint, NULL, NULL, 0, true);
 
     static tweak_callback cb_update_dir = { updateEmitDir, NULL, NULL, NULL, NULL, NULL, NULL, NULL, tweak_rtod, tweak_dtor };
     xAUTOTWEAK_FLAG(prefix, "use_light", &asset->flags, zSparkEmitterAsset::FLAG_USE_LIGHT, NULL, NULL, 0);

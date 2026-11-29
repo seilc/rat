@@ -39,7 +39,7 @@ namespace {
 
         void add_tweaks(const char* prefix)
         {
-            xAUTOTWEAK(prefix, "debug::super_sample_updates", &debug::super_sample_updates, 0, 100, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::super_sample_updates, 0, 100, NULL, NULL, 0, true);
         }
     }
 }

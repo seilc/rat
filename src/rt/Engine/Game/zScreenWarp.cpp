@@ -66,15 +66,15 @@ void zScreenWarp::addDebugTweaks()
     char prefix[128];
     sprintf(prefix, "Widgets|Screen Warp|%s|", xSceneID2Name(xglobals->sceneCur, asset->id));
 
-    xAUTOTWEAK_SELECT(prefix, "asset->effectType", &asset->effectType, sWarpTypeLabels, sWarpTypeValues, xScreenWarp::MAX_TYPE, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->pos", &asset->pos, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->radius", &asset->radius, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->duration", &asset->duration, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->repeatDelay", &asset->repeatDelay, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->intensity", &asset->intensity, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->frequency", &asset->frequency, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "asset->triggerDistance", &asset->triggerDistance, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderDebugSphere", &renderDebugSphere, NULL, NULL, 0, true);
+    xAUTOTWEAK_SELECT_VAR(prefix, asset->effectType, sWarpTypeLabels, sWarpTypeValues, xScreenWarp::MAX_TYPE, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->pos, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->radius, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->duration, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->repeatDelay, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->intensity, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->frequency, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, asset->triggerDistance, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderDebugSphere, NULL, NULL, 0, true);
 
     static const tweak_callback cb_enable = { on_enable };
     xAUTOTWEAK_FLAG(prefix, "Enabled", &flags, SW_FLAG_ENABLED, &cb_enable, this, 0);

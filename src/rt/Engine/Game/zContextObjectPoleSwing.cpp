@@ -26,12 +26,12 @@ void zContextObjectPoleSwing::AddStaticTweaks()
 {
     zContextObject::AddStaticTweaks();
     const char* prefix = "Player|Context Objects|Pole Swing|";
-    xAUTOTWEAK(prefix, "REMY_MOUNT_HEIGHT", &REMY_MOUNT_HEIGHT, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, REMY_MOUNT_HEIGHT, 0.0f, 10000.0f, NULL, NULL, 0, true);
     xAUTOTWEAK(prefix, "Dir angle", &DIR_COS, 0.0f, 90.0f, &cb_tweak_convert_cos, NULL, 0, false);
-    xAUTOTWEAK(prefix, "END_POINT_DIST", &END_POINT_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "POLE_DIST", &POLE_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "HAND_WIDTH", &HAND_WIDTH, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "debugDraw", &debugDraw, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, END_POINT_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, POLE_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, HAND_WIDTH, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, debugDraw, NULL, NULL, 0, true);
 }
 #endif
 

@@ -483,12 +483,12 @@ xTWEAKABLE bool render_coll_compress = false;
 
 void add_tweaks(const char* prefix)
 {
-    xAUTOTWEAK_BOOL(prefix, "enable_collision", &enable_collision, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "enable_coll_entity", &enable_coll_entity, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "render_coll_cache_ent", &render_coll_cache_ent, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "render_coll_cache_tri", &render_coll_cache_tri, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "render_coll_pivot", &render_coll_pivot, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "render_coll_compress", &render_coll_compress, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, enable_collision, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, enable_coll_entity, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, render_coll_cache_ent, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, render_coll_cache_tri, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, render_coll_pivot, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, render_coll_compress, NULL, NULL, 0, true);
 }
 
 }

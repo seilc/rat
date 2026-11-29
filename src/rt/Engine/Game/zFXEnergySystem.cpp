@@ -108,40 +108,40 @@ void energy_system::setup(xTWEAKABLE config* new_config, bool additive)
 
 void energy_system::add_tweaks(const char* prefix, xTWEAKABLE config* energy)
 {
-    xAUTOTWEAK(prefix, "energy->glow", &energy->glow, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->color_r", &energy->color_r, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->color_g", &energy->color_g, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->color_b", &energy->color_b, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_color_r", &energy->master_color_r, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_color_g", &energy->master_color_g, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_color_b", &energy->master_color_b, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_lifetime", &energy->master_lifetime, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_flash_size", &energy->master_flash_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_flash_speed", &energy->master_flash_speed, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->min_normal_offset", &energy->min_normal_offset, -1000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->max_normal_offset", &energy->max_normal_offset, -1000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->master_size_grow", &energy->master_size_grow, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->start_distance_min", &energy->start_distance_min, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->start_distance_max", &energy->start_distance_max, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->min_distance", &energy->min_distance, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->alpha_delta", &energy->alpha_delta, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.min_length_divide", &energy->points.min_length_divide, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.min_speed", &energy->points.min_speed, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.speed_slow", &energy->points.speed_slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.rot_slow", &energy->points.rot_slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.max_size", &energy->points.max_size, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.min_size", &energy->points.min_size, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.approach_speed", &energy->points.approach_speed, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.point_emit_rate", &energy->points.point_emit_rate, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.rotation_multiplier_min", &energy->points.rotation_multiplier_min, -10000.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.rotation_multiplier_max", &energy->points.rotation_multiplier_max, -10000.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.min_rotation_mag", &energy->points.min_rotation_mag, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->points.min_length_divide", &energy->points.min_length_divide, 0.0f, 100000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->streaks.streak_length", &energy->streaks.streak_length, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->streaks.streak_width", &energy->streaks.streak_width, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->streaks.streak_emit_rate", &energy->streaks.streak_emit_rate, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->streaks.streak_speed", &energy->streaks.streak_speed, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "energy->streaks.speed_delta", &energy->streaks.speed_delta, -1000.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->glow, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->color_r, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->color_g, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->color_b, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_color_r, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_color_g, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_color_b, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_lifetime, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_flash_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_flash_speed, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->min_normal_offset, -1000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->max_normal_offset, -1000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->master_size_grow, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->start_distance_min, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->start_distance_max, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->min_distance, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->alpha_delta, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.min_length_divide, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.min_speed, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.speed_slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.rot_slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.max_size, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.min_size, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.approach_speed, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.point_emit_rate, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.rotation_multiplier_min, -10000.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.rotation_multiplier_max, -10000.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.min_rotation_mag, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->points.min_length_divide, 0.0f, 100000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->streaks.streak_length, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->streaks.streak_width, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->streaks.streak_emit_rate, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->streaks.streak_speed, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, energy->streaks.speed_delta, -1000.0f, 10000.0f, NULL, NULL, 0, true);
 }
 
 void energy_system::emit(const xVec3& pos, const xMat3x3& mat, F32 dt, xVec3* new_target)

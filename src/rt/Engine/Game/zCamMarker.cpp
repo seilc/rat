@@ -634,6 +634,6 @@ void zCamPlayerPOI::AddTweaks()
     xAUTOTWEAK_VAR(prefix, BinaryPOI.mTargetMarginAngle, -45.0f, 45.0f, NULL, NULL, 4, true);
 
     prefix = "Camera|BinaryPOI|";
-    xAUTOTWEAK(prefix, "mDebugDraw", &mDebugDraw, 0, 1, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, mDebugDraw, 0, 1, NULL, NULL, 0, true);
 }
 #endif

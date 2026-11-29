@@ -200,11 +200,11 @@ void zCompSteeringGeneric::AddStaticTweaks()
 {
     const char* prefix = "Components|Steering Generic|";
 
-    xAUTOTWEAK_BOOL(prefix, "renderWallAvoidenceForce", &renderWallAvoidenceForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderSphereAvoidenceForce", &renderSphereAvoidenceForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderWanderForce", &renderWanderForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderDestForce", &renderDestForce, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "renderTotalForce", &renderTotalForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderWallAvoidenceForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderSphereAvoidenceForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderWanderForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderDestForce, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, renderTotalForce, NULL, NULL, 0, true);
 }
 
 #if RT_FIRST_PLAYABLE

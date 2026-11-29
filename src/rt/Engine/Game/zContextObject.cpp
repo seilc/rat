@@ -56,15 +56,15 @@ namespace
 void zContextObject::AddStaticTweaks()
 {
     const char* prefix = "Player|Context Objects|";
-    xAUTOTWEAK(prefix, "ROTATION_SPEED", &ROTATION_SPEED, 0.0f, 100000.0f, &cb_tweak_convert_degrees, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, ROTATION_SPEED, 0.0f, 100000.0f, &cb_tweak_convert_degrees, NULL, 0, true);
 
-    xAUTOTWEAK(prefix, "glint_config.emit_rate", &glint_config.emit_rate, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint_config.min_life", &glint_config.min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint_config.max_life", &glint_config.max_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint_config.min_size", &glint_config.min_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint_config.max_size", &glint_config.max_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "glint_config.size_delta", &glint_config.size_delta, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "GLINT_RANDOM_RADIUS", &GLINT_RANDOM_RADIUS, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint_config.emit_rate, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint_config.min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint_config.max_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint_config.min_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint_config.max_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, glint_config.size_delta, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, GLINT_RANDOM_RADIUS, 0.0f, 1000.0f, NULL, NULL, 0, true);
 }
 #endif
 

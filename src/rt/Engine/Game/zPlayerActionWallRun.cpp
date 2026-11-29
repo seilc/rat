@@ -20,7 +20,7 @@ void zPlayerActionWallRun::AddTweaks()
 {
     const char* prefix = "Player|Context Objects|Wall Run|";
     xAUTOTWEAK(prefix, "Wall hit angle", &WALL_HIT_COS_ANGLE, 0.0f, 90.0f, &cb_tweak_convert_cos, NULL, 0, false);
-    xAUTOTWEAK(prefix, "WALL_DIST", &WALL_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, WALL_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
 }
 #endif
 
@@ -203,7 +203,7 @@ namespace
 void zPlayerActionWallRunJump::AddTweaks()
 {
     const char* prefix = "Player|Context Objects|Wall Run|";
-    xAUTOTWEAK(prefix, "JUMP_VEL", &JUMP_VEL, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, JUMP_VEL, 0, 0, NULL, NULL, 0, true);
 }
 #endif
 

@@ -159,8 +159,8 @@ void FreeAllShockwaves()
 #if DEBUG || RELEASE
 void zFXShockwaveConfig::AddTweaks(const char* prefix)
 {
-    xAUTOTWEAK(prefix, "maxTime", &maxTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "maxScale", &maxScale, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, maxTime, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, maxScale, 0, 0, NULL, NULL, 0, true);
 }
 #endif
 

@@ -49,8 +49,8 @@ static bool init;
 void zCompLogicStirringPlayer::AddStaticTweaks()
 {
     char* prefix = "Cooking Minigames|StirringPlayer|";
-    xAUTOTWEAK(prefix, "sPotBoilStart", &sPotBoilStart, 0.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "sPotBoilHeight", &sPotBoilHeight, 0.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, sPotBoilStart, 0.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, sPotBoilHeight, 0.0f, 10.0f, NULL, NULL, 0, true);
 }
 #endif
 

@@ -74,11 +74,11 @@ void zContextObjectTightrope::AddStaticTweaks()
 {
     zContextObject::AddStaticTweaks();
     const char* prefix = "Player|Context Objects|Tightrope|";
-    xAUTOTWEAK(prefix, "MAGNETIZE_DIST", &MAGNETIZE_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "LOOK_AHEAD_TIME", &LOOK_AHEAD_TIME, 0.0f, 3.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "LOOK_AHEAD_POINTS", &LOOK_AHEAD_POINTS, 0, 20, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "PREDICT_DIST", &PREDICT_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "drawDebugChecks", &drawDebugChecks, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, MAGNETIZE_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, LOOK_AHEAD_TIME, 0.0f, 3.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, LOOK_AHEAD_POINTS, 0, 20, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, PREDICT_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, drawDebugChecks, NULL, NULL, 0, true);
 }
 #endif
 

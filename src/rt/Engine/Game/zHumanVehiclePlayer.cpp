@@ -280,7 +280,7 @@ void zHumanVehiclePlayer::SetupTweaks()
 
     sprintf(prefix, "Player|Human Vehicle|Bound|");
 
-    xAUTOTWEAK(prefix, "PLSBOUND_RADIUS", &PLSBOUND_RADIUS, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, PLSBOUND_RADIUS, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
 
     xTWEAK_BOOL("Player|Human Vehicle|Draw Player Bounds", &drawPlayerBounds, NULL, NULL, 0);
     xTWEAK_BOOL("Player|Human Vehicle|Debug Draw", &debugDrawDebugLines, NULL, NULL, 0);

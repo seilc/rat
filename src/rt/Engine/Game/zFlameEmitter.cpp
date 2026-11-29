@@ -57,8 +57,8 @@ namespace {
 
         void add_tweaks(const char* prefix)
         {
-            xAUTOTWEAK(prefix, "rand_offset", &rand_offset, 0.0f, 1.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "oscil_rate", &oscil_rate, 0.01f, 1000.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, rand_offset, 0.0f, 1.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, oscil_rate, 0.01f, 1000.0f, NULL, NULL, 0, true);
         }
     }
 }

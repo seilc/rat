@@ -27,7 +27,7 @@ void zPlayerUpdate(xEnt* ent, xScene* sc, F32 dt)
     xTEMPTWEAKS_BEGIN(prefix)
         {
             const char* prefix = "Player|";
-            xAUTOTWEAK(prefix, "time_scale", &time_scale, 0.00001f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, time_scale, 0.00001f, 100.0f, NULL, NULL, 0, true);
         }
     xTEMPTWEAKS_END
 #endif

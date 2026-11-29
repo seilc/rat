@@ -507,11 +507,11 @@ static S32 iWaterUpdateEMBM(F32, S32 check)
         static bool render_texture = false;
         xTEMPTWEAKS_BEGIN(prefix)
             prefix = "FX|GC Water|";
-            xAUTOTWEAK_SELECT(prefix, "override_bump", &override_bump, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
-            xAUTOTWEAK_SELECT(prefix, "override_env", &override_env, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "render_texture", &render_texture, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "uvscale", &uvscale, -1000000000.0f, 1000000000.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "range_scale", &range_scale, 0.0f, 1.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_SELECT_VAR(prefix, override_bump, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
+            xAUTOTWEAK_SELECT_VAR(prefix, override_env, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render_texture, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, uvscale, -1000000000.0f, 1000000000.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, range_scale, 0.0f, 1.0f, NULL, NULL, 0, true);
         xTEMPTWEAKS_END
 
         if (render_texture) {

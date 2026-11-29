@@ -51,15 +51,15 @@ namespace
 void zPlayerActionWallClimb::AddTweaks()
 {
     const char* prefix = "Player|Context Objects|Wall Climb|";
-    xAUTOTWEAK(prefix, "CLIMBING_SPEED", &CLIMBING_SPEED, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "HAND_POS", &HAND_POS, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "FOOT_POS", &FOOT_POS, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "WALL_TOLERANCE", &WALL_TOLERANCE, 0.0f, 100.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "BLEND_VEL_QUAT", &BLEND_VEL_QUAT, 0.0f, 100.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "BLEND_VEL_POS_MAX", &BLEND_VEL_POS_MAX, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "LAND_POS", &LAND_POS, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SWEPT_SPHERE_DIST", &SWEPT_SPHERE_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SWEPT_SPHERE_TOLER", &SWEPT_SPHERE_TOLER, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, CLIMBING_SPEED, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, HAND_POS, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, FOOT_POS, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, WALL_TOLERANCE, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, BLEND_VEL_QUAT, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, BLEND_VEL_POS_MAX, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, LAND_POS, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SWEPT_SPHERE_DIST, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SWEPT_SPHERE_TOLER, 0.0f, 1000.0f, NULL, NULL, 0, true);
 }
 #endif
 
@@ -359,7 +359,7 @@ namespace
 void zPlayerActionWallClimbJump::AddTweaks()
 {
     const char* prefix = "Player|Context Objects|Wall Climb|";
-    xAUTOTWEAK(prefix, "JUMP_VEL", &JUMP_VEL, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, JUMP_VEL, 0, 0, NULL, NULL, 0, true);
 }
 #endif
 

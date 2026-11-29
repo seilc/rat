@@ -204,21 +204,21 @@ void zCompLogicStirringRemy::AddStaticTweaks()
 {
     {
         char* prefix = "Cooking Minigames|StirringRemy|";
-        xAUTOTWEAK(prefix, "sRemySpeed", &sRemySpeed, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sRemyWeight", &sRemyWeight, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sRemyAnimSpeed", &sRemyAnimSpeed, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sArriveDistance2", &sArriveDistance2, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sRemySpeed, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sRemyWeight, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sRemyAnimSpeed, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sArriveDistance2, 0.0f, 10.0f, NULL, NULL, 0, true);
     }
     {
         char* prefix = "Cooking Minigames|StirringRemy|";
-        xAUTOTWEAK(prefix, "sSteeringParams.seekMultiplier", &sSteeringParams.seekMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.seekRadius", &sSteeringParams.seekRadius, 0.0f, 100.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.fleeMultiplier", &sSteeringParams.fleeMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.sphereAvoidenceMultiplier", &sSteeringParams.sphereAvoidenceMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.sphereAvoidenceBreakRatio", &sSteeringParams.sphereAvoidenceBreakRatio, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.sphereAvoidenceRange", &sSteeringParams.sphereAvoidenceRange, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.wanderMultiplier", &sSteeringParams.wanderMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "sSteeringParams.wanderRadius", &sSteeringParams.wanderRadius, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.seekMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.seekRadius, 0.0f, 100.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.fleeMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.sphereAvoidenceMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.sphereAvoidenceBreakRatio, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.sphereAvoidenceRange, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.wanderMultiplier, 0.0f, 10.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, sSteeringParams.wanderRadius, 0.0f, 10.0f, NULL, NULL, 0, true);
     }
 }
 #endif

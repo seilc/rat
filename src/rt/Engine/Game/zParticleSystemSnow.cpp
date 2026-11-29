@@ -483,13 +483,13 @@ void zParticleGeneratorSnow::add_tweaks(const char* prefix)
     xAUTOTWEAK_MEMBER(prefix, a., minScale, 0.001f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., maxScale, 0.001f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., maxRotSpeed, 0.0f, 1e9f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "FADE_TIME", &FADE_TIME, 0.0f, 1e9f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "DAMPENING", &DAMPENING, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "MAX_RENDER_DISTANCE", &MAX_RENDER_DISTANCE, 0.0f, 1e9f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "MAX_PARTICLE_BLOCKS", &MAX_PARTICLE_BLOCKS, 0, 64, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "debugInfo.attemptedEmit", &debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK(prefix, "debugInfo.failedEmit", &debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK(prefix, "debugInfo.activeBoxes", &debugInfo.activeBoxes, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, FADE_TIME, 0.0f, 1e9f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, DAMPENING, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, MAX_RENDER_DISTANCE, 0.0f, 1e9f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, MAX_PARTICLE_BLOCKS, 0, 64, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.activeBoxes, 0.0f, 1e9f, NULL, NULL, 1, true);
 }
 
 void zParticleGeneratorSnow::debug_render(bool all)

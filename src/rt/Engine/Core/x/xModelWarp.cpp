@@ -45,10 +45,10 @@ namespace {
             xAUTOTWEAK(prefix, "default_color \3b", &default_color.b, 0.0f, 2.0f, NULL, NULL, 0, false);
             xAUTOTWEAK(prefix, "default_color a", &default_color.a, 0.0f, 2.0f, NULL, NULL, 0, false);
 #if DEBUG || RELEASE
-            xAUTOTWEAK(prefix, "debug::render_texture", &debug::render_texture, -1, MAX_ACTIVE, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::render_bound", &debug::render_bound, -1, MAX_ACTIVE, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::render_rect", &debug::render_rect, -1, MAX_ACTIVE, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::force_default_color", &debug::force_default_color, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::render_texture, -1, MAX_ACTIVE, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::render_bound, -1, MAX_ACTIVE, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::render_rect, -1, MAX_ACTIVE, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::force_default_color, NULL, NULL, 0, true);
 #endif
         }
 

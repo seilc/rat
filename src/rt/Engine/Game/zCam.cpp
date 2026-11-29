@@ -150,7 +150,7 @@ const xVec3& zTargetBlender::Update(F32 dt)
 #if DEBUG || RELEASE
 void zTargetBlender::AddTweaks(const char* prefix)
 {
-    xAUTOTWEAK(prefix, "sBlendTime", &sBlendTime, 0.0f, 5.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, sBlendTime, 0.0f, 5.0f, NULL, NULL, 0, true);
 }
 #endif
 

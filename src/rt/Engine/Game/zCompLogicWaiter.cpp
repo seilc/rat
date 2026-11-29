@@ -54,7 +54,7 @@ void zCompLogicWaiter::AddStaticTweaks()
 {
     char* prefix = "NPC|Waiter|";
 
-    xAUTOTWEAK(prefix, "WAITER_IDLE_SPEED", &WAITER_IDLE_SPEED, 0.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, WAITER_IDLE_SPEED, 0.0f, 10.0f, NULL, NULL, 0, true);
     xTWEAK("NPC|Waiter|Speed", &WAITER_SPEED, 0.0f, 25.0f, NULL, NULL, 0);
     xTWEAK("NPC|Waiter|Turn Speed", &WAITER_TURN_SPEED, 0.0f, 25.0f, NULL, NULL, 0);
     xTWEAK("NPC|Waiter|Torso", &WAITER_TORSO, 0, 100, NULL, NULL, 0);

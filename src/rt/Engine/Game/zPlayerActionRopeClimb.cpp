@@ -17,7 +17,7 @@ void zPlayerActionRopeClimb::AddTweaks()
     const char* prefix = "Player|Context Objects|Climbable Rope|";
     zContextObjectClimbableRope::AddStaticTweaks();
 
-    xAUTOTWEAK(prefix, "DEAD_ZONE", &DEAD_ZONE, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, DEAD_ZONE, 0.0f, 1000.0f, NULL, NULL, 0, true);
 }
 #endif
 

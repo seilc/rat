@@ -240,8 +240,8 @@ bool zCompLogicRightArm::IsAnimationStopped(zNPCBase* owner, zCompState*, zCompS
 void zCompLogicRightArm::AddStaticTweaks()
 {
     char* prefix = "Cooking Minigames|DDR|RightArm|";
-    xAUTOTWEAK(prefix, "anim_speed", &anim_speed, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "freeze", &freeze, 0, 1, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, anim_speed, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, freeze, 0, 1, NULL, NULL, 0, true);
 }
 #endif
 
@@ -333,18 +333,18 @@ void zCompLogicRightArm::AllAttached()
         if (entry->obj) {
             char prefix[64];
             sprintf(prefix, "%s%s|", base_prefix, entry->obj_name);
-            xAUTOTWEAK(prefix, "entry->bone", &entry->bone, 0, 25, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->start", &entry->start, 0.0f, 5.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->stop", &entry->stop, 0.0f, 5.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->right_idx", &entry->right_idx, 0, 2, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->up_idx", &entry->up_idx, 0, 2, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->at_idx", &entry->at_idx, 0, 2, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->flip_right", &entry->flip_right, 0, 1, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->flip_up", &entry->flip_up, 0, 1, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->flip_at", &entry->flip_at, 0, 1, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->attach_offset.x", &entry->attach_offset.x, -10.0f, 10.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->attach_offset.y", &entry->attach_offset.y, -10.0f, 10.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "entry->attach_offset.z", &entry->attach_offset.z, -10.0f, 10.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->bone, 0, 25, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->start, 0.0f, 5.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->stop, 0.0f, 5.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->right_idx, 0, 2, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->up_idx, 0, 2, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->at_idx, 0, 2, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->flip_right, 0, 1, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->flip_up, 0, 1, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->flip_at, 0, 1, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->attach_offset.x, -10.0f, 10.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->attach_offset.y, -10.0f, 10.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, entry->attach_offset.z, -10.0f, 10.0f, NULL, NULL, 0, true);
         }
     }
 #endif

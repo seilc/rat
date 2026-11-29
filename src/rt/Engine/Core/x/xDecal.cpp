@@ -134,39 +134,39 @@ namespace
         {
             char prefix[] = "FX|Decals|\001Globals|";
 
-            xAUTOTWEAK_BOOL(prefix, "skip_backface", &skip_backface, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "zbias", &zbias, -100000.0f, 100000.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "conv_fade_time", &conv_fade_time, 0.0f, 100.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "skip_facing_away", &skip_facing_away, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "skip_facing_cos", &skip_facing_cos, 0.0f, 1.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, skip_backface, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, zbias, -100000.0f, 100000.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, conv_fade_time, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, skip_facing_away, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, skip_facing_cos, 0.0f, 1.0f, NULL, NULL, 0, true);
 
-            xAUTOTWEAK(prefix, "debug::filter_tri", &debug::filter_tri, -1, 10000, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::invert_normals", &debug::invert_normals, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_hit_tests", &debug::render_hit_tests, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_volume", &debug::render_volume, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_normals", &debug::render_normals, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_tri_face", &debug::render_tri_face, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_tri_intersect", &debug::render_tri_intersect, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_tri_clipped", &debug::render_tri_clipped, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::render_tri_unclipped", &debug::render_tri_unclipped, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::filter_tri, -1, 10000, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::invert_normals, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_hit_tests, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_volume, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_normals, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_tri_face, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_tri_intersect, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_tri_clipped, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_tri_unclipped, NULL, NULL, 0, true);
 
-            xAUTOTWEAK_BOOL(prefix, "debug::cast_test::enable", &debug::cast_test::enable, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "debug::cast_test::track_camera", &debug::cast_test::track_camera, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::cast_test::size", &debug::cast_test::size, 0.0f, 100.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::cast_test::dist_min", &debug::cast_test::dist_min, 0.0f, 100.0f, &cb_tweak_force_lteq, &debug::cast_test::dist_max, 0, true);
-            xAUTOTWEAK(prefix, "debug::cast_test::dist_max", &debug::cast_test::dist_max, 0.0f, 100.0f, &cb_tweak_force_gteq, &debug::cast_test::dist_min, 0, true);
-            xAUTOTWEAK(prefix, "debug::cast_test::sweep_arc", &debug::cast_test::sweep_arc, 0.0f, 180.0f, &cb_tweak_convert_degrees, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::cast_test::sweep_speed", &debug::cast_test::sweep_speed, 0.0f, 100.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK_SELECT(prefix, "debug::cast_test::blend_mode", &debug::cast_test::blend_mode, (const char**)blend_mode_labels, (S32*)NULL, MAX_BLEND_MODE, NULL, NULL, 0, true);
-            xAUTOTWEAK_SELECT(prefix, "debug::cast_test::texture", &debug::cast_test::texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::cast_test::enable, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::cast_test::track_camera, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::cast_test::size, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::cast_test::dist_min, 0.0f, 100.0f, &cb_tweak_force_lteq, &debug::cast_test::dist_max, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::cast_test::dist_max, 0.0f, 100.0f, &cb_tweak_force_gteq, &debug::cast_test::dist_min, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::cast_test::sweep_arc, 0.0f, 180.0f, &cb_tweak_convert_degrees, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::cast_test::sweep_speed, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_SELECT_VAR(prefix, debug::cast_test::blend_mode, (const char**)blend_mode_labels, (S32*)NULL, MAX_BLEND_MODE, NULL, NULL, 0, true);
+            xAUTOTWEAK_SELECT_VAR(prefix, debug::cast_test::texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
 
-            xAUTOTWEAK_BOOL(prefix, "debug::emit_test::cycle", &debug::emit_test::cycle, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::emit_test::life", &debug::emit_test::life, 0.0f, 100.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::emit_test::size", &debug::emit_test::size, 0.0f, 100.0f, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "debug::emit_test::dist_min", &debug::emit_test::dist_min, 0.0f, 100.0f, &cb_tweak_force_lteq, &debug::emit_test::dist_max, 0, true);
-            xAUTOTWEAK(prefix, "debug::emit_test::dist_max", &debug::emit_test::dist_max, 0.0f, 100.0f, &cb_tweak_force_gteq, &debug::emit_test::dist_min, 0, true);
-            xAUTOTWEAK_SELECT(prefix, "debug::emit_test::blend_mode", &debug::emit_test::blend_mode, (const char**)blend_mode_labels, (S32*)NULL, MAX_BLEND_MODE, NULL, NULL, 0, true);
-            xAUTOTWEAK_SELECT(prefix, "debug::emit_test::texture", &debug::emit_test::texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::emit_test::cycle, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::emit_test::life, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::emit_test::size, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::emit_test::dist_min, 0.0f, 100.0f, &cb_tweak_force_lteq, &debug::emit_test::dist_max, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::emit_test::dist_max, 0.0f, 100.0f, &cb_tweak_force_gteq, &debug::emit_test::dist_min, 0, true);
+            xAUTOTWEAK_SELECT_VAR(prefix, debug::emit_test::blend_mode, (const char**)blend_mode_labels, (S32*)NULL, MAX_BLEND_MODE, NULL, NULL, 0, true);
+            xAUTOTWEAK_SELECT_VAR(prefix, debug::emit_test::texture, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0, true);
             xAUTOTWEAK_MESSAGE(prefix, "debug|emit_test|\001Emit from Camera", "Go!", &cb_emit_from_camera, NULL, 0, false);
             xAUTOTWEAK_MESSAGE(prefix, "debug|emit_test|\001Clear", "Go!", &cb_emit_clear, NULL, 0, false);
 
@@ -3509,10 +3509,10 @@ xTWEAKABLE S32 MAX_FRAMES_TO_SKIP = 10;
 void xDecalSimple::AddStaticTweaks()
 {
     const char* prefix = "FX|Decals|Simple|";
-    xAUTOTWEAK(prefix, "sDirDecalMoveUp", &sDirDecalMoveUp, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "sDirDecalDepth", &sDirDecalDepth, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "sDirDecalMinNormY", &sDirDecalMinNormY, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "DRAW_BOX", &DRAW_BOX, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, sDirDecalMoveUp, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, sDirDecalDepth, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, sDirDecalMinNormY, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, DRAW_BOX, NULL, NULL, 0, true);
 }
 #endif
 

@@ -65,30 +65,30 @@ void zFX::punch_stars::scene_setup()
 
 void zFX::punch_stars::add_tweaks(const char* prefix, config* cfg)
 {
-    xAUTOTWEAK(prefix, "cfg->min_life", &cfg->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->max_life", &cfg->max_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->slow", &cfg->slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->max_size", &cfg->max_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->min_size", &cfg->min_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->r", &cfg->r, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->g", &cfg->g, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->b", &cfg->b, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->emit_rate", &cfg->emit_rate, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->emit_radius", &cfg->emit_radius, 0.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->glow", &cfg->glow, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->fade_start", &cfg->fade_start, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->min_rot", &cfg->min_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->gravity", &cfg->gravity, -10000.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->max_rot", &cfg->max_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->size_delta", &cfg->size_delta, -10000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->vel_right", &cfg->vel_right, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->vel_up", &cfg->vel_up, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->vel_at", &cfg->vel_at, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->nrm_right", &cfg->nrm_right, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->nrm_up", &cfg->nrm_up, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->nrm_at", &cfg->nrm_at, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->cone_rnd", &cfg->cone_rnd, -10.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "cfg->cone_vel", &cfg->cone_vel, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->max_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->max_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->min_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->r, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->g, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->b, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->emit_rate, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->emit_radius, 0.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->glow, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->fade_start, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->min_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->gravity, -10000.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->max_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->size_delta, -10000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->vel_right, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->vel_up, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->vel_at, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->nrm_right, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->nrm_up, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->nrm_at, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->cone_rnd, -10.0f, 10.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, cfg->cone_vel, -10.0f, 10.0f, NULL, NULL, 0, true);
 }
 
 void zFX::punch_stars::emit(const xVec3& position, const xVec3&, F32& emit_remaining, const xVec3& velocity, F32 dt,

@@ -22,16 +22,16 @@ namespace z {
 #if DEBUG || RELEASE
 void smoke_trail::add_tweaks(const char* prefix, smoke_config* smoke)
 {
-    xAUTOTWEAK(prefix, "smoke->SMOKE_ALPHA_DELTA", &smoke->SMOKE_ALPHA_DELTA, -1000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_SIZE_DELTA", &smoke->SMOKE_SIZE_DELTA, -1000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_START_SIZE", &smoke->SMOKE_START_SIZE, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_VELOCITY", &smoke->SMOKE_VELOCITY, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->VELOCITY_RANDOM", &smoke->VELOCITY_RANDOM, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_EMIT_RATE", &smoke->SMOKE_EMIT_RATE, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_ROTATION_DELTA_MIN", &smoke->SMOKE_ROTATION_DELTA_MIN, -1000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_ROTATION_DELTA_MAX", &smoke->SMOKE_ROTATION_DELTA_MAX, -1000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->SMOKE_COLOR", &smoke->SMOKE_COLOR, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "smoke->START_ALPHA", &smoke->START_ALPHA, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_ALPHA_DELTA, -1000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_SIZE_DELTA, -1000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_START_SIZE, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_VELOCITY, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->VELOCITY_RANDOM, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_EMIT_RATE, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_ROTATION_DELTA_MIN, -1000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_ROTATION_DELTA_MAX, -1000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->SMOKE_COLOR, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, smoke->START_ALPHA, 0.0f, 1.0f, NULL, NULL, 0, true);
 }
 #endif
 

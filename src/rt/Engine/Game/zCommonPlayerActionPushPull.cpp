@@ -24,10 +24,10 @@ void zCommonPlayerActionPushPull::AddTweaks()
 {
     zPushableObject::AddStaticTweaks();
     const char* prefix = "Player|Context Objects|Push/Pull|";
-    xAUTOTWEAK(prefix, "STICK_MAGNITUDE", &STICK_MAGNITUDE, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "PERP_DIST", &PERP_DIST, 0.0f, 100.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "ACCELERATION", &ACCELERATION, 0.0f, 100.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SPEED_MAX", &SPEED_MAX, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, STICK_MAGNITUDE, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, PERP_DIST, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, ACCELERATION, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SPEED_MAX, 0.0f, 100.0f, NULL, NULL, 0, true);
 }
 #endif
 

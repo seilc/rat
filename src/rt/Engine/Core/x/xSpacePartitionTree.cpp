@@ -33,13 +33,13 @@ void add_tweaks()
         added = true;
         const char* prefix = "Debugging Options|\1Space Partition Tree|";
 
-        xAUTOTWEAK_BOOL(prefix, "render_intersect", &render_intersect, NULL, NULL, 0, true);
-        xAUTOTWEAK_BOOL(prefix, "render_empty", &render_empty, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "cast_player_point", &cast_player_point, 0, 1000, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "cast_player_sphere", &cast_player_sphere, 0, 1000, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "cast_player_line", &cast_player_line, 0, 1000, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "cast_line_length", &cast_line_length, 0.0f, 1e9f, NULL, NULL, 0, true);
-        xAUTOTWEAK_BOOL(prefix, "validate", &validate, NULL, NULL, 0, true);
+        xAUTOTWEAK_BOOL_VAR(prefix, render_intersect, NULL, NULL, 0, true);
+        xAUTOTWEAK_BOOL_VAR(prefix, render_empty, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, cast_player_point, 0, 1000, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, cast_player_sphere, 0, 1000, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, cast_player_line, 0, 1000, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, cast_line_length, 0.0f, 1e9f, NULL, NULL, 0, true);
+        xAUTOTWEAK_BOOL_VAR(prefix, validate, NULL, NULL, 0, true);
     }
 }
 #else

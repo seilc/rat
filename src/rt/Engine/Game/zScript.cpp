@@ -227,7 +227,7 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
 
     static F32 script_accel = 100.0f;
     xTEMPTWEAKS_BEGIN(prefix)
-        xAUTOTWEAK(prefix, "script_accel", &script_accel, 1.0f, 1000000000.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, script_accel, 1.0f, 1000000000.0f, NULL, NULL, 0, true);
     xTEMPTWEAKS_END
 
     if (globals.settings.AccelScripts && (padToCheck->on & k_XPAD_L1)) {

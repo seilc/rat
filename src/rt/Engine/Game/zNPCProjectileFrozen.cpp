@@ -175,11 +175,11 @@ namespace
         meltedPoolCurve.add_tweaks("Player|Frozone|Freeze|Projectile|Effect|Melted Pool|Curve|", (const char**)xDecal::animix_labels);
 
         const char* prefix = "Player|Frozone|Freeze|Projectile|Effect|Melted Pool|";
-        xAUTOTWEAK(prefix, "DECAL_LIFETIME", &DECAL_LIFETIME, 0.0f, 1000.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "DECAL_SIZE", &DECAL_SIZE, 0.0f, 1000.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "THROWN_DAMAGE", &THROWN_DAMAGE, 0, 1000, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, DECAL_LIFETIME, 0.0f, 1000.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, DECAL_SIZE, 0.0f, 1000.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, THROWN_DAMAGE, 0, 1000, NULL, NULL, 0, true);
         prefix = "Player|Frozone|Freeze|Projectile|";
-        xAUTOTWEAK(prefix, "FROZEN_LIFETIME", &FROZEN_LIFETIME, 0.0f, 1000.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, FROZEN_LIFETIME, 0.0f, 1000.0f, NULL, NULL, 0, true);
         snowConfig.AddTweaks("Player|Frozone|Freeze|Projectile|Effect|Snow|");
 #endif
 

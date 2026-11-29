@@ -41,8 +41,8 @@ void zPushableObject::AddStaticTweaks()
 {
     static tweak_callback calcDecelCB = { CalcDecel };
     const char* prefix = "Player|Context Objects|Push/Pull|";
-    xAUTOTWEAK(prefix, "SPEED_KNOCKBACK", &SPEED_KNOCKBACK, 0.0f, 100.0f, &calcDecelCB, NULL, 0, true);
-    xAUTOTWEAK(prefix, "GRID_CELL_SIZE", &GRID_CELL_SIZE, 0.0f, 100.0f, &calcDecelCB, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SPEED_KNOCKBACK, 0.0f, 100.0f, &calcDecelCB, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, GRID_CELL_SIZE, 0.0f, 100.0f, &calcDecelCB, NULL, 0, true);
 }
 #endif
 

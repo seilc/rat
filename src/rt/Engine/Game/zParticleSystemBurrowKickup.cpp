@@ -324,8 +324,8 @@ void zParticleGeneratorBurrowKickup::add_tweaks(const char* prefix)
     xAUTOTWEAK_MEMBER(prefix, a., shrap.initUpVel, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., shrap.initOutVel, 0.0f, 1e9f, NULL, NULL, 0, true);
 
-    xAUTOTWEAK(prefix, "debugInfo.attemptedEmit", &debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK(prefix, "debugInfo.failedEmit", &debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
 }
 
 void zParticleGeneratorBurrowKickup::debug_render(bool all)

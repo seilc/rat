@@ -112,26 +112,26 @@ void zFX::zPourStreamParticleSystem::scene_setup()
 
 void zFX::zPourStreamParticleSystem::add_tweaks(const char* prefix, config* dust)
 {
-    xAUTOTWEAK(prefix, "dust->min_life", &dust->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->max_life", &dust->max_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->slow", &dust->slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->max_size", &dust->max_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->min_size", &dust->min_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->velocity_min", &dust->velocity_min, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->velocity_max", &dust->velocity_max, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->r", &dust->r, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->g", &dust->g, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->b", &dust->b, 0, 255, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->emit_rate", &dust->emit_rate, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->system_emit_time", &dust->system_emit_time, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->glow", &dust->glow, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->fade_start", &dust->fade_start, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->min_rot", &dust->min_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->gravity", &dust->gravity, -10000.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->max_rot", &dust->max_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->size_delta", &dust->size_delta, -10000.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->start_velocity", &dust->start_velocity, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "dust->velocity_dir_scale", &dust->velocity_dir_scale, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->max_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->slow, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->max_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->min_size, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->velocity_min, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->velocity_max, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->r, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->g, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->b, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->emit_rate, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->system_emit_time, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->glow, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->fade_start, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->min_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->gravity, -10000.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->max_rot, -10000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->size_delta, -10000.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->start_velocity, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, dust->velocity_dir_scale, 0, 0, NULL, NULL, 0, true);
 }
 
 void zFX::zPourStreamParticleSystem::emit(const xVec3& position, const xVec3& normal, F32& emit_remaining,

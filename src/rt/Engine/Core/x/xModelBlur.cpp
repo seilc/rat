@@ -38,12 +38,12 @@ namespace {
         {
             const char* prefix = "FX|Model Blur|";
 
-            xAUTOTWEAK_BOOL(prefix, "render", &render, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "render_texture", &render_texture, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "render_opaque", &render_opaque, NULL, NULL, 0, true);
-            xAUTOTWEAK_BOOL(prefix, "render_card_spheres", &render_card_spheres, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "alpha_compare", &alpha_compare, 0, 255, NULL, NULL, 0, true);
-            xAUTOTWEAK(prefix, "min_alpha", &min_alpha, 1, 255, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render_texture, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render_opaque, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, render_card_spheres, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, alpha_compare, 0, 255, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, min_alpha, 1, 255, NULL, NULL, 0, true);
         }
 
     }

@@ -227,7 +227,7 @@ void zRatBallPlayer::SetupTweaks()
 
     sprintf(prefix, "Player|Rafting|Bound|");
 
-    xAUTOTWEAK(prefix, "RB_PLSBOUND_RADIUS", &RB_PLSBOUND_RADIUS, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, RB_PLSBOUND_RADIUS, 0.0f, 1000000000.0f, NULL, NULL, 0, true);
 
     xTWEAK_BOOL("Player|Rafting|Draw Player Bounds", &drawPlayerBounds, NULL, NULL, 0);
     xTWEAK_BOOL("Player|Rafting|Debug Draw", &debugDrawDebugLines, NULL, NULL, 0);

@@ -307,10 +307,10 @@ void zParticleGeneratorRain::add_tweaks(const char* prefix)
     xAUTOTWEAK_MEMBER(prefix, a., gravity, 0.001f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., dropWidth, 0.001f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., dropLength, 0.001f, 1e9f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "FADE_TIME", &FADE_TIME, 0.0f, 1e9f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "MAX_RENDER_DISTANCE", &MAX_RENDER_DISTANCE, 0.0f, 1e9f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "debugInfo.attemptedEmit", &debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK(prefix, "debugInfo.failedEmit", &debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, FADE_TIME, 0.0f, 1e9f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, MAX_RENDER_DISTANCE, 0.0f, 1e9f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
 }
 
 void zParticleGeneratorRain::debug_render(bool all)

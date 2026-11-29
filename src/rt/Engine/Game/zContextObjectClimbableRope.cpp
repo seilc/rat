@@ -99,23 +99,23 @@ void zContextObjectClimbableRope::AddStaticTweaks()
 {
     zContextObject::AddStaticTweaks();
     const char* prefix = "Player|Context Objects|Climbable Rope|";
-    xAUTOTWEAK(prefix, "ROPE_RADIUS", &ROPE_RADIUS, 0.0f, 1.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "ROPE_SEGMENTS", &ROPE_SEGMENTS, 1, 32, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SPEED_Y_MIN", &SPEED_Y_MIN, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SPEED_XZ_MIN", &SPEED_XZ_MIN, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "MOUNT_RADIUS", &MOUNT_RADIUS, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "DIR_COS", &DIR_COS, 0.0f, 180.0f, &cb_tweak_convert_cos, NULL, 0, true);
-    xAUTOTWEAK(prefix, "Y_ABOVE", &Y_ABOVE, 0.0f, 100.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "Y_BELOW", &Y_BELOW, 0.0f, 100.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SPEED_UP", &SPEED_UP, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SPEED_DOWN", &SPEED_DOWN, 0.0f, 10000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "GRAB_POINT_UP", &GRAB_POINT_UP, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "GRAB_POINT_DOWN", &GRAB_POINT_DOWN, 0, 0, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SWING_INPUT_ACCEL", &SWING_INPUT_ACCEL, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SWING_DAMPEN_K", &SWING_DAMPEN_K, 0.0f, 1000.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK(prefix, "SWING_DAMPEN_K_FREE", &SWING_DAMPEN_K_FREE, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, ROPE_RADIUS, 0.0f, 1.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, ROPE_SEGMENTS, 1, 32, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SPEED_Y_MIN, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SPEED_XZ_MIN, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, MOUNT_RADIUS, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, DIR_COS, 0.0f, 180.0f, &cb_tweak_convert_cos, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, Y_ABOVE, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, Y_BELOW, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SPEED_UP, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SPEED_DOWN, 0.0f, 10000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, GRAB_POINT_UP, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, GRAB_POINT_DOWN, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SWING_INPUT_ACCEL, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SWING_DAMPEN_K, 0.0f, 1000.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SWING_DAMPEN_K_FREE, 0.0f, 1000.0f, NULL, NULL, 0, true);
     static const tweak_callback recalcAngFreqCB = { RecalcAngFreq };
-    xAUTOTWEAK(prefix, "SWING_PERIOD", &SWING_PERIOD, 0.0f, 1000.0f, &recalcAngFreqCB, NULL, 0, true);
+    xAUTOTWEAK_VAR(prefix, SWING_PERIOD, 0.0f, 1000.0f, &recalcAngFreqCB, NULL, 0, true);
 }
 #endif
 

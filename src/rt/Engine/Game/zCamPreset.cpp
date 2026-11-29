@@ -242,8 +242,8 @@ void zCamPreset::add_tweaks()
     xAUTOTWEAK(prefix, "direction\001 yaw", &asset->dir.yaw, -1000000000.0f, 1000000000.0f, &cb_tweak_convert_degrees, NULL, 0, false);
     xAUTOTWEAK(prefix, "direction pitch", &asset->dir.pitch, -1000000000.0f, 1000000000.0f, &cb_tweak_convert_degrees, NULL, 0, false);
 
-    xAUTOTWEAK_BOOL(prefix, "debug->player_relative", &debug->player_relative, NULL, NULL, 0, true);
-    xAUTOTWEAK_BOOL(prefix, "debug->snap_to", &debug->snap_to, NULL, NULL, 4, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, debug->player_relative, NULL, NULL, 0, true);
+    xAUTOTWEAK_BOOL_VAR(prefix, debug->snap_to, NULL, NULL, 4, true);
 
     const char** player_labels, ** pointer_labels;
     const U32* player_ids, * pointer_ids;
