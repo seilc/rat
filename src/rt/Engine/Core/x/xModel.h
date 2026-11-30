@@ -36,9 +36,21 @@ enum eModelPoolStressor
 enum
 {
     ModelInstance_Render = 0x1,
+    ModelInstance_Eval = 0x2,
     ModelInstance_UpdateAnim = 0x4,
+    ModelInstance_ShareSkeleton = 0x8,
+    ModelInstance_RemapSkeleton = 0x10,
+    ModelInstance_AttachToBone = 0x20,
     ModelInstance_ChildTransform = 0x40,
-    ModelInstance_NoRender = 0x400
+    ModelInstance_Morph = 0x80,
+    ModelInstance_ChooseTransition = 0x100,
+    ModelInstance_DrawWire = 0x200,
+    ModelInstance_NoRender = 0x400,
+    ModelInstance_AnimColl = 0x800,
+    ModelInstance_AnimCollValid = 0x1000,
+    ModelInstance_NoMatrices = 0x2000,
+    ModelInstance_Unk0x4000 = 0x4000,
+    ModelInstance_Unk0x8000 = 0x8000
 };
 
 #define k_MAX_MODEL_LIGHTS 4
@@ -256,7 +268,7 @@ inline void xModelSetScale(xModelInstance* model, F32 scale)
 
 inline bool xModelAnimCollDirty(const xModelInstance& m)
 {
-    return (m.Flags & 0x1800) == 0x800;
+    return (m.Flags & (ModelInstance_AnimColl | ModelInstance_AnimCollValid)) == ModelInstance_AnimColl;
 }
 
 inline void xModelAnimCollApply(const xModelInstance& cm)

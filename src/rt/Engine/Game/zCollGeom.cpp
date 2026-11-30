@@ -52,24 +52,24 @@ U32 zCollGeom_EntSetup(xEnt* ent)
 
                 RpAtomic* imodel = tableList[i].colModel[0];
                 if (imodel) {
-                    xModelInstance* model = xModelInstanceAlloc(imodel, ent, 0x2000);
+                    xModelInstance* model = xModelInstanceAlloc(imodel, ent, ModelInstance_NoMatrices);
                     ent->collModel = model;
                     ent->collModel->Mat = ent->model->Mat;
 
                     while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-                        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x2000), model);
+                        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_NoMatrices), model);
                     }
                 } else {
                     imodel = tableList[i].camcolModel;
                     if (imodel) {
                         xOutInfo("COLLIS", xFUNCTION_FMT("adding camcoll model to ent (ent->id 0x%08X).\n"), ent->id);
 
-                        xModelInstance* model = xModelInstanceAlloc(imodel, ent, 0x2000);
+                        xModelInstance* model = xModelInstanceAlloc(imodel, ent, ModelInstance_NoMatrices);
                         ent->camcollModel = model;
                         ent->camcollModel->Mat = ent->model->Mat;
 
                         while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-                            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x2000), model);
+                            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_NoMatrices), model);
                         }
                     } else {
                         auto_cam_coll = false;

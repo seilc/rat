@@ -476,7 +476,7 @@ U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll)
     xASSERT_L(824, m);
     xASSERT_L(825, coll);
 
-    if (m->Flags & 0x800) xModelAnimCollApply(*m);
+    if (m->Flags & ModelInstance_AnimColl) xModelAnimCollApply(*m);
 
     isx.type = rpINTERSECTSPHERE;
     *(xSphere*)&isx.t.sphere = *b;
@@ -525,7 +525,7 @@ U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll)
 
     coll->dist *= mscale;
 
-    if (m->Flags & 0x800) xModelAnimCollRestore(*m);
+    if (m->Flags & ModelInstance_AnimColl) xModelAnimCollRestore(*m);
 
     return coll->flags & k_HIT_IT;
 }
@@ -892,7 +892,7 @@ S32 xCapsuleIsectsModelClosestToLine(const xCapsule* c, const xModelInstance* mo
     xASSERT_L(1400, model);
     xASSERT_L(1401, colls);
 
-    if (model->Flags & 0x800) xModelAnimCollApply(*model);
+    if (model->Flags & ModelInstance_AnimColl) xModelAnimCollApply(*model);
 
     RpIntersection isx;
     xSphere cbound;
@@ -932,7 +932,7 @@ S32 xCapsuleIsectsModelClosestToLine(const xCapsule* c, const xModelInstance* mo
     colls->tuv.t = HUGE;
     RpAtomicForAllIntersections(model->Data, &isx, CapsuleModelClosestToLineCB, colls);
 
-    if (model->Flags & 0x800) xModelAnimCollRestore(*model);
+    if (model->Flags & ModelInstance_AnimColl) xModelAnimCollRestore(*model);
 
     if (colls->dist < HUGE) {
         colls->flags |= k_HIT_IT;
@@ -2128,7 +2128,7 @@ U32 xRayHitsModelSingle(const xRay3* r, const xModelInstance* m, xCollis* coll)
     xASSERT_L(3037, m);
     xASSERT_L(3038, coll);
 
-    if (m->Flags & 0x800) xModelAnimCollApply(*m);
+    if (m->Flags & ModelInstance_AnimColl) xModelAnimCollApply(*m);
 
     isx.type = rpINTERSECTLINE;
     xLine3FromRay(*(xLine3*)&isx.t.line, r);
@@ -2177,7 +2177,7 @@ U32 xRayHitsModelSingle(const xRay3* r, const xModelInstance* m, xCollis* coll)
         xCollideCalcTri(coll->tri, *m, center, heading);
     }
 
-    if (m->Flags & 0x800) xModelAnimCollRestore(*m);
+    if (m->Flags & ModelInstance_AnimColl) xModelAnimCollRestore(*m);
 
     return coll->flags & k_HIT_IT;
 }
@@ -2476,7 +2476,7 @@ S32 xSphereHitsModel3(const xSphere* b, const xModelInstance* m, xCollis* colls,
         return 0;
     }
 
-    if (m->Flags & 0x800) {
+    if (m->Flags & ModelInstance_AnimColl) {
         xModelAnimCollApply(*m);
     }
 
@@ -2526,7 +2526,7 @@ S32 xSphereHitsModel3(const xSphere* b, const xModelInstance* m, xCollis* colls,
         }
     }
 
-    if (m->Flags & 0x800) xModelAnimCollRestore(*m);
+    if (m->Flags & ModelInstance_AnimColl) xModelAnimCollRestore(*m);
 
     return cbnumcs;
 }
@@ -2770,7 +2770,7 @@ bool xOBBHitsModel(const xBox& box, const xMat4x3& mat, const xModelInstance* mo
     iSphereInitBoundOBB((xSphere*)&intersection.t.sphere, &box, &mat);
 
     while (model) {
-        if (model->Flags & 0x800) {
+        if (model->Flags & ModelInstance_AnimColl) {
             xModelAnimCollApply(*model);
         }
 
@@ -2790,7 +2790,7 @@ bool xOBBHitsModel(const xBox& box, const xMat4x3& mat, const xModelInstance* mo
 
         RpAtomicForAllIntersections(model->Data, &intersection, OBBHitsModelCB, &data);
 
-        if (model->Flags & 0x800) {
+        if (model->Flags & ModelInstance_AnimColl) {
             xModelAnimCollRestore(*model);
         }
 

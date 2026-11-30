@@ -55,7 +55,7 @@ void zUIModel::InitModel()
         xModelInstanceSetID_L(66, model, asset->model);
 
         while (imodel = iModelFile_RWMultiAtomic(imodel))
-            xModelInstanceAttach(xModelInstanceAlloc(imodel, this, 0x8), model);
+            xModelInstanceAttach(xModelInstanceAlloc(imodel, this, ModelInstance_ShareSkeleton), model);
 
         if (asset->animationList && zAnimListGetNumUsed(asset->animationList) > 0) {
             atbl = zAnimListGetTable(asset->animationList);

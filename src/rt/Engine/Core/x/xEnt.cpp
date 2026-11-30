@@ -944,7 +944,7 @@ void xEntLoadModelFromDisk(xEnt* ent, const char* filename, xMemPool*)
     xModelInstanceSetID(ent->model, modelID);
 
     while (imodel = iModelFile_RWMultiAtomic(imodel)) {
-        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x8), ent->model);
+        xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton), ent->model);
     }
 }
 
@@ -967,9 +967,9 @@ xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuse
         if (nextModel) {
             reuseInstance = nextModel;
             nextModel = reuseInstance->Next;
-            xModelInstanceAttach(xModelInstanceAllocReuse(imodel, ent, 0x8, 0, NULL, reuseInstance), model);
+            xModelInstanceAttach(xModelInstanceAllocReuse(imodel, ent, ModelInstance_ShareSkeleton, 0, NULL, reuseInstance), model);
         } else {
-            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, 0x8), model);
+            xModelInstanceAttach(xModelInstanceAlloc(imodel, ent, ModelInstance_ShareSkeleton), model);
         }
     }
 
@@ -1157,7 +1157,7 @@ void xEntRender(xEnt* ent)
 
 #if DEBUG || RELEASE
     if (xDebugModeGet() == 4 && smcrecs && smcrecs[0].owner && ent->model->Data == smcrecs[0].owner->model->Data) {
-        ent->model->Flags |= 0x200;
+        ent->model->Flags |= ModelInstance_DrawWire;
     }
 
     if (gDrawInvisibleWalls && ent->collModel && ent->model != ent->collModel) {
@@ -1181,7 +1181,7 @@ shadow:
 static void xEntRender_DebugInfo(xEnt* ent)
 {
     if (xDebugModeGet() == 4) {
-        ent->model->Flags &= (U16)~0x200;
+        ent->model->Flags &= (U16)~ModelInstance_DrawWire;
         xDrawSetColor(g_PIMP_GOLD);
         xBoundDraw(&ent->bound);
     }

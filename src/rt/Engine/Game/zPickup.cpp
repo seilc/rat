@@ -167,8 +167,8 @@ bool zPickup::Init(InstanceAsset& asset_)
         return false;
     }
 
-    model->Flags &= (U16)~0x2;
-    model->Flags |= (U16)0x4000;
+    model->Flags &= (U16)~ModelInstance_Eval;
+    model->Flags |= (U16)ModelInstance_Unk0x4000;
     model->modelID = tableEntry->modelID;
 
     if (tableEntry->pulseModelID) {
@@ -182,8 +182,8 @@ bool zPickup::Init(InstanceAsset& asset_)
             return true;
         }
 
-        effect_model->Flags &= (U16)~0x2;
-        effect_model->Flags |= (U16)0x4000;
+        effect_model->Flags &= (U16)~ModelInstance_Eval;
+        effect_model->Flags |= (U16)ModelInstance_Unk0x4000;
         effect_model->modelID = tableEntry->modelID;
     } else {
         effect_model = NULL;
