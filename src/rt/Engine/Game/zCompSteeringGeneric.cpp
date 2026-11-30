@@ -42,7 +42,7 @@ void zCompSteeringGenericParams::AddTweaks(const char* parentName, const char* b
     xAUTOTWEAK(prefix, "Wander FOV", &wanderFOV, 0.0f, 1.0f, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "Wander Jitter per Sec", &wanderJitterPerSec, 0.0f, 1000.0f, NULL, NULL, 0, false);
 }
-#elif DEBUG
+#elif DEBUG || RELEASE
 // UNUSED: needed to match (speculative code)
 void zCompSteeringGenericParams::AddTweaks(const char* name)
 {
@@ -429,7 +429,7 @@ void zCompSteeringGeneric::CalculateAcc(xVec3& acc, zSteeringGenericDynamics& st
         xFAIL_MSG_L(268, "This steering type is not implemented yet!");
     }
 
-#if DEBUG
+#if DEBUG || RELEASE
     DebugRenderForce(steeringDynamics.pos, &destAcc, renderDestForce, g_BLUE);
 #endif
 
@@ -439,7 +439,7 @@ void zCompSteeringGeneric::CalculateAcc(xVec3& acc, zSteeringGenericDynamics& st
     if (params->wanderOn) {
         xVec3 WanderAcc;
         F32 WanderMag = GetWanderAcc(WanderAcc, steeringDynamics, dt);
-#if DEBUG
+#if DEBUG || RELEASE
         DebugRenderForce(steeringDynamics.pos, &WanderAcc, renderWanderForce, g_GREEN);
 #endif
 

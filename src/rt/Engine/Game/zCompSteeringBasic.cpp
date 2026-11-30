@@ -69,7 +69,7 @@ void zCompSteeringBasicParams::AddTweaks(const char* parentName, const char* bra
     xAUTOTWEAK(prefix, "Arrive Radius", &arriveRadius, 0.0f, 1000.0f, NULL, NULL, 0, false);
     xAUTOTWEAK_BOOL(prefix, "Arrive Check Object Usage", &arriveCheckObjectUsage, NULL, NULL, 0, false);
 }
-#elif DEBUG
+#elif DEBUG || RELEASE
 void zCompSteeringBasicParams::AddTweaks(const char* name)
 {
     AddTweak(name, "Steering", "__Max Force", &maxForce, 0.0f, 100.0f);

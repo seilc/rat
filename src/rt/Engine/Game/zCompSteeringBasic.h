@@ -27,7 +27,7 @@ public:
 
 #if RT_FIRST_PLAYABLE
     void AddTweaks(const char* parentName, const char* branchName); // UNUSED
-#elif DEBUG
+#elif DEBUG || RELEASE
     void AddTweaks(const char* name);
 #endif
 

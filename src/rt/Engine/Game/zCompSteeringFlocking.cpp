@@ -31,7 +31,7 @@ void zCompSteeringFlockingParams::AddTweaks(const char* parentName, const char* 
 
     zCompSteeringBasicParams::AddTweaks(parentName, branchName);
 }
-#elif DEBUG
+#elif DEBUG || RELEASE
 void zCompSteeringFlockingParams::AddTweaks(const char* name)
 {
     AddTweak(name, "Steering", "Seperation Multiplier", &seperationMultiplier, 0.0f, 100.0f);
