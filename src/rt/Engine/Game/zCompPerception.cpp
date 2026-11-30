@@ -205,9 +205,9 @@ void zCompPerception::AllAttached()
         perceivedEntity = (xEnt*)b;
     }
 
-    tanConeHTheta = itan((PI / 180.0f) * params->coneTheta);
-    tanTriHTheta = itan((PI / 180.0f) * params->triTheta);
-    tanLosHTheta = itan((PI / 180.0f) * params->losConeTheta);
+    tanConeHTheta = itan(DEG2RAD(params->coneTheta));
+    tanTriHTheta = itan(DEG2RAD(params->triTheta));
+    tanLosHTheta = itan(DEG2RAD(params->losConeTheta));
 }
 
 void zCompPerception::Detached()

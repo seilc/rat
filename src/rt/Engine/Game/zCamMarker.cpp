@@ -166,13 +166,13 @@ struct zCamWidget : xCam
         start_fov = fov;
         start_loc = spatial.coord.cart;
         start_dir = spatial.orient.quat;
-        end_fov = (PI / 180.0f) * asset->fov;
+        end_fov = DEG2RAD(asset->fov);
     }
 
     void finish_transition()
     {
         mat = end_mat;
-        fov = (PI / 180.0f) * asset->fov;
+        fov = DEG2RAD(asset->fov);
         coord_to_local(spatial.coord.cart, mat.pos);
         orient_to_local(spatial.orient.quat, mat);
         refresh_mat();
@@ -244,7 +244,7 @@ void on_change_direction(const tweak_info& info)
 {
     xCamAsset& a = *(xCamAsset*)info.context;
     xVec3& rdir = (xVec3&)a.cam_follow;
-    xVec3 dir = { (PI / 180.0f) * rdir.x, (PI / 180.0f) * rdir.y, (PI / 180.0f) * rdir.z };
+    xVec3 dir = { DEG2RAD(rdir.x), DEG2RAD(rdir.y), DEG2RAD(rdir.z) };
     xVec3 olddir = dir;
     dir.x = xrmod(dir.x); dir.z = xrmod(dir.z);
     if (dir.x != olddir.x) rdir.x = (180.0f / PI) * dir.x;
@@ -480,19 +480,19 @@ struct zCamPlayerPOI : zCam2Player
         }
 
         if (((pointer_asset*)mTarget)->valid()) {
-            set_secondary_target(((pointer_asset*)mTarget)->loc, asset.mTargetRadiusScale, (PI / 180.0f) * asset.mTargetMarginAngle);
+            set_secondary_target(((pointer_asset*)mTarget)->loc, asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
         }
         else if (((location_asset*)mTarget)->valid()) {
-            set_secondary_target(((location_asset*)mTarget)->loc, asset.mTargetRadiusScale, (PI / 180.0f) * asset.mTargetMarginAngle);
+            set_secondary_target(((location_asset*)mTarget)->loc, asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
         }
         else if (xBaseIsEntity(mTarget)) {
             xSphere entSphere;
             xBoundGetSphere(entSphere, ((xEnt*)mTarget)->bound);
-            set_secondary_target(*(xEnt*)mTarget, entSphere.r * asset.mTargetRadiusScale, (PI / 180.0f) * asset.mTargetMarginAngle);
+            set_secondary_target(*(xEnt*)mTarget, entSphere.r * asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
         }
         else switch (mTarget->baseType) {
         case eBaseTypeMovePoint:
-            set_secondary_target(*((xMovePoint*)mTarget)->pos, asset.mTargetRadiusScale, (PI / 180.0f) * asset.mTargetMarginAngle);
+            set_secondary_target(*((xMovePoint*)mTarget)->pos, asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
             break;
 
         case eBaseTypeNPC:
@@ -500,7 +500,7 @@ struct zCamPlayerPOI : zCam2Player
             if (NPCBase) {
                 xSphere entSphere;
                 xBoundGetSphere(entSphere, NPCBase->bound);
-                set_secondary_target(*NPCBase, entSphere.r * asset.mTargetRadiusScale, (PI / 180.0f) * asset.mTargetMarginAngle);
+                set_secondary_target(*NPCBase, entSphere.r * asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
             }
             break;
 
@@ -511,8 +511,8 @@ struct zCamPlayerPOI : zCam2Player
         rest_config newRest;
         get_rest_default(newRest);
         newRest.dist *= asset.mDistanceScale;
-        newRest.yaw_offset += (PI / 180.0f) * asset.mYawOffset;
-        newRest.input_center_phi += (PI / 180.0f) * asset.mPhiOffset;
+        newRest.yaw_offset += DEG2RAD(asset.mYawOffset);
+        newRest.input_center_phi += DEG2RAD(asset.mPhiOffset);
         set_rest(newRest, true, 0.0f);
 
         F32 nearWall, farWall;

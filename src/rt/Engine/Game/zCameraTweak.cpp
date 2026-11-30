@@ -60,13 +60,13 @@ void zCameraTweakGlobal_Add(U32 owner, F32 priority, F32 time, F32 pitch, F32 di
     sCamTweakList[i].owner = owner;
     sCamTweakList[i].priority = priority;
     sCamTweakList[i].time = MAX(time, 0.001f);
-    sCamTweakList[i].pitch = (PI / 180.0f) * pitch;
+    sCamTweakList[i].pitch = DEG2RAD(pitch);
     if (distMult == 0.0f)
         sCamTweakList[i].distMult = zCamGetDefault()->get_rest_dist_default();
     else
         sCamTweakList[i].distMult = distMult;
     sCamTweakList[i].pivotHeight = pivotHeight;
-    sCamTweakList[i].FOV = (PI / 180.0f) * fov;
+    sCamTweakList[i].FOV = DEG2RAD(fov);
     sCamTweakCount++;
 
     if (i == 0) {

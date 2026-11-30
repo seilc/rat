@@ -176,7 +176,7 @@ void zUIImage::DoRender() const
             rotation = currentImage.rotation - (S32)currentImage.rotation / 360 * 360;
         else
             rotation = 360.0f + (currentImage.rotation - (S32)currentImage.rotation / 360 * 360);
-        rotation = PI / 180.0f * (360.0f - rotation);
+        rotation = DEG2RAD(360.0f - rotation);
 
         F32 offx = (x1 + x2) / 2.0f;
         F32 offy = (y1 + y2) / 2.0f;

@@ -271,7 +271,7 @@ void zHangable_Update(F32 dt)
 
         xMat3x3Rot(&rotMat, &cross, ang);
 
-        F32 minArcRadians = (PI / 180.0f) * asset->minArcDegrees;
+        F32 minArcRadians = DEG2RAD(asset->minArcDegrees);
         if (ang > minArcRadians && ang > 0.005f) {
             xVec3Copy(&hangObj->rotAxis, &cross);
         }

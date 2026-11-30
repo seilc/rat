@@ -156,7 +156,7 @@ zSpringboard::zSpringboard(zSpringboardAsset* theAsset) : asset(theAsset)
     U16 size;
     xModelAssetParam* param = zEntGetModelParams(assetID, &size);
     angle = zParamGetFloat(param, size, "LaunchAngle", 90.0f);
-    F32 angleRadians = (PI / 180.0f) * angle;
+    F32 angleRadians = DEG2RAD(angle);
     cosAngle = icos(angleRadians);
     sinAngle = isin(angleRadians);
     Reset();

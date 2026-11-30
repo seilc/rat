@@ -67,11 +67,11 @@ zHeistLookoutPoint::zHeistLookoutPoint(zHeistLookoutPointAsset* theAsset) : zTri
     if (theAsset->angleMaxX == 180.0f) {
         angleMaxX = PI;
     } else {
-        angleMaxX = (PI / 180.0f) * theAsset->angleMaxX;
+        angleMaxX = DEG2RAD(theAsset->angleMaxX);
     }
 
-    angleMaxY = (PI / 180.0f) * theAsset->angleMaxY;
-    fov = (PI / 180.0f) * theAsset->fov;
+    angleMaxY = DEG2RAD(theAsset->angleMaxY);
+    fov = DEG2RAD(theAsset->fov);
     curYAngle = 0.0f;
     curXAngle = 0.0f;
 

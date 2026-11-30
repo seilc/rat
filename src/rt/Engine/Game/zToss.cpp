@@ -54,8 +54,7 @@ toss::toss(xEnt* ent, pointer_asset* dest_pointer, F32 arc_height, F32 speed, F3
     parabola_scale = arc_height / (peakDist * peakDist);
 
     xMat3x3 finalMat;
-    xMat3x3Euler(&finalMat, (PI / 180.0f) * dest_pointer->yaw, (PI / 180.0f) * dest_pointer->pitch,
-                 (PI / 180.0f) * dest_pointer->roll);
+    xMat3x3Euler(&finalMat, DEG2RAD(dest_pointer->yaw), DEG2RAD(dest_pointer->pitch), DEG2RAD(dest_pointer->roll));
     xQuatFromMat(&destQuat, &finalMat);
 
     xMat3x3* curMat = xEntGetFrame(ent);

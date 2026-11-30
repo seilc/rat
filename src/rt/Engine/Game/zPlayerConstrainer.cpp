@@ -20,8 +20,8 @@ bool zPlayerConstrainer::sCameraDisable;
 U32 zPlayerConstrainer::sDrawnFrame;
 
 xTWEAKABLE F32 cPlayerRadius = 0.65f;
-xTWEAKABLE F32 cCamMotionMarginAngle = (PI / 180.0f) * 4.0f;
-xTWEAKABLE F32 cPlayerMotionMarginAngle = (PI / 180.0f) * 6.0f;
+xTWEAKABLE F32 cCamMotionMarginAngle = DEG2RAD(4.0f);
+xTWEAKABLE F32 cPlayerMotionMarginAngle = DEG2RAD(6.0f);
 
 zPlayerConstrainer::zPlayerConstrainer()
 {

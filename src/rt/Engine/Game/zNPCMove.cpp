@@ -30,7 +30,7 @@ void zNPCMove::setup()
 
     F32 moveAngle;
     owner->GetParameter("MinMoveAngle", &moveAngle, 60.0f);
-    cos_min_move_angle = icos((PI / 180.0f) * moveAngle);
+    cos_min_move_angle = icos(DEG2RAD(moveAngle));
     zNPC::move::setup();
 }
 

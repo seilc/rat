@@ -579,7 +579,7 @@ public:
         xMat4x3& frame = *xEntGetFrame(targetEnt);
         distance = START_DISTANCE;
         spatial.orient.euler.yaw = xatan2(frame.right.x, frame.right.z);
-        spatial.orient.euler.pitch = (PI / 180.0f) * START_PITCH;
+        spatial.orient.euler.pitch = DEG2RAD(START_PITCH);
         spatial.orient.euler.roll = 0.0f;
     }
 

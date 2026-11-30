@@ -315,7 +315,7 @@ bool zCompLogicWaiter::operator()(xEnt& ent)
         xASSERT_L(441, MAX_COLLISIONS>=numCollisions);
         S32 maxCollisions = MAX_COLLISIONS - numCollisions;
         xASSERT_L(443, maxCollisions<255);
-        xBoundHitsModel(&bound[currBound], ent.collModel, pCollis, maxCollisions, 22.5f * (PI / 180.0f));
+        xBoundHitsModel(&bound[currBound], ent.collModel, pCollis, maxCollisions, DEG2RAD(22.5f));
 
         for (S32 f = 0; f < maxCollisions; f++) {
             if (pCollis[f].flags & k_HIT_IT) {
@@ -495,7 +495,7 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
         normDotUp = CLAMP(normDotUp, 0.0f, 1.0f);
         F32 angleFromFlat = xacos(normDotUp);
 
-        bool isSteepSurface = angleFromFlat > 45.0f * (PI / 180.0f);
+        bool isSteepSurface = angleFromFlat > DEG2RAD(45.0f);
 
         bool drawLine = true;
 
@@ -541,7 +541,7 @@ void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame
             pVelocity->z = pVelocity->z - collisions[i].norm.z * (normDot * (1.0f + collisionReflectionHorizontal));
 
             F32 vehicleWallAngle = xacos(xVec3Dot(&frame->mat.at, &collisions[i].norm));
-            F32 VEHICLE_FRONT_ANGLE_RANGE = 35.0f * (PI / 180.0f);
+            F32 VEHICLE_FRONT_ANGLE_RANGE = DEG2RAD(35.0f);
             if (vehicleWallAngle > PI - VEHICLE_FRONT_ANGLE_RANGE) {
                 F32 forwardSpeed = xVec3Dot(&frame->mat.at, &initialVel);
                 xVec3 forwardVel = frame->mat.at;

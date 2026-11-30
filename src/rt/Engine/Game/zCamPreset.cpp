@@ -137,7 +137,7 @@ bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
         return true;
     } else if (type == 'DYNA' && ((xDynAsset*)checkpoint)->type == xStrHash("pointer")) {
         pointer_asset* pointer = (pointer_asset*)checkpoint;
-        yaw = (PI / 180.0f) * pointer->yaw;
+        yaw = DEG2RAD(pointer->yaw);
         loc = pointer->loc;
         return true;
     } else {

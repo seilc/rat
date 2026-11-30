@@ -423,7 +423,7 @@ void zIcon_Init(zIcon* icon, zIconAsset* asset)
 
     icon->runFlags = asset->flags;
 
-    F32 yaw = (PI / 180.0f) * asset->yaw, pitch = (PI / 180.0f) * asset->pitch, roll = (PI / 180.0f) * asset->roll;
+    F32 yaw = DEG2RAD(asset->yaw), pitch = DEG2RAD(asset->pitch), roll = DEG2RAD(asset->roll);
 
     xMat3x3Euler(&icon->mat, yaw, pitch, roll);
     xVec3Copy(&icon->mat.pos, &asset->position);

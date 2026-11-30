@@ -124,12 +124,12 @@ bool zUICustomWireframe::PreRender()
 
     const F32 WIREFRAME_ROTATE_UNIT = WIREFRAME_ROTATE_SPEED / WIREFRAME_UPDATE_RATE;
     S32 rotationIndex = rotation / WIREFRAME_ROTATE_UNIT;
-    F32 phi = rotationIndex * WIREFRAME_ROTATE_UNIT * (PI / 180.0f);
+    F32 phi = DEG2RAD(rotationIndex * WIREFRAME_ROTATE_UNIT);
     F32 sinPhi = isin(phi);
     F32 cosPhi = icos(phi);
 
-    F32 sinTheta = isin(20.0f * (PI / 180.0f));
-    F32 cosTheta = icos(20.0f * (PI / 180.0f));
+    F32 sinTheta = isin(DEG2RAD(20.0f));
+    F32 cosTheta = icos(DEG2RAD(20.0f));
 
     for (U32 i = 0; i < wireframeAsset->vertexCount; i++) {
         xVec3 currVert;

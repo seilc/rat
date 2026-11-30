@@ -154,8 +154,8 @@ void zNPCCoverPoint::Init(xBase& data, xDynAsset& dynasset, size_t asset_size)
 
     xMat3x3 eulerMat;
     xMat3x3Euler(
-        &eulerMat, (PI / 180.0f) * newCP->coverPointAsset->directionYaw,
-        (PI / 180.0f) * newCP->coverPointAsset->directionPitch, (PI / 180.0f) * newCP->coverPointAsset->directionRoll);
+        &eulerMat, DEG2RAD(newCP->coverPointAsset->directionYaw),
+        DEG2RAD(newCP->coverPointAsset->directionPitch), DEG2RAD(newCP->coverPointAsset->directionRoll));
 
     newCP->playerCrossPlane.Init(eulerMat.at, newCP->coverPointAsset->location);
 }

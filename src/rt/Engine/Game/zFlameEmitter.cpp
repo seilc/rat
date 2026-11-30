@@ -531,7 +531,7 @@ void zFlameEmitter::tweak_rtod(const tweak_info&, void* value)
 void zFlameEmitter::tweak_dtor(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (PI / 180.0f) * f;
+    f = DEG2RAD(f);
 }
 
 void zFlameEmitter::update_heat_stats()

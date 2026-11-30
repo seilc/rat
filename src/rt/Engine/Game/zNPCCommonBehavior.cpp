@@ -215,10 +215,10 @@ pointer_asset* zNPCCommonMoveToTransient::HasPointer()
 bool zNPCCommonMoveToTransient::UpdateFacedDirection(F32 dt)
 {
     pointer_asset* pointer = HasPointer();
-    xVec3 direction = { isin((PI / 180.0f) * pointer->yaw), 0.0f, icos((PI / 180.0f) * pointer->yaw) };
+    xVec3 direction = { isin(DEG2RAD(pointer->yaw)), 0.0f, icos(DEG2RAD(pointer->yaw)) };
     turn_to_face(&direction, dt);
 
-    F32 COS_FACED_ANGLE = icos((PI / 180.0f) * 1.0f);
+    F32 COS_FACED_ANGLE = icos(DEG2RAD(1.0f));
     if (direction.dot(owner->frame->mat.at) > COS_FACED_ANGLE) {
         return true;
     }
@@ -336,10 +336,10 @@ void zNPCCommonInterestingIdle::updateBehavior(F32 dt)
 
 bool zNPCCommonInterestingIdle::UpdateFacedDirection(F32 dt)
 {
-    xVec3 direction = { isin((PI / 180.0f) * interestPointer->interestPointerAsset->yaw), 0.0f, icos((PI / 180.0f) * interestPointer->interestPointerAsset->yaw) };
+    xVec3 direction = { isin(DEG2RAD(interestPointer->interestPointerAsset->yaw)), 0.0f, icos(DEG2RAD(interestPointer->interestPointerAsset->yaw)) };
     turn_to_face(&direction, dt);
 
-    F32 COS_FACED_ANGLE = icos((PI / 180.0f) * 1.0f);
+    F32 COS_FACED_ANGLE = icos(DEG2RAD(1.0f));
     if (direction.dot(owner->frame->mat.at) > COS_FACED_ANGLE) {
         return true;
     }

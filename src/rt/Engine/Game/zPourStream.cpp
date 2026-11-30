@@ -305,7 +305,7 @@ zPourStreamWidget::zPourStreamWidget(zPourStreamWidgetAsset* theAsset)
     systemIdx = zFX::zPourStreamParticleSystem::register_texture(asset->textureId);
     zPourStreamManager::AddPourStreamWidget(this);
 
-    xMat3x3Euler(&pointerMat, (PI / 180.0f) * pourPointer->yaw, (PI / 180.0f) * pourPointer->pitch, (PI / 180.0f) * pourPointer->roll);
+    xMat3x3Euler(&pointerMat, DEG2RAD(pourPointer->yaw), DEG2RAD(pourPointer->pitch), DEG2RAD(pourPointer->roll));
     emitRemaining = 0.0f;
     numToEmit = 0.0f;
 }

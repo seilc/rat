@@ -187,8 +187,8 @@ void init_debug_cam(xScene&)
 
     debug_cam->cfg_common.priority = 0;
     debug_cam->cfg_common.blend_time = 0.0f;
-    debug_cam->cfg.stick_vel.x = 135.0f * (PI / 180.0f);
-    debug_cam->cfg.stick_vel.y = 90.0f * (PI / 180.0f);
+    debug_cam->cfg.stick_vel.x = DEG2RAD(135.0f);
+    debug_cam->cfg.stick_vel.y = DEG2RAD(90.0f);
     debug_cam->cfg.move_vel.assign(10.0f, 10.0f, 20.0f);
     debug_cam->cfg.slow_turn = 0.25f;
     debug_cam->cfg.slow_move = 0.25f;

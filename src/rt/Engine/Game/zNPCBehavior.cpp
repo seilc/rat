@@ -108,7 +108,7 @@ void move::setup()
 {
     F32 turn_speed_degrees;
     owner->GetParameter("TurnSpeed", &turn_speed_degrees, 180.0f);
-    turn_speed = (PI / 180.0f) * turn_speed_degrees;
+    turn_speed = DEG2RAD(turn_speed_degrees);
     owner->GetParameter("MoveSpeed", &move_speed, 4.0f);
     owner->GetParameter("MinSpeed", &min_speed, 4.0f);
     owner->GetParameter("Acceleration", &acceleration, 10.0f);

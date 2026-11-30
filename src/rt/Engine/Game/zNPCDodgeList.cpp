@@ -78,7 +78,7 @@ void zNPCDodgeListInit()
     sNPCDodgeListObjectsVelocityNormalized = (xVec3*)xMEMALLOC_L(MAX_DODGE_LIST_OBJECTS * sizeof(xVec3), 0, eMemMgrTag_Enemy, 0, 96);
     sNPCDodgeListObjectsLocation = (xVec3*)xMEMALLOC_L(MAX_DODGE_LIST_OBJECTS * sizeof(xVec3), 0, eMemMgrTag_Enemy, 0, 97);
 
-    sSinAngle = isin((PI / 180.0f) * (ZNPC_DODGE_LIST_CONE_INTERSECT_ANGLE / 2.0f));
+    sSinAngle = isin(DEG2RAD(ZNPC_DODGE_LIST_CONE_INTERSECT_ANGLE / 2.0f));
     sCos2Angle = 1.0f - xsqr(sSinAngle);
 
     zNPCDodgeListReset();

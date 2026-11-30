@@ -346,7 +346,7 @@ void zContextObjectClimbableRope::RenderAll()
 zContextObjectClimbableRope::zContextObjectClimbableRope(Asset* theAsset)
 {
     asset = theAsset;
-    asset->yaw = (PI / 180.0f) * asset->yaw;
+    asset->yaw = DEG2RAD(asset->yaw);
     xMat3x3Rot(&orientation, &xVec3::m_UnitAxisY, asset->yaw);
     xBaseInit(this, asset);
 }

@@ -206,7 +206,7 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
                 rotation -= (S32)rotation / 360 * 360;
             else
                 rotation = 360.0f + (rotation - (S32)rotation / 360 * 360);
-            rotation = (PI / 180.0f) * (360.0f - rotation);
+            rotation = DEG2RAD(360.0f - rotation);
 
             x1 -= xPivot;
             x2 -= xPivot;

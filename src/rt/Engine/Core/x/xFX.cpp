@@ -1238,7 +1238,7 @@ void xFXRibbon::debug_update(F32 dt)
         debug->spiral.orient += debug->spiral.random_orient_increase * dt * xurand();
     }
 
-    F32 old_orient = (PI / 180.0f) * debug->spiral.orient;
+    F32 old_orient = DEG2RAD(debug->spiral.orient);
     F32 orient = xrmod(old_orient);
     F32 so = isin(orient), co = icos(orient);
     xVec3 onorm = { norm.x * co, so, norm.z * co };

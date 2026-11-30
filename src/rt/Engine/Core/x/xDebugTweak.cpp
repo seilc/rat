@@ -3288,7 +3288,7 @@ void tweak_rtod(const tweak_info&, void* value)
 void tweak_dtor(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (PI / 180.0f) * f;
+    f = DEG2RAD(f);
 }
 
 const tweak_callback cb_tweak_convert_degrees = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, tweak_rtod, tweak_dtor };
@@ -3302,7 +3302,7 @@ void tweak_acos(const tweak_info&, void* value)
 void tweak_cos(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = icos((PI / 180.0f) * f);
+    f = icos(DEG2RAD(f));
 }
 
 const tweak_callback cb_tweak_convert_cos = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, tweak_acos, tweak_cos };

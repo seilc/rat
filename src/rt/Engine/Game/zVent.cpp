@@ -386,7 +386,7 @@ void zVent::tweakRToD(const tweak_info&, void* value)
 void zVent::tweakDToR(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (PI / 180.0f) * f;
+    f = DEG2RAD(f);
 }
 
 void zVent::debugInit()

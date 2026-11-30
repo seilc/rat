@@ -50,15 +50,15 @@ void zCamTargetSpline::ApplyBeadValues(bool lazy)
 {
     const zCameraCurve::BeadInfo& beadInfo = mCurveFollower.InterpBeadInfo();
 
-    set_secondary_target(mCameraPathPosSprung, beadInfo.mTargetRadius, (PI / 180.0f) * beadInfo.mTargetMarginAngle);
+    set_secondary_target(mCameraPathPosSprung, beadInfo.mTargetRadius, DEG2RAD(beadInfo.mTargetMarginAngle));
 
     mYOffset = mCurveFollower.InterpBeadInfo().mYOffset;
 
     rest_config newRest;
     get_rest_default(newRest);
     newRest.dist *= beadInfo.mDistanceScale;
-    newRest.yaw_offset += (PI / 180.0f) * beadInfo.mLeadOffset;
-    newRest.input_center_phi += (PI / 180.0f) * beadInfo.mPitchOffset;
+    newRest.yaw_offset += DEG2RAD(beadInfo.mLeadOffset);
+    newRest.input_center_phi += DEG2RAD(beadInfo.mPitchOffset);
     set_rest(newRest, lazy, 0.0f);
 
     F32 nearWall, farWall;
