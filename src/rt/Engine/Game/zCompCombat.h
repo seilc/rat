@@ -8,7 +8,7 @@
 class zCompCombatParams : public zCompParameters
 {
 public:
-    zCompCombatParams();
+    zCompCombatParams() { SetDefaults(); }
 
     S32 hitPoints;
     xHierarchyBoundInitData* hierarchy;
@@ -16,7 +16,14 @@ public:
     zCombatAttack* attackTableStates;
     U16 stateCount;
 
-    virtual void SetDefaults();
+    virtual void SetDefaults()
+    {
+        hitPoints = 100;
+        hierarchy = NULL;
+        masterRadius = 0.0f;
+        attackTableStates = NULL;
+        stateCount = 0;
+    }
 };
 
 class zCompCombat : public zICompCombat

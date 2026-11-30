@@ -5,6 +5,7 @@
 #include "zNPCTypes.h"
 #include "xEnt.h"
 #include "xEntDrive.h"
+#include "zNPCHelper.h"
 
 class zNPCBase;
 
@@ -121,6 +122,7 @@ public:
     xVec3* GetHeading() { return &frame->mat.at; }
     F32 GetYaw() { return xatan2(frame->mat.at.x, frame->mat.at.z); }
     xEntFrame* GetFrame() { return frame; }
+    xMat4x3* GetFrameMat() { return &frame->mat; }
     xModelInstance* GetModel() { return model; }
     F32 GetModelScale() { return Params()->modelScale; }
     F32 GetDistance2(const xVec3* v) { return v->Distance2(frame->mat.pos); }
@@ -128,10 +130,16 @@ public:
     virtual void AllAttached() {}
     virtual void SetParameters(const zCompParameters* parameters) { this->parameters = (const zICompNPCEntityParams*)parameters; }
     U32 GetShadowBoneIndex() { return 0; }
+    void RotateNPCLocalToWorld(xVec3& oWorld, const xVec3& iLocal);
 
 private:
     const zICompNPCEntityParams* Params() { return parameters; }
 };
+
+inline void zICompNPCEntity::RotateNPCLocalToWorld(xVec3& oWorld, const xVec3& iLocal)
+{
+    zNPCHelper::RotateLocalToWorld(oWorld, iLocal, frame->mat.at);
+}
 
 void zICompNPCEntity_ScaleModel(xModelInstance* modelInst, xVec3& scale);
 

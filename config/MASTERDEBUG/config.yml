@@ -220,6 +220,10 @@ add_relocations:
   type: sda21
   target: "@1008!.sdata2:0x803C8058"
   addend: -4
+- source: .text:0x8019F684
+  type: sda21
+  target: "gThiefPickUpObjOrient!.sdata:0x803BF5F0"
+  addend: -4
 - source: .text:0x8019F688
   type: sda21
   target: "g_I3!.sbss:0x803C1010"

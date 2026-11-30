@@ -17,6 +17,7 @@ public:
     void Update(F32 dt);
     void Drop();
     void HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetId);
+    void Picked(xEnt* owner) { carriedBy = owner; }
     xEnt* CarriedBy() { return carriedBy; }
 
 protected:

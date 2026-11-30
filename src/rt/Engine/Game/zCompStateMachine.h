@@ -100,6 +100,7 @@ public:
     virtual S32 GetGlobalStateEnum() { return -1; }
     virtual S32 GetEventsBufferSize() { return 4; }
 
+    zCompState* GetCurrentState() { return currentState; }
     zCompState* GetState(S32 stateEnum) { xASSERT_L(RT_FIRST_PLAYABLE ? 244 : 243, stateEnum<numberOfStates); return states[stateEnum]; }
     S32 GetCurrentStateEnum();
     bool RunStateTests(zCompState* ownerState, F32 dt);
@@ -149,6 +150,7 @@ public:
     virtual bool SystemEvent(xBase*, xBase*, U32, const F32*, xBase*, U32) { return false; }
 
     void SwitchState(S32 newStateEnum) { stateMachine->SwitchState(stateEnum, newStateEnum); }
+    void PushState(S32 newStateEnum) { stateMachine->PushState(stateEnum, newStateEnum); }
     void PopState() { stateMachine->PopState(stateEnum); }
     S32 GetStateEnum() { return stateEnum; }
 };

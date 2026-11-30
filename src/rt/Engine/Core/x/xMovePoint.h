@@ -50,4 +50,9 @@ inline xMovePoint* xMovePointGetPoint(const xMovePoint* m, U16 n)
 
 inline F32 xMovePointGetDelay(const xMovePoint* m); // UNUSED
 
+inline F32 xMovePointGetArenaRadius(const xMovePoint* m)
+{
+    return m->asset->arenaRadius;
+}
+
 #endif
