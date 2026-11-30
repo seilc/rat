@@ -21,6 +21,7 @@ public:
     void Update(zMiniGameRatOnBallPlayer* player, xMat4x3* directionMat, F32 dt);
     void Apply(xMat4x3* applyToMat, F32 dt);
 
+    xVec3 GetVelocity() { return velocity; }
     xVec3 GetTurbo() { return turboVec; }
 
 protected:
@@ -93,8 +94,12 @@ public:
 
     virtual bool IsJumping() const { return false; }
     bool IsActive() { return lifeState == 0; }
+    bool IsStageDead() { return lifeState == 2; }
+    zRatOnBallForces* GetForces() { return &forces; }
 
+    void GameStartReset() { stagesWon = 0; }
     S32 GetStagesWon() { return stagesWon; }
+    void StageWon() { stagesWon++; }
 
 protected:
     xModelInstance* ballModel;

@@ -50,6 +50,7 @@ public:
     virtual void Render();
     virtual void AddType(S32 id, F32 likelyhood, F32 activeTime, U32 modelID, U32 soundID);
     virtual F32 GetActiveTime(S32 id) { return type[id].activeTime; }
+    xVec3* GetAvailablePos() { return &available.position.pos; }
 };
 
 #endif
