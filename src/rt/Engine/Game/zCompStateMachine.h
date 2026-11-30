@@ -59,6 +59,16 @@ class zCompStateTransEventFIFO
     S32 poolUsed;
     S32 front;
     S32 end;
+
+public:
+    zCompStateTransEventFIFO();
+    S32 Initialize(S32 size);
+    zCompStateTransEventFIFO(zCompStateTransEvent* eventsPool, S32 size);
+    bool PushEvent(eStateTranstitionType transtitionType, zCompState* fromState, zCompState* toState);
+    bool PushEvent(zCompStateTransEvent* event);
+    zCompStateTransEvent* PopEvent();
+    void Clear();
+    bool AppendDebugString(char* string, S32 stringSize, bool markLast);
 };
 
 class zCompStateMachine : public zICompLogic
@@ -72,6 +82,8 @@ class zCompStateMachine : public zICompLogic
     zCompState* defaultState;
 
 public:
+    zCompStateMachine();
+
     virtual S32 Initialize();
     virtual void Attached();
     virtual void Detached();
@@ -90,13 +102,24 @@ public:
 
     zCompState* GetState(S32 stateEnum) { xASSERT_L(RT_FIRST_PLAYABLE ? 244 : 243, stateEnum<numberOfStates); return states[stateEnum]; }
     S32 GetCurrentStateEnum();
+    bool RunStateTests(zCompState* ownerState, F32 dt);
+    bool RunTests(zCompStateTest* tests, F32 dt, zCompState* ownerState);
+    void AppendTest(zCompStateTest* testToAppend, zCompStateTest** linkedList);
+    zCompStateTest* NewTest(zCompState* toState, zCompStateTestFunc test, eStateTranstitionType type, F32 testPeriod);
     void AddSwitchTest(S32 fromStateEnum, S32 toStateEnum, zCompStateTestFunc test, F32 testPeriod = 0.0f);
     void AddPushTest(S32 fromStateEnum, S32 toStateEnum, zCompStateTestFunc test, F32 testPeriod);
     void AddPopTest(S32 fromStateEnum, zCompStateTestFunc test, F32 testPeriod);
     void SwitchState(S32 fromStateEnum, S32 toStateEnum);
+    void PushState(S32 fromStateEnum, S32 toStateEnum);
     void PopState(S32 stateEnum);
     void PushStateOnLast(S32 toStateEnum);
     void SwitchLastState(S32 toStateEnum);
+    void AddTranstitionEvent(eStateTranstitionType transtitionType, zCompState* fromState, zCompState* toState);
+    void HandleStateTranstitions();
+    void HandleSwitch(zCompState* fromState, zCompState* toState);
+    void HandlePop(zCompState* fromState);
+    void HandlePush(zCompState* fromState, zCompState* toState);
+    bool AppendDebugString(char* string, S32 stringSize);
 };
 
 class zCompState
@@ -111,6 +134,7 @@ class zCompState
 public:
     zCompState();
 
+    void Reset() { prevState = NULL; }
     virtual void Update(zNPCBase*, F32) {}
     virtual void Enter(zNPCBase* owner) { Resume(owner); }
     virtual void Exit(zNPCBase*) {}
@@ -126,6 +150,7 @@ public:
 
     void SwitchState(S32 newStateEnum) { stateMachine->SwitchState(stateEnum, newStateEnum); }
     void PopState() { stateMachine->PopState(stateEnum); }
+    S32 GetStateEnum() { return stateEnum; }
 };
 
 inline S32 zCompStateMachine::GetCurrentStateEnum()
