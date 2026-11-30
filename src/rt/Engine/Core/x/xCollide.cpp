@@ -2512,7 +2512,7 @@ S32 xSphereHitsModel3(const xSphere* b, const xModelInstance* m, xCollis* colls,
 
     RpAtomicForAllIntersections(m->Data, &isx, sphereHitsModel3CB, colls);
 
-    if (colls->flags & 0x1F00) {
+    if (colls->flags & k_HIT_CALC_ALL) {
         for (idx = 0; idx < cbnumcs; idx++) {
             if (colls[idx].flags & k_HIT_IT) {
                 if (colls[idx].flags & k_HIT_CALC_TRI) xCollideCalcTri(colls[idx].tri, *m, *(xVec3*)&cbisx_local.t.sphere.center, colls[idx].tohit);

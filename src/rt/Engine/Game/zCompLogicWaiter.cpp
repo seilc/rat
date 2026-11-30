@@ -363,7 +363,7 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
     memset(collisions, 0, sizeof(collisions));
     for (i = 0; i < MAX_COLLISIONS; i++) {
         collisionUserFlags[i] = 0;
-        collisions[i].flags = 0x1f00;
+        collisions[i].flags = k_HIT_CALC_ALL;
     }
 
     currBound = 0;

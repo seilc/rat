@@ -96,7 +96,7 @@ S32 zVent::checkHitPlayer(xEnt* tgt, xCollis* collide)
 
     colrec->optr = tgt;
     colrec->oid = tgt->id;
-    colrec->flags = 0x1F00;
+    colrec->flags = k_HIT_CALC_ALL;
 
     xBoundHitsBound(&bnd, &tgt->bound, colrec);
 
