@@ -201,6 +201,11 @@ struct zPlayer : zEnt
         return pad;
     }
 
+    xSurface* GetFloorSurface() const
+    {
+        return floor_surface;
+    }
+
     virtual void SetEnemyIsNear(bool isit);
     virtual void EnemyKilled(zNPC::zNPCCommon* npc);
     virtual bool IsJumping() const = 0;
