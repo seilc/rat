@@ -62,6 +62,7 @@ struct zPlayer : zEnt
     zPlayerActionManager actionManager;
     S32 index;
 
+    zPlayer();
     virtual void Init(xEntAsset* asset);
     virtual void SceneSetup();
     virtual void SceneEnter(zScene*);
@@ -210,6 +211,7 @@ struct zPlayer : zEnt
     virtual void EnemyKilled(zNPC::zNPCCommon* npc);
     virtual bool IsJumping() const = 0;
     virtual void ParseIni();
+    xAnimTable* CreateAnimTable();
     virtual void AddStates(xAnimTable* table);
     virtual void AddTransitions(xAnimTable*);
     virtual void InitActions() = 0;

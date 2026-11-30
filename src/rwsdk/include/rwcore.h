@@ -559,6 +559,7 @@ struct _rwDlNBTDataTag
 };
 
 typedef RwFrame* (*RwFrameCallBack)(RwFrame* frame, void* data);
+typedef RwTexture* (*RwTextureCallBack)(RwTexture* texture, void* pData);
 typedef RwTexture* (*RwTextureCallBackRead)(const RwChar* name, const RwChar* maskName);
 
 #define RwIm3DVertexSetNormal(_vert, _imx, _imy, _imz)  \
@@ -676,6 +677,7 @@ typedef RwTexture* (*RwTextureCallBackRead)(const RwChar* name, const RwChar* ma
 #define RwRasterGetStrideMacro(_raster) ((_raster)->stride)
 #define RwRasterGetTypeMacro(_raster) (((_raster)->cType) & rwRASTERTYPEMASK)
 #define RwRasterGetWidthMacro(_raster) ((_raster)->width)
+#define RwTextureAddRefMacro(_tex) (((_tex)->refCount++), (_tex))
 #define RwTextureGetNameMacro(_tex) ((_tex)->name)
 #define RwTextureGetRasterMacro(_tex) ((_tex)->raster)
 #define rwTEXTUREADDRESSINGUMASK 0x00000F00
@@ -725,6 +727,7 @@ RwMatrix* RwFrameGetLTM(RwFrame* frame);
 RwFrame* RwFrameGetRoot(const RwFrame* frame);
 RwFrame* RwFrameOrthoNormalize(RwFrame* frame);
 RwFrame* RwFrameRotate(RwFrame* frame, const RwV3d* axis, RwReal angle, RwOpCombineType combine);
+RwFrame* RwFrameSetIdentity(RwFrame* frame);
 RwFrame* RwFrameTransform(RwFrame* frame, const RwMatrix* transform, RwOpCombineType combine);
 RwFrame* RwFrameTranslate(RwFrame* frame, const RwV3d* translation, RwOpCombineType combine);
 RwFrame* RwFrameUpdateObjects(RwFrame* frame);
@@ -748,6 +751,10 @@ RwRaster* RwRasterPushContext(RwRaster* raster);
 RwRaster* RwRasterRenderFast(RwRaster* raster, RwInt32 x, RwInt32 y);
 RwRaster* RwRasterSetFromImage(RwRaster* raster, RwImage* image);
 RwRaster* RwRasterUnlock(RwRaster* raster);
+RwBool RwTexDictionaryDestroy(RwTexDictionary* dict);
+const RwTexDictionary* RwTexDictionaryForAllTextures(const RwTexDictionary* dict, RwTextureCallBack fpCallBack, void* pData);
+RwTexture* RwTexDictionaryRemoveTexture(RwTexture* texture);
+RwTexDictionary* RwTexDictionaryStreamRead(RwStream* stream);
 RwTexture* RwTextureCreate(RwRaster* raster);
 RwBool RwTextureDestroy(RwTexture* texture);
 RwBool RwTextureSetAutoMipmapping(RwBool enable);
@@ -798,6 +805,7 @@ RwRaster* RwRasterGetParent(const RwRaster* raster);
 RwInt32 RwRasterGetStride(const RwRaster* raster);
 RwInt32 RwRasterGetType(const RwRaster* raster);
 RwInt32 RwRasterGetWidth(const RwRaster* raster);
+RwTexture* RwTextureAddRef(RwTexture* texture);
 RwChar* RwTextureGetName(RwTexture* texture);
 RwRaster* RwTextureGetRaster(const RwTexture* texture);
 RwTexture* RwTextureSetAddressing(RwTexture* texture, RwTextureAddressMode addressing);
@@ -840,6 +848,7 @@ void _rwDlTokenWaitDone(RwUInt16 token);
 #define RwRasterGetStride(_raster) RwRasterGetStrideMacro(_raster)
 #define RwRasterGetType(_raster) RwRasterGetTypeMacro(_raster)
 #define RwRasterGetWidth(_raster) RwRasterGetWidthMacro(_raster)
+#define RwTextureAddRef(_tex) RwTextureAddRefMacro(_tex)
 #define RwTextureGetName(_tex) RwTextureGetNameMacro(_tex)
 #define RwTextureGetRaster(_tex) RwTextureGetRasterMacro(_tex)
 #define RwTextureSetAddressing(_tex, _addressing) RwTextureSetAddressingMacro(_tex, _addressing)

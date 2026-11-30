@@ -294,7 +294,9 @@ private:
 public:
     zPlayerCarryInfo carry;
 
+    zCommonPlayer();
     virtual bool IsFloorColliding() const;
+    virtual bool IsJumping() const;
     virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
     virtual void BreakGrab();
     void DisableGravity(bool gravityDisabled) { if (gravityDisabled) Set_gravityDisabled(); else Clear_gravityDisabled(); }

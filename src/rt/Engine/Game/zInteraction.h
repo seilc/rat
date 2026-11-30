@@ -4,6 +4,7 @@
 #include "xBase.h"
 #include "zInteractionAsset.h"
 
+struct xAnimTable;
 struct xEnt;
 struct zCommonPlayer;
 struct zEntTrigger;
@@ -43,6 +44,12 @@ public:
 protected:
     F32 logoAlpha;
     zEntTrigger* trigger;
+};
+
+class zLaunch : public zInteraction
+{
+public:
+    static xAnimTable* CreateAnimTable();
 };
 
 #endif

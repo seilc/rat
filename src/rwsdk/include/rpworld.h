@@ -477,6 +477,7 @@ RwBool RpWorldPluginAttach(void);
 RpWorld* RpWorldRemoveCamera(RpWorld* world, RwCamera* camera);
 RpWorld* RpWorldRemoveLight(RpWorld* world, RpLight* light);
 RpWorld* RpWorldRender(RpWorld* world);
+RpWorld* RpWorldStreamRead(RwStream* stream);
 RwBool RpWorldValidatePlugins(RpWorld* world);
 RpWorld* RwCameraGetWorld(const RwCamera* camera);
 void RxGameCubeAllInOneSetRenderCallBack(RxPipelineNode* node, RxGameCubeAllInOneCallBack callback);

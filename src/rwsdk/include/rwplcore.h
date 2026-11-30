@@ -32,8 +32,10 @@ typedef unsigned long long RwUInt64;
 #define MACRO_START do
 #define MACRO_STOP while (0)
 
+typedef struct RwChunkHeaderInfo RwChunkHeaderInfo;
 typedef struct RwDevice RwDevice;
 typedef struct RwEngineOpenParams RwEngineOpenParams;
+typedef struct RwError RwError;
 typedef struct RwFreeList RwFreeList;
 typedef struct RwGlobals RwGlobals;
 typedef struct RwLLLink RwLLLink;
@@ -316,6 +318,15 @@ struct RwMemory
     RwUInt32 length;
 };
 
+struct RwChunkHeaderInfo
+{
+    RwUInt32 type;
+    RwUInt32 length;
+    RwUInt32 version;
+    RwUInt32 buildNum;
+    RwBool isComplex;
+};
+
 enum RwOpCombineType
 {
     rwCOMBINEREPLACE,
@@ -571,6 +582,12 @@ struct RwVideoMode
     RwInt32 format;
 };
 
+struct RwError
+{
+    RwInt32 pluginID;
+    RwInt32 errorCode;
+};
+
 typedef int (*vecSprintfFunc)(RwChar* buffer, const RwChar* format, ...);
 typedef int (*vecVsprintfFunc)(RwChar* buffer, const RwChar* format, va_list argptr);
 typedef RwChar* (*vecStrcpyFunc)(RwChar* dest, const RwChar* srce);
@@ -769,6 +786,14 @@ struct RwObject
     MACRO_STOP
 
 #define rwInvSqrtMacro(_recip, _input) ( *(_recip) = _rwInvSqrt(_input) )
+#define rwLIBRARYCURRENTRWVERSION 3
+#define rwLIBRARYCURRENTMAJORREVISION 7
+#define rwLIBRARYCURRENTMINORREVISION 0
+#define rwLIBRARYCURRENTBINARYREVISION 2
+
+#define rwLIBRARYCURRENTVERSION \
+    ((rwLIBRARYCURRENTRWVERSION << 16) | (rwLIBRARYCURRENTMAJORREVISION << 12) | (rwLIBRARYCURRENTMINORREVISION << 8) | (rwLIBRARYCURRENTBINARYREVISION))
+
 #define rwLLLinkGetData(linkvar,type,entry) ((type *)(((RwUInt8 *)(linkvar))-offsetof(type,entry)))
 #define rwLLLinkGetNext(linkvar) ((linkvar)->next)
 #define rwLLLinkInitialize(linkvar) ( (linkvar)->prev = (RwLLLink *)NULL, (linkvar)->next = (RwLLLink *)NULL )
@@ -877,6 +902,7 @@ RwBool RwEngineOpen(RwEngineOpenParams* initParams);
 RwBool RwEngineStart(void);
 RwBool RwEngineStop(void);
 RwBool RwEngineTerm(void);
+RwError* RwErrorGet(RwError* code);
 RwMatrix* RwMatrixInvert(RwMatrix* dst, const RwMatrix* src);
 RwMatrix* RwMatrixMultiply(RwMatrix* dst, const RwMatrix* src1, const RwMatrix* src2);
 RwMatrix* RwMatrixOrthoNormalize(RwMatrix* dst, const RwMatrix* src);
@@ -893,6 +919,7 @@ RwBool RwStreamClose(RwStream* stream, void* pData);
 RwBool RwStreamFindChunk(RwStream* stream, RwUInt32 type, RwUInt32* lengthOut, RwUInt32* versionOut);
 RwStream* RwStreamOpen(RwStreamType type, RwStreamAccessType accessType, const void* pData);
 RwUInt32 RwStreamRead(RwStream* stream, void* buffer, RwUInt32 length);
+RwStream* RwStreamReadChunkHeaderInfo(RwStream* stream, RwChunkHeaderInfo* chunkHeaderInfo);
 RwStream* RwStreamReadInt16(RwStream* stream, RwInt16* ints, RwUInt32 numBytes);
 RwStream* RwStreamReadInt32(RwStream* stream, RwInt32* ints, RwUInt32 numBytes);
 RwStream* RwStreamReadReal(RwStream* stream, RwReal* reals, RwUInt32 numBytes);

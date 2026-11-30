@@ -6,6 +6,8 @@
 
 class xNurbs : public xBaseAsset
 {
+    friend void* Spline_Read(void*, U32, void* indata, U32 insize, U32* outsize);
+
     S32 degree;
     S32 knotMaxIndex;
     S32 controlMaxIndex;

@@ -698,7 +698,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zActionLine.cpp"),
             GameObject(Matching, "rt/Engine/Game/zAnimCache.cpp"),
             GameObject(Matching, "rt/Engine/Game/zAnimList.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zAssetTypes.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zAssetTypes.cpp"),
             GameObject(Matching, "rt/Engine/Game/zBase.cpp"),
             GameObject(Matching, "rt/Engine/Game/zCheat.cpp"),
             GameObject(Matching, "rt/Engine/Game/zCollGeom.cpp"),
