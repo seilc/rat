@@ -69,6 +69,7 @@ struct zNPCTypesTable
 
 zNPCTypesTable* zNPCTypes_GetTable();
 zNPCTypesTable* zNPCTypes_GetTableEntry(eNPCType npcType);
+eBrainType zNPCTypes_GetNPCBrainType(eNPCType npcType); // UNUSED
 eNPCType zNPCTypes_GetNPCType(eBrainType brainType);
 void zNPCTypes_Prepare();
 

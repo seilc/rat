@@ -20,4 +20,14 @@ struct zNPCAssetSwarm : zNPCAssetRATS
     F32 oneShotSoundMaxTime;
 };
 
+struct zNPCAssetSwarmOwl : zNPCAssetSwarm
+{
+    enum { VERSION = 1 };
+};
+
+struct zNPCAssetSwarmBug : zNPCAssetSwarm
+{
+    enum { VERSION = 1 };
+};
+
 #endif

@@ -5,6 +5,8 @@
 
 struct zNPCAssetInstaKill : zNPCAssetRATS
 {
+    enum { VERSION = 2 };
+
     U32 firstMovePoint;
 };
 

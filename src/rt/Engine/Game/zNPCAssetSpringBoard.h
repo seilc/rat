@@ -5,6 +5,8 @@
 
 struct zNPCAssetSpringBoard : zNPCAssetRATS
 {
+    enum { VERSION = 1 };
+
     U32 firstMovePoint;
 };
 
