@@ -132,6 +132,14 @@ add_relocations:
   type: sda21
   target: "@1254!.sbss2:0x803C9680"
   addend: -4
+- source: .text:0x800E92D8
+  type: sda21
+  target: "@1255!.sbss2:0x803C96A0"
+  addend: -4
+- source: .text:0x800E92FC
+  type: sda21
+  target: "@1256!.sbss2:0x803C96C0"
+  addend: -4
 - source: .text:0x800EB8D4
   type: sda21
   target: "@724!.sbss2:0x803C96E0"

@@ -7,6 +7,8 @@
 
 struct xVec3;
 
+#define xToUpper(c) (((c) >= 'a' && (c) <= 'z') ? (c) - 32 : (c))
+
 struct substr
 {
     const char* text;

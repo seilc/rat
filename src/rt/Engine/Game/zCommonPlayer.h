@@ -323,7 +323,9 @@ public:
 
     void Clear_UseMidSphere() { uCommonPlayerFlags &= ~(1 << 14); }
 
+    U32 GetExperiencePointsToUpgrade();
     void GiveExperiencePoints(U32 points);
+    S32 GetAvailableUpgradePoints();
     U32 GetExperiencePoints() { return expPoints; }
     inline U32 GetNukes(); // UNUSED
     F32 GetNoiseLevel();
