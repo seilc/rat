@@ -770,7 +770,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zUIUserString.cpp"),
             GameObject(Matching, "rt/Engine/Game/zVar.cpp"),
             GameObject(Matching, "rt/Engine/Game/zVolume.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zWaterhose.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zWaterhose.cpp"),
             GameObject(Matching, "rt/Engine/Game/zZipLine.cpp"),
             GameObject(Matching, "rt/Engine/Core/gc/screenshot.c", sym="off"),
             GameObject(Matching, "rt/Engine/Core/x/xCollideSpherePolygon.cpp", sym="on"),

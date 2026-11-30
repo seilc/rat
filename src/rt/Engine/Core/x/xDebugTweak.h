@@ -267,7 +267,9 @@ inline void _t_auto_tweak(const char* prefix, const char* name, xColor* v, S32 v
 #define xTEMPTWEAKS_END }
 
 #else
+inline void xDebugAddTweak(const char*, const S32*, S32, S32, const tweak_callback*, void*, U32) {}
 inline void xDebugAddTweak(const char*, const U32*, U32, U32, const tweak_callback*, void*, U32) {}
+inline void xDebugAddTweak(const char*, const U8*, U8, U8, const tweak_callback*, void*, U32) {}
 inline void xDebugAddTweak(const char*, const F32*, F32, F32, const tweak_callback*, void*, U32) {}
 inline void xDebugAddBranchTweak(const char*, const tweak_callback*, void*, U32 = 0x2) {}
 
