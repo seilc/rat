@@ -142,6 +142,7 @@ struct xCam
 
     bool started() const { return flags & 0x1; }
     bool blending() const { return blender != NULL; }
+    xCamBlend* get_blender() const { return blender; }
     bool active();
     bool blendingTo() const; // UNUSED
     bool blendingFrom() const; // UNUSED
