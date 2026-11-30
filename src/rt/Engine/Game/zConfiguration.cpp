@@ -127,14 +127,14 @@ U32 zConfig_findNextScene(U32 sceneID, U32 numChars, U32& startIdx)
 
     for (U32 i = startIdx; i < scene_player_map_max; i++) {
         const U32& _tag = scene_player_map[i].scene_tag;
-        char c0 = (_tag >> 24) & 0xFF,
-             c1 = (_tag >> 16) & 0xFF,
-             c2 = (_tag >> 8) & 0xFF,
-             c3 = _tag & 0xFF,
-             s0 = (sceneID >> 24) & 0xFF,
-             s1 = (sceneID >> 16) & 0xFF,
-             s2 = (sceneID >> 8) & 0xFF,
-             s3 = sceneID & 0xFF;
+        char c0 = (_tag >> 24) & 0xFF;
+        char c1 = (_tag >> 16) & 0xFF;
+        char c2 = (_tag >> 8) & 0xFF;
+        char c3 = _tag & 0xFF;
+        char s0 = (sceneID >> 24) & 0xFF;
+        char s1 = (sceneID >> 16) & 0xFF;
+        char s2 = (sceneID >> 8) & 0xFF;
+        char s3 = sceneID & 0xFF;
 
         switch (numChars) {
         case 1:

@@ -259,8 +259,13 @@ void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F3
 
 S32 _iAnimSKBNumExtract(iAnimSKBHeader* data, U32 bone)
 {
-    U32 i, keyfirst, keylast, tranCount = data->TranCount, kcount = data->KeyCount, bcount = data->BoneCount,
-        tcount = data->TimeCount;
+    U32 i;
+    U32 keyfirst;
+    U32 keylast;
+    U32 tranCount = data->TranCount;
+    U32 kcount = data->KeyCount;
+    U32 bcount = data->BoneCount;
+    U32 tcount = data->TimeCount;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
     S16* times = (S16*)(keys + kcount);
     S16* tran = times + ((tcount + 1) & ~1);

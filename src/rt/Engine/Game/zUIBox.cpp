@@ -274,8 +274,16 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
             RwCamera* camera = globals.screen == NULL ? RwCameraGetCurrentCamera() : globals.screen->icam;
             RwReal cz = camera ? RwCameraGetNearClipPlane(camera) : 0.01f, cooz = 1.0f / z;
 
-            F32 offset_x = 0.0f, offset_y = 0.0f, offset_px = 0.0f, offset_py = 0.0f, offset_cx = 0.0f, offset_cy = 0.0f,
-                x_sign = 1.0f, y_sign = 1.0f, g_center_x = 1000.0f, g_center_y = 1000.0f;
+            F32 offset_x = 0.0f;
+            F32 offset_y = 0.0f;
+            F32 offset_px = 0.0f;
+            F32 offset_py = 0.0f;
+            F32 offset_cx = 0.0f;
+            F32 offset_cy = 0.0f;
+            F32 x_sign = 1.0f;
+            F32 y_sign = 1.0f;
+            F32 g_center_x = 1000.0f;
+            F32 g_center_y = 1000.0f;
 
             RwIm2DVertexSetScreenX(&vertex[0], ulx + offset_x + offset_px + x_sign * offset_cx);
             RwIm2DVertexSetScreenY(&vertex[0], uly + offset_y + offset_py + y_sign * offset_cy);
