@@ -126,7 +126,7 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
     t->rate_time = 0.0f;
     t->rate_fraction = 0.0f;
     t->rate_fraction_cull = 0.0f;
-    t->oocull_distance_sqr = (pea->emit_flags & 0x2) ? 1.0f / pea->cull_dist_sqr : 0.0f;
+    t->oocull_distance_sqr = (pea->emit_flags & k_XPAREMITTER_CULL_DIST) ? 1.0f / pea->cull_dist_sqr : 0.0f;
 
     t->emit_volume = NULL;
 
@@ -308,7 +308,7 @@ static S32 xParEmitterCull(xParEmitter* pe, xPar* p)
     xASSERT_L(538, p);
 
     xParEmitterAsset* a = pe->tasset;
-    if (a->emit_flags & 0x2) {
+    if (a->emit_flags & k_XPAREMITTER_CULL_DIST) {
         xVec3 camera_pos;
         camera_pos = xglobals->cam->mat.pos;
 
@@ -544,7 +544,7 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
             emitPosition = a->pos;
         }
 
-        if ((pe->emit_flags & 0x10) && attach_ent && !xEntIsVisible(attach_ent)) {
+        if ((pe->emit_flags & k_XPAREMITTER_ATTACH_VISIBILITY) && attach_ent && !xEntIsVisible(attach_ent)) {
             continue;
         }
 
@@ -556,7 +556,7 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
         }
 
         xVec3 add_vel;
-        if (pe->emit_flags & 0x8) {
+        if (pe->emit_flags & k_XPAREMITTER_ATTACH_VELOCITY) {
             add_vel.Sub(emitPosition, pe->last_attach_loc);
             pe->last_attach_loc = emitPosition;
 
@@ -1149,8 +1149,8 @@ static void explode_tweaks(xParEmitter& emit)
     char* end = prefix + strlen(prefix);
 
     zAUTOTWEAK_FLAG(prefix, "Active", &emit.emit_flags, k_XPAREMITTER_ACTIVE, NULL, NULL, 2);
-    zAUTOTWEAK_FLAG(prefix, "Attach Velocity", &emit.emit_flags, 0x8, NULL, NULL, 2);
-    zAUTOTWEAK_FLAG(prefix, "Attach Visibility", &emit.emit_flags, 0x10, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "Attach Velocity", &emit.emit_flags, k_XPAREMITTER_ATTACH_VELOCITY, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "Attach Visibility", &emit.emit_flags, k_XPAREMITTER_ATTACH_VISIBILITY, NULL, NULL, 2);
 
     strcpy(end, "\001Current|");
     zAUTOTWEAK(prefix, "\001Count", &emit.group->m_num_of_particles, 0, 0, NULL, NULL, 2);

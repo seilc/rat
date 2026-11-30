@@ -264,7 +264,7 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
     vel *= dt;
 
     xVec3 add_vel;
-    if (pe->emit_flags & 0x8) {
+    if (pe->emit_flags & k_XPAREMITTER_ATTACH_VELOCITY) {
         add_vel.Sub(loc, oldloc);
 
         if (add_vel.length2() > xsqr(5.0f)) add_vel = 0.0f;

@@ -13,6 +13,9 @@ struct xScene;
 
 // xParEmitter::emit_flags
 #define k_XPAREMITTER_ACTIVE (1 << 0)
+#define k_XPAREMITTER_CULL_DIST (1 << 1)
+#define k_XPAREMITTER_ATTACH_VELOCITY (1 << 3)
+#define k_XPAREMITTER_ATTACH_VISIBILITY (1 << 4)
 
 struct xParEmitter : xBase
 {

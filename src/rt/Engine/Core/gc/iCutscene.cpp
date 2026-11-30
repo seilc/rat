@@ -259,7 +259,7 @@ S32 iCSLoadStep(xCutscene* csn)
                         csn->Data[csn->DataLoading].DataPtr = iModelFileNew(csn->AlignBuf, csn->Data[csn->DataLoading].ChunkSize);
                     }
 
-                    csn->Data[csn->DataLoading].DataType |= 0x80000000;
+                    csn->Data[csn->DataLoading].DataType |= k_XCUTSCENEDATA_LOADED;
                     xVALIDATE_L(348, csn->Data[csn->DataLoading].DataPtr);
                     csn->DataLoading++;
                     csn->GotData = FALSE;

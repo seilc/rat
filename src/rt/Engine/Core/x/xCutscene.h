@@ -39,6 +39,8 @@ struct xCutsceneInfo
 // xCutsceneData::DataType
 #define k_XCUTSCENEDATA_TYPE_MASK 0x0FFFFFFF
 #define k_XCUTSCENEDATA_NOSHADOW ((U32)(1 << 28))
+#define k_XCUTSCENEDATA_TWOROOT ((U32)(1 << 29))
+#define k_XCUTSCENEDATA_LOADED ((U32)(1 << 31))
 
 struct xCutsceneData
 {
