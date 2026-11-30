@@ -565,7 +565,7 @@ bool zCamBinaryPOI::Activate(const xCamTransitionParams* transitionParams, bool 
 {
     xBase* target = zSceneFindObject(mAsset->mTargetID);
     if (!target)
-        target = (xBase*)xSTFindAsset(mAsset->mTargetID, NULL);
+        target = (xBase*)xSTFindAsset(mAsset->mTargetID);
     xASSERT_FMT_L(619, target, "Binary POI Target not found (%s). Transition aborted.", xSTAssetName(mAsset->mTargetID));
     if (!target) return false;
 

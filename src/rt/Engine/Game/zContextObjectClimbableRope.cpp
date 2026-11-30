@@ -376,7 +376,7 @@ void zContextObjectClimbableRope::Setup()
     RwTexture* texture = NULL;
     // BUG: shadows the outer texture
     if (asset->textureID)
-        RwTexture* texture = (RwTexture*)xSTFindAsset(asset->textureID, NULL);
+        RwTexture* texture = (RwTexture*)xSTFindAsset(asset->textureID);
     if (texture) {
         raster = RwTextureGetRaster(texture);
     }

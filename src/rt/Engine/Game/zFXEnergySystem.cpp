@@ -69,7 +69,7 @@ void energy_system::setup(xTWEAKABLE config* new_config, bool additive)
         default_config.streaks.streak_speed = 5.0f;
         default_config.streaks.speed_delta = 1.0f;
 
-        RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("energy"), NULL);
+        RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("energy"));
         xASSERT_L(83, texture != 0);
 
         xParticleBatchSystem batch_system;
@@ -91,7 +91,7 @@ void energy_system::setup(xTWEAKABLE config* new_config, bool additive)
 
         point_system_id = xPARTICLEBATCHADDSYSTEM_L(batch_system, 105);
 
-        texture = (RwTexture*)xSTFindAsset(xStrHash("energy_streak"), NULL);
+        texture = (RwTexture*)xSTFindAsset(xStrHash("energy_streak"));
 
         batch_system.context = this;
         batch_system.update = streak_update;
