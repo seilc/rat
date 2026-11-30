@@ -75,20 +75,6 @@ struct zNPCProjectileEGrubSparks::Particle
     F32 startFadeOut;
 };
 
-struct zNPCProjectileGrubArc::Particle
-{
-    xVec3 pos;
-    F32 size;
-    xModelInstance* refModel;
-    U32 vertIdx;
-    F32 rot;
-    F32 life;
-    F32 swapTime;
-    U32 cell;
-    const ArcConfig* cfg;
-    zNPCProjectile* ownerGrub;
-};
-
 namespace
 {
     zNPCProjectileGrubTrail::TrailConfig defaultConfig;

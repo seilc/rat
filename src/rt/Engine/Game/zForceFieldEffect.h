@@ -83,7 +83,8 @@ public:
     static S32 GetGlintSystemID();
     static void SceneSetup();
     void EmitRandomRipple(F32 force);
-    static zForceFieldEffect* GetForceField(F32 midHeight, F32 scale, const xVec3& offset, bool initalRipples); // UNUSED
+    static zForceFieldEffect* GetForceField(F32 midHeight, F32 scale, const xVec3& offset,
+                                            bool initalRipples); // UNUSED
     void FreeForceField();
     void Move(const xMat4x3& mat);
     static F32 GetShieldFadeOutTime();

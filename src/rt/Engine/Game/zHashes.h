@@ -45,6 +45,7 @@
 #define HASH_elevator_platform_UW               0xF3E92A2D // xStrHash("elevator_platform_UW")
 #define HASH_elevator_rotate_covered_UW         0xE683650E // xStrHash("elevator_rotate_covered_UW")
 #define HASH_elevator_rotate_UW                 0x2F70CD39 // xStrHash("elevator_rotate_UW")
+#define HASH_energyCloud_white                  0xFBAE8B23 // xStrHash("energyCloud_white")
 #define HASH_ExplosionFlash_Smoke_tan_64        0x453C0740 // xStrHash("ExplosionFlash_Smoke_tan_64")
 #define HASH_flame_glow_floor_ld                0x3DB46769 // xStrHash("flame_glow_floor_ld")
 #define HASH_floor_ice_break_bb_MINF            0xB3BBCA7F // xStrHash("floor_ice_break_bb.MINF")

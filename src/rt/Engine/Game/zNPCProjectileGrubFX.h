@@ -147,7 +147,19 @@ public:
         bool attachToParent;
     };
 
-    struct Particle;
+    struct Particle
+    {
+        xVec3 pos;
+        F32 size;
+        xModelInstance* refModel;
+        U32 vertIdx;
+        F32 rot;
+        F32 life;
+        F32 swapTime;
+        U32 cell;
+        const ArcConfig* cfg;
+        zNPCProjectile* ownerGrub;
+    };
 
     static void SceneSetup();
     static void Emit(F32& emit_remaining, const ArcConfig* cfg, xModelInstance* model, zNPCProjectile* ownerGrub = NULL,
