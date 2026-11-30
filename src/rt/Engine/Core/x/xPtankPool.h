@@ -347,9 +347,7 @@ struct ptank_pool__pos_color_size_rot_uv2 : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_POS_COLOR_SIZE_ROT_UV2);
             if (!valid()) {
                 return;
