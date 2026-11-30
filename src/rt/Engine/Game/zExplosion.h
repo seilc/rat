@@ -1,6 +1,7 @@
 #ifndef ZEXPLOSION_H
 #define ZEXPLOSION_H
 
+#include "iSnd.h"
 #include "xMath3.h"
 #include "iSnd.h"
 
@@ -39,6 +40,7 @@ void scene_exit();
 void reset();
 void update(F32 dt);
 void render();
+S32 find_type(U32 id);
 
 }
 

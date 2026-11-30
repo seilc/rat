@@ -71,6 +71,36 @@ public:
         }
     }
 
+    U32 Add(const T& new_object)
+    {
+        for (S32 i = 0; i < size; i++) {
+            if (!object[i].IsUsed()) {
+                object[i] = new_object;
+
+                U32 id = current_id + i;
+                object[i].id = id;
+
+                U32 old_id = current_id;
+                current_id += size;
+                if (current_id < old_id) {
+                    xASSERT_FMT_L(119, false, "Resetting lightweight id because we hit the 32 bit limit... This means %i allocations have been made. That's a lot!", 0xFFFFFFFF / size);
+                    current_id = size;
+                }
+                return id;
+            }
+        }
+        return 0;
+    }
+
+    T* Get(U32 handle)
+    {
+        U32 i = handle % size;
+        if (object[i].IsHandle(handle)) {
+            return &object[i];
+        }
+        return NULL;
+    }
+
     T* GetIndex(U32 index)
     {
         xASSERT_L(138, index<size);
@@ -129,6 +159,8 @@ public:
 template <class T, S32 size>
 class zLightweight
 {
+    friend class zLightweightSystem<T, size>;
+
     bool used;
     U32 id;
 
@@ -159,12 +191,27 @@ public:
     static void SceneSetup() {}
     static void Exit() { GetSystem() = NULL; }
 
+    static U32 Add(const T& new_object)
+    {
+        return GetSystem()->Add(new_object);
+    }
+
+    static T* Get(U32 handle)
+    {
+        return GetSystem()->Get(handle);
+    }
+
     static T* GetIndex(U32 index)
     {
         return GetSystem()->GetIndex(index);
     }
 
     bool IsUsed() const { return used; }
+
+    bool IsHandle(U32 handle) const
+    {
+        return used && handle == id;
+    }
 
     void SetUsed(bool value)
     {
