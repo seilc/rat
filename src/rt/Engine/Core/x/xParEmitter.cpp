@@ -201,10 +201,10 @@ void xParEmitterEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
         xParEmitterReset(t);
         break;
     case eEventOn:
-        t->emit_flags |= 0x1;
+        t->emit_flags |= k_XPAREMITTER_ACTIVE;
         break;
     case eEventOff:
-        FLAG_REMOVE(t->emit_flags, 0x1);
+        FLAG_REMOVE(t->emit_flags, k_XPAREMITTER_ACTIVE);
         break;
     case eEventEmit:
         xParEmitterCustomSettings fake_settings;
@@ -778,7 +778,7 @@ void xParEmitterUpdate(xBase* to, xScene*, F32 dt)
     xASSERT_L(1302, pe->tasset);
 
     if (pe->parSys) {
-        if (pe->emit_flags & 0x1)
+        if (pe->emit_flags & k_XPAREMITTER_ACTIVE)
             xParEmitterEmit(pe, dt);
     }
 }
@@ -1148,7 +1148,7 @@ static void explode_tweaks(xParEmitter& emit)
     strcat(prefix, "|");
     char* end = prefix + strlen(prefix);
 
-    zAUTOTWEAK_FLAG(prefix, "Active", &emit.emit_flags, 0x1, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "Active", &emit.emit_flags, k_XPAREMITTER_ACTIVE, NULL, NULL, 2);
     zAUTOTWEAK_FLAG(prefix, "Attach Velocity", &emit.emit_flags, 0x8, NULL, NULL, 2);
     zAUTOTWEAK_FLAG(prefix, "Attach Visibility", &emit.emit_flags, 0x10, NULL, NULL, 2);
 

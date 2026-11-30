@@ -12,7 +12,7 @@ struct xSerial;
 struct xScene;
 
 // xParEmitter::emit_flags
-#define k_XPAREMITTER_ACTIVE ((U8)(1 << 0))
+#define k_XPAREMITTER_ACTIVE (1 << 0)
 
 struct xParEmitter : xBase
 {

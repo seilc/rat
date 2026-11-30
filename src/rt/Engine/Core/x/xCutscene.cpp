@@ -189,12 +189,12 @@ S32 xCutscene_Destroy(xCutscene* csn)
                 DBprintf(DBML_WARN, "CutSceneDestroy skipped unload model at idx %d\n", i);
                 continue;
             }
-            if ((csn->Data[i].DataType & 0x0FFFFFFF) == 6) {
+            if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 6) {
                 RwFree(csn->Data[i].DataPtr);
             } else {
                 iModelUnload((RpAtomic*)csn->Data[i].DataPtr);
             }
-            csn->Data[i].DataType &= 0x0FFFFFFF;
+            csn->Data[i].DataType &= k_XCUTSCENEDATA_TYPE_MASK;
         }
     }
 
@@ -637,10 +637,10 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
             pipeCurr = NULL;
             if (!model) {
                 for (i = 0; i < csn->Info->NumData; i++) {
-                    if ((csn->Data[i].DataType & 0x0FFFFFFF) == 1 && data->AssetID == csn->Data[i].AssetID) {
+                    if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 1 && data->AssetID == csn->Data[i].AssetID) {
                         model = (RpAtomic*)csn->Data[i].DataPtr;
                         tworoot = csn->Data[i].DataType & 0x20000000;
-                        noshadow = csn->Data[i].DataType & 0x10000000;
+                        noshadow = csn->Data[i].DataType & k_XCUTSCENEDATA_NOSHADOW;
                         xModelGetPipe(data->AssetID, 0, &pipeCurr);
                         break;
                     }
@@ -671,11 +671,11 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     zCutsceneHack& cutsceneHackTableData = zCutsceneMgrGetHackTableDataByIdx(h);
 
                     if (cutsceneHackTableData.cinnameID == csn->Info->AssetID) {
-                        if ((cutsceneHackTableData.flags & 0x4) && cutsceneHackTableData.modelnameID == csn->Data[i].AssetID) {
+                        if ((cutsceneHackTableData.flags & k_ZCUTSCENEHACK_SCALE) && cutsceneHackTableData.modelnameID == csn->Data[i].AssetID) {
                             scaleVec = &cutsceneHackTableData.scale;
                         }
 
-                        if ((cutsceneHackTableData.flags & 0x1) && model == cutsceneHackTableData.dataPtr) {
+                        if ((cutsceneHackTableData.flags & k_ZCUTSCENEHACK_ATOMICS) && model == cutsceneHackTableData.dataPtr) {
                             tableIdx = h; hacked_model = TRUE;
                             zCutsceneHack& cutsceneHackTableData2 = zCutsceneMgrGetHackTableDataByIdx(tableIdx);
                             tmpModel = (RpAtomic*)cutsceneHackTableData2.atomic_dataPtr[cutsceneHackTableData2.atomic_Idx[idx++]];
@@ -806,7 +806,7 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     void* deltaModel = NULL;
 
                                     for (i = 0; i < csn->Info->NumData; i++)
-                                        if ((csn->Data[i].DataType & 0x0FFFFFFF) == 6 && data->AssetID == csn->Data[i].AssetID) {
+                                        if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 6 && data->AssetID == csn->Data[i].AssetID) {
                                             deltaModel = csn->Data[i].DataPtr;
                                             break;
                                         }

@@ -384,7 +384,7 @@ inline U32 xEntIsVisible(const xEnt* ent)
     }
 #endif
 
-    return (ent->flags & (k_XENT_IS_VISIBLE | k_XENT_IS_VISIBILITY_CULLED | 0x80)) == k_XENT_IS_VISIBLE;
+    return (ent->flags & (k_XENT_IS_VISIBLE | k_XENT_IS_VISIBILITY_CULLED | k_XENT_IS_HIDDEN)) == k_XENT_IS_VISIBLE;
 }
 
 #endif
