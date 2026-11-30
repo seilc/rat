@@ -109,7 +109,7 @@ void xModelWarpSceneEnter()
 
 #if DEBUG
     U32 test_atomic_id = xStrHash("00_test_torus");
-    RpAtomic* test_atomic = xModelFindAtomic(test_atomic_id, NULL);
+    RpAtomic* test_atomic = xModelFindAtomic(test_atomic_id);
     if (test_atomic) {
         xModelWarpSphereMapUVs(test_atomic, false);
         xModelWarpSetEffect(test_atomic, NULL, NULL);

@@ -212,7 +212,7 @@ void zMiniGameGrapeStomperPlayer::Init(xEntAsset* asset)
     }
 
     for (S32 i = 0; i < 3; i++) {
-        RpAtomic* file = xModelFindAtomic(modelIDs[i], NULL);
+        RpAtomic* file = xModelFindAtomic(modelIDs[i]);
         xASSERT_FMT_L(281, file, "Can't find model for player.");
         if (!file) {
             return;

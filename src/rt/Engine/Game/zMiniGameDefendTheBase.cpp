@@ -43,7 +43,7 @@ namespace
 
 void zMiniGameDefendTheBaseEnemy::Spawn(pointer_asset* pointer, F32 speed, S32 pIdx)
 {
-    RpAtomic* data = xModelFindAtomic(ENEMY_MODEL_ID, NULL);
+    RpAtomic* data = xModelFindAtomic(ENEMY_MODEL_ID);
     xASSERT_FMT_L(43, data, "Can't find model for enemy");
     if (!data) {
         return;

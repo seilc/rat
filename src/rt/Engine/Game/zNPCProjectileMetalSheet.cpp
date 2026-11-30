@@ -237,7 +237,7 @@ void zNPCProjectileMetalSheet::Hit()
 
 void zNPCProjectileMetalSheet::StaticSetup()
 {
-    modelFile = xModelFindAtomic(HASH_fx_tank_sheet_a, NULL);
+    modelFile = xModelFindAtomic(HASH_fx_tank_sheet_a);
     if (modelFile) {
         xModelPoolStressTestDisable(eModelPoolStressor_NPCProjectileInit);
         modelOOBBound.type = k_XBOUNDTYPE_OBB;

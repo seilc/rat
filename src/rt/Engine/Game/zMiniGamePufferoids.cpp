@@ -55,7 +55,7 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
     xLightKit* lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
 
     for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE + 1; i++) {
-        RpAtomic* data = xModelFindAtomic(PUFF_MODEL_IDS[i], NULL);
+        RpAtomic* data = xModelFindAtomic(PUFF_MODEL_IDS[i]);
         xASSERT_FMT_L(57, data, "Can't find model for puffs!  Will crash later!");
         if (!data) {
             return;

@@ -231,7 +231,7 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
     lifetime = 0.0f;
 
     if (!bugModel) {
-        RpAtomic* data = xModelFindAtomic(TGRUB_BUG_MODEL_ID, NULL);
+        RpAtomic* data = xModelFindAtomic(TGRUB_BUG_MODEL_ID);
         xASSERT_FMT_L(257, data, "Can't find model for tracking grub.");
         if (!data) {
             return false;
@@ -252,7 +252,7 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
     }
 
     if (!wingModel) {
-        RpAtomic* data = xModelFindAtomic(TGRUB_WING_MODEL_ID, NULL);
+        RpAtomic* data = xModelFindAtomic(TGRUB_WING_MODEL_ID);
         xASSERT_FMT_L(277, data, "Missing wing model.  Please add proj_grub_seek_wings.dff");
         if (!data) {
             return false;

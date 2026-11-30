@@ -57,7 +57,7 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
 {
     this->owner = owner;
 
-    RpAtomic* data = xModelFindAtomic(SHOT_MODEL_ID, NULL);
+    RpAtomic* data = xModelFindAtomic(SHOT_MODEL_ID);
     xASSERT_FMT_L(62, data, "Can't find model for shot!  Will crash later!");
     if (!data) {
         return;
@@ -66,7 +66,7 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
     shortModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(67, shortModel, SHOT_MODEL_ID);
 
-    data = xModelFindAtomic(SHOT_LONG_MODEL_ID, NULL);
+    data = xModelFindAtomic(SHOT_LONG_MODEL_ID);
     xASSERT_FMT_L(70, data, "Can't find model for shot!  Will crash later!");
     if (!data) {
         return;

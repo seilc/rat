@@ -169,7 +169,7 @@ bool zNPCProjectileGrub::Setup(void* configData)
 
     owner = config->owner;
     if (!bugModel) {
-        RpAtomic* data = xModelFindAtomic(GRUB_BUG_MODEL_ID, NULL);
+        RpAtomic* data = xModelFindAtomic(GRUB_BUG_MODEL_ID);
         xASSERT_FMT_L(231, data, "Can't find model for grub");
         if (!data)
             return false;

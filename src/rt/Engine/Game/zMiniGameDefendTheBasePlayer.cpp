@@ -26,7 +26,7 @@ void zMiniGameDefendTheBasePlayerShot::Init(void* data)
 {
     owner = (zMiniGameDefendTheBasePlayer*)data;
 
-    RpAtomic* file = xModelFindAtomic(SHOT_MODEL_ID, NULL);
+    RpAtomic* file = xModelFindAtomic(SHOT_MODEL_ID);
     xASSERT_FMT_L(31, file, "Can't find model for player shot");
     if (!file) {
         return;
