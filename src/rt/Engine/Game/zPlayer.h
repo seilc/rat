@@ -151,6 +151,7 @@ struct zPlayer : zEnt
     void GetParameterList(const char* name, F32* value, S32 count, const F32* default_value);
     void CalcAnimSpeed(F32 mag, F32* animspeeds);
     S32 NPCAttackerGetTotal(ezNPCAttackerType inType);
+    bool HandleFlyCheat(xScene*, F32 dt, xEntFrame* frame);
 
     virtual bool IsInteractioning();
 

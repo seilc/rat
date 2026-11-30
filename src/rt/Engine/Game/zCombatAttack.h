@@ -8,6 +8,34 @@ struct zShrapnelAsset;
 
 #define MAX_EFFECT_BONES 2
 
+enum zAttackHitEffect
+{
+    zAHE_NONE,
+    zAHE_PUNCH_SMALL,
+    zAHE_PUNCH_NORMAL,
+    zAHE_PUNCH_HUGE,
+    zAHE_KICK_SMALL,
+    zAHE_KICK_NORMAL,
+    zAHE_KICK_HUGE,
+    zAHE_DOWN_SMASH_SMALL,
+    zAHE_DOWN_SMASH_NORMAL,
+    zAHE_DOWN_SMASH_HUGE,
+    zAHE_COUNT
+};
+
+enum zAttackEffect
+{
+    zAE_NONE = 0x0,
+    zAE_SIMPLE_STREAK = 0x1,
+    zAE_BODY_SLAM_RINGS = 0x2,
+    zAE_BODY_SLAM_DROP = 0x4,
+    zAE_BODY_SLAM_LAND = 0x8,
+    zAE_FIST_CONE = 0x10,
+    zAE_TWO_BONE_STREAK = 0x20,
+    zAE_PARTICLE_TRAIL = 0x40,
+    zAE_COUNT = 0x41
+};
+
 class zCombatAttack
 {
 public:
