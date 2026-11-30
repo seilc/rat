@@ -26,10 +26,6 @@
 
 #define MAX_SUBDIV_SIZE 16
 
-#define xMATCH_SIGN(x, s)                                                                         \
-    if ((s) < 0.0f) { if ((x) > 0.0f) (x) = -(x); }                                               \
-    else { if ((x) < 0.0f) (x) = -(x); }
-
 #if DEBUG || RELEASE
 struct xCamSupportPath::debug_context
 {
