@@ -43,7 +43,7 @@ U32 atox(const substr& s, size_t& read_size);
 const char* find_char(const substr& s, const substr& cs);
 char* ifind_string(const substr& s, const substr& key); // UNUSED
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
 inline U32 xStrHashVerify(const char* str, U32 hash)
 {
     U32 correct_hash = xStrHash(str);

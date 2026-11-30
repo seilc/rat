@@ -252,7 +252,7 @@ static char* g_strz_layername[] = {
     "CUTSCENETOC",
     "JSPINFO"
 };
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
 static iTime g_tym_traklast[4];
 #endif
 
@@ -288,7 +288,7 @@ S32 PKRStartup()
 
         xOutInfo("PACKER", "PKR: Using ASYNC ASynchronous Implementation\n");
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
         xASSERT_L(320, pkr_sector_size==xFileGetSectorSize(XFILE_DRIVE_CDVD));
 #endif
     }
@@ -372,7 +372,7 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
             xOutInfo("PACKER", "\nPKR: --------\nPKR: Opened %s\nPKR: --------\n", pr->packfile);
             xOutInfo("PACKER", "PKR: TempBuffer: RAW 0x%08X :: Align(%d) 0x%08X\n", tocbuf_RAW, 64, tocbuf_aligned);
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
             g_tym_traklast[2] = iTimeGet();
 #endif
 
@@ -386,7 +386,7 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
 
             g_hiprf->setBypass(pr->pkg, TRUE, TRUE);
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
             pr->dbg_readtime[2] += iTimeGet() - g_tym_traklast[2];
 #endif
         } else {
@@ -408,7 +408,7 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
 
     tocbuf_RAW = NULL;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     if (pr) {
         st_PACKER_LTOC_NODE* tmplay = NULL;
         st_PACKER_ATOC_NODE* tmpass = NULL;
@@ -667,7 +667,7 @@ static S32 PKR_LoadStep_Async()
 
                 g_hiprf->setSpot(tmpass->ownpkg, tmpass->d_off);
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
                 static S32 gametotal = 0;
                 gametotal += asynlay->laysize;
                 xOutInfo("PACKER", "PKR: Total Bytes Read: %u\n", gametotal);
@@ -1090,7 +1090,7 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
         assnode->memloc = NULL;
     }
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     g_tym_traklast[1] = iTimeGet();
 #endif
 
@@ -1115,7 +1115,7 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
     } else
         assnode->memloc = xformloc;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     assnode->dbg_loadtime[1] += iTimeGet() - g_tym_traklast[1];
 #endif
 }
@@ -1247,7 +1247,7 @@ static void* PKR_AssetByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, U32* si
     st_XORDEREDARRAY* typlist = NULL;
     st_PACKER_ATOC_NODE* assnode = NULL;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     g_tym_traklast[3] = iTimeGet();
 #endif
 
@@ -1271,7 +1271,7 @@ static void* PKR_AssetByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, U32* si
 
     memloc = assnode->memloc;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     pr->dbg_readtime[3] += iTimeGet() - g_tym_traklast[3];
 #endif
 
@@ -1369,7 +1369,7 @@ static S32 PKR_GetAssetInfo(st_PACKER_READ_DATA* pr, U32 aid, PKRAssetTOCInfo* t
     tocinfo->plus_offset = assnode->d_off % pkr_sector_size;
     tocinfo->size = assnode->d_size;
     tocinfo->mempos = assnode->memloc;
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     tocinfo->assetname = assnode->name;
     tocinfo->filename = assnode->fullname;
 #endif
@@ -1386,7 +1386,7 @@ static S32 PKR_GetAssetInfoByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, PK
     S32 typidx = 0;
     st_XORDEREDARRAY* typlist = NULL;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     g_tym_traklast[3] = iTimeGet();
 #endif
 
@@ -1412,7 +1412,7 @@ static S32 PKR_GetAssetInfoByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, PK
     tocinfo->plus_offset = assnode->d_off % pkr_sector_size;
     tocinfo->size = assnode->d_size;
     tocinfo->mempos = assnode->memloc;
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     tocinfo->assetname = assnode->name;
     tocinfo->filename = assnode->fullname;
 #endif
@@ -1420,7 +1420,7 @@ static S32 PKR_GetAssetInfoByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, PK
     DBprintf(DBML_VDBG, "PKR: Asset '%s' SectorInfo: FileBase: %d Asset: %d Plus: %d\n", assnode->name, pr->base_sector,
              tocinfo->sector, tocinfo->plus_offset);
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     pr->dbg_readtime[3] += iTimeGet() - g_tym_traklast[3];
 #endif
 
@@ -1508,7 +1508,7 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
     S32 bonus = 0;
     S32 is_a_sound = FALSE;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     static U32 stopOnAsset = 0;
     if (stopOnAsset && aid == stopOnAsset) {
         iDebugBreak();
@@ -1574,7 +1574,7 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
             bonus++;
         }
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
         if (bonus) {
             xOutWarn("PACKER", "---: ---- '%s' Source: %s Duplicate: %s\n", tmp_ass->name,
                      tmp_ass->fullname[0] ? tmp_ass->fullname : tmp_ass->name,
@@ -2042,7 +2042,7 @@ static S32 LOD_r_AHDR(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
         cid = g_hiprf->enter(pkg);
     }
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     isdup = PKR_FRIEND_assetIsGameDup(assnode->aid, pr, assnode->d_size, assnode->asstype, assnode->d_chksum,
                                       assnode->fullname[0] ? assnode->fullname : assnode->name);
 #else
@@ -2050,7 +2050,7 @@ static S32 LOD_r_AHDR(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
 #endif
     if (isdup) assnode->loadflag |= PKR_LDASS_ISDUP;
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     if (result) {
         if (!assnode->aid) {
             xOutWarn("PACKER", "PKR: Asset '%s' (type: %s) has no Asset ID!!!\n",
@@ -2090,7 +2090,7 @@ static S32 LOD_r_ADBG(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr, st_PACKER_AT
 
     tmpbuf[0] = '\0';
     g_hiprf->readString(pkg, tmpbuf);
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     strncpy(assnode->fullname, tmpbuf, sizeof(assnode->fullname) - 1);
     assnode->fullname[sizeof(assnode->fullname) - 1] = '\0';
 #endif
@@ -2423,7 +2423,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
         }
     }
 
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
     DBprintf(DBML_VDBG, "PKR: TYPE preproc H:%d M:%d\n", hits, miss);
 #endif
 }
@@ -2538,7 +2538,7 @@ void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp)
 
     if (memptr) {
         if (blksize > 0) {
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+#if DEBUG
             memset(memptr, 0x69, blksize);
 #endif
 
