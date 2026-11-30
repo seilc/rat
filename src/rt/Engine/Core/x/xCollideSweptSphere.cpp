@@ -765,17 +765,6 @@ S32 xSweptSphereToModel(xSweptSphere* sws, RpAtomic* model, const RwMatrix* mat,
     return sSwsGlobal.hitFound;
 }
 
-#if DEBUG || RELEASE
-#define xFIX_NAN_VEC3_L(line, v)                \
-    xFIX_NAN_ELEM_L(line, (v).x);               \
-    xFIX_NAN_ELEM_L(line, (v).y);               \
-    xFIX_NAN_ELEM_L(line, (v).z)
-#else
-#define xFIX_NAN_VEC3_L(line, v)
-#endif
-
-#define xFIX_NAN_VEC3(v) xFIX_NAN_VEC3_L(__LINE__, v)
-
 S32 xSweptSphereToSphere(xSweptSphere& sws, const xVec3& center, F32 radius)
 {
     xFIX_NAN_VEC3_L(1423, (xVec3&)center);

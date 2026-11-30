@@ -239,13 +239,19 @@ if ((x) && !((x) > 0.0f) && !((x) < 0.0f)) {    \
     xFAIL_MSG_L(line, msg);                     \
     (x) = 0.0f;                                 \
 }
+#define xFIX_NAN_VEC3_L(line, v)                \
+    xFIX_NAN_ELEM_L(line, (v).x);               \
+    xFIX_NAN_ELEM_L(line, (v).y);               \
+    xFIX_NAN_ELEM_L(line, (v).z)
 #else
 #define xFIX_NAN_ELEM_L(line, x)
 #define xFIX_NAN_ELEM_MSG_L(line, x, msg)
+#define xFIX_NAN_VEC3_L(line, v)
 #endif
 
 #define xFIX_NAN_ELEM(x) xFIX_NAN_ELEM_L(__LINE__, x)
 #define xFIX_NAN_ELEM_MSG(x, msg) xFIX_NAN_ELEM_MSG_L(__LINE__, x, msg)
+#define xFIX_NAN_VEC3(v) xFIX_NAN_VEC3_L(__LINE__, v)
 
 typedef void(*xDebugModeCallback)();
 
