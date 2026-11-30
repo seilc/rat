@@ -27,6 +27,7 @@ xModelAssetParam* zParamGetNext(xModelAssetParam* param, U16* size);
 F32 zParamGetFloat(xModelAssetParam* param, U32 size, const char* tok, F32 def);
 void zEntGetShadowParams(xEnt* ent, xVec3* center, xVec3* radius, F32* strength, xEntShadow::radius_enum rtype);
 void zEntGetShadowParams(xEnt* ent, xVec3* center, F32* radius, F32* strength, xEntShadow::radius_enum rtype);
+void zEntSetOrientation(const xMat4x3& mat, RwMatrix* modelmat, bool use_world_up);
 void zEntEventAllOfType(U32 toEvent, U32 type);
 
 void zEventDebugLog(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32*);

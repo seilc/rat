@@ -30,6 +30,18 @@ public:
         return (npcActiveFlags & (1 << npcType)) != 0;
     }
 
+    void SetActivate(bool activate, U32 npcType)
+    {
+        if (npcType >= eNPCType_CMG_PourNSwirl) {
+            return;
+        }
+
+        if (npcType == 0)
+            npcActiveFlags = activate ? 0xFFFF : 0;
+        else
+            npcActiveFlags = activate ? (npcActiveFlags |= 1 << npcType) : (npcActiveFlags &= ~(1 << npcType));
+    }
+
     zMeshCircle()
     {
         ownerEntity = NULL;

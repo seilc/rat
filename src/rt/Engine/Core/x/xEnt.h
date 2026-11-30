@@ -91,6 +91,7 @@ typedef U32(*xEntCollisDepenQueryCallback)(xEnt*, xEnt*, xScene*, F32, xCollis*)
 
 // xEnt::moreFlags
 #define k_MORE_FLAGS_MAGNETIC ((U16)1<<9)
+#define k_MORE_FLAGS_UNK_0x80 ((U8)1<<7)
 #define k_MORE_FLAGS_ANIM_COLL ((U8)1<<5)
 #define k_MORE_FLAGS_HITTABLE ((U8)1<<4)
 #define k_MORE_FLAGS_THROWABLE ((U8)1<<3)
@@ -361,6 +362,14 @@ inline void xEntHide(xEnt* ent)
     if (ent->visUpdate) {
         ent->visUpdate(ent);
     }
+}
+
+inline void xEntSetMagnetic(xEnt* ent, bool bSet)
+{
+    if (bSet)
+        ent->moreFlags |= k_MORE_FLAGS_MAGNETIC;
+    else
+        ent->moreFlags &= (U16)~k_MORE_FLAGS_MAGNETIC;
 }
 
 extern S32 xent_entent;
