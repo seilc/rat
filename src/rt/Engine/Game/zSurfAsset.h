@@ -44,6 +44,11 @@ struct zSurfUVFX
     xVec3 minmax_spd;
 };
 
+// zSurfAssetBase::phys_flags
+#define k_ZSURFASSETBASE_SLIDE 0x1
+#define k_ZSURFASSETBASE_NOSTAND 0x8
+#define k_ZSURFASSETBASE_OOB 0x10
+
 struct zSurfAssetBase : xBaseAsset
 {
     U8 game_damage_type;

@@ -753,7 +753,7 @@ config.libs = [
             GameObject(NonMatching, "rt/Engine/Game/zScene.cpp"),
             GameObject(Matching, "rt/Engine/Game/zScript.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zShrapnel.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zSurface.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zSurface.cpp"),
             GameObject(Matching, "rt/Engine/Game/zSymbol.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zTalkBox.cpp"),
             GameObject(Matching, "rt/Engine/Game/zTaskBox.cpp"),
