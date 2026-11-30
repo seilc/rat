@@ -237,6 +237,11 @@ void xModelRenderLogAdd(RpAtomic* model, bool cloned);
 S32 xModelGetNumAtomics(RpAtomic& model);
 bool xModelIsInFreeList(const xModelInstance* instance); // UNUSED
 
+inline xModelInstance* xModelInstanceAlloc(RpAtomic* data, void* object, U16 flags, U8 boneIndex = 0, U8* boneRemap = NULL)
+{
+    return xModelInstanceAllocReuse(data, object, flags, boneIndex, boneRemap, NULL);
+}
+
 inline xMat4x3* xModelGetFrame(xModelInstance* model)
 {
     xASSERT_L(855, model);
@@ -267,6 +272,8 @@ inline void xModelSetScale(xModelInstance* model, F32 scale)
     }
 }
 
+inline void xModelAnimCollStop(xModelInstance& m) { m.Flags &= (U16)~(ModelInstance_AnimColl | ModelInstance_AnimCollValid); }
+
 inline bool xModelAnimCollDirty(const xModelInstance& m)
 {
     return (m.Flags & (ModelInstance_AnimColl | ModelInstance_AnimCollValid)) == ModelInstance_AnimColl;
@@ -289,11 +296,6 @@ inline void xModelAnimCollRestore(const xModelInstance& cm)
     RpGeometry* geom = RpAtomicGetGeometry(m.Data);
     RpMorphTarget* mt = RpGeometryGetMorphTarget(geom, 0);
     mt->verts = anim_coll_old_mt.verts;
-}
-
-inline xModelInstance* xModelInstanceAlloc(RpAtomic* data, void* object, U16 flags, U8 boneIndex = 0, U8* boneRemap = NULL)
-{
-    return xModelInstanceAllocReuse(data, object, flags, boneIndex, boneRemap, NULL);
 }
 
 inline void xModelSetMaterialAlpha(xModelInstance* modelInst, U8 alpha)

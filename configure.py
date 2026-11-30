@@ -710,7 +710,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zDispatcher.cpp"),
             GameObject(Matching, "rt/Engine/Game/zEditorLink.cpp"),
             GameObject(Matching, "rt/Engine/Game/zEGenerator.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zEnt.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zEnt.cpp"),
             GameObject(Matching, "rt/Engine/Game/zEntButton.cpp"),
             GameObject(Matching, "rt/Engine/Game/zEntSimpleObj.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zEntTrigger.cpp"),

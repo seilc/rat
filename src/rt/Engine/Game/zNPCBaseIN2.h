@@ -65,7 +65,7 @@ public:
     virtual void post_render_cleanup();
     virtual bool systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
     virtual U32 get_throw_anim_code();
-    virtual F32 get_shadow_strength();
+    virtual F32 get_shadow_strength() { return 1.0f; }
     virtual xSndHandle play_sound(zAnimFxSoundGroup*) { return XSNDMGR_INVALID_SND_HANDLE; }
     virtual void destroy();
     virtual void kill();

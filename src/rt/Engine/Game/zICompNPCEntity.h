@@ -2,9 +2,11 @@
 #define ZICOMPNPCENTITY_H
 
 #include "zIComponent.h"
-#include "zNPCBase.h"
+#include "zNPCTypes.h"
 #include "xEnt.h"
 #include "xEntDrive.h"
+
+class zNPCBase;
 
 class zICompNPCEntityParams : public zCompParameters
 {
@@ -122,6 +124,7 @@ public:
     xModelInstance* GetModel() { return model; }
     F32 GetModelScale() { return Params()->modelScale; }
     F32 GetDistance2(const xVec3* v) { return v->Distance2(frame->mat.pos); }
+    F32 GetShadowStrength() { return parameters->shadowStrength; }
     virtual void AllAttached() {}
     virtual void SetParameters(const zCompParameters* parameters) { this->parameters = (const zICompNPCEntityParams*)parameters; }
     U32 GetShadowBoneIndex() { return 0; }

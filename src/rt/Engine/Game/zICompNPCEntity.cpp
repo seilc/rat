@@ -3,6 +3,7 @@
 
 #include "zGlobals.h"
 #include "zGrid.h"
+#include "zNPCBase.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "xDraw.h"

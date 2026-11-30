@@ -8,6 +8,7 @@
 #include "zCombatSystem.h"
 #include "zGlobals.h"
 #include "zICompNPCEntity.h"
+#include "zNPCBase.h"
 
 #define MAX_COMBAT_BOUNDS 16
 
