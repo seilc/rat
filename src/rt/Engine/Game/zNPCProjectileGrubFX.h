@@ -3,9 +3,11 @@
 
 #include "xVec3.h"
 
+struct xEnt;
 struct xMat4x3;
 struct xModelInstance;
 class zNPCProjectile;
+struct ptank_pool;
 
 class zNPCProjectileGrubTrail
 {
@@ -29,8 +31,16 @@ public:
         bool distance_emit;
     };
 
+    struct Particle;
+
+#if DEBUG || RELEASE
+    static void AddStaticTweaks();
+#endif
     static void SceneSetup();
-    static void Emit(F32& emit_remaining, xVec3 position, const xVec3& velocity, F32 dt, F32 scale, TrailConfig* cfg);
+    static void Emit(F32& emit_remaining, const xVec3 position, const xVec3& velocity, F32 dt, F32 scale, TrailConfig* cfg);
+    static S32 Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*);
+
+    static S32 systemID;
 };
 
 class zNPCProjectileTGrubTrail
@@ -52,8 +62,16 @@ public:
         bool distance_emit;
     };
 
+    struct Particle;
+
+#if DEBUG || RELEASE
+    static void AddStaticTweaks();
+#endif
     static void SceneSetup();
-    static void Emit(F32& emit_remaining, xVec3 position, const xVec3& velocity, F32 dt, F32 scale, TrailConfig* cfg);
+    static void Emit(F32& emit_remaining, const xVec3 position, const xVec3& velocity, F32 dt, F32 scale, TrailConfig* cfg);
+    static S32 Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*);
+
+    static S32 systemID;
 };
 
 class zNPCProjectileGrubSparks
@@ -76,7 +94,42 @@ public:
         bool distance_emit;
     };
 
-    static void Emit(F32& emit_remaining, xVec3 position, const xVec3& velocity, F32 dt, SparkConfig* cfg);
+    struct Particle;
+
+    static void SceneSetup();
+    static void Emit(F32& emit_remaining, const xVec3 position, const xVec3& velocity, F32 dt, SparkConfig* cfg);
+    static S32 Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*);
+
+    static S32 systemID;
+};
+
+class zNPCProjectileEGrubSparks
+{
+public:
+    struct SparkConfig
+    {
+        F32 lifeMin;
+        F32 lifeMax;
+        F32 sizeMin;
+        F32 sizeMax;
+        F32 emitRate;
+        F32 rotateDeltaMin;
+        F32 rotateDeltaMax;
+        F32 velRandom;
+        F32 posRandom;
+        F32 swapTime;
+        F32 endFadeIn;
+        F32 startFadeOut;
+        bool distance_emit;
+    };
+
+    struct Particle;
+
+    static void SceneSetup();
+    static void Emit(F32& emit_remaining, const xVec3 position, const xVec3& velocity, F32 dt, SparkConfig* cfg); // UNUSED
+    static S32 Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*);
+
+    static S32 systemID;
 };
 
 class zNPCProjectileGrubArc
@@ -94,8 +147,14 @@ public:
         bool attachToParent;
     };
 
+    struct Particle;
+
+    static void SceneSetup();
     static void Emit(F32& emit_remaining, const ArcConfig* cfg, xModelInstance* model, zNPCProjectile* ownerGrub = NULL,
                      F32 dt = -1.0f, S32 sysID = -1);
+    static S32 Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*);
+
+    static S32 systemID;
 };
 
 extern zNPCProjectileGrubSparks::SparkConfig burstSparkConfig;
@@ -105,6 +164,15 @@ void zNPCProjectileGrubFX_SceneExit();
 void zNPCProjectileGrubFX_SceneReset();
 void zNPCProjectileGrubFX_Update(F32 dt);
 void zNPCProjectileGrubFX_RenderModels();
+void zNPCProjectileGrubHitExplosionSceneSetup();
+void zNPCProjectileGrubHitExplosionSceneReset();
 void zNPCProjectileGrubHitExplosionEmit(const xMat4x3& mat);
+void zNPCProjectileGrubHitExplosionUpdate(F32 dt);
+void zNPCProjectileGrubHitExplosionRender();
+void zNPCProjectileGrubBigHitExplosionSceneSetup();
+void zNPCProjectileGrubBigHitExplosionSceneReset();
+void zNPCProjectileGrubBigHitExplosionEmit(const xMat4x3& mat, F32 radius, xEnt* ent, S32 damage); // UNUSED
+void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt);
+void zNPCProjectileGrubBigHitExplosionRender();
 
 #endif
