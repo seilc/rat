@@ -100,6 +100,7 @@ public:
     PadHistory history;
 
     static zMiniME& GetMgr();
+    static void StartMinigame(U32 replyWidgetID, U32 minigameID, const F32* params);
 };
 
 #endif

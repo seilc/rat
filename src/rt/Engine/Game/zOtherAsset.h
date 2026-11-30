@@ -25,7 +25,10 @@ struct pointer_asset : xDynAsset
 
     static char* type_name() { return "pointer"; }
 
-    bool valid() const { return baseType == eBaseTypeUnknown && version == 1 && type == xStrHash(type_name()); }
+    bool valid() const
+    {
+        return baseType == eBaseTypeUnknown && version == 1 && type == xStrHash(type_name());
+    }
 };
 
 #endif

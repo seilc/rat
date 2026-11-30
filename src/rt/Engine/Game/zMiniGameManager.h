@@ -35,6 +35,10 @@ public:
     virtual void Exit();
 
     S32 GetUserSetPlayerCount() { return userSetPlayerCount; }
+    void SetUserSetPlayerCount(S32 count)
+    {
+        userSetPlayerCount = count;
+    }
 
     bool IsMiniGamePaused()
     {

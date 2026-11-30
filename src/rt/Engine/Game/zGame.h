@@ -13,7 +13,16 @@ extern char** soaklevels;
 extern S32 enableAudioAnnihilator;
 extern bool gExitAfterPause;
 
+enum pause_ability
+{
+    PA_NONE,
+    PA_MENU,
+    PA_STALL
+};
+
 S32 zGameIsPaused();
+pause_ability zGameOkToPause();
+void zGamePause();
 void zGameInitPlayer(U32);
 void zGameSetupPlayer();
 void zGamePreRender();

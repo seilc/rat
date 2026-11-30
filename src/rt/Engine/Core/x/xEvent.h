@@ -10,7 +10,9 @@ enum ForceEvent
 };
 
 #if DEBUG || RELEASE
-extern char zEventLogBuf[20][256];
+#define MAX_EVENT_LOG_LINES 20
+
+extern char zEventLogBuf[MAX_EVENT_LOG_LINES][256];
 #endif
 
 extern S32 zEventLogBufInit;

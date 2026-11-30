@@ -16,7 +16,6 @@
 
 #if DEBUG || RELEASE
 #define MAX_REENTRANT_COUNT 32
-#define MAX_EVENT_LOG_LINES 20
 
 char zEventLogBuf[MAX_EVENT_LOG_LINES][256];
 #endif
