@@ -217,6 +217,8 @@ struct ptank_pool__pos_color_size : ptank_pool
     }
 };
 
+#define FPTANK_FIELDS_pos_color_size(F) F(xVec3, pos) F(xColor, color) F(xVec2, size)
+
 struct ptank_pool__pos_color_size_uv2 : ptank_pool
 {
     enum { GROUP_TYPE = PGT_POS_COLOR_SIZE_UV2 };
@@ -271,6 +273,8 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
         stride_uv = ls_uv.stride;
     }
 };
+
+#define FPTANK_FIELDS_pos_color_size_uv2(F) F(xVec3, pos) F(xColor, color) F(xVec2, size) F(xVec2, uv)
 
 struct ptank_pool__pos_color_size_rot : ptank_pool
 {
