@@ -9,6 +9,7 @@
 
 #include <rwcore.h>
 
+struct xBound;
 struct xEnt;
 struct zLightning;
 
@@ -16,6 +17,10 @@ class zLightningWidget : private xBase
 {
 public:
     zLightning* l;
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    void Init(zLightningAsset* a);
+    static void EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32);
 
 private:
     zLightningAsset* asset;
@@ -28,6 +33,17 @@ typedef enum _tagLightningType
     eLT_Zeus,
     eLT_Func
 } LightningType;
+
+// zLightning::flags
+#define f_LIGHTNING_ACTIVE (1u<<0)
+#define f_LIGHTNING_NODECAY (1u<<4)
+#define f_LIGHTNING_VISIBLE (1u<<6)
+#define f_LIGHTNING_FADEOUT (1u<<7)
+#define f_LIGHTNING_PERSIST (1u<<8)
+#define f_LIGHTNING_TAPER_SET (1u<<9)
+#define f_LIGHTNING_TAPER_SHIFT 10
+#define f_LIGHTNING_TAPER_MASK 0x3
+#define f_LIGHTNING_BRANCH (1u<<13)
 
 struct zLightning
 {
@@ -71,7 +87,7 @@ struct zLightning
     xVec3 followStartOffset;
     xEnt* followEnd;
     xVec3 followEndOffset;
-    void (*renderCB)(zLightning*, RxObjSpace3DVertex*, RxObjSpace3DVertex*, U32);
+    void (*renderCB)(zLightning*, RwIm3DVertex*, RwIm3DVertex*, U32);
     void* context;
     F32 weightParam[12];
 };
@@ -108,8 +124,23 @@ typedef struct _tagLightningAdd
     bool isMain;
 } LightningAdd;
 
+zLightning* lightningStart(zLightningAsset* asset);
+void lightningAddTweaks(zLightning* l);
+void zLightningInit();
+void zLightningReset();
 zLightning* zLightningAdd(LightningAdd* add);
+zLightning* _zLightningAdd(LightningAdd* add);
+void zLightningUpdate(F32 dt);
+bool zLightningCull(zLightning* l, F32& distanceFade);
+void zLightningRender();
+void zLightningShow(zLightning* l, S32 show); // UNUSED
 void zLightningKill(zLightning* l);
+void _zLightningKill(zLightning* l);
+void zLightningCreateBranch(zLightning* l, S32 seg, xVec3& pos, S32 lastSeg); // UNUSED
 void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* end);
+void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* end, F32 scalePerLength);
+void zLightningCollision(zLightning* l, xVec3& start, xVec3& end);
+void zLightningCollide(const xBound& bound);
+bool zLightningCollisionCB(xEnt& ent);
 
 #endif

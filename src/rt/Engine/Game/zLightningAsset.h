@@ -7,6 +7,8 @@
 
 struct zLightningAsset : xDynAsset
 {
+    enum { VERSION = 2 };
+
     xVec3 start;
     xVec3 end;
     xColor color;
