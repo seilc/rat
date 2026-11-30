@@ -381,7 +381,7 @@ void xModelUpdate(xModelInstance* modelInst, F32 timeDelta)
     xSTATS_BEGIN(t0);
 
     while (modelInst) {
-        if (modelInst->Anim && (modelInst->Flags & 0x4)) {
+        if (modelInst->Anim && (modelInst->Flags & ModelInstance_UpdateAnim)) {
             if (modelInst->Flags & 0x100) {
                 xAnimPlayChooseTransition(modelInst->Anim);
             }
