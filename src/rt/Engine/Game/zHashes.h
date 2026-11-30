@@ -52,6 +52,7 @@
 #define HASH_floor_ice_bsp03                    0x1E373897 // xStrHash("floor_ice_bsp03")
 #define HASH_Floor_Live_A2                      0x8E5A52C5 // xStrHash("Floor_Live_A2")
 #define HASH_frost_decal                        0xBEDA8642 // xStrHash("frost_decal")
+#define HASH_fx_streak1                         0x9F681A2A // xStrHash("fx_streak1")
 #define HASH_fx_streak2                         0x9F681A2B // xStrHash("fx_streak2")
 #define HASH_fx_tank_sheet_a                    0x0C100ADD // xStrHash("fx_tank_sheet_a")
 #define HASH_gc_water_lightkit                  0x01092433 // xStrHash("gc_water_lightkit")
