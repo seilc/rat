@@ -38,6 +38,22 @@ public:
 #endif
         return GetNPCBase(ent)->GetLogicComponent();
     }
+
+    static void NPCGetsDamage(xEnt* npcEnt, const zCombatDamageInfo& damageInfo)
+    {
+#if DEBUG
+        xASSERT_FMT_L(79, npcEnt->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
+#endif
+        GetNPCLogic(npcEnt)->NPCGetsDamage(damageInfo);
+    }
+
+    static void NPCGivesDamage(xEnt* npcEnt, xEnt* toEnt, const zCombatDamageInfo& damageInfo)
+    {
+#if DEBUG
+        xASSERT_FMT_L(81, npcEnt->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
+#endif
+        GetNPCLogic(npcEnt)->NPCGivesDamage(toEnt, damageInfo);
+    }
 };
 
 #endif

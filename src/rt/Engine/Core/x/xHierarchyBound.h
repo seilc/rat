@@ -55,6 +55,16 @@ bool xHierarchyBoundTest(const xHierarchyBound* bound, const xBox* box, const xM
 bool xHierarchyBoundTest(const xHierarchyBound* bound, const xBound* testBound, U16* boundUserData, xIsect* isect, S8* subsphere); // UNUSED
 bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16* boundUserData, S8* subsphere, bool skipMasterCheck);
 
+inline void xHierarchyBoundClear(xHierarchyBound* bound)
+{
+    memset(bound, 0, sizeof(xHierarchyBound));
+}
+
+inline bool xHierarchyBoundIsValid(const xHierarchyBound* bound)
+{
+    return bound->count != 0;
+}
+
 #if DEBUG || RELEASE
 void xHierarchyBoundAddDebugTweaks(xHierarchyBound* bound, const char* base, const char** boneNames, S32 boneCount);
 #else

@@ -6,6 +6,7 @@
 struct zAnimCacheEntry;
 struct zShrapnelAsset;
 
+#define MAX_HIT_BONES 4
 #define MAX_EFFECT_BONES 2
 
 enum zAttackHitEffect
@@ -35,6 +36,11 @@ enum zAttackEffect
     zAE_PARTICLE_TRAIL = 0x40,
     zAE_COUNT = 0x41
 };
+
+// zCombatAttack::flags
+#define zASF_DAMAGE_FALLOFF 0x1
+#define zASF_USE_ENV_COLLISION_CB 0x4
+#define zASF_MULTI_HIT 0x10
 
 class zCombatAttack
 {
@@ -86,7 +92,7 @@ public:
     F32 attackStart;
     F32 attackEnd;
     F32 attackRadius;
-    hitBoneInfo hitBones[4];
+    hitBoneInfo hitBones[MAX_HIT_BONES];
     S16 damage;
     U16 source;
     F32 velocityUp;

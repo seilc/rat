@@ -3,12 +3,36 @@
 
 #include "xMath3.h"
 
+class zCombatAttack;
+struct xEnt;
 struct xFXRibbon;
+struct xSurface;
 
 namespace zCombatEffects {
 
+void init_emitters();
+void hit_effect(const zCombatAttack* runningAttack, xSurface* surface, const xVec3* hit_loc, const xVec3* hit_norm,
+                const xVec3*, const xEnt* target, bool connect);
+void update_hit_effects(F32 dt);
+void init_slam_drop_ribbon();
+void start_slam_drop_ribbon();
+void update_slam_drop_ribbon(const xVec3& center, F32 dt);
+void init_slam_land_ribbon();
+void start_slam_land_ribbon();
+void update_slam_land_ribbon(const xVec3& center, F32 dt);
+
 class PunchEffect
 {
+public:
+    static void Init();
+    void Start(const zCombatAttack* runningAttack);
+    void Continue(const zCombatAttack*);
+    void Stop();
+    void Update(const zCombatAttack* runningAttack, xEnt* attacker, F32 dt);
+    void RenderModels();
+    void RenderEffects();
+
+private:
     xFXRibbon* up[2];
     xFXRibbon* right[2];
     F32 lastTime;

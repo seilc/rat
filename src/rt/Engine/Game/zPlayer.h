@@ -69,7 +69,7 @@ struct zPlayer : zEnt
     virtual void SceneExit(zScene*);
     virtual void BoundUpdate(xVec3* _pos) = 0;
     virtual bool AllowInteraction(zInteraction*);
-    virtual void AttackHit(bool);
+    virtual void AttackHit(bool) {}
     virtual void BeginUpdate(F32 dt);
     virtual void DefaultBeginUpdate(F32 dt);
     virtual void Update(F32 dt);
@@ -150,6 +150,10 @@ struct zPlayer : zEnt
     void QuickCullMergeExtraSpheres();
     void GetParameterList(const char* name, F32* value, S32 count, const F32* default_value);
     void CalcAnimSpeed(F32 mag, F32* animspeeds);
+    bool mblur_active() const;
+    bool mblur_activate(F32 lifetime, F32 alpha);
+    void mblur_set_lifetime(F32 value, F32 time);
+    void mblur_set_alpha(F32 value, F32 time);
     S32 NPCAttackerGetTotal(ezNPCAttackerType inType);
     bool HandleFlyCheat(xScene*, F32 dt, xEntFrame* frame);
 
