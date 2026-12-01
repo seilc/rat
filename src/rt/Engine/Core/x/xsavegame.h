@@ -56,6 +56,18 @@ struct XSGAutoData
     void HWDisconnect(st_ISGSESSION* isg);
     S32 HWCheckConnect(S32);
     void Refresh();
+    S32 LastGame()
+    {
+        return lastGame;
+    }
+    S32 LastTarget()
+    {
+        return lastTarg;
+    }
+    S32 LastPhysicalSlot()
+    {
+        return lastPhysicalSlot;
+    }
 
     friend void xSGAutoSave_Startup();
 

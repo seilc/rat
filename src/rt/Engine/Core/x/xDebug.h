@@ -415,9 +415,13 @@ extern xStats gPendingStats;
 
 #define xSTATS_BEGIN(t) iTime t = iTimeGet()
 #define xSTATS_END(t, stat) gPendingStats.stat += iTimeGet() - (t)
+#define xSTATS_BEGIN_CPU() gPendingStats.cpu = iTimeGet()
+#define xSTATS_END_CPU() gPendingStats.cpu = iTimeGet() - gPendingStats.cpu
 #else
 #define xSTATS_BEGIN(t)
 #define xSTATS_END(t, stat)
+#define xSTATS_BEGIN_CPU()
+#define xSTATS_END_CPU()
 #endif
 
 #if DEBUG || RELEASE
