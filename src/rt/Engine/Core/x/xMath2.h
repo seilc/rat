@@ -247,6 +247,12 @@ inline F32 xVec2Dist(F32 x1, F32 y1, F32 x2, F32 y2)
     return xsqrt(dx * dx + dy * dy);
 }
 
+inline F32 xVec2Dist2(F32 x1, F32 y1, F32 x2, F32 y2)
+{
+    F32 dx = x1 - x2, dy = y1 - y2;
+    return dx * dx + dy * dy;
+}
+
 inline void xVec2SubFromC(xVec2* o, F32 x, F32 y); // UNUSED
 inline F32 xVec2LengthC(F32 x, F32 y); // UNUSED
 

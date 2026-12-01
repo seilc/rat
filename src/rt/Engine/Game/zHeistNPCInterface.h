@@ -3,11 +3,11 @@
 
 #include "xBase.h"
 #include "xColor.h"
+#include "xEnt.h"
 #include "xVec3.h"
 #include "zHeistMovementPath.h"
 #include "zHeistNPCInterfaceAsset.h"
 
-struct xEnt;
 struct xMovePoint;
 class zHeistDistractionObject;
 class zHeistGangMemberInterfaceManager;
@@ -17,8 +17,8 @@ class zNPCBase;
 
 struct zHeistNPCDetectorPrivateFlags
 {
-    U8 hasPatrolRoute : 1;
-    U8 detectionEnabled : 1;
+    bool hasPatrolRoute : 1;
+    bool detectionEnabled : 1;
     U32 Pad : 30;
 };
 
@@ -26,10 +26,29 @@ class zHeistNPCDetectorViewBlocker : public xBase
 {
     struct PrivateFlags
     {
-        U8 isViewed : 1;
-        U8 isBlocking : 1;
+        bool isViewed : 1;
+        bool isBlocking : 1;
         U32 Pad : 30;
     };
+
+public:
+    zHeistNPCDetectorViewBlocker(zHeistNPCDetectorViewBlockerAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    void EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void SceneEnter();
+    bool CanBlock();
+    void Update(F32);
+    void SetViewedFrom(xVec3* viewedFrom, xColor* drawColor);
+    void RenderOverlay();
+
+    static void SetDetectorEnemyInterfaceManager(zHeistNPCDetectorEnemyInterfaceManager* inMgr) { detectorEnemyInterfaceManager = inMgr; }
+    S32 GetViewBlockerArrayIdx() { return viewBlockerArrayIdx; }
+    xVec3* GetLocation() { return xEntGetPos(blockerObject); }
+    F32 GetBlockerRadius() { return blockerAsset->blockerRadius; }
+    F32 GetSafeAreaLength() { return blockerAsset->safeAreaLength; }
+    F32 GetSafeAreaHeight() { return blockerAsset->safeAreaHeight; }
 
 protected:
     static zHeistNPCDetectorEnemyInterfaceManager* detectorEnemyInterfaceManager;
@@ -44,7 +63,25 @@ protected:
 class zHeistNPCDetectorEnemyInterface : public xBase
 {
 public:
+    xEnt* GetEnt();
     zNPCBase* GetNPCBase();
+    void BuildPatrolRoute();
+    S32 NextPatrolPoint();
+    zHeistNPCDetectorEnemyInterface(zHeistNPCDetectorEnemyInterfaceAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    void EventCB(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void SceneEnter();
+    void Update(F32 dt);
+    void RenderOverlay();
+    U32 Detect(xVec3* location);
+    void ShowViewBlockerSafeAreas(zHeistNPCDetectorViewBlocker* blocker);
+
+    static void SetDetectorEnemyInterfaceManager(zHeistNPCDetectorEnemyInterfaceManager* inMgr) { detectorEnemyInterfaceManager = inMgr; }
+    S32 GetInterfaceArrayIdx() { return interfaceArrayIdx; }
+    bool DetectionEnabled() { return privateFlags.detectionEnabled; }
+    bool CanDetect() { return detectionState <= 2 && privateFlags.detectionEnabled; }
 
 protected:
     static zHeistNPCDetectorEnemyInterfaceManager* detectorEnemyInterfaceManager;
@@ -68,6 +105,23 @@ protected:
 
 class zHeistNPCDetectorEnemyInterfaceManager
 {
+public:
+    void Init();
+    void Reset(); // UNUSED
+    void Exit();
+    void RenderOverlays();
+    void Update(F32 dt);
+    S32 AddToInterfaceCount();
+    S32 AddToViewBlockerCount();
+    void RegisterInterface(zHeistNPCDetectorEnemyInterface* regInterface);
+    void InsertInterface(zHeistNPCDetectorEnemyInterface* insInterface, S32 idx);
+    void RegisterViewBlocker(zHeistNPCDetectorViewBlocker* regViewBlocker);
+    void InsertViewBlocker(zHeistNPCDetectorViewBlocker* insViewBlocker, S32 idx);
+    bool IsBlocked(xVec3* viewPos, xVec3* lookPos);
+
+    S32 GetInterfaceCount() { return interfaceCount; }
+    zHeistNPCDetectorEnemyInterface* GetInterface(S32 idx) { return idx < interfaceCount && idx >= 0 ? interfaceArray[idx] : NULL; }
+
 protected:
     S32 interfaceCount;
     S32 viewBlockerCount;
@@ -77,6 +131,13 @@ protected:
 
 struct zHeistGangMemberPrototypeNavData
 {
+    void Reset();
+    S32 GetNextIdx();
+    void SetDirection(S32 inDir);
+    void SetStartingPointIdx(S32 inIdx);
+
+    S32 GetCurrentIdx() { return currentMovePointIdx; }
+
 private:
     S32 currentMovePointIdx;
     S32 direction;
@@ -86,10 +147,28 @@ class zHeistGangMemberInterface : public xBase
 {
     struct PrivateFlags
     {
-        U8 atStart : 1;
-        U8 on : 1;
+        bool atStart : 1;
+        bool on : 1;
         U32 pad : 30;
     };
+
+public:
+    zHeistGangMemberInterface(zHeistGangMemberInterfaceAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void EventCB(xBase*, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32);
+    void SceneEnter();
+    void RenderOverlay(S32 selectedGangMember);
+    void Update(F32 dt);
+    void GetLocation(xVec3* gangMemberLoc);
+
+    static void SetGangMemberInterfaceManager(zHeistGangMemberInterfaceManager* inMgr) { gangMemberInterfaceManager = inMgr; }
+    S32 GetCurrentPathIdx() { return currPathIdx; }
+    bool GetAtStart() { return privateFlags.atStart; }
+    bool GetOn() { return privateFlags.on; }
+    S32 GetInterfaceArrayIdx() { return interfaceArrayIdx; }
+    S32 GetCurrentAction() { return actionType; }
 
 protected:
     static zHeistGangMemberInterfaceManager* gangMemberInterfaceManager;
@@ -107,6 +186,27 @@ protected:
 
 class zHeistGangMemberInterfaceManager
 {
+public:
+    void Init();
+    void Reset(); // UNUSED
+    void Exit();
+    void RenderOverlays();
+    void Update(F32 dt);
+    void ResetSelection(zHeistLookoutPoint* lookoutPoint);
+    S32 AddToInterfaceCount();
+    void RegisterInterface(zHeistGangMemberInterface* regInterface);
+    void InsertInterface(zHeistGangMemberInterface* insInterface, S32 idx);
+    void PlayerSelectNextGangMember(zHeistLookoutPoint* lookoutPoint);
+    void PlayerSelectPrevGangMember(zHeistLookoutPoint* lookoutPoint);
+    void PlayerSelectNextPath();
+    void PlayerSelectPrevPath();
+    void ExecuteCommand();
+    bool ValidSelectedGangMember(zHeistLookoutPoint* lookoutPoint);
+    void CheckSelectedPath();
+
+    S32 GetInterfaceCount() { return gangMemberInterfaceCount; }
+    zHeistGangMemberInterface* GetInterface(S32 idx) { return idx < gangMemberInterfaceCount && idx >= 0 ? interfaceArray[idx] : NULL; }
+
 protected:
     S32 gangMemberInterfaceCount;
     zHeistGangMemberInterface** interfaceArray;
@@ -118,6 +218,7 @@ class zHeistNPCInterfaceManager
 {
 public:
     void Init();
+    void Reset(); // UNUSED
     void Exit();
     void Update(F32 dt);
     void RenderOverlays();

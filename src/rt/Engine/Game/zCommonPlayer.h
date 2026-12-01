@@ -330,6 +330,8 @@ public:
 
     bool Get_usingPower() const { return (uCommonPlayerFlags >> 8) & 0x1; }
 
+    bool Get_Hidden() const { return (uCommonPlayerFlags >> 15) & 0x1; }
+
     U32 GetExperiencePointsToUpgrade();
     void GiveExperiencePoints(U32 points);
     S32 GetAvailableUpgradePoints();

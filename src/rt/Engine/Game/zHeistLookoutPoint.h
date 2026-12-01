@@ -28,6 +28,8 @@ public:
 
     static void SetHeistManager(zHeistManager* inManager) { heistManager = inManager; }
     zHeistLookoutPointAsset* GetAsset() { return (zHeistLookoutPointAsset*)asset; }
+    F32 GetAngleMaxX() { return angleMaxX; }
+    F32 GetFOV() { return fov; }
 
 protected:
     static zHeistManager* heistManager;

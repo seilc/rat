@@ -5,6 +5,8 @@
 
 struct zHeistNPCDetectorEnemyInterfaceAsset : xDynAsset
 {
+    enum { VERSION = 6 };
+
     U32 objId;
     U32 startingMovePointId;
     F32 detectionRadius;
@@ -19,6 +21,8 @@ struct zHeistNPCDetectorEnemyInterfaceAsset : xDynAsset
 
 struct zHeistNPCDetectorViewBlockerAsset : xDynAsset
 {
+    enum { VERSION = 2 };
+
     U32 blockerObjectId;
     F32 blockerRadius;
     F32 safeAreaLength;
@@ -27,6 +31,8 @@ struct zHeistNPCDetectorViewBlockerAsset : xDynAsset
 
 struct zHeistGangMemberInterfaceAsset : xDynAsset
 {
+    enum { VERSION = 1 };
+
     U32 gangMemberId;
     U32 startingPathId;
     F32 speed;

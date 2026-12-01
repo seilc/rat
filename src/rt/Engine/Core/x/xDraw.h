@@ -86,6 +86,7 @@ inline void xDrawCapsule(const xVec3* start, const xVec3* end, F32 r, U32 lod) {
 inline void xDrawSphere(const xSphere* sph, U32 flags = 0xC0006) {}
 inline void xDrawSphere(const xVec3* center, F32 r, U32 flags = 0xC0006) {}
 inline void xDrawBox(const xBox* b) {}
+inline void xDrawBox(F32 x1, F32 y1, F32 z1, F32 x2, F32 y2, F32 z2) {}
 inline void xDrawSphere2(const xSphere* sph, U32 lod) {}
 inline void xDrawSphere2(const xVec3* pos, F32 r, U32 lod) {}
 inline void xDrawOBB(const xBox* b, const xMat4x3* m) {}
