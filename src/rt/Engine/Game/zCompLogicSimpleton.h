@@ -89,6 +89,8 @@ public:
 class zCompLogicSimpleton : public zCompStateMachine
 {
 public:
+    zCompLogicSimpleton() {}
+
 #if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif

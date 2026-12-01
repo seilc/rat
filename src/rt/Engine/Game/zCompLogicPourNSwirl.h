@@ -17,6 +17,8 @@ class zCompLogicPourNSwirl : public zICompLogic
     F32 maxMoveSpeed;
 
 public:
+    zCompLogicPourNSwirl() {}
+
 #if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif

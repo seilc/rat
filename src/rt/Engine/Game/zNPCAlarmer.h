@@ -49,6 +49,8 @@ public:
         eAlarmerStates_DeactivatingAlarm
     };
 
+    zCompLogicAlarmer() {}
+
 #if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif

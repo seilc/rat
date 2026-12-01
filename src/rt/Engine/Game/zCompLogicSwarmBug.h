@@ -6,6 +6,8 @@
 class zCompLogicSwarmBug : public zCompStateMachine
 {
 public:
+    zCompLogicSwarmBug() {}
+
 #if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif

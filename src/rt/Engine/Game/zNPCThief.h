@@ -144,6 +144,8 @@ public:
     zCarryableObject* attractor;
     xVec3 zoneCenter;
 
+    zCompLogicThief() { attractor = NULL; }
+
 #if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
     static void AddStaticTweaks();
 #endif

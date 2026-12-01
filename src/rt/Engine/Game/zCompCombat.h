@@ -29,10 +29,6 @@ public:
 class zCompCombat : public zICompCombat
 {
 public:
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
-    static void AddStaticTweaks();
-#endif
-
     virtual S32 Initialize();
     virtual void Attached();
     virtual void Detached();
@@ -47,6 +43,9 @@ public:
     virtual void DebugRender() {}
     virtual bool SystemEvent(xBase*, xBase*, U32, const F32*, xBase*, U32) { return false; }
 
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+    static void AddStaticTweaks() {}
+#endif
     bool InAttackRange(const xVec3&, U16); // UNUSED
 
 private:

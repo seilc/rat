@@ -15,6 +15,8 @@ class zCompLogicStirringPlayer : public zICompLogic
     F32 maxMoveSpeed;
 
 public:
+    zCompLogicStirringPlayer() {}
+
 #if DEBUG || RELEASE
     static void AddStaticTweaks();
 #endif

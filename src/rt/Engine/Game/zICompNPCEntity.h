@@ -127,6 +127,9 @@ public:
     F32 GetModelScale() { return Params()->modelScale; }
     F32 GetDistance2(const xVec3* v) { return v->Distance2(frame->mat.pos); }
     F32 GetShadowStrength() { return parameters->shadowStrength; }
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+    static void AddStaticTweaks() {}
+#endif
     virtual void AllAttached() {}
     virtual void SetParameters(const zCompParameters* parameters) { this->parameters = (const zICompNPCEntityParams*)parameters; }
     U32 GetShadowBoneIndex() { return 0; }

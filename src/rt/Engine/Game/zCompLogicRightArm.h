@@ -42,6 +42,8 @@ public:
 class zCompLogicRightArm : public zCompStateMachine
 {
 public:
+    zCompLogicRightArm() {}
+
     static bool LRTriggered(zNPCBase*, zCompState*, zCompState*);
     static bool URTriggered(zNPCBase*, zCompState*, zCompState*);
     static bool IsAnimationStopped(zNPCBase* owner, zCompState*, zCompState*);

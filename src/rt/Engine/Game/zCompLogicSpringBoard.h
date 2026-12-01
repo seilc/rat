@@ -77,6 +77,8 @@ class zCompLogicSpringBoard : public zCompStateMachine
     xVec3 oldAcc;
 
 public:
+    zCompLogicSpringBoard() {}
+
     static bool IsPlayerInRange(zNPCBase* owner, zCompState*, zCompState*);
     static bool IsPlayerOutRange(zNPCBase* owner, zCompState*, zCompState*);
     static bool IsAnimationStopped(zNPCBase* owner, zCompState*, zCompState*);

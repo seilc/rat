@@ -52,6 +52,8 @@ public:
 class zCompLogicLeftArm : public zCompStateMachine
 {
 public:
+    zCompLogicLeftArm() {}
+
     static bool IsPlayerStirring(zNPCBase*, zCompState*, zCompState*);
     static bool IsPlayerDoneStirring(zNPCBase* owner, zCompState* fromState, zCompState* toState);
     static bool LLTriggered(zNPCBase*, zCompState*, zCompState*);

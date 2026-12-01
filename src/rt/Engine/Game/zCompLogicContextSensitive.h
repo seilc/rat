@@ -44,6 +44,8 @@ class zCompLogicContextSensitive : public zCompStateMachine
     xVec3 zoneCenter;
 
 public:
+    zCompLogicContextSensitive() {}
+
     static bool GoToChase(zNPCBase* owner, zCompState*, zCompState*);
     static bool BackToPatrol(zNPCBase* owner, zCompState*, zCompState*);
     static bool IsInAttackDistance(zNPCBase* owner, zCompState*, zCompState*);

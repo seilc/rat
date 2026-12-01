@@ -26,6 +26,10 @@ public:
     void Reset() {}
 #endif
     void Update(xScene*, F32) {}
+
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+    static void AddStaticTweaks() {}
+#endif
 };
 
 #endif

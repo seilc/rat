@@ -15,6 +15,8 @@ public:
         eAlarmerStates_DeactivatingAlarm
     };
 
+    zCompLogicAlarmer() {}
+
     virtual void Attached();
     virtual void AllAttached() {}
     virtual void Detached() {}

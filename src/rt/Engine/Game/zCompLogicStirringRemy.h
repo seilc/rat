@@ -43,6 +43,8 @@ class zCompLogicStirringRemy : public zCompStateMachine
     xVec3 oldAcc;
 
 public:
+    zCompLogicStirringRemy() {}
+
     static bool AreWeThereYet(zNPCBase*, zCompState*, zCompState*);
     static bool GotRunEvent(zNPCBase*, zCompState*, zCompState*);
     static bool GotPushEvent(zNPCBase*, zCompState*, zCompState*);

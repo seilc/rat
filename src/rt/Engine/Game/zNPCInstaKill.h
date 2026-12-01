@@ -50,6 +50,9 @@ public:
     virtual void AllAttached();
     virtual void NPCGetsDamage(const zCombatDamageInfo&) {}
     virtual void NPCGivesDamage(xEnt*, const zCombatDamageInfo&) {}
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+    static void AddStaticTweaks() {}
+#endif
     virtual S32 GetInitialStateEnum();
     virtual zCompStateMachineTable* GetStateTable();
     virtual void SetupStateTranstitionTests();

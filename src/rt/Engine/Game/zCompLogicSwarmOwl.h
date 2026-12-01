@@ -3,21 +3,6 @@
 
 #include "zCompStateMachine.h"
 
-class zCompLogicSwarmOwl : public zCompStateMachine
-{
-public:
-#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
-    static void AddStaticTweaks();
-#endif
-    static void CreateAnimTable(xAnimTable* table);
-
-    virtual void SetupStateTranstitionTests();
-    virtual S32 GetInitialStateEnum();
-    virtual zCompStateMachineTable* GetStateTable();
-    virtual bool SystemEvent(xBase*, xBase*, U32 to_event, const F32* to_param, xBase* to_param_widget, U32);
-    virtual void AllAttached();
-};
-
 class zSwarmOwlWander : public zCompState
 {
 public:
@@ -49,6 +34,23 @@ public:
     virtual void Update(zNPCBase*, F32);
     virtual void Resume(zNPCBase*) {}
     virtual void DebugRender(zNPCBase*) {}
+};
+
+class zCompLogicSwarmOwl : public zCompStateMachine
+{
+public:
+    zCompLogicSwarmOwl() {}
+
+#if (DEBUG || RELEASE) && !RT_FIRST_PLAYABLE
+    static void AddStaticTweaks();
+#endif
+    static void CreateAnimTable(xAnimTable* table);
+
+    virtual void SetupStateTranstitionTests();
+    virtual S32 GetInitialStateEnum();
+    virtual zCompStateMachineTable* GetStateTable();
+    virtual bool SystemEvent(xBase*, xBase*, U32 to_event, const F32* to_param, xBase* to_param_widget, U32);
+    virtual void AllAttached();
 };
 
 #endif

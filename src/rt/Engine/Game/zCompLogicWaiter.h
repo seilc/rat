@@ -12,6 +12,8 @@ class zICompNPCEntity;
 class zCompLogicWaiter : public zICompLogic
 {
 public:
+    zCompLogicWaiter() {}
+
 #if DEBUG || RELEASE
     static void AddStaticTweaks();
 #endif
