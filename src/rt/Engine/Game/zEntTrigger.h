@@ -51,6 +51,7 @@ public:
 
 #if DEBUG || RELEASE
 void zEntTriggerDebugDraw(xBase* btrig);
+void zEntTriggerDebugModeCB();
 #endif
 
 #endif

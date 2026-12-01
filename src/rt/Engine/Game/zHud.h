@@ -39,8 +39,8 @@ class hud_system
     hud_system() {}
 
 public:
-    static void Startup();
-    static void Shutdown();
+    void Startup();
+    void Shutdown();
     void init();
     void update(F32 dt);
     void render();

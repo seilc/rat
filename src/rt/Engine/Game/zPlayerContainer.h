@@ -11,6 +11,11 @@ struct zPlayer;
 class zPlayerContainer
 {
 public:
+    zPlayerContainer()
+    {
+        empty();
+    }
+
     zPlayer* operator[](S32 index)
     {
         xASSERT_L(23, index >= 0 && index < numPlayers);

@@ -176,6 +176,7 @@ struct zFrag
     zFrag* next;
 };
 
+void zShrapnel_GameInit();
 void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3* initOffset, xVec3* initVel,
                            zShrapnelFragCallback cb);
 

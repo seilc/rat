@@ -176,6 +176,7 @@ public:
     static void register_tags(const tag_type* t, size_t size);
     static tag_type* find_format_tag(const substr& s, S32& index);
     static tag_type* find_format_tag(const substr& s) { S32 index; return find_format_tag(s, index); }
+    static void set_japanese_word_breaking(bool enabled) { japanese_word_breaking = enabled; }
     static bool get_japanese_word_breaking() { return japanese_word_breaking; }
 
 #if DEBUG || RELEASE

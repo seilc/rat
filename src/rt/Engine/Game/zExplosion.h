@@ -35,6 +35,7 @@ struct trail_emitter
     void update(const xVec3& loc, F32 dt, F32 intensity);
 };
 
+void startup();
 void scene_enter();
 void scene_exit();
 void reset();

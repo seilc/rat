@@ -97,10 +97,20 @@ void zSceneReset();
 void zSceneStoreCheckPoint(zPlayerCheckPoint* checkPoints, U32 initialCameraID);
 void zSceneEnableScreenAdj(U32 enable);
 void zSceneSetOldScreenAdj();
+#if DEBUG
+void zSceneDebugModeCB();
+#endif
+void zSceneMemLvlChkCB();
 
 inline void zSceneEnableDrawing(zScene* s, bool enabled)
 {
     s->enableDrawing = enabled;
+}
+
+inline void zSceneLoadPackFile(const char* id, S32 options, bool noLocalized, const char* filename = NULL)
+{
+    U32 iid = IDTAG(id[0], id[1], id[2], id[3]);
+    zSceneLoadPackFile(iid, options, noLocalized, filename);
 }
 
 #endif

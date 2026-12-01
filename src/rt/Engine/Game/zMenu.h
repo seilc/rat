@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-extern S32 sFirstBoot;
-
 S32 zMenuRunning();
 void zMenuInit(U32 theSceneID); // UNUSED
 void zMenuInitLoad(U32 theSceneID);

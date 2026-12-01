@@ -7,6 +7,7 @@ namespace zNPC {
 class zNPCBaseIN2;
 }
 
+struct xIniFile;
 struct ztextbox;
 
 struct ztalkbox : xBase
@@ -47,6 +48,7 @@ struct ztalkbox : xBase
     U32 triggerPads;
     zNPC::zNPCBaseIN2* npc;
 
+    static void load_settings(xIniFile& ini);
     void start_talk(const char* s, callback* cb, zNPC::zNPCBaseIN2* npc);
     void stop_talk();
 };

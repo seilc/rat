@@ -18,6 +18,8 @@ struct zSurroundedBy
     xVec3 moveToPos;
 };
 
+void zNPCMgr_Startup();
+void zNPCMgr_Shutdown();
 void zNPCMgr_switchedNavmeshes();
 st_XORDEREDARRAY* zNPCMgr_GetNPCList();
 xBase* zNPCMgr_createDynNPCInst(const xEntAsset* assdat, const xDynAsset* dynass, S32 siz_dynass);

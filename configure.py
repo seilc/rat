@@ -733,7 +733,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zLightning.cpp"),
             GameObject(Matching, "rt/Engine/Game/zLightWeight.cpp"),
             GameObject(Matching, "rt/Engine/Game/zLOD.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zMain.cpp"),
+            GameObject(MatchingFor("RELEASE", "MASTERDEBUG", "MASTER"), "rt/Engine/Game/zMain.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMenu.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMovePoint.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMusic.cpp"),

@@ -84,7 +84,7 @@ void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 
 #define xOutSetSev(sev)
 #define xOutGetSev 0
-#define xOutEnable(name)
+#define xOutEnable
 #define xOutEnabled 0
 #define xOutTrumps 0
 #define xOutCrit
