@@ -7,8 +7,6 @@
 struct xModelBucket;
 struct zDestructible;
 struct zEntSimpleObj;
-struct zReactiveAnimationData;
-struct zReactiveGenre;
 struct zScene;
 
 struct zSimpleMgr
@@ -23,24 +21,6 @@ struct zSimpleMgr
     RwMatrix* mat;
     xModelInstance* model;
     zEntSimpleObj* ent;
-};
-
-struct zEntAnimData
-{
-    union
-    {
-        struct
-        {
-            zReactiveAnimationData* reactiveAnimationData;
-            zReactiveGenre* reactGenre;
-            zSimpleMgr* smgrExtra;
-        };
-        struct
-        {
-            void* anim;
-            F32 animTime;
-        };
-    };
 };
 
 struct zEntSimpleObj : zEnt, zEntAnimData

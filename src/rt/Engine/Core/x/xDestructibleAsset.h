@@ -46,4 +46,12 @@ struct xDestructibleAsset
     xDestructibleAssetState* states;
 };
 
+#define xDestructibleAssetNextState(d_states, anim_list)                                          \
+{                                                                                                 \
+    (d_states)++;                                                                                 \
+    void* tmp_ptr = (d_states);                                                                   \
+    tmp_ptr = (U32*)tmp_ptr + (anim_list)->nanimations;                                           \
+    (d_states) = (xDestructibleAssetState*)tmp_ptr;                                               \
+}
+
 #endif

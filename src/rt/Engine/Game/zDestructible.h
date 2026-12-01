@@ -1,20 +1,24 @@
 #ifndef ZDESTRUCTIBLE_H
 #define ZDESTRUCTIBLE_H
 
-#include "zShrapnel.h"
+#include "xSpacePartitionTree.h"
+#include "zShrapnelAsset.h"
 #include "xDestructibleAsset.h"
 #include "xSnd.h"
 
 struct xBase;
 struct xEnt;
 struct xScene;
-struct sphericalEmitter;
 struct zParEmitter;
+
+namespace xRumble {
+struct sphericalEmitter;
+}
 
 struct zDestructibleStateAttachedAnimList
 {
     U32 nanimations;
-    void* animData;
+    void** animData;
 };
 
 struct zDestructibleStateFXParams
@@ -45,8 +49,8 @@ struct zDestructibleState
     xSndHandle sh_handle_hit_switch;
     U32 sg_fx_id;
     U32 sg_fx_id_switch;
-    sphericalEmitter* rumbleHit;
-    sphericalEmitter* rumbleSwitch;
+    xRumble::sphericalEmitter* rumbleHit;
+    xRumble::sphericalEmitter* rumbleSwitch;
     zDestructibleStateAttachedAnimList* animList;
     zDestructibleStateFXList fxList;
 };
@@ -95,6 +99,9 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
                                 xBase*, U32);
 void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt);
 zDestructible* zDestructibleGetFromEntity(xEnt* ent);
+#if DEBUG || RELEASE
+void add_tweaks_destructible(const char* prefix);
+#endif
 
 template <class T>
 void zDestructibleValidate(T& ent)

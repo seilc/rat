@@ -4,11 +4,47 @@
 #include "xEnt.h"
 
 struct xModelAssetParam;
+struct zReactiveAnimationData;
+struct zReactiveGenre;
 struct zScene;
+struct zSimpleMgr;
 
 struct zEnt : xEnt
 {
     xAnimTable* atbl;
+};
+
+struct zEntAnimData
+{
+    union
+    {
+        struct
+        {
+            zReactiveAnimationData* reactiveAnimationData;
+            zReactiveGenre* reactGenre;
+            zSimpleMgr* smgrExtra;
+        };
+        struct
+        {
+            void* anim;
+            F32 animTime;
+        };
+    };
+
+    void SetAnim(void* ptr)
+    {
+        anim = ptr;
+    }
+
+    void ClearAnim()
+    {
+        anim = NULL;
+    }
+
+    void ClearTime()
+    {
+        animTime = 0.0f;
+    }
 };
 
 void zEntInit(zEnt* ent, xEntAsset* asset, U32 type);
