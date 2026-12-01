@@ -42,6 +42,7 @@ void reset();
 void update(F32 dt);
 void render();
 S32 find_type(U32 id);
+void emit(S32 type, const xVec3& loc);
 
 }
 
