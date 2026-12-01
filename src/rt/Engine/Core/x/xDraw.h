@@ -89,6 +89,7 @@ inline void xDrawBox(const xBox* b) {}
 inline void xDrawSphere2(const xSphere* sph, U32 lod) {}
 inline void xDrawSphere2(const xVec3* pos, F32 r, U32 lod) {}
 inline void xDrawOBB(const xBox* b, const xMat4x3* m) {}
+inline void xDrawCone(const xVec3& p1, F32 r1, const xVec3& p2, F32 r2, S32 sides, S32 rings) {}
 inline void xDrawTri(const xVec3* a, const xVec3* b, const xVec3* c) {}
 inline void xDrawCard(RwRaster* raster, const xFRect& src_rect, const xFRect& dst_rect, bool zwrite) {}
 inline void xDrawCard(RwRaster* raster, F32 x, F32 y, F32 w, F32 h, bool zwrite) {}

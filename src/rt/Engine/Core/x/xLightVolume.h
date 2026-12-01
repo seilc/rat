@@ -14,15 +14,13 @@ public:
     static void scene_exit();
     static void reset_all();
 
+    bool active() { return activity != NULL; }
     void create();
     bool activate();
     void deactivate();
 
     virtual void render() = 0;
-    virtual void render_immediate_pass(xColor, bool, bool)
-    {
-        xASSERT_L(72, false && "Must implement for immediate-mode.");
-    }
+    virtual void render_immediate_pass(xColor, bool, bool) { xASSERT_L(72, false && "Must implement for immediate-mode."); }
 
     static void render_all();
     void render_atomic(RpAtomic*, xColor, bool, U32);

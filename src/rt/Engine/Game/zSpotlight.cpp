@@ -1,0 +1,1204 @@
+#include "xCommon.h"
+#include "zSpotlight.h"
+
+#include "xCollide.h"
+#include "xDebugTweak.h"
+#include "xDraw.h"
+#include "xEnt.h"
+#include "xEvent.h"
+#include "xFXHighDynamicRange.h"
+#include "xIM.h"
+#include "xLightKit.h"
+#include "xLightVolume.h"
+#include "xMemory.h"
+#include "xModel.h"
+#include "xRenderBuffer.h"
+#include "xRenderState.h"
+#include "xstransvc.h"
+#include "xutil.h"
+#include "iAsync.h"
+#include "iDraw.h"
+#include "zBase.h"
+#include "zCam.h"
+#include "zEvent.h"
+#include "zGlobals.h"
+#include "zOneLinerSystem.h"
+#include "zPlayer.h"
+#include "zRenderState.h"
+#include "zScene.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+
+xColor warnAuraColor = { 0x32, 0x32, 0x32, 0x32 };
+xColor warnLightColor = { 0x64, 0x64, 0x64, 0x80 };
+
+namespace
+{
+    namespace tweak
+    {
+        xTWEAKABLE F32 camera_clip_radius = 0.055f;
+        xTWEAKABLE F32 camera_clip_expand = 0.11f;
+        xTWEAKABLE F32 player_detect_radius = 0.2f;
+
+        namespace test_light
+        {
+            xTWEAKABLE bool enable = false;
+            xTWEAKABLE bool track_camera = true;
+            xTWEAKABLE F32 radius = 1.0f;
+            xTWEAKABLE F32 max_dist = 20.0f;
+            xTWEAKABLE F32 view_angle = DEG2RAD(10.0f);
+            xTWEAKABLE bool render_bounds = false;
+            xTWEAKABLE xColor color = { 0, 0, 0, 255 };
+        } // namespace test_light
+
+        namespace debug
+        {
+            xTWEAKABLE bool render_flares = true;
+            xTWEAKABLE bool render_auras = true;
+            xTWEAKABLE bool disable_glow = false;
+            xTWEAKABLE bool render_wireframes = false;
+            xTWEAKABLE bool render_bounds = false;
+            xTWEAKABLE S32 render_only = -1;
+        } // namespace debug
+
+#if DEBUG || RELEASE
+        void add_tweaks()
+        {
+            const char* prefix = "FX|Spotlight|\001Globals|";
+            const char** texture_labels;
+            const U32* texture_ids;
+
+            U32 textures = zSceneGetTextureTweakMap(texture_labels, texture_ids);
+
+            xAUTOTWEAK_VAR(prefix, camera_clip_radius, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, camera_clip_expand, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, player_detect_radius, 0.0f, 100.0f, NULL, NULL, 0, true);
+
+            xAUTOTWEAK_BOOL_VAR(prefix, test_light::enable, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, test_light::track_camera, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, test_light::radius, 0.0f, 100.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, test_light::max_dist, 0.0f, 100000.0f, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, test_light::view_angle, 0.0f, 89.0f, &cb_tweak_convert_degrees, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, test_light::render_bounds, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, test_light::color, 0, 0, NULL, NULL, 0, true);
+
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_flares, NULL, NULL, 0, true);
+
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_auras, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::disable_glow, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_wireframes, NULL, NULL, 0, true);
+            xAUTOTWEAK_BOOL_VAR(prefix, debug::render_bounds, NULL, NULL, 0, true);
+            xAUTOTWEAK_VAR(prefix, debug::render_only, -1, 1000, NULL, NULL, 0, true);
+        }
+#else
+        void add_tweaks() {}
+#endif
+    } // namespace tweak
+
+#if DEBUG || RELEASE
+    void render_wireframe(xModelInstance* model); // UNUSED
+#endif
+
+    struct flare_element
+    {
+        union
+        {
+            RwRaster* raster;
+            S32 sort_key;
+        };
+        const xMat4x3* mat;
+        xColor color;
+        F32 size;
+    };
+
+    flare_element* flares;
+    S32 flares_used;
+
+    struct cone_element
+    {
+        zSpotlight* spotlight;
+    };
+
+    cone_element* cones;
+    S32 cones_used;
+    RpAtomic** light_cone_atomics;
+    RpAtomic** aura_cone_atomics;
+    S32 light_cone_atomics_size;
+    S32 aura_cone_atomics_size;
+#if DEBUG || RELEASE
+    RpAtomic* test_cone_atomic;
+#endif
+
+    struct cone_attrib
+    {
+        F32 radius;
+        F32 max_dist;
+        F32 slope;
+        zSpotlight* spot;
+    };
+
+    S32 compare_cones(const void* e1, const void* e2)
+    {
+        const cone_attrib& a1 = *(const cone_attrib*)e1;
+        const cone_attrib& a2 = *(const cone_attrib*)e2;
+        if (!xeq(a1.radius, a2.radius, 0.1f))
+            return a1.radius < a2.radius ? -1 : 1;
+        if (!xeq(a1.max_dist, a2.max_dist, 0.5f))
+            return a1.max_dist < a2.max_dist ? -1 : 1;
+        if (!xeq(a1.slope, a2.slope, 0.5f))
+            return a1.slope < a2.slope ? -1 : 1;
+        return 0;
+    }
+
+    inline void set_vert(RwIm3DVertex& vert, F32 x, F32 y, F32 z, F32 u, F32 v, xColor color)
+    {
+        RwIm3DVertexSetPos(&vert, x, y, z);
+        RwIm3DVertexSetU(&vert, u);
+        RwIm3DVertexSetV(&vert, v);
+        RwIm3DVertexSetRGBA(&vert, color.r, color.g, color.b, color.a);
+    }
+
+    inline void flush_textured_strip(RwIm3DVertex* verts, S32 size)
+    {
+        xASSERT_L(205, size > 0);
+        xIMRenderLegacy(verts, size, NULL, rwPRIMTYPETRISTRIP);
+    }
+
+    void set_cone_tris(RpAtomic* atomic)
+    {
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        RpTriangle* tri = RpGeometryGetTriangles(geom), * end_tri = tri + 448;
+        S32 index0 = 248;
+        S32 index1 = 0, end_index1 = 7;
+
+        while (tri != end_tri) {
+            tri[0].vertIndex[0] = index0;
+            tri[0].vertIndex[1] = index1;
+            tri[0].vertIndex[2] = index0 + 1;
+
+            tri[1].vertIndex[0] = index0 + 1;
+            tri[1].vertIndex[1] = index1;
+            tri[1].vertIndex[2] = index1 + 1;
+
+            tri += 2;
+            index0++;
+            if (++index1 == end_index1) {
+                end_index1 = index1 + 8;
+                index0 = index1 - 7; index1++;
+            }
+        }
+    }
+
+    void set_cone_verts(RpAtomic* atomic, F32 radius, F32 slope, F32 max_dist)
+    {
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        RpMorphTarget* mt = RpGeometryGetMorphTarget(geom, 0);
+        xVec3* vert = (xVec3*)RpMorphTargetGetVertices(mt);
+        xVec3* end_vert = vert + 256;
+
+        F32 dz = max_dist / 7.0f;
+        F32 dradius = slope * dz;
+        F32 dcos = icos(2.0f * PI / 32.0f), dsin = isin(2.0f * PI / 32.0f);
+
+        F32 xdir = 1.0f, ydir = 0.0f;
+
+        while (vert != end_vert) {
+            F32 x = dcos * xdir - dsin * ydir, y = dsin * xdir + dcos * ydir;
+            xdir = x;
+            ydir = y;
+            F32 z = 0.0f;
+            x *= radius;
+            y *= radius;
+            F32 dx = xdir * dradius, dy = ydir * dradius;
+            xVec3* end_column_vert = vert + 8;
+            for (; vert != end_column_vert; vert++) {
+                vert->assign(x, y, z);
+                x += dx; y += dy; z += dz;
+            }
+        }
+
+        F32 end_radius = radius + max_dist * slope, hdist = 0.5f * max_dist, hdist2 = xsqr(hdist);
+        xSphere o;
+        o.center.assign(0.0f, 0.0f, hdist);
+        o.r = radius >= end_radius ? xsqrt(xsqr(radius) + hdist2) : xsqrt(xsqr(end_radius) + hdist2);
+
+        RpMorphTargetSetBoundingSphere(mt, (RwSphere*)&o);
+    }
+
+    RpAtomic* create_cone_atomic(F32 radius, F32 slope, F32 max_dist)
+    {
+        iAsyncLockRWSentry rw_sentry;
+
+        S32 vert_size = 256;
+        S32 tri_size = 448;
+        U32 geom_flags = rpGEOMETRYTRISTRIP | rpGEOMETRYPOSITIONS | rpGEOMETRYPRELIT | rpGEOMETRYMODULATEMATERIALCOLOR;
+
+        RpMaterial* material = RpMaterialCreate();
+        RpGeometry* geom = RpGeometryCreate(vert_size, tri_size, geom_flags);
+        RpAtomic* atomic = RpAtomicCreate();
+        RwFrame* frame = RwFrameCreate();
+        if (!geom || !atomic || !frame) {
+            _rwFrameSyncDirty();
+            if (geom) {
+                RpGeometryDestroy(geom);
+            }
+            if (atomic) {
+                RpAtomicDestroy(atomic);
+            }
+            if (frame) {
+                RwFrameDestroy(frame);
+            }
+            return NULL;
+        }
+
+        RpAtomicSetFrame(atomic, frame);
+        RpAtomicSetGeometry(atomic, geom, 0);
+
+        RpMaterialSetColor(material, &g_WHITE.rgba);
+
+        RpTriangle* tri = RpGeometryGetTriangles(geom), * end_tri = tri + tri_size;
+        for (; tri != end_tri; tri++)
+            RpGeometryTriangleSetMaterial(geom, tri, material);
+
+        frame->ltm = *(RwMatrix*)&g_I3;
+        RwMatrixUpdate(&frame->ltm);
+
+        RpGeometryDestroy(geom);
+        RpMaterialDestroy(material);
+
+        set_cone_tris(atomic);
+
+        return atomic;
+    }
+
+    void set_cone_atomic_color_solid(RpAtomic* atomic, xColor color)
+    {
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        xMemorySetV32A32(geom->preLitLum, *(U32*)&color, 256 * sizeof(RwRGBA));
+    }
+
+    void set_cone_atomic_color_faded(RpAtomic* atomic, F32, F32, F32, xColor color)
+    {
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        xColor* lum = (xColor*)geom->preLitLum, * end_lum = lum + 256;
+        F32 rstart = color.r, gstart = color.g, bstart = color.b, astart = color.a;
+        F32 dr = (1.0f / 7.0f) * -rstart, dg = (1.0f / 7.0f) * -gstart, db = (1.0f / 7.0f) * -bstart, da = (1.0f / 7.0f) * -astart;
+
+        while (lum != end_lum) {
+            F32 r = rstart, g = gstart, b = bstart, a = astart;
+            xColor* end_column_lum = lum + 8;
+            for (; lum != end_column_lum; lum++) {
+                lum->r = (U8)(0.5f + r);
+                lum->g = (U8)(0.5f + g);
+                lum->b = (U8)(0.5f + b);
+                lum->a = (U8)(0.5f + a);
+                r += dr; g += dg; b += db; a += da;
+            }
+        }
+    }
+
+    RpMeshHeader* cone_stripper(RpBuildMesh* build_mesh, void*)
+    {
+        S32 total_indices = 574;
+        S32 mesh_size = sizeof(RpMeshHeader) + sizeof(RpMesh) + total_indices * sizeof(RwImVertexIndex);
+        RpMeshHeader* mesh_header = _rpMeshHeaderCreate(mesh_size);
+        mesh_header->flags = rpMESHHEADERTRISTRIP;
+        mesh_header->numMeshes = 1;
+        mesh_header->serialNum = 0;
+        mesh_header->totalIndicesInMesh = total_indices;
+        mesh_header->firstMeshOffset = 0;
+
+        RpMesh* mesh = (RpMesh*)(mesh_header + 1);
+        RwImVertexIndex* indices = (RwImVertexIndex*)(mesh + 1);
+        mesh->indices = indices;
+        mesh->numIndices = total_indices;
+        mesh->material = build_mesh->meshTriangles->material;
+
+        S32 left_index_value = 248, right_index_value = 0;
+
+        while (right_index_value != 256) {
+            RwImVertexIndex* end_column = indices + 16;
+            S32 il = left_index_value, ir = right_index_value;
+            for (; indices != end_column; ++il, ++ir) {
+                *indices++ = il;
+                *indices++ = ir;
+            }
+
+            left_index_value = right_index_value;
+            right_index_value += 8;
+            if (right_index_value == 256) {
+                break;
+            }
+
+            *indices++ = ir - 1;
+            *indices++ = left_index_value;
+        }
+
+        return mesh_header;
+    }
+
+    void finalize_cone_atomic(RpAtomic* atomic)
+    {
+        RpTriStripMeshCallBack old_callback;
+        void* old_data;
+        RpMeshGetTriStripMethod(&old_callback, &old_data);
+        RpMeshSetTriStripMethod(cone_stripper, NULL);
+
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        RpGeometryUnlock(geom);
+
+        RpMeshSetTriStripMethod(old_callback, old_data);
+    }
+
+    void destroy_atomic(RpAtomic* atomic)
+    {
+        RwFrame* frame = RpAtomicGetFrame(atomic);
+        RpAtomicSetFrame(atomic, NULL);
+
+        _rwFrameSyncDirty();
+
+        if (frame)
+            RwFrameDestroy(frame);
+        RpAtomicDestroy(atomic);
+    }
+
+    void refresh_cone_atomic(RpAtomic* atomic, F32 radius, F32 slope, F32 max_dist)
+    {
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        RpGeometryLock(geom, rpGEOMETRYLOCKVERTICES);
+        set_cone_verts(atomic, radius, slope, max_dist);
+        RpGeometryUnlock(geom);
+    }
+
+    void refresh_cone_atomic_color_solid(RpAtomic* atomic, xColor color); // UNUSED
+    void refresh_cone_atomic_color_faded(RpAtomic* atomic, F32 radius, F32 slope, F32 max_dist, xColor color); // UNUSED
+
+    void set_atomic_color(RpAtomic* atomic, xColor color)
+    {
+        RpGeometry* geom = RpAtomicGetGeometry(atomic);
+        RwInt32 materials = RpGeometryGetNumMaterials(geom);
+        for (S32 i = 0; i < materials; i++) {
+            RpMaterial* material = RpGeometryGetMaterial(geom, i);
+            RpMaterialSetColor(material, &color.rgba);
+        }
+    }
+
+    void move_atomic(RpAtomic* atomic, const xMat4x3& mat, F32 scale)
+    {
+        RwFrame* frame = RpAtomicGetFrame(atomic);
+        RwFrameTransform(frame, (RwMatrix*)&mat, rwCOMBINEREPLACE);
+        RwV3dTransformPoints(&atomic->worldBoundingSphere.center, &atomic->boundingSphere.center, 1, (RwMatrix*)&mat);
+        atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius * scale;
+    }
+
+#if DEBUG || RELEASE
+    void debug_render()
+    {
+    }
+
+    void debug_init()
+    {
+        F32 slope = itan(tweak::test_light::view_angle);
+        test_cone_atomic = create_cone_atomic(tweak::test_light::radius, slope, tweak::test_light::max_dist);
+        set_cone_verts(test_cone_atomic, tweak::test_light::radius, slope, tweak::test_light::max_dist);
+        set_cone_atomic_color_solid(test_cone_atomic, g_WHITE);
+        finalize_cone_atomic(test_cone_atomic);
+    }
+
+    void debug_destroy()
+    {
+        destroy_atomic(test_cone_atomic);
+    }
+#else
+    inline void debug_render() {}
+
+    inline void debug_init() {}
+#endif
+} // namespace
+
+const F32 zSpotlight::warnTime = 3.0f;
+
+class zSpotlight::light_volume_type : public xLightVolume
+{
+public:
+    RpAtomic* atomic;
+    xColor color;
+    bool inside;
+    bool enableRender;
+    const xMat4x3* mat;
+
+    light_volume_type(RpAtomic* atomic, const xMat4x3& mat) : atomic(atomic), mat(&mat)
+    {
+        create();
+    }
+
+    virtual void render()
+    {
+        if (enableRender) {
+            move_atomic(atomic, *mat, 1.0f);
+            render_atomic(atomic, color, inside, 0);
+        }
+    }
+};
+
+void zSpotlight::scene_enter()
+{
+    ::debug_init();
+    tweak::add_tweaks();
+}
+
+void zSpotlight::scene_exit()
+{
+    RpAtomic** light = light_cone_atomics, ** end_light = light + light_cone_atomics_size;
+    for (; light != end_light; light++)
+        destroy_atomic(*light);
+    RpAtomic** aura = aura_cone_atomics, ** end_aura = aura + aura_cone_atomics_size;
+    for (; aura != end_aura; aura++)
+        destroy_atomic(*aura);
+
+#if DEBUG || RELEASE
+    ::debug_destroy();
+#endif
+}
+
+void zSpotlight::setup_all()
+{
+    light_cone_atomics_size = 0;
+    aura_cone_atomics_size = 0;
+    flares = NULL;
+    cones = NULL;
+
+    zScene& s = *globals.sceneCur;
+    zSpotlight* spots = (zSpotlight*)s.baseList[eBaseTypeSpotlight];
+    S32 spots_size = s.baseCount[eBaseTypeSpotlight];
+    zSpotlight* spot, * const end_spot = spots + spots_size;
+    if (spots_size <= 0) {
+        return;
+    }
+
+    flares = new (eMemStaticType_0, eMemMgrTag_SpotLight) flare_element[spots_size];
+    cones = new (eMemStaticType_0, eMemMgrTag_SpotLight) cone_element[spots_size];
+
+    for (spot = spots; spot != end_spot; spot++)
+        spot->setup();
+
+    cone_attrib* cone_buffer = (cone_attrib*)RwMallocL(spots_size * sizeof(cone_attrib), rwMEMHINTDUR_NADURATION, 914);
+    cone_attrib* cone, * end_cone = cone_buffer + spots_size;
+    for (spot = spots, cone = cone_buffer; spot != end_spot; ++spot, ++cone) {
+        cone->radius = spot->asset->radius;
+        cone->max_dist = spot->asset->max_dist;
+        cone->slope = spot->slope;
+        cone->spot = spot;
+    }
+
+    qsort(cone_buffer, spots_size, sizeof(cone_attrib), compare_cones);
+
+    RpAtomic** lights = new (eMemStaticType_0, eMemMgrTag_SpotLight) RpAtomic*[spots_size];
+    RpAtomic** auras = new (eMemStaticType_0, eMemMgrTag_SpotLight) RpAtomic*[spots_size];
+    S32 lights_size = 0, auras_size = 0;
+    cone_attrib* last_light_cone = NULL, * last_aura_cone = NULL;
+
+    for (cone = cone_buffer; cone != end_cone; cone++) {
+        if (!last_light_cone || !xeq(cone->radius, last_light_cone->radius, 0.1f) ||
+            !xeq(cone->max_dist, last_light_cone->max_dist, 0.5f) || !xeq(cone->slope, last_light_cone->slope, 0.1f)) {
+            last_light_cone = cone;
+            lights[lights_size] = create_cone_atomic(cone->radius, cone->slope, cone->max_dist);
+            set_cone_verts(lights[lights_size], cone->radius, cone->slope, cone->max_dist);
+            set_cone_atomic_color_solid(lights[lights_size], g_WHITE);
+            finalize_cone_atomic(lights[lights_size]);
+            lights_size++;
+
+            last_aura_cone = cone;
+            auras[auras_size] = create_cone_atomic(cone->radius, cone->slope, cone->max_dist);
+            set_cone_verts(auras[auras_size], cone->radius, cone->slope, cone->max_dist);
+            set_cone_atomic_color_faded(auras[auras_size], cone->radius, cone->slope, cone->max_dist, g_WHITE);
+            finalize_cone_atomic(auras[auras_size]);
+            auras_size++;
+        }
+
+        cone->spot->aura_atomic = auras[auras_size - 1];
+
+        cone->spot->light_volume = new (eMemStaticType_0, eMemMgrTag_SpotLight) light_volume_type(lights[lights_size - 1], cone->spot->volumeMat);
+    }
+
+    light_cone_atomics = lights;
+    aura_cone_atomics = auras;
+    light_cone_atomics_size = lights_size;
+    aura_cone_atomics_size = auras_size;
+
+    RwFree(cone_buffer);
+}
+
+void zSpotlight::update_all(F32 dt)
+{
+    zScene& s = *globals.sceneCur;
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
+
+    for (; it != end; it++)
+        if (it->flags & asset_type::FLAG_ON) {
+            it->update(dt);
+        }
+}
+
+void zSpotlight::reset_all()
+{
+    zScene& s = *globals.sceneCur;
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
+
+    for (; it != end; it++)
+        it->reset();
+}
+
+void zSpotlight::early_render()
+{
+    zScene& s = *globals.sceneCur;
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
+
+    for (; it != end; it++) {
+        it->refresh_light_volume();
+    }
+}
+
+void zSpotlight::refresh_light_volume()
+{
+    if (flags & asset_type::FLAG_ON) {
+        light_volume->enableRender = enableRender;
+        volumeMat = mat;
+        volumeScale = 1.0f;
+        move_atomic(light_volume->atomic, volumeMat, volumeScale);
+        if (!xModelSphereCull((xSphere*)&light_volume->atomic->worldBoundingSphere)) {
+            flags &= ~k_ZSPOTLIGHT_CULLED;
+
+            if (!light_volume->active()) {
+                if (!light_volume->activate()) {
+                    return;
+                }
+            }
+
+            if (warnTimer <= 0.0f) {
+                warnTimer = 0.0f;
+                light_volume->color = asset->light.color;
+            } else {
+                light_volume->color = warnLightColor;
+            }
+
+            F32 radius = asset->radius, max_dist = asset->max_dist, view_angle = asset->view_angle * (1.0f - warnTimer / warnTime);
+            if (view_angle != view_angle_last) {
+                slope = itan(view_angle);
+                end_radius = asset->radius + asset->max_dist * slope;
+                refresh_cone_atomic(light_volume->atomic, radius, slope, max_dist);
+                refresh_cone_atomic(aura_atomic, radius, slope, max_dist);
+            }
+            view_angle_last = view_angle;
+
+            const xVec3& cam_loc = zCamGetMatrix().pos;
+            if (xSphereHitsCone(cam_loc, tweak::camera_clip_radius, mat.pos, radius, end_loc, end_radius)) {
+                xMat4x3 scale_mat, expand_mat;
+                F32 scale;
+
+                if (xabs(view_angle) <= 0.01f) {
+                    scale = (radius + tweak::camera_clip_expand) / radius;
+                    xMat4x3ScaleC(&scale_mat, scale, scale, scale);
+                    xMat4x3Mul(&expand_mat, &scale_mat, &mat);
+                } else {
+                    xVec3 posToCam;
+                    posToCam.Sub(cam_loc, mat.pos);
+                    F32 cam_dist = posToCam.dot(mat.at);
+                    F32 radius_at_camera = radius + cam_dist * slope;
+                    if (radius_at_camera > 0.01f) {
+                        xMat4x3 trans_mat, itrans_mat, temp_mat1, temp_mat2;
+                        scale = 1.0f + tweak::camera_clip_expand / radius_at_camera / icos(view_angle);
+                        xMat4x3TranslC(&trans_mat, 0.0f, 0.0f, -cam_dist);
+                        xMat4x3TranslC(&itrans_mat, 0.0f, 0.0f, cam_dist);
+                        xMat4x3ScaleC(&scale_mat, scale, scale, scale);
+                        xMat4x3Mul(&temp_mat1, &trans_mat, &scale_mat);
+                        xMat4x3Mul(&temp_mat2, &temp_mat1, &itrans_mat);
+                        xMat4x3Mul(&expand_mat, &temp_mat2, &mat);
+                    } else {
+                        scale = 1.0f;
+                        expand_mat = mat;
+                    }
+                }
+
+                volumeMat = expand_mat;
+                volumeScale = scale;
+                move_atomic(light_volume->atomic, volumeMat, volumeScale);
+                light_volume->inside = true;
+            } else {
+                volumeMat = mat;
+                volumeScale = 1.0f;
+                move_atomic(light_volume->atomic, volumeMat, volumeScale);
+                light_volume->inside = false;
+            }
+
+            return;
+        }
+    }
+
+    flags |= k_ZSPOTLIGHT_CULLED;
+    if (light_volume->active())
+        light_volume->deactivate();
+}
+
+void zSpotlight::render_all()
+{
+    zScene& s = *globals.sceneCur;
+    if (s.baseCount[eBaseTypeSpotlight] <= 0) {
+        return;
+    }
+
+    zRenderState(eRenderStateSpotlight);
+
+    flares_used = cones_used = 0;
+
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
+    for (; it != end; it++)
+        if ((it->flags & asset_type::FLAG_ON) && !(it->flags & k_ZSPOTLIGHT_CULLED)) {
+            it->render_setup();
+        }
+
+    if (flares_used > 0 || cones_used > 0) {
+        quicksort_int(flares, flares_used, sizeof(flare_element), 0);
+
+        if (!tweak::debug::disable_glow) {
+            xFXHighDynamicRangeBrighten(true);
+            xFXHighDynamicRangeSetGlowClamp(xFXHighDynamicRangeGetBackgroundGlow());
+        }
+
+        if (tweak::debug::render_auras) {
+            render_auras();
+        }
+        if (tweak::debug::render_flares) {
+            render_flares();
+        }
+
+        if (!tweak::debug::disable_glow) {
+            xFXHighDynamicRangeResetGlowClamp();
+            xFXHighDynamicRangeBrighten(false);
+        }
+    }
+
+    debug_render();
+}
+
+void zSpotlight::load(xBase& data, xDynAsset& asset, size_t asset_size)
+{
+    xDynAssetValidate_L(1149, asset, asset_size, zSpotlight::asset_type, zSpotlight::asset_type::type_name());
+    ((zSpotlight&)data).load((asset_type&)asset, false);
+}
+
+void zSpotlight::load(const asset_type& a, bool)
+{
+    asset = (asset_type*)&a;
+    xBaseInit(this, asset);
+    baseType = eBaseTypeSpotlight;
+    eventFunc = cb_dispatch;
+    if (linkCount) link = (xLinkAsset*)(asset + 1);
+    debug_init();
+}
+
+void zSpotlight::setup()
+{
+    F32 radius = asset->radius;
+    slope = itan(asset->view_angle);
+    F32 max_dist = asset->max_dist;
+
+    reload_asset();
+    reset();
+}
+
+void zSpotlight::reset()
+{
+    load_target(asset->target);
+
+    if (asset->flags & asset_type::FLAG_ON) {
+        flags |= asset_type::FLAG_ON;
+    } else {
+        flags &= ~asset_type::FLAG_ON;
+    }
+
+    flags &= ~k_ZSPOTLIGHT_INSIDE_PLAYER;
+    if ((asset->flags & asset_type::FLAG_ROTATE_ATTACH_TO) && attach_ent && attach_ent->model && target_ent)
+        flags |= asset_type::FLAG_ROTATE_ATTACH_TO;
+    if (flags & asset_type::FLAG_ON) {
+        update_position(0.0f);
+    }
+
+    enableRender = true;
+    justActivated = false;
+}
+
+void zSpotlight::update(F32 dt)
+{
+    update_position(dt);
+
+    if (warnTimer <= 0.0f) {
+        enableRender = true;
+
+        if (asset->flags & asset_type::FLAG_DETECT_PLAYER) {
+            for (S32 i = 0; i < CURPLAYERS.size(); i++) {
+                U32 playerMask;
+                switch (CURPLAYERS[i]->brain_id) {
+                case eBrainType_Player_Remy:
+                    playerMask = k_ZSPOTLIGHT_INSIDE_MRI;
+                    break;
+                default:
+                    playerMask = k_ZSPOTLIGHT_INSIDE_PLAYER;
+                    break;
+                }
+
+                bool hit = !CURPLAYERS[i]->Get_defeated() &&
+                           xSphereHitsCone(CURPLAYERS[i]->bound.sph.center, tweak::player_detect_radius, mat.pos, asset->radius, end_loc, end_radius);
+                if (hit) {
+                    if (((playerMask & k_ZSPOTLIGHT_INSIDE_MRI) && !(flags & k_ZSPOTLIGHT_INSIDE_MRI)) || justActivated) {
+                        zOneLinerSystemPlay(CURPLAYERS[i], (zOneLinerTypes)0xF);
+                        gThisPlayer = xStrHash("MRI_PLYR");
+                        zEntEvent(this, this, eEventEnterMrI);
+                        flags |= k_ZSPOTLIGHT_INSIDE_MRI;
+                        zEntEvent(this, this, eEventEnterAny);
+                        zEntEvent(this, this, eEventEnterOne);
+                    }
+                }
+                else if ((playerMask & k_ZSPOTLIGHT_INSIDE_MRI) && (flags & k_ZSPOTLIGHT_INSIDE_MRI)) {
+                    gThisPlayer = xStrHash("MRI_PLYR");
+                    zEntEvent(this, this, eEventExitMrI);
+                    flags &= ~k_ZSPOTLIGHT_INSIDE_MRI;
+                    zEntEvent(this, this, eEventExitAny);
+                    zEntEvent(this, this, eEventExitAll);
+                }
+            }
+        }
+    } else {
+        warnTimer -= dt;
+
+        if (justActivated) {
+            enableRender = false;
+            justActivated = false;
+        } else {
+            enableRender = true;
+        }
+    }
+
+    if (flags & asset_type::FLAG_ROTATE_ATTACH_TO) {
+        xASSERT_L(1334, attach_ent != 0);
+        xASSERT_L(1335, attach_ent->model != 0);
+        xMat4x3& model_mat = *(xMat4x3*)attach_ent->model->Mat;
+        (xMat3x3&)model_mat = mat;
+    }
+
+#if DEBUG || RELEASE
+    debug_update(dt);
+#endif
+}
+
+void zSpotlight::activate()
+{
+    if (flags & asset_type::FLAG_ON)
+        return;
+
+    reset();
+    if (!(flags & asset_type::FLAG_ON))
+        update_position(0.0f);
+    flags |= asset_type::FLAG_ON;
+
+    justActivated = true;
+    warnTimer = warnTime;
+    flags &= ~k_ZSPOTLIGHT_INSIDE_MRI;
+}
+
+void zSpotlight::deactivate()
+{
+    if (!(flags & asset_type::FLAG_ON))
+        return;
+
+    flags &= ~asset_type::FLAG_ON;
+    if (light_volume->active())
+        light_volume->deactivate();
+}
+
+void zSpotlight::reload_asset()
+{
+    load_attach_to(asset->attach_to);
+    load_target(asset->target);
+    load_textures();
+
+    if (asset->flags & asset_type::FLAG_ON)
+        flags |= asset_type::FLAG_ON;
+    else
+        flags &= ~asset_type::FLAG_ON;
+
+    slope = itan(asset->view_angle);
+    end_radius = asset->radius + asset->max_dist * slope;
+    end_loc.x = mat.pos.x + mat.at.x * asset->max_dist;
+    end_loc.y = mat.pos.y + mat.at.y * asset->max_dist;
+    end_loc.z = mat.pos.z + mat.at.z * asset->max_dist;
+}
+
+void zSpotlight::load_attach_to(U32 id)
+{
+    xBase* ent = zSceneFindObject(id);
+
+    if (ent && (ent->baseFlags & k_XBASE_IS_ENTITY) && ((xEnt*)ent)->model) {
+        attach_ent = (xEnt*)ent;
+    } else {
+        attach_ent = NULL;
+        mat = g_I3;
+    }
+}
+
+void zSpotlight::load_target(U32 id)
+{
+    xBase* obj = zSceneFindObject(id);
+    if (obj && (obj->baseFlags & k_XBASE_IS_ENTITY) && ((xEnt*)obj)->model)
+        target_ent = (xEnt*)obj;
+    else
+        target_ent = NULL;
+}
+
+void zSpotlight::load_textures()
+{
+    RwTexture* texture_flare = asset->flare.texture == 0 ? NULL : (RwTexture*)xSTFindAsset(asset->flare.texture);
+    raster_flare = texture_flare == NULL ? NULL : RwTextureGetRaster(texture_flare);
+    if (raster_flare)
+        xFXHighDynamicRangeTunePalette(raster_flare, 1.0f);
+}
+
+void zSpotlight::update_position(F32)
+{
+    if (!attach_ent) {
+        return;
+    }
+
+    S32 attach_bone = asset->attach_bone;
+    if (attach_bone < 0 || attach_bone > attach_ent->model->BoneCount)
+        attach_bone = 0;
+    xModelGetBoneMat(mat, *attach_ent->model, attach_bone);
+
+    if (!target_ent) {
+        target_dist = asset->max_dist;
+        target_loc.x = mat.pos.x + mat.at.x * target_dist;
+        target_loc.y = mat.pos.y + mat.at.y * target_dist;
+        target_loc.z = mat.pos.z + mat.at.z * target_dist;
+    } else {
+        S32 target_bone = asset->target_bone;
+        if (target_bone < 0 || target_bone > target_ent->model->BoneCount)
+            target_bone = 0;
+        xModelGetBoneLocation(target_loc, *target_ent->model, target_bone);
+        target_dist = xMat3x3LookAt4(mat, mat.pos, target_loc, mat.right);
+    }
+
+    end_loc.x = mat.pos.x + mat.at.x * asset->max_dist;
+    end_loc.y = mat.pos.y + mat.at.y * asset->max_dist;
+    end_loc.z = mat.pos.z + mat.at.z * asset->max_dist;
+}
+
+void zSpotlight::add_flare()
+{
+    xASSERT_L(1471, flares_used < globals.sceneCur->baseCount[eBaseTypeSpotlight]);
+
+    flare_element* flare = &flares[flares_used];
+    flares_used++;
+    flare->raster = raster_flare;
+    flare->mat = &mat;
+    flare->color = asset->flare.color;
+
+    F32 mag = mat.at.dot(zCamGetMatrix().at);
+    if (mag < 0.0f) {
+        mag *= mag;
+        mag *= mag;
+
+        F32 size0 = asset->flare.size_min;
+        F32 dsize = asset->flare.size_max - size0;
+        flare->size = size0 + dsize * mag;
+        F32 glow0 = asset->flare.glow_min;
+        F32 dglow = asset->flare.glow_max - glow0;
+        flare->color.a = (U8)(0.5f + (glow0 + dglow * mag));
+    } else {
+        flare->color.a = asset->flare.glow_min;
+        flare->size = asset->flare.size_min;
+    }
+}
+
+void zSpotlight::add_aura()
+{
+    xASSERT_L(1500, cones_used < globals.sceneCur->baseCount[eBaseTypeSpotlight]);
+
+    cone_element* cone = &cones[cones_used];
+    cones_used++;
+    cone->spotlight = this;
+}
+
+void zSpotlight::render_setup()
+{
+    if (!enableRender) {
+        if (light_volume->active()) {
+            light_volume->deactivate();
+        }
+    } else {
+        if (!light_volume->active()) {
+            light_volume->activate();
+        }
+        add_flare();
+        add_aura();
+    }
+}
+
+void zSpotlight::render_aura()
+{
+    if (!enableRender) {
+        return;
+    }
+
+    xLightKit_Enable(NULL, globals.currWorld);
+    move_atomic(aura_atomic, volumeMat, volumeScale);
+
+    xRenderStateSetAlphaDiscard(0);
+
+    xColor color = asset->aura.color, warnColor = warnAuraColor;
+
+    iDrawSetFBMSK(0xFF000000);
+
+    RwBlendFunction old_src_blend, old_dst_blend;
+    xRenderStateBlendModesGet(&old_src_blend, &old_dst_blend);
+    xRenderStateBlendModesSet(rwBLENDONE, rwBLENDONE);
+
+    color.r = CLAMP((S32)(color.r * (4.0f * (color.a / 255.0f) + 1.0f)), 0, 255);
+    color.g = CLAMP((S32)(color.g * (4.0f * (color.a / 255.0f) + 1.0f)), 0, 255);
+    color.b = CLAMP((S32)(color.b * (4.0f * (color.a / 255.0f) + 1.0f)), 0, 255);
+
+    if (warnTimer <= 0.0f)
+        set_atomic_color(aura_atomic, color);
+    else
+        set_atomic_color(aura_atomic, warnColor);
+
+    xRenderFixUntexturedBegin(aura_atomic);
+
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)(light_volume->inside ? rwCULLMODECULLFRONT : rwCULLMODECULLBACK));
+
+    RpAtomicRender(aura_atomic);
+
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
+
+    xRenderFixUntexturedEnd(aura_atomic);
+
+    iDrawSetFBMSK(0);
+
+    xRenderStateBlendModesSet(old_src_blend, old_dst_blend);
+
+    xRenderStateResetAlphaDiscard();
+    if (tweak::debug::render_bounds) {
+        xDrawSetColor(g_BLUE);
+        xDrawCone(mat.pos, asset->radius, end_loc, end_radius, 12, 4);
+    }
+}
+
+void zSpotlight::dispatch(xBase*, U32 event, const F32*, xBase*, U32)
+{
+    switch (event) {
+    case eEventReset:
+    case eEventDebugReset:
+        reset();
+        break;
+    case eEventOn:
+        activate();
+        break;
+    case eEventOff:
+        deactivate();
+        break;
+    }
+}
+
+void zSpotlight::cb_dispatch(xBase* from, xBase* to, U32 event, const F32* argf, xBase* argw, U32 argwi)
+{
+    xASSERT_L(1608, to != 0);
+    zSpotlight& e = *(zSpotlight*)to;
+    xASSERT_L(1610, e.baseType == eBaseTypeSpotlight);
+    e.dispatch(from, event, argf, argw, argwi);
+}
+
+void zSpotlight::render_flares()
+{
+    if (flares_used <= 0) {
+        return;
+    }
+
+    RwIm3DVertex* vert_buffer = gRenderArr.m_vertex;
+    RwIm3DVertex* vert = vert_buffer, * end_vert = vert + IRENDER_NUM_VERTEX - 6;
+    RwRaster* raster = (RwRaster*)-1;
+    flare_element* flare = flares, * end_flare = flare + flares_used;
+    for (; flare != end_flare; flare++) {
+        if (raster != flare->raster) {
+            if (vert > vert_buffer) {
+                flush_textured_strip(vert_buffer, vert - vert_buffer);
+                vert = vert_buffer;
+            }
+            raster = flare->raster;
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
+        }
+
+        const xMat4x3& mat = *flare->mat;
+        xColor color = flare->color;
+        F32 size = flare->size;
+        F32 rx = mat.right.x * size, ry = mat.right.y * size, rz = mat.right.z * size;
+        F32 ux = mat.up.x * size, uy = mat.up.y * size, uz = mat.up.z * size;
+        F32 x = mat.pos.x - 0.5f * (rx + ux);
+        F32 y = mat.pos.y - 0.5f * (ry + uy);
+        F32 z = mat.pos.z - 0.5f * (rz + uz);
+        if (vert != vert_buffer) {
+            *vert = vert[-1]; vert++;
+            set_vert(*vert++, x, y, z, 0.0f, 0.0f, color);
+            *vert = vert[-1]; vert++;
+        } else {
+            set_vert(*vert++, x, y, z, 0.0f, 0.0f, color);
+        }
+
+        set_vert(*vert++, x + ux, y + uy, z + uz, 0.0f, 1.0f, color);
+        set_vert(*vert++, x + rx, y + ry, z + rz, 1.0f, 0.0f, color);
+        set_vert(*vert++, x + rx + ux, y + ry + uy, z + rz + uz, 1.0f, 1.0f, color);
+
+        if (vert >= end_vert) {
+            flush_textured_strip(vert_buffer, vert - vert_buffer);
+            vert = vert_buffer;
+        }
+    }
+
+    if (vert > vert_buffer) {
+        flush_textured_strip(vert_buffer, vert - vert_buffer);
+    }
+}
+
+void zSpotlight::render_auras()
+{
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
+
+    cone_element* cone = cones, * end_cone = cone + cones_used;
+    for (; cone != end_cone; cone++)
+        cone->spotlight->render_aura();
+}
+
+#if DEBUG || RELEASE
+struct zSpotlight::debug_data
+{
+    char name[32];
+    bool need_atomic_refresh;
+    RpAtomic* light_atomic;
+    RpAtomic* aura_atomic;
+};
+
+void zSpotlight::debug_init()
+{
+    debug = (debug_data*)xDebugTweak_StaticAlloc(sizeof(debug_data));
+    debug->light_atomic = debug->aura_atomic = NULL;
+    debug->need_atomic_refresh = false;
+    add_tweaks();
+}
+
+void zSpotlight::debug_update(F32)
+{
+    if (debug->need_atomic_refresh) {
+        debug->need_atomic_refresh = false;
+
+        F32 radius = asset->radius, max_dist = asset->max_dist;
+
+        if (!debug->light_atomic) {
+            debug->light_atomic = create_cone_atomic(radius, slope, max_dist);
+            set_cone_verts(debug->light_atomic, radius, slope, max_dist);
+            set_cone_atomic_color_solid(debug->light_atomic, g_WHITE);
+            finalize_cone_atomic(debug->light_atomic);
+            light_volume->atomic = debug->light_atomic;
+        } else {
+            refresh_cone_atomic(light_volume->atomic, radius, slope, max_dist);
+        }
+
+        if (!debug->aura_atomic) {
+            debug->aura_atomic = create_cone_atomic(radius, slope, max_dist);
+            set_cone_verts(debug->aura_atomic, radius, slope, max_dist);
+            set_cone_atomic_color_faded(debug->aura_atomic, radius, slope, max_dist, g_WHITE);
+            finalize_cone_atomic(debug->aura_atomic);
+            aura_atomic = debug->aura_atomic;
+        } else {
+            refresh_cone_atomic(aura_atomic, radius, slope, max_dist);
+        }
+    }
+}
+
+const char* zSpotlight::get_tweak_name()
+{
+    const char* name = xSTAssetNameOrID(asset);
+    sprintf(debug->name, "%.31s", name);
+    return debug->name;
+}
+
+void zSpotlight::debug_refresh_atomics()
+{
+    debug->need_atomic_refresh = true;
+}
+
+void zSpotlight::add_tweaks()
+{
+    char prefix[64];
+    sprintf(prefix, "FX|Spotlight|%s|", get_tweak_name());
+
+    static tweak_callback cb_move_player = tweak_callback::create_change(on_move_player);
+    xAUTOTWEAK_MESSAGE(prefix, "\001- {c=ffff4444}Go To", "Go!", &cb_move_player, this, 0, false);
+
+    static tweak_callback cb_reload = tweak_callback::create_change(on_reload);
+    static const tweak_callback cb_reload_degrees = { on_reload, NULL, NULL, NULL, NULL, NULL, NULL, NULL, tweak_rtod, tweak_dtor };
+    static tweak_callback cb_rotate_attach_to = tweak_callback::create_change(on_rotate_attach_to);
+
+    asset_type& a = *asset;
+
+    xAUTOTWEAK_FLAG(prefix, "on", &a.flags, asset_type::FLAG_ON, &cb_reload, this, 0);
+    xAUTOTWEAK_FLAG(prefix, "detect_player", &a.flags, asset_type::FLAG_DETECT_PLAYER, NULL, NULL, 0);
+    xAUTOTWEAK_FLAG(prefix, "rotate_attach_to", &a.flags, asset_type::FLAG_ROTATE_ATTACH_TO, &cb_rotate_attach_to, this, 0);
+
+    xAUTOTWEAK_MEMBER(prefix, a., attach_bone, 0, 63, &cb_reload, this, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., target_bone, 0, 63, &cb_reload, this, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., radius, 0.0f, 100.0f, &cb_reload, this, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., view_angle, 0.0f, 89.0f, &cb_reload_degrees, this, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., max_dist, 0.0f, 10000.0f, &cb_reload, this, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., aura.color, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., flare.color, 0, 0, NULL, NULL, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., flare.size_min, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., flare.size_max, 0.0f, 100.0f, NULL, NULL, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., flare.glow_min, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., flare.glow_max, 0, 255, NULL, NULL, 0, true);
+    xAUTOTWEAK_MEMBER(prefix, a., light.color, 0, 0, NULL, NULL, 0, true);
+
+    const char** texture_labels, ** ent_labels;
+    const U32* texture_ids, * ent_ids;
+    U32 textures = zSceneGetTextureTweakMap(texture_labels, texture_ids);
+    U32 ents = zSceneGetEntityTweakMap(ent_labels, ent_ids);
+
+    xAUTOTWEAK_SELECT_MEMBER(prefix, a., attach_to, ent_labels, ent_ids, ents, &cb_reload, this, 0, true);
+    xAUTOTWEAK_SELECT_MEMBER(prefix, a., target, ent_labels, ent_ids, ents, &cb_reload, this, 0, true);
+    xAUTOTWEAK_SELECT_MEMBER(prefix, a., flare.texture, texture_labels, texture_ids, textures, &cb_reload, this, 0, true);
+}
+
+void zSpotlight::on_reload(const tweak_info& info)
+{
+    zSpotlight& owner = *(zSpotlight*)info.context;
+    owner.reload_asset();
+    owner.debug_refresh_atomics();
+}
+
+void zSpotlight::on_move_player(const tweak_info& info)
+{
+    zSpotlight& owner = *(zSpotlight*)info.context;
+    if (!owner.attach_ent)
+        return;
+
+    xVec3& pos = *(xVec3*)&CURPLAYERS[0]->model->Mat->pos;
+    pos = owner.mat.pos;
+    CURPLAYERS[0]->frame->oldmat.pos = pos;
+    CURPLAYERS[0]->frame->mat.pos = pos;
+}
+
+void zSpotlight::on_rotate_attach_to(const tweak_info& info)
+{
+    zSpotlight& owner = *(zSpotlight*)info.context;
+    if ((owner.asset->flags & asset_type::FLAG_ROTATE_ATTACH_TO) && owner.attach_ent && owner.attach_ent->model && owner.target_ent)
+        owner.flags |= asset_type::FLAG_ROTATE_ATTACH_TO;
+}
+#endif

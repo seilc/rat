@@ -300,6 +300,34 @@ void xMat3x3RMulRotY(xMat3x3* o, const xMat3x3* m, F32 t);
 void xMat3x3LMulRotZ(xMat3x3* o, const xMat3x3* m, F32 t); // UNUSED
 void xMat3x3RMulRotZ(xMat3x3* o, const xMat3x3* m, F32 t); // UNUSED
 
+inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
+{
+    F32 mag = at.length();
+    if (xfeq0(mag)) { mat = g_I3; return 0.0f; }
+    mat.at = at;
+    mat.at *= 1.0f / mag;
+
+    F32 ax = xabs(mat.at.x), ay = xabs(mat.at.y), az = xabs(mat.at.z);
+    if (ax < ay && ax < az) mat.right.assign(0.0f, mat.at.z, -mat.at.y);
+    else if (ay < az) mat.right.assign(-mat.at.z, 0.0f, mat.at.x);
+    else mat.right.assign(mat.at.y, -mat.at.x, 0.0f);
+
+    mat.right.normalize();
+    mat.up.cross(mat.right, mat.at);
+
+    return mag;
+}
+
+inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, const xVec3& hint_right)
+{
+    return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);
+}
+
+inline F32 xMat3x3LookVec5(xMat3x3& mat, const xVec3& at, const xVec3& hint_up)
+{
+    return xMat3x3LookVec5(mat, at.x, at.y, at.z, hint_up);
+}
+
 inline void xMat3x3Rot(xMat3x3* m, const xVec3* a, F32 t)
 {
     xMat3x3RotC(m, a->x, a->y, a->z, t);
@@ -363,29 +391,6 @@ inline void xMat4x3Scale(xMat4x3* m, const xVec3* s)
     xMat4x3ScaleC(m, s->x, s->y, s->z);
 }
 
-inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
-{
-    F32 mag = at.length();
-    if (xfeq0(mag)) { mat = g_I3; return 0.0f; }
-    mat.at = at;
-    mat.at *= 1.0f / mag;
-
-    F32 ax = xabs(mat.at.x), ay = xabs(mat.at.y), az = xabs(mat.at.z);
-    if (ax < ay && ax < az) mat.right.assign(0.0f, mat.at.z, -mat.at.y);
-    else if (ay < az) mat.right.assign(-mat.at.z, 0.0f, mat.at.x);
-    else mat.right.assign(mat.at.y, -mat.at.x, 0.0f);
-
-    mat.right.normalize();
-    mat.up.cross(mat.right, mat.at);
-
-    return mag;
-}
-
-inline F32 xMat3x3LookVec5(xMat3x3& mat, const xVec3& at, const xVec3& hint_up)
-{
-    return xMat3x3LookVec5(mat, at.x, at.y, at.z, hint_up);
-}
-
 inline void xMat4x3Copy(xMat4x3* o, const xMat4x3* m)
 {
     *o = *m;
@@ -417,6 +422,12 @@ inline void xMat4x3RotY(xMat4x3* m, F32 t)
 {
     xMat3x3RotY(m, t);
     xVec3Copy(&m->pos, &g_O3);
+}
+
+inline void xMat4x3TranslC(xMat4x3* m, F32 x, F32 y, F32 z)
+{
+    xMat3x3Identity(m);
+    xVec3Init(&m->pos, x, y, z);
 }
 
 inline void xMat4x3OrthoInv(xMat4x3* o, const xMat4x3* m)
