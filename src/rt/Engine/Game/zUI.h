@@ -43,8 +43,9 @@ public:
     bool forcehdr;
     bool restoreFocus;
 
+    zUIMotionAsset* GetMotion() const { return motion; }
     zUIAsset* GetAsset() const { return (zUIAsset*)asset; }
-    
+
     virtual U32 GetSortKey() const = 0;
     virtual bool Blends() const;
     virtual bool IsUIText() { return false; }
@@ -61,6 +62,14 @@ public:
     virtual void DoExit();
     virtual void DoInitMotion();
     virtual void DoApplyMotionFrame(const zUIMotionFrame* frame);
+
+    void Init()
+    {
+        DoInit();
+        if (custom)
+            custom->Init();
+    }
+
     void Setup()
     {
         DoSetup();
@@ -68,19 +77,28 @@ public:
             custom->Setup();
         }
     }
+
     void Reset()
     {
         DoReset();
-        if (custom) {
+        if (custom)
             custom->Reset();
-        }
     }
+
+    void ResetMotion()
+    {
+        DoResetMotion();
+        if (custom)
+            custom->ResetMotion();
+    }
+
     void HandleEvent(xBase* from, U32 toEvent, const F32* toParam = NULL, xBase* toParamWidget = NULL, U32 toParamWidgetID = 0)
     {
         if (!custom || custom->HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID)) {
             DoHandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
         }
     }
+
     void Render() const
     {
         if (custom) {
@@ -93,6 +111,7 @@ public:
             custom->PostRender();
         }
     }
+
     void Update(F32 dt)
     {
         if (custom) {
@@ -103,6 +122,7 @@ public:
             custom->PostUpdate(dt);
         }
     }
+
 #if DEBUG || RELEASE
     void AddTweaks(const char* baseName)
     {
@@ -112,6 +132,7 @@ public:
         }
     }
 #endif
+
     void Exit()
     {
         if (custom) {
@@ -119,8 +140,34 @@ public:
         }
         DoExit();
     }
+
     void Signal(xBase* from, U32 event);
     void Signal(U32 event) { Signal(this, event); }
+
+    void InitMotion()
+    {
+        if (custom)
+            custom->PreInitMotion();
+        DoInitMotion();
+        if (custom)
+            custom->PostInitMotion();
+    }
+
+    void ApplyMotionFrame(const zUIMotionFrame* frame)
+    {
+        if (custom) {
+            zUIMotionFrame newFrame = *frame;
+            custom->PreApplyMotionFrame(&newFrame);
+            DoApplyMotionFrame(&newFrame);
+            custom->PostApplyMotionFrame(&newFrame);
+        } else
+            DoApplyMotionFrame(frame);
+    }
+
+    void StopMotion();
+    void RunMotion(zUIMotionAsset* asset, bool loop, bool reset);
+    F32 CalcAcceleratedDistance(F32, F32 totalDistance, F32 startTime, F32 endTime, F32 accelTime, F32 decelTime);
+    void ApplyMotion();
     void AutoMenu(U32 zUIAsset::*item, U32 event);
     virtual void FocusOn();
     virtual void FocusOff();
@@ -142,7 +189,9 @@ private:
     bool motionLoop;
 };
 
+void zUISetActivePlayersAtInitiatedPause(S32 value);
 S32 zUIGetActivePlayersAtInitiatedPause();
+void zUISetPadPortInitiatedPause(S32 port);
 S32 zUIGetPadPortInitiatedPause();
 void zUI_Init(zUI* text, zUIAsset* asset);
 void* zUIAllocStaticMemory(U32 size);
