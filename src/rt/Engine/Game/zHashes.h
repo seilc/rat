@@ -134,6 +134,7 @@
 #define HASH_platform_metal_bend_rf             0xBFFC0A5E // xStrHash("platform_metal_bend_rf")
 #define HASH_platform_metal_rf                  0x39BA103C // xStrHash("platform_metal_rf")
 #define HASH_platform_rise_b1_MINF              0x1B80E759 // xStrHash("platform_rise_b1.MINF")
+#define HASH_PLAYER                             0xD836DA19 // xStrHash("PLAYER")
 #define HASH_PowerEffect                        0xB707871E // xStrHash("PowerEffect")
 #define HASH_procedural_flame                   0x99BCC461 // xStrHash("procedural_flame")
 #define HASH_proj_grub_ice_reg_a                0x86762F91 // xStrHash("proj_grub_ice_reg_a")

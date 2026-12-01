@@ -4,6 +4,18 @@
 #include "xDynAsset.h"
 #include "xVec3.h"
 
+// zParticleAsset::attach_flags
+#define k_PARTICLE_ROTATE_LOCATION ((U8)(1 << 1))
+#define k_PARTICLE_ROTATE_DIRECTION ((U8)(1 << 2))
+
+// zParticleAsset::motion_flags
+#define k_PARTICLE_ROTATE_MOTION ((U8)(1 << 0))
+
+// zParticleAsset::volume_flags
+#define k_PARTICLE_VOLUME_EDGE ((U8)(1 << 0))
+#define k_PARTICLE_ROTATE_VOLUME ((U8)(1 << 1))
+#define k_PARTICLE_EXTRUDE_VOLUME ((U8)(1 << 2))
+
 struct zParticleAsset : xDynAsset
 {
     enum { VERSION = 1 };
@@ -83,6 +95,9 @@ struct zParticleAsset : xDynAsset
 
     struct motion_spiral_data
     {
+        // flags
+        enum { FLAG_REVERSE_REPEAT = 0x1 };
+
         U8 flags;
         U8 points;
         U8 pad1;
@@ -117,6 +132,9 @@ struct zParticleAsset : xDynAsset
 
     struct volume_line_data
     {
+        // flags
+        enum { FLAG_CYLINDRICAL = 0x1 };
+
         U8 flags;
         U8 pad1;
         U8 pad2;
@@ -127,6 +145,9 @@ struct zParticleAsset : xDynAsset
 
     struct volume_model_data
     {
+        // flags
+        enum { FLAG_SURFACE = 0x1 };
+
         U8 flags;
         U8 exclude;
         U8 pad1;
