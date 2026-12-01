@@ -323,6 +323,7 @@ public:
     void StopInteraction(zInteraction* action);
     void EmitDust() { dust_time = dust_emit_time; }
     F32 GetHealthPercentage();
+    bool IsSneaking() const;
     zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
 
     void Set_UseMidSphere() { uCommonPlayerFlags |= (1 << 14); }

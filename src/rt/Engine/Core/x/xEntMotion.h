@@ -181,8 +181,15 @@ inline U32 xEntERIsRetracted(const xEntMotion* motion)
     return motion->t >= motion->er.ert;
 }
 
-inline F32 xEntMPGetSpeed(const xEntMotion* motion);
-inline F32 xEntSplineGetSpeed(const xEntMotion* motion);
+inline F32 xEntMPGetSpeed(const xEntMotion* motion)
+{
+    return motion->mp.speed_data.speed;
+}
+
+inline F32 xEntSplineGetSpeed(const xEntMotion* motion)
+{
+    return motion->spl.speed_data.speed;
+}
 
 inline F32 xEntMotionGetSpeed(const xEntMotion* motion)
 {
@@ -206,8 +213,15 @@ inline void xEntSpeedDataSet(xEntSpeedData* speed_data, F32 new_speed, F32 time)
     speed_data->acceleration = (new_speed - speed_data->speed) / time;
 }
 
-inline void xEntSplineAccelerate(xEntMotion* motion, F32 new_speed, F32 time);
-inline void xEntMPAccelerate(xEntMotion* motion, F32 new_speed, F32 time);
+inline void xEntSplineAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
+{
+    xEntSpeedDataSet(&motion->spl.speed_data, new_speed, time);
+}
+
+inline void xEntMPAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
+{
+    xEntSpeedDataSet(&motion->mp.speed_data, new_speed, time);
+}
 
 inline void xEntMotionAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
 {
@@ -227,8 +241,20 @@ inline bool xEntMPAtEnd(xEntMotion* motion)
     return mp->dest == mp->src || !mp->dest;
 }
 
-inline void xEntSplineReverse(xEntMotion* motion);
-inline void xEntSplineSetSpeed(xEntMotion* motion, F32 speed);
+inline void xEntSplineReverse(xEntMotion* motion)
+{
+    motion->spl.speed_data.speed = -motion->spl.speed_data.speed;
+    motion->spl.arrived = false;
+}
+
+inline void xEntSplineSetSpeed(xEntMotion* motion, F32 speed)
+{
+    if (speed * motion->spl.speed_data.speed < 0.0f) {
+        motion->spl.arrived = false;
+    }
+
+    motion->spl.speed_data.speed = speed;
+}
 
 inline void xEntMotionSetSpeed(xEntMotion* motion, F32 speed)
 {

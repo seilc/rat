@@ -163,6 +163,7 @@
 #define HASH_roomc_lights_a_ft                  0x2DC4F5E7 // xStrHash("roomc_lights_a_ft")
 #define HASH_Rubble_Sprite                      0x4E81027C // xStrHash("Rubble_Sprite")
 #define HASH_Run01                              0xAADCAFE8 // xStrHash("Run01")
+#define HASH_S01_LASER_LEFT_01_PLAT             0x114FEDF4 // xStrHash("S01_LASER_LEFT_01_PLAT")
 #define HASH_S01_TERMINAL_SIMP_04               0x65EBCA92 // xStrHash("S01_TERMINAL_SIMP_04")
 #define HASH_S02_GOO_SIMP                       0x7D2B9CBF // xStrHash("S02_GOO_SIMP")
 #define HASH_S02_GOO_SIMP_B                     0xD08EB096 // xStrHash("S02_GOO_SIMP_B")
