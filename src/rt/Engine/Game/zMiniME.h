@@ -1,10 +1,17 @@
 #ifndef ZMINIME_H
 #define ZMINIME_H
 
+#include "xBase.h"
 #include "xPad.h"
+#include "zAnalogInputDeflectionAsset.h"
+#include "zAnalogInputDirectionAsset.h"
+#include "zAnalogInputTwiddlerAsset.h"
+#include "zCMGPourWidgetAsset.h"
 
+struct xEnt;
 struct xIniFile;
 struct xResponseCurve;
+struct zScene;
 
 struct curve_node
 {
@@ -67,6 +74,11 @@ public:
     U32 cameraID;
     zMinigameActions* actions;
     U32 action_count;
+
+    void Start(U32 ID);
+    void Stop();
+    void Update(F32 dt);
+    void Render();
 };
 
 struct PadValue
@@ -76,15 +88,21 @@ struct PadValue
     xPad::analog_data stick[2];
 };
 
+#define PAD_HISTORY_SIZE 300
+
 class PadHistory
 {
-    PadValue value[300];
+    PadValue value[PAD_HISTORY_SIZE];
     PadValue* input;
     bool isStirring;
     F32 stirringFrequency;
     F32 stirringDuration;
 
 public:
+    void Reset();
+    void Update(F32);
+    void Render();
+    void DetectStirring(F32, xPad*, S32 stick);
     bool IsStirring(F32& frequency, F32& duration);
 };
 
@@ -100,9 +118,95 @@ public:
     zMinigameActions* actions;
     PadHistory history;
 
-    static void Init(xIniFile* ini);
+    void HandleInput(F32 dt);
     static zMiniME& GetMgr();
+    static void Init(xIniFile* ini);
+    static void SceneEnter(zScene* zsc);
+    static void ParseMGD(U32* buffer, U32 size);
+    static void SceneExit();
+    static void Update(F32 dt);
+    static void Render();
     static void StartMinigame(U32 replyWidgetID, U32 minigameID, const F32* params);
+    static void NewGoodFX();
+    static void RenderGoodFX();
+};
+
+class zAnalogInput
+{
+public:
+    static void Update(F32 dt);
+    static void SceneEnter(zScene*);
+    static void SceneExit();
+};
+
+class zAnalogInputDeflection : public xBase
+{
+    zAnalogInputDeflectionAsset* asset;
+    xBase* output[MAX_DEFLECTION_OUTPUTS];
+
+public:
+    zAnalogInputDeflection(zAnalogInputDeflectionAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32);
+    void Update(F32);
+};
+
+class zAnalogInputDirection : public xBase
+{
+    zAnalogInputDirectionAsset* asset;
+    xBase* output[MAX_DIRECTION_OUTPUTS];
+
+public:
+    zAnalogInputDirection(zAnalogInputDirectionAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32);
+    void Update(F32);
+};
+
+class zAnalogInputTwiddler : public xBase
+{
+    zAnalogInputTwiddlerAsset* asset;
+    F32 value;
+    xEnt* twiddlee;
+    F32 inputNorm;
+
+public:
+    zAnalogInputTwiddler(zAnalogInputTwiddlerAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void EventCB(xBase*, U32 toEvent, const F32* toParam, xBase*, U32);
+    void Update(F32);
+};
+
+class zCMGPourWidget : public xBase
+{
+    zCMGPourWidgetAsset* asset;
+    bool started;
+    bool pouring;
+    F32 currentVolume;
+    F32 fillInput;
+    F32 tiltInput;
+    F32 fill;
+    F32 spill;
+    F32 foam;
+    F32 score;
+    xBase* flowOutput;
+    xBase* fillOutput;
+
+public:
+    zCMGPourWidget(zCMGPourWidgetAsset* theAsset);
+
+    static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
+    static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    void EventCB(xBase* from, U32 toEvent, const F32* toParam, xBase*, U32);
+    void Update(F32 dt);
+    void Render();
+    static void RenderAll();
 };
 
 #endif

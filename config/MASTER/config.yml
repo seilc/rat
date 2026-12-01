@@ -236,6 +236,10 @@ add_relocations:
   type: sda21
   target: "g_I3!.sbss:0x803BFAF0"
   addend: -4
+- source: .text:0x801A1B30
+  type: sda21
+  target: "@1565!.sdata2:0x803C790C"
+  addend: -4
 - source: .text:0x801A4C64
   type: sda21
   target: "@1645!.sdata2:0x803C79F4"

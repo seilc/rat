@@ -172,12 +172,12 @@ const char* xStrTokBuffer(const char* string, const char* control, void* buffer)
     return (const char*)(nextoken + 1);
 }
 
-const char* xStristr(const char* str1, const char* str2)
+char* xStristr(const char* str1, const char* str2)
 {
     char* cp = (char*)str1;
     
     if (*str2 == '\0') {
-        return str1;
+        return (char*)str1;
     }
 
     while (*cp) {

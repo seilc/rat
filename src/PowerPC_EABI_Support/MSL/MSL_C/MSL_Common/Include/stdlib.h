@@ -10,6 +10,7 @@ extern "C" {
 
 extern double atof(const char*);
 extern int atoi(const char*);
+extern unsigned long strtoul(const char*, char**, int);
 
 extern void* calloc(size_t, size_t);
 extern void free(void*);
@@ -30,6 +31,7 @@ extern void qsort(void*, size_t, size_t, int (*)(const void*, const void*));
 
 using std::atof;
 using std::atoi;
+using std::strtoul;
 using std::calloc;
 using std::free;
 using std::malloc;

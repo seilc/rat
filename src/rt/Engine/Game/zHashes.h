@@ -2,6 +2,8 @@
 #define ZHASHES_H
 
 #define HASH_ACTIONLINES                        0x7830BF69 // xStrHash("ACTIONLINES")
+#define HASH_Analog_Deflection                  0x16B0A88D // xStrHash("Analog Deflection")
+#define HASH_Analog_Direction                   0xC0288F1F // xStrHash("Analog Direction")
 #define HASH_arm_collapse_rf                    0x37B476EF // xStrHash("arm_collapse_rf")
 #define HASH_ArtworkManager                     0xD9E2AA09 // xStrHash("ArtworkManager")
 #define HASH_bb01_bridge_destructable           0xF07B67B4 // xStrHash("bb01_bridge_destructable")
@@ -17,6 +19,10 @@
 #define HASH_bush_clump_ft                      0x55BA8A21 // xStrHash("bush_clump_ft")
 #define HASH_bush_clump_new_ft                  0xE3FC3B74 // xStrHash("bush_clump_new_ft")
 #define HASH_bush_clump_NJ                      0x55BA8E2F // xStrHash("bush_clump_NJ")
+#define HASH_button_gc_a                        0x32B90727 // xStrHash("button_gc_a")
+#define HASH_button_gc_b                        0x32B90728 // xStrHash("button_gc_b")
+#define HASH_button_gc_x                        0x32B9073E // xStrHash("button_gc_x")
+#define HASH_button_gc_y                        0x32B9073F // xStrHash("button_gc_y")
 #define HASH_card_edgeburnb_ld                  0xCA8A6CAC // xStrHash("card_edgeburnb_ld")
 #define HASH_checkpoint_bind                    0x8D398D0C // xStrHash("checkpoint_bind")
 #define HASH_Checkpoints                        0x7D8CCF1B // xStrHash("Checkpoints")
@@ -213,6 +219,7 @@
 #define HASH_tree_ti_new_ft                     0x30815566 // xStrHash("tree_ti_new_ft")
 #define HASH_TURRET_HOLDABLE_DEATH_SIMP         0x3159B667 // xStrHash("TURRET_HOLDABLE_DEATH_SIMP")
 #define HASH_ui_box                             0x8C2D107D // xStrHash("ui:box")
+#define HASH_ui_cake_reticle                    0x79F455A8 // xStrHash("ui_cake_reticle")
 #define HASH_UI_CheatManager                    0xED266ACD // xStrHash("UI_CheatManager")
 #define HASH_ui_controller                      0xE8753BAE // xStrHash("ui:controller")
 #define HASH_UI_ControllerManager               0xFFC4C4CA // xStrHash("UI_ControllerManager")
