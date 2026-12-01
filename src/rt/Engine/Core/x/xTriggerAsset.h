@@ -21,4 +21,10 @@ struct xTriggerAsset
     U16 safeAreaRadius;
 };
 
+// xTriggerAsset::flags
+enum
+{
+    eInteractionVolume = 0x10
+};
+
 #endif

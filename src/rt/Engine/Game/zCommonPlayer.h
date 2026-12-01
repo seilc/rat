@@ -309,6 +309,7 @@ public:
     virtual void Rumble(U32 rumbleType);
     virtual void SetupRumbles();
     virtual void HandleFootstepCustom(zSurfAssetIN*);
+    virtual bool AllowInteraction(zInteraction*) { return true; }
     virtual void SavedFriend();
     virtual void SetUpgrade(zCommonPlayerUpgradeType forThisType, zCommonPlayerUpgradeLevel level);
 
@@ -318,6 +319,8 @@ public:
     void HandleControl(F32 dt);
     void HandleMovement(xScene*, F32 dt, xEntFrame* frame);
     void DoCollision(F32 dt);
+    bool GotoInteraction(zInteraction* action, pointer_asset* pointer);
+    void StopInteraction(zInteraction* action);
     F32 GetHealthPercentage();
     zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
 
