@@ -90,6 +90,10 @@ public:
     bool InSpawnState() { return inSpawnState; }
 
     instance_flags get_flags() const { return flags; }
+    void set_living(bool living) { flags.living = living; }
+    void set_activated(bool activated) { flags.activated = activated; }
+    void squelch_spawning(bool toSquelch) { noMoreSpawning = toSquelch; }
+    void set_visibility_cull(bool vbcull) { flags.visibilityCull = vbcull; }
     U32 get_type() const { return type; }
 
     zNPCAssetIN2* get_npc_asset() const
@@ -102,7 +106,14 @@ public:
         return npc_asset_size;
     }
 
+    const xVec3& get_last_pos() const { return last_pos; }
+
     bool ShouldIgnoreAllDamage() { return ignoreAllDamage; }
+    void SetAttack(bool value) { canAttack = value; }
+    void SetDetect(bool value) { canDetect = value; }
+    void SetChase(bool value) { canChase = value; }
+    void SetNuke(bool value) { hasNuke = value; }
+    void SetIngoreAllDamage(bool value) { ignoreAllDamage = value; }
 };
 
 }

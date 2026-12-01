@@ -77,6 +77,7 @@ class zNPCCommon : public zNPCBaseIN2
 public:
     zNPCCommon();
 
+    static void SceneSetup();
     static void create_anim_table(xAnimTable* table);
 
     template <class T>
@@ -122,12 +123,12 @@ public:
 #if DEBUG || RELEASE
     virtual void ForceEnterDeathState();
 #endif
-    virtual const char* get_type_name() const;
+    virtual const char* get_type_name() const { return "other"; }
     virtual bool HasBlockAbility();
     virtual bool HasDodgeAbility() { return canDodge; }
     virtual bool HasJumpAbility() { return canJump; }
     virtual bool CanTakeDamage();
-    virtual bool CanBeInterruptedForIncidental();
+    virtual bool CanBeInterruptedForIncidental() { return manager.CanBeInterruptedForIncidental(); }
     virtual F32 GetAIHelperHintSafeDistance();
     virtual S32 GetNPCType() { return 0; }
     virtual U32 GetShadowBoneIndex();
@@ -155,6 +156,7 @@ public:
     virtual xEnt* GetAttackingPlayerEnt();
     virtual void SetAttackingPlayerEnt(xEnt* inAttackingPlayer, F32 inTime);
     virtual zNPCCombatInitData* GetCombatData();
+    static void InitCombatAttacks() {}
     virtual void SetVariantFlags();
     virtual void change_bounds(F32 scale, xVec3 offset, bool use_bounding_box);
     virtual U32 GetVariant();
@@ -220,6 +222,7 @@ public:
 #if DEBUG || RELEASE
     virtual void debug_display();
     virtual void add_tweaks(const char* prefix);
+    static void AddStaticTweaks() {}
 #endif
     virtual F32 CalcTranslucency();
     virtual void activate_visible();

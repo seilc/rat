@@ -231,6 +231,7 @@ cflags_base = [
     #"-i src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common_Embedded/Math/Include",
     "-i src/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include",
     "-i src/PowerPC_EABI_Support/MSL/MSL_C++/MSL_Common/Include",
+    "-i src/PowerPC_EABI_Support/Runtime/Inc",
 ]
 
 # Debug flags
@@ -739,7 +740,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zMenu.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMovePoint.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMusic.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zNPCMgr.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zNPCMgr.cpp"),
             GameObject(Matching, "rt/Engine/Game/zNPCNavigation.cpp"),
             GameObject(Matching, "rt/Engine/Game/zNPCNavigationMesh.cpp"),
             GameObject(Matching, "rt/Engine/Game/zParCmd.cpp"),

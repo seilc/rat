@@ -158,6 +158,7 @@ struct zPlayer : zEnt
                           F32 zbias, S32 max_card_renders);
     void mblur_set_lifetime(F32 value, F32 time);
     void mblur_set_alpha(F32 value, F32 time);
+    void NPCAttackerReset();
     S32 NPCAttackerGetTotal(ezNPCAttackerType inType);
     bool HandleFlyCheat(xScene*, F32 dt, xEntFrame* frame);
 
