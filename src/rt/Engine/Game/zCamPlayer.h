@@ -24,7 +24,20 @@ struct zCamPlayer : xCam
     void set_rest_dist(F32 dist, bool lazy, F32 blend_time);
     F32 get_rest_dist_default() const;
     void get_rest_default(rest_config& cfg) const;
+    void set_speed_input_theta(F32 new_speed);
+    F32 get_speed_input_theta_default() const;
+    void set_secondary_target(const xVec3& center, F32 radius, F32 margin_angle);
+    F32 get_current_default_height();
+    void set_current_height(F32 val);
+    F32 get_current_default_pitch_offset();
+    void set_current_pitch_offset(F32 val);
+    void set_current_look_xz(F32 val);
+    F32 get_current_default_look_xz();
+    F32 get_current_default_fov();
+    void set_current_fov(F32 val);
     void set_mount_min_offset_tweak(F32 tweak);
+    F32 get_default_blend_speed_rest_dist();
+    F32 get_default_blend_speed_collide_dist();
 
 private:
     struct target_traits
@@ -160,6 +173,9 @@ public:
 #endif
 
     void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= 4; }
+    void reset_secondary_target() { flags &= ~0x20000; }
+    void set_blend_speed_rest_dist(F32 rest_dist) { blend_speed.rest_dist = rest_dist; }
+    void set_blend_speed_collide_dist(F32 collide_dist) { blend_speed.collide_dist = collide_dist; }
 };
 
 #endif

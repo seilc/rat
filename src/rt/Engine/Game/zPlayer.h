@@ -201,6 +201,7 @@ struct zPlayer : zEnt
     bool IsCheating() const { return cheatMode; }
 
     U32 GetControlOff() const { return controlOff; }
+    bool IsControlOn() const { return controlOff == 0; }
 
     zPad* GetPad()
     {
