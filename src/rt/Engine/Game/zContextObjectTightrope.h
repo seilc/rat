@@ -40,6 +40,7 @@ public:
     bool CanMount(zCommonPlayer* player, MountData& mountData, F32& priority) const;
     bool Mount(zCommonPlayer* player, MountData& mountData, F32);
     zContextObjectType GetType() const { return ezContextObjectType_Tightrope; }
+    inline bool FallBelow() const; // UNUSED
     U8 ClearChkby() const;
     void RestoreChkby(U8 prevValue) const;
 

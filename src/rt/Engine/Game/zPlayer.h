@@ -117,6 +117,7 @@ struct zPlayer : zEnt
     virtual const xVec3& GetFloorNormal() const;
 
     virtual bool IsFloorColliding() const { return Get_floor_collision() && CollisionOn(); }
+    xEnt* GetFloorEntity() const { return floor_entity; }
 
     virtual const xVec3* GetFloorPosition() const;
     virtual const char** GetBoneNames() const;
@@ -171,6 +172,7 @@ struct zPlayer : zEnt
     void Set_visible(bool bSet) { bSet ? (zPlayerFlags |= (1 << 6)) : (zPlayerFlags &= ~(1 << 6)); }
     void Set_refract(bool bSet) { bSet ? (zPlayerFlags |= (1 << 7)) : (zPlayerFlags &= ~(1 << 7)); }
     void Set_reflect(bool bSet) { bSet ? (zPlayerFlags |= (1 << 8)) : (zPlayerFlags &= ~(1 << 8)); }
+    void Set_useBaseSphere(bool bSet) { bSet ? (zPlayerFlags |= (1 << 22)) : (zPlayerFlags &= ~(1 << 22)); }
     void Set_settlePass(bool bSet) { bSet ? (zPlayerFlags |= (1 << 23)) : (zPlayerFlags &= ~(1 << 23)); }
 
     bool Get_cutsceneReady() const { return (zPlayerFlags >> 14) & 0x1; }

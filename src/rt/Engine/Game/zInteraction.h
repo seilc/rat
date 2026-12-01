@@ -158,6 +158,7 @@ public:
     zLaunchAsset* GetAsset() const { return (zLaunchAsset*)asset; }
     zLaunchState GetState() const { return launchState; }
     F32 GetJumpYaw() const { return jumpYaw; }
+    void Release() { launchState = eLaunchStateReleased; }
 
 protected:
     F32 jumpYaw;

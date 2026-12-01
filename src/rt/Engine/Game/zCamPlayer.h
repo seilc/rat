@@ -23,6 +23,9 @@ struct zCamPlayer : xCam
     virtual void start();
     virtual void update(xScene&, F32 dt);
 
+    void track_target() { flags |= 0x10000; }
+    void track_ground() { flags &= ~0x10000; }
+
     F32 get_rest_dist_default() const;
     void get_rest(rest_config&) const; // UNUSED
     void get_rest_default(rest_config& cfg) const;

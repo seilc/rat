@@ -321,6 +321,7 @@ public:
     void DoCollision(F32 dt);
     bool GotoInteraction(zInteraction* action, pointer_asset* pointer);
     void StopInteraction(zInteraction* action);
+    void EmitDust() { dust_time = dust_emit_time; }
     F32 GetHealthPercentage();
     zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
 

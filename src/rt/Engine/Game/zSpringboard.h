@@ -46,6 +46,10 @@ public:
     static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
     static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
 
+    F32 GetAngle() const { return angle; }
+    State GetState() const { return state; }
+    U8 GetType() { return asset->type; }
+
     static U32 anChargeboardCheck(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->ChargeboardCheck(tran, anim); }
     static U32 anCompressCheck(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->CompressCheck(tran, anim); }
     static U32 anLaunchCheck(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->LaunchCheck(tran, anim); }

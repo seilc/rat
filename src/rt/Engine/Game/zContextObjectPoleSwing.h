@@ -3,8 +3,7 @@
 
 #include "xDynAsset.h"
 #include "zContextObject.h"
-
-struct xEnt;
+#include "xEnt.h"
 
 struct zContextObjectPoleSwingAsset : xDynAsset
 {
@@ -29,6 +28,18 @@ public:
     bool Mount(zCommonPlayer* player, MountData& mountData, F32 dt);
     zContextObjectType GetType() const { return ezContextObjectType_PoleSwing; }
     xEnt* GetPole() { return pole; }
+
+    U8 ClearChkby() const
+    {
+        U8 check = pole->chkby;
+        pole->chkby = 0;
+        return check;
+    }
+
+    void RestoreChkby(U8 prevValue) const
+    {
+        pole->chkby = prevValue;
+    }
 
 protected:
     xEnt* pole;

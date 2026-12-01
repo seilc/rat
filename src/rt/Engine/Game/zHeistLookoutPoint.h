@@ -19,7 +19,7 @@ public:
     static void EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
     void EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32);
     void Update(F32 dt);
-    static void RenderOverlays();
+    void RenderOverlays();
     void HandleInput(zPad* currPad, F32 dt);
     virtual void Start(zCommonPlayer* player);
     virtual void Stop();

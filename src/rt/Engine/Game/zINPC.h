@@ -21,6 +21,22 @@ public:
         return base->GetEntityComponent();
     }
 
+    static zICompLogic* GetNPCLogic(zNPCBase* base)
+    {
+#if DEBUG
+        xASSERT_FMT_L(54, base->baseType == eBaseTypeNPC, "This function accepts a NPCBase");
+#endif
+        return base->GetLogicComponent();
+    }
+
+    static bool IsSpringboardNPC(zNPCBase* base)
+    {
+#if DEBUG
+        xASSERT_FMT_L(56, base->baseType == eBaseTypeNPC, "This function accepts a NPCBase");
+#endif
+        return base->GetNPCType() == eNPCType_SpringBoard;
+    }
+
     static bool IsNPCEntity(xBase* base) { return base->baseType == eBaseTypeNPCEntity; }
 
     static zNPCBase* GetNPCBase(xEnt* ent)

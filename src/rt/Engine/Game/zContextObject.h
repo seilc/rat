@@ -66,6 +66,7 @@ public:
 
     bool Mounting() const { return !mounted && currentObject; }
     bool Mounted() const { return mounted && currentObject; }
+    zContextObject::MountData& GetMountData() { return mountData; }
 
 protected:
     void EmitSparks(F32& emitCount, xVec3& refPos, xModelInstance* model, F32 randR, F32 dt);
