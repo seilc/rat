@@ -47,6 +47,15 @@ do {                                                                            
     }                                                                                                                                               \
 }
 
+#define xTRACE_INFO_L(line, name, ...)                                                                                                              \
+{                                                                                                                                                   \
+    if (xOutTrumps((name), xOutSevInfo) || (xOutEnabled((name)) && xOutGetSev() >= xOutSevInfo)) {                                                  \
+        iprintf("-- " __VA_ARGS__);                                                                                                                 \
+        iprintf(" in %s in %s(%d)", __FUNCTION__, __FILE__, (line));                                                                                \
+        iprintf("\n");                                                                                                                              \
+    }                                                                                                                                               \
+}
+
 void xOutputMgrInit(); // UNUSED
 void xOutputMgrExit(); // UNUSED
 S32 xOutputMgrInited(); // UNUSED
@@ -81,6 +90,7 @@ void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 
 #define xTRACE_FUNCTION_L(line, name)
 #define xTRACE_FUNCTION_TIME_L(line, name)
+#define xTRACE_INFO_L(line, name, ...)
 
 #define xOutSetSev(sev)
 #define xOutGetSev 0
@@ -96,5 +106,6 @@ void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 
 #define xTRACE_FUNCTION(name) xTRACE_FUNCTION_L(__LINE__, name)
 #define xTRACE_FUNCTION_TIME(name) xTRACE_FUNCTION_TIME_L(__LINE__, name)
+#define xTRACE_INFO(name, ...) xTRACE_INFO_L(__LINE__, name, __VA_ARGS__)
 
 #endif

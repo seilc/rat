@@ -455,7 +455,7 @@ cflags_rat_base = [
 cflags_rat_d = [
     *cflags_rat_base,
     "-DDEBUG=1",
-    r'-DBUILDNUM="\"129\""',
+    "-DBUILDNUM=129",
     r'-D__DATE__="\"Jan 11 2006\""',
     r'-D__TIME__="\"00:29:14\""',
     "-DRWDEBUG",
@@ -468,7 +468,7 @@ cflags_rat_r = [
     "-DRELEASE=1",
     "-DRT_FIRST_PLAYABLE=1",
     "-DRT_GRC=1",
-    r'-DBUILDNUM="\"135\""',
+    "-DBUILDNUM=135",
     r'-D__DATE__="\"Jan 18 2006\""',
     r'-D__TIME__="\"15:52:40\""',
     "-opt level=4, peep, speed",
@@ -478,6 +478,7 @@ cflags_rat_r = [
 cflags_rat_md = [
     *cflags_rat_base,
     "-DMASTERDEBUG=1",
+    "-DBUILDNUM=135",
     "-opt level=4, peep, space",
     "-sdata 64",
     "-sdata2 64",
@@ -485,6 +486,7 @@ cflags_rat_md = [
 cflags_rat_m = [
     *cflags_rat_base,
     "-DMASTER=1",
+    "-DBUILDNUM=135",
     "-opt level=4, peep, space",
     "-sdata 64",
     "-sdata2 64",
@@ -733,7 +735,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zLightning.cpp"),
             GameObject(Matching, "rt/Engine/Game/zLightWeight.cpp"),
             GameObject(Matching, "rt/Engine/Game/zLOD.cpp"),
-            GameObject(MatchingFor("RELEASE", "MASTERDEBUG", "MASTER"), "rt/Engine/Game/zMain.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zMain.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMenu.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMovePoint.cpp"),
             GameObject(Matching, "rt/Engine/Game/zMusic.cpp"),

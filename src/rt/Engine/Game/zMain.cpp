@@ -110,12 +110,6 @@ zGlobals globals;
 xGlobals* xglobals = &globals;
 F32 ShortbreadCookieJar;
 
-#if DEBUG
-#define BUILD_NUMBER 129
-#else
-#define BUILD_NUMBER 135
-#endif
-
 #define PLAYBACK_BUFFER_KB 422
 
 enum eStartupErrors
@@ -591,7 +585,7 @@ void main(S32 argc, char** argv)
         iprintf("### Allocating %d KB playback buffers, you have %2d:%2d of playback time\n", PLAYBACK_BUFFER_KB,
                 secs / 60, secs % 60);
 
-        for (S32 i = 0; i < 4; i++) {
+        for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE; i++) {
             globals.PlaybackFrames[i].PlaybackBuf = (PlaybackStruct*)RwMallocL(PLAYBACK_BUFFER_KB * 1024,
                                                                                rwMEMHINTDUR_NADURATION, 1117);
             xASSERT_FMT_L(1121, ( globals.PlaybackFrames[i].PlaybackBuf != NULL ),
@@ -720,18 +714,18 @@ static void zMainParseINIGlobals(xIniFile* ini)
 
     GCN_DEMO_PARAM = xIniGetInt(ini, "GCNDemo", 0);
 
-    if (GCN_DEMO_PARAM) {
+    if (GCN_DEMO_PARAM)
         SCENE_ID_MNU_INGAME = IDTAG(xIniGetString(ini, "MNUD", "MNUD")[0], xIniGetString(ini, "MNUD", "MNUD")[1],
                                     xIniGetString(ini, "MNUD", "MNUD")[2], xIniGetString(ini, "MNUD", "MNUD")[3]);
-    } else {
+    else
         SCENE_ID_MNU_INGAME = IDTAG(xIniGetString(ini, "MNUI", "MNUI")[0], xIniGetString(ini, "MNUI", "MNUI")[1],
                                     xIniGetString(ini, "MNUI", "MNUI")[2], xIniGetString(ini, "MNUI", "MNUI")[3]);
-    }
     const char* SCENE_ID_MNU_START_TEXT = xIniGetString(ini, "MNUS", "MNUS");
     SCENE_ID_MNU_START = IDTAG(SCENE_ID_MNU_START_TEXT[0], SCENE_ID_MNU_START_TEXT[1], SCENE_ID_MNU_START_TEXT[2],
                                SCENE_ID_MNU_START_TEXT[3]);
 
-    const char* videosys = xIniGetString(ini, "VideoSystem", "");
+    const char* videosys = "";
+    videosys = xIniGetString(ini, "VideoSystem", "");
 
     if (strcmp(videosys, "PAL") == 0) {
         zMainSetPAL();
@@ -770,7 +764,7 @@ static void zMainParseINIGlobals(xIniFile* ini)
     }
     SECS_PER_VBLANK = 1.0f / VBLANKS_PER_SEC;
 
-    const char* iniString;
+    const char* iniString = "";
     S32 idx = 0;
 
     iniString = xIniGetString(ini, "ScenePlayerMapping", "", idx);
@@ -855,9 +849,7 @@ static void zMainRegisterDebugModeCallbacks()
 
 static void zMainMemLvlChkCB()
 {
-#if DEBUG || RELEASE
-    if (xOutTrumps(__FILE__, xOutSevInfo) || xOutEnabled(__FILE__) && xOutGetSev() >= xOutSevInfo) { iprintf("-- xMemGetBase()=%d", xMemGetBase()); iprintf(" in %s in %s(%d)", __FUNCTION__, __FILE__, 1713); iprintf("\n"); }
-#endif
+    xTRACE_INFO_L(1713, __FILE__, "xMemGetBase()=%d", xMemGetBase());
     zSceneMemLvlChkCB();
 }
 
@@ -1301,7 +1293,7 @@ const char* zStealthDebugGetAssertionInfo()
 #else
     const char* config = "MASTER";
 #endif
-    sprintf(buffer, "%d %d\t%s\t%c%c%c%c\t%.4f %.4f %.4f\t%s", BUILD_NUMBER, 0, config, sceneStr[3], sceneStr[2],
+    sprintf(buffer, "%d %d\t%s\t%c%c%c%c\t%.4f %.4f %.4f\t%s", BUILDNUM, 0, config, sceneStr[3], sceneStr[2],
             sceneStr[1], sceneStr[0], pos.x, pos.y, pos.z, playerstring);
     return buffer;
 }

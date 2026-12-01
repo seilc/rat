@@ -64,6 +64,7 @@ do {                                                                            
 
 #if DEBUG || RELEASE
 #define _xSTR(x) #x
+#define xSTR(x) _xSTR(x)
 
 #define _xFAIL(line, condstr, ...)                                                                \
 {                                                                                                 \

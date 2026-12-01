@@ -70,7 +70,7 @@ struct xGlobals
     U32 dumpCutscene;
 #if DEBUG || RELEASE
     U32 PlaybackMode;
-    PlaybackBuffers PlaybackFrames[4];
+    PlaybackBuffers PlaybackFrames[MAX_PLAYERS_PER_SCENE];
     char PlaybackFile[128];
     U32 PlaybackStartFrame;
     U32 PlaybackEndFrame;
