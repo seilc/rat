@@ -101,6 +101,8 @@ public:
     {
         return npc_asset_size;
     }
+
+    bool ShouldIgnoreAllDamage() { return ignoreAllDamage; }
 };
 
 }

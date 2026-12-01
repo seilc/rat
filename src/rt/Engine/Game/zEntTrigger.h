@@ -46,6 +46,7 @@ class zSpecialTriggersTree
 public:
     static S32 IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter, S32 maxTriggers, zEntTrigger** triggerList);
     static zEntTrigger* IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter);
+    static bool xEntIntersectsJumpTrigger(const xEnt& ent, const zEntTrigger& trigger, xVec3& desiredMoveUnitDirection, xVec3& landingPos, const xEnt* humanPlayer, xVec3* jumpDirection);
     static void GetTolerance(zEntTrigger* trigger, F32& toleranceLow, F32& toleranceHigh);
 };
 

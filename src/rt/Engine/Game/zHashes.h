@@ -93,6 +93,7 @@
 #define HASH_MapScroller                        0x92F04FCA // xStrHash("MapScroller")
 #define HASH_metal_prison_glow_ft               0x2D92E260 // xStrHash("metal_prison_glow_ft")
 #define HASH_MissionSelect                      0x1C45CD0C // xStrHash("MissionSelect")
+#define HASH_NPC                                0x001495F1 // xStrHash("NPC")
 #define HASH_NumberScroller                     0x07C88EA3 // xStrHash("NumberScroller")
 #define HASH_omni_crater_grab_a                 0x15B4D3D4 // xStrHash("omni_crater_grab_a")
 #define HASH_omni_crater_grab_b                 0x15B4D3D5 // xStrHash("omni_crater_grab_b")

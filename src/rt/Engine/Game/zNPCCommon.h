@@ -50,6 +50,12 @@ struct zDebugStoredAnimChanges
 #define zNPC_STORE_EVENT(from, to, to_event, to_param, to_param_widget)
 #endif
 
+#if DEBUG || RELEASE
+#define zNPC_STORE_ANIM_CHANGE(npc) (npc)->StoreAnimChange()
+#else
+#define zNPC_STORE_ANIM_CHANGE(npc)
+#endif
+
 namespace zNPC {
 
 class zNPCCommonMoveToTransient;
@@ -81,6 +87,7 @@ public:
 
 #if DEBUG || RELEASE
     void StoreEvent(xBase* from, xBase* to, U32 to_event, F32* to_param, xBase* to_param_widget);
+    void StoreAnimChange();
 #endif
 
     bool GetParameter(const char* name, F32* value, F32 defaultValue);
@@ -88,6 +95,8 @@ public:
     void SetRandomAnimSpeed(F32 inMin, F32 inMax);
     void SetRandomAnimSpeedAndTime(F32 inMin, F32 inMax);
     void SetRandomAnimTime();
+    bool ShieldHasEnergyToDeploy();
+    void TellTargetAboutUs();
 
     virtual ~zNPCCommon();
     virtual void init(zNPCInstance* init_inst);
@@ -115,8 +124,8 @@ public:
 #endif
     virtual const char* get_type_name() const;
     virtual bool HasBlockAbility();
-    virtual bool HasDodgeAbility();
-    virtual bool HasJumpAbility();
+    virtual bool HasDodgeAbility() { return canDodge; }
+    virtual bool HasJumpAbility() { return canJump; }
     virtual bool CanTakeDamage();
     virtual bool CanBeInterruptedForIncidental();
     virtual F32 GetAIHelperHintSafeDistance();
@@ -198,7 +207,10 @@ public:
     virtual F32 GetMeshCircleRadius() { return 1.0f; }
     virtual U8 get_target_priority() const;
     virtual zCombatDamageInfo* GetCurrentCombatInfo() const;
-    virtual void SetCurrentCombatInfo(zCombatDamageInfo* info);
+    virtual void SetCurrentCombatInfo(zCombatDamageInfo* info)
+    {
+        currentCombatInfo = *info;
+    }
     virtual ezBlockDir GetBlockDirection() const;
     virtual void SetProjectileExtControl(bool);
     virtual F32 GetScreenBlockTolerance();
