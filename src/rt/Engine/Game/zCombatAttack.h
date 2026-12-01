@@ -39,6 +39,7 @@ enum zAttackEffect
 
 // zCombatAttack::flags
 #define zASF_DAMAGE_FALLOFF 0x1
+#define zASF_STREAK_FOLLOWS_ATTACKER 0x2
 #define zASF_USE_ENV_COLLISION_CB 0x4
 #define zASF_MULTI_HIT 0x10
 
