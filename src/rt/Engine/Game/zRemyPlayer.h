@@ -15,22 +15,25 @@ struct zRemyPlayer : zCommonPlayer
     virtual void DefaultBeginUpdate(F32 dt);
     virtual void DefaultUpdate(F32 dt);
     virtual void RenderEffects();
+    void GetOrderedModels(xModelInstance** submodels, xModelInstance* model); // UNUSED
+    void ImmediateRenderOrdered(xModelInstance* model); // UNUSED
+    void BucketRenderOrdered(xModelInstance* model); // UNUSED
     virtual void BoundUpdate(xVec3* _pos);
 #if DEBUG || RELEASE
     virtual void SetupTweaks();
 #endif
     virtual void BeforeAnimMatrices(xAnimPlay*, xQuat* quat, xVec3* tran, S32);
     void Update_FX(F32 dt);
-    void Update_Particles(F32 dt);
+    void Update_Particles(F32);
     virtual bool AllowInteraction(zInteraction*);
-    void UpdateAttackFX(F32 dt);
+    virtual void UpdateAttackFX(F32 dt);
     virtual F32 InitialDepenetrationVelocity();
     virtual void BreakGrab();
     virtual xVec3 get_target();
     virtual void InitActions();
     virtual void SetUpgrade(zCommonPlayerUpgradeType forThisType, zCommonPlayerUpgradeLevel level);
     virtual void LoadUpgrades();
-    void LoadSetupUpgrades();
+    virtual void LoadSetupUpgrades();
     virtual S32* GetHeadBones();
     virtual xHierarchyBoundInitData* GetHierarchyBoundInitData() const;
     virtual F32 GetHierarchyMasterRadius() const;

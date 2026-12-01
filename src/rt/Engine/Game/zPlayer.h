@@ -57,6 +57,11 @@ enum zControlOwner
 
 struct zPlayer : zEnt
 {
+#if DEBUG || RELEASE
+    static const U32 BUTTON_COUNT = 12;
+    static const char* BUTTON_NAMES[BUTTON_COUNT];
+    static U32 BUTTON_DEFINITIONS[BUTTON_COUNT];
+#endif
     static const S32 MAX_EXTRA_SPHERES = 5;
 
     zPlayerActionManager actionManager;

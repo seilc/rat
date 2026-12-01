@@ -273,6 +273,7 @@ F32 xVec3Length(const xVec3* v);
 F32 xVec3LengthFast(F32 _x, F32 _y, F32 _z);
 F32 xVec3Length2(const xVec3* v);
 void xVec3Inv(xVec3* o, const xVec3* v);
+void xVec3Inv(xVec3& o, const xVec3& v);
 void xVec3Inv(xVec3& v);
 void xVec3ScaleC(xVec3& o, F32 scale);
 void xVec3ScaleC(xVec3& o, const xVec3& v, F32 scale);

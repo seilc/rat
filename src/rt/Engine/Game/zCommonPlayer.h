@@ -5,6 +5,8 @@
 #include "zContextObject.h"
 #include "zPlayerConstrainer.h"
 #include "zPlayerOneLinerData.h"
+#include "zGlobals.h"
+#include "xJaw.h"
 
 struct pointer_asset;
 struct xEnv;
@@ -12,6 +14,7 @@ struct xHierarchyBoundInitData;
 struct xLight;
 struct zSurfAssetIN;
 class zCarryableObject;
+class zCombatAttack;
 class zInteraction;
 class zNPCBase;
 class zSpringboard;
@@ -90,6 +93,9 @@ struct zCommonPlayer : zPlayer
         F32 dust_emit_time_R;
         F32 dust_time_R;
         F32 dust_emit_remaining_R;
+
+    public:
+        void Update_StepFX(F32 dt, U32 leftAnkleIndex, U32 leftToeIndex, U32 rightAnkleIndex, U32 rightToeIndex, zCommonPlayer* player);
     };
 
     enum HitType
@@ -119,6 +125,20 @@ struct zCommonPlayer : zPlayer
         U32 num_segments;
         F32 cur_time;
         F32 cur_supression;
+    };
+
+    struct AttackFX
+    {
+        U32 anim;
+        F32 start;
+        F32 end;
+        U16 flags;
+        U8 upgrade;
+        U8 bone;
+        F32 dt;
+        xMat4x3* mat;
+        U32 num;
+        void* data;
     };
 
     enum AutoMoveMode
@@ -295,6 +315,42 @@ public:
     zPlayerCarryInfo carry;
 
     zCommonPlayer();
+    virtual void Init(xEntAsset* asset);
+    virtual void Reset();
+    virtual void Exit() { zPlayer::Exit(); }
+    virtual void Save(xSerial* serial);
+    virtual void Load(xSerial* serial);
+    virtual void DefaultUpdate(F32 dt);
+    virtual void DefaultEndUpdate(F32 dt);
+    virtual void Render();
+    virtual void PostRenderCleanup();
+    virtual void RenderCustomUI();
+    virtual bool DefaultCollisionResponse(const xVec3& currentDir, const SphereCollisionResults& sceneCollide, xVec3& responseDpos);
+    virtual void DefaultMove(xScene* s, F32 dt, xEntFrame* frame);
+    virtual void HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID);
+    virtual void EnemyKilled(zNPC::zNPCCommon* npc);
+    virtual bool Damage(const zCombatDamageInfo& damageInfo);
+    virtual bool IsDead() const;
+    virtual bool CanTakeDamage() const { return globals.settings.TakeDamage != 0; }
+    virtual void AttackHit(bool);
+    virtual void GiveHealth(S32 hitPoints, bool from_pickup);
+    virtual void ResetHealth();
+    virtual const xVec3* GetFloorPosition() const;
+    virtual F32 PredictY(F32 time) const;
+    virtual bool NeedsHealth() const;
+    virtual bool IsVisible() const { return true; }
+    virtual void ParseIni();
+#if DEBUG || RELEASE
+    virtual void SetupTweaks();
+#endif
+    virtual void BoundUpdate(xVec3* _pos);
+    virtual void BeginUpdate(F32 dt);
+    virtual void DefaultBeginUpdate(F32 dt);
+    virtual xVec3 get_target();
+    virtual bool StayOnGround();
+    virtual void RegisterCollision(const SphereCollisionResults& sceneCollide);
+    virtual void AddStates(xAnimTable* table);
+    virtual void AddTransitions(xAnimTable* table);
     virtual bool IsFloorColliding() const;
     virtual bool IsJumping() const;
     virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
@@ -308,10 +364,11 @@ public:
     virtual void AbsControl(F32 x, F32 z, F32 dt);
     virtual void Rumble(U32 rumbleType);
     virtual void SetupRumbles();
-    virtual void HandleFootstepCustom(zSurfAssetIN*);
+    virtual void HandleFootstepCustom(zSurfAssetIN*) {}
     virtual bool AllowInteraction(zInteraction*) { return true; }
     virtual void SavedFriend();
     virtual void SetUpgrade(zCommonPlayerUpgradeType forThisType, zCommonPlayerUpgradeLevel level);
+    virtual void UpdateAttackFX(F32 dt) = 0;
 
     void SetModelAlpha(F32 alpha);
     void SetExternalColorControl(bool set);
@@ -325,6 +382,15 @@ public:
     F32 GetHealthPercentage();
     bool IsSneaking() const;
     zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
+    bool OnLedge() { return ledge.state != LedgeState_None; }
+    virtual bool IsInteractioning() { return currAction != NULL; }
+    void InitCombat(zCombatAttack* attackTableStates, U16 attackTableStateCount);
+    void InitAttackFX(AttackFX* list, U32 len);
+    void LoadSetupUpgrades();
+    void LoadINIUpgrades(U32* upgrades);
+    void MoveJaw(xJawSpeaker speaker, xVec3* jawTranslation, xQuat* jawQuat);
+    void BoundUpdateBottomSphere(F32 radius);
+    void BoundUpdateMidSphere(U32 chestBone, F32 radius);
 
     void Set_UseMidSphere() { uCommonPlayerFlags |= (1 << 14); }
 
