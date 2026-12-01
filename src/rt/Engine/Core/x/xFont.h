@@ -317,6 +317,7 @@ public:
     F32 yextent(F32 max, S32& size, S32 begin_jot, S32 end_jot) const;
     bool changed(const xtextbox& ctb);
 
+    size_t jots_size() const { return _jots_size; }
     bool has_data() { return first_jot_block != NULL || first_line_block != NULL || first_context_buffer != NULL; }
 };
 

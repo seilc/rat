@@ -180,6 +180,16 @@ class sound_queue
 public:
     sound_queue() { head = 0; tail = 0; }
 
+    void clear()
+    {
+        while (size() > 0) pop();
+    }
+
+    S32 size() const
+    {
+        return tail < head ? tail + (SIZE+1) - head : tail - head;
+    }
+
     void play(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pPos_WS, const xVec3* pVel, xEnt* pParentEnt, F32* pfOverrideVolume, F32* pfOverridePitch)
     {
         xSndHandle handle = xSndMgrPlay(hSoundToPlay, uFlags, pPos_WS, pVel, pParentEnt, pfOverrideVolume, pfOverridePitch);
@@ -202,6 +212,44 @@ public:
         }
 
         tail = end % (SIZE+1);
+    }
+
+    void pop()
+    {
+        xASSERT_L(414, size() > 0);
+        xSndMgrStop(_playing[head]);
+        head = (head + 1) % (SIZE+1);
+    }
+
+    bool playing(S32 amount, bool all) const
+    {
+        S32 s = size();
+        if (amount < 0 || amount > s) amount = s;
+        if (all) {
+            for (S32 i = 0; i < amount; i++) {
+                xSndHandle hRecent = recent(i);
+                if (!xSndMgrIsPlaying(hRecent)) {
+                    return false;
+                }
+            }
+            return true;
+        } else {
+            for (S32 i = 0; i < amount; i++) {
+                xSndHandle hRecent = recent(i);
+                if (xSndMgrIsPlaying(hRecent)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    xSndHandle recent(S32 index) const
+    {
+        xASSERT_L(454, index < size());
+        S32 i = tail - index - 1;
+        if (i < 0) i += SIZE+1;
+        return _playing[i];
     }
 
 private:
