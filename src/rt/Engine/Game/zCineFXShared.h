@@ -126,6 +126,7 @@ struct NCINData
 // NCINEntry::flg_stat
 #define NCIN_FXF_ACTIVE (1<<0)
 #define NCIN_FXF_DONE (1<<1)
+#define NCIN_FXF_START (1<<2)
 
 struct NCINEntry
 {
