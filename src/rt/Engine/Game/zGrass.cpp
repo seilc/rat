@@ -97,11 +97,6 @@ namespace {
 
     using namespace tweak;
 
-    struct base_widget : xBase
-    {
-        zGrass::knoll_type* knoll;
-    };
-
 } // namespace
 
 zGrass* grass;

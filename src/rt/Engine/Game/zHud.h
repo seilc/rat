@@ -49,6 +49,7 @@ public:
     void add(hud_element* element); // UNUSED
     void destroy();
     static hud_system& instance();
+    bool is_shown() { return hide_count == 0; }
 
 #if DEBUG || RELEASE
     virtual void add_tweaks();

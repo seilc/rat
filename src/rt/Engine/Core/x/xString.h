@@ -59,6 +59,7 @@ inline U32 xStrHashVerify(const char* str, U32 hash)
 #endif
 
 inline U32 atox(const substr& s) { size_t read_size; return atox(s, read_size); }
+inline U32 atox(const char* s) { return atox(substr::create(s, 8)); }
 
 inline bool is_ws(char c) { return c == ' ' || c == '\t' || c == '\n'; }
 

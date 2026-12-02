@@ -95,7 +95,10 @@ struct xSerial
 
 #if DEBUG || RELEASE
     void DBBitDump(S32 ashex) const;
+#else
+    inline void DBBitDump(S32 ashex) const;
 #endif
+    S32 DBCurTally() const { return bittally; }
 
 private:
     U32 idtag;

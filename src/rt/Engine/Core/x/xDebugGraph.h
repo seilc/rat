@@ -23,6 +23,8 @@ void xDebugGraphAdd(const char* name, S32 value);
 void xDebugGraphBind(const char* name, const F32* value, F32 update_delay);
 void xDebugGraphBind(const char* name, const S32* value, F32 update_delay); // UNUSED
 #else
+inline void xDebugGraphSceneEnter() {}
+inline void xDebugGraphSceneExit() {}
 inline void xDebugGraphAdd(const char* name, F32 value) {}
 #endif
 

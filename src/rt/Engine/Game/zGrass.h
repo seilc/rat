@@ -104,6 +104,11 @@ public:
 #endif
     };
 
+    struct base_widget : xBase
+    {
+        knoll_type* knoll;
+    };
+
     struct clone_node
     {
         clone_node* next;

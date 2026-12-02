@@ -119,9 +119,11 @@ struct xModelPipeLookup
     xModelPipe Pipe;
 };
 
+#define MAX_PIPE_TABLES 16
+
 extern S32 xModelPipeNumTables;
-extern S32 xModelPipeCount[16];
-extern xModelPipeTable* xModelPipeData[16];
+extern S32 xModelPipeCount[];
+extern xModelPipeTable* xModelPipeData[];
 extern S32 xModelLookupCount;
 extern xModelPipeLookup* xModelLookupList;
 extern S32 xModelInstStaticAlloc;

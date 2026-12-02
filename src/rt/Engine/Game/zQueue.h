@@ -10,6 +10,11 @@ public:
 
     S32 get_size_queue() const { return size; }
 
+    void clear_queue()
+    {
+        first = size = 0;
+    }
+
     T* fetch_queue_ptr_offset(S32 offs)
     {
         if (size <= 0) {

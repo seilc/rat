@@ -419,6 +419,7 @@ typedef RpMeshHeader* (*RpTriStripMeshCallBack)(RpBuildMesh* buildMesh, void* da
 #define RpAtomicGetGeometryMacro(_atomic) ((_atomic)->geometry)
 #define RpAtomicGetRenderCallBackMacro(_atomic) ((_atomic)->renderCallBack)
 #define RpAtomicRenderMacro(_atomic) ((_atomic)->renderCallBack(_atomic))
+#define RpAtomicSetFlagsMacro(_atomic, _flags) (rwObjectSetFlags(_atomic, _flags), (_atomic))
 
 #define RpAtomicSetRenderCallBackMacro(_atomic, _callback)            \
     MACRO_START                                                       \
@@ -531,6 +532,7 @@ RwFrame* RpAtomicGetFrame(const RpAtomic* atomic);
 RpGeometry* RpAtomicGetGeometry(const RpAtomic* atomic);
 RpAtomicCallBackRender RpAtomicGetRenderCallBack(const RpAtomic* atomic);
 RpAtomic* RpAtomicRender(RpAtomic* atomic);
+RpAtomic* RpAtomicSetFlags(RpAtomic* atomic, RwUInt32 flags);
 void RpAtomicSetRenderCallBack(RpAtomic* atomic, RpAtomicCallBackRender callback);
 RwFrame* RpClumpGetFrame(const RpClump* clump);
 RpClump* RpClumpSetFrame(RpClump* clump, RwFrame* frame);
@@ -573,6 +575,7 @@ RwInt32 RpWorldGetNumMaterials(const RpWorld* world);
 #define RpAtomicGetGeometry(_atomic) RpAtomicGetGeometryMacro(_atomic)
 #define RpAtomicGetRenderCallBack(_atomic) RpAtomicGetRenderCallBackMacro(_atomic)
 #define RpAtomicRender(_atomic) RpAtomicRenderMacro(_atomic)
+#define RpAtomicSetFlags(_atomic, _flags) RpAtomicSetFlagsMacro(_atomic, _flags)
 #define RpAtomicSetRenderCallBack(_atomic, _callback) RpAtomicSetRenderCallBackMacro(_atomic, _callback)
 #define RpClumpGetFrame(_clump) RpClumpGetFrameMacro(_clump)
 #define RpClumpSetFrame(_clump, _frame) RpClumpSetFrameMacro(_clump, _frame)

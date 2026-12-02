@@ -269,7 +269,7 @@ public:
     virtual bool giveBonus() { return true; }
     virtual bool punchable();
     virtual bool Freeze(F32 intensity);
-    virtual void culling_changed();
+    virtual void culling_changed() {}
     virtual F32 GetMeshCircleRadius() { return 1.0f; }
     virtual U8 get_target_priority() const { return 10; }
     virtual zCombatDamageInfo* GetCurrentCombatInfo() const { return (zCombatDamageInfo*)&currentCombatInfo; }

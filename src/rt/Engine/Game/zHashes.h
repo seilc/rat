@@ -1,6 +1,8 @@
 #ifndef ZHASHES_H
 #define ZHASHES_H
 
+#define HASH__LOSE_CHANCE_LOWER_BOX             0x8DABA968 // xStrHash("_LOSE CHANCE LOWER BOX")
+#define HASH__LOSE_CHANCE_UPPER_BOX             0xF5CA992D // xStrHash("_LOSE CHANCE UPPER BOX")
 #define HASH_ACTIONLINES                        0x7830BF69 // xStrHash("ACTIONLINES")
 #define HASH_Analog_Deflection                  0x16B0A88D // xStrHash("Analog Deflection")
 #define HASH_Analog_Direction                   0xC0288F1F // xStrHash("Analog Direction")
@@ -13,6 +15,7 @@
 #define HASH_AttackPunch4R01                    0x74823995 // xStrHash("AttackPunch4R01")
 #define HASH_bb01_bridge_destructable           0xF07B67B4 // xStrHash("bb01_bridge_destructable")
 #define HASH_bb01_frozone_bridge_temp           0x634D1A8C // xStrHash("bb01_frozone_bridge_temp")
+#define HASH_BLASTDOORS_CLOSE_SCRIPT            0x6C8A0E32 // xStrHash("BLASTDOORS CLOSE SCRIPT")
 #define HASH_BOIL1                              0x9132385D // xStrHash("BOIL1")
 #define HASH_BOIL2                              0x9132385E // xStrHash("BOIL2")
 #define HASH_BOIL3                              0x9132385F // xStrHash("BOIL3")
@@ -181,6 +184,7 @@
 #define HASH_proj_grub_ice_seek_b               0xC9B4DA58 // xStrHash("proj_grub_ice_seek_b")
 #define HASH_proj_grub_reg_ice_shrapnel         0xB44D4AA9 // xStrHash("proj_grub_reg_ice_shrapnel")
 #define HASH_proj_grub_seek_ice_shrapnel        0xB040ED33 // xStrHash("proj_grub_seek_ice_shrapnel")
+#define HASH_Property_Scene                     0xFABDB3B3 // xStrHash("Property:Scene")
 #define HASH_PunchStars                         0xAB07D593 // xStrHash("PunchStars")
 #define HASH_rainbowfilm_smooth32               0x741B0566 // xStrHash("rainbowfilm_smooth32")
 #define HASH_Random                             0x0FE111BF // xStrHash("Random")
