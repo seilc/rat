@@ -3,6 +3,11 @@
 
 #include "zCommonPlayerActions.h"
 
+enum ezRemyPlayerActions
+{
+    ezRemyPlayerActions_Carry = 0x23
+};
+
 class zBallForces
 {
 public:
@@ -73,6 +78,12 @@ public:
     PLAYER_ACTION_STATE_CHECK(zRemyPlayerCarry, ControlOffCheck)
 
     PLAYER_ACTION_CHECK_L(zRemyPlayerCarry, PickedUpCB, 158)
+    static inline U32 anGrabCB(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabDestroyCB(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabDoneCB(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabFailed(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabKillCB(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabThrowLight(xAnimTransition* tran, xAnimSingle* anim, void*);
 
     PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(zRemyPlayerCarry, GrabCheck)
 

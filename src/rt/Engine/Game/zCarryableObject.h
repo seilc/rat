@@ -22,6 +22,7 @@ public:
 
     static bool IsCarryable(const xBase& base) { return base.baseType == eBaseTypeCarryableObject; }
 
+    void Dropped() { carriedBy = NULL; }
     void Picked(xEnt* owner) { carriedBy = owner; }
     xEnt* CarriedBy() { return carriedBy; }
     void SetTime(F32 t) { time = t; }

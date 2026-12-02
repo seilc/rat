@@ -50,6 +50,8 @@ public:
     U32 CatchLeftCheck(xAnimTransition* tran, xAnimSingle* anim); // UNUSED
     U32 CatchRightCheck(xAnimTransition* tran, xAnimSingle* anim); // UNUSED
     PLAYER_ACTION_CHECK_L(zPlayerTightrope, CaughtCheck, 85)
+    static inline U32 anCatchLeftCheck(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anCatchRightCheck(xAnimTransition* tran, xAnimSingle* anim, void*);
 
     PLAYER_ACTION_DEST_CHECK(zPlayerTightrope, StartCheck)
 
@@ -152,6 +154,27 @@ protected:
     } state;
 };
 
+class zPlayerBoardLaunch : public zCommonPlayerAction
+{
+public:
+    virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
+    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    virtual U32 GetID() { return 0x15; }
+    virtual void AddStates(xAnimTable* table);
+    virtual void AddInternalTransitions(xAnimTable* table);
+    virtual void AddActionTransitions(xAnimTable* table);
+    virtual void Move(xScene* s, F32 dt, xEntFrame* frame);
+    virtual void Begin();
+
+    static const char* GetTransitionString() { return "SpringboardApex01 SpringboardFa*"; }
+    PLAYER_ACTION_DEST_CHECK(zPlayerBoardLaunch, StartBounceCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerBoardLaunch, StartApexCheck)
+    PLAYER_ACTION_CHECK_L(zPlayerBoardLaunch, ApexCheck, 188)
+
+protected:
+    bool faceVel;
+};
+
 class zPlayerChargeboard : public zPlayerSpringboard
 {
 public:
@@ -175,27 +198,6 @@ public:
 protected:
     F32 scale;
     zSpringboard* springboard;
-};
-
-class zPlayerBoardLaunch : public zCommonPlayerAction
-{
-public:
-    virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
-    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x15; }
-    virtual void AddStates(xAnimTable* table);
-    virtual void AddInternalTransitions(xAnimTable* table);
-    virtual void AddActionTransitions(xAnimTable* table);
-    virtual void Move(xScene* s, F32 dt, xEntFrame* frame);
-    virtual void Begin();
-
-    static const char* GetTransitionString() { return "SpringboardApex01 SpringboardFa*"; }
-    PLAYER_ACTION_DEST_CHECK(zPlayerBoardLaunch, StartBounceCheck)
-    PLAYER_ACTION_DEST_CHECK(zPlayerBoardLaunch, StartApexCheck)
-    PLAYER_ACTION_CHECK_L(zPlayerBoardLaunch, ApexCheck, 188)
-
-protected:
-    bool faceVel;
 };
 
 class zPlayerActionLaunch : public zPlayerInteraction

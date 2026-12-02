@@ -129,19 +129,19 @@ struct zPlayer : zEnt
     virtual void GiveHealth(S32, bool) {}
     virtual void ResetHealth() {}
     virtual bool NeedsHealth() const { return false; }
-    virtual const xVec3& GetFloorNormal() const;
+    virtual const xVec3& GetFloorNormal() const { return floor_normal; }
 
     virtual bool IsFloorColliding() const { return Get_floor_collision() && CollisionOn(); }
     xEnt* GetFloorEntity() const { return floor_entity; }
 
-    virtual const xVec3* GetFloorPosition() const;
-    virtual const char** GetBoneNames() const;
+    virtual const xVec3* GetFloorPosition() const { return &floor_pos; }
+    virtual const char** GetBoneNames() const { return NULL; }
     virtual bool IsVisible() const { return true; }
     virtual void RenderTransparent(F32 alpha);
-    virtual bool NeedsIncrediPower() const;
-    virtual void GiveIncrediPower(S16, bool);
-    virtual void TakeIncrediPower(F32);
-    virtual bool IsSwimming() const;
+    virtual bool NeedsIncrediPower() const { return false; }
+    virtual void GiveIncrediPower(S16, bool) {}
+    virtual void TakeIncrediPower(F32) {}
+    virtual bool IsSwimming() const { return false; }
 
     zPlayerInput& GetPlayerInput() { return playerInput; }
 
@@ -154,8 +154,9 @@ struct zPlayer : zEnt
     virtual bool FindShortestCollision(xSweptSphere& sws, U32& collisionFlags, S32 penby, bool);
     virtual void FindStaticCollisions(const xSphere** spheres, S32 numSpheres, const xVec3& initialDisplacement, const xVec3& validDepenetration);
     virtual xVec3 get_target();
-    virtual F32 GetScreenFadeTime();
-    virtual F32 StartScreenFadeAt();
+    F32 GetFallingTime() { return fallingTime; }
+    virtual F32 GetScreenFadeTime() { return 0.5f; }
+    virtual F32 StartScreenFadeAt() { return 0.0f; }
     virtual F32 PredictY(F32 time) const;
 
     void UseLorezModel(bool useLorez);
@@ -242,8 +243,6 @@ struct zPlayer : zEnt
     void RoundRobinAttacking();
     static bool AllControlOff();
 
-    F32 GetFallingTime() { return fallingTime; }
-
     virtual bool IsInteractioning() { return false; }
 
     bool CanSayOneLiner(); // UNUSED
@@ -323,10 +322,7 @@ struct zPlayer : zEnt
         return pad;
     }
 
-    xSurface* GetFloorSurface() const
-    {
-        return floor_surface;
-    }
+    U32* GetHitSoundsMap() const { return hitSoundsMap; }
 
     virtual void SetEnemyIsNear(bool isit);
     virtual void EnemyKilled(zNPC::zNPCCommon* npc);
@@ -340,9 +336,14 @@ struct zPlayer : zEnt
     virtual bool DefaultCollisionResponse(const xVec3& current_dir, const SphereCollisionResults& scene_collide, xVec3& response_dpos);
     virtual void RegisterCollision(const SphereCollisionResults&) {}
     virtual bool StayOnGround();
-    virtual bool CollideWithNPC();
+    virtual bool CollideWithNPC() { return true; }
     virtual F32 InitialDepenetrationVelocity();
-    virtual void ReactiveAnimationCollided();
+    virtual void ReactiveAnimationCollided() {}
+
+    xSurface* GetFloorSurface() const
+    {
+        return floor_surface;
+    }
 
     zCombat* GetCombat() const
     {
@@ -372,6 +373,16 @@ struct zPlayer : zEnt
         }
 
         return 0;
+    }
+
+    bool IsNearLedge() const
+    {
+        if (!currentIsNearLedgeValid) {
+            currentIsNearLedgeValid = true;
+            currentIsNearLedge = IsNearLedgeNow();
+        }
+
+        return currentIsNearLedge;
     }
 
     struct mblur_data

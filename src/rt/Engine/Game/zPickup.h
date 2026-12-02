@@ -119,6 +119,7 @@ public:
     bool CanBeUsed(zPlayer* player) const; // UNUSED
     bool CanNukeBeUsed(zPlayer* player) const; // UNUSED
     bool CanGalleryPickupBeUsed(zPlayer* player) const;
+    inline void GetExtra(S32, U8&, U8&);
     void BeUsed();
     void BeGrabbed(zPlayer*); // UNUSED
     void BeGrabbedNoFly(zPlayer*);

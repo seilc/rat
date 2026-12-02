@@ -45,7 +45,10 @@ public:
         return true;
     }
 
+    static inline eNPCType GetNPCType(zNPCBase* base);
+
     static bool IsNPCEntity(xBase* base) { return base->baseType == eBaseTypeNPCEntity; }
+    static bool IsInteractingNPC(xEnt* ent) { return IsNPCEntity(ent) && GetNPCType(ent) == eNPCType_SpringBoard; }
 
     static eNPCType GetNPCType(xEnt* ent)
     {
@@ -70,6 +73,9 @@ public:
 #endif
         return GetNPCBase(ent)->GetLogicComponent();
     }
+
+    static inline bool IsSpringboardNPC(xEnt* ent);
+    static inline bool IsNPCActive(xEnt* ent);
 
     static bool PushOffPlayer(xEnt* ent)
     {

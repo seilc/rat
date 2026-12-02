@@ -104,6 +104,10 @@ struct xVec3
     void Negate();
     void Negate(const xVec3& a);
     void SubAdd(const xVec3& a, const xVec3& b, const xVec3& c);
+    void SubAddAdd(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d);
+    void SubAddSub(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d);
+    void AddAddAdd(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d);
+    void AddAddSub(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d);
     void ScaleComponents(const xVec3& scale);
     void Combine(const xVec3& a, F32 scale0, const xVec3& b, F32 scale1);
     void AddCombine(const xVec3& a, F32 scale0, const xVec3& b, F32 scale1);
@@ -335,6 +339,20 @@ inline void xVec3::SubAdd(const xVec3& a, const xVec3& b, const xVec3& c)
     z = a.z - b.z + c.z;
 }
 
+inline void xVec3::SubAddAdd(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d)
+{
+    x = a.x - b.x + c.x + d.x;
+    y = a.y - b.y + c.y + d.y;
+    z = a.z - b.z + c.z + d.z;
+}
+
+inline void xVec3::SubAddSub(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d)
+{
+    x = a.x - b.x + c.x - d.x;
+    y = a.y - b.y + c.y - d.y;
+    z = a.z - b.z + c.z - d.z;
+}
+
 inline void xVec3::ScaleDiff(const xVec3& a, const xVec3& b, F32 scale)
 {
     x = scale * (a.x - b.x);
@@ -368,6 +386,20 @@ inline void xVec3::AddSub(const xVec3& a, const xVec3& b)
     x += a.x - b.x;
     y += a.y - b.y;
     z += a.z - b.z;
+}
+
+inline void xVec3::AddAddAdd(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d)
+{
+    x = a.x + b.x + c.x + d.x;
+    y = a.y + b.y + c.y + d.y;
+    z = a.z + b.z + c.z + d.z;
+}
+
+inline void xVec3::AddAddSub(const xVec3& a, const xVec3& b, const xVec3& c, const xVec3& d)
+{
+    x = a.x + b.x + c.x - d.x;
+    y = a.y + b.y + c.y - d.y;
+    z = a.z + b.z + c.z - d.z;
 }
 
 inline void xVec3::Scale(F32 scalar)

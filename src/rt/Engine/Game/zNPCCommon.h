@@ -229,6 +229,8 @@ public:
         return manager.getCurrentBehavior();
     }
 
+    bool carried() { return commonFlags.carried; }
+
     virtual void BehaviorUpdate(F32) {}
     virtual void UpdateFrozen(F32 dt);
     virtual void before_anim_matrices(xAnimPlay* play, xQuat* quat, xVec3* tran, S32 boneCount);
