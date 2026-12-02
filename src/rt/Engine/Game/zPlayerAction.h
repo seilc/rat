@@ -79,6 +79,13 @@ public:
         ((cls*)state->CallbackData)->name(play, state);                                           \
     }
 
+#define PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(cls, name)                                            \
+    static U32 anPunchInterrupt##name(xAnimTransition* tran, xAnimSingle* anim, void*)            \
+    {                                                                                             \
+        return ((zPlayerPunch*)anim->State->CallbackData)->PunchInterruptCheck(tran, anim) &&     \
+               ((cls*)tran->Dest->CallbackData)->name(tran, anim);                                \
+    }
+
 class zPlayerActionManager
 {
 public:

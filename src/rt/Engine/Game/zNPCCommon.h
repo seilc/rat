@@ -191,7 +191,7 @@ public:
     virtual void NPCFXRender();
     virtual bool destroy_throwable(zThrowableSize);
     virtual bool static_object_carry();
-    virtual bool player_orient_carry();
+    virtual bool player_orient_carry() { return false; }
     virtual void damage(const zCombatDamageInfo& damageInfo);
     virtual void deliver_damage(const zCombatDamageInfo& damageInfo);
     virtual bool valid_damage(const zCombatDamageInfo& damageInfo);

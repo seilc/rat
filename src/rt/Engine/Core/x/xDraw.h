@@ -90,6 +90,7 @@ inline void xDrawBox(const xBox* b) {}
 inline void xDrawBox(F32 x1, F32 y1, F32 z1, F32 x2, F32 y2, F32 z2) {}
 inline void xDrawSphere2(const xSphere* sph, U32 lod) {}
 inline void xDrawSphere2(const xVec3* pos, F32 r, U32 lod) {}
+inline void xDrawCircle(const xVec3* center, F32 radius, U32 flags) {}
 inline void xDrawOBB(const xBox* b, const xMat4x3* m) {}
 inline void xDrawCone(const xVec3& p1, F32 r1, const xVec3& p2, F32 r2, S32 sides, S32 rings) {}
 inline void xDrawTri(const xVec3* a, const xVec3* b, const xVec3* c) {}

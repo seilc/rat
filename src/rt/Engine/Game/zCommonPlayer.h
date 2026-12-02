@@ -398,9 +398,11 @@ public:
 
     void Set_Invincibility() { uCommonPlayerFlags |= (1 << 13); }
     void Set_UseMidSphere() { uCommonPlayerFlags |= (1 << 14); }
+    void Set_Hidden() { uCommonPlayerFlags |= (1 << 15); }
 
     void Clear_Invincibility() { uCommonPlayerFlags &= ~(1 << 13); }
     void Clear_UseMidSphere() { uCommonPlayerFlags &= ~(1 << 14); }
+    void Clear_Hidden() { uCommonPlayerFlags &= ~(1 << 15); }
 
     bool Get_stopping() const { return (uCommonPlayerFlags >> 4) & 0x1; }
 
@@ -415,6 +417,9 @@ public:
     void GiveExperiencePoints(U32 points);
     S32 GetAvailableUpgradePoints();
     U32 GetExperiencePoints() { return expPoints; }
+    void RemoveCarriedObject();
+    static F32 GetCarrySphereCorrection();
+    void GetBonePos(xVec3* result, S32 index, const xVec3* offset, xMat4x3* matArray);
     inline U32 GetNukes(); // UNUSED
     F32 GetNoiseLevel();
 };
