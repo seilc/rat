@@ -29,5 +29,6 @@ void iFuncProfileParse(char*, S32); // UNUSED
 void iFuncMasterLoad(const char* filename); // UNUSED
 S32 iProfGetFuncAtAddress(U32 address, char** func, char** file); // UNUSED
 void iProfDumpStackTrace(U32* stacktrace, U32 maxdepth); // UNUSED
+inline void iFuncProfileCategoryXPrint() {}
 
 #endif

@@ -60,6 +60,7 @@ void scene_exit();
 void setup();
 void reset();
 void update(F32 dt);
+void pre_render();
 void render();
 handle emit(const spawn_data& params, bool* success = NULL);
 void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius);

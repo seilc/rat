@@ -103,6 +103,7 @@ void zSceneCardCheckStartup_set(S32 needed, S32 available, S32 files); // UNUSED
 void zSceneEnableVisited(zScene* s);
 void zSceneForAllBase(zSceneCallback func, void* data);
 void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data = NULL);
+void zScene_UpdateFlyToInterface(F32 dt);
 void zScene_ScreenAdjustMode_SetMenuOffset();
 bool zScene_ScreenAdjustMode_WasAdjusted();
 void zSceneResetScreenAdj();

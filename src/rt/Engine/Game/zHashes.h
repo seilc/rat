@@ -85,6 +85,7 @@
 #define HASH_floor_ice_bsp03                    0x1E373897 // xStrHash("floor_ice_bsp03")
 #define HASH_Floor_Live_A2                      0x8E5A52C5 // xStrHash("Floor_Live_A2")
 #define HASH_frost_decal                        0xBEDA8642 // xStrHash("frost_decal")
+#define HASH_fx_boomball_smoke_RW3              0x1D33B0BB // xStrHash("fx_boomball_smoke.RW3")
 #define HASH_fx_bot_dust                        0xDCDD4B8B // xStrHash("fx_bot_dust")
 #define HASH_fx_iceglide_debris                 0xF8D7ADBB // xStrHash("fx_iceglide_debris")
 #define HASH_fx_nuke_bob_shock                  0xE03DB3D3 // xStrHash("fx_nuke_bob_shock")
