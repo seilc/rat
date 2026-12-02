@@ -2,6 +2,7 @@
 #define ZFIRE_H
 
 #include "xBound.h"
+#include "xColor.h"
 #include "xSnd.h"
 #include "xSpacePartitionTree.h"
 
@@ -12,6 +13,11 @@ struct warper;
 }
 
 struct zFlame;
+
+enum
+{
+    MAX_NEARBY = 6
+};
 
 namespace zFire {
 
@@ -42,7 +48,9 @@ struct handle
     xSpacePartitionTree2D::entry_data* node;
 
     bool valid() const { return node != NULL; }
+    zFlame& operator*() const { return *(zFlame*)node->value; }
     zFlame* operator->() const { return (zFlame*)node->value; }
+    handle& invalidate() { node = NULL; return *this; }
 };
 
 extern bool _enabled;
@@ -53,9 +61,11 @@ void setup();
 void reset();
 void update(F32 dt);
 void render();
-handle emit(const spawn_data& params, bool* success);
+handle emit(const spawn_data& params, bool* success = NULL);
 void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius);
 void destroy(handle h);
+U32 find_in_sphere(zFlame** found, U32 max_found, const xVec3& loc, F32 r);
+U32 find_in_circle(zFlame** found, U32 max_found, F32 x, F32 z, F32 r);
 
 inline bool enabled() { return _enabled; }
 
@@ -82,7 +92,7 @@ struct zFlame
     U8 pad1;
     U8 face_frame;
     U8 floor_frame;
-    zFlame* nearby[6];
+    zFlame* nearby[MAX_NEARBY];
     xSndHandle sound;
     S8 face_flip;
     S8 floor_flip;
@@ -106,6 +116,87 @@ struct zFlame
     void unlink_nearby();
     void relink_nearby(zFlame* old_addr);
     void refresh_nearby();
+    bool ready_to_die() const
+    {
+        return (flags & 0x2004) == 0x2000 && effects_heat <= 0.0f;
+    }
 };
+
+class card_animator
+{
+public:
+    struct cell_data
+    {
+        xVec2 uv[2];
+    };
+
+    struct card_data
+    {
+        xMat4x3 mat;
+        xColor color;
+        U32 pad1;
+        U32 pad2;
+        U32 pad3;
+    };
+
+    struct handle_link;
+
+    struct handle
+    {
+    private:
+        handle_link* link;
+
+    public:
+        inline handle& invalidate(); // UNUSED
+    };
+
+    struct icard_data : card_data
+    {
+        handle h;
+    };
+
+    struct group_data
+    {
+        icard_data* cards;
+        U32 used;
+    };
+
+    struct handle_link
+    {
+        handle_link* next;
+        handle_link* prev;
+        icard_data* card;
+    };
+
+    F32 frame_rate;
+
+    void create(RwTexture** textures, U32 textures_size, cell_data* cells, S32 cells_size, U32 max_cards, F32 frame_rate); // UNUSED
+    void update(F32 dt); // UNUSED
+    void pre_render(); // UNUSED
+    handle insert(); // UNUSED
+    handle insert(U32 subframe); // UNUSED
+    void erase(handle h); // UNUSED
+
+private:
+    RwTexture** textures;
+    cell_data* cells;
+    S32 cells_size;
+    group_data* groups;
+    U32 groups_size;
+    U32 cards_per_group;
+    U8* group_choices;
+    U32 group_choices_size;
+    U32 _frame;
+    F32 _frame_time;
+    handle_link head_link;
+    handle_link tail_link;
+
+    static void create_cells(cell_data* cells, S32 rows, S32 cols); // UNUSED
+    group_data& choose_group(); // UNUSED
+    inline void attach_link(icard_data& card); // UNUSED
+    inline void detach_link(icard_data& card); // UNUSED
+};
+
+void IntRayWithBoxFindNorm(const xVec3& BoxScale, const xVec3& RayDest, xVec3& Norm);
 
 #endif

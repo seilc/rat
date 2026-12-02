@@ -336,7 +336,7 @@ void zFlameEmitter::create_flames(S32 flags)
             sd.loc = v;
             sd.loc.AddScale(mat.right, rr * (xurand() - 0.5f));
             sd.loc.AddScale(mat.at, rr * (xurand() - 0.5f));
-            *flame = zFire::emit(sd, NULL);
+            *flame = zFire::emit(sd);
             if (flame->valid()) {
                 flame++;
                 if (flame == end_flame)

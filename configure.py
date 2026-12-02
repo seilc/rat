@@ -720,7 +720,7 @@ config.libs = [
             GameObject(Matching, "rt/Engine/Game/zEnv.cpp"),
             GameObject(Matching, "rt/Engine/Game/zEvent.cpp"),
             GameObject(NonMatching, "rt/Engine/Game/zExplosion.cpp"),
-            GameObject(NonMatching, "rt/Engine/Game/zFire.cpp"),
+            GameObject(Matching, "rt/Engine/Game/zFire.cpp"),
             GameObject(Matching, "rt/Engine/Game/zFlameEmitter.cpp"),
             GameObject(Matching, "rt/Engine/Game/zFMV.cpp"),
             GameObject(Matching, "rt/Engine/Game/zFX.cpp"),
