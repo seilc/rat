@@ -238,12 +238,16 @@ public:
     virtual void addTweaks(const char*);
 #endif
 
+    void setNukeBehavior(behavior* inNuke) { behaviorNuke = inNuke; }
     behavior* getDamageBehavior() { return behaviorDamage; }
     behavior* getProjectileBehavior() { return behaviorProjectile; }
     behavior* getFrozenBehavior() { return behaviorFrozen; }
     behavior* getCarryBehavior() { return behaviorCarry; }
     behavior* getThrowBehavior() { return behaviorThrow; }
     behavior* getFrozenCarryBehavior() { return behaviorFrozenCarry; }
+    behavior* getFrozenThrowBehavior() { return behaviorFrozenThrow; }
+    behavior* getDeathBehavior() { return behaviorDeath; }
+    F32 GetAIHelperHintSafeDistance() { return getCurrentBehavior()->GetAIHelperHintSafeDistance(); }
     behavior* getBlockBehavior() { return behaviorBlock; }
     behavior* getBlockHitBehavior() { return behaviorBlockHit; }
     behavior* getEscapeNoEnterBehavior() { return behaviorEscapeNoEnter; }

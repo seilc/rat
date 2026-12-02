@@ -3,6 +3,7 @@
 
 #include "xBase.h"
 #include "xVec3.h"
+#include "xMath3.h"
 #include "zNPCAssetIN2.h"
 
 struct xModelAssetInfo;
@@ -107,6 +108,20 @@ public:
     }
 
     const xVec3& get_last_pos() const { return last_pos; }
+    const xVec3& get_last_orientation() const { return last_orientation; }
+    void update_matrix(const xMat4x3& orientation)
+    {
+        xVec3Copy(&last_pos, &orientation.pos);
+        xMat3x3GetEuler(&orientation, &last_orientation);
+    }
+
+    bool CanAttack() { return canAttack; }
+    bool CanDetect() { return canDetect; }
+    bool CanChase() { return canChase; }
+    bool HasNuke() { return hasNuke; }
+    inline F32 GetMoveRadius2(); // UNUSED
+    inline xVec3 GetMoveRadiusCenter(); // UNUSED
+    inline F32 GetMoveInnerRadius2(); // UNUSED
 
     bool ShouldIgnoreAllDamage() { return ignoreAllDamage; }
     void SetAttack(bool value) { canAttack = value; }

@@ -65,6 +65,7 @@ extern S32 g_idx_reloadTweaks;
 #endif
 extern bool gInSceneResetOrInit;
 extern zEnv* gCurEnv;
+extern F32 gSceneUpdateTime;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSet(xBase* b, S32 idx);

@@ -79,6 +79,8 @@ public:
 class npc_nuke : public zBehaviorImplementation<zNPCCommon>
 {
 public:
+    virtual const char* getName() { return "npc_nuke"; }
+
     F32 nukeTimer;
 };
 

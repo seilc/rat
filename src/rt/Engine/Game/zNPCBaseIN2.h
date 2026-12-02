@@ -35,7 +35,13 @@ public:
             activate();
         }
     }
-    virtual ~zNPCBaseIN2();
+    zNPCBaseIN2()
+#if DEBUG || RELEASE
+        : npc_selection(false)
+#endif
+    {
+    }
+    virtual ~zNPCBaseIN2() {}
     virtual void init(zNPCInstance*) {}
     virtual void timestep(xScene*, F32) {}
     virtual void activate() {}
@@ -57,25 +63,25 @@ public:
             }
         }
     }
-    virtual void update_bounds();
+    virtual void update_bounds() {}
     virtual void scene_setup() {}
     virtual void render_npc() {}
     virtual void render_npc_freezing() {}
     virtual void render_extra() {}
     virtual void post_render_cleanup() {}
     virtual bool systemEvent(xBase*, xBase*, U32, const F32*, xBase*, U32) { return true; }
-    virtual U32 get_throw_anim_code();
+    virtual U32 get_throw_anim_code() { return 0; }
     virtual F32 get_shadow_strength() { return 1.0f; }
     virtual xSndHandle play_sound(zAnimFxSoundGroup*) { return XSNDMGR_INVALID_SND_HANDLE; }
-    virtual void destroy();
-    virtual void kill();
+    virtual void destroy() {}
+    virtual void kill() {}
 
     U32 get_type() const { return inst->get_type(); }
     zNPCInstance* get_instance() const { return inst; }
 
     virtual void set_instance(zNPCInstance* inPtr) { inst = inPtr; }
-    virtual bool CanBeTargeted();
-    virtual void ExitingSpawnState();
+    virtual bool CanBeTargeted() { return true; }
+    virtual void ExitingSpawnState() {}
     virtual void ProjectileCollisionOn() {}
     virtual void ProjectileCollisionOff() {}
     virtual void PastUpdateDistCleanup() {}

@@ -384,6 +384,13 @@ inline void xMat3x3Scale(xMat3x3* m, const xVec3* s)
     xMat3x3ScaleC(m, s->x, s->y, s->z);
 }
 
+inline void xMat3x3MulRotC(xMat3x3* o, xMat3x3* m, F32 x, F32 y, F32 z, F32 t)
+{
+    xMat3x3 temp;
+    xMat3x3RotC(&temp, x, y, z, t);
+    xMat3x3Mul(o, m, &temp);
+}
+
 inline void xMat3x3MulScaleC(xMat3x3* o, const xMat3x3* m, F32 x, F32 y, F32 z)
 {
     xASSERT_L(2996, (o != 0) && (m != 0));
@@ -447,6 +454,12 @@ inline void xMat4x3SMul(xMat4x3* o, const xMat4x3* m, F32 s)
 inline void xMat4x3Identity(xMat4x3* m)
 {
     xMat4x3Copy(m, &g_I3);
+}
+
+inline void xMat4x3RotC(xMat4x3* m, F32 x, F32 y, F32 z, F32 t)
+{
+    xMat3x3RotC(m, x, y, z, t);
+    xVec3Copy(&m->pos, &g_O3);
 }
 
 inline void xMat4x3RotY(xMat4x3* m, F32 t)

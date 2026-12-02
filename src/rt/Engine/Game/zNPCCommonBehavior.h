@@ -73,6 +73,7 @@ public:
     virtual bool isTransientComplete();
 
     F32 GetCloseEnoughToTargetDistance() { return closeEnoughToTargetDist; }
+    void SetCloseEnoughToTargetDistance(F32 inDist) { closeEnoughToTargetDist = inDist; }
 
     xEnt* GetMoveToEnt();
     xVec3* GetMoveToPosition();
