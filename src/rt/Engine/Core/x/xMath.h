@@ -180,6 +180,8 @@ struct xResponseCurve
     void add_tweaks(const char* tweak_prefix, const char** value_names, const tweak_callback* cb = NULL, void* cb_context = NULL);
     void update_node_tweaks();
     void format_curve();
+#else
+    void add_tweaks(const char* tweak_prefix, const char** value_names, const tweak_callback* cb = NULL, void* cb_context = NULL) {}
 #endif
 
     inode* get_node(size_t index) const

@@ -11,7 +11,10 @@ struct location_asset : xDynAsset
 
     static char* type_name() { return "location"; }
 
-    bool valid() const { return baseType == eBaseTypeUnknown && version == 1 && type == xStrHash(type_name()); }
+    bool valid() const
+    {
+        return baseType == eBaseTypeUnknown && version == 1 && type == xStrHash(type_name());
+    }
 };
 
 struct pointer_asset : xDynAsset

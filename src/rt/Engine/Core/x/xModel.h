@@ -318,6 +318,23 @@ inline void xModelResetMaterial(xModelInstance* modelInst)
     iModelResetMaterial(modelInst->Data);
 }
 
+inline void xModelTagEval(xModelInstance* model, const xModelTag* tag, xVec3* dest)
+{
+    if (model->Scale.x != 0.0f) {
+        RwMatrix tempMat = *model->Mat;
+        xMat3x3MulScale((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, &model->Scale);
+        iModelTagEval(model->Data, tag, model->Mat, dest);
+        *model->Mat = tempMat;
+    } else {
+        iModelTagEval(model->Data, tag, model->Mat, dest);
+    }
+}
+
+inline U32 xModelTagSetup(xModelTag* tag, const xModelInstance* model, const xVec3* pos)
+{
+    return iModelTagSetup(tag, model->Data, pos->x, pos->y, pos->z);
+}
+
 #if DEBUG || RELEASE
 extern bool render_log_enabled;
 extern xEnt* render_log_entity;

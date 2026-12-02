@@ -342,6 +342,11 @@ inline F32 xMat3x3LookVec3(xMat3x3& mat, const xVec3& at)
     return mag;
 }
 
+inline F32 xMat3x3LookVec4(xMat3x3& mat, const xVec3& at, const xVec3& hint_right)
+{
+    return xMat3x3LookVec4(mat, at.x, at.y, at.z, hint_right);
+}
+
 inline F32 xMat3x3LookAt4(xMat3x3& mat, const xVec3& from, const xVec3& to, const xVec3& hint_right)
 {
     return xMat3x3LookVec4(mat, to.x - from.x, to.y - from.y, to.z - from.z, hint_right);
