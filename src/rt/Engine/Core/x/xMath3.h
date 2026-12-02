@@ -377,6 +377,8 @@ inline F32 xMat3x3LookAt(xMat3x3* m, const xVec3* from, const xVec3* to)
     return xMat3x3LookVec(m, &at);
 }
 
+inline void xMat3x3RotC(xMat3x3* m, const xVec3* vec_axis, F32 t) { xMat3x3RotC(m, vec_axis->x, vec_axis->y, vec_axis->z, t); }
+
 inline void xMat3x3Scale(xMat3x3* m, const xVec3* s)
 {
     xMat3x3ScaleC(m, s->x, s->y, s->z);
