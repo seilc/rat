@@ -15,9 +15,14 @@ enum ezNPCAttackerType
     ezNPCAT_Total
 };
 
+enum
+{
+    zPLAYER_MAX_ATTACKERS = 128
+};
+
 struct zNPCAttackerData
 {
-    zNPC::zNPCCommon* npcAttacker[128];
+    zNPC::zNPCCommon* npcAttacker[zPLAYER_MAX_ATTACKERS];
     S32 npcAttackerTotal;
     S32 npcAttackerTotalLastFrame;
 };

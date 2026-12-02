@@ -47,6 +47,14 @@ public:
 
     static bool IsNPCEntity(xBase* base) { return base->baseType == eBaseTypeNPCEntity; }
 
+    static eNPCType GetNPCType(xEnt* ent)
+    {
+#if DEBUG
+        xASSERT_FMT_L(65, ent->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
+#endif
+        return ((zICompNPCEntity*)ent)->GetNPCType();
+    }
+
     static zNPCBase* GetNPCBase(xEnt* ent)
     {
 #if DEBUG
@@ -61,6 +69,14 @@ public:
         xASSERT_FMT_L(67, ent->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
 #endif
         return GetNPCBase(ent)->GetLogicComponent();
+    }
+
+    static bool PushOffPlayer(xEnt* ent)
+    {
+#if DEBUG
+        xASSERT_FMT_L(73, ent->baseType == eBaseTypeNPCEntity, "This function accepts a NPCEntity");
+#endif
+        return GetNPCType(ent) != eNPCType_SpringBoard;
     }
 
     static void NPCGetsDamage(xEnt* npcEnt, const zCombatDamageInfo& damageInfo)

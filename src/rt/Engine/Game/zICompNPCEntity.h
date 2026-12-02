@@ -115,6 +115,7 @@ public:
     void SetFrameFromYaw(F32 yaw);
     bool IsCollidingPlayer(); // UNUSED
 
+    eNPCType GetNPCType() { return type; }
     xVec3* GetPosition() { return &frame->mat.pos; }
     xVec3* GetOldPosition() { return &frame->oldmat.pos; }
     xVec3* GetVelocity() { return &frame->vel; }
