@@ -123,6 +123,7 @@ public:
     entry_data* insert(void* value, S32 type, F32 x, F32 y, F32 r);
     entry_data* insert(void* value, S32 type, F32 x0, F32 y0, F32 x1, F32 y1);
     void erase(entry_data* e);
+    void move(entry_data* e, F32 x, F32 y, F32 r);
     void insert_internal(entry_data* e, F32 x0, F32 y0, F32 x1, F32 y1, F32 width);
     void erase_internal(entry_data* e);
 
@@ -232,6 +233,16 @@ inline void xSpacePartitionTree2D::erase(entry_data* e)
 {
     erase_internal(e);
     free_entry(e);
+
+#if DEBUG
+    debug_validate();
+#endif
+}
+
+inline void xSpacePartitionTree2D::move(entry_data* e, F32 x, F32 y, F32 r)
+{
+    erase_internal(e);
+    insert_internal(e, x - r, y - r, x + r, y + r, 2.0f * r);
 
 #if DEBUG
     debug_validate();

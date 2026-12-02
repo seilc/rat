@@ -23,6 +23,7 @@ extern int abs(int);
 
 extern int rand(void);
 
+extern void* bsearch(const void*, const void*, size_t, size_t, int (*)(const void*, const void*));
 extern void qsort(void*, size_t, size_t, int (*)(const void*, const void*));
 
 #ifdef __cplusplus
@@ -39,6 +40,7 @@ using std::realloc;
 using std::exit;
 using std::abs;
 using std::rand;
+using std::bsearch;
 using std::qsort;
 #endif
 

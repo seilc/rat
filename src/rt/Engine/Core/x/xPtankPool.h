@@ -13,7 +13,7 @@
     RwSphere worldsph;                          \
     worldsph.center = (c);                      \
     worldsph.radius = (r);                      \
-    if (RwCameraFrustumTestSphere(xglobals->screen->icam, &worldsph) != rwSPHEREOUTSIDE)
+    if (!(RwCameraFrustumTestSphere(xglobals->screen->icam, &worldsph) == rwSPHEREOUTSIDE))
 
 enum { BLOCK_SIZE = 80 };
 

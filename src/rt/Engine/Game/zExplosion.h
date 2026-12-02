@@ -3,7 +3,6 @@
 
 #include "iSnd.h"
 #include "xMath3.h"
-#include "iSnd.h"
 
 namespace zExplosion {
 
@@ -40,6 +39,7 @@ void scene_enter();
 void scene_exit();
 void reset();
 void update(F32 dt);
+void pre_render();
 void render();
 S32 find_type(U32 id);
 void emit(S32 type, const xVec3& loc);

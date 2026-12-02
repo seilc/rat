@@ -211,6 +211,33 @@ struct xResponseCurve
         return get_node(_nodes - 1)->t;
     }
 
+    F32 clamp_t_min_max(F32 t) const
+    {
+        return range_limit(t, min_t(), max_t());
+    }
+
+    F32 min_t() const
+    {
+        F32 min = get_node(0)->t;
+        for (U32 i = 1; i < _nodes; i++) {
+            F32 next_t = get_node(i)->t;
+            if (min > next_t)
+                min = next_t;
+        }
+        return min;
+    }
+
+    F32 max_t() const
+    {
+        F32 max = get_node(0)->t;
+        for (U32 i = 1; i < _nodes; i++) {
+            F32 next_t = get_node(i)->t;
+            if (max < next_t)
+                max = next_t;
+        }
+        return max;
+    }
+
 private:
     void find_active_node(F32 t, size_t stride) const
     {
