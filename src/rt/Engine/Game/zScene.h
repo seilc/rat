@@ -99,6 +99,7 @@ U32 zSceneGetAssetTweakMap(const char**& labels, const U32*& ids, U32 asset_type
 U32 zSceneGetTextureIDFromRaster(RwRaster* raster);
 #endif
 void zSceneSetLastSceneID(U32 value);
+void zSceneBlastDoorReset();
 void zSceneReset();
 void zSceneStoreCheckPoint(zPlayerCheckPoint* checkPoints, U32 initialCameraID);
 void zSceneEnableScreenAdj(U32 enable);

@@ -10,66 +10,91 @@ public:
     zCommonPlayer* GetCommonPlayer() { return (zCommonPlayer*)player; }
 
     PLAYER_ACTION_DEST_CHECK(zCommonPlayerAction, LandCheck)
-};
-
-class zPlayerInteraction : public zCommonPlayerAction
-{
-public:
-    virtual void Begin();
-    virtual void End();
-
-    U32 NotInteractingCheck(xAnimTransition* tran, xAnimSingle* anim);
-    U32 StartCheck(zInteractionType type);
+    PLAYER_ACTION_DEST_CHECK(zCommonPlayerAction, FallCheck)
+    PLAYER_ACTION_DEST_CHECK(zCommonPlayerAction, RunCheck)
+    PLAYER_ACTION_DEST_CHECK(zCommonPlayerAction, WalkCheck)
 };
 
 class zPlayerIdle : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "Idle*"; }
+
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddRunningLandTransitionsFrom(xAnimTable* table, const char* fromStates);
+    void AddStartWalkTransitionsFrom(xAnimTable* table, const char* fromStates);
+    static void AddTransitionsTo(zPlayerActionManager* manager, xAnimTable* table, const char* state);
     virtual U32 GetID() { return 0x0; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Reset();
     virtual void Begin();
-#if DEBUG || RELEASE
     virtual void AddTweaks();
-#endif
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerIdle, IdleNormalCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerIdle, IdleEnemyCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerIdle, InactiveCheck)
+    PLAYER_ACTION_CHECK_L(zPlayerIdle, FrontPlayerHitCheck, 108)
+    PLAYER_ACTION_CHECK_L(zPlayerIdle, BackPlayerHitCheck, 109)
+    PLAYER_ACTION_DEST_CHECK(zPlayerIdle, StartWalkDoneCheck)
+    U32 IdleAnyCheck(xAnimTransition* tran, xAnimSingle* anim);
+    PLAYER_ACTION_CHECK_L(zPlayerIdle, IdleCB, 112)
+    PLAYER_ACTION_CHECK_L(zPlayerIdle, InactiveIdleCB, 113)
+
+    PLAYER_ACTION_BEFORE(zPlayerIdle, IdleBeforeHandler12)
+    PLAYER_ACTION_BEFORE(zPlayerIdle, IdleBeforeHandler3)
+    PLAYER_ACTION_BEFORE(zPlayerIdle, IdleBeforeHandler4)
+    void IdleBeforeHandler(xAnimPlay* play, xAnimState* state, xAnimFile** extras, U32 extraCount);
 };
 
 class zPlayerSkidStop : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "SkidStop#"; }
+
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return 0x1; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Begin();
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerSkidStop, IdleNormalStopCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerSkidStop, IdleEnemyStopCheck)
+};
+
+class zPlayerWalk : public zCommonPlayerAction
+{
+public:
+    static const char* GetTransitionString() { return "Walk#"; }
+
+    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddRunTransitionsFrom(xAnimTable* table, const char* fromStates);
+    virtual U32 GetID() { return 0x2; }
+    virtual void AddStates(xAnimTable* table);
+    virtual void AddActionTransitions(xAnimTable* table);
 };
 
 class zPlayerWalkStart : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "StartWalk#"; }
+
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddRunTransitionsFrom(xAnimTable* table, const char* fromStates); // UNUSED
     virtual U32 GetID() { return 0x21; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Update(F32 dt);
 };
 
-class zPlayerWalk : public zCommonPlayerAction
-{
-public:
-    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x2; }
-    virtual void AddStates(xAnimTable* table);
-    virtual void AddActionTransitions(xAnimTable* table);
-};
-
 class zPlayerRun : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "Run*"; }
+
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddWalkTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual U32 GetID() { return 0x3; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
@@ -80,6 +105,9 @@ public:
     virtual void AddTweaks();
 #endif
 
+    PLAYER_ACTION_CHECK_L(zPlayerRun, FastRunCheck, 182)
+    PLAYER_ACTION_CHECK_L(zPlayerRun, SlowRunCheck, 183)
+
 protected:
     F32 runTimer;
 };
@@ -87,18 +115,26 @@ protected:
 class zPlayerSlip : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "Slip#"; }
+
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return 0x4; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerSlip, SlipCheck)
 };
 
 class zPlayerJump : public zCommonPlayerAction
 {
 public:
-    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    static const char* GetTransitionString() { return "Jump*"; }
+
     virtual U32 GetID() { return 0x5; }
+    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddRunningTransitionsFrom(xAnimTable* table, const char* fromStates);
+    void AddDodgingTransitionsFrom(xAnimTable* table, const char* fromStates); // UNUSED
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Move(xScene* s, F32 dt, xEntFrame* frame);
@@ -106,6 +142,12 @@ public:
 #if DEBUG || RELEASE
     virtual void AddTweaks();
 #endif
+
+    F32 GetY(F32 t) const;
+    F32 PredictY(F32 t) const;
+    bool CanLand() const;
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerJump, JumpCheck)
 
 protected:
     F32 time;
@@ -115,8 +157,11 @@ protected:
 class zPlayerDoubleJump : public zPlayerAction
 {
 public:
-    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    static const char* GetTransitionString() { return "DoubleJump*"; }
+
     virtual U32 GetID() { return 0x6; }
+    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddMatchedTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Reset();
@@ -126,6 +171,8 @@ public:
     virtual void AddTweaks();
 #endif
 
+    PLAYER_ACTION_DEST_CHECK(zPlayerDoubleJump, StartCheck)
+
 protected:
     bool doubleJumped;
 };
@@ -133,8 +180,12 @@ protected:
 class zPlayerFall : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "Fall*"; }
+
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddRunningTransitionsFrom(xAnimTable* table, const char* fromStates);
+    void AddMatchedTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual U32 GetID() { return 0x7; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
@@ -144,9 +195,17 @@ public:
 class zPlayerLand : public zCommonPlayerAction
 {
 public:
+    virtual U32 GetID() { return 0x8; }
+    static const char* GetTransitionString() { return "Land*"; }
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerLand, LandWalkCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerLand, LandRunCheck)
+
+    PLAYER_ACTION_BEFORE(zPlayerLand, LandBeforeEnter)
+
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x8; }
+    void AddHighTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -168,10 +227,14 @@ public:
     virtual void Reset();
     virtual void End();
 
-    static S32 numTriggeredAnims;
+    PLAYER_ACTION_DEST_CHECK(zPlayerTriggered, TriggeredAnimCheck)
+
+    void TriggerAnim(S32 index, xBase* sender);
+
+    static const S32 numTriggeredAnims = 4;
 
 protected:
-    xAnimState* triggeredAnims[4];
+    xAnimState* triggeredAnims[numTriggeredAnims];
     xBase* triggeredAnimSender;
     S32 triggeredAnimIndex;
 };
@@ -209,6 +272,18 @@ public:
 #endif
 
     void AddAttacks(zCombatAttack* attackStates, U16 dodgeBone, zCombatAttack::hitCallback hitCB);
+    void StartDodgeBlur();
+    void StopDodgeBlur();
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerDodge, DodgeFrontCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerDodge, DodgeLeftCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerDodge, DodgeBackCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerDodge, DodgeRightCheck)
+
+    PLAYER_ACTION_STATE_CHECK(zPlayerDodge, DodgeJumpCheck)
+    PLAYER_ACTION_STATE_CHECK(zPlayerDodge, DodgeWalkCheck)
+    PLAYER_ACTION_STATE_CHECK(zPlayerDodge, DodgeRunCheck)
+    PLAYER_ACTION_STATE_CHECK(zPlayerDodge, DodgePunchCheck)
 
 protected:
     DodgeState dodgeState;
@@ -223,6 +298,8 @@ protected:
 class zPlayerLedge : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "LedgeLand01"; }
+
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return 0xB; }
@@ -233,6 +310,9 @@ public:
     virtual void Begin();
     virtual void End();
 
+    PLAYER_ACTION_DEST_CHECK(zPlayerLedge, LedgeGrabCheck)
+    PLAYER_ACTION_CHECK_L(zPlayerLedge, LedgeGrabUpCB, 387)
+
     void AddAttacks(zCombatAttack* attackStates, U16 bone, zCombatAttack::hitCallback hitCB);
 };
 
@@ -241,6 +321,10 @@ class zPlayerHit : public zCommonPlayerAction
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return 0xC; }
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerHit, HitFrontCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerHit, HitBackCheck)
+
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -253,6 +337,11 @@ public:
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return 0xD; }
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerLaunch, LaunchFrontCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerLaunch, LaunchBackCheck)
+    PLAYER_ACTION_CHECK_L(zPlayerLaunch, HitLandCB, 417)
+
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -263,6 +352,9 @@ class zPlayerDefeated : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    void AddMovingTransitionsFrom(xAnimTable* table, const char* fromStates);
+    void AddLandFrontTransitionsFrom(xAnimTable* table, const char* fromStates);
+    void AddLandBackTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual U32 GetID() { return 0xE; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
@@ -273,6 +365,9 @@ public:
 #if DEBUG || RELEASE
     virtual void AddTweaks();
 #endif
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerDefeated, DeathCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerDefeated, LandDeadCheck)
 };
 
 class zPlayerFallToDeath : public zCommonPlayerAction
@@ -289,6 +384,8 @@ public:
     virtual void AddTweaks();
 #endif
 
+    PLAYER_ACTION_DEST_CHECK(zPlayerFallToDeath, StartCheck)
+
 protected:
     F32 timer;
 };
@@ -296,17 +393,23 @@ protected:
 class zPlayerCheat : public zPlayerAction
 {
 public:
-    virtual void AddTransitionsFrom(xAnimTable*, const char*, U16, F32, U32, U32) {}
     virtual U32 GetID() { return 0x22; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
+    virtual void AddTransitionsFrom(xAnimTable*, const char*, U16, F32, U32, U32) {}
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerCheat, CheatBeginCheck)
+
+    PLAYER_ACTION_STATE_CHECK(zPlayerCheat, CheatEndCheck)
 };
 
 class zPlayerPunch : public zCommonPlayerAction
 {
 public:
-    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
+    static const char* GetTransitionString() { return "AttackPunch*"; }
     virtual U32 GetID() { return 0x10; }
+
+    virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -317,6 +420,27 @@ public:
     virtual void AddTweaks();
 #endif
     virtual void SetUpgradeLevel(zCombatAttack*, zCommonPlayerUpgradeLevel) {}
+
+    U32 PunchInterruptCheck(xAnimTransition* tran, xAnimSingle* anim);
+
+    PLAYER_ACTION_CHECK_L(zPlayerPunch, Punch1CB, 507)
+    PLAYER_ACTION_CHECK_L(zPlayerPunch, Punch2CB, 508)
+    PLAYER_ACTION_CHECK_L(zPlayerPunch, Punch3CB, 509)
+    PLAYER_ACTION_CHECK_L(zPlayerPunch, Punch4CB, 510)
+
+    PLAYER_ACTION_DEST_CHECK(zPlayerPunch, PunchButtonCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerPunch, PunchNoFinishCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerPunch, PunchFinishCheck)
+};
+
+class zPlayerInteraction : public zCommonPlayerAction
+{
+public:
+    virtual void Begin();
+    virtual void End();
+
+    PLAYER_ACTION_STATE_CHECK(zPlayerInteraction, NotInteractingCheck)
+    U32 StartCheck(zInteractionType type);
 };
 
 class zPlayerSwitchLever : public zPlayerInteraction
@@ -336,6 +460,11 @@ public:
     virtual void AddTweaks();
 #endif
 
+    PLAYER_ACTION_CHECK_L(zPlayerSwitchLever, LandCB, 550)
+    U32 TurnCheck(zSwitchLeverState state);
+    PLAYER_ACTION_DEST_CHECK(zPlayerSwitchLever, TurnOffCheck)
+    PLAYER_ACTION_DEST_CHECK(zPlayerSwitchLever, TurnOnCheck)
+
 protected:
     F32 switchTime;
     bool started;
@@ -344,6 +473,8 @@ protected:
 class zCommonPlayerDash : public zCommonPlayerAction
 {
 public:
+    static const char* GetTransitionString() { return "Dash*"; }
+
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return 0x20; }
     virtual void AddStates(xAnimTable* table);
@@ -354,6 +485,9 @@ public:
 #if DEBUG || RELEASE
     virtual void AddTweaks();
 #endif
+
+    PLAYER_ACTION_DEST_CHECK(zCommonPlayerDash, StartCheck)
+    PLAYER_ACTION_CHECK_L(zCommonPlayerDash, EndCheck, 575)
 
 protected:
     F32 dashAmount;

@@ -332,6 +332,7 @@ public:
     virtual bool Damage(const zCombatDamageInfo& damageInfo);
     virtual bool IsDead() const;
     virtual bool CanTakeDamage() const { return globals.settings.TakeDamage != 0; }
+    bool IsBadlyHurt() const { return GetCombat()->currentHitPoints <= GetCombat()->maximumHitPoints / 4; }
     virtual void AttackHit(bool);
     virtual void GiveHealth(S32 hitPoints, bool from_pickup);
     virtual void ResetHealth();
@@ -355,6 +356,7 @@ public:
     virtual bool IsJumping() const;
     virtual S32 EnvCollision(xSweptSphere* sphere, xEnv*);
     virtual void BreakGrab();
+    S32 GetSpeed() const { return speed; }
     void DisableGravity(bool gravityDisabled) { if (gravityDisabled) Set_gravityDisabled(); else Clear_gravityDisabled(); }
     virtual void BeforeAnimMatrices(xAnimPlay*, xQuat*, xVec3*, S32);
     virtual void LoadUpgrades();
@@ -378,11 +380,13 @@ public:
     void DoCollision(F32 dt);
     bool GotoInteraction(zInteraction* action, pointer_asset* pointer);
     void StopInteraction(zInteraction* action);
-    void EmitDust() { dust_time = dust_emit_time; }
     F32 GetHealthPercentage();
     bool IsSneaking() const;
+    void ResetInvincibilityTimer();
     zCommonPlayerUpgradeLevel GetUpgradeLevel(zCommonPlayerUpgradeType forThisType);
     bool OnLedge() { return ledge.state != LedgeState_None; }
+    void EmitDust() { dust_time = dust_emit_time; }
+    F32 GetSurfSlickRatio() { return surfSlickRatio; }
     virtual bool IsInteractioning() { return currAction != NULL; }
     void InitCombat(zCombatAttack* attackTableStates, U16 attackTableStateCount);
     void InitAttackFX(AttackFX* list, U32 len);
@@ -392,13 +396,20 @@ public:
     void BoundUpdateBottomSphere(F32 radius);
     void BoundUpdateMidSphere(U32 chestBone, F32 radius);
 
+    void Set_Invincibility() { uCommonPlayerFlags |= (1 << 13); }
     void Set_UseMidSphere() { uCommonPlayerFlags |= (1 << 14); }
 
+    void Clear_Invincibility() { uCommonPlayerFlags &= ~(1 << 13); }
     void Clear_UseMidSphere() { uCommonPlayerFlags &= ~(1 << 14); }
+
+    bool Get_stopping() const { return (uCommonPlayerFlags >> 4) & 0x1; }
 
     bool Get_usingPower() const { return (uCommonPlayerFlags >> 8) & 0x1; }
 
     bool Get_Hidden() const { return (uCommonPlayerFlags >> 15) & 0x1; }
+
+    F32 GetRunTimer() { return runTimer; }
+    F32 GetMinimumRunTime() { return minimumRunTime; }
 
     U32 GetExperiencePointsToUpgrade();
     void GiveExperiencePoints(U32 points);

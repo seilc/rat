@@ -171,6 +171,8 @@ struct zPlayer : zEnt
 
     bool CanSayOneLiner(); // UNUSED
 
+    F32 GetFallingTime() { return fallingTime; }
+
     void Set_collisionOn() { zPlayerFlags |= (1 << 3); }
     void Set_gravityDisabled() { zPlayerFlags |= (1 << 4); }
     void Set_cutsceneReady() { zPlayerFlags |= (1 << 14); }
@@ -178,8 +180,11 @@ struct zPlayer : zEnt
     void Set_visible(bool bSet) { bSet ? (zPlayerFlags |= (1 << 6)) : (zPlayerFlags &= ~(1 << 6)); }
     void Set_refract(bool bSet) { bSet ? (zPlayerFlags |= (1 << 7)) : (zPlayerFlags &= ~(1 << 7)); }
     void Set_reflect(bool bSet) { bSet ? (zPlayerFlags |= (1 << 8)) : (zPlayerFlags &= ~(1 << 8)); }
+    void Set_defeated(bool bSet) { bSet ? (zPlayerFlags |= (1 << 15)) : (zPlayerFlags &= ~(1 << 15)); }
     void Set_useBaseSphere(bool bSet) { bSet ? (zPlayerFlags |= (1 << 22)) : (zPlayerFlags &= ~(1 << 22)); }
     void Set_settlePass(bool bSet) { bSet ? (zPlayerFlags |= (1 << 23)) : (zPlayerFlags &= ~(1 << 23)); }
+
+    bool Get_nearEnemy() const { return (zPlayerFlags >> 11) & 0x1; }
 
     bool Get_cutsceneReady() const { return (zPlayerFlags >> 14) & 0x1; }
     bool Get_defeated() const { return (zPlayerFlags >> 15) & 0x1; }
@@ -196,6 +201,7 @@ struct zPlayer : zEnt
 
     bool Get_collisionOn() const { return (zPlayerFlags >> 3) & 0x1; }
     bool Get_gravityDisabled() const { return (zPlayerFlags >> 4) & 0x1; }
+    bool Get_floor_is_npc() const { return (zPlayerFlags >> 13) & 0x1; }
 
     void Update_Control();
 
