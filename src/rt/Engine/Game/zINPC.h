@@ -37,6 +37,14 @@ public:
         return base->GetNPCType() == eNPCType_SpringBoard;
     }
 
+    static bool IsNPCActive(zNPCBase* base)
+    {
+#if DEBUG
+        xASSERT_FMT_L(57, base->baseType == eBaseTypeNPC, "This function accepts a NPCBase");
+#endif
+        return true;
+    }
+
     static bool IsNPCEntity(xBase* base) { return base->baseType == eBaseTypeNPCEntity; }
 
     static zNPCBase* GetNPCBase(xEnt* ent)

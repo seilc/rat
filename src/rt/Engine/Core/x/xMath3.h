@@ -155,6 +155,30 @@ public:
         return norm.dot(pt) - d;
     }
 
+    bool RayHitsPlane(xRay3& ray, F32 distanceToCheck) const
+    {
+        xVec3 start, end;
+        start = ray.origin;
+        end.AddScale(ray.origin, ray.dir, distanceToCheck);
+
+        F32 startDistance = Dist(start);
+        F32 endDistance = Dist(end);
+
+        if (xabs(startDistance) <= EPSILON && xabs(endDistance) <= EPSILON) {
+            return false;
+        }
+
+        if (xabs(startDistance) <= EPSILON || xabs(endDistance) <= EPSILON) {
+            return true;
+        }
+
+        if (!xsamesign(startDistance, endDistance)) {
+            return true;
+        }
+
+        return false;
+    }
+
     void Project(xVec3& proj, const xVec3& pt, F32 dist_above) const;
     void BestFit(const xVec3* points, S32 count);
 };
