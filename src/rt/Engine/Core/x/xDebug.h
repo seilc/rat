@@ -87,6 +87,13 @@ do {                                            \
 #define xASSERT_MSG_L(line, cond, msg) _xASSERT(line, cond, _xSTR(cond), "%s", msg)
 #define xASSERT_FMT(cond, ...) _xASSERT(__LINE__, cond, #cond, __VA_ARGS__)
 #define xASSERT_FMT_L(line, cond, ...) _xASSERT(line, cond, #cond, __VA_ARGS__)
+#if DEBUG
+#define xASSERT_FMT_DEBUG(cond, ...) _xASSERT(__LINE__, cond, #cond, __VA_ARGS__)
+#define xASSERT_FMT_DEBUG_L(line, cond, ...) _xASSERT(line, cond, #cond, __VA_ARGS__)
+#else
+#define xASSERT_FMT_DEBUG(cond, ...)
+#define xASSERT_FMT_DEBUG_L(line, cond, ...)
+#endif
 
 #define xFAIL_MSG_L(line, msg) do { _xFAIL(line, "*always*", "%s", msg) } while (0)
 #define xFAIL_FMT_L(line, ...) do { _xFAIL(line, "*always*", __VA_ARGS__) } while (0)
@@ -177,6 +184,8 @@ do {                                                                            
 #define xASSERT_MSG_L(line, cond, msg)
 #define xASSERT_FMT(cond, ...)
 #define xASSERT_FMT_L(line, cond, ...)
+#define xASSERT_FMT_DEBUG(cond, ...)
+#define xASSERT_FMT_DEBUG_L(line, cond, ...)
 #define xFAIL_MSG_L(line, msg)
 #define xFAIL_FMT_L(line, ...)
 #define xFAIL_RETURN_VALUE_L(line, retval) return (retval)
