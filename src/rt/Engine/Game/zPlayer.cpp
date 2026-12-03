@@ -826,7 +826,7 @@ void zPlayer::GetParameterList(const char* name, F32* value, S32 count, const F3
     for (S32 i = 0; i < count; i++)
         value[i] = default_value[i];
 
-    const char* strValue = zParamGetString(parameters, parametersSize, name, NULL);
+    const char* strValue = zParamGetString(parameters, parametersSize, name);
     if (strValue)
         xStrParseFloatList(value, strValue, count);
 }

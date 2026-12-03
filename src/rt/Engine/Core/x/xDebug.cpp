@@ -221,7 +221,7 @@ void xSBRender(xSB* sb)
 
     xtextbox::log_layout_stats(false);
     static xtextbox tb = xtextbox::create(
-        xfont::create(2, NSCREENX(12.0f), NSCREENY(12.0f), NSCREENX(2.0f), g_GRAY80, screen_bounds, g_BLACK, 2.0f, 2.0f),
+        xfont::create(2, NSCREENX(12.0f), NSCREENY(12.0f), NSCREENX(2.0f), g_GRAY80),
         screen_bounds, 0, NSCREENY(2.0f), 0.0f, 0.0f, 0.0f);
 #if DEBUG || RELEASE
     if (xDebugModeGet() == 8) {
@@ -1670,7 +1670,7 @@ void xDebugTimestampScreen()
     RwCamera* cam = iCameraCreate(FB_XRES, FB_YRES);
     RwRGBA bg = { 0, 0, 0, 0 };
 
-    xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(21.0f), NSCREENY(22.0f), 0.0f, g_WHITE), screen_bounds, 0);
+    xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(21.0f), NSCREENY(22.0f), 0.0f), screen_bounds, 0);
     xColorInit(tb.font.color, 0xC0, 0xC0, 0xC0, 0xFF);
     tb.flags |= 0x2;
     tb.bounds.assign(0.0f, 0.4125f, 1.0f, 0.25f);
@@ -1771,7 +1771,7 @@ void xDebugAssertScreen(const char* str1, const char* str2, const char* pretty_s
 
     in_this_function = true;
 
-    xtextbox tb = xtextbox::create(xfont::create(1, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f, g_WHITE), screen_bounds, 0);
+    xtextbox tb = xtextbox::create(xfont::create(1, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f), screen_bounds, 0);
     xColorInit(tb.font.color, 0xC0, 0xC0, 0xC0, 0xFF);
     tb.flags |= 0x2;
     tb.bounds.assign(0.0f, 0.4125f, 1.0f, 0.25f);
@@ -2147,7 +2147,7 @@ void xDrawTextRender()
 
     for (U32 i = 0; i < _nDrawTextInfo; i++) {
         if (xDrawTextComputeScreenPt(vUnitScreen, _pInfo[i].vPosWS)) {
-            xfont font = xfont::create(1, NSCREENX(_pInfo[i].fWidth), NSCREENY(_pInfo[i].fHeight), 0.0f, g_WHITE);
+            xfont font = xfont::create(1, NSCREENX(_pInfo[i].fWidth), NSCREENY(_pInfo[i].fHeight), 0.0f);
             font.color = color;
             basic_rect<F32> bounds = font.bounds(_pInfo[i].pszText);
             font.render(_pInfo[i].pszText, vUnitScreen.x - 0.5f * bounds.w - bounds.x, vUnitScreen.y - bounds.y);
