@@ -15,6 +15,7 @@
 #include "zEvent.h"
 #include "zFXLightDust.h"
 #include "zGoo.h"
+#include "zHashes.h"
 #include "zINPC.h"
 #include "zNPCCommon.h"
 #include "zNPCGate.h"
@@ -2548,7 +2549,7 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
         {
             zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
             xASSERT_FMT_L(4015, carry && actionManager.GetCurrentActionID() == ezRemyPlayerActions_Carry, "In order to use this flag the player should have the carry action and should be carrying something");
-            if (carry->GetAnimCode() == 0x3EDD71E3) {
+            if (carry->GetAnimCode() == HASH_Large) {
                 singleSpeedParams = &CARRY_RUN_MOVE_PARAMS;
             }
             break;
