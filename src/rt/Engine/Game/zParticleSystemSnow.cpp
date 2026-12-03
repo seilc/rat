@@ -164,10 +164,10 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
         p->loc.x += p->driftSpeed.x * dt;
         p->loc.z += p->driftSpeed.y * dt;
         p->rotation += dt * (p->rotSpeed / 128.0f);
-        while (p->rotation >= PI)
-            p->rotation -= 2.0f * PI;
-        while (p->rotation < -PI)
-            p->rotation += 2.0f * PI;
+        while (p->rotation >= M_PI)
+            p->rotation -= 2.0f * M_PI;
+        while (p->rotation < -M_PI)
+            p->rotation += 2.0f * M_PI;
 
         xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, p->scale) {
             if (!(xVec3DistFast(&p->loc, &camPos) > MAX_RENDER_DISTANCE)) {

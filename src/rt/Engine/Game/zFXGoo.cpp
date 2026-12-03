@@ -288,8 +288,8 @@ void zFXGooUpdateInstance(zFXGooInstance* goo, F32 dt)
                 xVec3* ov = goo->orig_verts;
                 xVec3* nv = (xVec3*)RpMorphTargetGetVertices(RpGeometryGetMorphTarget(geom, 0));
                 for (i = 0; i < geom->numVertices; i++, ov++, nv++) {
-                    F32 a = xfmod(warbc[1] * (ov->x + t), 2.0f * PI);
-                    F32 b = xfmod(warbc[3] * (ov->z + t), 2.0f * PI);
+                    F32 a = xfmod(warbc[1] * (ov->x + t), 2.0f * M_PI);
+                    F32 b = xfmod(warbc[3] * (ov->z + t), 2.0f * M_PI);
                     nv->y = warbc[0] * isin(a) + ov->y + warbc[2] * isin(b);
                 }
 

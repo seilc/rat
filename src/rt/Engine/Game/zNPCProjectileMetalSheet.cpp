@@ -79,7 +79,7 @@ void zNPCProjectileMetalSheet::Update(F32 dt)
         }
 
         xMat4x3* modelFrame = (xMat4x3*)model->Mat;
-        xMat3x3LMulRotY(modelFrame, modelFrame, 40.0f / PI * dt);
+        xMat3x3LMulRotY(modelFrame, modelFrame, 40.0f / M_PI * dt);
 
         xVec3 dpos;
         dpos.Scale(direction, 10.0f * dt);

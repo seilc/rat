@@ -32,9 +32,9 @@ namespace
     xTWEAKABLE F32 WALK_SPEED = 4.0f;
     xTWEAKABLE F32 LEAN_BALANCING_FORCE = 2.0f;
     xTWEAKABLE F32 LEAN_GRAVITY_FORCE = 1.15f;
-    xTWEAKABLE F32 LEAN_FALL_ANGLE = PI * 45.0f / 180.0f;
+    xTWEAKABLE F32 LEAN_FALL_ANGLE = M_PI * 45.0f / 180.0f;
     xTWEAKABLE F32 LEAN_DIFF_ACCEL = 9.5f;
-    xTWEAKABLE F32 TURN_AROUND_ANGLE = PI * 153.0f / 180.0f;
+    xTWEAKABLE F32 TURN_AROUND_ANGLE = M_PI * 153.0f / 180.0f;
     xTWEAKABLE F32 TURN_AROUND_MAGNITUDE = 0.5f;
     xTWEAKABLE F32 ORIENTATION_LOOK_AHEAD_SPEED = 20.0f;
     xTWEAKABLE F32 SPEED_INPUT_THETA = 25.0f;
@@ -249,7 +249,7 @@ void zPlayerTightrope::ForceCameraOrientation()
 {
     xVec3 targetPos;
     targetPos.AddScale(player->frame->mat.pos, player->frame->mat.at, 30.0f);
-    zCamGetDefault()->set_secondary_target(targetPos, 0.0f, PI);
+    zCamGetDefault()->set_secondary_target(targetPos, 0.0f, M_PI);
 }
 
 void zPlayerTightrope::End()
@@ -326,7 +326,7 @@ void zPlayerTightrope::TightropeMove(F32 dt, xEntFrame* frame, const zContextObj
     xVec3 lookAheadSplineDir = tightrope->GetCurve()->evaluate(orientationLookAheadU, 1);
     F32 lookAheadSplineAngle = xatan2(lookAheadSplineDir.x, lookAheadSplineDir.z);
     if (!forward) {
-        lookAheadSplineAngle -= PI;
+        lookAheadSplineAngle -= M_PI;
     }
 
     angleDiff = xDangleClamp(stickAngle - lookAheadSplineAngle);
@@ -345,7 +345,7 @@ void zPlayerTightrope::TightropeMove(F32 dt, xEntFrame* frame, const zContextObj
     } else {
         xAnimSingle* single = player->model->Anim->Single;
         single->CurrentSpeed = single->State->Data->Duration / TURN_ANIM_TIME;
-        player->frame->drot.angle = single->CurrentSpeed * (PI * dt / single->State->Data->Duration);
+        player->frame->drot.angle = single->CurrentSpeed * (M_PI * dt / single->State->Data->Duration);
         frame->mode |= k_XENT_SET_DROT;
     }
 
@@ -463,7 +463,7 @@ namespace
     xTWEAKABLE F32 FLING_TIME = 0.25f;
     xTWEAKABLE F32 FLING_FUDGE_TIME = 0.22f;
     xTWEAKABLE F32 REVERSE_STICK_MAG_MIN = 0.5f;
-    xTWEAKABLE F32 REVERSE_STICK_ANGLE = PI * 100.0f / 180.0f;
+    xTWEAKABLE F32 REVERSE_STICK_ANGLE = M_PI * 100.0f / 180.0f;
     xTWEAKABLE U32 ALLOW_FULL_JUMP_CONTROL = 0;
 } // namespace
 
@@ -601,7 +601,7 @@ void zPlayerPoleSwing::End()
 void zPlayerPoleSwing::Move(xScene* s, F32 dt, xEntFrame* frame)
 {
     if (rotate) {
-        player->frame->drot.angle = PI;
+        player->frame->drot.angle = M_PI;
         player->frame->mode |= k_XENT_SET_DROT;
         rotate = false;
     }
@@ -639,7 +639,7 @@ void zPlayerPoleSwing::Update(F32 dt)
 namespace
 {
     xTWEAKABLE F32 INTERP_SPEED = 4.0f;
-    xTWEAKABLE F32 ROTATION_SPEED = PI * 720.0f / 180.0f;
+    xTWEAKABLE F32 ROTATION_SPEED = M_PI * 720.0f / 180.0f;
 
     bool TurnToFace(xEntFrame* frame, const xVec3& dir, F32 dt)
     {

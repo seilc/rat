@@ -390,7 +390,7 @@ namespace {
 
     void random_sphere_offset(xVec3& offset, F32 radius)
     {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = xsqrt(1.0f - uz * uz);
         F32 rr = xurand(); rr = 1.0f - rr * rr * rr;
@@ -680,7 +680,7 @@ namespace {
 
     void warp_animate_lens(xVec2* uvmap, warper&, const xVec2& loc, F32 radius, F32 base_intensity, F32, F32 s)
     {
-        const F32 freq = 2.0f * PI * tweak::shockwave::freq;
+        const F32 freq = 2.0f * M_PI * tweak::shockwave::freq;
         F32 mag = tweak::shockwave::mag * (base_intensity * (s * isin((1.0f - s) * freq)));
 
         F32 r2 = radius * radius;
@@ -723,7 +723,7 @@ namespace {
 
         F32 umag = uvmap_uscale * mag;
         F32 vmag = uvmap_vscale * mag;
-        F32 freq = warp.freq * (2.0f * PI * tweak::ripple::freq);
+        F32 freq = warp.freq * (2.0f * M_PI * tweak::ripple::freq);
         F32 r2 = radius * radius;
         F32 ir2 = 1.0f / r2;
 
@@ -753,8 +753,8 @@ namespace {
 
     void warp_animate_shockwave(xVec2* uvmap, warper&, const xVec2& loc, F32 radius, F32 base_intensity, F32, F32 s)
     {
-        F32 freq = 2.0f * PI * tweak::shockwave::freq;
-        F32 freq2 = 2.0f * PI * -tweak::shockwave::freq2;
+        F32 freq = 2.0f * M_PI * tweak::shockwave::freq;
+        F32 freq2 = 2.0f * M_PI * -tweak::shockwave::freq2;
         F32 mag = tweak::shockwave::mag * (s * base_intensity);
         F32 umag = uvmap_uscale * mag;
         F32 vmag = uvmap_vscale * mag;
@@ -779,7 +779,7 @@ namespace {
                 F32 dist = xsqrt(dist2);
                 F32 t = dist * ir;
                 F32 theta = freq * t + freq2 * (1.0f - s);
-                theta = CLAMP(theta, -PI, PI);
+                theta = CLAMP(theta, -M_PI, M_PI);
                 F32 stheta;
                 xsinfast(stheta, theta);
                 F32 scale = stheta / dist;
@@ -796,7 +796,7 @@ namespace {
         F32 mag = uvmap_uscale * (base_intensity * tweak::heat::mag);
         if (!(warp.flags & FLAG_INFINITE))
             mag *= s;
-        F32 start_theta = 2.0f * PI * tweak::heat::freq * (s * warp.freq);
+        F32 start_theta = 2.0f * M_PI * tweak::heat::freq * (s * warp.freq);
 
         S32 istart, iend, jstart, jend;
         get_uvmap_range(istart, iend, jstart, jend, loc.x, loc.y, radius);
@@ -807,7 +807,7 @@ namespace {
         const F32 dxsin0 = tweak::heat::dxsin0;
         const F32 dycos0 = tweak::heat::dycos0;
         const F32 dysin0 = tweak::heat::dysin0;
-        F32 phase = xrmod(PI + (start_theta + dthetax * istart + dthetay * jstart)) - PI;
+        F32 phase = xrmod(M_PI + (start_theta + dthetax * istart + dthetay * jstart)) - M_PI;
         F32 startcos0 = mag * icos(phase);
         F32 startsin0 = mag * isin(phase);
 
@@ -847,7 +847,7 @@ namespace {
 
     void warp_animate_static_lens(xVec2* uvmap, warper&, const xVec2& loc, F32 radius, F32 base_intensity, F32, F32)
     {
-        F32 freq = 2.0f * PI * tweak::shockwave::freq;
+        F32 freq = 2.0f * M_PI * tweak::shockwave::freq;
         F32 mag = base_intensity * tweak::shockwave::mag;
 
         F32 r2 = radius * radius;

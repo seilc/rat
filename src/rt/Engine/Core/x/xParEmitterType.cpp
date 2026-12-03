@@ -59,7 +59,7 @@ void xParEmitterEmitCircleEdge(xPar* p, xParEmitterAsset* a, F32)
 
     p->m_vel = a->vel;
 
-    F32 rot_amount = 2.0f * PI * xurand();
+    F32 rot_amount = 2.0f * M_PI * xurand();
 
     F32 ct = icos(rot_amount);
     F32 st = isin(rot_amount);
@@ -93,7 +93,7 @@ void xParEmitterEmitCircle(xPar* p, xParEmitterAsset* a, F32)
 
     p->m_vel = a->vel;
 
-    F32 rot_amount = 2.0f * PI * xurand();
+    F32 rot_amount = 2.0f * M_PI * xurand();
 
     F32 ct = icos(rot_amount);
     F32 st = isin(rot_amount);
@@ -176,7 +176,7 @@ void xParEmitterEmitLine(xPar* p, xParEmitterAsset* a, F32)
     p->m_pos.z = vec.z * rand_len + a->e_line.pos1.z;
 
     if (a->e_line.radius > 0.0f) {
-        F32 yaw = 2.0f * PI * xurand(), pitch = 2.0f * PI * xurand();
+        F32 yaw = 2.0f * M_PI * xurand(), pitch = 2.0f * M_PI * xurand();
         F32 sy = isin(yaw), cy = icos(yaw), sp = isin(pitch), cp = icos(pitch);
         xVec3 dir = { -sy, cy * sp, cy * cp };
 
@@ -194,7 +194,7 @@ void xParEmitterEmitSphere(xPar* p, xParEmitterAsset* a, F32)
 
     p->m_vel = a->vel;
 
-    F32 yaw = 2.0f * PI * xurand(), pitch = 2.0f * PI * xurand();
+    F32 yaw = 2.0f * M_PI * xurand(), pitch = 2.0f * M_PI * xurand();
     F32 sy = isin(yaw), cy = icos(yaw), sp = isin(pitch), cp = icos(pitch);
     xVec3 dir = { -sy, cy * sp, cy * cp };
     p->m_pos.AddScale(dir, a->e_sphere.radius * xurand());
@@ -215,13 +215,13 @@ void xParEmitterEmitSphereEdge(xPar* p, xParEmitterAsset* a, F32, S32 subtype)
 
     switch (subtype) {
     case eParRegionSphereEdge:
-        xMat3x3Euler(&mat_rot, 2.0f * PI * xurand(), 2.0f * PI * xurand(), 2.0f * PI * xurand());
+        xMat3x3Euler(&mat_rot, 2.0f * M_PI * xurand(), 2.0f * M_PI * xurand(), 2.0f * M_PI * xurand());
         break;
     case eParRegionSphereEdgeUpper:
-        xMat3x3Euler(&mat_rot, 2.0f * PI * xurand(), PI * xurand() + PI, 0.0f);
+        xMat3x3Euler(&mat_rot, 2.0f * M_PI * xurand(), M_PI * xurand() + M_PI, 0.0f);
         break;
     case eParRegionSphereEdgeLower:
-        xMat3x3Euler(&mat_rot, 2.0f * PI * xurand(), PI * xurand(), 0.0f);
+        xMat3x3Euler(&mat_rot, 2.0f * M_PI * xurand(), M_PI * xurand(), 0.0f);
         break;
     default:
         xFAIL_L(322);
@@ -318,7 +318,7 @@ void xParEmitterEmitOffsetPoint(xParEmitter* pe, xPar* p, xParEmitterAsset* a, F
 
 void xParEmitterEmitVCylEdge(xPar* p, xParEmitterAsset* a, F32)
 {
-    F32 ang = 2.0f * PI * xurand();
+    F32 ang = 2.0f * M_PI * xurand();
     xVec2 dir = { isin(ang), icos(ang) };
     xVec2 offset = dir * a->e_vcyl.radius;
 
@@ -340,7 +340,7 @@ inline void ocircle_emit(xPar& p, xParEmitterAsset& a, F32, F32 radius)
     xMat3x3 mat;
     xMat3x3LookVec(&mat, &a.e_circle.dir);
 
-    F32 theta = 2.0f * PI * xurand();
+    F32 theta = 2.0f * M_PI * xurand();
     F32 ct = icos(theta);
     F32 st = isin(theta);
     xVec3 offset = { ct, st, 0.0f };
@@ -388,7 +388,7 @@ inline xVec3 get_random_offset(const xPEEntBone& region, const xMat4x3& mat)
         offset = 0.0f;
         break;
     case eParBoneRegionSphere: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = xsqrt(1.0f - uz * uz);
         F32 rr = xurand(); rr = 1.0f - rr * rr * rr;
@@ -397,55 +397,55 @@ inline xVec3 get_random_offset(const xPEEntBone& region, const xMat4x3& mat)
     }
         break;
     case eParBoneRegionVerticalCircle: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius * xsqrt(xurand());
         offset.assign(rr * isin(ang), 0.0f, rr * icos(ang));
     }
         break;
     case eParBoneRegionRightCircle: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius * xsqrt(xurand());
         offset.Combine(mat.up, rr * isin(ang), mat.at, rr * icos(ang));
     }
         break;
     case eParBoneRegionUpCircle: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius * xsqrt(xurand());
         offset.Combine(mat.right, rr * isin(ang), mat.at, rr * icos(ang));
     }
         break;
     case eParBoneRegionAtCircle: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius * xsqrt(xurand());
         offset.Combine(mat.right, rr * isin(ang), mat.up, rr * icos(ang));
     }
         break;
     case eParBoneRegionSphereEdge: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = region.radius * xsqrt(1.0f - uz * uz);
         offset.assign(r * icos(ang), r * isin(ang), uz * region.radius);
     }
         break;
     case eParBoneRegionVerticalCircleEdge: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         offset.assign(region.radius * isin(ang), 0.0f, region.radius * icos(ang));
     }
         break;
     case eParBoneRegionRightCircleEdge: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius;
         offset.Combine(mat.up, rr * isin(ang), mat.at, rr * icos(ang));
     }
         break;
     case eParBoneRegionUpCircleEdge: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius;
         offset.Combine(mat.right, rr * isin(ang), mat.at, rr * icos(ang));
     }
         break;
     case eParBoneRegionAtCircleEdge: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 rr = region.radius;
         offset.Combine(mat.right, rr * isin(ang), mat.up, rr * icos(ang));
     }
@@ -462,7 +462,7 @@ inline xVec3 get_random_offset(const xBound& bound, F32 expand, U32 vtype)
 
     switch (bound.type | (vtype << k_XBOUNDTYPE_SHIFT)) {
     case k_XBOUNDTYPE_SPHERE: {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = xsqrt(1.0f - uz * uz);
         F32 rr = xurand(); rr = 1.0f - rr * rr * rr;
@@ -484,7 +484,7 @@ inline xVec3 get_random_offset(const xBound& bound, F32 expand, U32 vtype)
         xMat3x3RMulVec(&offset, bound.mat, &offset);
         break;
     case k_XBOUNDTYPE_SPHERE | (eParBoundRegionEdge << k_XBOUNDTYPE_SHIFT): {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = (bound.sph.r + expand) * xsqrt(1.0f - uz * uz);
         offset.assign(r * icos(ang), r * isin(ang), uz * (bound.sph.r + expand));

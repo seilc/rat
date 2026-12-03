@@ -2311,7 +2311,7 @@ static void xShadow_PickByBounds(xShadowMgr* mgr)
         F32 vol;
 
         if (ep->bound.type == k_XBOUNDTYPE_SPHERE) {
-            vol = PI * xsqr(ep->bound.sph.r);
+            vol = M_PI * xsqr(ep->bound.sph.r);
         } else {
             xVec3 vec_dim;
             vec_dim.Sub(ep->bound.box.box.upper, ep->bound.box.box.lower);

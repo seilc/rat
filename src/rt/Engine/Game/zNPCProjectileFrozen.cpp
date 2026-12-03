@@ -36,7 +36,7 @@
 
 namespace
 {
-    xTWEAKABLE F32 angularSpeedMult = 1.0f / (6.0f * PI);
+    xTWEAKABLE F32 angularSpeedMult = 1.0f / (6.0f * M_PI);
     xLightKit* envLightKit;
     xTWEAKABLE F32 DECAL_LIFETIME = 10.0f;
     xTWEAKABLE F32 DECAL_SIZE = 1.0f;
@@ -225,7 +225,7 @@ namespace
             assets[i].boulderAsset.uBoneIndex = 0;
 
             if (!zThrowableSystemModelAddedBeforeSort(assets[i].outerModelID)) {
-                zThrowableSystemRegister(assets[i].outerModelID, HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * PI,
+                zThrowableSystemRegister(assets[i].outerModelID, HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI,
                                          CollideCB, NULL, DestroyCB, NULL, assets[i].shrapnel, NULL, 0, NULL, NULL);
             }
         }

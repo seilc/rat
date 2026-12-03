@@ -89,7 +89,7 @@ void zNPCSwarmMember::Reset()
     lastPos.Scale(distFromCenter);
     lastPos.Add(npcassSwarm->ent_asset.pos);
 
-    lastOrientation.x = xrand_RandomFloatRange(0.0f, 2.0f * PI);
+    lastOrientation.x = xrand_RandomFloatRange(0.0f, 2.0f * M_PI);
     lastOrientation.y = 0.0f;
     lastOrientation.z = 0.0f;
 }

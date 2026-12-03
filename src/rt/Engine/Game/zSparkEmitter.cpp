@@ -123,9 +123,9 @@ void zSparkEmitter::Load(zSparkEmitterAsset* asset)
     if (linkCount)
         link = (xLinkAsset*)(asset + 1);
 
-    asset->yaw *= PI / 180.0f;
-    asset->pitch *= PI / 180.0f;
-    asset->dir_vary *= PI / 180.0f;
+    asset->yaw *= M_PI / 180.0f;
+    asset->pitch *= M_PI / 180.0f;
+    asset->dir_vary *= M_PI / 180.0f;
 
     F32 cpitch = icos(asset->pitch);
     emit_dir.assign(cpitch * isin(asset->yaw), isin(asset->pitch), cpitch * icos(asset->yaw));
@@ -287,7 +287,7 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
         *locPtr = pos;
         locPtr++;
 
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = cosangle + (1.0f - cosangle) * xurand();
         F32 r = xsqrt(1.0f - uz * uz);
         dirPtr->assign(r * icos(ang), r * isin(ang), -uz);

@@ -147,12 +147,12 @@ protected:
 
     F32 theta_to_yaw_goal(F32 basisTheta)
     {
-        return xClampAngle0_2PI(PI + basisTheta + mYawOffset.Goal());
+        return xClampAngle0_2PI(M_PI + basisTheta + mYawOffset.Goal());
     }
 
     F32 yaw_to_theta_goal(F32 yaw)
     {
-        return xClampAngle0_2PI(yaw - mYawOffset.Goal() - PI);
+        return xClampAngle0_2PI(yaw - mYawOffset.Goal() - M_PI);
     }
 
     struct

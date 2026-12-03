@@ -190,7 +190,7 @@ void zPlayerActionWallRun::NotifyCollision(const xVec3& currentDir, const Sphere
         mountState = 2;
     } else {
         mountState = 1;
-        targetAngle -= PI;
+        targetAngle -= M_PI;
     }
 }
 

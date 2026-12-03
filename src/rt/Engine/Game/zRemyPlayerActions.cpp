@@ -358,10 +358,10 @@ void zRemyPlayerCarry::Move(xScene* s, F32 dt, xEntFrame* frame)
         } else {
             frame->mode &= ~k_XENT_SET_DPOS;
             F32 diffAngle = GetCommonPlayer()->carry.targetRot - frame->rot.angle;
-            if (diffAngle > PI)
-                diffAngle -= 2.0f * PI;
-            else if (diffAngle < -PI)
-                diffAngle = 2.0f * PI + diffAngle;
+            if (diffAngle > M_PI)
+                diffAngle -= 2.0f * M_PI;
+            else if (diffAngle < -M_PI)
+                diffAngle = 2.0f * M_PI + diffAngle;
 
             frame->drot.angle = 4.0f * diffAngle * dt;
             frame->mode |= k_XENT_SET_DROT;
@@ -500,13 +500,13 @@ void zRemyPlayerCarry::Begin()
 
             xVec3Copy(&GetCommonPlayer()->carry.spin.pos, (xVec3*)&grabFound->model->Mat->pos);
 
-            GetCommonPlayer()->carry.startRot = PI + xatan2(npc->model->Mat->at.x, npc->model->Mat->at.z);
+            GetCommonPlayer()->carry.startRot = M_PI + xatan2(npc->model->Mat->at.x, npc->model->Mat->at.z);
             GetCommonPlayer()->carry.startRot = xDangleClamp(GetCommonPlayer()->carry.startRot);
-            if (GetCommonPlayer()->carry.startRot > GetCommonPlayer()->carry.targetRot + PI) {
-                GetCommonPlayer()->carry.startRot -= 2.0f * PI;
+            if (GetCommonPlayer()->carry.startRot > GetCommonPlayer()->carry.targetRot + M_PI) {
+                GetCommonPlayer()->carry.startRot -= 2.0f * M_PI;
             }
-            else if (GetCommonPlayer()->carry.startRot < GetCommonPlayer()->carry.targetRot - PI) {
-                GetCommonPlayer()->carry.startRot += 2.0f * PI;
+            else if (GetCommonPlayer()->carry.startRot < GetCommonPlayer()->carry.targetRot - M_PI) {
+                GetCommonPlayer()->carry.startRot += 2.0f * M_PI;
             }
 
             GetCommonPlayer()->carry.orientToPlayer = npc->player_orient_carry();
@@ -1134,7 +1134,7 @@ void zRemyPlayerUseGlide::End()
 }
 
 xTWEAKABLE F32 PLAYER_MAX_STICK_SPEED = 6.0f;
-xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * PI;
+xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * M_PI;
 xTWEAKABLE F32 PLAYER_COLLISION_DECEL = 50.0f;
 xTWEAKABLE F32 PLAYER_MAX_VEL = 11.0f;
 xTWEAKABLE F32 PLAYER_FRICTION = 0.015f;

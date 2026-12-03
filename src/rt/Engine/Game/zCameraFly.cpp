@@ -86,7 +86,7 @@ F32 zCamFlyThrough::MatrixSpeed(zFlyKey* keys)
     dot = MAX(xabs(xVec3Dot((xVec3*)&keys[0].matrix[3], (xVec3*)&keys[1].matrix[3])), dot);
     dot = MAX(xabs(xVec3Dot((xVec3*)&keys[0].matrix[6], (xVec3*)&keys[1].matrix[6])), dot);
 
-    return FLY_FRAMERATE * (2.0f * (180.0f / PI) * xacos(MIN(1.0f, dot)));
+    return FLY_FRAMERATE * (2.0f * (180.0f / M_PI) * xacos(MIN(1.0f, dot)));
 }
 
 void zCamFlyThrough::update(xScene&, F32 dt)

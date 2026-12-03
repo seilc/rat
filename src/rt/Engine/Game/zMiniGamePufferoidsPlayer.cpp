@@ -18,7 +18,7 @@
 
 namespace
 {
-    xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * PI;
+    xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * M_PI;
     xTWEAKABLE F32 PLAYER_MOVE_SPEED = 10.0f;
     const U32 SHOT_MODEL_ID = xStrHash("puff_cream_projectile");
     const U32 SHOT_LONG_MODEL_ID = xStrHash("puff_cream_projectile_six");
@@ -138,7 +138,7 @@ void zMiniGamePufferoidsShot::Render()
     }
 
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
-    xMat3x3LMulRotY((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, PI / 2);
+    xMat3x3LMulRotY((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, M_PI / 2);
 
     if (power > 1) {
         xDrawSetColor(g_RED);
@@ -349,7 +349,7 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
             for (S32 j = 0; j < numShots; j++) {
                 zMiniGamePufferoidsShot* freeShot = GetFreeShot();
                 if (freeShot) {
-                    freeShot->Fire(longRange, power, (PI / 4) * ((j + 1) / 2) * (j % 2 == 0 ? 1.0f : -1.0f));
+                    freeShot->Fire(longRange, power, (M_PI / 4) * ((j + 1) / 2) * (j % 2 == 0 ? 1.0f : -1.0f));
                 }
             }
         }
@@ -361,7 +361,7 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
         break;
     case 1:
         if (trip) {
-            xMat3x3LMulRotX(&frame->mat, &frame->mat, PI / 2);
+            xMat3x3LMulRotX(&frame->mat, &frame->mat, M_PI / 2);
             trip = false;
         }
 

@@ -247,8 +247,8 @@ void on_change_direction(const tweak_info& info)
     xVec3 dir = { DEG2RAD(rdir.x), DEG2RAD(rdir.y), DEG2RAD(rdir.z) };
     xVec3 olddir = dir;
     dir.x = xrmod(dir.x); dir.z = xrmod(dir.z);
-    if (dir.x != olddir.x) rdir.x = (180.0f / PI) * dir.x;
-    if (dir.z != olddir.z) rdir.z = (180.0f / PI) * dir.z;
+    if (dir.x != olddir.x) rdir.x = (180.0f / M_PI) * dir.x;
+    if (dir.z != olddir.z) rdir.z = (180.0f / M_PI) * dir.z;
 
     xMat3x3 mat;
     xMat3x3Euler(&mat, &dir);
@@ -265,7 +265,7 @@ void add_tweaks(const char* prefix, xCamAsset& a)
     xMat3x3 mat; mat.right = a.right; mat.up = a.up; mat.at = a.at;
     xVec3& dir = (xVec3&)a.cam_follow;
     xMat3x3GetEuler(&mat, &dir);
-    dir.x = (180.0f / PI) * dir.x; dir.y = (180.0f / PI) * dir.y; dir.z = (180.0f / PI) * dir.z;
+    dir.x = (180.0f / M_PI) * dir.x; dir.y = (180.0f / M_PI) * dir.y; dir.z = (180.0f / M_PI) * dir.z;
 
     static const tweak_callback cb_active = { on_change_active };
     static const tweak_callback cb_refresh = { refresh_active_camera };

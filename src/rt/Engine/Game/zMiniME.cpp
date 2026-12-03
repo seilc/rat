@@ -1611,7 +1611,7 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
     F32 inc_dur;
     S32 maxDec = 0, dec = 0;
     F32 dec_dur, incTime, decTime, dinc, ddec;
-    static F32 maxRot = PI / 2;
+    static F32 maxRot = M_PI / 2;
     incTime = 0.0f;
     decTime = 0.0f;
     dinc = 0.0f;
@@ -1627,9 +1627,9 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
 
         delta = ang - last;
         if (delta > maxRot)
-            delta -= 2 * PI;
+            delta -= 2 * M_PI;
         else if (delta < -maxRot)
-            delta += 2 * PI;
+            delta += 2 * M_PI;
 
         if (delta > 0.0f) {
             dinc += delta; inc++;
@@ -1687,7 +1687,7 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
         }
     }
 
-    F32 smoothed_freq = xabs(VBLANKS_PER_SEC * smoothed_delta / (2 * PI));
+    F32 smoothed_freq = xabs(VBLANKS_PER_SEC * smoothed_delta / (2 * M_PI));
 
     isStirring = smoothed_freq > 0.1f;
     stirringFrequency = smoothed_freq;
@@ -2265,7 +2265,7 @@ void zAnalogInputDirection::Update(F32)
 
     F32 direction = 0.0f;
     if (!centered)
-        direction = (1.0f / PI) * (0.5f * ang) + 0.25f;
+        direction = (1.0f / M_PI) * (0.5f * ang) + 0.25f;
     if (direction >= 1.0f)
         direction -= 1.0f;
     direction = range_limit(direction, 0.0f, 0.999f);

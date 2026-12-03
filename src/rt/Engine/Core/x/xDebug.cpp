@@ -1513,7 +1513,7 @@ void xDebugGraphService()
 
             zPad::GetDebugPad()->GetAnalog1()->Get(x, y, angle, mag);
             if (mag >= 0.7f) {
-                angle *= 1.0f / (2.0f * PI);
+                angle *= 1.0f / (2.0f * M_PI);
                 gDG.field[gDG.pick] = angle * mag;
                 if (gDG.field[gDG.pick] == mag) {
                     gDG.field[gDG.pick] = -1;

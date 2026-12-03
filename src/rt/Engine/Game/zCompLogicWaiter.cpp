@@ -542,7 +542,7 @@ void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame
 
             F32 vehicleWallAngle = xacos(xVec3Dot(&frame->mat.at, &collisions[i].norm));
             F32 VEHICLE_FRONT_ANGLE_RANGE = DEG2RAD(35.0f);
-            if (vehicleWallAngle > PI - VEHICLE_FRONT_ANGLE_RANGE) {
+            if (vehicleWallAngle > M_PI - VEHICLE_FRONT_ANGLE_RANGE) {
                 F32 forwardSpeed = xVec3Dot(&frame->mat.at, &initialVel);
                 xVec3 forwardVel = frame->mat.at;
                 forwardVel.Scale(forwardSpeed);

@@ -1074,7 +1074,7 @@ namespace
 
             streak_particle* p = (streak_particle*)mem, *endp = p + have;
             for (; p != endp; p++) {
-                F32 ang = 2.0f * PI * xurand(), ca = icos(ang), sa = isin(ang);
+                F32 ang = 2.0f * M_PI * xurand(), ca = icos(ang), sa = isin(ang);
                 p->loc.assign(splash.radius * ca + cx, cy, splash.radius * sa + cz);
 
                 F32 vel = splash.streak.vel_delta * xurand() + splash.streak.vel_min;
@@ -1117,7 +1117,7 @@ namespace
 
             ring_particle* p = (ring_particle*)mem, *endp = p + have;
             for (; p != endp; p++) {
-                F32 ang = 2.0f * PI * xurand(), ca = icos(ang), sa = isin(ang);
+                F32 ang = 2.0f * M_PI * xurand(), ca = icos(ang), sa = isin(ang);
                 F32 r = dr * xurand() + r0;
 
                 p->loc.x = r * ca + cx;
@@ -1131,7 +1131,7 @@ namespace
                 p->color = splash.ring.color;
                 p->alpha = 1.0039216f * splash.ring.color.a - 0.01f;
 
-                F32 rot = 2.0f * PI * xurand();
+                F32 rot = 2.0f * M_PI * xurand();
                 p->rx = icos(rot);
                 p->rz = isin(rot);
 
@@ -1174,7 +1174,7 @@ namespace
 
             mist_particle* p = (mist_particle*)mem, *endp = p + have;
             while (p != endp) {
-                F32 ang = 2.0f * PI * xurand(), ca = icos(ang), sa = isin(ang);
+                F32 ang = 2.0f * M_PI * xurand(), ca = icos(ang), sa = isin(ang);
                 F32 t = xurand(), r = dr * t + r0;
 
                 p->loc.x = r * ca + cx;
@@ -1283,7 +1283,7 @@ namespace
 
                 plume_particle* p = (plume_particle*)mem, *endp = p + have;
                 for (; p != endp; p++) {
-                    F32 ang = 2.0f * PI * xurand();
+                    F32 ang = 2.0f * M_PI * xurand();
                     F32 ca = icos(ang), sa = isin(ang);
                     F32 rr = e->radius * xsqrt(xurand());
 
@@ -1497,7 +1497,7 @@ namespace
 
     void test_emit()
     {
-        F32 ang = xurand() * (2 * PI);
+        F32 ang = xurand() * (2 * M_PI);
         F32 rr = tweak::test::emit_random_radius * xsqrt(xurand());
         xVec3 loc;
         loc.x = tweak::test::emit_loc_x + rr * isin(ang);

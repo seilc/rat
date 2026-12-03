@@ -66,7 +66,7 @@ struct xEnt::anim_coll_data
 #define ANIM_COLL_SETUP() ANIM_COLL_SETUP_L(__LINE__)
 
 char* g_xEnt_FMT = "";
-static F32 nsn_angle = PI / 6.0f;
+static F32 nsn_angle = M_PI / 6.0f;
 static xBox all_ents_box;
 static S32 all_ents_box_init;
 
@@ -606,17 +606,17 @@ namespace
 
         xVec3 destObjEuler;
         destObjEuler.x = initialObjEuler.x;
-        if (initialObjEuler.y > PI)
-            destObjEuler.y = 2.0f * PI;
-        else if (initialObjEuler.y < -PI)
-            destObjEuler.y = -2.0f * PI;
+        if (initialObjEuler.y > M_PI)
+            destObjEuler.y = 2.0f * M_PI;
+        else if (initialObjEuler.y < -M_PI)
+            destObjEuler.y = -2.0f * M_PI;
         else
             destObjEuler.y = 0.0f;
 
-        if (initialObjEuler.z > PI)
-            destObjEuler.z = 2.0f * PI;
-        else if (initialObjEuler.z < -PI)
-            destObjEuler.z = -2.0f * PI;
+        if (initialObjEuler.z > M_PI)
+            destObjEuler.z = 2.0f * M_PI;
+        else if (initialObjEuler.z < -M_PI)
+            destObjEuler.z = -2.0f * M_PI;
         else
             destObjEuler.z = 0.0f;
 
@@ -1713,7 +1713,7 @@ void xEntCollCheckEnv(xEnt* p, xScene* sc)
     xCollis* coll = &p->collis->colls[p->collis->idx];
     coll->flags = k_HIT_CALC_ALL;
 
-    U8 ncolls = xSphereHitsEnv3(&p->bound.sph, sc->env, coll, k_XENT_MAX_COLL - p->collis->idx, PI / 4.0f);
+    U8 ncolls = xSphereHitsEnv3(&p->bound.sph, sc->env, coll, k_XENT_MAX_COLL - p->collis->idx, M_PI / 4.0f);
 
     p->collis->idx = p->collis->idx + ncolls;
     p->collis->env_eidx = p->collis->idx;
@@ -1984,7 +1984,7 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
         }
 
         if (mf->dist < ml->dist)
-            if (mf->hdng.y < -icos(PI / 3.0f) && (mf->norm.y > icos(nsn_angle) || p->frame->oldmat.pos.y > p->frame->mat.pos.y + dt * (sc->gravity * dt))) {
+            if (mf->hdng.y < -icos(M_PI / 3.0f) && (mf->norm.y > icos(nsn_angle) || p->frame->oldmat.pos.y > p->frame->mat.pos.y + dt * (sc->gravity * dt))) {
                 ml = mf;
                 stepping = FALSE;
             } else if (mlen > 0.001f && mf->hdng.y < 0.65f / sbr - 1.0f && mf->norm.y > icos(nsn_angle)) {
@@ -2039,7 +2039,7 @@ void xEntCollideCeiling(xEnt* p, xScene* sc, F32 dt)
             }
         }
 
-        if (mf->hdng.y > icos(PI / 4.0f) && mf->dist < ml->dist) {
+        if (mf->hdng.y > icos(M_PI / 4.0f) && mf->dist < ml->dist) {
             ml = mf;
         }
     }
@@ -2366,7 +2366,7 @@ static void xEntDebugWrite(const xEnt* xent)
             xMat3x3Normalize(&mat_norm, mat);
             xVec3 ang;
             xMat3x3GetEuler(&mat_norm, &ang);
-            xprintf("ang:   <%6.1f   %6.1f   %6.1f  >   Y P R\n", (180.0f / PI) * xDangleClamp(ang.x), (180.0f / PI) * xDangleClamp(ang.y), (180.0f / PI) * xDangleClamp(ang.z));
+            xprintf("ang:   <%6.1f   %6.1f   %6.1f  >   Y P R\n", (180.0f / M_PI) * xDangleClamp(ang.x), (180.0f / M_PI) * xDangleClamp(ang.y), (180.0f / M_PI) * xDangleClamp(ang.z));
         }
     }
 

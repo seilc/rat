@@ -110,7 +110,7 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     xMat3x3LookVec3(mat, vec);
 
     xMat3x3 rotZ;
-    xMat3x3RotZ(&rotZ, 2.0f * PI * xrand_RandomFloat());
+    xMat3x3RotZ(&rotZ, 2.0f * M_PI * xrand_RandomFloat());
 
     xMat4x3 rotMat;
     xMat4x3RMul3x3(&rotMat, &rotZ, &mat);

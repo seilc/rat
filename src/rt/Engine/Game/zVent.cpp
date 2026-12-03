@@ -380,7 +380,7 @@ void zVent::onMove(const tweak_info& info)
 void zVent::tweakRToD(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (180.0f / PI) * f;
+    f = (180.0f / M_PI) * f;
 }
 
 void zVent::tweakDToR(const tweak_info&, void* value)

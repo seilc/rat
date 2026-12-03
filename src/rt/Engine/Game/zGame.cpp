@@ -2394,7 +2394,7 @@ static void DoTheAudioAnnihilator(F32 dt)
             cycle += 1.0f / 60.0f;
             cycle = xfmod(cycle, 1.0f);
 
-            F32 ang = 2.0f * PI * cycle - PI;
+            F32 ang = 2.0f * M_PI * cycle - M_PI;
             F32 cv = icos(ang);
             F32 sv = isin(ang);
 

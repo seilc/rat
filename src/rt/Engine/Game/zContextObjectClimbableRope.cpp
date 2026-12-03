@@ -34,16 +34,16 @@ namespace
     xTWEAKABLE xVec3 GRAB_POINT_UP = { 0.0f, 2.077f, 0.146f };
     xTWEAKABLE xVec3 GRAB_POINT_DOWN = { 0.0f, 0.0f, 0.146f };
     xTWEAKABLE F32 SWING_PERIOD = 1.5f;
-    xTWEAKABLE F32 SWING_ANGULAR_FREQ = 2.0f * PI / SWING_PERIOD;
-    xTWEAKABLE F32 SWING_ANGLE_MAX = PI / 2;
-    xTWEAKABLE F32 SWING_INPUT_ACCEL = 3.0f * PI;
+    xTWEAKABLE F32 SWING_ANGULAR_FREQ = 2.0f * M_PI / SWING_PERIOD;
+    xTWEAKABLE F32 SWING_ANGLE_MAX = M_PI / 2;
+    xTWEAKABLE F32 SWING_INPUT_ACCEL = 3.0f * M_PI;
     xTWEAKABLE F32 SWING_DAMPEN_K = 1.0f;
     xTWEAKABLE F32 SWING_DAMPEN_K_FREE = 2.5f;
 
 #if DEBUG || RELEASE
     void RecalcAngFreq(const tweak_info&)
     {
-        SWING_ANGULAR_FREQ = 2.0f * PI / SWING_PERIOD;
+        SWING_ANGULAR_FREQ = 2.0f * M_PI / SWING_PERIOD;
     }
 #endif
 } // namespace
@@ -259,7 +259,7 @@ void zContextObjectClimbableRope::Render() const
 
     for (S32 i = 0; i <= ROPE_SEGMENTS; i++) {
         F32 fraction = (F32)i / ROPE_SEGMENTS;
-        F32 angle = asset->yaw + 2.0f * PI * fraction;
+        F32 angle = asset->yaw + 2.0f * M_PI * fraction;
         F32 sinRadius = ROPE_RADIUS * isin(angle);
         F32 cosRadius = ROPE_RADIUS * icos(angle);
 
@@ -289,7 +289,7 @@ void zContextObjectClimbableRope::Render() const
 
     for (S32 i = 0; i <= ROPE_SEGMENTS; i++) {
         F32 fraction = (F32)i / ROPE_SEGMENTS;
-        F32 angle = asset->yaw + 2.0f * PI * fraction;
+        F32 angle = asset->yaw + 2.0f * M_PI * fraction;
         F32 sinRadius = ROPE_RADIUS * isin(angle);
         F32 cosRadius = ROPE_RADIUS * icos(angle);
 

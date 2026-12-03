@@ -207,7 +207,7 @@ void zCam2Player::clamp_secondary(F32)
             F32 yawFromOrigin = xatan2(center->x - mBasis.origin.Goal().x, center->z - mBasis.origin.Goal().z);
             F32 deltaMax = 0.5f * fov - arc;
             F32 startYaw = theta_to_yaw_goal(mBasis.theta.Goal());
-            F32 deltaYaw = xClampAngle0_2PI(PI + (startYaw - yawFromOrigin)) - PI;
+            F32 deltaYaw = xClampAngle0_2PI(M_PI + (startYaw - yawFromOrigin)) - M_PI;
             F32 endYaw = startYaw;
 
             if (deltaYaw > deltaMax) {

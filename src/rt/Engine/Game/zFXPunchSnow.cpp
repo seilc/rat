@@ -62,7 +62,7 @@ void zFX::punch_snow::emit(const xVec3& position, const xVec3&, F32& emit_remain
             p->life = xurand() * (cfg->max_life - cfg->min_life) + cfg->min_life - time_passed;
             p->size = xurand() * (cfg->max_size - cfg->min_size) + cfg->min_size;
             p->vel = velocity;
-            p->rot = PI * (xurand() - 0.5f);
+            p->rot = M_PI * (xurand() - 0.5f);
             p->rot_delta = xurand() * (cfg->max_rot - cfg->min_rot) + cfg->min_rot;
             p->texture_index = 4.0f * xurand();
             p->vel.length();

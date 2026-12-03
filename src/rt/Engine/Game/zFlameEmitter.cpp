@@ -140,7 +140,7 @@ void zFlameEmitter::kill(F32)
 
 void zFlameEmitter::update(F32 dt)
 {
-    oscil += xrmod(dt * (2.0f * PI * tweak::oscil_rate));
+    oscil += xrmod(dt * (2.0f * M_PI * tweak::oscil_rate));
 
     if (props.driver)
         xMat4x3ToWorld(&mat.pos, &props.driver->frame->mat, &driverOffset);
@@ -515,7 +515,7 @@ void zFlameEmitter::on_move(const tweak_info& info)
     asset_type& a = (asset_type&)f->asset;
 
     a.dir.x = xrmod(a.dir.x);
-    a.dir.y = xrmod(a.dir.y + PI) - PI;
+    a.dir.y = xrmod(a.dir.y + M_PI) - M_PI;
     a.dir.z = xrmod(a.dir.z);
     f->refresh_mat();
     f->destroy_flames();
@@ -525,7 +525,7 @@ void zFlameEmitter::on_move(const tweak_info& info)
 void zFlameEmitter::tweak_rtod(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (180.0f / PI) * f;
+    f = (180.0f / M_PI) * f;
 }
 
 void zFlameEmitter::tweak_dtor(const tweak_info&, void* value)

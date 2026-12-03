@@ -175,7 +175,7 @@ void xCamTransition::Start()
 
         if (mType == 0 && params.blend_time == 0.0f) {
             xMat4x3 frame = *xEntGetFrame(CURPLAYERS[0]);
-            followCam->set_start_theta(xClampAngle0_2PI(PI + xatan2(frame.at.x, frame.at.z)));
+            followCam->set_start_theta(xClampAngle0_2PI(M_PI + xatan2(frame.at.x, frame.at.z)));
         }
 
         globals.cam->transition_to(*followCam, &params, false, false);

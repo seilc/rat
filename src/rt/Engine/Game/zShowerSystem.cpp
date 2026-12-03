@@ -253,7 +253,7 @@ void zShowerSystem::Update(F32 dt)
 
     if (spawnTimer <= 0.0f) {
         F32 radius = xrand_RandomFloatRange(config->minRadius, config->maxRadius);
-        F32 angle = xrand_RandomFloatRange(0.0f, 2 * PI);
+        F32 angle = xrand_RandomFloatRange(0.0f, 2 * M_PI);
         xVec3 position = { radius * icos(angle) + center.x, Y_HEIGHT_SHIFT + center.y, radius * isin(angle) + center.z };
 
         if (particleList.size() < particleList.max_size()) {

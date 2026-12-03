@@ -313,12 +313,12 @@ namespace
                     F32 roll = DEG2RAD(tweak::debug::test_sphere::dir_roll);
                     if (yaw != xrmod(yaw)) {
                         yaw = xrmod(yaw);
-                        tweak::debug::test_sphere::dir_yaw = (180.0f / PI) * yaw;
+                        tweak::debug::test_sphere::dir_yaw = (180.0f / M_PI) * yaw;
                     }
 
                     if (roll != xrmod(roll)) {
                         roll = xrmod(roll);
-                        tweak::debug::test_sphere::dir_roll = (180.0f / PI) * roll;
+                        tweak::debug::test_sphere::dir_roll = (180.0f / M_PI) * roll;
                     }
 
                     xMat4x3 mat;
@@ -384,14 +384,14 @@ void zShrapnelEmitterSphere::set_default_config(config_type& cfg)
     cfg.spawn_max = 1;
     cfg.radius_min = 0.0f;
     cfg.radius_max = 1.0f;
-    cfg.pitch_min = -0.5f * PI;
-    cfg.pitch_max = 0.5f * PI;
+    cfg.pitch_min = -0.5f * M_PI;
+    cfg.pitch_max = 0.5f * M_PI;
     cfg.vel_min = 1.0f;
     cfg.vel_max = 2.0f;
     cfg.scale_min = 1.0f;
     cfg.scale_max = 2.0f;
     cfg.rot_vel_min = 0.0f;
-    cfg.rot_vel_max = 2.0f * PI;
+    cfg.rot_vel_max = 2.0f * M_PI;
     cfg.intensity_min = 1.0f;
     cfg.intensity_max = 1.0f;
     cfg.color.r = 1.0f;

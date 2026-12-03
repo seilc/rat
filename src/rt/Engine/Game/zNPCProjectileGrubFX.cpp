@@ -141,7 +141,7 @@ S32 zNPCProjectileGrubTrail::Update(U8* mem, S32 count, ptank_pool& pool_, F32 d
         p->pos.y = MAX(p->size / 2.0f + p->cfg->floor, p->pos.y);
         p->size += p->cfg->SMOKE_SIZE_DELTA * dt;
         p->rot += p->rot_delta * dt;
-        p->rot = xrmod(p->rot + PI) - PI;
+        p->rot = xrmod(p->rot + M_PI) - M_PI;
 
         xIF_SPHERE_VISIBLE(p->pos.m_RwV3d, p->size) {
             pool.next();
@@ -204,7 +204,7 @@ void zNPCProjectileGrubTrail::Emit(F32& emit_remaining, const xVec3 position, co
             p->vel.x += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
             p->vel.y += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
             p->vel.z += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
-            p->rot = 2.0f * PI * xurand() - PI;
+            p->rot = 2.0f * M_PI * xurand() - M_PI;
             p->rot_delta = xurand() * (cfg->SMOKE_ROTATION_DELTA_MAX - cfg->SMOKE_ROTATION_DELTA_MIN) +
                            cfg->SMOKE_ROTATION_DELTA_MIN;
             p->cfg = cfg;
@@ -282,7 +282,7 @@ S32 zNPCProjectileTGrubTrail::Update(U8* mem, S32 count, ptank_pool& pool_, F32 
         p->pos.y = MAX(p->size / 2.0f + p->cfg->floor, p->pos.y);
         p->size += p->cfg->SMOKE_SIZE_DELTA * dt;
         p->rot += p->rot_delta * dt;
-        p->rot = xrmod(p->rot + PI) - PI;
+        p->rot = xrmod(p->rot + M_PI) - M_PI;
 
         xIF_SPHERE_VISIBLE(p->pos.m_RwV3d, p->size) {
             pool.next();
@@ -345,7 +345,7 @@ void zNPCProjectileTGrubTrail::Emit(F32& emit_remaining, const xVec3 position, c
             p->vel.x += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
             p->vel.y += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
             p->vel.z += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
-            p->rot = 2.0f * PI * xurand() - PI;
+            p->rot = 2.0f * M_PI * xurand() - M_PI;
             p->rot_delta = xurand() * (cfg->SMOKE_ROTATION_DELTA_MAX - cfg->SMOKE_ROTATION_DELTA_MIN) +
                            cfg->SMOKE_ROTATION_DELTA_MIN;
             p->cfg = cfg;
@@ -430,7 +430,7 @@ S32 zNPCProjectileGrubSparks::Update(U8* mem, S32 count, ptank_pool& pool_, F32 
 
         p->pos.AddScale(p->vel, dt);
         p->rot += p->rot_delta * dt;
-        p->rot = xrmod(p->rot + PI) - PI;
+        p->rot = xrmod(p->rot + M_PI) - M_PI;
 
         xIF_SPHERE_VISIBLE(p->pos.m_RwV3d, p->size) {
             pool.next();
@@ -526,7 +526,7 @@ void zNPCProjectileGrubSparks::Emit(F32& emit_remaining, const xVec3 position, c
             p->vel.x += cfg->velRandom * (xurand() - 0.5f);
             p->vel.y += cfg->velRandom * (xurand() - 0.5f);
             p->vel.z += cfg->velRandom * (xurand() - 0.5f);
-            p->rot = 2.0f * PI * xurand() - PI;
+            p->rot = 2.0f * M_PI * xurand() - M_PI;
             p->rot_delta = xurand() * (cfg->rotateDeltaMax - cfg->rotateDeltaMin) + cfg->rotateDeltaMin;
             p->cfg = cfg;
             p->pos.AddScale(position, velocity, time_passed);
@@ -641,7 +641,7 @@ S32 zNPCProjectileEGrubSparks::Update(U8* mem, S32 count, ptank_pool& pool_, F32
 
         p->pos.AddScale(p->vel, dt);
         p->rot += p->rot_delta * dt;
-        p->rot = xrmod(p->rot + PI) - PI;
+        p->rot = xrmod(p->rot + M_PI) - M_PI;
 
         xIF_SPHERE_VISIBLE(p->pos.m_RwV3d, p->size) {
             pool.next();
@@ -856,7 +856,7 @@ void zNPCProjectileGrubArc::Emit(F32& emit_remaining, const ArcConfig* cfg, xMod
             p->swapTime = cfg->swapTime;
             p->cell = xrand_RandomRange(0, 3);
             p->size = xurand() * (cfg->sizeMax - cfg->sizeMin) + cfg->sizeMin;
-            p->rot = 2.0f * PI * xurand() - PI;
+            p->rot = 2.0f * M_PI * xurand() - M_PI;
             p->cfg = cfg;
             p->refModel = model;
             p->ownerGrub = ownerGrub;

@@ -349,10 +349,10 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
             stickCameraAngle = xClampAngle0_2PI(stickCameraAngle);
 
             F32 angle_difference = stickCameraAngle - hvPlayer->modelYaw;
-            if (angle_difference > PI)
-                angle_difference -= 2.0f * PI;
-            else if (angle_difference < -PI)
-                angle_difference += 2.0f * PI;
+            if (angle_difference > M_PI)
+                angle_difference -= 2.0f * M_PI;
+            else if (angle_difference < -M_PI)
+                angle_difference += 2.0f * M_PI;
 
             steerAngle = CLAMP(angle_difference, -TURN_SPEED * dt, TURN_SPEED * dt);
 
@@ -381,10 +381,10 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
             controllerInput = false;
     }
 
-    if (hvPlayer->modelYaw > PI)
-        hvPlayer->modelYaw -= 2.0f * PI;
-    else if (hvPlayer->modelYaw < -PI)
-        hvPlayer->modelYaw += 2.0f * PI;
+    if (hvPlayer->modelYaw > M_PI)
+        hvPlayer->modelYaw -= 2.0f * M_PI;
+    else if (hvPlayer->modelYaw < -M_PI)
+        hvPlayer->modelYaw += 2.0f * M_PI;
 
     isSliding = xabs(rightSpeed) > pCurrentSurface->slideThreshold;
 
@@ -791,7 +791,7 @@ void zHumanVehiclePlayerDrive::ApplyCollisionRebounds(xVec3* pVelocity, xEntFram
 
             F32 vehicleWallAngle = xacos(xVec3Dot(&frame->mat.at, &collisions[i].norm));
             F32 VEHICLE_FRONT_ANGLE_RANGE = DEG2RAD(35.0f);
-            if (vehicleWallAngle > PI - VEHICLE_FRONT_ANGLE_RANGE) {
+            if (vehicleWallAngle > M_PI - VEHICLE_FRONT_ANGLE_RANGE) {
                 F32 forwardSpeed = xVec3Dot(&frame->mat.at, &initialVel);
                 xVec3 forwardVel = frame->mat.at;
                 forwardVel.Scale(forwardSpeed);

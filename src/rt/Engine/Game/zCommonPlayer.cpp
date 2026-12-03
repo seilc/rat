@@ -91,16 +91,16 @@ xTWEAKABLE bool NO_HIT_POINT_DAMAGE = true;
 xTWEAKABLE F32 SPEED_INCREASE_MULTIPLIER = 1.5f;
 xTWEAKABLE F32 Y_SPEED_NPC_KNOCK_BACK = 5.0f;
 xTWEAKABLE F32 BOULDER_FORCE_MAX = 5.0f;
-xTWEAKABLE F32 LEAN_MIN_ANGLE = PI * 5.0f / 180.0f;
-xTWEAKABLE F32 LEAN_MAX_ANGLE = PI * 40.0f / 180.0f;
+xTWEAKABLE F32 LEAN_MIN_ANGLE = M_PI * 5.0f / 180.0f;
+xTWEAKABLE F32 LEAN_MAX_ANGLE = M_PI * 40.0f / 180.0f;
 xTWEAKABLE F32 LEAN_SMOOTH_CONSTANT = 20.0f;
 xTWEAKABLE F32 LEAN_SMOOTH_MINRATE = 1.0f;
 xTWEAKABLE F32 LEAN_MOVE_MAXDEFLECT = 0.5f;
 xTWEAKABLE F32 THROW_TURN_SPEED = 15.0f;
 xTWEAKABLE F32 sAutoMoveMaxParam = 4.0f;
 xTWEAKABLE F32 DEFAULT_BLEND_TIME = 0.05f;
-xTWEAKABLE F32 MIN_MOVEMENT_ANGLE = PI * 60.0f / 180.0f;
-xTWEAKABLE F32 MIN_ANIMATE_MOVEMENT_ANGLE = PI * 5.0f / 180.0f;
+xTWEAKABLE F32 MIN_MOVEMENT_ANGLE = M_PI * 60.0f / 180.0f;
+xTWEAKABLE F32 MIN_ANIMATE_MOVEMENT_ANGLE = M_PI * 5.0f / 180.0f;
 xTWEAKABLE F32 MAX_TURN_INPLACE_TIME = 0.3f;
 xTWEAKABLE F32 KNOCKBACK_HORIZ = 10.0f;
 xTWEAKABLE F32 KNOCKBACK_VERT = 7.0f;
@@ -142,7 +142,7 @@ xTWEAKABLE F32 JAW_TRANSLATION_FAR = 0.2f;
 xTWEAKABLE F32 JAW_TRANSLATION_NEAR = 0.05f;
 xTWEAKABLE F32 JAW_CAMERA_DIST_NEAR = 4.0f;
 xTWEAKABLE F32 JAW_CAMERA_DIST_FAR = 10.0f;
-xTWEAKABLE F32 JAW_ROTATION_MAX = PI * 90.0f / 180.0f;
+xTWEAKABLE F32 JAW_ROTATION_MAX = M_PI * 90.0f / 180.0f;
 xTWEAKABLE S16 HIT_POINT_LEVEL[5] = { 100, 150, 200, 0, 0 };
 xTWEAKABLE F32 CARRY_SPHERE_CORRECTION = 0.3f;
 xTWEAKABLE bool drawPickup = false;
@@ -257,13 +257,13 @@ S32 envCollisionCB(xEnt* ent, xSweptSphere* sphere, xEnv* env)
 void angleRadToDeg(const tweak_info&, void* value)
 {
     F32* v = (F32*)value;
-    *v *= 180.0f / PI;
+    *v *= 180.0f / M_PI;
 }
 
 void angleDegToRad(const tweak_info&, void* value)
 {
     F32* v = (F32*)value;
-    *v /= 180.0f / PI;
+    *v /= 180.0f / M_PI;
 }
 
 inline S32 GetSurfaceDamage(xSurface* surface, zHitSource& source)
@@ -2427,10 +2427,10 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
         F32 targYaw = xatan2(toTarget.x, toTarget.z);
 
         yaw = targYaw - yaw;
-        if (yaw < -PI)
-            yaw += 2.0f * PI;
-        else if (yaw > PI)
-            yaw -= 2.0f * PI;
+        if (yaw < -M_PI)
+            yaw += 2.0f * M_PI;
+        else if (yaw > M_PI)
+            yaw -= 2.0f * M_PI;
 
         if (yaw > 0.0f) {
             frame->drot.angle = THROW_TURN_SPEED * dt;
@@ -2455,10 +2455,10 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
         }
 
         yaw = targYaw - yaw;
-        if (yaw < -PI)
-            yaw += 2.0f * PI;
-        else if (yaw > PI)
-            yaw -= 2.0f * PI;
+        if (yaw < -M_PI)
+            yaw += 2.0f * M_PI;
+        else if (yaw > M_PI)
+            yaw -= 2.0f * M_PI;
         frame->drot.angle = yaw;
         frame->mode |= k_XENT_SET_DROT;
     }

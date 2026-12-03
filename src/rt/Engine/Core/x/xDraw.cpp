@@ -247,7 +247,7 @@ void xDrawCircle2D(F32 x, F32 y, F32 radius, S32 segments)
     RwReal z = RwIm2DGetNearScreenZ();
     RwReal rcz = 1.0f / RwCameraGetNearClipPlane(cam);
 
-    F32 dtheta = (2.0f * PI) / segments;
+    F32 dtheta = (2.0f * M_PI) / segments;
     F32 theta = 0.0f;
     for (RwIm2DVertex* v = verts, *end = v + segments + 1; v != end; v++, theta += dtheta) {
         RwIm2DVertexSetScreenX(v, x + radius * icos(theta));
@@ -497,21 +497,21 @@ void xDrawSphere2(F32 x, F32 y, F32 z, F32 r, U32 lod)
     for (idx = 0; idx < ninr; idx++) {
         xVec3* v = (xVec3*)&lverts[idx];
         v->x = 0.0f;
-        v->y = r * icos(2.0f * PI * idx / ninr);
-        v->z = r * isin(2.0f * PI * idx / ninr);
+        v->y = r * icos(2.0f * M_PI * idx / ninr);
+        v->z = r * isin(2.0f * M_PI * idx / ninr);
         xMat3x3RMulVec(v, &sph_rot, v);
         xVec3AddC(v, v, x, y, z);
 
         v = (xVec3*)&lverts[idx + ninr];
-        v->x = r * isin(2.0f * PI * idx / ninr);
+        v->x = r * isin(2.0f * M_PI * idx / ninr);
         v->y = 0.0f;
-        v->z = r * icos(2.0f * PI * idx / ninr);
+        v->z = r * icos(2.0f * M_PI * idx / ninr);
         xMat3x3RMulVec(v, &sph_rot, v);
         xVec3AddC(v, v, x, y, z);
 
         v = (xVec3*)&lverts[idx + ninr * 2];
-        v->x = r * icos(2.0f * PI * idx / ninr);
-        v->y = r * isin(2.0f * PI * idx / ninr);
+        v->x = r * icos(2.0f * M_PI * idx / ninr);
+        v->y = r * isin(2.0f * M_PI * idx / ninr);
         v->z = 0.0f;
         xMat3x3RMulVec(v, &sph_rot, v);
         xVec3AddC(v, v, x, y, z);
@@ -563,8 +563,8 @@ void xDrawCapsule(const xVec3* start, const xVec3* end, F32 r, U32 lod)
     F32 len = xVec3Length(&diff);
 
     for (idx = 0; idx < ninr; idx++) {
-        lverts[idx].x = r * icos(2.0f * PI * idx / ninr);
-        lverts[idx].y = r * isin(2.0f * PI * idx / ninr);
+        lverts[idx].x = r * icos(2.0f * M_PI * idx / ninr);
+        lverts[idx].y = r * isin(2.0f * M_PI * idx / ninr);
         lverts[idx].z = -len;
 
         lverts[idx + ninr].x = lverts[idx].x;
@@ -694,7 +694,7 @@ void xDrawCircle(const xMat4x3* mat, F32 radius, U32 flags)
 
     num_pts = flags & 0xFF;
     if (num_pts < 4) num_pts = 4;
-    perarc = (2.0f * PI) / (num_pts - 1);
+    perarc = (2.0f * M_PI) / (num_pts - 1);
 
     ptlist = (xVec3*)xMEMPUSHTEMP_L(num_pts * sizeof(xVec3), 'CRCL', 991);
     memset(ptlist, 0, num_pts * sizeof(xVec3));
@@ -733,7 +733,7 @@ void xDrawCyl(const xVec3* draw_at, F32 radius, F32 height, const xVec3* orient,
     if (num_vseg < 1) num_vseg = 1;
     num_totpt = num_cpts * (num_vseg + 1);
 
-    angper = (2.0f * PI) / num_cpts;
+    angper = (2.0f * M_PI) / num_cpts;
     hytper = height / num_vseg;
     hytshft = -0.5f * height;
 
@@ -794,7 +794,7 @@ void xDrawCone(const xVec3& p1, F32 r1, const xVec3& p2, F32 r2, S32 sides, S32 
     xMat3x3RMulVec(&loc[0][0], &mat, &loc[0][0]); loc[0][0] += p1;
     xMat3x3RMulVec(&loc[0][1], &mat, &loc[0][1]); loc[0][1] += p1;
 
-    F32 dang = (2.0f * PI) / sides;
+    F32 dang = (2.0f * M_PI) / sides;
     F32 dring = 1.0f / (rings - 1);
 
     F32 ang = dang;
@@ -879,8 +879,8 @@ void xDrawMarker(const xVec3* pos, F32 size, U32 flags)
 
 void xDrawArc(const xMat4x3& mat, F32 radius, F32 arc_length, S32 segments)
 {
-    arc_length = CLAMP(arc_length, 0.0f, 2.0f * PI);
-    segments = std::ceilf((1.0f / (2.0f * PI)) * (segments * arc_length));
+    arc_length = CLAMP(arc_length, 0.0f, 2.0f * M_PI);
+    segments = std::ceilf((1.0f / (2.0f * M_PI)) * (segments * arc_length));
     if (segments < 1) segments = 1;
 
     F32 dang = arc_length / segments;

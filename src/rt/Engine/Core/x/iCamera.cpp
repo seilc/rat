@@ -266,7 +266,7 @@ F32 iCameraGetFOV(RwCamera* cam)
     const RwV2d* vw = RwCameraGetViewWindow(cam);
     xASSERT(vw != 0);
     F32 angle = xatan(vw->x);
-    return 2.0f * (180.0f/PI) * angle;
+    return 2.0f * (180.0f/M_PI) * angle;
 }
 
 void iCameraAssignEnv(RwCamera* camera, iEnv* env_geom)

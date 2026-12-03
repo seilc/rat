@@ -583,17 +583,17 @@ bool zThiefPickUp::PickUpObj(zNPCBase* owner, F32 dt)
 
     destObjEuler.x = initialObjEuler.x;
 
-    if (initialObjEuler.y > PI)
-        destObjEuler.y = 2.0f * PI;
-    else if (initialObjEuler.y < -PI)
-        destObjEuler.y = -2.0f * PI;
+    if (initialObjEuler.y > M_PI)
+        destObjEuler.y = 2.0f * M_PI;
+    else if (initialObjEuler.y < -M_PI)
+        destObjEuler.y = -2.0f * M_PI;
     else
         destObjEuler.y = 0.0f;
 
-    if (initialObjEuler.z > PI)
-        destObjEuler.z = 2.0f * PI;
-    else if (initialObjEuler.z < -PI)
-        destObjEuler.z = -2.0f * PI;
+    if (initialObjEuler.z > M_PI)
+        destObjEuler.z = 2.0f * M_PI;
+    else if (initialObjEuler.z < -M_PI)
+        destObjEuler.z = -2.0f * M_PI;
     else
         destObjEuler.z = 0.0f;
 

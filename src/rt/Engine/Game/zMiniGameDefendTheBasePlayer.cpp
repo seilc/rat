@@ -18,7 +18,7 @@
 namespace
 {
     xTWEAKABLE F32 SHOT_SPEED = 12.0f;
-    xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * PI;
+    xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * M_PI;
     const U32 SHOT_MODEL_ID = xStrHash("temp_projectile_salt");
 }
 
@@ -223,6 +223,6 @@ void zMiniGameDefendTheBasePlayer::SetupTweaks()
     sprintf(buf, "%s|Defend the Base|Shot Speed", prefix);
     xTWEAK(buf, &SHOT_SPEED, 0.0f, 100.0f, NULL, NULL, 0x2);
     sprintf(buf, "%s|Defend the Base|Player Turn Speed", prefix);
-    xTWEAK(buf, &PLAYER_TURN_SPEED, 0.0f, 2.0f * PI, NULL, NULL, 0x2);
+    xTWEAK(buf, &PLAYER_TURN_SPEED, 0.0f, 2.0f * M_PI, NULL, NULL, 0x2);
 }
 #endif

@@ -145,7 +145,7 @@ void zNPCProjectileGrub::Render()
     xVec3Copy(&frame->pos, &position);
 
     xMat3x3 rotMat;
-    xMat3x3RotZ(&rotMat, 2.0f * PI * globals.update_dt);
+    xMat3x3RotZ(&rotMat, 2.0f * M_PI * globals.update_dt);
     xMat3x3Mul(frame, &rotMat, frame);
     xModelRender(bugModel);
 }

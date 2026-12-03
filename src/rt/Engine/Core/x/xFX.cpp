@@ -145,7 +145,7 @@ DECOMP_FORCEACTIVE("xFX.cpp", "m->rast_ring", "%s")
 #if DEBUG
 DECOMP_FORCEBLOCK((const RwIm3DVertex* verts, U32 u, S32 s) {
     *(F32*)0 = 0.0f;
-    *(F32*)0 = 2.0f * PI;
+    *(F32*)0 = 2.0f * M_PI;
     *(F32*)0 = 1.0f;
     *(F32*)0 = u;
     *(F32*)0 = s;
@@ -155,7 +155,7 @@ DECOMP_FORCEBLOCK((const RwIm3DVertex* verts, U32 u, S32 s) {
 DECOMP_FORCEBLOCK((const RwIm3DVertex* verts, U32 u, S32 s) {
     *(F32*)0 = 0.0f;
     *(F32*)0 = 1.0f;
-    *(F32*)0 = 2.0f * PI;
+    *(F32*)0 = 2.0f * M_PI;
     *(F32*)0 = u;
     *(F32*)0 = s;
     xIMRenderLegacy(verts, 0, NULL, rwPRIMTYPETRILIST);
@@ -1229,8 +1229,8 @@ void xFXRibbon::debug_update(F32 dt)
     if (debug->spiral.bind_to_player) move_spiral_to_player();
 
     F32 frac = debug->spiral.time / debug->spiral.duration;
-    F32 ang = 2.0f * PI * (frac * debug->spiral.freq);
-    F32 radius = debug->spiral.radius_inner + (debug->spiral.radius_outer - debug->spiral.radius_inner) * isin(PI * frac);
+    F32 ang = 2.0f * M_PI * (frac * debug->spiral.freq);
+    F32 radius = debug->spiral.radius_inner + (debug->spiral.radius_outer - debug->spiral.radius_inner) * isin(M_PI * frac);
     xVec3 norm = { isin(ang), 0.0f, icos(ang) }, loc;
     loc.AddScale(debug->spiral.center, norm, radius);
 
@@ -1243,7 +1243,7 @@ void xFXRibbon::debug_update(F32 dt)
     F32 so = isin(orient), co = icos(orient);
     xVec3 onorm = { norm.x * co, so, norm.z * co };
     insert(loc, onorm, 1.0f, 1.0f, insert_flags);
-    if (!xeq(old_orient / orient, 1.0f, EPSILON)) debug->spiral.orient = (180.0f / PI) * orient;
+    if (!xeq(old_orient / orient, 1.0f, EPSILON)) debug->spiral.orient = (180.0f / M_PI) * orient;
 }
 
 void xFXRibbon::debug_refresh_config()

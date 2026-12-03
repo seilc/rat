@@ -195,7 +195,7 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     inAirEndVelY = V0Endy;
 
     if (V0x < EPSILON) {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         rotationAxis.x = icos(ang);
         rotationAxis.y = 0.0f;
         rotationAxis.z = isin(ang);
@@ -204,7 +204,7 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     }
     rotationAxis.normalize();
 
-    rotationalVelocity = 2.0f * PI * rotations / inFlightTime;
+    rotationalVelocity = 2.0f * M_PI * rotations / inFlightTime;
     sphericalRubbleRotation = isSpherical;
 
     if (sphericalRubbleRotation) {
@@ -214,7 +214,7 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
             rotationalAcceleration = -1.0f * (rotationalVelocity / totalBounceTime);
     }
 
-    F32 totalRotations = 2.0f * PI * rotations;
+    F32 totalRotations = 2.0f * M_PI * rotations;
     if (sphericalRubbleRotation) {
         totalRotations += 0.5f * (rotationalVelocity * totalBounceTime);
     }
@@ -345,7 +345,7 @@ void zRubble::Init(U32 index, U32 randomModelID)
     penby = k_XENT_COLLTYPE_NONE;
 
     if (!zThrowableSystemModelAddedBeforeSort(randomModelID)) {
-        zThrowableSystemRegister(randomModelID, HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * PI, CollideCB, NULL,
+        zThrowableSystemRegister(randomModelID, HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI, CollideCB, NULL,
                                  DestroyCB, NULL, NULL, NULL, 0, NULL, NULL);
     }
 

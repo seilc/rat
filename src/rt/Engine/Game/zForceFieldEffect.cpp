@@ -289,8 +289,8 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
 
     F32 heightStep = midHeight / midRows;
     F32 yoffset = 0.5f * midHeight;
-    F32 drow = PI / (sphereRows * 2);
-    F32 dcol = 2 * PI / cols;
+    F32 drow = M_PI / (sphereRows * 2);
+    F32 dcol = 2 * M_PI / cols;
     xMat3x3 drow_mat, dcol_mat;
     xMat3x3RotX(&drow_mat, drow);
     xMat3x3RotY(&dcol_mat, -dcol);
@@ -371,16 +371,16 @@ void zForceFieldEffect::refresh_refract_color()
 
 void zForceFieldEffect::refresh_cell_width_scale()
 {
-    F32 dang = PI / (sphereRows * 2), ang = dang;
+    F32 dang = M_PI / (sphereRows * 2), ang = dang;
     F32* scale = mesh.cell_width_scale;
     for (S32 i = 0; i < mesh_rows - 1; i++) {
         F32 circum;
         if (i < sphereRows || i >= mesh_rows - sphereRows) {
             F32 radius = isin(ang);
-            circum = 2 * PI * radius;
+            circum = 2 * M_PI * radius;
             ang += dang;
         } else {
-            circum = 2 * PI;
+            circum = 2 * M_PI;
         }
         F32 cell_width = circum * (1.0f / mesh_columns);
         *scale++ = 1.0f / cell_width;

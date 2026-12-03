@@ -300,7 +300,7 @@ S32 xCamSupportPath::polar_subdivide(path_node* vert, S32 vert_size, const xCamC
         F32 dx = isubdiv * (end.origin.x - x);
         F32 dy = isubdiv * (end.origin.y - y);
         F32 dz = isubdiv * (end.origin.z - z);
-        F32 dtheta = isubdiv * (xrmod(PI + (end.theta - theta)) - PI);
+        F32 dtheta = isubdiv * (xrmod(M_PI + (end.theta - theta)) - M_PI);
         F32 dphi = isubdiv * (end.phi - phi);
         F32 ddist = isubdiv * (end.dist - dist);
 
@@ -797,7 +797,7 @@ bool sphere_hits_scene(const xSphere& o, xCollis& coll)
 #if DEBUG || RELEASE
 void draw_arc(const xMat4x3& circle_mat, F32 radius, F32 min_ang, F32 max_ang, S32 segments)
 {
-    F32 dang = (xrmod(PI + (max_ang - min_ang)) - PI) / segments;
+    F32 dang = (xrmod(M_PI + (max_ang - min_ang)) - M_PI) / segments;
     F32 ang = min_ang;
     for (S32 i = 0; i < segments; i++, ang += dang) {
         xVec3 loc0 = { radius * icos(ang), radius * isin(ang), 0.0f };

@@ -1714,7 +1714,7 @@ void zNPCCommon::render_npc_nuke()
     rotMat.right.cross(rotMat.up, rotMat.at);
 
     xMat3x3 orientMat;
-    xMat3x3RotZ(&orientMat, PI / 2);
+    xMat3x3RotZ(&orientMat, M_PI / 2);
 
     nukeShockScaleRatio += gSceneUpdateTime / 3.0f;
     if (nukeShockScaleRatio > 1.0f) {
@@ -1755,7 +1755,7 @@ void zNPCCommon::render_npc_stun()
     xMat3x3Identity(&rotMat1);
 
     xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 1.0f, 0.0f, stunRotation);
-    xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 0.0f, 1.0f, PI / 6);
+    xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 0.0f, 1.0f, M_PI / 6);
     xMat3x3MulRotC(&rotMat1, &rotMat1, 0.0f, 1.0f, 0.0f, stunAxisRotation);
 
     xVec3ScaleC(rotMat1.right, 0.6f);

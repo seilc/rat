@@ -65,7 +65,7 @@ zHeistLookoutPoint::zHeistLookoutPoint(zHeistLookoutPointAsset* theAsset) : zTri
     camAsset.trans_type = eTransType_Linear;
 
     if (theAsset->angleMaxX == 180.0f) {
-        angleMaxX = PI;
+        angleMaxX = M_PI;
     } else {
         angleMaxX = DEG2RAD(theAsset->angleMaxX);
     }
@@ -163,13 +163,13 @@ void zHeistLookoutPoint::RenderOverlays()
 void zHeistLookoutPoint::HandleInput(zPad* currPad, F32 dt)
 {
     xMat4x3 rotMat, valMat;
-    F32 rotAngle = (PI / 3.0f) * currPad->GetAnalog2()->GetX() * dt;
+    F32 rotAngle = (M_PI / 3.0f) * currPad->GetAnalog2()->GetX() * dt;
 
-    if (!(curXAngle + rotAngle < angleMaxX) && angleMaxX < PI) {
+    if (!(curXAngle + rotAngle < angleMaxX) && angleMaxX < M_PI) {
         rotAngle = angleMaxX - curXAngle;
     }
 
-    if (!(curXAngle + rotAngle > -angleMaxX) && angleMaxX < PI) {
+    if (!(curXAngle + rotAngle > -angleMaxX) && angleMaxX < M_PI) {
         rotAngle = -angleMaxX - curXAngle;
     }
 
@@ -219,7 +219,7 @@ void zHeistLookoutPoint::HandleInput(zPad* currPad, F32 dt)
 
     curXAngle += rotAngle;
 
-    rotAngle = (PI / 3.0f) * currPad->GetAnalog2()->GetY() * dt;
+    rotAngle = (M_PI / 3.0f) * currPad->GetAnalog2()->GetY() * dt;
 
     if (!(curYAngle + rotAngle < angleMaxY)) {
         rotAngle = angleMaxY - curYAngle;

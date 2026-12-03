@@ -100,7 +100,7 @@ S32 smoke_trail::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 
         p->size += p->cfg->SMOKE_SIZE_DELTA * dt;
         p->rot += p->rot_delta * dt;
-        p->rot = xrmod(p->rot + PI) - PI;
+        p->rot = xrmod(p->rot + M_PI) - M_PI;
 
         xIF_SPHERE_VISIBLE(p->pos.m_RwV3d, p->size) {
             pool.next();
@@ -167,7 +167,7 @@ void smoke_trail::emit(F32& emit_remaining, const xVec3 position, const xVec3& v
             p->vel.x += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
             p->vel.y += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
             p->vel.z += cfg->VELOCITY_RANDOM * (xurand() - 0.5f);
-            p->rot = 2.0f * PI * xurand() - PI;
+            p->rot = 2.0f * M_PI * xurand() - M_PI;
             p->rot_delta = xurand() * (cfg->SMOKE_ROTATION_DELTA_MAX - cfg->SMOKE_ROTATION_DELTA_MIN) + cfg->SMOKE_ROTATION_DELTA_MIN;
             p->cfg = cfg;
 

@@ -582,7 +582,7 @@ void zPickup::UpdateAll(F32 dt)
 {
     CheckIntegrity();
 
-    xMat3x3RMulRotY(&sPickupOrientation, &sPickupOrientation, PI * dt);
+    xMat3x3RMulRotY(&sPickupOrientation, &sPickupOrientation, M_PI * dt);
     sPickupOrientation.flags = 3;
 
     zPickup* it = PickupsBegin(), *end = PickupsEnd();

@@ -907,7 +907,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
         if (!((zCommonPlayer*)CURPLAYERS[0])->IsSneaking()) {
             plat->state = 2;
             if (plat->plat_asset->ba.warningTime) {
-                zPlatform_Tremble(plat, 0.06f, 8.0f * PI, 1.0f + plat->plat_asset->ba.warningTime);
+                zPlatform_Tremble(plat, 0.06f, 8.0f * M_PI, 1.0f + plat->plat_asset->ba.warningTime);
             }
         }
         break;
@@ -1434,7 +1434,7 @@ void zPlatform_Mount(zPlatform* plat)
             } else {
                 plat->state = 2;
                 if (plat->plat_asset->ba.warningTime) {
-                    zPlatform_Tremble(plat, 0.06f, 8.0f * PI, 1.0f + plat->plat_asset->ba.warningTime);
+                    zPlatform_Tremble(plat, 0.06f, 8.0f * M_PI, 1.0f + plat->plat_asset->ba.warningTime);
                 }
             }
         }
@@ -1736,8 +1736,8 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
             F32 desired_angle = xAngleClampFast(DEG2RAD(toParam[0]));
             F32 current_angle = xatan2(plat->model->Mat->up.z, plat->model->Mat->up.y);
             F32 delta_angle = xAngleClampFast(desired_angle - current_angle);
-            if (delta_angle > PI) {
-                delta_angle -= 2.0f * PI;
+            if (delta_angle > M_PI) {
+                delta_angle -= 2.0f * M_PI;
             }
             tp[0] = delta_angle;
             tp[1] = toParam[1];
@@ -1752,8 +1752,8 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
             F32 desired_angle = xAngleClampFast(DEG2RAD(toParam[0]));
             F32 current_angle = xatan2(plat->model->Mat->at.x, plat->model->Mat->at.z);
             F32 delta_angle = xAngleClampFast(desired_angle - current_angle);
-            if (delta_angle > PI) {
-                delta_angle -= 2.0f * PI;
+            if (delta_angle > M_PI) {
+                delta_angle -= 2.0f * M_PI;
             }
             tp[0] = delta_angle;
             tp[1] = toParam[1];
@@ -1768,8 +1768,8 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
             F32 desired_angle = xAngleClampFast(DEG2RAD(toParam[0]));
             F32 current_angle = xatan2(plat->model->Mat->right.y, plat->model->Mat->right.x);
             F32 delta_angle = xAngleClampFast(desired_angle - current_angle);
-            if (delta_angle > PI) {
-                delta_angle -= 2.0f * PI;
+            if (delta_angle > M_PI) {
+                delta_angle -= 2.0f * M_PI;
             }
             tp[0] = delta_angle;
             tp[1] = toParam[1];

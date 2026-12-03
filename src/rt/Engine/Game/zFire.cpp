@@ -473,8 +473,8 @@ namespace {
             p->size += p->dsize * dt;
             p->alpha += p->dalpha * dt;
             p->rot += p->drot * dt;
-            if (p->rot > PI) {
-                p->rot -= 2.0f * PI;
+            if (p->rot > M_PI) {
+                p->rot -= 2.0f * M_PI;
             }
 
             xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, p->size) {
@@ -559,7 +559,7 @@ namespace {
 
     inline void random_sphere_offset(xVec3& offset, F32 radius)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         F32 uz = (2.0f / 4294967296.0f) * xrand_RandomInt32() - 1.0f;
         F32 r = radius * xsqrt(1.0f - xsqr(uz));
         offset.assign(r * icos(ang), r * isin(ang), uz * radius);
@@ -1286,7 +1286,7 @@ namespace zFire {
             r = totalr / fit;
         }
 
-        F32 start_theta = 2.0f * PI * xurand();
+        F32 start_theta = 2.0f * M_PI * xurand();
 
         xVec3 origin = center;
         if (fit % 2 == 0) {
@@ -1305,7 +1305,7 @@ namespace zFire {
             F32 theta = start_theta;
             while (amount < total) {
                 xVec3 v = { origin.x + diam * isin(theta), origin.y, origin.z + diam * icos(theta) };
-                theta += PI / 3.0f;
+                theta += M_PI / 3.0f;
                 xVec3 endv = { origin.x + diam * isin(theta), origin.y, origin.z + diam * icos(theta) };
 
                 xVec3 dv;
@@ -1709,7 +1709,7 @@ void zFlame::emit_wisps(F32, F32 dt)
             random_sphere_offset(p->loc, radius);
             p->loc.x += cx; p->loc.y += cy; p->loc.z += cz;
 
-            F32 vang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+            F32 vang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
             F32 vy = vy_min + vy_delta * xrand_RandomInt32();
             F32 vmag = vmag_min + vmag_delta * xrand_RandomInt32();
             F32 r = vmag * xsqrt(1.0f - xsqr(vy));
@@ -1721,7 +1721,7 @@ void zFlame::emit_wisps(F32, F32 dt)
             p->dsize = ilife * (p->size * growth);
             p->alpha = 255.0f;
             p->dalpha = -255.0f * ilife;
-            p->rot = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32() - PI;
+            p->rot = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32() - M_PI;
             p->drot = drot_min + drot_delta * xrand_RandomInt32();
         }
 

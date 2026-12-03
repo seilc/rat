@@ -301,7 +301,7 @@ static void zCamStartDefaultCamera()
 {
     zCamPlayer& cam = *zCamGetDefault();
     xMat4x3 frame = *xEntGetFrame(CURPLAYERS[0]);
-    cam.set_start_theta(xClampAngle0_2PI(PI + xatan2(frame.at.x, frame.at.z)));
+    cam.set_start_theta(xClampAngle0_2PI(M_PI + xatan2(frame.at.x, frame.at.z)));
     globals.cam->transition_to(cam, NULL, true, true);
 }
 
@@ -395,7 +395,7 @@ void zCamHalfAngleIntercept(xVec3& o, const xVec3& A, const xVec3& B, const xVec
 
     F32 angleA2 = 0.5f * xacos(BA.dot(CA) / (lengthBA * lengthCA));
     F32 angleB = xacos(BA.dot(BC) / (lengthBA * lengthBC));
-    F32 angleCPrime = PI - (angleB + angleA2);
+    F32 angleCPrime = M_PI - (angleB + angleA2);
 
     F32 lengthBCPrime = lengthBA * isin(angleA2) / isin(angleCPrime);
     o.AddScale(B, BC, lengthBCPrime / lengthBC);
@@ -768,7 +768,7 @@ void zCamSetStartOrientation(F32 yaw, F32 pitch, F32 roll)
     have_default_orientation = true;
     default_orientation.assign(yaw, pitch, roll);
 
-    follow_cam->set_start_theta(PI + yaw);
+    follow_cam->set_start_theta(M_PI + yaw);
 }
 
 xCam* zCamGetPrimary()

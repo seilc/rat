@@ -210,17 +210,17 @@ namespace {
 
     void update_wind(F32 dt)
     {
-        wind_magnitude_time += dt * (2.0f * PI * tweak::wind::magnitude_freq);
+        wind_magnitude_time += dt * (2.0f * M_PI * tweak::wind::magnitude_freq);
         wind_magnitude_time = xrmod(wind_magnitude_time);
         F32 magnitude_range = 0.5f * (tweak::wind::magnitude_max - tweak::wind::magnitude_min);
         F32 magnitude = tweak::wind::magnitude_min + magnitude_range * (1.0f + isin(wind_magnitude_time));
 
-        wind_yaw_time += dt * (2.0f * PI * tweak::wind::yaw_freq);
+        wind_yaw_time += dt * (2.0f * M_PI * tweak::wind::yaw_freq);
         wind_yaw_time = xrmod(wind_yaw_time);
         F32 yaw_range = 0.5f * (tweak::wind::yaw_max - tweak::wind::yaw_min);
         F32 yaw = tweak::wind::yaw_min + yaw_range * (1.0f + isin(wind_yaw_time));
 
-        wind_pitch_time += dt * (2.0f * PI * tweak::wind::pitch_freq);
+        wind_pitch_time += dt * (2.0f * M_PI * tweak::wind::pitch_freq);
         wind_pitch_time = xrmod(wind_pitch_time);
         F32 pitch_range = 0.5f * (tweak::wind::pitch_max - tweak::wind::pitch_min);
         F32 pitch = tweak::wind::pitch_min + pitch_range * (1.0f + isin(wind_pitch_time));
@@ -245,7 +245,7 @@ namespace {
 
     inline void random_sphere_offset(xVec3& offset, F32 radius)
     {
-        F32 ang = (2.0f * PI / 4294967296.0f) * xrand_RandomInt32();
+        F32 ang = (2.0f * M_PI / 4294967296.0f) * xrand_RandomInt32();
         F32 uz = (2.0f / 4294967296.0f) * xrand_RandomInt32() - 1.0f;
         F32 r = radius * xsqrt(1.0f - uz * uz);
         offset.assign(r * icos(ang), r * isin(ang), uz * radius);
@@ -679,7 +679,7 @@ void zSmokeEmitter::on_move(const tweak_info& info)
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
     asset_type& a = *e.asset;
     a.region.dir.x = xrmod(a.region.dir.x);
-    a.region.dir.y = xrmod(a.region.dir.y + PI) - PI;
+    a.region.dir.y = xrmod(a.region.dir.y + M_PI) - M_PI;
     a.region.dir.z = xrmod(a.region.dir.z);
     e.refresh_mat();
 }
@@ -708,7 +708,7 @@ void zSmokeEmitter::on_change_vel_dir(const tweak_info& info)
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
     asset_type& a = *e.asset;
     a.vel_dir.x = xrmod(a.vel_dir.x);
-    a.vel_dir.y = xrmod(a.vel_dir.y + PI) - PI;
+    a.vel_dir.y = xrmod(a.vel_dir.y + M_PI) - M_PI;
     a.vel_dir.z = xrmod(a.vel_dir.z);
 
     xMat3x3 dir_mat;

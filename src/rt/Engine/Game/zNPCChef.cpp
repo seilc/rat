@@ -77,7 +77,7 @@ void zNPCChefRun::updateBehavior(F32 dt)
             PickDest();
             toDest.Sub(targetPos, *xEntGetPos(owner));
         }
-        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * PI);
+        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * M_PI);
     }
 }
 

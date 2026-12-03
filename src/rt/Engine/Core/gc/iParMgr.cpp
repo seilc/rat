@@ -280,7 +280,7 @@ static void iRenderPushFlat(xPar* p, xParCmdTex* tex)
     F32 yaw = 0.0f;
 
     if (p->m_rotdeg[0]) {
-        yaw = 2.0f * PI * (p->m_rotdeg[0] / 255.0f);
+        yaw = 2.0f * M_PI * (p->m_rotdeg[0] / 255.0f);
     }
 
     xMat3x3Euler(&groundmat, yaw, 0.0f, 0.0f);
@@ -621,13 +621,13 @@ void iParMgrRenderParSys_Ground(void* data, xParGroup* ps)
 
         angx = angy = angz = 0.0f;
         if (p->m_rotdeg[0]) {
-            angx = 2.0f * PI * (p->m_rotdeg[0] / 255.0f);
+            angx = 2.0f * M_PI * (p->m_rotdeg[0] / 255.0f);
         }
         if (p->m_rotdeg[1]) {
-            angy = 2.0f * PI * (p->m_rotdeg[1] / 255.0f);
+            angy = 2.0f * M_PI * (p->m_rotdeg[1] / 255.0f);
         }
         if (p->m_rotdeg[2]) {
-            angz = 2.0f * PI * (p->m_rotdeg[2] / 255.0f);
+            angz = 2.0f * M_PI * (p->m_rotdeg[2] / 255.0f);
         }
 
         xMat3x3Euler(&groundmat, angx, angy, angz);

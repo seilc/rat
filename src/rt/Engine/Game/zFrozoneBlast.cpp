@@ -71,7 +71,7 @@ xTWEAKABLE F32 glintWidth = 0.02f;
 xTWEAKABLE F32 glintWidthRand = 0.0f;
 xTWEAKABLE F32 glintGravity = 20.0f;
 xTWEAKABLE F32 glintSplashDelay = 0.1f;
-xTWEAKABLE F32 glintDirVary = PI / 2;
+xTWEAKABLE F32 glintDirVary = M_PI / 2;
 
 S32 sPowerupLevel;
 zFrozoneBlast blastEffect;
@@ -631,7 +631,7 @@ void zFrozoneBlast::emitSplashMist(const xVec3* pos, const xVec3*, F32 dt)
             part->lifetime = mistLifetime;
             part->loc = *pos;
 
-            F32 ang = 2.0f * PI * xrand_GenRandFloat();
+            F32 ang = 2.0f * M_PI * xrand_GenRandFloat();
             F32 uz = 2.0f * xrand_GenRandFloat() - 1.0f;
             F32 r = xsqrt(1.0f - xsqr(uz));
             part->dir.assign(r * icos(ang), r * isin(ang), uz);
@@ -675,7 +675,7 @@ void zFrozoneBlast::emitSplashParticles(const xVec3* pos, const xVec3* normal, F
         *locPtr = *pos;
         locPtr++;
 
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = (1.0f - cosangle) * xurand() + cosangle;
         F32 r = xsqrt(1.0f - xsqr(uz));
         dirPtr->assign(r * icos(ang), r * isin(ang), -uz);

@@ -194,7 +194,7 @@ void xCam::add_tweaks_common(const char* prefix)
         break;
     case XCAM_ORIENT_EULER:
         zAUTOTWEAK(prefix, "\001info|orient \001yaw", &spatial.orient.euler.yaw, -1000.0f, 1000.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\001info|orient \001pitch", &spatial.orient.euler.pitch, -0.49f * PI, 0.49f * PI, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001info|orient \001pitch", &spatial.orient.euler.pitch, -0.49f * M_PI, 0.49f * M_PI, NULL, NULL, 2);
         zAUTOTWEAK(prefix, "\001info|orient \001roll", &spatial.orient.euler.roll, -1000.0f, 1000.0f, NULL, NULL, 2);
     }
 
@@ -515,7 +515,7 @@ void xCamScreen::get_world_matrix(xMat4x3& mat)
 void xCamScreen::set_fov(F32 fov)
 {
     this->fov = fov;
-    iCameraSetFOV(icam, (180.0f/PI) * fov);
+    iCameraSetFOV(icam, (180.0f/M_PI) * fov);
 }
 
 F32 xCamScreen::world_to_screen(xVec3& screen_loc, const xVec3& world_loc) const

@@ -123,7 +123,7 @@ void zFX::punch_stars::emit(const xVec3& position, const xVec3&, F32& emit_remai
             p->size = xurand() * (cfg->max_size - cfg->min_size) + cfg->min_size;
             p->size += cfg->size_delta * time_passed;
             p->vel = velocity;
-            p->rot = PI * (xurand() - 0.5f);
+            p->rot = M_PI * (xurand() - 0.5f);
             p->rot_delta = xurand() * (cfg->max_rot - cfg->min_rot) + cfg->min_rot;
             p->texture_index = 4.0f * xurand();
             xVec3AddScaled(p->pos, position, velocity, time_passed);

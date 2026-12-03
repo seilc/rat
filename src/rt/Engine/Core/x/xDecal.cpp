@@ -3321,7 +3321,7 @@ void xDecalEmitter::debug_update(F32 dt)
         debug->spiral.emitted = emit;
 
         F32 frac = debug->spiral.time / debug->spiral.duration;
-        F32 ang = 2.0f * PI * (frac * debug->spiral.freq);
+        F32 ang = 2.0f * M_PI * (frac * debug->spiral.freq);
         F32 radius = frac * debug->spiral.radius;
         xVec3 tan = { isin(ang), 0.0f, icos(ang) }, loc;
         loc.AddScale(debug->spiral.center, tan, radius);

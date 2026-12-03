@@ -40,17 +40,17 @@
 #include "zSplash.h"
 #include "zSurface.h"
 
-xTWEAKABLE F32 THROW_MAX_ANGLE = PI * 30.0f / 180.0f;
+xTWEAKABLE F32 THROW_MAX_ANGLE = M_PI * 30.0f / 180.0f;
 xTWEAKABLE F32 SIN_THROW_MAX_ANGLE = 0.5f;
 xTWEAKABLE F32 COS_THROW_MAX_ANGLE = 0.8660254f;
 xTWEAKABLE F32 TAN_THROW_MAX_ANGLE = 0.57735026f;
 // UNUSED: needed to match (code from RotU GC)
 xTWEAKABLE F32 TAN_THROW_MIN_ANGLE = -0.36397022f;
-xTWEAKABLE F32 DROP_ANGLE = PI * 150.0f / 180.0f;
+xTWEAKABLE F32 DROP_ANGLE = M_PI * 150.0f / 180.0f;
 xTWEAKABLE F32 SIN_DROP_ANGLE = 0.5f;
 xTWEAKABLE F32 COS_DROP_ANGLE = -0.8660254f;
 xTWEAKABLE F32 THROW_MAX_TIME = 10.0f;
-xTWEAKABLE F32 THROW_TARGET_MAX_ANGLE = PI * 45.0f / 180.0f;
+xTWEAKABLE F32 THROW_TARGET_MAX_ANGLE = M_PI * 45.0f / 180.0f;
 xTWEAKABLE F32 COS_THROW_TARGET_MAX_ANGLE = 0.707f;
 xTWEAKABLE F32 SPLASH_MIN_DIST = 1.5f;
 xTWEAKABLE F32 FALLING_DECELERATION_XZ = 60.0f;
@@ -115,11 +115,11 @@ struct StaticThrowableProperty
 };
 
 StaticThrowableProperty staticThrowableProperties[ezThrowableSize_Count] = {
-    { HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * PI, zThrowableSystemSmallCollideCB, zThrowableSystemDefaultDestroyCB,
+    { HASH_Small, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI, zThrowableSystemSmallCollideCB, zThrowableSystemDefaultDestroyCB,
       "Small Thrown Object Splash", 0 },
-    { HASH_Medium, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * PI, zThrowableSystemMediumCollideCB, zThrowableSystemDefaultDestroyCB,
+    { HASH_Medium, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI, zThrowableSystemMediumCollideCB, zThrowableSystemDefaultDestroyCB,
       "Medium Thrown Object Splash", 0 },
-    { HASH_Large, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * PI, zThrowableSystemLargeCollideCB, zThrowableSystemDefaultDestroyCB,
+    { HASH_Large, 50.0f, 100.0f, 3.0f, 0.5f, 8.0f * M_PI, zThrowableSystemLargeCollideCB, zThrowableSystemDefaultDestroyCB,
       "Large Thrown Object Splash", 0 },
 };
 
@@ -280,14 +280,14 @@ void RadiansToDegrees(const tweak_info&, void* value)
 {
     xASSERT_L(260, value != NULL);
     F32* v = (F32*)value;
-    *v *= 180.0f / PI;
+    *v *= 180.0f / M_PI;
 }
 
 void DegreesToRadians(const tweak_info&, void* value)
 {
     xASSERT_L(267, value != NULL);
     F32* v = (F32*)value;
-    *v *= PI / 180.0f;
+    *v *= M_PI / 180.0f;
 }
 
 void OnThrowAngleChange(const tweak_info&)
@@ -531,7 +531,7 @@ void DestroyThrow(RunningThrow& thr)
 
 xTWEAKABLE F32 SPARK_EMIT_PER_DIST = 2.0f;
 xTWEAKABLE F32 SPARK_EMIT_DIST_RAND = 0.5f;
-xTWEAKABLE F32 SPARK_DIR_VARIANCE_ANGLE = PI * 15.0f / 180.0f;
+xTWEAKABLE F32 SPARK_DIR_VARIANCE_ANGLE = M_PI * 15.0f / 180.0f;
 xTWEAKABLE F32 SPARK_LIFETIME_MIN = 0.5f;
 xTWEAKABLE F32 SPARK_LIFETIME_RAND = 0.5f;
 xTWEAKABLE F32 SPARK_VELOCITY_MIN = 10.0f;
@@ -588,7 +588,7 @@ void EmitSparks(const xVec3& start, const xVec3& dir, F32 distance, F32 dt)
                 locPtr->AddScale(dir, distance * particleCounter / numParticles + xrand_RandomFloatRange(-SPARK_EMIT_DIST_RAND, SPARK_EMIT_DIST_RAND));
                 locPtr++;
 
-                F32 ang = 2.0f * PI * xurand();
+                F32 ang = 2.0f * M_PI * xurand();
                 F32 uz = xurand() * (1.0f - cosangle) + cosangle;
                 F32 r = xsqrt(1.0f - xsqr(uz));
                 dirPtr->assign(r * icos(ang), r * isin(ang), uz);

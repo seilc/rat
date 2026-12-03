@@ -43,7 +43,7 @@ enum
 
 namespace
 {
-    xTWEAKABLE F32 ROTATION_SPEED = 4.0f * PI;
+    xTWEAKABLE F32 ROTATION_SPEED = 4.0f * M_PI;
     xTWEAKABLE F32 MOUNT_SPEED_MIN = 4.5f;
     zFX::glint::config glint_config;
     F32* glintEmit[FX_COUNT];
@@ -102,7 +102,7 @@ bool zContextObject::MatchOrientation(xEntFrame* frame, const xVec3& orientation
 {
     F32 targetAngle = xatan2(orientation.x, orientation.z);
     if (!forward) {
-        targetAngle += PI;
+        targetAngle += M_PI;
     }
 
     return MatchOrientation(frame, targetAngle, dt);

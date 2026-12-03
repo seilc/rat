@@ -44,7 +44,7 @@ namespace {
     xVec3 sLiftBoneOffset = { 0.0f, 0.0f, 0.0f };
     F32 sLiftMoveBack = 0.75f;
     F32 sLaunchMaxDist2 = xsqr(1.5f);
-    F32 sLaunchHalfYawRange = 1.1f * PI;
+    F32 sLaunchHalfYawRange = 1.1f * M_PI;
     F32 sLaunchFlipLength = 0.5f;
     F32 sLaunchThresholdY = 0.5f;
     F32 sLaunchReelInBeginPull = 1.0f;
@@ -433,7 +433,7 @@ zSwitchLever::zSwitchLever(zSwitchLeverAsset* theAsset) : zTriggerInteraction(th
     SetupAnimTable(object, GetAsset());
 
     playerLocation.loc = GetAsset()->location;
-    playerLocation.yaw = (180.0f / PI) * GetAsset()->yaw;
+    playerLocation.yaw = (180.0f / M_PI) * GetAsset()->yaw;
     playerLocation.pitch = 0.0f;
     playerLocation.roll = 0.0f;
 
@@ -845,10 +845,10 @@ bool zLaunch::CheckPlayer(zCommonPlayer* player, F32& maxAlpha, F32& yaw, F32& y
     yaw = xatan2(player->model->Mat->at.x, player->model->Mat->at.z);
 
     yawDiff = jumpYaw - yaw;
-    if (yawDiff > PI)
-        yawDiff -= 2.0f * PI;
-    else if (yawDiff < -PI)
-        yawDiff += 2.0f * PI;
+    if (yawDiff > M_PI)
+        yawDiff -= 2.0f * M_PI;
+    else if (yawDiff < -M_PI)
+        yawDiff += 2.0f * M_PI;
 
     bool inRange = false;
     if (len2 < sLaunchMaxDist2) {

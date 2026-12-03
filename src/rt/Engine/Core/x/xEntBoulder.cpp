@@ -1283,11 +1283,11 @@ void xEntBoulderDebugModeCB()
             zPad::GetDebugPad()->GetAnalog2()->Get(s2.x, s2.y);
 
             snapRot.x -= 0.05f * s2.x;
-            if (snapRot.x > 2.0f * PI) snapRot.x -= 2.0f * PI;
-            if (snapRot.x < 0.0f) snapRot.x += 2.0f * PI;
+            if (snapRot.x > 2.0f * M_PI) snapRot.x -= 2.0f * M_PI;
+            if (snapRot.x < 0.0f) snapRot.x += 2.0f * M_PI;
             snapRot.y -= 0.05f * s2.y;
-            if (snapRot.y < -PI / 2) snapRot.y = -PI / 2;
-            if (snapRot.y > PI / 2) snapRot.y = PI / 2;
+            if (snapRot.y < -M_PI / 2) snapRot.y = -M_PI / 2;
+            if (snapRot.y > M_PI / 2) snapRot.y = M_PI / 2;
 
             selectedBoulder->vel.AddScale((xVec3&)globals.screen->icam->viewMatrix.right, 0.15f * s1.x);
             selectedBoulder->vel.AddScale((xVec3&)globals.screen->icam->viewMatrix.at, -0.15f * s1.y);

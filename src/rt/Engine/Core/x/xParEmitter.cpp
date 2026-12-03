@@ -352,10 +352,10 @@ F32 xParInterpCompute(S32 interp_mode, xParInterp* r, F32 time, S32 time_has_ela
         else val = (r->val[1] - r->val[0]) * (time / r->freq) + r->val[0];
         break;
     case eParInterpSine:
-        val = (r->val[1] - r->val[0]) * (0.5f * isin(2.0f * PI * (time * r->oofreq)) + 0.5f) + r->val[0];
+        val = (r->val[1] - r->val[0]) * (0.5f * isin(2.0f * M_PI * (time * r->oofreq)) + 0.5f) + r->val[0];
         break;
     case eParInterpCosine:
-        val = (r->val[1] - r->val[0]) * (0.5f * icos(2.0f * PI * (time * r->oofreq)) + 0.5f) + r->val[0];
+        val = (r->val[1] - r->val[0]) * (0.5f * icos(2.0f * M_PI * (time * r->oofreq)) + 0.5f) + r->val[0];
         break;
     case eParInterpStep:
         if (time * r->freq >= 0.5f)
@@ -1171,7 +1171,7 @@ static void explode_tweaks(xParEmitter& emit)
         zAUTOTWEAK_SELECT(prefix, "\002Region\001 Type", &asset.emit_type, region_type_names, NULL, ARRAY_LENGTH(region_type_names), &cb_emit_type, &emit, 2);
         zAUTOTWEAK(prefix, "Start Location ", &asset.pos, 0, 0, NULL, NULL, 2);
         zAUTOTWEAK(prefix, "Start Velocity ", &asset.vel, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Velocity Angle Variation", &asset.vel_angle_variation, 0.0f, 2.0f * PI, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Velocity Angle Variation", &asset.vel_angle_variation, 0.0f, 2.0f * M_PI, NULL, NULL, 2);
         zAUTOTWEAK_SELECT(prefix, "Attach To", &asset.attachToID, all_entity_labels, all_entity_ids, all_entity_count, &cb_attach_to, &emit, 2);
         add_region_tweaks(emit, false);
     }

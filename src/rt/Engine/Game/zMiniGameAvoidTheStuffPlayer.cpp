@@ -10,7 +10,7 @@
 
 namespace
 {
-    xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * PI;
+    xTWEAKABLE F32 PLAYER_TURN_SPEED = 2.0f * M_PI;
 }
 
 void zAvoidTheStuffPlayerMove::AddStates(xAnimTable* table)

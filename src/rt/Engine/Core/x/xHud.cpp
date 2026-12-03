@@ -539,9 +539,9 @@ void add_rc_tweaks(const char* prefix, render_context& rc)
     zAUTOTWEAK(prefix, "Location \001Z", &rc.loc.z, -100.0f, 100.0f, NULL, NULL, 2);
     zAUTOTWEAK(prefix, "Size \001Width", &rc.size.x, 0.001f, (F32)FB_XRES, &tweakConvertX, NULL, 2);
     zAUTOTWEAK(prefix, "Size \002Height", &rc.size.y, 0.001f, (F32)FB_YRES, &tweakConvertY, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotate Yaw", &rc.rot.x, -2.0f * PI, 2.0f * PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotate Pitch", &rc.rot.y, -PI, PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotate Roll", &rc.rot.z, -2.0f * PI, 2.0f * PI, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Rotate Yaw", &rc.rot.x, -2.0f * M_PI, 2.0f * M_PI, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Rotate Pitch", &rc.rot.y, -M_PI, M_PI, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Rotate Roll", &rc.rot.z, -2.0f * M_PI, 2.0f * M_PI, NULL, NULL, 2);
     zAUTOTWEAK(prefix, "Color \001Red", &rc.r, 0.0f, 1.0f, NULL, NULL, 2);
     zAUTOTWEAK(prefix, "Color \002Green", &rc.g, 0.0f, 1.0f, NULL, NULL, 2);
     zAUTOTWEAK(prefix, "Color \003Blue", &rc.b, 0.0f, 1.0f, NULL, NULL, 2);

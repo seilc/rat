@@ -673,7 +673,7 @@ namespace {
 
     void random_direction(xVec3& dir)
     {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = xsqrt(1.0f - uz * uz);
         dir.assign(r * icos(ang), r * isin(ang), uz);
@@ -681,7 +681,7 @@ namespace {
 
     void random_sphere_offset(xVec3& offset, F32 radius)
     {
-        F32 ang = 2.0f * PI * xurand();
+        F32 ang = 2.0f * M_PI * xurand();
         F32 uz = 2.0f * xurand() - 1.0f;
         F32 r = xsqrt(1.0f - uz * uz);
         F32 rr = xurand();
@@ -740,7 +740,7 @@ namespace {
 
             F32 s = xurand();
 
-            F32 theta = 2.0f * PI * xurand();
+            F32 theta = 2.0f * M_PI * xurand();
             xMat3x3 rotmat;
             xMat3x3Rot(&rotmat, &lookmat.at, theta);
             xMat3x3RMulVec(&m->dir, &rotmat, &lookmat.right);
@@ -2354,9 +2354,9 @@ namespace {
         }
 
         F32 frac = spiral_time / tweak::test_spiral::duration;
-        F32 ang = 2.0f * PI * (frac * tweak::test_spiral::freq);
+        F32 ang = 2.0f * M_PI * (frac * tweak::test_spiral::freq);
         F32 radius = tweak::test_spiral::radius_inner +
-                     (tweak::test_spiral::radius_outer - tweak::test_spiral::radius_inner) * isin(PI * frac);
+                     (tweak::test_spiral::radius_outer - tweak::test_spiral::radius_inner) * isin(M_PI * frac);
 
         xVec3 norm = { isin(ang), 0.0f, icos(ang) }, loc;
         loc.AddScale(center, norm, radius);

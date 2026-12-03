@@ -77,7 +77,7 @@ F32 effectAsset::GetIntensity(F32 currentTime, F32 totalTime) const
         }
     }
     case 2:
-        return (1.0f - icos(2.0f * PI * param1 * currentTime)) / 2.0f;
+        return (1.0f - icos(2.0f * M_PI * param1 * currentTime)) / 2.0f;
     case 3:
         xASSERT_FMT_L(119, totalTime >= 0.0f, "You cannot use fade in/out with infinite length effects");
         if (totalTime - currentTime <= param1) {

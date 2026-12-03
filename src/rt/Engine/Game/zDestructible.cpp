@@ -235,7 +235,7 @@ void zDestructible_AffectAll(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
 
 U32 BurnSinRateCallback(F32 time)
 {
-    return 500.0f * isin(-PI * ((6.0f - time) / 6.0f) + PI);
+    return 500.0f * isin(-M_PI * ((6.0f - time) / 6.0f) + M_PI);
 }
 
 } // namespace

@@ -108,10 +108,10 @@ S32 zParticleSystemPuffer::update_particles(U8* mem, S32 count, ptank_pool& apoo
         p->loc.AddScale(p->vel, dt);
 
         p->rotation += p->rotSpeed * dt;
-        while (p->rotation >= PI)
-            p->rotation -= 2.0f * PI;
-        while (p->rotation < -PI)
-            p->rotation += 2.0f * PI;
+        while (p->rotation >= M_PI)
+            p->rotation -= 2.0f * M_PI;
+        while (p->rotation < -M_PI)
+            p->rotation += 2.0f * M_PI;
 
         xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, size) {
             FPTANK_NEXT(pos_color_size_rot_uv2);
