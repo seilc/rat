@@ -15,44 +15,6 @@
 
 #include <stdio.h>
 
-struct zParticleGeneratorRain : zParticleGenerator
-{
-    void update(F32 dt);
-    void create(zParticleSystemRain& system, zParticleAsset& asset);
-    virtual void reset();
-    virtual void activate(xEnt*);
-    virtual void deactivate(xEnt*);
-    virtual void resume();
-    virtual void pause();
-    virtual bool cullUpdate();
-#if DEBUG || RELEASE
-    virtual void add_tweaks(const char* prefix);
-    virtual void debug_render(bool all);
-#endif
-
-protected:
-#if DEBUG || RELEASE
-    struct debug
-    {
-        S32 attemptedEmit;
-        S32 failedEmit;
-    };
-#endif
-
-    zParticleSystemRain* system;
-    xEnt* attach_to;
-    F32 emitted;
-    zParticleLocator locator;
-    S32 batch_id;
-    bool firstEmit;
-    bool killParticles;
-#if DEBUG || RELEASE
-    debug debugInfo;
-#endif
-
-    friend class zParticleSystemRain;
-};
-
 namespace {
 
 xTWEAKABLE F32 FADE_TIME = 0.2f;

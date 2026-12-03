@@ -46,6 +46,45 @@ public:
     friend struct zParticleGeneratorPop;
 };
 
+struct zParticleGeneratorPop : zParticleGenerator
+{
+    static const S32 MAX_LOCATORS = 40;
+
+    void update(F32 dt);
+    void create(zParticleSystemPop& system, zParticleAsset& asset);
+    virtual void reset();
+    zParticleLocator* findLocator(xEnt* ent); // UNUSED
+    virtual void activate(xEnt* ent);
+    void activateEnt(xEnt* ent);
+    virtual void deactivate(xEnt* ent);
+    void deactivateEnt(xEnt* ent);
+#if DEBUG || RELEASE
+    virtual void add_tweaks(const char* prefix);
+    virtual void debug_render(bool all);
+#endif
+
+protected:
+#if DEBUG || RELEASE
+    struct debug
+    {
+        S32 attemptedEmit;
+        S32 failedEmit;
+    };
+#endif
+
+    zParticleSystemPop* system;
+    xEnt* attach_to;
+    F32 emitted;
+    zParticleLocator* locators[MAX_LOCATORS];
+    S32 numLocators;
+    S32 batch_id;
+#if DEBUG || RELEASE
+    debug debugInfo;
+#endif
+
+    friend class zParticleSystemPop;
+};
+
 zParticleLocator* allocLocator();
 void freeLocator(zParticleLocator* locator);
 

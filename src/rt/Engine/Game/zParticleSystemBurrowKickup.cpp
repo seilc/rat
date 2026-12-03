@@ -19,43 +19,6 @@
 
 #include <stdio.h>
 
-struct zParticleGeneratorBurrowKickup : zParticleGenerator
-{
-    void update(F32 dt);
-    void create(zParticleSystemBurrowKickup& system, zParticleAsset& asset);
-    virtual void reset();
-    virtual void activate(xEnt*);
-    virtual void deactivate(xEnt*);
-    virtual bool cullUpdate();
-#if DEBUG || RELEASE
-    virtual void add_tweaks(const char* prefix);
-    virtual void debug_render(bool all);
-#endif
-
-protected:
-#if DEBUG || RELEASE
-    struct debug
-    {
-        S32 attemptedEmit;
-        S32 failedEmit;
-    };
-#endif
-
-    zParticleSystemBurrowKickup* system;
-    xEnt* attach_to;
-    F32 emitted;
-    zParticleLocator locator;
-    S32 batch_id;
-    F32 shrapEmitted;
-    zShrapnelAsset* shrapAsset;
-    xModelInstance* tempModel;
-#if DEBUG || RELEASE
-    debug debugInfo;
-#endif
-
-    friend class zParticleSystemBurrowKickup;
-};
-
 zParticleGenerator* zParticleSystemBurrowKickup::create_generator(zParticleAsset& asset)
 {
     zParticleGeneratorBurrowKickup* gen = new (eMemStaticType_0, eMemMgrTag_Particle) zParticleGeneratorBurrowKickup;

@@ -3,6 +3,7 @@
 
 #include "xParticleBatch.h"
 #include "zParticleGenerator.h"
+#include "zParticleLocator.h"
 
 struct zParticleGeneratorSnow;
 struct zParticleSnowSubBox;
@@ -44,6 +45,60 @@ public:
     static S32 update_particles(U8* mem, S32 count, ptank_pool& apool, F32 dt, void* context);
 
     friend struct zParticleGeneratorSnow;
+};
+
+struct zParticleGeneratorSnow : zParticleGenerator
+{
+    struct particleLocation
+    {
+        xVec3 loc;
+        zParticleSnowSubBox* boxPtr;
+    };
+
+    void updateSubBoxStatus(S32& activeBoxes, S32& newBoxes);
+    S32 makeLocations(particleLocation* locList, F32 dt);
+    void update(F32 dt);
+    void create(zParticleSystemSnow& system, zParticleAsset& asset);
+    virtual void reset();
+    virtual void activate(xEnt*);
+    virtual void deactivate(xEnt*);
+    virtual void resume();
+    virtual void pause();
+    virtual bool cullUpdate();
+#if DEBUG || RELEASE
+    virtual void add_tweaks(const char* prefix);
+    virtual void debug_render(bool all);
+#endif
+
+protected:
+#if DEBUG || RELEASE
+    struct debug
+    {
+        S32 attemptedEmit;
+        S32 failedEmit;
+        S32 activeBoxes;
+    };
+#endif
+
+    zParticleSystemSnow* system;
+    xEnt* attach_to;
+    F32 emitted;
+    zParticleLocator locator;
+    S32 batch_id;
+    bool firstEmit;
+    bool killParticles;
+    S32 numSubBoxes;
+    F32 subBoxRowSize;
+    F32 subBoxColSize;
+    F32 subBoxHeight;
+    F32 subBoxRadius;
+    xMat4x3 subBoxRotMat;
+    zParticleSnowSubBox* subBoxList;
+#if DEBUG || RELEASE
+    debug debugInfo;
+#endif
+
+    friend class zParticleSystemSnow;
 };
 
 #endif
