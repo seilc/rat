@@ -436,7 +436,7 @@ public:
             xCollis collis;
             collis.flags = 0;
             xSphereHitsBound(sphere, &ent.bound, &collis);
-            if (collis.flags & 1) {
+            if (collis.flags & k_HIT_IT) {
                 *done = true;
                 return false;
             }
@@ -452,7 +452,7 @@ static bool SphereCollideCheck(const xSphere* sphere)
     xCollis collis;
     collis.flags = 0;
     xSphereHitsEnv(sphere, globals.sceneCur->env, &collis);
-    if (collis.flags & 1) {
+    if (collis.flags & k_HIT_IT) {
         return true;
     }
 

@@ -565,7 +565,7 @@ void xRayHitsScene(xScene* sc, xRay3* r, xCollis* coll)
     if (coll->dist < HUGE) {
         coll->flags |= k_HIT_IT;
 
-        if (coll->flags & 0x200) {
+        if (coll->flags & k_HIT_CALC_NORM) {
             coll->norm = c.norm;
         }
     } else {
@@ -637,7 +637,7 @@ namespace {
                 return true;
             }
 
-            if ((coll->flags & 0x4000) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) {
+            if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) {
                 if (ent.model && ent.model->Surf) {
                     zSurfaceProps* prop = (zSurfaceProps*)ent.model->Surf->moprops;
 
@@ -654,7 +654,7 @@ namespace {
             }
 
             xCollis tempColl;
-            tempColl.flags = ent.collLev == k_XENT_COLLLEV_MODEL ? 0x100 : hitCalc;
+            tempColl.flags = ent.collLev == k_XENT_COLLLEV_MODEL ? k_HIT_CALC_BOUND : hitCalc;
             xRayHitsBound(ray, &ent.bound, &tempColl);
 
             if (!(tempColl.flags & k_HIT_IT)) {
@@ -717,12 +717,12 @@ namespace {
                 return true;
             }
 
-            if ((coll->flags & 0x4000) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) {
+            if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) {
                 return true;
             }
 
             xCollis tempColl;
-            tempColl.flags = ent.collLev == k_XENT_COLLLEV_MODEL ? 0x100 : hitCalc;
+            tempColl.flags = ent.collLev == k_XENT_COLLLEV_MODEL ? k_HIT_CALC_BOUND : hitCalc;
             xSphereHitsBound(sphere, &ent.bound, &tempColl);
 
             if (!(tempColl.flags & k_HIT_IT)) {
@@ -766,7 +766,7 @@ void xRayHitsSceneFlags(xScene* sc, const xRay3* r, xCollis* coll, U8 collType, 
     xASSERT_FMT_L(1277, r->max_t <= 10000.0f, "Due to floating point precision, using a value that is very large for maxT can get incorrect collisions");
 
     coll->dist = HUGE;
-    coll->flags = coll->flags & ~k_HIT_IT | 0x100;
+    coll->flags = coll->flags & ~k_HIT_IT | k_HIT_CALC_BOUND;
 
     cbRayHitsEnt cb(*r, *coll, collType, chk);
 
@@ -803,7 +803,7 @@ void xRayHitsSceneFlags(xScene* sc, const xRay3* r, xCollis* coll, U8 collType, 
 void xSphereHitsScene(xScene* sc, const xSphere* sphere, xCollis* coll, U8 collType, U8 chk)
 {
     coll->dist = HUGE;
-    coll->flags = coll->flags & ~k_HIT_IT | 0x100;
+    coll->flags = coll->flags & ~k_HIT_IT | k_HIT_CALC_BOUND;
 
     cbSphereHitsEnt cb(*sphere, *coll, collType, chk);
 

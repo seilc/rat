@@ -2007,7 +2007,7 @@ namespace
 
             xCollis coll;
             coll.dist = HUGE;
-            coll.flags = 0x1100;
+            coll.flags = k_HIT_CALC_BOUND | k_HIT_CALC_HDNG;
             xSphereHitsBound(&o, &ent.bound, &coll);
             if (!(coll.flags & k_HIT_IT)) {
                 return true;
@@ -2547,7 +2547,7 @@ void xDecal::sphere_emit(const emit_context& ec, const xVec3& center, F32 radius
     if (check_flags & k_XENT_COLLTYPE_PC) {
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             coll.dist = HUGE;
-            coll.flags = 0x1100;
+            coll.flags = k_HIT_CALC_BOUND | k_HIT_CALC_HDNG;
 
             const xSphere* extra_spheres[zPlayer::MAX_EXTRA_SPHERES];
             S32 num_spheres = CURPLAYERS[i]->GetCollisionSpheres(extra_spheres);
@@ -2567,7 +2567,7 @@ void xDecal::sphere_emit(const emit_context& ec, const xVec3& center, F32 radius
     }
 
     if (check_flags & k_XENT_COLLTYPE_ENV) {
-        coll.flags = 0x1100;
+        coll.flags = k_HIT_CALC_BOUND | k_HIT_CALC_HDNG;
         coll.dist = HUGE;
         if (xSphereHitsEnv(&o, xglobals->sceneCur->env, &coll) && coll.dist < o.r && coll.dist > 0.0f) {
             xMat3x3LookVec(&mat, &coll.hdng.negate());

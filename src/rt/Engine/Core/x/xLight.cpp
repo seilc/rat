@@ -625,7 +625,7 @@ public:
         xCollis coll;
         coll.flags = k_HIT_CALC_ALL;
         xSphereHitsBound(sphere, &ent.bound, &coll);
-        if (!(coll.flags & 0x1)) {
+        if (!(coll.flags & k_HIT_IT)) {
             return true;
         }
 
@@ -707,7 +707,7 @@ void xLightPrepLocal()
                         xCollis coll;
                         coll.flags = 0;
                         xSphereHitsSphere(lightSphere, extra_spheres[j], &coll);
-                        if (coll.flags & 0x1) {
+                        if (coll.flags & k_HIT_IT) {
                             static_callback(*CURPLAYERS[i]);
                             break;
                         }

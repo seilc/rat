@@ -465,13 +465,13 @@ namespace
 
         xCollis coll;
         center.y = 1000.0f;
-        coll.flags = 0x100;
+        coll.flags = k_HIT_CALC_BOUND;
         xRayHitsScene(&s, &ray, &coll);
         ent.bound.type = old_bound_type;
         ent.bound.sph.r = old_bound_radius;
         center.y = ray.origin.y;
 
-        if (coll.flags & 0x1) {
+        if (coll.flags & k_HIT_IT) {
             loc = ((xMat4x3*)ent.model->Mat)->pos;
             loc.y -= coll.dist - lower_bound_extent;
             hit = (xEnt*)coll.optr;
@@ -485,7 +485,7 @@ namespace
             xBound b;
             xBoundFromSphere(b, *spheres[i]);
             xBoundHitsBound(&ent.bound, &b, &coll);
-            if (coll.flags & 0x1) {
+            if (coll.flags & k_HIT_IT) {
                 break;
             }
         }
@@ -1603,7 +1603,7 @@ void xEntCollide(xEnt* ent, xScene* sc, F32 dt)
         F32 sbr = (ent->bound.type == k_XBOUNDTYPE_SPHERE) ? ent->bound.sph.r : 0.7f;
         if (ent->pflags & 0x80) {
             xCollis* coll = &ent->collis->colls[0];
-            if (coll->flags & 0x1) {
+            if (coll->flags & k_HIT_IT) {
                 F32 h_dot_n = xVec3Dot(&coll->hdng, &coll->norm);
                 if (h_dot_n > 0.0f) {
                     DBprintf(DBML_VDBG, "xEntCollide: unexpected inverted normal in NORM_DEPEN xform ... fixing.\n");
@@ -1677,7 +1677,7 @@ void xEntEndCollide(xEnt* ent, xScene* sc, F32 dt)
         xVec3Copy(&start, &ent->frame->mat.pos);
         start.y += 3.0f * sbr;
 
-        if (ent->collis->colls[0].flags & 0x1) {
+        if (ent->collis->colls[0].flags & k_HIT_IT) {
             xVec3Add(&end, &start, &ent->collis->colls[0].norm);
             xDrawSetColor(g_NEON_BLUE);
             xDrawLine(&start, &end);
@@ -1686,7 +1686,7 @@ void xEntEndCollide(xEnt* ent, xScene* sc, F32 dt)
         for (U8 idx = 0; idx < 6; idx++) {
             coll = &ent->collis->colls[idx];
 
-            if (coll->flags & 0x1) {
+            if (coll->flags & k_HIT_IT) {
                 xVec3SMul(&end, &coll->depen, 3.0f);
                 xVec3AddTo(&end, &start);
                 xDrawSetColor(g_NEON_RED);
@@ -1870,7 +1870,7 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
 
     xBoundHitsBound(&p->bound, &ent->bound, coll);
 
-    if (coll->flags & 0x1) {
+    if (coll->flags & k_HIT_IT) {
         xBound tmp;
         xBound* bptr = &p->bound;
         if (modl_coll) {
@@ -1963,7 +1963,7 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
     for (idx = 6; idx < p->collis->idx; idx++) {
         xCollis* mf = &p->collis->colls[idx];
 
-        if (!(mf->flags & 0x1)) {
+        if (!(mf->flags & k_HIT_IT)) {
             continue;
         }
 
@@ -2389,7 +2389,7 @@ static void xEntDebugWrite(const xEnt* xent)
                 xASSERT_L(4151, dbg_mode == DM_XENT_COLLB);
                 xCollis* scoll = &xent->collis->colls[0];
                 for (S32 i = 0; i < NUM_SCOLL_NAMES; i++, scoll++) {
-                    if (scoll->flags & 0x1) {
+                    if (scoll->flags & k_HIT_IT) {
                         xprintf("%s-hit", scoll_name[i]);
                     } else {
                         xprintf("no %s", scoll_name[i]);
