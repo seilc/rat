@@ -15,7 +15,7 @@ zCombatAttack::zCombatAttack()
     effect = zAE_NONE;
     hitEffect = 0;
 
-    for (S32 i = 0; i < 4; i++) {
+    for (S32 i = 0; i < MAX_HIT_BONES; i++) {
         hitBones[i].bone = -1;
     }
 
