@@ -640,7 +640,7 @@ static RpCollisionTriangle* nearestTrackCB(RpIntersection*, RpCollisionTriangle*
         centvec.x = tpoly->center.x - xformVert[i].x;
         centvec.y = tpoly->center.y - xformVert[i].y;
         centvec.z = tpoly->center.z - xformVert[i].z;
-        numer = centvec.x * edgevec.x + centvec.y * edgevec.y + centvec.z * edgevec.z;
+        numer = v3dot(centvec., edgevec.);
         denom = xsqr(edgevec.x) + xsqr(edgevec.y) + xsqr(edgevec.z);
         if (denom < 0.000001f) {
             return collTriangle;

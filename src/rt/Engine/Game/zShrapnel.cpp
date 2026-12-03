@@ -923,8 +923,8 @@ static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
                     pdist = -xVec3Dot(&N, v0);
 
                     a = 0.5f * (-N.y * proj->path.gravity);
-                    b = N.x * proj->path.initVel.x + N.y * proj->path.initVel.y + N.z * proj->path.initVel.z;
-                    c = pdist + (N.x * proj->path.initPos.x + N.y * proj->path.initPos.y + N.z * proj->path.initPos.z);
+                    b = v3dot(N., proj->path.initVel.);
+                    c = pdist + v3dot(N., proj->path.initPos.);
 
                     if (a < EPSILON && a > -EPSILON) {
                         if (b > EPSILON || b < -EPSILON) {
