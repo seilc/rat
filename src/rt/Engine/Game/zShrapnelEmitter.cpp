@@ -384,8 +384,8 @@ void zShrapnelEmitterSphere::set_default_config(config_type& cfg)
     cfg.spawn_max = 1;
     cfg.radius_min = 0.0f;
     cfg.radius_max = 1.0f;
-    cfg.pitch_min = -0.5f * M_PI;
-    cfg.pitch_max = 0.5f * M_PI;
+    cfg.pitch_min = -M_PI_2;
+    cfg.pitch_max = M_PI_2;
     cfg.vel_min = 1.0f;
     cfg.vel_max = 2.0f;
     cfg.scale_min = 1.0f;

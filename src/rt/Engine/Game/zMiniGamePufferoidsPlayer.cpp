@@ -138,7 +138,7 @@ void zMiniGamePufferoidsShot::Render()
     }
 
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
-    xMat3x3LMulRotY((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, M_PI / 2);
+    xMat3x3LMulRotY((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, M_PI_2);
 
     if (power > 1) {
         xDrawSetColor(g_RED);
@@ -361,7 +361,7 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
         break;
     case 1:
         if (trip) {
-            xMat3x3LMulRotX(&frame->mat, &frame->mat, M_PI / 2);
+            xMat3x3LMulRotX(&frame->mat, &frame->mat, M_PI_2);
             trip = false;
         }
 

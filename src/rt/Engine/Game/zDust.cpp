@@ -100,8 +100,8 @@ namespace
             xTWEAKABLE F32 fade_out_time = 0.5f;
 
             xTWEAKABLE ring_chain_data chain[RING_CHAINS] = {
-                { 0.4f, RING_CHAIN_RANDOM, 8, 1.0f, 1.0f, 0.70710677f, 0.70710677f },
-                { 0.6f, RING_CHAIN_WAVE, 6, 1.5f, 0.3f, 0.70710677f, 0.70710677f }
+                { 0.4f, RING_CHAIN_RANDOM, 8, 1.0f, 1.0f, M_SQRT1_2, M_SQRT1_2 },
+                { 0.6f, RING_CHAIN_WAVE, 6, 1.5f, 0.3f, M_SQRT1_2, M_SQRT1_2 }
             };
         } // namespace ring
 

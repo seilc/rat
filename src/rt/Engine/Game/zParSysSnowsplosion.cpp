@@ -48,7 +48,7 @@ struct Particle
         if (config->spawnDown) {
             phi = xrand_RandomFloatRange(0.0f, 2.0f * M_PI);
         } else {
-            phi = xrand_RandomFloatRange(-M_PI / 2, M_PI / 2);
+            phi = xrand_RandomFloatRange(-M_PI_2, M_PI_2);
         }
 
         dir.x = isin(phi) * icos(theta);

@@ -11,7 +11,7 @@
 
 namespace
 {
-    xTWEAKABLE F32 WALL_HIT_COS_ANGLE = 0.70710677f;
+    xTWEAKABLE F32 WALL_HIT_COS_ANGLE = M_SQRT1_2;
     xTWEAKABLE F32 WALL_DIST = 1.0f;
 } // namespace
 

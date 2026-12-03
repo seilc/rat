@@ -1130,7 +1130,7 @@ void zCamPlayer::update_pitch(F32 dt)
     spring_interp(pitch_clamp, blend_vel.pitch_clamp, pitch_clamp, goal_pitch_clamp, dt, tweak::blend_speed::pitch_clamp);
 
     result_pitch = pitch_rest + pitch_clamp;
-    result_pitch = CLAMP(result_pitch, -M_PI / 2, M_PI / 2);
+    result_pitch = CLAMP(result_pitch, -M_PI_2, M_PI_2);
 }
 
 void zCamPlayer::update_fov(F32)
@@ -1320,7 +1320,7 @@ void zCamPlayer::add_tweaks(const char* prefix)
 
     sprintf(debug_prefix, "%s\001debug|\001graph_pitch|", prefix);
     xDebugGraphBind(debug_prefix, &result_pitch, 0.0f);
-    xDebugGraphSetScale(debug_prefix, M_PI / 2);
+    xDebugGraphSetScale(debug_prefix, M_PI_2);
     sprintf(debug_prefix, "%s\001debug|\001graph_ydelta|", prefix);
     xDebugGraphBind(debug_prefix, &graph_ydelta, 0.0f);
     sprintf(debug_prefix, "%s\001debug|\001graph_height|", prefix);

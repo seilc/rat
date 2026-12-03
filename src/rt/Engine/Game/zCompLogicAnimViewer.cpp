@@ -560,7 +560,7 @@ public:
     {
         if (!zCamGetDebugMode(NULL)) {
             StickAdjust(spatial.orient.euler.pitch, zPad::GetDebugPad()->GetAnalog1()->GetY(), SPEED_PITCH, dt);
-            spatial.orient.euler.pitch = CLAMP(spatial.orient.euler.pitch, -M_PI / 2, M_PI / 2);
+            spatial.orient.euler.pitch = CLAMP(spatial.orient.euler.pitch, -M_PI_2, M_PI_2);
 
             StickAdjust(spatial.orient.euler.yaw, zPad::GetDebugPad()->GetAnalog2()->GetX(), -SPEED_YAW, dt);
             spatial.orient.euler.yaw = xClampAngle0_2PI(spatial.orient.euler.yaw);

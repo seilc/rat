@@ -171,8 +171,8 @@ void xModelWarpSphereMapUVsByNormals(xVec2* uv, S32 verts_size, const xVec3* nor
 {
     xVec2* end_uv = uv + verts_size;
     for (; uv != end_uv; uv++, norm++) {
-        uv->x = xasin(norm->x) * (1/M_PI) + 0.5f;
-        uv->y = -(xasin(norm->y) * (1/M_PI) + 0.5f);
+        uv->x = xasin(norm->x) * M_1_PI + 0.5f;
+        uv->y = -(xasin(norm->y) * M_1_PI + 0.5f);
     }
 }
 
@@ -184,8 +184,8 @@ void xModelWarpSphereMapUVsByOffsets(xVec2* uv, S32 verts_size, const xVec3* ver
         offset -= center;
         offset.up_normalize();
 
-        uv->x = xasin(offset.x) * (1/M_PI) + 0.5f;
-        uv->y = -(xasin(offset.y) * (1/M_PI) + 0.5f);
+        uv->x = xasin(offset.x) * M_1_PI + 0.5f;
+        uv->y = -(xasin(offset.y) * M_1_PI + 0.5f);
     }
 }
 

@@ -908,9 +908,9 @@ void zCombat::UpdateEffect(xEnt* attacker, F32 dt)
 
     if (runningAttack->effect & 0x2) {
         static xFXRing sBodySlamRing[3] = {
-            { 0xD7763300, 1.0f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.5f, 6.0f, M_PI / 2, -M_PI / 2, 0.5f, -0.25f, { 0xff, 0xff, 0xff, 0xff }, 32, 3, 1 },
-            { 0xD7763300, 1.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.75f, 7.0f, M_PI / 2, -M_PI / 2, 0.375f, -0.1875f, { 0x7f, 0x7f, 0x7f, 0x7f }, 32, 2, 1 },
-            { 0xD7763300, 2.0f, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f, 8.0f, M_PI / 2, -M_PI / 2, 0.25f, -0.125f, { 0x3f, 0x3f, 0x3f, 0x3f }, 32, 1, 1 },
+            { 0xD7763300, 1.0f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.5f, 6.0f, M_PI_2, -M_PI_2, 0.5f, -0.25f, { 0xff, 0xff, 0xff, 0xff }, 32, 3, 1 },
+            { 0xD7763300, 1.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.75f, 7.0f, M_PI_2, -M_PI_2, 0.375f, -0.1875f, { 0x7f, 0x7f, 0x7f, 0x7f }, 32, 2, 1 },
+            { 0xD7763300, 2.0f, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f, 8.0f, M_PI_2, -M_PI_2, 0.25f, -0.125f, { 0x3f, 0x3f, 0x3f, 0x3f }, 32, 1, 1 },
         };
 
         if (effectParam) {

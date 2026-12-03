@@ -147,7 +147,7 @@ void zParticleGeneratorBurrowKickup::update(F32 dt)
 
     xMat4x3 volumeFrame = locator.get_frame();
     xMat3x3 verticalMat;
-    xMat3x3RotX(&verticalMat, M_PI / 2);
+    xMat3x3RotX(&verticalMat, M_PI_2);
     xMat3x3Mul(&volumeFrame, &verticalMat, &volumeFrame);
 
     xVec3 center;

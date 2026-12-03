@@ -71,7 +71,7 @@ xTWEAKABLE F32 glintWidth = 0.02f;
 xTWEAKABLE F32 glintWidthRand = 0.0f;
 xTWEAKABLE F32 glintGravity = 20.0f;
 xTWEAKABLE F32 glintSplashDelay = 0.1f;
-xTWEAKABLE F32 glintDirVary = M_PI / 2;
+xTWEAKABLE F32 glintDirVary = M_PI_2;
 
 S32 sPowerupLevel;
 zFrozoneBlast blastEffect;

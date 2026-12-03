@@ -62,7 +62,7 @@ namespace {
         xTWEAKABLE F32 blend_rate_up = 4.0f;
         xTWEAKABLE F32 ground_dist_max = 10.0f;
         xTWEAKABLE F32 ground_dist_bias = 0.1f;
-        xTWEAKABLE F32 ground_max_tilt = 0.70710677f; // 0.70710677f = cos(45 degrees)
+        xTWEAKABLE F32 ground_max_tilt = M_SQRT1_2;
         xTWEAKABLE F32 clip_scale_radius = 2.0f;
         xTWEAKABLE F32 reblast_delay = 0.25f;
         xTWEAKABLE S32 brightness = 20;
@@ -1412,11 +1412,11 @@ void IntRayWithBoxFindNorm(const xVec3& BoxScale, const xVec3& RayDest, xVec3& N
             F32 onFaceXPar = RayDest.x; if (onFaceXPar < 0.0f) onFaceXPar *= -1.0f;
             F32 onFaceZPar = RayDest.z; if (onFaceZPar < 0.0f) onFaceZPar *= -1.0f;
             if (onFaceZPar >= onFaceXPar + BoxScale.z - BoxScale.x) {
-                Norm.x = 0.0f; Norm.y = 0.70710677f; Norm.z = 0.70710677f;
+                Norm.x = 0.0f; Norm.y = M_SQRT1_2; Norm.z = M_SQRT1_2;
                 if (RayDestNorm.z < 0.0f)
                     Norm.z *= -1.0f;
             } else {
-                Norm.x = 0.70710677f; Norm.y = 0.70710677f; Norm.z = 0.0f;
+                Norm.x = M_SQRT1_2; Norm.y = M_SQRT1_2; Norm.z = 0.0f;
                 if (RayDestNorm.x < 0.0f) {
                     Norm.x *= -1.0f;
                 }
