@@ -515,7 +515,7 @@ void xCamScreen::get_world_matrix(xMat4x3& mat)
 void xCamScreen::set_fov(F32 fov)
 {
     this->fov = fov;
-    iCameraSetFOV(icam, (180.0f/M_PI) * fov);
+    iCameraSetFOV(icam, RAD2DEG(fov));
 }
 
 F32 xCamScreen::world_to_screen(xVec3& screen_loc, const xVec3& world_loc) const

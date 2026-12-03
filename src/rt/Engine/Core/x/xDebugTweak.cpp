@@ -3282,7 +3282,7 @@ void _auto_tweak(const char* prefix, const char* name, const char* message, cons
 void tweak_rtod(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (180.0f / M_PI) * f;
+    f = RAD2DEG(f);
 }
 
 void tweak_dtor(const tweak_info&, void* value)
@@ -3296,7 +3296,7 @@ const tweak_callback cb_tweak_convert_degrees = { NULL, NULL, NULL, NULL, NULL, 
 void tweak_acos(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (180.0f / M_PI) * xacos(f);
+    f = RAD2DEG(xacos(f));
 }
 
 void tweak_cos(const tweak_info&, void* value)

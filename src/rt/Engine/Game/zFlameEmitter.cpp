@@ -525,7 +525,7 @@ void zFlameEmitter::on_move(const tweak_info& info)
 void zFlameEmitter::tweak_rtod(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
-    f = (180.0f / M_PI) * f;
+    f = RAD2DEG(f);
 }
 
 void zFlameEmitter::tweak_dtor(const tweak_info&, void* value)

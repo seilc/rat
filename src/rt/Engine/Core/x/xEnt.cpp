@@ -2366,7 +2366,7 @@ static void xEntDebugWrite(const xEnt* xent)
             xMat3x3Normalize(&mat_norm, mat);
             xVec3 ang;
             xMat3x3GetEuler(&mat_norm, &ang);
-            xprintf("ang:   <%6.1f   %6.1f   %6.1f  >   Y P R\n", (180.0f / M_PI) * xDangleClamp(ang.x), (180.0f / M_PI) * xDangleClamp(ang.y), (180.0f / M_PI) * xDangleClamp(ang.z));
+            xprintf("ang:   <%6.1f   %6.1f   %6.1f  >   Y P R\n", RAD2DEG(xDangleClamp(ang.x)), RAD2DEG(xDangleClamp(ang.y)), RAD2DEG(xDangleClamp(ang.z)));
         }
     }
 

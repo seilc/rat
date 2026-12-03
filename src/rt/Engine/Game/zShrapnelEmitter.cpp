@@ -313,12 +313,12 @@ namespace
                     F32 roll = DEG2RAD(tweak::debug::test_sphere::dir_roll);
                     if (yaw != xrmod(yaw)) {
                         yaw = xrmod(yaw);
-                        tweak::debug::test_sphere::dir_yaw = (180.0f / M_PI) * yaw;
+                        tweak::debug::test_sphere::dir_yaw = RAD2DEG(yaw);
                     }
 
                     if (roll != xrmod(roll)) {
                         roll = xrmod(roll);
-                        tweak::debug::test_sphere::dir_roll = (180.0f / M_PI) * roll;
+                        tweak::debug::test_sphere::dir_roll = RAD2DEG(roll);
                     }
 
                     xMat4x3 mat;

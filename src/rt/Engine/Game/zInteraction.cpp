@@ -433,7 +433,7 @@ zSwitchLever::zSwitchLever(zSwitchLeverAsset* theAsset) : zTriggerInteraction(th
     SetupAnimTable(object, GetAsset());
 
     playerLocation.loc = GetAsset()->location;
-    playerLocation.yaw = (180.0f / M_PI) * GetAsset()->yaw;
+    playerLocation.yaw = RAD2DEG(GetAsset()->yaw);
     playerLocation.pitch = 0.0f;
     playerLocation.roll = 0.0f;
 

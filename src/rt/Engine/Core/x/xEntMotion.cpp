@@ -1401,13 +1401,13 @@ static void xEntMotionDebugWrite(const xEntMotion* xem)
             xprintf("rot_axis:   %s", xem->asset->mech.rot_axis == 0 ? "X" : xem->asset->mech.rot_axis == 1 ? "Y" : "Z");
             xprintf("       rot_dist:   %.3f\n", xem->asset->mech.rot_dist);
             xprintf("rot_tm:     %.3f", xem->asset->mech.rot_tm);
-            xprintf("   rot_speed:  %.3f\n", (180.0f / M_PI) * xem->mech.rotation_speed);
+            xprintf("   rot_speed:  %.3f\n", RAD2DEG(xem->mech.rotation_speed));
             xprintf("rot_acc_tm: %.3f", xem->asset->mech.rot_acc_tm);
             xprintf("   rot_dec_tm: %.3f\n", xem->asset->mech.rot_dec_tm);
             xprintf("rot_bd_tm:  %.3f", xem->mech.rotating_back_decel_time);
             xprintf("   rot_fd_tm:  %.3f\n", xem->mech.rotation_forth_decel_time);
-            xprintf("original_rotation:       %.3f\n", (180.0f / M_PI) * xem->mech.original_rotation);
-            xprintf("destination_rotation:       %.3f\n", (180.0f / M_PI) * xem->mech.destination_rotation);
+            xprintf("original_rotation:       %.3f\n", RAD2DEG(xem->mech.original_rotation));
+            xprintf("destination_rotation:       %.3f\n", RAD2DEG(xem->mech.destination_rotation));
         }
         if (xem->asset->mech.type != k_XENTMOTIONMECH_SCALE) {
             xprintf("rot_axis:   %s", xem->asset->mech.rot_axis == 0 ? "X" : xem->asset->mech.scale_axis == 1 ? "Y" : xem->asset->mech.scale_axis == 2 ? "Z" : xem->asset->mech.scale_axis == 3 ? "XY" : xem->asset->mech.scale_axis == 4 ? "XZ" : xem->asset->mech.scale_axis == 5 ? "YZ" : "XYZ");
@@ -1419,8 +1419,8 @@ static void xEntMotionDebugWrite(const xEntMotion* xem)
         xprintf("top:    <%.3f %.3f %.3f>\n", xem->pen.top.x, xem->pen.top.y, xem->pen.top.z);
         xprintf("length: %.3f\n", xem->asset->pen.len);
         xprintf("period: %.3f\n", xem->asset->pen.period);
-        xprintf("phase:  %.3f\n", (180.0f / M_PI) * xem->asset->pen.phase);
-        xprintf("range:  %.3f\n", (180.0f / M_PI) * xem->asset->pen.range);
+        xprintf("phase:  %.3f\n", RAD2DEG(xem->asset->pen.phase));
+        xprintf("range:  %.3f\n", RAD2DEG(xem->asset->pen.range));
         xprintf("w:      %.3f\n", xem->pen.w);
         break;
     }
