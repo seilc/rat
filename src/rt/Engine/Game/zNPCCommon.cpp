@@ -653,7 +653,7 @@ void zNPCCommon::check_transient_damage()
     xBox box;
     xBoundGetBox(box, bound);
 
-    S32 hits_found = zTransient::check_damage(hits, box, 8, 8, 3);
+    S32 hits_found = zTransient::check_damage(hits, box, 8, k_XENT_COLLTYPE_NPC, k_ZTRANSIENT_TYPE_ALL);
     zTransient::damage_result* hit = hits;
     zTransient::damage_result* end_hit = hit + hits_found;
     while (hit != end_hit) {
