@@ -89,7 +89,9 @@ public:
 class zPlayerActionManager
 {
 public:
-    zPlayerActionManager() : actionList(NULL) {}
+    zPlayerActionManager() : actionList(NULL)
+    {
+    }
 
     void SetCurrentAction(zPlayerAction* newCurrentAction);
     U32 GetCurrentActionID() const;
