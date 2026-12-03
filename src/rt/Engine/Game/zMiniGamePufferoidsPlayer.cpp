@@ -349,7 +349,7 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
             for (S32 j = 0; j < numShots; j++) {
                 zMiniGamePufferoidsShot* freeShot = GetFreeShot();
                 if (freeShot) {
-                    freeShot->Fire(longRange, power, (M_PI / 4) * ((j + 1) / 2) * (j % 2 == 0 ? 1.0f : -1.0f));
+                    freeShot->Fire(longRange, power, M_PI_4 * ((j + 1) / 2) * (j % 2 == 0 ? 1.0f : -1.0f));
                 }
             }
         }

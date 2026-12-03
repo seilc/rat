@@ -2680,7 +2680,7 @@ void zPlayer::FindStaticCollisions(const xSphere** spheres, S32 numSpheres, cons
         xEntCollis collisionRecords;
         collisionRecords = *collis;
 
-        ncolls = xSphereHitsEnv3(&envSphere, xglobals->sceneCur->env, collisionRecords.colls, k_XENT_MAX_COLL - collis->idx, M_PI / 4.0f);
+        ncolls = xSphereHitsEnv3(&envSphere, xglobals->sceneCur->env, collisionRecords.colls, k_XENT_MAX_COLL - collis->idx, M_PI_4);
 
         for (i = 0; i < ncolls; i++) {
             collis->colls[collis->idx + i] = collisionRecords.colls[i];
