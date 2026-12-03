@@ -135,13 +135,11 @@ public:
     virtual void AddTweaks();
 #endif
 
-    void SpringboardBeforeEnter(xAnimPlay* play, xAnimState* state);
-    static void anSpringboardBeforeEnter(xAnimPlay* play, xAnimState* state, void*) { ((zPlayerTrampoline*)state->CallbackData)->SpringboardBeforeEnter(play, state); }
+    PLAYER_ACTION_BEFORE(zPlayerTrampoline, SpringboardBeforeEnter)
 
     PLAYER_ACTION_DEST_CHECK(zPlayerTrampoline, StartCheck)
     PLAYER_ACTION_CHECK_L(zPlayerTrampoline, LaunchEarlyCheck, 164)
-    U32 SuccessCheck(xAnimTransition*, xAnimSingle*);
-    static U32 anSuccessCheck(xAnimTransition* tran, xAnimSingle* anim, void*) { return ((zPlayerTrampoline*)anim->State->CallbackData)->SuccessCheck(tran, anim); }
+    PLAYER_ACTION_STATE_CHECK(zPlayerTrampoline, SuccessCheck)
     PLAYER_ACTION_CHECK_L(zPlayerTrampoline, LaunchEarlyCB, 167)
     PLAYER_ACTION_CHECK_L(zPlayerTrampoline, FailureCB, 168)
 
@@ -178,8 +176,7 @@ protected:
 class zPlayerChargeboard : public zPlayerSpringboard
 {
 public:
-    void SpringboardBeforeEnter(xAnimPlay* play, xAnimState* state);
-    static void anSpringboardBeforeEnter(xAnimPlay* play, xAnimState* state, void*) { ((zPlayerChargeboard*)state->CallbackData)->SpringboardBeforeEnter(play, state); }
+    PLAYER_ACTION_BEFORE(zPlayerChargeboard, SpringboardBeforeEnter)
 
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
     virtual U32 GetID() { return ezCommonPlayerActions_Chargeboard; }
@@ -214,15 +211,13 @@ public:
     virtual void AddTweaks();
 #endif
 
-    void LaunchBeforeEnter(xAnimPlay*, xAnimState* state);
-    static void anLaunchBeforeEnter(xAnimPlay* play, xAnimState* state, void*) { ((zPlayerActionLaunch*)state->CallbackData)->LaunchBeforeEnter(play, state); }
+    PLAYER_ACTION_BEFORE(zPlayerActionLaunch, LaunchBeforeEnter)
 
     PLAYER_ACTION_DEST_CHECK(zPlayerActionLaunch, StartCheck)
     PLAYER_ACTION_CHECK_L(zPlayerActionLaunch, ApexCheck, 230)
     PLAYER_ACTION_CHECK_L(zPlayerActionLaunch, FlingCheck, 231)
     PLAYER_ACTION_CHECK_L(zPlayerActionLaunch, LandCheck, 232)
-    U32 QuitCheck(xAnimTransition*, xAnimSingle*);
-    static U32 anQuitCheck(xAnimTransition* tran, xAnimSingle* anim, void*) { return ((zPlayerActionLaunch*)anim->State->CallbackData)->QuitCheck(tran, anim); }
+    PLAYER_ACTION_STATE_CHECK(zPlayerActionLaunch, QuitCheck)
     PLAYER_ACTION_CHECK_L(zPlayerActionLaunch, GrabCB, 235)
     PLAYER_ACTION_CHECK_L(zPlayerActionLaunch, LiftCB, 236)
     PLAYER_ACTION_CHECK_L(zPlayerActionLaunch, LandCB, 237)
@@ -239,8 +234,7 @@ public:
     virtual void Render();
 
     PLAYER_ACTION_DEST_CHECK(zPlayerActionUseLookoutPoint, StartCheck)
-    U32 QuitCheck(xAnimTransition*, xAnimSingle*);
-    static U32 anQuitCheck(xAnimTransition* tran, xAnimSingle* anim, void*) { return ((zPlayerActionUseLookoutPoint*)anim->State->CallbackData)->QuitCheck(tran, anim); }
+    PLAYER_ACTION_STATE_CHECK(zPlayerActionUseLookoutPoint, QuitCheck)
 
 protected:
     F32 inStateTimer;
