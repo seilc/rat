@@ -227,7 +227,7 @@ void zNPCNavigate::apply_dpos(F32 dt)
         xVec3 newPos;
         newPos.Add(npc->frame->mat.pos, npc->frame->getDpos());
 
-        zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(newPos, npc->bound.sph.r, 0x4, 0x400);
+        zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(newPos, npc->bound.sph.r, eNoEnterVolume, eNPCJumpVolume);
 
         if (isectrigger == NULL) {
             bool result = meshPosition->UpdatePositionAutoY(newPos);

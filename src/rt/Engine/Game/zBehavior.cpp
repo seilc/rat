@@ -447,7 +447,7 @@ bool zBehaviorManager::TestForJumpBehaviorChange(F32)
     zNPCCommon* npc = (zNPCCommon*)getCurrentBehavior()->getOwner();
 
     xVec3 npcPos = npc->frame->mat.pos, landPoint;
-    zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(npcPos, npc->bound.sph.r, 2, 0x400);
+    zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(npcPos, npc->bound.sph.r, eJumpVolume, eNPCJumpVolume);
     if (!npc->inJumpVolume && isectrigger) {
         npc->inJumpVolume = true;
 
@@ -518,7 +518,7 @@ bool zBehaviorManager::TestForDeathVolumeBehaviorChange(F32)
     xVec3 npcPos = npc->frame->mat.pos;
     zCombat* npcCombat = npc->get_combat();
 
-    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(npcPos, npc->bound.sph.r, 0x2000, 0);
+    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(npcPos, npc->bound.sph.r, eNPCDeathVolume, 0);
     if (trigger && npcCombat && npcCombat->currentHitPoints > 0) {
         zCombatDamageInfo dmInfo;
         dmInfo.from = trigger;
@@ -553,7 +553,7 @@ void zBehaviorManager::testForBehaviorChange(F32 dt)
     zNPCCommon* npc = (zNPCCommon*)getCurrentBehavior()->getOwner();
     xVec3* npcPos = (xVec3*)xEntGetPos(npc);
     if (getCurrentBehavior()->EscapeNoEnterTransitionAllowable() &&
-        zSpecialTriggersTree::IntersectingSphere(*npcPos, npc->bound.sph.r, 4, 0x400)) {
+        zSpecialTriggersTree::IntersectingSphere(*npcPos, npc->bound.sph.r, eNoEnterVolume, eNPCJumpVolume)) {
         setBehavior(getEscapeNoEnterBehavior());
         return;
     }

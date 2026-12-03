@@ -472,7 +472,7 @@ static void zCamCollideTriggersCamera()
 
         const xTriggerAsset& asset = zEntTriggerAsset(trig);
 
-        if (asset.flags & 0x380f) {
+        if (asset.flags & (eSpecialVolumesMask | eDirectionalTrigger)) {
             continue;
         }
 
@@ -558,14 +558,14 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
         }
 
         if (!start_inside && (end_inside || collide)) {
-            if (!(tasset->flags & 0x1) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
+            if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
                 zEntEvent(trig, eEventEnterCameraTarget);
             }
             trig->entered |= 0x20;
         }
 
         if (!end_inside && (start_inside || collide)) {
-            if (!(tasset->flags & 0x1) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
+            if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
                 zEntEvent(trig, eEventExitCameraTarget);
             }
             trig->entered &= ~0x20;
@@ -573,7 +573,7 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
     }
 
     zEntTrigger* camVolumeTriggers[3];
-    S32 numVolumes = zSpecialTriggersTree::IntersectingSphere(zCamTransitionTarget(), 0.0f, 0x1000, 0, 3, camVolumeTriggers);
+    S32 numVolumes = zSpecialTriggersTree::IntersectingSphere(zCamTransitionTarget(), 0.0f, eCameraTransitionVolume, 0, 3, camVolumeTriggers);
     for (S32 i = 0; i < numVolumes; i++) {
         xCamTransition* camTransition = camVolumeTriggers[i]->camTransition;
         xASSERT_FMT_L(760, camTransition, "Camera Transition Volume %s has no Transition Object!", xSTAssetName(camVolumeTriggers[i]->id));

@@ -253,7 +253,7 @@ void zMeshPosition::AdvanceThroughPortal(S32 side)
 
 bool zMeshPosition::UpdatePositionAutoY(const xVec3& newPos, U16 entFilter)
 {
-    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(newPos, 0.0f, 0x800, entFilter);
+    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(newPos, 0.0f, eHeightVolume, entFilter);
 
     if (trigger) {
         F32 toleranceHigh, toleranceLow;
@@ -370,7 +370,7 @@ bool zMeshPosition::FindAnyValidAutoY(const xVec3& position, U16 entFilter, bool
     zEntTrigger* trigger;
 
     if (entFilter) {
-        trigger = zSpecialTriggersTree::IntersectingSphere(position, 0.0f, 0x800, entFilter);
+        trigger = zSpecialTriggersTree::IntersectingSphere(position, 0.0f, eHeightVolume, entFilter);
     } else {
         trigger = NULL;
     }

@@ -112,11 +112,11 @@ void xSceneAddEnt(xScene* sc, xEnt* ent)
 
         xTriggerAsset* triggerAsset = (xTriggerAsset*)(ent->asset + 1);
 
-        if (triggerAsset->flags & 0x380E) {
+        if (triggerAsset->flags & eSpecialVolumesMask) {
             sc->specialTriggers[sc->numSpecialTriggers] = ent;
             sc->numSpecialTriggers++;
         }
-        else if (!(triggerAsset->flags & 0x10)) {
+        else if (!(triggerAsset->flags & eInteractionVolume)) {
             sc->trigs[sc->numTrigs] = ent;
             sc->numTrigs++;
         }

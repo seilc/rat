@@ -881,7 +881,7 @@ void zNPCCommon::CheckForDrivable(F32)
 void zNPCCommon::CheckForSlowCollisionVolume()
 {
     xVec3 npcPos = frame->mat.pos;
-    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(npcPos, bound.sph.r, 0x8, 0);
+    zEntTrigger* trigger = zSpecialTriggersTree::IntersectingSphere(npcPos, bound.sph.r, eSlowEnemyCollisionVolume, 0);
     if (!inSlowEnemyCollisionVolume && trigger) {
         inSlowEnemyCollisionVolume = true;
     } else if (inSlowEnemyCollisionVolume && !trigger) {

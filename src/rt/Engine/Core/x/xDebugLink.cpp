@@ -126,7 +126,7 @@ eError xDebugLink::UpdateSceneObject(char* receivedBuffer)
                 zEntTrigger& trigger = *(zEntTrigger*)globals.sceneCur->specialTriggers[count];
                 const xTriggerAsset& triggerAsset = trigger.Asset();
 
-                if (triggerAsset.flags & 0x1000) {
+                if (triggerAsset.flags & eCameraTransitionVolume) {
                     if (triggerAsset.camTransition.curveID == mAssetToUpdate) {
                         zEntEvent(NULL, &trigger, eEventDebugReset);
                     }
