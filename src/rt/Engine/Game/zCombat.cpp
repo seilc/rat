@@ -387,7 +387,7 @@ void zCombat::ExplodeCombatTweaks(const char* base, S32 baseSize)
         }
 
         sprintf(buffer + baseSize, "|States|%s|Effect", statename);
-        xTWEAK(buffer, &asset->effect, 0, 0x41, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->effect, 0, zAE_COUNT, NULL, NULL, 2);
         sprintf(buffer + baseSize, "|States|%s|Hit Effect", statename);
         xTWEAK(buffer, &asset->hitEffect, 0, 10, NULL, NULL, 2);
         sprintf(buffer + baseSize, "|States|%s|Blur|Start", statename);
@@ -848,7 +848,7 @@ void zCombat::CheckForHit(xEnt* attacker)
 
 void zCombat::StartEffect(xEnt* attacker)
 {
-    if (runningAttack->effect & 0x1) {
+    if (runningAttack->effect & zAE_SIMPLE_STREAK) {
         if (attacker == CURPLAYERS[0] || attacker == CURPLAYERS[1]) {
             zCommonPlayerUpgradeLevel meleeUpgrade = ((zCommonPlayer*)attacker)->GetUpgradeLevel(ezCommonPlayerUpgradeType_Melee);
             if (meleeUpgrade == ezCommonPlayerUpgradeLevel_Level2)
@@ -858,31 +858,31 @@ void zCombat::StartEffect(xEnt* attacker)
         }
     }
 
-    if (runningAttack->effect & 0x20) {
+    if (runningAttack->effect & zAE_TWO_BONE_STREAK) {
         xFAIL_MSG_L(1196, "Sorry, two bone streak is not currently supported.");
     }
 
-    if (runningAttack->effect & 0x10) {
+    if (runningAttack->effect & zAE_FIST_CONE) {
         xFAIL_MSG_L(1199, "Sorry, fist_cone is not currently supported.");
     }
 
-    if (runningAttack->effect & 0x2) {
+    if (runningAttack->effect & zAE_BODY_SLAM_RINGS) {
         zCombatEffects::start_slam_drop_ribbon();
         effectParam = 1;
     }
 
-    if (runningAttack->effect & 0x4) {
+    if (runningAttack->effect & zAE_BODY_SLAM_DROP) {
         zCombatEffects::start_slam_drop_ribbon();
     }
 
-    if (runningAttack->effect & 0x8) {
+    if (runningAttack->effect & zAE_BODY_SLAM_LAND) {
         zCombatEffects::start_slam_land_ribbon();
     }
 }
 
 void zCombat::StopEffect(xEnt*)
 {
-    if ((runningAttack->effect & 0x1) || (runningAttack->effect & 0x20)) {
+    if ((runningAttack->effect & zAE_SIMPLE_STREAK) || (runningAttack->effect & zAE_TWO_BONE_STREAK)) {
         punchEffect.Stop();
     }
 }
@@ -901,12 +901,12 @@ void zCombat::RenderAfterEffect(xEnt*)
 
 void zCombat::UpdateEffect(xEnt* attacker, F32 dt)
 {
-    if (runningAttack->effect & 0x1) {
+    if (runningAttack->effect & zAE_SIMPLE_STREAK) {
         F32 startDiff = runningAttackTimer - runningAttack->effectStart;
         punchEffect.Update(runningAttack, attacker, MIN(startDiff, dt));
     }
 
-    if (runningAttack->effect & 0x2) {
+    if (runningAttack->effect & zAE_BODY_SLAM_RINGS) {
         static xFXRing sBodySlamRing[3] = {
             { 0xD7763300, 1.0f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.5f, 6.0f, M_PI_2, -M_PI_2, 0.5f, -0.25f, { 0xff, 0xff, 0xff, 0xff }, 32, 3, 1 },
             { 0xD7763300, 1.5f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.75f, 7.0f, M_PI_2, -M_PI_2, 0.375f, -0.1875f, { 0x7f, 0x7f, 0x7f, 0x7f }, 32, 2, 1 },
@@ -930,18 +930,18 @@ void zCombat::UpdateEffect(xEnt* attacker, F32 dt)
         }
     }
 
-    if (runningAttack->effect & 0x4) {
+    if (runningAttack->effect & zAE_BODY_SLAM_DROP) {
         zCombatEffects::update_slam_drop_ribbon(*xEntGetPos(attacker), dt);
     }
 
-    if (runningAttack->effect & 0x8) {
+    if (runningAttack->effect & zAE_BODY_SLAM_LAND) {
         zCombatEffects::update_slam_land_ribbon(*xEntGetPos(attacker), dt);
     }
 }
 
 void zCombat::ContinueEffect()
 {
-    if (runningAttack->effect & 0x1) {
+    if (runningAttack->effect & zAE_SIMPLE_STREAK) {
         punchEffect.Continue(runningAttack);
     }
 }

@@ -62,7 +62,7 @@ void zAnimCacheCreateData(zCombatAttack* attackTableStates, U32 attackTableCount
 {
     xASSERT_FMT_L(84, attackTableStates && animPlay, "Invalid data passed into zAnimCacheCreateData");
     for (U32 i = 0; i < attackTableCount; i++) {
-        if (attackTableStates[i].effect != 1) {
+        if (attackTableStates[i].effect != zAE_SIMPLE_STREAK) {
             continue;
         }
 
