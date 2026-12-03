@@ -159,10 +159,10 @@ void RemyMeleeHit(xEnt* hitter, const zCombatAttack* runningAttack, xEnt* hittee
 
     switch (runningAttack->hitEffect) {
     case zAHE_PUNCH_NORMAL:
-        ((zRemyPlayer*)hitter)->Rumble(0);
+        ((zRemyPlayer*)hitter)->Rumble(ezCommonPlayerRumbleType_Small);
         break;
     case zAHE_PUNCH_HUGE:
-        ((zRemyPlayer*)hitter)->Rumble(1);
+        ((zRemyPlayer*)hitter)->Rumble(ezCommonPlayerRumbleType_Medium);
         break;
     }
 
