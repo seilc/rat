@@ -323,9 +323,7 @@ U32 zMenuLoop(S32 force_draw_black)
 
         time_last = time_current;
 
-#if DEBUG || RELEASE
-        gPendingStats.cpu = iTimeGet();
-#endif
+        xSTATS_BEGIN_CPU();
         xPadUpdateAllPads(time_elapsed);
         xTRCUpdate(0);
 
@@ -370,9 +368,7 @@ U32 zMenuLoop(S32 force_draw_black)
             xScrFxDrawScreenSizeRectangle();
         }
 
-#if DEBUG || RELEASE
-        gPendingStats.cpu = iTimeGet() - gPendingStats.cpu;
-#endif
+        xSTATS_END_CPU();
         xDrawEnd();
 
         if (IsPS2Demo() && xglobals->PS2demo->quit) {
