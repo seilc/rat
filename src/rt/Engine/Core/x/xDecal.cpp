@@ -57,7 +57,7 @@ namespace
 {
     inline bool is_conveyor_belt(xEnt* ent)
     {
-        return ent && ent->baseType == eBaseTypePlatform && ent->subType == 6;
+        return ent && ent->baseType == eBaseTypePlatform && ent->subType == ePlatformTypeConvBelt;
     }
 
     namespace tweak
