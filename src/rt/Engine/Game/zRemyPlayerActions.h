@@ -5,7 +5,15 @@
 
 enum ezRemyPlayerActions
 {
-    ezRemyPlayerActions_Carry = 0x23
+    ezRemyPlayerActions_Carry = 0x23,
+    ezRemyPlayerActions_GrabWhif,
+    ezRemyPlayerActions_UseGeneric,
+    ezRemyPlayerActions_UseAttract,
+    ezRemyPlayerActions_UseRepel,
+    ezRemyPlayerActions_UseSwipe,
+    ezRemyPlayerActions_UseHide,
+    ezRemyPlayerActions_UseGlide,
+    ezRemyPlayerActions_UseRoll
 };
 
 class zBallForces
@@ -29,7 +37,7 @@ class zRemyPlayerCarry : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x23; }
+    virtual U32 GetID() { return ezRemyPlayerActions_Carry; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -113,7 +121,7 @@ class zRemyPlayerUseGeneric : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x25; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseGeneric; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Update(F32 dt);
@@ -131,7 +139,7 @@ class zRemyPlayerUseSwipe : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x28; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseSwipe; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Update(F32 dt);
@@ -147,7 +155,7 @@ class zRemyPlayerUseHide : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x29; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseHide; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -163,7 +171,7 @@ class zRemyPlayerUseAttract : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x26; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseAttract; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -179,7 +187,7 @@ class zRemyPlayerUseRepel : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x27; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseRepel; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -195,7 +203,7 @@ class zRemyPlayerUseGlide : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x2A; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseGlide; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -216,7 +224,7 @@ class zRemyPlayerUseRoll : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x2B; }
+    virtual U32 GetID() { return ezRemyPlayerActions_UseRoll; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -241,7 +249,7 @@ class zRemyPlayerGrabWhif : public zCommonPlayerAction
 public:
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x24; }
+    virtual U32 GetID() { return ezRemyPlayerActions_GrabWhif; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Update(F32 dt);

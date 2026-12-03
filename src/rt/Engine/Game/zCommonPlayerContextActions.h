@@ -22,7 +22,7 @@ public:
     static const char* GetTransitionString() { return "Tightrope*"; }
 
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x12; }
+    virtual U32 GetID() { return ezCommonPlayerActions_Tightrope; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -78,7 +78,7 @@ public:
     static const char* GetTransitionString() { return "PoleSwingFling*"; }
 
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16, F32, U32, U32);
-    virtual U32 GetID() { return 0x13; }
+    virtual U32 GetID() { return ezCommonPlayerActions_PoleSwing; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -125,7 +125,7 @@ class zPlayerTrampoline : public zPlayerSpringboard
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x14; }
+    virtual U32 GetID() { return ezCommonPlayerActions_Trampoline; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -159,7 +159,7 @@ class zPlayerBoardLaunch : public zCommonPlayerAction
 public:
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x15; }
+    virtual U32 GetID() { return ezCommonPlayerActions_BoardLaunch; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -182,7 +182,7 @@ public:
     static void anSpringboardBeforeEnter(xAnimPlay* play, xAnimState* state, void*) { ((zPlayerChargeboard*)state->CallbackData)->SpringboardBeforeEnter(play, state); }
 
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x16; }
+    virtual U32 GetID() { return ezCommonPlayerActions_Chargeboard; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -204,7 +204,7 @@ class zPlayerActionLaunch : public zPlayerInteraction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x17; }
+    virtual U32 GetID() { return ezCommonPlayerActions_ActionLaunch; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -232,7 +232,7 @@ class zPlayerActionUseLookoutPoint : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x1E; }
+    virtual U32 GetID() { return ezCommonPlayerActions_UseLookoutPoint; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Move(xScene*, F32 dt, xEntFrame*);

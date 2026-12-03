@@ -70,7 +70,7 @@ U32 zPlayerActionRopeClimb::MountedCB(xAnimTransition*, xAnimSingle*)
 void zPlayerActionRopeClimb::AddActionTransitions(xAnimTable* table)
 {
     AddActionTransition(table, "RopeClimbDismount*", "Fall01", NULL, 1000, 0.15f, AnimTransition_Default, 0);
-    manager->AddStandardTransitionsTo(0x19, table, "RopeClimbUp* RopeClimbDown*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_RopeJump, table, "RopeClimbUp* RopeClimbDown*");
 }
 
 void zPlayerActionRopeClimb::AddInternalTransitions(xAnimTable* table)

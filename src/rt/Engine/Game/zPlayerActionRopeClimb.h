@@ -7,7 +7,7 @@ class zPlayerActionRopeClimb : public zPlayerContextAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x18; }
+    virtual U32 GetID() { return ezCommonPlayerActions_RopeClimb; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -35,7 +35,7 @@ public:
     const char* GetTransitionString() { return "RopeJump*"; }
 
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x19; }
+    virtual U32 GetID() { return ezCommonPlayerActions_RopeJump; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
 

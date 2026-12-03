@@ -7,7 +7,7 @@ class zPlayerActionWallRun : public zCommonPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x1A; }
+    virtual U32 GetID() { return ezCommonPlayerActions_WallRun; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
@@ -37,7 +37,7 @@ class zPlayerActionWallRunJump : public zPlayerAction
 {
 public:
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x1B; }
+    virtual U32 GetID() { return ezCommonPlayerActions_WallRunJump; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
     virtual void Begin();

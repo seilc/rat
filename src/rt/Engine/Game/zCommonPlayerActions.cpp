@@ -16,32 +16,32 @@
 
 void zCommonPlayerActionsNormalTransitions(zPlayerActionManager* manager, xAnimTable* table, const char* fromState, U16 priority, F32 blend, U32 flags, U32 userFlags)
 {
-    manager->AddTransitionsTo(0, table, fromState, priority, blend, flags | AnimTransition_Default, userFlags);
-    manager->AddTransitionsTo(2, table, fromState, priority, blend, flags | AnimTransition_Default, userFlags);
-    manager->AddTransitionsTo(3, table, fromState, priority, blend, flags | AnimTransition_Default, userFlags);
-    manager->AddTransitionsTo(4, table, fromState, priority + 100, blend, flags | AnimTransition_Default, userFlags);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Idle, table, fromState, priority, blend, flags | AnimTransition_Default, userFlags);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Walk, table, fromState, priority, blend, flags | AnimTransition_Default, userFlags);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Run, table, fromState, priority, blend, flags | AnimTransition_Default, userFlags);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Slip, table, fromState, priority + 100, blend, flags | AnimTransition_Default, userFlags);
 }
 
 void zCommonPlayerActionsAirTransitions(zPlayerActionManager* manager, xAnimTable* table, const char* transitionString)
 {
-    manager->AddStandardTransitionsTo(8, table, transitionString);
-    manager->AddStandardTransitionsTo(0xB, table, transitionString);
-    manager->AddStandardTransitionsTo(0xC, table, transitionString);
-    manager->AddStandardTransitionsTo(0xD, table, transitionString);
-    manager->AddStandardTransitionsTo(0xE, table, transitionString);
-    manager->AddStandardTransitionsTo(0x13, table, transitionString);
-    manager->AddStandardTransitionsTo(0x12, table, transitionString);
-    manager->AddStandardTransitionsTo(0x15, table, transitionString);
-    manager->AddStandardTransitionsTo(0x18, table, transitionString);
-    manager->AddStandardTransitionsTo(0x1C, table, transitionString);
-    manager->AddStandardTransitionsTo(6, table, transitionString);
-    manager->AddTransitionsTo(7, table, transitionString, 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Ledge, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PoleSwing, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Tightrope, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_BoardLaunch, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_RopeClimb, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, transitionString);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_DoubleJump, table, transitionString);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Fall, table, transitionString, 1000, 0.15f, AnimTransition_Default, 0);
 }
 
 U32 zCommonPlayerAction::LandCheck(xAnimTransition*, xAnimSingle*)
 {
-    if (player->actionManager.GetCurrentActionID() == 5 &&
-        !((zPlayerJump*)player->actionManager.GetAction(5))->CanLand())
+    if (player->actionManager.GetCurrentActionID() == ezCommonPlayerActions_Jump &&
+        !((zPlayerJump*)player->actionManager.GetAction(ezCommonPlayerActions_Jump))->CanLand())
         return 0;
     return (player->Get_floor_collision() && !player->Get_floor_is_npc()) && player->frame->vel.y <= 0.01f;
 }
@@ -125,22 +125,22 @@ void zPlayerIdle::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerIdle::AddTransitionsTo(zPlayerActionManager* manager, xAnimTable* table, const char* state)
 {
-    manager->AddStandardTransitionsTo(0x21, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WalkStart, table, state);
 
-    manager->AddStandardTransitionsTo(3, table, state);
-    manager->AddStandardTransitionsTo(4, table, state);
-    manager->AddStandardTransitionsTo(5, table, state);
-    manager->AddStandardTransitionsTo(9, table, state);
-    manager->AddStandardTransitionsTo(0xA, table, state);
-    manager->AddStandardTransitionsTo(0xC, table, state);
-    manager->AddStandardTransitionsTo(0xD, table, state);
-    manager->AddStandardTransitionsTo(0xE, table, state);
-    manager->AddStandardTransitionsTo(0x10, table, state);
-    manager->AddStandardTransitionsTo(0x11, table, state);
-    manager->AddStandardTransitionsTo(7, table, state);
-    manager->AddStandardTransitionsTo(0x17, table, state);
-    manager->AddStandardTransitionsTo(0x16, table, state);
-    manager->AddStandardTransitionsTo(0x1E, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Slip, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Fall, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, state);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, state);
 }
 
 void zPlayerIdle::AddActionTransitions(xAnimTable* table)
@@ -251,21 +251,21 @@ void zPlayerSkidStop::AddStates(xAnimTable* table)
 
 void zPlayerSkidStop::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddTransitionsTo(0, table, GetTransitionString(), 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString(), 1000, 0.15f, AnimTransition_Default, 0);
 
-    manager->AddStandardTransitionsTo(2, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(3, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(4, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(5, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(9, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xE, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1E, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Walk, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Slip, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, GetTransitionString());
 }
 
 void zPlayerSkidStop::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -298,32 +298,32 @@ void zPlayerWalkStart::AddStates(xAnimTable* table)
 
 void zPlayerWalkStart::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(1, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SkidStop, table, GetTransitionString());
 
-    manager->AddTransitionsTo(0, table, GetTransitionString(), 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString(), 1000, 0.15f, AnimTransition_Default, 0);
 
-    zPlayerIdle* idle = (zPlayerIdle*)manager->GetAction(0);
+    zPlayerIdle* idle = (zPlayerIdle*)manager->GetAction(ezCommonPlayerActions_Idle);
     idle->AddStartWalkTransitionsFrom(table, "StartWalk01");
 
-    manager->AddTransitionsTo(2, table, GetTransitionString(), 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Walk, table, GetTransitionString(), 1000, 0.15f, AnimTransition_Default, 0);
 
-    manager->AddStandardTransitionsTo(3, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(4, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(5, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(7, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(9, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x16, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1E, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1C, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1F, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Slip, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Fall, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PushPull, table, GetTransitionString());
 
-    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(0xE);
+    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(ezCommonPlayerActions_Defeated);
     defeated->AddMovingTransitionsFrom(table, GetTransitionString());
 
     AddStandardTransitionsFrom(table, GetTransitionString());
@@ -347,28 +347,28 @@ void zPlayerWalk::AddStates(xAnimTable* table)
 
 void zPlayerWalk::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(1, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(3, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(4, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(5, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(7, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(9, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x16, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1E, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1C, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1F, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SkidStop, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Slip, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Fall, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PushPull, table, GetTransitionString());
 
-    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(0xE);
+    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(ezCommonPlayerActions_Defeated);
     defeated->AddMovingTransitionsFrom(table, GetTransitionString());
 
-    zPlayerRun* run = (zPlayerRun*)manager->GetAction(3);
+    zPlayerRun* run = (zPlayerRun*)manager->GetAction(ezCommonPlayerActions_Run);
     run->AddWalkTransitionsFrom(table, "Walk01");
 
     AddStandardTransitionsFrom(table, GetTransitionString());
@@ -419,34 +419,34 @@ void zPlayerRun::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerRun::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(1, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(2, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(4, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(9, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x16, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1A, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1E, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1C, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1F, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x20, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SkidStop, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Walk, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Slip, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallRun, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PushPull, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dash, table, GetTransitionString());
 
-    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(5);
+    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(ezCommonPlayerActions_Jump);
     jump->AddRunningTransitionsFrom(table, GetTransitionString());
 
-    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(7);
+    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(ezCommonPlayerActions_Fall);
     fall->AddRunningTransitionsFrom(table, GetTransitionString());
 
-    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(0xE);
+    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(ezCommonPlayerActions_Defeated);
     defeated->AddMovingTransitionsFrom(table, GetTransitionString());
 
-    zPlayerWalk* walk = (zPlayerWalk*)manager->GetAction(2);
+    zPlayerWalk* walk = (zPlayerWalk*)manager->GetAction(ezCommonPlayerActions_Walk);
     walk->AddRunTransitionsFrom(table, "Run01");
 }
 
@@ -495,21 +495,21 @@ void zPlayerSlip::AddStates(xAnimTable* table)
 
 void zPlayerSlip::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(2, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(3, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(7, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(9, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1E, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x16, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Walk, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Fall, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, GetTransitionString());
 
-    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(0xE);
+    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(ezCommonPlayerActions_Defeated);
     defeated->AddMovingTransitionsFrom(table, GetTransitionString());
 }
 
@@ -589,22 +589,22 @@ void zPlayerJump::AddTransitionsFrom(xAnimTable* table, const char* fromStates, 
 
 void zPlayerJump::AddActionTransitions(xAnimTable* table)
 {
-    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(7);
+    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(ezCommonPlayerActions_Fall);
     fall->AddMatchedTransitionsFrom(table, "JumpStart{#}");
 
-    zPlayerDoubleJump* doubleJump = (zPlayerDoubleJump*)manager->GetAction(6);
+    zPlayerDoubleJump* doubleJump = (zPlayerDoubleJump*)manager->GetAction(ezCommonPlayerActions_DoubleJump);
     doubleJump->AddMatchedTransitionsFrom(table, "JumpStart{#}");
 
-    manager->AddStandardTransitionsTo(8, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xB, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xE, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x13, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x12, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x15, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x18, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1C, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Ledge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PoleSwing, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Tightrope, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_BoardLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_RopeClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, GetTransitionString());
 }
 
 void zPlayerJump::AddRunningTransitionsFrom(xAnimTable* table, const char* fromStates)
@@ -615,7 +615,7 @@ void zPlayerJump::AddRunningTransitionsFrom(xAnimTable* table, const char* fromS
 U32 zPlayerJump::JumpCheck(xAnimTransition*, xAnimSingle*)
 {
     return (player->GetPlayerInput().pressed.jump &&
-            ((player->Get_floor_collision() || manager->GetCurrentActionID() == 0x12) ||
+            ((player->Get_floor_collision() || manager->GetCurrentActionID() == ezCommonPlayerActions_Tightrope) ||
              (player->GetFallingTime() < 0.2f && !player->Get_floor_is_npc()))) &&
            (!player->GetFloorEntity() || player->GetFloorEntity()->baseType != eBaseTypeNPC);
 }
@@ -702,17 +702,17 @@ void zPlayerDoubleJump::AddStates(xAnimTable* table)
 
 void zPlayerDoubleJump::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(8, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xB, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xE, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x13, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x12, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x18, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x15, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Ledge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PoleSwing, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Tightrope, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_RopeClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_BoardLaunch, table, GetTransitionString());
 
-    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(7);
+    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(ezCommonPlayerActions_Fall);
     fall->AddMatchedTransitionsFrom(table, "DoubleJump{#}");
 }
 
@@ -744,8 +744,8 @@ void zPlayerDoubleJump::Reset()
 
 void zPlayerDoubleJump::Timestep(F32)
 {
-    if (doubleJumped && manager->GetCurrentActionID() != 7 && manager->GetCurrentActionID() != 5 &&
-        manager->GetCurrentActionID() != 6) {
+    if (doubleJumped && manager->GetCurrentActionID() != ezCommonPlayerActions_Fall && manager->GetCurrentActionID() != ezCommonPlayerActions_Jump &&
+        manager->GetCurrentActionID() != ezCommonPlayerActions_DoubleJump) {
         doubleJumped = false;
     }
 }
@@ -763,21 +763,21 @@ void zPlayerFall::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerFall::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0xB, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x12, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x18, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x13, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xF, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x15, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1C, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Ledge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Tightrope, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_RopeClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PoleSwing, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_FallToDeath, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_BoardLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, GetTransitionString());
 
-    manager->AddStandardTransitionsTo(8, table, "Fall#");
-    zPlayerLand* land = (zPlayerLand*)manager->GetAction(8);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, "Fall#");
+    zPlayerLand* land = (zPlayerLand*)manager->GetAction(ezCommonPlayerActions_Land);
     land->AddHighTransitionsFrom(table, "FallHigh#");
 
-    zPlayerDoubleJump* doubleJump = (zPlayerDoubleJump*)manager->GetAction(6);
+    zPlayerDoubleJump* doubleJump = (zPlayerDoubleJump*)manager->GetAction(ezCommonPlayerActions_DoubleJump);
     doubleJump->AddMatchedTransitionsFrom(table, "Fall{#}");
 }
 
@@ -817,34 +817,34 @@ void zPlayerLand::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerLand::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(5, table, "Land01 LandHigh02");
-    manager->AddStandardTransitionsTo(0xA, table, "Land01 LandHigh#");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, "Land01 LandHigh02");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, "Land01 LandHigh#");
 
-    manager->AddStandardTransitionsTo(2, table, "Land01 LandHigh02");
-    manager->AddTransitionsTo(2, table, "Land02 LandHigh01", 1000, 0.15f, AnimTransition_Default, 0);
-    manager->AddStandardTransitionsTo(3, table, "Land01 LandHigh02");
-    manager->AddTransitionsTo(3, table, "Land02 LandHigh01", 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Walk, table, "Land01 LandHigh02");
+    manager->AddTransitionsTo(ezCommonPlayerActions_Walk, table, "Land02 LandHigh01", 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, "Land01 LandHigh02");
+    manager->AddTransitionsTo(ezCommonPlayerActions_Run, table, "Land02 LandHigh01", 1000, 0.15f, AnimTransition_Default, 0);
 
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xE, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1E, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x16, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_UseLookoutPoint, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, GetTransitionString());
 
-    manager->AddTransitionsTo(3, table, "Land# LandHigh02", 1000, 0.15f, AnimTransition_Default, 0);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Run, table, "Land# LandHigh02", 1000, 0.15f, AnimTransition_Default, 0);
 
-    zPlayerIdle* idle = (zPlayerIdle*)manager->GetAction(0);
+    zPlayerIdle* idle = (zPlayerIdle*)manager->GetAction(ezCommonPlayerActions_Idle);
     idle->AddRunningLandTransitionsFrom(table, "Land02");
 
-    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(5);
+    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(ezCommonPlayerActions_Jump);
     jump->AddRunningTransitionsFrom(table, "Land02");
 
     zCommonPlayerActionsNormalTransitions(manager, table, "Land# LandHigh02", 1000, 0.0f);
 
-    manager->AddStandardTransitionsTo(0x20, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dash, table, GetTransitionString());
 }
 
 void zPlayerLand::AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates)
@@ -909,7 +909,7 @@ void zPlayerTriggered::AddStates(xAnimTable* table)
 
 void zPlayerTriggered::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddTransitionsTo(0, table, "Triggered#", 2000, 0.15f, AnimTransition_Default, 0);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Idle, table, "Triggered#", 2000, 0.15f, AnimTransition_Default, 0);
 }
 
 void zPlayerTriggered::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -988,9 +988,9 @@ void zPlayerDodge::AddActionTransitions(xAnimTable* table)
     AddActionTransition(table, "Dodge*", "Run01", anDodgeRunCheck, 1000, 0.2f, 0, 0);
     AddActionTransition(table, "Dodge*", "AttackPunch1L01", anDodgePunchCheck, 1000, 0.1f, 0, 0);
 
-    manager->AddStandardTransitionsTo(0xD, table, "Dodge*");
-    manager->AddStandardTransitionsTo(0xE, table, "Dodge*");
-    manager->AddStandardTransitionsTo(0xC, table, "Dodge*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "Dodge*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, "Dodge*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, "Dodge*");
 }
 
 void zPlayerDodge::AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates)
@@ -1102,7 +1102,7 @@ U32 zPlayerDodge::DodgeJumpCheck(xAnimTransition* tran, xAnimSingle* anim)
         return 0;
     }
 
-    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(5);
+    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(ezCommonPlayerActions_Jump);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1424 : 1418, jump, "In order for this transition to exist, there should be a jump");
     return jump->JumpCheck(tran, anim);
 }
@@ -1113,7 +1113,7 @@ U32 zPlayerDodge::DodgeWalkCheck(xAnimTransition* tran, xAnimSingle* anim)
         return 0;
     }
 
-    zPlayerWalk* action = (zPlayerWalk*)manager->GetAction(2);
+    zPlayerWalk* action = (zPlayerWalk*)manager->GetAction(ezCommonPlayerActions_Walk);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1438 : 1432, action, "In order for this transition to exist, there should be a walk");
     return action->WalkCheck(tran, anim);
 }
@@ -1124,7 +1124,7 @@ U32 zPlayerDodge::DodgeRunCheck(xAnimTransition* tran, xAnimSingle* anim)
         return 0;
     }
 
-    zPlayerRun* action = (zPlayerRun*)manager->GetAction(3);
+    zPlayerRun* action = (zPlayerRun*)manager->GetAction(ezCommonPlayerActions_Run);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1452 : 1446, action, "In order for this transition to exist, there should be a run");
     return action->RunCheck(tran, anim);
 }
@@ -1135,7 +1135,7 @@ U32 zPlayerDodge::DodgePunchCheck(xAnimTransition* tran, xAnimSingle* anim)
         return 0;
     }
 
-    zPlayerPunch* action = (zPlayerPunch*)manager->GetAction(0x10);
+    zPlayerPunch* action = (zPlayerPunch*)manager->GetAction(ezCommonPlayerActions_Punch);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1466 : 1460, action, "In order for this transition to exist, there should be a punch");
     return action->PunchButtonCheck(tran, anim);
 }
@@ -1181,15 +1181,15 @@ void zPlayerLedge::AddAttacks(zCombatAttack* attackStates, U16 bone, zCombatAtta
 
 void zPlayerLedge::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0xD, table, "Ledge*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "Ledge*");
 
-    manager->AddStandardTransitionsTo(2, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(3, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(5, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xE, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x10, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Walk, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, GetTransitionString());
 
     zCommonPlayerActionsNormalTransitions(manager, table, GetTransitionString(), 1000, 0.1f);
 }
@@ -1261,7 +1261,7 @@ void zPlayerHit::AddInternalTransitions(xAnimTable* table)
 void zPlayerHit::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, "Hit*", 1000, 0.0f);
-    manager->AddStandardTransitionsTo(0xE, table, "Hit*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, "Hit*");
 }
 
 void zPlayerHit::End()
@@ -1306,11 +1306,11 @@ void zPlayerLaunch::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, "LaunchLand*", 1000, 0.0f);
 
-    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(0xE);
+    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(ezCommonPlayerActions_Defeated);
     defeated->AddLandFrontTransitionsFrom(table, "LaunchFront01");
     defeated->AddLandBackTransitionsFrom(table, "LaunchBack01");
 
-    manager->AddStandardTransitionsTo(0xF, table, "Launch*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_FallToDeath, table, "Launch*");
 }
 
 void zPlayerLaunch::End()
@@ -1519,12 +1519,12 @@ void zPlayerPunch::AddStates(xAnimTable* table)
 void zPlayerPunch::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, GetTransitionString(), 1000, 0.15f);
-    manager->AddStandardTransitionsTo(5, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(4, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xE, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Slip, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
 }
 
 void zPlayerPunch::AddInternalTransitions(xAnimTable* table)
@@ -1712,8 +1712,8 @@ void zPlayerSwitchLever::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, "SwitchLeverOff01 SwitchLeverOnLand01", 1000, 0.15f);
 
-    manager->AddStandardTransitionsTo(0xD, table, "SwitchLever*");
-    manager->AddStandardTransitionsTo(0xC, table, "SwitchLever*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "SwitchLever*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, "SwitchLever*");
 
     AddActionTransition(table, "SwitchLever*", "Idle01", anNotInteractingCheck, 1000, 0.15f, 0, 0);
 }
@@ -1821,24 +1821,24 @@ void zCommonPlayerDash::AddInternalTransitions(xAnimTable* table)
 
 void zCommonPlayerDash::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(9, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xA, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x11, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x17, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x16, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1A, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1C, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x1F, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Triggered, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_SwitchLever, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_ActionLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Chargeboard, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallRun, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimb, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PushPull, table, GetTransitionString());
 
-    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(5);
+    zPlayerJump* jump = (zPlayerJump*)manager->GetAction(ezCommonPlayerActions_Jump);
     jump->AddRunningTransitionsFrom(table, GetTransitionString());
 
-    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(7);
+    zPlayerFall* fall = (zPlayerFall*)manager->GetAction(ezCommonPlayerActions_Fall);
     fall->AddRunningTransitionsFrom(table, GetTransitionString());
 
-    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(0xE);
+    zPlayerDefeated* defeated = (zPlayerDefeated*)manager->GetAction(ezCommonPlayerActions_Defeated);
     defeated->AddMovingTransitionsFrom(table, GetTransitionString());
 
     zCommonPlayerActionsNormalTransitions(manager, table, "DashEnd01", 1000, 0.15f);

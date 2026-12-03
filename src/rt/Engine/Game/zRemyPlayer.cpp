@@ -248,16 +248,16 @@ void zRemyPlayer::Init(xEntAsset* asset)
     rightFoot.bone = 0x3E;
     xVec3Init(&rightFoot.lockPos, 0.0f, 0.0f, 0.0f);
 
-    zRemyPlayerPunch* punch = (zRemyPlayerPunch*)actionManager.GetAction(0x10);
+    zRemyPlayerPunch* punch = (zRemyPlayerPunch*)actionManager.GetAction(ezCommonPlayerActions_Punch);
     punch->AddAttacks(remyAttackStates, RemyMeleeHit);
 
-    zPlayerDodge* dodge = (zPlayerDodge*)actionManager.GetAction(0xA);
+    zPlayerDodge* dodge = (zPlayerDodge*)actionManager.GetAction(ezCommonPlayerActions_Dodge);
     dodge->AddAttacks(remyAttackStates, 0x2A, RemyMeleeHit);
 
-    zPlayerLedge* ledge = (zPlayerLedge*)actionManager.GetAction(0xB);
+    zPlayerLedge* ledge = (zPlayerLedge*)actionManager.GetAction(ezCommonPlayerActions_Ledge);
     ledge->AddAttacks(remyAttackStates, 0x2A, RemyMeleeHit);
 
-    zRemyPlayerUseSwipe* swipe = (zRemyPlayerUseSwipe*)actionManager.GetAction(0x25);
+    zRemyPlayerUseSwipe* swipe = (zRemyPlayerUseSwipe*)actionManager.GetAction(ezRemyPlayerActions_UseGeneric); // BUG: should be ezRemyPlayerActions_UseSwipe
     swipe->AddAttacks(remyAttackStates, RemyMeleeHit);
 
     InitCombat(remyAttackStates, NUM_REMY_ATTACK_STATES);
@@ -486,7 +486,7 @@ void zRemyPlayer::BoundUpdate(xVec3* _pos)
         BoundUpdateMidSphere(6, PLSBOUND_MIDRADIUS);
     }
 
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
     if (carry->ExtraCarrySphere() && numExtraSpheres + 1 <= MAX_EXTRA_SPHERES) {
         numExtraSpheres++;
         xSphere* itemSphere = &extraSpheres[numExtraSpheres - 1];
@@ -587,7 +587,7 @@ bool zRemyPlayer::AllowInteraction(zInteraction*)
         return false;
     }
 
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
     if (carry->Carrying()) {
         return false;
     }
@@ -851,14 +851,14 @@ F32 zRemyPlayer::InitialDepenetrationVelocity()
 
 void zRemyPlayer::BreakGrab()
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
     carry->BreakGrab();
 }
 
 xVec3 zRemyPlayer::get_target()
 {
     xVec3 centerPos = zCommonPlayer::get_target();
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
     if (carry->Carrying()) {
         centerPos.y -= 0.5f;
     }
@@ -1019,7 +1019,7 @@ void zRemyPlayer::SetUpgrade(zCommonPlayerUpgradeType forThisType, zCommonPlayer
 
     switch (forThisType) {
     case ezCommonPlayerUpgradeType_Melee:
-        punch = (zRemyPlayerPunch*)actionManager.GetAction(0x10);
+        punch = (zRemyPlayerPunch*)actionManager.GetAction(ezCommonPlayerActions_Punch);
         punch->SetUpgradeLevel(remyAttackStates, level);
         break;
     }
@@ -1029,7 +1029,7 @@ void zRemyPlayer::SetUpgrade(zCommonPlayerUpgradeType forThisType, zCommonPlayer
 
 void zRemyPlayer::LoadUpgrades()
 {
-    zRemyPlayerPunch* punch = (zRemyPlayerPunch*)actionManager.GetAction(0x10);
+    zRemyPlayerPunch* punch = (zRemyPlayerPunch*)actionManager.GetAction(ezCommonPlayerActions_Punch);
     punch->SetUpgradeLevel(remyAttackStates, (zCommonPlayerUpgradeLevel)powerUpTbl[ezCommonPlayerUpgradeType_Melee]);
 
     zCommonPlayer::LoadUpgrades();

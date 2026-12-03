@@ -152,17 +152,17 @@ void zPlayerActionWallClimb::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerActionWallClimb::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0x1D, table, "WallClimbing#");
-    manager->AddStandardTransitionsTo(0xD, table, "WallClimbing#");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallClimbJump, table, "WallClimbing#");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "WallClimbing#");
 
-    manager->AddStandardTransitionsTo(2, table, "WallClimbLand01");
-    manager->AddStandardTransitionsTo(3, table, "WallClimbLand01");
-    manager->AddStandardTransitionsTo(5, table, "WallClimbLand01");
-    manager->AddStandardTransitionsTo(0xA, table, "WallClimbLand01");
-    manager->AddStandardTransitionsTo(0xC, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Walk, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Run, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Dodge, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, "WallClimbLand01");
 
-    manager->AddStandardTransitionsTo(0xE, table, "WallClimbLand01");
-    manager->AddStandardTransitionsTo(0x10, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, "WallClimbLand01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Punch, table, "WallClimbLand01");
 
     zCommonPlayerActionsNormalTransitions(manager, table, "WallClimbLand01", 1000, 0.1f);
 }

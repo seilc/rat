@@ -169,17 +169,17 @@ void zRemyPlayerCarry::AddActionTransitions(xAnimTable* table)
     AddActionTransition(table, "Carry*", "Walk01", anGrabKillWalkCheck, 1000, 0.15f, 0, 0);
     AddActionTransition(table, "Carry*", "Run01", anGrabKillRunCheck, 1000, 0.15f, 0, 0);
 
-    manager->AddStandardTransitionsTo(0xE, table, "Carry*");
-    manager->AddStandardTransitionsTo(0xC, table, "Carry*");
-    manager->AddStandardTransitionsTo(0xD, table, "Carry*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Defeated, table, "Carry*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, "Carry*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "Carry*");
 
-    manager->AddStandardTransitionsTo(0x25, table, "CarryWalk# CarryIdle#");
-    manager->AddStandardTransitionsTo(0x26, table, "CarryWalk# CarryIdle#");
-    manager->AddStandardTransitionsTo(0x27, table, "CarryWalk# CarryIdle#");
-    manager->AddStandardTransitionsTo(0x28, table, "CarryWalk# CarryIdle#");
-    manager->AddStandardTransitionsTo(0x29, table, "CarryWalk# CarryIdle#");
-    manager->AddStandardTransitionsTo(0x2A, table, "CarryWalk# CarryIdle#");
-    manager->AddStandardTransitionsTo(0x2B, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseGeneric, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseAttract, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseRepel, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseSwipe, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseHide, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseGlide, table, "CarryWalk# CarryIdle#");
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_UseRoll, table, "CarryWalk# CarryIdle#");
 
     zCommonPlayerActionsNormalTransitions(manager, table, "CarryDrop01", 1000, 0.15f);
 }
@@ -701,7 +701,7 @@ void zRemyPlayerUseGeneric::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseGeneric::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseGeneric01");
 }
 
@@ -762,7 +762,7 @@ void zRemyPlayerUseSwipe::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseSwipe::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseSwipe01");
 }
 
@@ -826,7 +826,7 @@ void zRemyPlayerUseHide::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseHide::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseHide01");
     carry->AddUseEndTransitionsFrom(table, "UseHide*");
 }
@@ -883,7 +883,7 @@ void zRemyPlayerUseAttract::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseAttract::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseAttract01");
     carry->AddUseEndTransitionsFrom(table, "UseAttract*");
 }
@@ -943,7 +943,7 @@ void zRemyPlayerUseRepel::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseRepel::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseRepel01");
     carry->AddUseEndTransitionsFrom(table, "UseRepel*");
 }
@@ -1022,7 +1022,7 @@ void zRemyPlayerUseGlide::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseGlide::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseGlide01");
     carry->AddUseEndTransitionsFrom(table, "UseGlide*");
     carry->AddGlideTransitionsFrom(table, "UseGlide*");
@@ -1166,7 +1166,7 @@ void zRemyPlayerUseRoll::AddStates(xAnimTable* table)
 
 void zRemyPlayerUseRoll::AddActionTransitions(xAnimTable* table)
 {
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddUseTransitionsFrom(table, "UseRoll01");
     carry->AddUseEndTransitionsFrom(table, "UseRoll*");
 }
@@ -1263,7 +1263,7 @@ void zRemyPlayerGrabWhif::AddStates(xAnimTable* table)
 void zRemyPlayerGrabWhif::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, "GrabWhif01", 1000, 0.15f);
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddWhifTransitionsFrom(table, "GrabWhif01");
 }
 
@@ -1296,36 +1296,36 @@ void zRemyPlayerGrabWhif::AddTransitionsFrom(xAnimTable* table, const char* from
 void zRemyPlayerIdle::AddActionTransitions(xAnimTable* table)
 {
     zPlayerIdle::AddActionTransitions(table);
-    manager->AddStandardTransitionsTo(0x23, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x24, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_Carry, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_GrabWhif, table, GetTransitionString());
 }
 
 void zRemyPlayerSkidStop::AddActionTransitions(xAnimTable* table)
 {
     zPlayerSkidStop::AddActionTransitions(table);
-    manager->AddStandardTransitionsTo(0x23, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x24, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_Carry, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_GrabWhif, table, GetTransitionString());
 }
 
 void zRemyPlayerSlip::AddActionTransitions(xAnimTable* table)
 {
     zPlayerSlip::AddActionTransitions(table);
-    manager->AddStandardTransitionsTo(0x23, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x24, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_Carry, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_GrabWhif, table, GetTransitionString());
 }
 
 void zRemyPlayerWalk::AddActionTransitions(xAnimTable* table)
 {
     zPlayerWalk::AddActionTransitions(table);
-    manager->AddStandardTransitionsTo(0x23, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x24, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_Carry, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_GrabWhif, table, GetTransitionString());
 }
 
 void zRemyPlayerRun::AddActionTransitions(xAnimTable* table)
 {
     zPlayerRun::AddActionTransitions(table);
-    manager->AddStandardTransitionsTo(0x23, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x24, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_Carry, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezRemyPlayerActions_GrabWhif, table, GetTransitionString());
 }
 
 void zRemyPlayerPunch::SetUpgradeLevel(zCombatAttack* attackStates, zCommonPlayerUpgradeLevel level)
@@ -1381,9 +1381,9 @@ void zRemyPlayerPunch::AddAttacks(zCombatAttack* attackStates, zCombatAttack::hi
 void zRemyPlayerPunch::AddActionTransitions(xAnimTable* table)
 {
     zPlayerPunch::AddActionTransitions(table);
-    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* carry = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     carry->AddPunchTransitionsFrom(table, GetTransitionString());
-    zRemyPlayerGrabWhif* whif = (zRemyPlayerGrabWhif*)manager->GetAction(0x24);
+    zRemyPlayerGrabWhif* whif = (zRemyPlayerGrabWhif*)manager->GetAction(ezRemyPlayerActions_GrabWhif);
     whif->AddPunchTransitionsFrom(table, GetTransitionString());
 }
 
@@ -1401,7 +1401,7 @@ U32 zRemyPlayerDodge::DodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim)
         return 0;
     }
 
-    zRemyPlayerCarry* action = (zRemyPlayerCarry*)manager->GetAction(0x23);
+    zRemyPlayerCarry* action = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     xASSERT_FMT(action, "In order for this transition to exist, there should be a GetCommonPlayer()->carry action");
     return action->GrabCheck(tran, anim);
 }

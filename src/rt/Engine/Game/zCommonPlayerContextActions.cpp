@@ -135,11 +135,11 @@ void zPlayerTightrope::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerTightrope::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(5, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Jump, table, GetTransitionString());
 
     AddActionTransition(table, "TightropeFall*", "Fall01", NULL, 1000, 0.15f, AnimTransition_Default, 0);
 
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
 
     zCommonPlayerActionsNormalTransitions(manager, table, "TightropeDismount01", 1000, 0.15f);
 
@@ -440,8 +440,8 @@ void zPlayerTightrope::Timestep(F32 dt)
     }
 
     xAnimSingle* playerSingle = CURPLAYERS[0]->model->Anim->Single;
-    if (manager->GetCurrentActionID() == 5 || manager->GetCurrentActionID() == 6 || manager->GetCurrentActionID() == 7 ||
-        (manager->GetCurrentActionID() == 0x12 && !strcmp(playerSingle->State->Name, "TightropeMount01"))) {
+    if (manager->GetCurrentActionID() == ezCommonPlayerActions_Jump || manager->GetCurrentActionID() == ezCommonPlayerActions_DoubleJump || manager->GetCurrentActionID() == ezCommonPlayerActions_Fall ||
+        (manager->GetCurrentActionID() == ezCommonPlayerActions_Tightrope && !strcmp(playerSingle->State->Name, "TightropeMount01"))) {
         if (leanAngle == 0.0f) {
             if (xrand_RandomChance(0.5f))
                 leanAngle = -0.01f;
@@ -508,13 +508,13 @@ void zPlayerPoleSwing::AddInternalTransitions(xAnimTable* table)
 
 void zPlayerPoleSwing::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(8, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, "PoleSwing*");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, "PoleSwing*");
 
     AddActionTransition(table, "PoleSwingFling01", "Fall01", NULL, 1000, 0.5f, AnimTransition_Default, 0);
 
-    manager->AddStandardTransitionsTo(0x13, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x12, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PoleSwing, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Tightrope, table, GetTransitionString());
 }
 
 U32 zPlayerPoleSwing::StartCheck(xAnimTransition*, xAnimSingle*)
@@ -815,21 +815,21 @@ void zPlayerBoardLaunch::AddTransitionsFrom(xAnimTable* table, const char* fromS
     AddActionTransition(table, fromStates, "SpringboardFly01", anStartBounceCheck, priority, blend, flags, userFlags);
     AddActionTransition(table, fromStates, "SpringboardApex01", anStartApexCheck, priority + 1, blend, flags, userFlags);
 
-    manager->AddTransitionsTo(0x14, table, fromStates, priority, blend, flags, userFlags);
-    manager->AddTransitionsTo(0x16, table, fromStates, priority, blend, flags, userFlags);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Trampoline, table, fromStates, priority, blend, flags, userFlags);
+    manager->AddTransitionsTo(ezCommonPlayerActions_Chargeboard, table, fromStates, priority, blend, flags, userFlags);
 }
 
 void zPlayerBoardLaunch::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(0xB, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xC, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xD, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x12, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x13, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0xF, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(8, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(0x15, table, GetTransitionString());
-    manager->AddStandardTransitionsTo(6, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Ledge, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Hit, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Launch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Tightrope, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_PoleSwing, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_FallToDeath, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_BoardLaunch, table, GetTransitionString());
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_DoubleJump, table, GetTransitionString());
 }
 
 void zPlayerBoardLaunch::AddInternalTransitions(xAnimTable* table)

@@ -1211,7 +1211,7 @@ void zCommonPlayer::HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xB
 
     case eEventTriggerAnim:
     {
-        zPlayerTriggered* triggered = (zPlayerTriggered*)actionManager.GetAction(9);
+        zPlayerTriggered* triggered = (zPlayerTriggered*)actionManager.GetAction(ezCommonPlayerActions_Triggered);
         xASSERT_FMT_L(2020, triggered, "No triggered action, but we are triggering an animation");
         triggered->TriggerAnim(toParam[0], from);
         break;
@@ -1477,7 +1477,7 @@ bool zCommonPlayer::Damage(const zCombatDamageInfo& damageInfo)
 bool zCommonPlayer::IsDead() const
 {
     xASSERT_L(2451, GetCombat());
-    return GetCurrentHitPoints() <= 0 || actionManager.GetCurrentActionID() == 0xE;
+    return GetCurrentHitPoints() <= 0 || actionManager.GetCurrentActionID() == ezCommonPlayerActions_Defeated;
 }
 
 F32 zCommonPlayer::GetHealthPercentage()
@@ -1518,12 +1518,12 @@ void zCommonPlayer::ResetHealth()
 
 bool zCommonPlayer::IsFloorColliding() const
 {
-    return zPlayer::IsFloorColliding() || actionManager.GetCurrentActionID() == 0x12;
+    return zPlayer::IsFloorColliding() || actionManager.GetCurrentActionID() == ezCommonPlayerActions_Tightrope;
 }
 
 const xVec3* zCommonPlayer::GetFloorPosition() const
 {
-    if (actionManager.GetCurrentActionID() == 0x12) {
+    if (actionManager.GetCurrentActionID() == ezCommonPlayerActions_Tightrope) {
         return &frame->mat.pos;
     }
 
@@ -1533,7 +1533,7 @@ const xVec3* zCommonPlayer::GetFloorPosition() const
 F32 zCommonPlayer::PredictY(F32 time) const
 {
     if (IsJumping()) {
-        return ((zPlayerJump*)actionManager.GetAction(5))->PredictY(time);
+        return ((zPlayerJump*)actionManager.GetAction(ezCommonPlayerActions_Jump))->PredictY(time);
     }
 
     return zPlayer::PredictY(time);
@@ -1541,7 +1541,7 @@ F32 zCommonPlayer::PredictY(F32 time) const
 
 bool zCommonPlayer::IsJumping() const
 {
-    return actionManager.GetCurrentActionID() == 5;
+    return actionManager.GetCurrentActionID() == ezCommonPlayerActions_Jump;
 }
 
 bool zCommonPlayer::NeedsHealth() const
@@ -3794,7 +3794,7 @@ void zCommonPlayer::MoveJaw(xJawSpeaker speaker, xVec3* jawTranslation, xQuat* j
 F32 zCommonPlayer::GetNoiseLevel()
 {
     F32 noise = 0.0f;
-    if (actionManager.GetCurrentActionID() == 3) {
+    if (actionManager.GetCurrentActionID() == ezCommonPlayerActions_Run) {
         noise = (model->Anim->Single->CurrentSpeed - 1.0f) / 0.5f;
     }
 

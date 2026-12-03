@@ -11,6 +11,7 @@
 #include "zCameraTweak.h"
 #include "zCamMarker.h"
 #include "zCommonPlayer.h"
+#include "zCommonPlayerActions.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"
 #include "zGlobals.h"
@@ -425,7 +426,7 @@ static F32 GetTargetFloorHeight(S32 whichTarget)
 {
     zCommonPlayer* player = (zCommonPlayer*)CURPLAYERS[whichTarget];
     F32 mountY = player->GetFloorPosition()->y;
-    if (player->actionManager.GetCurrentActionID() != 0xb) {
+    if (player->actionManager.GetCurrentActionID() != ezCommonPlayerActions_Ledge) {
         F32 dyFromMount = player->frame->mat.pos.y - mountY;
         if (dyFromMount > 3.5f)
             mountY = player->frame->mat.pos.y;

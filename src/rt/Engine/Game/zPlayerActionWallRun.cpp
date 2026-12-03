@@ -34,8 +34,8 @@ void zPlayerActionWallRun::AddStates(xAnimTable* table)
 
 void zPlayerActionWallRun::AddActionTransitions(xAnimTable* table)
 {
-    manager->AddStandardTransitionsTo(8, table, "WallRunning*Fall#");
-    manager->AddStandardTransitionsTo(0x1B, table, "WallRunningLeft01 WallRunningRight01");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_Land, table, "WallRunning*Fall#");
+    manager->AddStandardTransitionsTo(ezCommonPlayerActions_WallRunJump, table, "WallRunningLeft01 WallRunningRight01");
     AddActionTransition(table, "WallRunning*", "Land02", anLandCheck, 1001, 0.15f, 0, 0);
     AddActionTransition(table, "WallRunning*", "Fall02", NULL, 1000, 0.15f, AnimTransition_Default, 0);
 }

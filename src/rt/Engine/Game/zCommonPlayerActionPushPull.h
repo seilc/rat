@@ -10,7 +10,7 @@ class zCommonPlayerActionPushPull : public zCommonPlayerAction
 public:
     virtual void AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates);
     virtual void AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags);
-    virtual U32 GetID() { return 0x1F; }
+    virtual U32 GetID() { return ezCommonPlayerActions_PushPull; }
     virtual void AddStates(xAnimTable* table);
     virtual void AddInternalTransitions(xAnimTable* table);
     virtual void AddActionTransitions(xAnimTable* table);
