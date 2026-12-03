@@ -2712,9 +2712,8 @@ F32 zNPCCommon::CalcTranslucency()
     screenCenter.x *= FB_XRES;
     screenCenter.y *= FB_YRES;
 
-    xVec3 pointOnSphere;
+    xVec3 pointOnSphere, screenPointOnCircle;
     pointOnSphere.AddScale(bound.sph.center, camMat->up, bound.sph.r);
-    xVec3 screenPointOnCircle;
     globals.screen->world_to_screen(screenPointOnCircle, pointOnSphere);
     screenPointOnCircle.x *= FB_XRES;
     screenPointOnCircle.y *= FB_YRES;

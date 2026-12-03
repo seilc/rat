@@ -532,9 +532,9 @@ void zRatBallPlayerDrive::PreventPoppingThroughWorld(const xVec3* pStartPosition
     F32 rayLength = xVec3Normalize(&direction, &direction);
 
     xRay3 ray;
+    xCollis collision;
     xVec3Copy(&ray.origin, &startPos);
     xVec3Copy(&ray.dir, &direction);
-    xCollis collision;
     ray.max_t = rayLength;
     ray.min_t = 0.0f;
     ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;

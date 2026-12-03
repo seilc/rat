@@ -770,12 +770,12 @@ void zCommonPlayer::UpdateGrabObject(F32 dt)
 
     char tmpStateName[256];
     xAnimSingle* playerAnim = model->Anim->Single;
+    bool finishedAnimation;
     carry.grabbed->penby &= (U8)~k_XENT_COLLTYPE_PC;
     carry.grabbed->chkby &= (U8)~k_XENT_COLLTYPE_PC;
 
     strcpy(tmpStateName, playerAnim->State->Name);
     strcat(tmpStateName, "X");
-    bool finishedAnimation;
     xAnimState* itemAnim = xAnimTableGetState(model->Anim->Table, tmpStateName);
     DECOMP_FORCEREGISTER(finishedAnimation);
     DECOMP_FORCEREGISTER(itemAnim);
