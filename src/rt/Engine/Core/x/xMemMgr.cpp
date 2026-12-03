@@ -765,10 +765,7 @@ void xMemInitHeap(xMemHeap* heap, U32 base, U32 size, U32 flags)
 
 static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* info)
 {
-#if DEBUG
-    S32 guard_size;
-#endif
-    S32 header_size, total, hdr, pre, block, post, dir;
+    S32 guard_size, header_size, total, hdr, pre, block, post, dir;
 
     xASSERT_L(RT_FIRST_PLAYABLE ? 1330 : 1324, heap != NULL);
     xASSERT_L(RT_FIRST_PLAYABLE ? 1331 : 1325, info != NULL);
@@ -842,17 +839,13 @@ void* xMemGrowAlloc(U32 heapID, U32 size, U32 tag)
 void* xMemGrowAlloc(U32 heapID, U32 size)
 #endif
 {
-#if DEBUG
     S32 align;
-#endif
     U32 oldalignsize, newalignsize;
     xMemHeap* heap;
     xMemBlock* hdr;
     xHeapState* sp;
     void* memptr;
-#if DEBUG
     U32 guard;
-#endif
 
     xASSERT_L(RT_FIRST_PLAYABLE ? 1440 : 1434, !iMemHasTempAllocated());
 
@@ -914,9 +907,7 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align, U32 tag)
 void* xMemAlloc(U32 heapID, U32 size, S32 align)
 #endif
 {
-#if RT_FIRST_PLAYABLE
     S32 reservedMem, availMem;
-#endif
     xMemHeap* heap;
     xMemBlock* hdr;
     xHeapState* sp;
@@ -1421,9 +1412,7 @@ void* xMemScratchPush(U32 size, U32 align)
     xASSERT_L(RT_FIRST_PLAYABLE ? 2576 : 2566, size > 0);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 2578 : 2568, scratch_allocations < MAX_SCRATCH_ALLOC, "Reached scratch-pad allocation limit.  Try not to make so many tiny allocations.");
 
-#if DEBUG
     bool rendering = xglobals->inLoadingScreen || RwCameraGetCurrentCamera() != NULL;
-#endif
 
     U8* scratch = scratch_buffer;
 

@@ -99,9 +99,7 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
 
     xASSERT_L(127, (options & xMEMORYOPT_ALIGN_MASK) >> xMEMORYOPT_ALIGN_SHIFT <= 4);
 
-#if DEBUG || RELEASE
     bool updateLargestBlock = false;
-#endif
 
     FreeNode* node;
 

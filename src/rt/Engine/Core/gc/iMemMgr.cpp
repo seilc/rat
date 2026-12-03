@@ -171,9 +171,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
         return resourceArena;
     }
 
-#if DEBUG || RELEASE
     bool warned = false;
-#endif
 
     if (size <= fixed4.GetElementSize()) {
         void* test = fixed4.Allocate(size, options, __FILE__, __FUNCTION__, RT_FIRST_PLAYABLE ? 221 : 217);
@@ -249,9 +247,7 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #endif
     }
 
-#if DEBUG || RELEASE
     U32 oldSize = size;
-#endif
     if (size <= 48) {
         size = (size + 47) & ~31;
         size -= 16;
