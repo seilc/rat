@@ -266,7 +266,7 @@ found:
     add.zeus_back_offset = 0.1f;
     add.zeus_side_offset = 0.1f;
     add.rand_radius = 15.0f;
-    add.flags = 0x10;
+    add.flags = f_LIGHTNING_NODECAY;
 
     egen->lfx[0] = zLightningAdd(&add);
 
@@ -284,7 +284,7 @@ found:
     add.thickness = 0.3f;
     add.segmentsPerMeter = 3.0f;
     add.rand_radius = 10.0f;
-    add.flags = 0x10;
+    add.flags = f_LIGHTNING_NODECAY;
 
     egen->lfx[1] = zLightningAdd(&add);
 }
