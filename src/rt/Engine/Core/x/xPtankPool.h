@@ -88,9 +88,7 @@ struct ptank_pool__color_mat : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_COLOR_MAT);
             if (!valid()) {
                 return;
@@ -133,9 +131,7 @@ struct ptank_pool__color_mat_uv2 : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_COLOR_MAT_UV2);
             if (!valid()) {
                 return;
@@ -182,9 +178,7 @@ struct ptank_pool__pos_color_size : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_POS_COLOR_SIZE);
             if (!valid()) {
                 return;
@@ -235,9 +229,7 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_POS_COLOR_SIZE_UV2);
             if (!valid()) {
                 return;
@@ -290,9 +282,7 @@ struct ptank_pool__pos_color_size_rot : ptank_pool
     void next()
     {
         if (used >= BLOCK_SIZE) {
-            if (valid()) {
-                unlock_block();
-            }
+            if (valid()) unlock_block();
             grab_block(PGT_POS_COLOR_SIZE_ROT);
             if (!valid()) {
                 return;
