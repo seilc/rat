@@ -795,7 +795,7 @@ void zCommonPlayer::UpdateGrabObject(F32 dt)
         xVec3 tmptran;
         xQuat tmpquat;
         F32 time = 0.03336667f + model->Anim->Single->Time;
-        (void)time;
+        DECOMP_FORCEVREGS(time);
         xAnimFileEval(itemAnim->Data, time, model->Anim->Single->BilinearLerp, 1, &tmptran, &tmpquat);
         xAnimSingle* single = model->Anim->Single;
         if (single->Blend && single->Blend->State) {

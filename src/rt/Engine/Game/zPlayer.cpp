@@ -1199,7 +1199,7 @@ void zPlayer::UpdatePlayerDrive(F32 dt)
         xASSERT_L(1796, platform);
 
         if (platform->subType == ePlatformTypeTeeter) {
-            (void)platform;
+            DECOMP_FORCEVREGS(platform);
         }
     }
 }

@@ -410,7 +410,7 @@ void zUICustomParrBestScreen::SetCompletedGoalsFlags()
     DECOMP_FORCEREGISTER(i);
     (void)i;
     (void)this;
-    (void)(passed ? points : goal);
+    DECOMP_FORCEVREGS(passed ? points : goal);
 }
 
 void zUICustomParrBestScreen::SetupText()
@@ -438,10 +438,10 @@ void zUICustomParrBestScreen::SetupText()
     DECOMP_FORCEREGISTER(i);
     (void)i;
     (void)this;
-    (void)(passed ? points : goal);
-    (void)(passed ? points : goal);
-    (void)(passed ? points : goal);
-    (void)(passed ? points : goal);
+    DECOMP_FORCEVREGS(passed ? points : goal);
+    DECOMP_FORCEVREGS(passed ? points : goal);
+    DECOMP_FORCEVREGS(passed ? points : goal);
+    DECOMP_FORCEVREGS(passed ? points : goal);
 }
 
 void zUICustomParrBestScreen::AllocateBuffers()

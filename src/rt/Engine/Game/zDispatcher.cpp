@@ -730,7 +730,7 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     {
         ePauseType pauseType = zUIIncrediblesGetPauseType();
         if (pauseType == PAUSE_NORMAL || pauseType == PAUSE_UPGRADE || pauseType == PAUSE_JOIN) {
-            globals.sceneCur;
+            DECOMP_FORCEVREGS(globals.sceneCur);
         }
         zGameStateSwitchEvent(toEvent);
         break;

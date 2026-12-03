@@ -486,7 +486,7 @@ S32 format(S32 num, S32 mode)
             break;
         }
         if (rc == 0) {
-            (void)mode;
+            DECOMP_FORCEVREGS(mode);
             zSaveLoad_ErrorFormatPrompt(mode);
         }
         if (rc) {
@@ -736,7 +736,7 @@ S32 zSaveLoad_CardCheckFormattedSingle(S32 num)
             rc = -1;
             break;
         }
-        if (tgtslot ^ num) { (void)0; break; }
+        if (tgtslot ^ num) { DECOMP_FORCEVREGS(0); break; }
         rc = xSGTgtIsFormat(ldinst, 0);
         DBprintf(DBML_TEST, "Target %d %s formatted\n", num, rc ? "is" : "is not");
         switch (rc) {
@@ -801,7 +801,7 @@ S32 zSaveLoad_CardCheckSpaceSingle(S32 num)
         if (tgtslot != num) {
             rc = 5;
         }
-        if (tgtslot ^ num) { (void)0; break; }
+        if (tgtslot ^ num) { DECOMP_FORCEVREGS(0); break; }
         rc = zSaveLoad_CardCheckSpaceSingle_doCheck(ldinst, 0);
         break;
     }
@@ -855,7 +855,7 @@ S32 zSaveLoad_CardCheckGamesSingle(S32 num)
         if (tgtslot != num) {
             rc = 5;
         }
-        if (tgtslot ^ num) { (void)0; break; }
+        if (tgtslot ^ num) { DECOMP_FORCEVREGS(0); break; }
         rc = zSaveLoad_CardCheckGamesSingle_doCheck(ldinst, 0);
         break;
     }
@@ -910,7 +910,7 @@ S32 zSaveLoad_CardCheckSlotEmpty_hasGame(S32 num, S32 game)
         if (tgtslot != num) {
             rc = -1;
         }
-        if (tgtslot ^ num) { (void)0; break; }
+        if (tgtslot ^ num) { DECOMP_FORCEVREGS(0); break; }
         rc = zSaveLoad_CardCheckSlotEmpty_hasGame_doCheck(ldinst, 0, game);
         break;
     }

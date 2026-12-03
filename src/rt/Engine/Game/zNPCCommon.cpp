@@ -1108,7 +1108,7 @@ void zNPCCommon::deliver_damage(const zCombatDamageInfo& damageInfo)
         if (combat->currentHitPoints <= 0) {
             combat->currentHitPoints = 0;
             if (damageInfo.source != zHS_NUKE_MRI) {
-                (void)0;
+                DECOMP_FORCEVREGS(0);
             }
         } else {
             if (beforeHitPoints == combat->maximumHitPoints) {
@@ -1562,7 +1562,7 @@ void zNPCCommon::imminent_death()
     }
 
     if (incredi_power_points > 0) {
-        (void)0;
+        DECOMP_FORCEVREGS(0);
     }
 
     commonFlags.dying = true;

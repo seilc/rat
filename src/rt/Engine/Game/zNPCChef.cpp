@@ -9,6 +9,8 @@
 #include "zEvent.h"
 #include "zPlayerContainer.h"
 
+#include "decomp.h"
+
 namespace {
 
 xTWEAKABLE F32 PLAYER_TOLERANCE_DISTANCE = 5.0f;
@@ -56,7 +58,7 @@ void zNPCChefRun::updateBehavior(F32 dt)
 {
     bool getNewDest = false;
 
-    (void)dt;
+    DECOMP_FORCEVREGS(dt);
 
     xVec3 toDest;
     toDest.Sub(targetPos, *xEntGetPos(owner));

@@ -1560,7 +1560,7 @@ void zSceneExit(S32 beginReload)
         strcpy(nextScene, xUtil_idtag2string(globals.sceneCur->pendingPortal->passet->sceneID));
         strcpy(curScene, xUtil_idtag2string(globals.sceneCur->sceneID));
         if (curScene[0] == nextScene[3]) {
-            (void)0;
+            DECOMP_FORCEVREGS(0);
         }
     }
 
@@ -2008,7 +2008,7 @@ void zSceneSave(zScene* ent)
                     xFAIL_MSG_L(3126, "Invalid save() - eBaseTypeDoor deprecated\n");
                     break;
                 case eBaseTypeSavePoint:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeItem:
                     xFAIL_MSG_L(3135, "Invalid save() - eBaseTypeItem deprecated\n");
@@ -2038,7 +2038,7 @@ void zSceneSave(zScene* ent)
                     break;
                 case eBaseTypeFFX:
                 case eBaseTypeVFX:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeCounter:
                     xCounterSave((xCounter*)b, s);
@@ -2073,7 +2073,7 @@ void zSceneSave(zScene* ent)
                 case eBaseTypeNPC:
                     break;
                 case eBaseTypeLobMaster:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeEGenerator:
                     zEGenerator_Save((zEGenerator*)b, s);
@@ -2088,7 +2088,7 @@ void zSceneSave(zScene* ent)
                     zCameraTweak_Save((zCameraTweak*)b, s);
                     break;
                 case eBaseTypeCutsceneMgr:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeTask:
                     ((zTask*)b)->Save(s);
@@ -2230,7 +2230,7 @@ void zSceneLoad(zScene* ent)
                     xFAIL_MSG_L(3442, "Invalid Load() - eBaseTypeDoor deprecated\n");
                     break;
                 case eBaseTypeSavePoint:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeItem:
                     xFAIL_MSG_L(3451, "Invalid Load() - eBaseTypeItem deprecated\n");
@@ -2260,7 +2260,7 @@ void zSceneLoad(zScene* ent)
                     break;
                 case eBaseTypeFFX:
                 case eBaseTypeVFX:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeCounter:
                     xCounterLoad((xCounter*)b, s);
@@ -2295,7 +2295,7 @@ void zSceneLoad(zScene* ent)
                 case eBaseTypeNPC:
                     break;
                 case eBaseTypeLobMaster:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeEGenerator:
                     zEGenerator_Load((zEGenerator*)b, s);
@@ -2310,7 +2310,7 @@ void zSceneLoad(zScene* ent)
                     zCameraTweak_Load((zCameraTweak*)b, s);
                     break;
                 case eBaseTypeCutsceneMgr:
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                     break;
                 case eBaseTypeTask:
                     ((zTask*)b)->Load(s);

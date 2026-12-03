@@ -933,7 +933,7 @@ static S32 xSG_grab_leaders(st_XSAVEGAME_DATA* xsgdata)
         if (xSGGameIsEmpty(xsgdata, i)) continue;
 
         lead = &g_leaders[i];
-        (void)lead;
+        DECOMP_FORCEVREGS(lead);
 
         namestr = xSG_cm_slotname(xsgdata, i);
         XSG_PRINT(DBML_DBG, "XSG: Leader Read %s\n", namestr);
@@ -941,7 +941,7 @@ static S32 xSG_grab_leaders(st_XSAVEGAME_DATA* xsgdata)
 
         if (rc) {
             ptr = readbuf + 28;
-            (void)ptr;
+            DECOMP_FORCEVREGS(ptr);
             num_found++; memcpy(lead, ptr, sizeof(st_XSAVEGAME_LEADER));
         }
     }

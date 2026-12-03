@@ -5,6 +5,8 @@
 #include "xPad.h"
 #include "zNPCBase.h"
 
+#include "decomp.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -189,7 +191,7 @@ bool zCompStateMachine::RunTests(zCompStateTest* tests, F32 dt, zCompState* owne
 
     bool CurStateChanging = false;
     zCompStateTest* curTest = tests;
-    (void)CurStateChanging;
+    DECOMP_FORCEVREGS(CurStateChanging);
 
     do {
         curTest->remainingTime -= dt;

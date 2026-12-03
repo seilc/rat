@@ -35,6 +35,8 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+#include "decomp.h"
+
 #include <alloca.h>
 #include <cstring>
 #include <stdio.h>
@@ -546,7 +548,7 @@ void zNPCMgr::SceneFinish()
     zNPCInstance* npc = NULL;
 
     for (i = 0; i < npclist.cnt; i++) {
-        (void)npc;
+        DECOMP_FORCEVREGS(npc);
     }
 
     XOrdDone(&npclist);

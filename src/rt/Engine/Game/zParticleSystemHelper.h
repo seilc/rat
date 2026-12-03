@@ -7,6 +7,8 @@
 #include "xParticleBatch.h"
 #include "xPtankPool.h"
 
+#include "decomp.h"
+
 #include <string.h>
 
 template <class P>
@@ -29,7 +31,7 @@ public:
             return 0;
         }
 
-        (void)count;
+        DECOMP_FORCEVREGS(count);
 
         padded_particle* padded_particles = (padded_particle*)mem;
         S32 source_particle_index = 0;

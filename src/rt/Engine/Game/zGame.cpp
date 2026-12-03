@@ -96,6 +96,8 @@
 #include "zUIMgr.h"
 #include "zVolume.h"
 
+#include "decomp.h"
+
 #include <rwcore.h>
 #include <stdio.h>
 #include <string.h>
@@ -626,7 +628,7 @@ void zGameLoop()
         S64 diff = (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC) - gStats.cpu;
         if (!globals.PlaybackMode && xDebugModeGet() == 11) {
             F32 ratio = 100.0f * (diff / (OS_TIMER_CLOCK / VBLANKS_PER_SEC));
-            (void)ratio;
+            DECOMP_FORCEVREGS(ratio);
             DBprintf(DBML_DISP, "CPUMax %d Used %d free %d PctFree %.2f\n",
                      (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC), gStats.cpu, diff, ratio);
         }
@@ -1484,7 +1486,7 @@ static void zGameUpdateMode()
                     }
                 }
                 else if (!zUIGetTimer() && (globals.enableFriendlyFly || !(pad->pressed & k_XPAD_E)) && globals.enableFriendlyFly && (pad->on & k_XPAD_L1) && (pad->on & k_XPAD_R1)) {
-                    (void)0;
+                    DECOMP_FORCEVREGS(0);
                 }
 
                 startidx++;
@@ -2170,11 +2172,11 @@ static void DoTheMenuMasher()
         SOAK_DELAYRAND = 0.0f;
 
     if (gGameMode == eGameMode_Game) {
-        (void)0;
+        DECOMP_FORCEVREGS(0);
     }
 
     if (gGameState == 8) {
-        (void)0;
+        DECOMP_FORCEVREGS(0);
     }
 
     static xTWEAKABLE S32 num_nextKeyPress = 12;
@@ -2372,7 +2374,7 @@ static void DoTheAudioAnnihilator(F32 dt)
     while (remainingTime > 0.0f) {
         F32 nextSoundTime = num_nextPlayRand * xurand() + num_nextPlayFixed;
         remainingTime -= nextSoundTime;
-        (void)nextSoundTime;
+        DECOMP_FORCEVREGS(nextSoundTime);
 
         S32 cnt_soundGroups = xSTAssetCountByType('SGRP');
         S32 idx_toPlay = rand() % cnt_soundGroups;

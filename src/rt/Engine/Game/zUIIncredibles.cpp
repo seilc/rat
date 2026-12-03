@@ -579,7 +579,7 @@ void zUIIncrediblesLoad(xSerial* serial)
 
     const U32 TOTAL_BONUS_CONST = zUIIncrediblesGet_TOTAL_BONUS(), INDEX_COUNT = (TOTAL_BONUS_CONST + 31) / 32;
     U32 index[1024];
-    (void)INDEX_COUNT;
+    DECOMP_FORCEVREGS(INDEX_COUNT);
 
     for (S32 i = 0; i < INDEX_COUNT; i++) {
         serial->Read(&index[i]);

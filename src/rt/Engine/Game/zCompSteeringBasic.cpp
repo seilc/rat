@@ -13,6 +13,8 @@
 #include "zNPCWalls.h"
 #include "zScene.h"
 
+#include "decomp.h"
+
 #include <stdio.h>
 
 #define NUM_FEELERS 3
@@ -704,7 +706,7 @@ void zCompSteeringBasic::GetSweptSphereCollDPos(xVec3& collDPos, zSteeringBasicD
 
     F32 boundR = steeringDynamics.boundRadius;
     if (boundR < EPSILON) {
-        (void)0;
+        DECOMP_FORCEVREGS(0);
     }
 
     F32 ratioToThisWall = 0.0f;

@@ -1448,7 +1448,7 @@ static void xEntMotionDebugDraw(const xEntMotion* xem)
         xDrawSetColor(g_PIMP_GOLD);
 
         xMovePoint* xmp = xem->mp.dest;
-        (void)xmp;
+        DECOMP_FORCEVREGS(xmp);
         if (xmp) {
             for (U16 idx = 0; idx < xMovePointGetNumPoints(xmp); idx++) {
                 xMovePoint* omp = xMovePointGetPoint(xmp, idx);

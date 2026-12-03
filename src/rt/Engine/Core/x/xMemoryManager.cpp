@@ -259,7 +259,7 @@ void* xMemoryManager::RemoveDebugBlock(void* memory, U32* size)
     if (header->next)
         header->next->prev = header->prev;
 
-    (void)memory;
+    DECOMP_FORCEVREGS(memory);
 
 #if DEBUG || RELEASE
     debugOverhead -= debugDataSize;

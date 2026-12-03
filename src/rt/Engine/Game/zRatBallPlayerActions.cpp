@@ -23,6 +23,8 @@
 #include "zRaftTrack.h"
 #include "zScene.h"
 
+#include "decomp.h"
+
 #include <rpcollis.h>
 #include <stdio.h>
 #include <string.h>
@@ -458,7 +460,7 @@ void zRatBallPlayerDrive::SphereCollision(const xVec3* pNewPosition, const xVec3
         }
 
         if (drawLine) {
-            (void)0;
+            DECOMP_FORCEVREGS(0);
         }
     }
 
