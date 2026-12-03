@@ -2699,6 +2699,8 @@ namespace {
             xDebugRemoveTweak("\001{c=ffffff00}Tweak Box|tester|Overflow Data");
         }
 
+#define MAX_TEST_SELECT_VALUES 9
+
         void add_test_tweaks()
         {
             static U32 test_u32 = 11;
@@ -2712,8 +2714,8 @@ namespace {
             static U32 test_select = 0;
             static char test_callback_buffer[32] = "sploink0";
             static xVec3 test_vec = { -1.0f, 0.0f, 1.0f };
-            static const char* test_select_labels[] = { "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine" };
-            static const F32 test_select_values[] = { 1.1f, -2.0f, 3.001f, 4.0f, 50.0f, 600.0f, 6.999f, 8.3f, -9.0f };
+            static const char* test_select_labels[MAX_TEST_SELECT_VALUES] = { "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine" };
+            static const F32 test_select_values[MAX_TEST_SELECT_VALUES] = { 1.1f, -2.0f, 3.001f, 4.0f, 50.0f, 600.0f, 6.999f, 8.3f, -9.0f };
             static F32 test_select_float = 3.001f;
 
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test u32", &test_u32, 0, 0, NULL, NULL, 0);
@@ -2725,9 +2727,9 @@ namespace {
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test group|test f32", &test_f32, -1.0f, -1.0f, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test bool", &test_bool, NULL, NULL, 0);
             xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test select", &test_select, test_select_labels, NULL,
-                                 ARRAY_LENGTH(test_select_labels), NULL, NULL, 0);
+                                 MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
             xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test map", &test_select_float, test_select_labels,
-                                 test_select_values, ARRAY_LENGTH(test_select_labels), NULL, NULL, 0);
+                                 test_select_values, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test map value", &test_select_float, 0.0f, 0.0f, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test read-only", "splat", NULL, NULL, 0);
 
@@ -3366,7 +3368,7 @@ const tweak_callback cb_tweak_force_gt = { tweak_force_gt };
 const tweak_callback cb_tweak_force_lteq = { tweak_force_lteq };
 const tweak_callback cb_tweak_force_gteq = { tweak_force_gteq };
 
-const char* tweak_blend_mode_labels[11] =
+const char* tweak_blend_mode_labels[MAX_TWEAK_BLEND_MODES] =
 {
     "ZERO",
     "ONE",
@@ -3381,7 +3383,7 @@ const char* tweak_blend_mode_labels[11] =
     "SRCALPHASAT"
 };
 
-const U32 tweak_blend_mode_values[11] =
+const U32 tweak_blend_mode_values[MAX_TWEAK_BLEND_MODES] =
 {
     rwBLENDZERO,
     rwBLENDONE,

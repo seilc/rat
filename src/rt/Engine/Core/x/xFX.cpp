@@ -1166,8 +1166,8 @@ void xFXRibbon::add_tweaks(const char* debug_name, const char* tweak_prefix, twe
 
     static tweak_callback cb_config = tweak_callback::create_change(on_change_config);
     zAUTOTWEAK(prefix, "life_time", &debug->cfg.life_time, 0.001f, 1000000000.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_src", &debug->cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, ARRAY_LENGTH(tweak_blend_mode_labels), &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_dst", &debug->cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, ARRAY_LENGTH(tweak_blend_mode_labels), &cb_config, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "blend_src", &debug->cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "blend_dst", &debug->cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
     zAUTOTWEAK(prefix, "pivot", &debug->cfg.pivot, 0.0f, 1.0f, &cb_config, this, 0x2);
     zAUTOTWEAK_FLAG(prefix, "texture_stretch", &debug->cfg.flags, 0x1, &cb_config, this, 0x2);
     zAUTOTWEAK_FLAG(prefix, "vmajor", &debug->cfg.flags, 0x2, &cb_config, this, 0x2);

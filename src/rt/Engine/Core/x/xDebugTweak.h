@@ -193,8 +193,10 @@ extern const tweak_callback cb_tweak_force_gteq;
 extern const tweak_callback cb_tweak_convert_degrees;
 extern const tweak_callback cb_tweak_convert_cos;
 
-extern const char* tweak_blend_mode_labels[11];
-extern const U32 tweak_blend_mode_values[11];
+#define MAX_TWEAK_BLEND_MODES 11
+
+extern const char* tweak_blend_mode_labels[MAX_TWEAK_BLEND_MODES];
+extern const U32 tweak_blend_mode_values[MAX_TWEAK_BLEND_MODES];
 
 void xDebugRemoveTweak(const substr& name);
 void xDebugRemoveTweaks(const substr& name, xDebugRemoveTweaksCallback cb, void* context);

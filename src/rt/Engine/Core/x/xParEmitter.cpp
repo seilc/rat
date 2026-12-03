@@ -1203,9 +1203,9 @@ static void explode_tweaks(xParEmitter& emit)
         zAUTOTWEAK(prefix, "Priority", &asys.priority, 0, 255, NULL, NULL, 2);
         zAUTOTWEAK(prefix, "Max Particles", &asys.maxPar, 0, 0xFFFF, NULL, NULL, 2);
 
-        zAUTOTWEAK_SELECT(prefix, "Blend: Source", &asys.renderSrcBlendMode, tweak_blend_mode_labels, NULL, ARRAY_LENGTH(tweak_blend_mode_labels), NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Blend: Source", &asys.renderSrcBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, 2);
 
-        zAUTOTWEAK_SELECT(prefix, "Blend: Destination", &asys.renderDstBlendMode, tweak_blend_mode_labels, NULL, ARRAY_LENGTH(tweak_blend_mode_labels), NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Blend: Destination", &asys.renderDstBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, 2);
         static tweak_callback cb_render_type = tweak_callback::create_change(on_change_render_type);
 
         zAUTOTWEAK_SELECT(prefix, "Render Type", &asys.renderFunc, render_type_names, NULL, eParSysRenderFuncCount, &cb_render_type, &sys, 2);

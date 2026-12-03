@@ -3362,8 +3362,8 @@ void xDecalEmitter::add_tweaks(const char* prefix)
     zAUTOTWEAK_FLAG(prefix, "orient at camera", &cfg.flags, FLAG_ORIENT_CAMERA, NULL, NULL, 0x2);
     zAUTOTWEAK_FLAG(prefix, "bright", &cfg.flags, FLAG_BRIGHT, NULL, NULL, 0x2);
     zAUTOTWEAK(prefix, "life_time", &cfg.life_time, 0.01f, 100000.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_src", &cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, ARRAY_LENGTH(tweak_blend_mode_labels), &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_dst", &cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, ARRAY_LENGTH(tweak_blend_mode_labels), &cb_config, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "blend_src", &cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "blend_dst", &cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
 
     static tweak_callback cb_curve = tweak_callback::create_change(on_change_curve);
     zAUTOTWEAK(prefix, "Curv\001e Size", &curve_size, (U32)2, (U32)MAX_CURVE_NODES, &cb_curve, this, 0x2);
