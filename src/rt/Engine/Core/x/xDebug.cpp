@@ -2059,8 +2059,8 @@ void xDebugTextureReport()
 
 static S32 sndcmp(const void* A, const void* B); // UNUSED
 static U32 found(U32 num, U32* list); // UNUSED
-static void SWAP16(S32 n, void* vaddr);
-static void SWAP32(S32 n, void* vaddr);
+static void SWAP16(S32 n, void* vaddr); // UNUSED
+static void SWAP32(S32 n, void* vaddr); // UNUSED
 static void xDebugDumpImage(const char* pDestFile, RwImage* pImage); // UNUSED
 static void xDebugDumpImageRAW(const char* pDestFile, RwImage* pImage); // UNUSED
 
