@@ -565,14 +565,14 @@ void xMemoryManagerGeneral::SetOrigSize(void* pointer, U32 size) const
 {
     xASSERT_L(767, pointer);
     xASSERT_L(768, ((U32)pointer & 3) == 0);
-    AllocatedNode& node = *((AllocatedNode*)pointer - 1);
+    AllocatedNode& node = ((AllocatedNode*)pointer)[-1];
     xASSERT_L(770, size <= 0xFFFF);
     node.origSize = size;
 }
 
 U32 xMemoryManagerGeneral::GetOrigSize(void* pointer) const
 {
-    AllocatedNode& node = *((AllocatedNode*)pointer - 1);
+    AllocatedNode& node = ((AllocatedNode*)pointer)[-1];
     return node.origSize;
 }
 #endif
