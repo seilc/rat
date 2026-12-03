@@ -105,7 +105,7 @@ void zCinFX_BoneProbe_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
 {
     if (killit)
         fxrec->flg_stat |= NCIN_FXF_DONE;
-    if (fxrec->flg_stat & 0x4)
+    if (fxrec->flg_stat & NCIN_FXF_START)
         fxrec->fxdata.probedata.render = false;
 }
 

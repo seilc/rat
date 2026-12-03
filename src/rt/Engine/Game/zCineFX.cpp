@@ -190,7 +190,7 @@ S32 zCineFXCutscenePrep(const xScene*, F32, const zCutsceneMgr* csnmgr)
         xASSERT_L(314, fxrec->cb.fxupd &&"Newstyle");
 
         fxrec->flg_stat = 0;
-        fxrec->flg_stat = 0x4 | 0x8;
+        fxrec->flg_stat = NCIN_FXF_START | 0x8;
 
         memset(&fxrec->fxdata, 0, sizeof(NCINData));
     }
@@ -266,9 +266,9 @@ void zCineFXCutscene(const xScene*, F32, const zCutsceneMgr* csnmgr)
 
         fxrec->cb.fxupd(csnmgr, fxrec, 0);
 
-        if (!(fxrec->flg_stat & 0x4))
+        if (!(fxrec->flg_stat & NCIN_FXF_START))
             fxrec->flg_stat &= ~0x8;
-        fxrec->flg_stat &= ~0x4;
+        fxrec->flg_stat &= ~NCIN_FXF_START;
 
         if (fxrec->flg_stat & NCIN_FXF_DONE)
             fxrec->flg_stat &= ~NCIN_FXF_ACTIVE;

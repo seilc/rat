@@ -15,7 +15,7 @@
             fxrec->flg_stat |= NCIN_FXF_DONE;                                                                                                       \
             return;                                                                                                                                 \
         }                                                                                                                                           \
-        if (fxrec->flg_stat & 0x4) {                                                                                                                \
+        if (fxrec->flg_stat & NCIN_FXF_START) {                                                                                                     \
             zParEmitter*& emitter = fxrec->fxdata.pardata.emitter;                                                                                  \
             emitter = zParEmitterFind(emitname);                                                                                                    \
             xParEmitterAsset* a = emitter->tasset;                                                                                                  \
@@ -47,7 +47,7 @@ static void NCIN_upd_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 kill
         fxrec->flg_stat |= NCIN_FXF_DONE;
     }
 
-    if (fxrec->flg_stat & 0x4) {
+    if (fxrec->flg_stat & NCIN_FXF_START) {
         PosInput* pi = &fxrec->basic;
         iprintf("NCIN: %8.4f Animate -\n"
                 "            A0 { %8.3f, %8.3f, %8.3f }\n"
