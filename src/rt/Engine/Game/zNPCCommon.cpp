@@ -2607,7 +2607,7 @@ void zNPCCommon::PastUpdateDistCleanup()
     if (manager.getCurrentBehavior() == manager.getThrowBehavior() ||
         manager.getCurrentBehavior() == manager.getProjectileBehavior() ||
         manager.getCurrentBehavior() == manager.getFrozenThrowBehavior()) {
-        manager.getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_NoInterrupt;
+        manager.getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_Uninterruptable;
         manager.setBehavior(manager.getDeathBehavior());
 
         manager.getDeathBehavior()->updateBehavior(0.0f);
@@ -2619,7 +2619,7 @@ void zNPCCommon::VisibilityCullCleanup()
     if (manager.getCurrentBehavior() == manager.getThrowBehavior() ||
         manager.getCurrentBehavior() == manager.getProjectileBehavior() ||
         manager.getCurrentBehavior() == manager.getFrozenThrowBehavior()) {
-        manager.getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_NoInterrupt;
+        manager.getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_Uninterruptable;
         manager.setBehavior(manager.getDeathBehavior());
 
         manager.getDeathBehavior()->updateBehavior(0.0f);

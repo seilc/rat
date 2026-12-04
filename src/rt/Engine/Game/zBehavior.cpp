@@ -248,7 +248,7 @@ void zBehaviorManager::nuke(xEnt*, xVec3* sourcePos, F32 inTime, F32 inRadius, F
     F32 inRadius2 = xsqr(inRadius);
 
     if (getFrozenBehavior() && getFrozenBehavior() == getCurrentBehavior()) {
-        getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_NoInterrupt;
+        getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_Uninterruptable;
         return;
     }
 
@@ -344,7 +344,7 @@ void zBehaviorManager::damage(zCombatDamageInfo& damageInfo)
 
             case zHR_InstaThaw:
                 if (getProjectileBehavior()) {
-                    getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_NoInterrupt;
+                    getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_Uninterruptable;
                     if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer) {
                         zOneLinerSystemPlay((zPlayer*)damageInfo.from, (zOneLinerTypes)5);
                     }
@@ -673,7 +673,7 @@ void zBehaviorManager::addBehavior(behavior* new_behavior, S32 priority)
 void zBehaviorManager::setBehavior(behavior* new_behavior)
 {
     behavior* prevBehavior = getCurrentBehavior();
-    if (prevBehavior && (prevBehavior->behaviorFlags & zBEHAVIORFLAG_NoInterrupt)) {
+    if (prevBehavior && (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable)) {
         return;
     }
 
@@ -1129,7 +1129,7 @@ void zBehaviorManager::PushTransient(behavior* pushTransient, zTransientNodeData
 {
     behavior* prevBehavior = getCurrentBehavior();
     xASSERT_L(1529, prevBehavior);
-    if (prevBehavior->behaviorFlags & zBEHAVIORFLAG_NoInterrupt) {
+    if (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable) {
         return;
     }
 

@@ -12,7 +12,7 @@ struct zPlayer;
 
 // behavior::behaviorFlags
 static const U32 zBEHAVIORFLAG_Attack = 0x1;
-static const U32 zBEHAVIORFLAG_NoInterrupt = 0x2;
+static const U32 zBEHAVIORFLAG_Uninterruptable = 0x2;
 static const U32 zBEHAVIORFLAG_NukeImmune = 0x4;
 static const U32 zBEHAVIORFLAG_Jumping = 0x10;
 
