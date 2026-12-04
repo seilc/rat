@@ -716,10 +716,10 @@ namespace zFire {
 
             F32 effect_radius = 0.5f * flame->scale.y;
 
-            F32 xzdist2 = xsqr(PCx) + xsqr(PCz), min_xzdist2 = xsqr(effect_radius) * xsqr(tweak::clip_scale_radius);
+            F32 xzdist2 = xsqr(PCx) + xsqr(PCz);
+            F32 min_xzdist2 = xsqr(effect_radius) * xsqr(tweak::clip_scale_radius);
             static xTWEAKABLE bool always_render_im = false;
             xVec4 effect_loc = { Px, Py + effect_radius, Pz, effect_radius };
-
             if ((always_render_im || xzdist2 < min_xzdist2) && im_flames_size < MAX_IM_FLAMES) {
                 im_flames[im_flames_size] = flame;
                 im_flames_size++;
@@ -730,11 +730,11 @@ namespace zFire {
                         break;
                     }
 
-                    S32 intensity = (S32)(255.99f * flame->alpha), alpha = (S32)(flame->alpha * tweak::brightness);
+                    S32 intensity = (S32)(255.99f * flame->alpha);
+                    S32 alpha = (S32)(flame->alpha * tweak::brightness);
                     if (alpha < min_glow)
                         alpha = min_glow;
                     U32 color = alpha + (intensity << 8) + (intensity << 16) + (intensity << 24);
-
                     *(U32*)face_pool.color = color;
                     S32 uvindex = (flame->face_frame + anim_frame) & 31;
                     F32 u = 0.25f * (uvindex & 3U), v = 0.125f * (uvindex / 4);
@@ -1005,11 +1005,11 @@ namespace zFire {
         i = 0;
         do {
             zFlame* flame = im_flames[i];
-            S32 intensity = (S32)(255.99f * flame->alpha), alpha = (S32)(flame->alpha * tweak::brightness);
+            S32 intensity = (S32)(255.99f * flame->alpha);
+            S32 alpha = (S32)(flame->alpha * tweak::brightness);
             if (alpha < min_alpha)
                 alpha = min_alpha;
             U32 color = alpha + (intensity << 8) + (intensity << 16) + (intensity << 24);
-
             *face_color = color; face_color++;
             *face_color = color; face_color++;
             *face_color = color; face_color++;
@@ -1204,13 +1204,13 @@ namespace zFire {
             d.up = sws.worldNormal;
             if (d.up.y < tweak::ground_max_tilt) {
                 d.up.y = tweak::ground_max_tilt;
-                F32 iy2 = 1.0f - xsqr(tweak::ground_max_tilt), ixz = xsqrt(iy2 / (xsqr(d.up.x) + xsqr(d.up.z)));
+                F32 iy2 = 1.0f - xsqr(tweak::ground_max_tilt);
+                F32 ixz = xsqrt(iy2 / (xsqr(d.up.x) + xsqr(d.up.z)));
                 d.up.x *= ixz;
                 d.up.z *= ixz;
                 xASSERT_L(1553, xeq(d.up.length2(), 1.0f, 0.001f));
             }
         }
-
         if (!(d.flags & 0x402)) {
             F32 overlap_radius = d.radius * tweak::overlap_max;
             if (d.flags & 0x40) {

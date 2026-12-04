@@ -254,15 +254,15 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
             count = ps->tasset->maxPar - ps->group->m_num_of_particles;
     }
 
-    F32 life = prop->life.val[0], size_birth = prop->size_birth.val[0], size_death = prop->size_death.val[0];
-
+    F32 life = prop->life.val[0];
+    F32 size_birth = prop->size_birth.val[0];
+    F32 size_death = prop->size_death.val[0];
     xMat4x3 bone_mat;
     zCinFX_get_bone_matrix(bone_mat, animMat, fxrec->index.idx_bone);
     xVec3 oldloc = fxrec->basic.pos_B[0], loc, vel;
     xParEmitterTransformEntBone(loc, vel, *a, bone_mat);
     fxrec->basic.pos_B[0] = loc;
     vel *= dt;
-
     xVec3 add_vel;
     if (pe->emit_flags & k_XPAREMITTER_ATTACH_VELOCITY) {
         add_vel.Sub(loc, oldloc);

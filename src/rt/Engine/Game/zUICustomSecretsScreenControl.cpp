@@ -43,8 +43,10 @@ bool zUICustomSecretsScreenControl::PreRender()
         return true;
     }
 
-    F32 offsetX = ui->current.x, offsetY = ui->current.y, scaleX = ui->current.width / 256.0f, scaleY = ui->current.height / 256.0f;
-
+    F32 offsetX = ui->current.x;
+    F32 offsetY = ui->current.y;
+    F32 scaleX = ui->current.width / 256.0f;
+    F32 scaleY = ui->current.height / 256.0f;
     F32 glowBoxData[28][3] = {
         { 52.0f, 23.0f, 32.0f },
         { 92.0f, 23.0f, 32.0f },
@@ -75,12 +77,10 @@ bool zUICustomSecretsScreenControl::PreRender()
         { 51.5f, 198.5f, 64.0f },
         { 140.5f, 198.5f, 64.0f },
     };
-
     RwReal z = RwIm2DGetNearScreenZ();
     if (xabs(z) <= EPSILON) {
         z = (z >= 0.0f) ? EPSILON : -EPSILON;
     }
-
     RwReal zRecip = 1.0f / z;
     RwIm2DVertex vertices[4];
 

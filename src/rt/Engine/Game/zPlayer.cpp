@@ -1372,13 +1372,13 @@ void zPlayer::Update_Prediction(F32 dt)
 
 void zPlayer::Predict(xVec3* pos, F32 timeIntoFuture, F32 leadFactor, bool useTurn, bool useY)
 {
-    F32 useVel = predictCurrVel * leadFactor, useAngV = predictAngV, checkTime = timeIntoFuture * leadFactor;
-
+    F32 useVel = predictCurrVel * leadFactor;
+    F32 useAngV = predictAngV;
+    F32 checkTime = timeIntoFuture * leadFactor;
     if (useTurn && (useAngV > 0.05f || useAngV < -0.05f)) {
         xMat3x3 rotMat;
         xMat3x3RotY(&rotMat, useAngV * checkTime);
         xMat3x3RMulVec(pos, &rotMat, &predictRotate);
-
         xVec3AddTo(pos, &predictTranslate);
     } else {
         xVec3Copy(pos, (xVec3*)&model->Mat->pos);

@@ -1322,8 +1322,8 @@ bool zCommonPlayer::Damage(const zCombatDamageInfo& damageInfo)
     }
 
     zHitSource hitSource = damageInfo.source;
-    bool force_knockback = (damageInfo.flags & 0x1) || hitSource == zHS_KNOCKBACK, noJuggleDamage = true;
-
+    bool force_knockback = (damageInfo.flags & 0x1) || hitSource == zHS_KNOCKBACK;
+    bool noJuggleDamage = true;
     if (hitSource == zHS_LASERBEAM) {
         hitJuggleCount = 0;
         if (currentHitType == eHitType_None) {
@@ -3271,10 +3271,10 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
         xVec3Inv(&right_offset, &right_offset);
     right_offset *= LEDGE_HAND_BOX_RIGHT;
 
-    xVec3 box_width = { LEDGE_HAND_BOX_WIDTH, LEDGE_HAND_BOX_WIDTH, LEDGE_HAND_BOX_WIDTH }, hand_box_fudge;
+    xVec3 box_width = { LEDGE_HAND_BOX_WIDTH, LEDGE_HAND_BOX_WIDTH, LEDGE_HAND_BOX_WIDTH };
+    xVec3 hand_box_fudge;
     xVec3SMul(&hand_box_fudge, &frame->mat.at, LEDGE_HAND_BOX_AT);
     hand_box_fudge.y += LEDGE_HAND_BOX_UP;
-
     nfpoly.box.upper.AddAddAdd(point, right_offset, hand_box_fudge, box_width);
     nfpoly.box.lower.AddAddSub(point, right_offset, hand_box_fudge, box_width);
 

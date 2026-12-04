@@ -547,7 +547,8 @@ void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame
                 xVec3 forwardVel = frame->mat.at;
                 forwardVel.Scale(forwardSpeed);
 
-                F32 wallForce = xVec3Dot(&collisions[i].norm, &forwardVel), CRASH_SPEED_THRESHOLD = 4.0f;
+                F32 wallForce = xVec3Dot(&collisions[i].norm, &forwardVel);
+                F32 CRASH_SPEED_THRESHOLD = 4.0f;
                 if (wallForce > CRASH_SPEED_THRESHOLD) {
                 }
             } else {
@@ -559,7 +560,6 @@ void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame
                     F32 SIDE_KNOCK_MIN_VEL = 4.0f;
                     F32 SIDE_KNOCK_MAX_VEL = 10.0f;
                     F32 volumeFactor = (velocityDeltaSize - SIDE_KNOCK_MIN_VEL) / (SIDE_KNOCK_MAX_VEL - SIDE_KNOCK_MIN_VEL);
-
                     volumeFactor = CLAMP(volumeFactor, 0.0f, 1.0f);
                 }
             }

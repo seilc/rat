@@ -618,12 +618,12 @@ void transform_spikes(xVec3* pos, xVec2* uv, U32* color, U32*, const frobridge_s
         const xMat4x3& mat = spike.mat;
         F32 tx = mat.pos.x + mat.up.x, ty = mat.pos.y + mat.up.y, tz = mat.pos.z + mat.up.z;
         F32 bscale = spike.scale_down;
-        F32 bx = mat.pos.x + mat.up.x * bscale, by = mat.pos.y + mat.up.y * bscale, bz = mat.pos.z + mat.up.z * bscale;
+        F32 bx = mat.pos.x + mat.up.x * bscale;
+        F32 by = mat.pos.y + mat.up.y * bscale;
+        F32 bz = mat.pos.z + mat.up.z * bscale;
         F32 lower_scale = spike.lower_scale, oscale = spike.scale_out;
-
         F32 tox = mat.right.x * oscale, toy = mat.right.y * oscale, toz = mat.right.z * oscale;
         F32 box = lower_scale * tox, boy = lower_scale * toy, boz = lower_scale * toz;
-
         pos->x = tx - tox; pos->y = ty - toy; pos->z = tz - toz; pos++;
         pos->x = tx + tox; pos->y = ty + toy; pos->z = tz + toz; pos++;
         pos->x = bx - box; pos->y = by - boy; pos->z = bz - boz; pos++;

@@ -142,15 +142,16 @@ namespace {
     {
         S32 i, j;
         U16* index = indices;
-        S32 start, cap_full_strips = (cols - 1) / 3, cap_remaining = cols - cap_full_strips * 3, bottom;
-
+        S32 start;
+        S32 cap_full_strips = (cols - 1) / 3;
+        S32 cap_remaining = cols - cap_full_strips * 3;
+        S32 bottom;
         for (j = 0; j < cols; j++) {
             *index++ = 0;
             *index++ = j + 1;
         }
         *index++ = 0;
         *index++ = 1;
-
         start = 1;
         for (i = 1; i < rows - 1; i++) {
             for (j = 0; j < cols; j++) {
@@ -161,7 +162,6 @@ namespace {
             *index++ = start + cols;
             start += cols;
         }
-
         bottom = start + cols;
         for (j = 0; j < cols; j++) {
             *index++ = start + j;
@@ -889,10 +889,10 @@ S32 zForceFieldEffect::sortForceFields(const void* elem1, const void* elem2)
     if (!ffe2->used) {
         return 1;
     }
-
     // BUG: pos2 reads ffe1
-    const xVec3& pos1 = ffe1->ball_mat.pos, &pos2 = ffe1->ball_mat.pos, &camPos = globals.cam->mat.pos;
-
+    const xVec3& pos1 = ffe1->ball_mat.pos;
+    const xVec3& pos2 = ffe1->ball_mat.pos;
+    const xVec3& camPos = globals.cam->mat.pos;
     if (camPos.Distance2(pos1) < camPos.Distance2(pos2)) {
         return -1;
     }

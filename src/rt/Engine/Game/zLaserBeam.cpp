@@ -254,8 +254,8 @@ void zLaserBeam::scene_exit()
 void zLaserBeam::setup_all()
 {
     zScene& s = *globals.sceneCur;
-
-    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam], *end = it + s.baseCount[eBaseTypeLaserBeam];
+    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam];
+    zLaserBeam* end = it + s.baseCount[eBaseTypeLaserBeam];
     for (; it != end; it++)
         it->setup();
 }
@@ -270,10 +270,10 @@ void zLaserBeam::update_all(F32 dt)
 {
     zScene& s = *globals.sceneCur;
 
-    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam], *end = it + s.baseCount[eBaseTypeLaserBeam];
+    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam];
+    zLaserBeam* end = it + s.baseCount[eBaseTypeLaserBeam];
     for (; it != end; it++) {
         if (!it->flag.active) continue;
-
         if (it->flag.motionless) {
             it->update_motionless(dt);
         } else {
@@ -303,8 +303,8 @@ void zLaserBeam::update_all(F32 dt)
 void zLaserBeam::reset_all()
 {
     zScene& s = *globals.sceneCur;
-
-    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam], *end = it + s.baseCount[eBaseTypeLaserBeam];
+    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam];
+    zLaserBeam* end = it + s.baseCount[eBaseTypeLaserBeam];
     for (; it != end; it++)
         it->reset();
     for (it = additional_lasers; it; it = it->next)
@@ -317,7 +317,8 @@ void zLaserBeam::render_all()
 
     zScene& s = *globals.sceneCur;
 
-    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam], *end = it + s.baseCount[eBaseTypeLaserBeam];
+    zLaserBeam* it = (zLaserBeam*)s.baseList[eBaseTypeLaserBeam];
+    zLaserBeam* end = it + s.baseCount[eBaseTypeLaserBeam];
     for (; it != end; it++) {
         if (it->flag.active) {
             it->render();
@@ -328,7 +329,6 @@ void zLaserBeam::render_all()
             it->render();
         }
     }
-
     end_render();
 }
 

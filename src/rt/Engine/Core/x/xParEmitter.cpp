@@ -465,13 +465,13 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     }
 
     xPar* p;
-    F32 life = prop->life.val[0], size_birth = prop->size_birth.val[0], size_death = prop->size_death.val[0];
+    F32 life = prop->life.val[0];
+    F32 size_birth = prop->size_birth.val[0];
+    F32 size_death = prop->size_death.val[0];
     xVec3 emitPosition = a->pos;
-
     if (ps->tasset->maxPar && ps->group->m_num_of_particles + count >= ps->tasset->maxPar) {
         count = ps->tasset->maxPar - ps->group->m_num_of_particles;
     }
-
     xBase* attachObject = (xBase*)pe->attachTo;
     U32 attachGroupIndex = 0xFFFFFFFF, attachGroupTotal = 0xFFFFFFFF;
     S32 emitAgain, emitterIsAttachedToObject = FALSE;

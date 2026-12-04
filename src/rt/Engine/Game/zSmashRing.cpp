@@ -407,14 +407,18 @@ void module_type::render_rings()
             color = (U32*)lock.color;
         }
 
-        F32 Cx = ring->center.x, Cz = ring->center.z, Ay = ring->center.y, By = ring->y, r0 = ring->radius0, r1 = ring->radius1;
+        F32 Cx = ring->center.x;
+        F32 Cz = ring->center.z;
+        F32 Ay = ring->center.y;
+        F32 By = ring->y;
+        F32 r0 = ring->radius0;
+        F32 r1 = ring->radius1;
         U32 color0 = *(U32*)&ring->color0, color1 = *(U32*)&ring->color1;
         F32 du = ring->du, dsin = ring->dsin, dcos = ring->dcos, u = ring->u, s = 0.0f, c = 1.0f;
         if (pos != lock.pos) {
             pos->assign(Cx, Ay, Cz + r0); pos++;
             uv++; color++;
         }
-
         xVec3* const end_pos = pos + ring->segments * 2;
         while (pos != end_pos) {
             pos->assign(Cx + r0 * s, Ay, Cz + r0 * c); pos++;
@@ -425,13 +429,11 @@ void module_type::render_rings()
             uv++;
             *color = color1;
             color++;
-
             u += du;
             F32 tempc = c;
             c = dcos * c - dsin * s;
             s = dcos * s + dsin * tempc;
         }
-
         pos->assign(Cx, Ay, Cz + r0); pos++;
         uv->assign(0.0f, u); uv++;
         *color = color0; color++;
@@ -439,13 +441,11 @@ void module_type::render_rings()
         uv->assign(1.0f, u); uv++;
         *color = color1;
         color++;
-
         if ((pos - lock.pos) != verts_size) {
             pos->assign(Cx, By, Cz + r1); pos++;
             uv++; color++;
         }
     }
-
     xASSERT_L(450, (pos - lock.pos) == verts_size);
     render_ring_batch(lock);
 

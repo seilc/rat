@@ -533,8 +533,8 @@ void zSpotlight::setup_all()
 void zSpotlight::update_all(F32 dt)
 {
     zScene& s = *globals.sceneCur;
-    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
-
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight];
+    zSpotlight* end = it + s.baseCount[eBaseTypeSpotlight];
     for (; it != end; it++)
         if (it->flags & asset_type::FLAG_ON) {
             it->update(dt);
@@ -544,8 +544,8 @@ void zSpotlight::update_all(F32 dt)
 void zSpotlight::reset_all()
 {
     zScene& s = *globals.sceneCur;
-    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
-
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight];
+    zSpotlight* end = it + s.baseCount[eBaseTypeSpotlight];
     for (; it != end; it++)
         it->reset();
 }
@@ -553,8 +553,8 @@ void zSpotlight::reset_all()
 void zSpotlight::early_render()
 {
     zScene& s = *globals.sceneCur;
-    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
-
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight];
+    zSpotlight* end = it + s.baseCount[eBaseTypeSpotlight];
     for (; it != end; it++) {
         it->refresh_light_volume();
     }
@@ -583,7 +583,9 @@ void zSpotlight::refresh_light_volume()
                 light_volume->color = warnLightColor;
             }
 
-            F32 radius = asset->radius, max_dist = asset->max_dist, view_angle = asset->view_angle * (1.0f - warnTimer / warnTime);
+            F32 radius = asset->radius;
+            F32 max_dist = asset->max_dist;
+            F32 view_angle = asset->view_angle * (1.0f - warnTimer / warnTime);
             if (view_angle != view_angle_last) {
                 slope = itan(view_angle);
                 end_radius = asset->radius + asset->max_dist * slope;
@@ -591,12 +593,10 @@ void zSpotlight::refresh_light_volume()
                 refresh_cone_atomic(aura_atomic, radius, slope, max_dist);
             }
             view_angle_last = view_angle;
-
             const xVec3& cam_loc = zCamGetMatrix().pos;
             if (xSphereHitsCone(cam_loc, tweak::camera_clip_radius, mat.pos, radius, end_loc, end_radius)) {
                 xMat4x3 scale_mat, expand_mat;
                 F32 scale;
-
                 if (xabs(view_angle) <= 0.01f) {
                     scale = (radius + tweak::camera_clip_expand) / radius;
                     xMat4x3ScaleC(&scale_mat, scale, scale, scale);
@@ -652,12 +652,12 @@ void zSpotlight::render_all()
 
     flares_used = cones_used = 0;
 
-    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight], * end = it + s.baseCount[eBaseTypeSpotlight];
+    zSpotlight* it = (zSpotlight*)s.baseList[eBaseTypeSpotlight];
+    zSpotlight* end = it + s.baseCount[eBaseTypeSpotlight];
     for (; it != end; it++)
         if ((it->flags & asset_type::FLAG_ON) && !(it->flags & k_ZSPOTLIGHT_CULLED)) {
             it->render_setup();
         }
-
     if (flares_used > 0 || cones_used > 0) {
         quicksort_int(flares, flares_used, sizeof(flare_element), 0);
 

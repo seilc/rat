@@ -123,8 +123,8 @@ void zEconomics::GiveLevelCompletionBonus()
     S32 level = GetLevelNumber(), expBonus = missionCompleteBonus[level];
 
     xASSERT(CURPLAYERS.size() == 1);
-
-    S32 expBonusToGive = expBonus, currentExp = ((zCommonPlayer*)CURPLAYERS[0])->GetExperiencePoints();
+    S32 expBonusToGive = expBonus;
+    S32 currentExp = ((zCommonPlayer*)CURPLAYERS[0])->GetExperiencePoints();
     if (currentExp + expBonus > lastUpgradeValue) {
         expBonusToGive = lastUpgradeValue - currentExp;
     }

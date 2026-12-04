@@ -356,15 +356,15 @@ bool zCompPerception::CheckSoundSpherePerception(zCompPerceptionDynamics& percpD
 
 bool zCompPerception::CheckCylinderPerception(zCompPerceptionDynamics& percpDyn)
 {
-    F32 cylinderR = params->cylinderR, cylinderHUp = params->cylinderHUp, cylinderHDown = params->cylinderHDown;
-
+    F32 cylinderR = params->cylinderR;
+    F32 cylinderHUp = params->cylinderHUp;
+    F32 cylinderHDown = params->cylinderHDown;
     if (remembered) {
         F32 cylinderRatio = params->cylinderRatio;
         cylinderR *= cylinderRatio;
         cylinderHUp *= cylinderRatio;
         cylinderHDown *= cylinderRatio;
     }
-
     F32 diffY = percpDyn.GetDiffY();
     if (diffY < -cylinderHDown || diffY > cylinderHUp)
         return false;
@@ -394,8 +394,10 @@ bool zCompPerception::CheckConePerception(zCompPerceptionDynamics& percpDyn)
 
 bool zCompPerception::CheckTriPerception(zCompPerceptionDynamics& percpDyn)
 {
-    F32 hTheta = tanTriHTheta, triD = params->triD, triHUp = params->triHUp, triHDown = params->triHDown;
-
+    F32 hTheta = tanTriHTheta;
+    F32 triD = params->triD;
+    F32 triHUp = params->triHUp;
+    F32 triHDown = params->triHDown;
     if (remembered) {
         F32 triRatio = params->triRatio;
         hTheta *= triRatio;
@@ -403,11 +405,9 @@ bool zCompPerception::CheckTriPerception(zCompPerceptionDynamics& percpDyn)
         triHUp *= triRatio;
         triHDown *= triRatio;
     }
-
     F32 diffY = percpDyn.GetDiffY();
     if (diffY < -triHDown || diffY > triHUp)
         return false;
-
     F32 triD2 = xsqr(triD);
     if (percpDyn.GetDistanceXZ2() > triD2)
         return false;

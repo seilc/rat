@@ -544,11 +544,13 @@ next_child:
             F32 my = tym - ty0;
             *(S32*)&my &= (index << 30) >> 31;
 
-            F32 txmin = tx0 + mx, txmax = txm + mx, tymin = ty0 + my, tymax = tym + my, tmaxdiff = tymax - txmax;
-
+            F32 txmin = tx0 + mx;
+            F32 txmax = txm + mx;
+            F32 tymin = ty0 + my;
+            F32 tymax = tym + my;
+            F32 tmaxdiff = tymax - txmax;
             S32 next_index = 1 << xsignbit(tmaxdiff);
             next_index = index + next_index + ((next_index & index & 1) << 2);
-
             if (txmax > 0.0f && txmin < 1.0f && tymax > 0.0f && tymin < 1.0f) {
                 rstack_node& node = rstack[depth];
                 node.tx0 = tx0;
@@ -565,11 +567,9 @@ next_child:
                 index = 0;
                 goto descend;
             }
-
             index = next_index;
         }
     }
-
     SPT_VISIT_CELL_ONCE(c, node_list, entry_list, searchid, cb, return false);
 
     if (depth > 0) {

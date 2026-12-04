@@ -907,7 +907,8 @@ void zLaunch::Update(F32 dt)
         }
     }
     else if (launchState == eLaunchStateIntro) {
-        F32 factor = playerSingle->Time / playerSingle->State->Data->Duration, currYaw = initYaw + deltaYaw * factor;
+        F32 factor = playerSingle->Time / playerSingle->State->Data->Duration;
+        F32 currYaw = initYaw + deltaYaw * factor;
         xVec3Sub(&playerMat.pos, (xVec3*)&object->model->Mat->pos, &initPos);
         xVec3SMulBy(&playerMat.pos, factor);
         xVec3AddTo(&playerMat.pos, &initPos);
@@ -920,7 +921,6 @@ void zLaunch::Update(F32 dt)
         } else {
             reelInBegin = sLaunchReelInBeginBounce;
         }
-
         if (playerSingle->Time > reelInBegin) {
             launchState = eLaunchStateWindupReelIn;
         }

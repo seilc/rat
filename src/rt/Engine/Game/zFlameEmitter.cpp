@@ -322,11 +322,11 @@ void zFlameEmitter::create_flames(S32 flags)
     }
 
     const xVec3& center = asset->loc;
-    xVec3 dx = { mat.right.x * width, mat.right.y * width, mat.right.z * width }, dz = { mat.at.x * width, mat.at.y * width, mat.at.z * width };
+    xVec3 dx = { mat.right.x * width, mat.right.y * width, mat.right.z * width };
+    xVec3 dz = { mat.at.x * width, mat.at.y * width, mat.at.z * width };
     F32 hx = 0.5f * (ux - 1), hz = 0.5f * (uz - 1);
     const F32 rr = width * tweak::rand_offset;
     xVec3 corner = { center.x - dx.x * hx - dz.x * hz, center.y - dx.y * hx - dz.y * hz, center.z - dx.z * hx - dz.z * hz };
-
     zFire::handle* flame = flames;
     zFire::handle* const end_flame = flames + flames_allocated;
 

@@ -188,7 +188,8 @@ bool zPlayerConstrainer::SweptSphereToCameraFarWall(xSweptSphere& sws)
     xVec3 toNewPos;
     toNewPos.Sub(newPos, camMat.pos);
 
-    F32 distToNewPos2 = DotXZ(toNewPos, toNewPos), radiusAdjustedFarWallDist2 = xsqr(sFarWall - sws.radius);
+    F32 distToNewPos2 = DotXZ(toNewPos, toNewPos);
+    F32 radiusAdjustedFarWallDist2 = xsqr(sFarWall - sws.radius);
     if (distToNewPos2 > radiusAdjustedFarWallDist2) {
         xVec3 toStart;
         toStart.Sub(sws.start, camMat.pos);
@@ -210,7 +211,6 @@ bool zPlayerConstrainer::SweptSphereToCameraFarWall(xSweptSphere& sws)
                 xVec3 w;
                 w.cross_ypos(sws.dir);
                 w.normalize();
-
                 xVec3 BA;
                 BA.Sub(camMat.pos, sws.start);
                 F32 d = BA.dot(w);
@@ -224,12 +224,12 @@ bool zPlayerConstrainer::SweptSphereToCameraFarWall(xSweptSphere& sws)
                 xVec3 u_Cross_v;
                 u_Cross_v.cross_ypos(sws.dir);
 
-                F32 t = BAdw_Cross_v.dot(u_Cross_v) / u_Cross_v.length2(), u_dot_v = sws.dir.dot(xVec3::m_UnitAxisY);
+                F32 t = BAdw_Cross_v.dot(u_Cross_v) / u_Cross_v.length2();
+                F32 u_dot_v = sws.dir.dot(xVec3::m_UnitAxisY);
                 t += xsqrt(MAX(0.0f, radiusAdjustedFarWallDist2 - xsqr(d)) / (1.0f - xsqr(u_dot_v)));
                 if (t < 0.0f)
                     t = 0.0f;
                 sws.curdist = t;
-
                 xVec3 center;
                 center.AddScale(sws.start, sws.dir, t);
 

@@ -644,9 +644,10 @@ void zGrass::partition_meshes()
         xASSERT_L(768, tri_size <= 255);
         grid.cells[i].tri_size = tri_size;
     }
-
     for (otri = world_mesh.tri; otri != end_otri; otri++) {
-        S32 cache_index = (otri->sort_key >> 8) & 0xFF, knoll_index = otri->sort_key & 0xFF, source_index = otri->source_index;
+        S32 cache_index = (otri->sort_key >> 8) & 0xFF;
+        S32 knoll_index = otri->sort_key & 0xFF;
+        S32 source_index = otri->source_index;
         const knoll_type& knoll = knolls[knoll_index];
         const zGrassMeshFace& itri = knoll.tri[source_index];
         otri->knoll_index = knoll_index;
@@ -656,7 +657,6 @@ void zGrass::partition_meshes()
         otri->vert_index[2] = itri.c;
         refresh_density(*otri);
     }
-
     allocate_grid_cell_boxes();
     refresh_grid_cell_boxes();
 }
@@ -948,14 +948,16 @@ void zGrass::unfade_cell_alpha(view_cell& vcell)
 void zGrass::process_view_area()
 {
     view_cell (&vcells)[GRASS_MAX_VIEW_CELL_WIDTH][GRASS_MAX_VIEW_CELL_WIDTH] = view_area.cells[view_area.current_cells];
-    S32 originx = view_area.originx, sizex = view_area.sizex, originz = view_area.originz, sizez = view_area.sizez;
+    S32 originx = view_area.originx;
+    S32 sizex = view_area.sizex;
+    S32 originz = view_area.originz;
+    S32 sizez = view_area.sizez;
     F32 xlower = 5.0f * originx;
     F32 zlower = 5.0f * originz;
     F32 xstart = xlower - view_area.center.x;
     F32 zstart = zlower - view_area.center.z;
     F32 min_dist = dist_fade - 5.0f, min_dist2 = xsqr(min_dist);
     F32 max_dist = 5.0f + dist_cull, max_dist2 = xsqr(max_dist);
-
     F32 z = zstart;
     for (S32 viz = 0; viz != sizez; viz++, z += 5.0f) {
         F32 znear = 5.0f + z;
@@ -963,7 +965,6 @@ void zGrass::process_view_area()
             znear = z;
         }
         F32 znear2 = xsqr(znear);
-
         F32 x = xstart;
         S32 iz = viz + originz;
         for (S32 vix = 0; vix != sizex; vix++, x += 5.0f) {
@@ -971,7 +972,6 @@ void zGrass::process_view_area()
             S32 grid_index = get_grid_index(ix, iz);
             grid_cell& gcell = grid.cells[grid_index];
             if (!gcell.tri_size) continue;
-
             const xBox& box = get_grid_box(grid_index);
             if (HUGE == box.lower.x) {
                 continue;

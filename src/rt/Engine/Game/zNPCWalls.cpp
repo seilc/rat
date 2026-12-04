@@ -218,14 +218,14 @@ bool zNPCWalls::zWall::IntersectsRay(const xVec2& iRayStart, const xVec2& iRayDe
 
 F32 zNPCWalls::zWall::IntersectsLine(const xVec2& iLinePoint, const xVec2& iLineDelta)
 {
-    F32 dx2 = iLineDelta.x, dy2 = iLineDelta.y, dxStart = iLinePoint.x - start.x, dyStart = iLinePoint.y - start.y;
-
+    F32 dx2 = iLineDelta.x;
+    F32 dy2 = iLineDelta.y;
+    F32 dxStart = iLinePoint.x - start.x;
+    F32 dyStart = iLinePoint.y - start.y;
     F32 Bot = dx2 * (end.y - start.y) - dy2 * (end.x - start.x);
-
     if (Bot < EPSILON && Bot > -EPSILON) {
         return FLT_MAX;
     }
-
     return (dyStart * dx2 - dxStart * dy2) / Bot;
 }
 

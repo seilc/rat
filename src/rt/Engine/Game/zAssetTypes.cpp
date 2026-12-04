@@ -588,16 +588,16 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
     xAnimAssetFile* zaFile = (xAnimAssetFile*)(zaRaw + zaTbl->NumRaw);
     xAnimAssetState* zaState = (xAnimAssetState*)(zaFile + zaTbl->NumFiles);
 
-    U32 raw_animation_ids[MAX_ANIMATION_IDS], file_used_animation[MAX_ANIMATION_IDS], num_used_file_used_animations = 0;
+    U32 raw_animation_ids[MAX_ANIMATION_IDS];
+    U32 file_used_animation[MAX_ANIMATION_IDS];
+    U32 num_used_file_used_animations = 0;
     S32 file_first_index[MAX_ANIMATION_IDS];
-
     for (i = 0; i < zaTbl->NumRaw; i++) {
 #if DEBUG || RELEASE
         if (i < MAX_ANIMATION_IDS) {
             raw_animation_ids[i] = (U32)zaRaw[i];
         }
 #endif
-
         zaRaw[i] = xSTFindAsset((U32)zaRaw[i], &tmpsize);
     }
 

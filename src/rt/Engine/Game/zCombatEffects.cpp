@@ -869,17 +869,17 @@ void zCombatEffects::hit_effect(const zCombatAttack* runningAttack, xSurface* su
         if (connect) {
             emit_decal(hit_effect.decal_splash, *hit_loc, *hit_norm);
         }
-
         if (!no_hit_effect && hit_effect.par_splash.emitter < MAX_PAR_EMITTERS)
             par_emitters[hit_effect.par_splash.emitter]->reset(*hit_loc, *hit_norm);
     }
     if (runningAttack->flashEffect.alpha && !xfeq0(runningAttack->flashEffect.time)) {
-        xColor start = { 255, 255, 255, runningAttack->flashEffect.alpha }, end = { 255, 255, 255, 0 };
+        xColor start = { 255, 255, 255, runningAttack->flashEffect.alpha };
+        xColor end = { 255, 255, 255, 0 };
         xScrFxFade(&start, &end, runningAttack->flashEffect.time, 0);
     }
-
     if (runningAttack->flashEffect.alpha && !xfeq0(runningAttack->flashEffect.time)) {
-        xColor start = { 255, 255, 255, runningAttack->flashEffect.alpha }, end = { 255, 255, 255, 0 };
+        xColor start = { 255, 255, 255, runningAttack->flashEffect.alpha };
+        xColor end = { 255, 255, 255, 0 };
         xScrFxFade(&start, &end, runningAttack->flashEffect.time, 0);
     }
 }
@@ -981,11 +981,11 @@ void update_spiral_ribbon(xFXRibbon& ribbon, spiral_config& cfg, spiral_data& da
     S32 emit = data.emit_frac;
     if (emit <= 0) return;
     data.emit_frac -= emit;
-
     xVec3 loc;
     loc.Add(center, cfg.offset);
-    F32 iduration = 1.0f / cfg.duration, frac = oldtime * iduration, newfrac = data.time * iduration;
-
+    F32 iduration = 1.0f / cfg.duration;
+    F32 frac = oldtime * iduration;
+    F32 newfrac = data.time * iduration;
     F32 inc = (newfrac - frac) / emit;
     for (S32 i = 0; i < emit; i++, frac += inc)
         spiral_ribbon_emit(ribbon, cfg, data, loc, frac);

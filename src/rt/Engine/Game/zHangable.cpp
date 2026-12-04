@@ -283,15 +283,15 @@ void zHangable_Update(F32 dt)
             xVec3Sub(&relVel, &hangObj->vel, &hangObj->objVel);
             F32 velSq = xVec3Length2(&relVel);
 
-            F32 kinetic = 0.5f * velSq, potential = height * asset->offGravity, total = kinetic + potential;
-
+            F32 kinetic = 0.5f * velSq;
+            F32 potential = height * asset->offGravity;
+            F32 total = kinetic + potential;
             F32 reqTotal = asset->offGravity * (1.0f - icos(minArcRadians));
             if (total < reqTotal) {
                 xVec3 velAddDir;
                 xVec3Cross(&velAddDir, &hangObj->rotAxis, &hangDisp);
                 xVec3Normalize(&velAddDir, &velAddDir);
                 F32 velDot = xVec3Dot(&velAddDir, &relVel);
-
                 if (velDot < 0.0f) {
                     hangObj->vel.AddScale(velAddDir, -0.1f);
 

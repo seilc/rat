@@ -117,19 +117,19 @@ void zUIBox::DoRender() const
     F32 curBorderWidth = asset->borderWidth * current.width / asset->width;
     F32 curBorderHeight = asset->borderHeight * current.height / asset->height;
 
-    F32 x1i = x1 + curBorderWidth, y1i = y1 + curBorderHeight, x2i = x2 - curBorderWidth, y2i = y2 - curBorderHeight;
-
+    F32 x1i = x1 + curBorderWidth;
+    F32 y1i = y1 + curBorderHeight;
+    F32 x2i = x2 - curBorderWidth;
+    F32 y2i = y2 - curBorderHeight;
     F32 xCenter = 0.0f;
     F32 yCenter = 0.0f;
     if (curRotation != 0.0f) {
         xCenter = (x1 + x2) / 2.0f;
         yCenter = (y1 + y2) / 2.0f;
     }
-
     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)rwSHADEMODEFLAT);
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void*)rwFILTERLINEAR);
-
     RenderPart(0, x1, y1, x1i, y1i, 1.0f, 1.0f, curRotation, xCenter, yCenter);
     RenderPart(1, x2i, y1, x2, y1i, 1.0f, 1.0f, curRotation, xCenter, yCenter);
     RenderPart(2, x1, y2i, x1i, y2, 1.0f, 1.0f, curRotation, xCenter, yCenter);

@@ -824,7 +824,8 @@ void zCamPlayer::update_input_theta(F32 dt)
 {
     if (0) {
         const xVec3& dir = xEntGetFrame(CURPLAYERS[0])->at;
-        F32 end_theta = xatan2(dir.x, dir.z) + M_PI, dtheta = xrmod(M_PI + (end_theta - basis.theta)) - M_PI;
+        F32 end_theta = xatan2(dir.x, dir.z) + M_PI;
+        F32 dtheta = xrmod(M_PI + (end_theta - basis.theta)) - M_PI;
         spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, 10.0f);
         input.vel_theta = 0.0f;
     } else {
@@ -837,7 +838,6 @@ void zCamPlayer::update_input_theta(F32 dt)
             input.vel_theta = max_vel_theta;
         F32 dtheta = input.vel_theta * dt;
         spring_interp(basis.theta, blend_vel.input_theta, basis.theta, basis.theta + dtheta, dt, speed_input_theta);
-
         update_secondary_clamping(dt);
     }
 
@@ -969,11 +969,11 @@ void zCamPlayer::update_aggression(F32 dt)
         return;
     }
 
-    F32 min_dtheta = aggression.theta_vel * dt, dtheta = xrmod(M_PI + (basis.theta - aggression.precollide_theta)) - M_PI;
+    F32 min_dtheta = aggression.theta_vel * dt;
+    F32 dtheta = xrmod(M_PI + (basis.theta - aggression.precollide_theta)) - M_PI;
     if (!xsamesign(dtheta, min_dtheta) || xabs(dtheta) < xabs(min_dtheta)) {
         basis.theta = aggression.precollide_theta + min_dtheta;
     }
-
     if (rest_dist < tweak::aggression::dist_stop) {
         rest_dist = tweak::aggression::dist_stop;
         rest_dist_vel = 0.0f;

@@ -124,12 +124,12 @@ bool zMeshNavigationFindRandomPosition(xNavigationMeshAsset* mesh, const xVec3& 
     centerMeshPosition.FindAnyValidAutoY(shellCenter, entFilter, true);
 
     for (S32 i = 0; i < 10; i++) {
-        F32 angle = 2.0f * M_PI * xurand(), rad = innerRadius + (outerRadius - innerRadius) * xurand();
+        F32 angle = 2.0f * M_PI * xurand();
+        F32 rad = innerRadius + (outerRadius - innerRadius) * xurand();
         xVec3 testPoint;
         testPoint.x = shellCenter.x + rad * icos(angle);
         testPoint.y = shellCenter.y;
         testPoint.z = shellCenter.z + rad * isin(angle);
-
         if (centerMeshPosition.QuickCanMoveToPoint(testPoint) == true) {
             pointOnMesh = testPoint;
             return true;

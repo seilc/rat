@@ -1184,15 +1184,15 @@ namespace
                 p->size = size_delta * xurand() + size_start;
                 p->size_vel = splash.mist.size_vel * p->size;
 
-                F32 Yc = p->loc.y + 0.5f * p->size - cy, Vc = V0 + 0.5f * p->size_vel, det = Vc * Vc - 2.0f * A * Yc;
+                F32 Yc = p->loc.y + 0.5f * p->size - cy;
+                F32 Vc = V0 + 0.5f * p->size_vel;
+                F32 det = Vc * Vc - 2.0f * A * Yc;
                 if (det < 0.0f) continue;
-
                 F32 max_age = iA * (-Vc - xsqrt(det));
                 if (max_age < 1.0f && max_age > 0.001f)
                     p->age_rate = 1.0f / max_age;
                 else
                     p->age_rate = splash.mist.age_rate;
-
                 p->age = 0.0f;
                 p->y_vel = V0;
                 p->y_accel = A;
@@ -1210,10 +1210,10 @@ namespace
     {
         ptank_pool__pos_color_size& pool = (ptank_pool__pos_color_size&)apool;
 
-        F32 a1 = tweak::plume::alpha_coeff1, a2 = tweak::plume::alpha_coeff2, a3 = tweak::plume::alpha_coeff3;
-
+        F32 a1 = tweak::plume::alpha_coeff1;
+        F32 a2 = tweak::plume::alpha_coeff2;
+        F32 a3 = tweak::plume::alpha_coeff3;
         plume_particle* p = (plume_particle*)mem, *end = p + count;
-
         while (p != end) {
             p->age += p->age_rate * dt;
 

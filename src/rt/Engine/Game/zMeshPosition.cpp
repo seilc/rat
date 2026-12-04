@@ -126,8 +126,8 @@ S32 zMeshPosition::GetPortal(const zMeshPosition& destination, xVec3* portal, F3
     xASSERT_L(255, portalIndex >= 0 && portalIndex < 3);
     if (portalIndex > 2) portalIndex = 2;
 
-    S32 otherPortalIndex = (portalIndex + 1) % 3, next = subMesh->portal[currentTriangle * 3 + portalIndex];
-
+    S32 otherPortalIndex = (portalIndex + 1) % 3;
+    S32 next = subMesh->portal[currentTriangle * 3 + portalIndex];
     portal[0] = subMesh->vertices[subMesh->triangles[currentTriangle].vertex(portalIndex)];
     portal[1] = subMesh->vertices[subMesh->triangles[currentTriangle].vertex(otherPortalIndex)];
 
@@ -189,17 +189,17 @@ void zMeshPosition::GetClosestPosition(zMeshPosition& result) const
 
     zMeshPosition meshPosition = *this;
 
-    F32 smallest_distance2 = HUGE, Px = currentPosition.x, Py = currentPosition.y, Pz = currentPosition.z;
-
+    F32 smallest_distance2 = HUGE;
+    F32 Px = currentPosition.x;
+    F32 Py = currentPosition.y;
+    F32 Pz = currentPosition.z;
     for (S32 m = 0; m < mesh->numSubMeshes; m++) {
         xNavigationMeshAssetSubMesh* sub_mesh = &mesh->subMeshes[m];
-
         for (S32 i = 0; i < sub_mesh->numTriangles; i++) {
             const U8* portal = &sub_mesh->portal[i * 3];
             const U8* a = &sub_mesh->triangles[i].a;
             const U8* b = a + 1;
             const U8* end = a + 3;
-
             for (; a != end; ++b, ++a, ++portal) {
                 if (b == end) {
                     b = &sub_mesh->triangles[i].a;
@@ -208,9 +208,9 @@ void zMeshPosition::GetClosestPosition(zMeshPosition& result) const
                 S32 triangle_index = *portal;
 
                 if (triangle_index == NO_TRIANGLE) {
-                    const xVec3& vertex_a = sub_mesh->vertices[*a], &vertex_b = sub_mesh->vertices[*b];
+                    const xVec3& vertex_a = sub_mesh->vertices[*a];
+                    const xVec3& vertex_b = sub_mesh->vertices[*b];
                     F32 portal_point_x, portal_point_y;
-
                     F32 line_t = xMath2NearestPointOnLine(portal_point_x, portal_point_y, Px, Pz, vertex_a.x, vertex_a.z, vertex_b.x, vertex_b.z);
 
                     F32 CPx = portal_point_x - Px;
@@ -438,8 +438,8 @@ bool zMeshPosition::CheckCrossEdge(const xVec3* v0, const xVec3* v1, const xVec3
 
     F32 percent = -startDistAbove / (endDistAbove - startDistAbove);
 
-    F32 Ix = startPos.x + percent * (endPos.x - startPos.x), Iz = startPos.z + percent * (endPos.z - startPos.z);
-
+    F32 Ix = startPos.x + percent * (endPos.x - startPos.x);
+    F32 Iz = startPos.z + percent * (endPos.z - startPos.z);
     F32 along = Ex * (Ix - v0->x) + Ez * (Iz - v0->z);
 
     return along > -0.01f && along < 0.01f + edgeLen;
