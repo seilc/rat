@@ -28,11 +28,11 @@ zCarryableObject::zCarryableObject(zCarryableObjectAsset& asset) : carryAsset(as
 {
     property = (const zCarryableProperty*)xSTFindAsset(asset.propertyAsset);
 
-    U32 tempSize, assetID = xStrHashCat(asset.entAsset.modelInfoID, ".MINF");
+    U32 tempSize;
+    U32 assetID = xStrHashCat(asset.entAsset.modelInfoID, ".MINF");
     if (xSTFindAsset(assetID, &tempSize)) {
         asset.entAsset.modelInfoID = assetID;
     }
-
     carryAsset.entAsset.id = asset.id;
     carryAsset.entAsset.baseType = asset.baseType;
     carryAsset.entAsset.linkCount = asset.linkCount;

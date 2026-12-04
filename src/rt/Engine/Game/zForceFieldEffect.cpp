@@ -353,11 +353,11 @@ void zForceFieldEffect::refresh_energy_uv()
         apply_uv_matrix(uv_buffer, uv_buffer, mesh.verts_size, uvmat);
     }
 
-    const U16* index = mesh.strip_indices, *end_index = index + mesh.strip_indices_size;
+    const U16* index = mesh.strip_indices;
+    const U16* end_index = index + mesh.strip_indices_size;
     xVec2* strip_uv = mesh.energy_uv;
     for (; index != end_index; ++index, ++strip_uv)
         *strip_uv = uv_buffer[*index];
-
     xMEMPOPTEMP(vertNormals);
     xMEMPOPTEMP(uv_buffer);
 }
@@ -460,8 +460,8 @@ void zForceFieldEffect::load_energy_raster()
 
 void zForceFieldEffect::animate_heightmap(F32 dt)
 {
-    S32 rows = mesh_rows - 1, cols = mesh_columns;
-
+    S32 rows = mesh_rows - 1;
+    S32 cols = mesh_columns;
     F32 d = xexp(-wave_decay * dt);
 #if DEBUG || RELEASE
     wave_decay_result = d;
@@ -482,12 +482,14 @@ void zForceFieldEffect::animate_heightmap(F32 dt)
     F32* M1 = mesh.heightmap[mesh.active_heightmap ^ 1];
     F32* rowend_M1;
     const F32* L0, *R0, *U0, *D0;
-    F32 val, min_val = -wave_clamp, max_val = wave_clamp, total = 0.0f, abs_total = 0.0f;
-
+    F32 val;
+    F32 min_val = -wave_clamp;
+    F32 max_val = wave_clamp;
+    F32 total = 0.0f;
+    F32 abs_total = 0.0f;
     D0 = M0 + cols;
     L0 = M0 + (cols - 1);
     R0 = M0 + 1;
-
     WAVE_STEP(*D0 + *L0 + *R0);
     M1++; L0 = M0; M0++; R0++; D0++;
     rowend_M1 = M1 + (cols - 2);
@@ -495,7 +497,6 @@ void zForceFieldEffect::animate_heightmap(F32 dt)
         WAVE_STEP(*D0 + *L0 + *R0);
         M1++; M0++; D0++; L0++; R0++;
     }
-
     R0 = M0 - (cols - 1);
     WAVE_STEP(*D0 + *L0 + *R0);
     M1++;
@@ -503,7 +504,6 @@ void zForceFieldEffect::animate_heightmap(F32 dt)
     U0 = M0 - cols;
     const F32* end_M1 = M1 + (rows - 2) * cols;
     D0++;
-
     while (M1 < end_M1) {
         L0 = M0 + (cols - 1);
         R0 = M0 + 1;
@@ -804,7 +804,8 @@ void zForceFieldEffect::DestroyShield(F32 dt, xModelInstance* model)
     xVec3* dirList = (xVec3*)xMEMPUSHTEMP_L(num_particles * sizeof(xVec3), 0, 1532);
     F32* lenVelList = (F32*)xMEMPUSHTEMP_L(num_particles * sizeof(F32), 0, 1533);
 
-    xVec3* locPtr = locList, *dirPtr = dirList;
+    xVec3* locPtr = locList;
+    xVec3* dirPtr = dirList;
     F32* lenPtr = lenVelList;
     xVec3* vertPtr = mesh.verts;
     for (S32 particleCounter = num_particles; particleCounter > 0; particleCounter--) {
@@ -816,7 +817,6 @@ void zForceFieldEffect::DestroyShield(F32 dt, xModelInstance* model)
         locPtr++, dirPtr++;
         lenPtr++; vertPtr += spark::fraction;
     }
-
     zParticleCustomEmitSpark(locList, dirList, num_particles, spark::lifetime, spark::life_rand, spark::size_min,
                              spark::size_rand, dt, spark::gravity, sparkSystemID);
     zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, spark::lifetime, spark::life_rand,

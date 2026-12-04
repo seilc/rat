@@ -80,7 +80,8 @@ void zMiniGameDefendTheBaseEnemy::Update(F32 dt)
     }
 
     xSweptSphere sws;
-    xVec3 start = mat.pos, end = start;
+    xVec3 start = mat.pos;
+    xVec3 end = start;
     end.AddScale(mat.at, speed * dt);
     xSweptSpherePrepare(&sws, &start, &end, GetRadius(), 1);
     if (xSweptSphereToStatDyn(&sws, xglobals->sceneCur, NULL, k_XENT_COLLTYPE_PC, 0)) {
@@ -88,7 +89,6 @@ void zMiniGameDefendTheBaseEnemy::Update(F32 dt)
             damageBaseTimer += dt;
         else {
             xSweptSphereGetResults(&sws);
-
             xEnt* ent = (xEnt*)sws.optr;
             S32 player = ((zMiniGameDefendTheBase*)globals.mgManager->GetCurrentGame())->WhichPlayerBase(ent->id);
             if (player >= 0) {

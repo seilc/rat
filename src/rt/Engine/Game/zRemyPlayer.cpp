@@ -139,14 +139,14 @@ void RemyMeleeHit(xEnt* hitter, const zCombatAttack* runningAttack, xEnt* hittee
         zRemyPlayer* player = (zRemyPlayer*)CURPLAYERS[0];
 
         U32 anim = player->model->Anim->Single->State->ID;
-        HitFX* hfx = HitFXList, *end = HitFXList + ARRAY_LENGTH(HitFXList);
+        HitFX* hfx = HitFXList;
+        HitFX* end = HitFXList + ARRAY_LENGTH(HitFXList);
         while (hfx < end) {
             F32 time = player->model->Anim->Single->Time;
             if (anim == hfx->anim && time >= hfx->start && time <= hfx->end) {
                 if (hfx->flags & 1) {
                     xMat4x3 mat = hitter->frame->mat;
                     mat.pos = *hit_loc;
-
                     HFXSlamInfo* info = (HFXSlamInfo*)hfx->data;
                     zIncrediSlamMgr::StartSlam(mat, info->damage_radius, info->damage, info->config, CURPLAYERS[0], true, zHS_INCREDISLAM_LEVEL1);
                 }
@@ -765,13 +765,13 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
         zCommonPlayerUpgradeLevel meleeUpgrade = GetUpgradeLevel(ezCommonPlayerUpgradeType_Melee);
         U8 upgrade = 1 << meleeUpgrade;
 
-        AttackFX* atk = AttackFXList, *end = AttackFXList + ARRAY_LENGTH(AttackFXList);
+        AttackFX* atk = AttackFXList;
+        AttackFX* end = AttackFXList + ARRAY_LENGTH(AttackFXList);
         while (atk < end) {
             F32 time = model->Anim->Single->Time;
             U32 anim = model->Anim->Single->State->ID;
             bool attackStart = time >= atk->start && time - atk->start < dt;
             bool attackStop = atk->end - time <= dt;
-
             if (anim == atk->anim && time >= atk->start && time <= atk->end && (atk->upgrade & upgrade)) {
                 xASSERT_L(1272, atk->start < atk->end);
 

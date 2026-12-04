@@ -387,10 +387,10 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
     deltaPos.Sub(*pNewPosition, oldPos);
 
     for (i = 0; i < WAITER_NUM_SPHERES; i++) {
-        xVec3 testNewPos = collisionSphere[i].center, testOldPos;
+        xVec3 testNewPos = collisionSphere[i].center;
+        xVec3 testOldPos;
         testOldPos.Sub(testNewPos, deltaPos);
         xSweptSpherePrepare(&sws, &testNewPos, &testOldPos, collisionSphere[i].r, 1);
-
         for (S32 j = 0; j < num_spheres; j++) {
             if (xSweptSphereToSphere(&sws, extra_spheres[j])) {
                 xVec3 myPos = oldPos;

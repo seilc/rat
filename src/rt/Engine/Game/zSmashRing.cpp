@@ -221,8 +221,8 @@ void module_type::reset()
     rings_used = 0;
     ring_emitters_used = 0;
     rasters_used = 0;
-
-    emitter_id_node* it = emitter_id_buffer, *end = it + emitter_ids_max - 1;
+    emitter_id_node* it = emitter_id_buffer;
+    emitter_id_node* end = it + emitter_ids_max - 1;
     for (; it != end; it++)
         it->next = it + 1;
     it->next = NULL;
@@ -308,13 +308,13 @@ S32 module_type::find_unused_raster() const
     bool used[MAX_RASTERS];
     memset(used, 0, rasters_used);
 
-    ring_type* ring = rings, *end_ring = ring + rings_used;
+    ring_type* ring = rings;
+    ring_type* end_ring = ring + rings_used;
     for (; ring != end_ring; ring++) {
         S32 raster_id = ring->sort_key >> 24;
         xASSERT_L(287, (raster_id >= 0) && (raster_id < rasters_used));
         used[raster_id] = true;
     }
-
     for (S32 i = 0; i < rasters_used; i++) {
         if (!used[i])
             return i;
@@ -381,7 +381,8 @@ void module_type::render_rings()
     xVec2* uv;
     U32* color;
     S32 verts_size, last_raster_id = -1;
-    ring_type* ring = rings, *end_ring = ring + rings_used;
+    ring_type* ring = rings;
+    ring_type* end_ring = ring + rings_used;
     for (; ring != end_ring; ring++) {
         S32 raster_id = ring->sort_key >> 24;
         if (raster_id != last_raster_id) {
@@ -389,7 +390,6 @@ void module_type::render_rings()
                 xASSERT_L(377, (pos - lock.pos) == verts_size);
                 render_ring_batch(lock);
             }
-
             verts_size = (ring->segments + 1) * 2;
             ring_type* batch_ring = ring + 1;
             for (; batch_ring < end_ring; batch_ring++) {
@@ -413,7 +413,8 @@ void module_type::render_rings()
         F32 By = ring->y;
         F32 r0 = ring->radius0;
         F32 r1 = ring->radius1;
-        U32 color0 = *(U32*)&ring->color0, color1 = *(U32*)&ring->color1;
+        U32 color0 = *(U32*)&ring->color0;
+        U32 color1 = *(U32*)&ring->color1;
         F32 du = ring->du, dsin = ring->dsin, dcos = ring->dcos, u = ring->u, s = 0.0f, c = 1.0f;
         if (pos != lock.pos) {
             pos->assign(Cx, Ay, Cz + r0); pos++;
@@ -448,7 +449,6 @@ void module_type::render_rings()
     }
     xASSERT_L(450, (pos - lock.pos) == verts_size);
     render_ring_batch(lock);
-
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
 }
 
@@ -594,7 +594,8 @@ void zSmashRingEmitter::start(const config_type& cfg, const xVec3& center)
     act->dsin = isin(dang);
     act->age_fall_scale = 1.0f / cfg.gravity_rise;
     act->age_end_scale = xsqrt(2.0f / act->cfg->gravity_fall);
-    F32 life = act->sscale * (cfg.radius_outer - cfg.radius_inner), ilife = 1.0f / life;
+    F32 life = act->sscale * (cfg.radius_outer - cfg.radius_inner);
+    F32 ilife = 1.0f / life;
     act->alpha0_start = cfg.color_lower.a;
     act->dalpha0 = -act->alpha0_start * ilife;
     act->alpha1_start = cfg.color_upper.a;
@@ -629,10 +630,10 @@ void zSmashRingEmitter::update(F32 dt)
     F32 r = r0 + dr - xfmod(r0, dr);
     F32 s = act->sscale * (r - rmin);
     for (; r <= r1; r += dr, s += ds) {
-        F32 force = force_scale * xexp(force_damp * s), yvel = force;
+        F32 force = force_scale * xexp(force_damp * s);
+        F32 yvel = force;
         if (module->rings_full())
             break;
-
         ring_type* ring = module->alloc_ring();
         ring->set_sort_key(act->raster_id, act->emitter_id, act->ring_index);
         ring->segments = act->cfg->ring_segments;

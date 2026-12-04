@@ -32,7 +32,11 @@ toss::toss(xEnt* ent, pointer_asset* dest_pointer, F32 arc_height, F32 speed, F3
     xVec2 toDest2d = { toDest.x, toDest.z };
     dist = totalDist = toDest2d.length();
 
-    F32 a = -toDest.y, b = -2.0f * arc_height * dist, c = arc_height * dist * dist, m0, m1;
+    F32 a = -toDest.y;
+    F32 b = -2.0f * arc_height * dist;
+    F32 c = arc_height * dist * dist;
+    F32 m0;
+    F32 m1;
     U32 num = xMathSolveQuadratic(a, b, c, &m0, &m1);
     xASSERT_L(69, num>0);
     peakDist = m0;
@@ -45,18 +49,14 @@ toss::toss(xEnt* ent, pointer_asset* dest_pointer, F32 arc_height, F32 speed, F3
         dist = 0.0f;
         return;
     }
-
     if (peakDist == 0.0f) {
         dist = 0.0f;
         return;
     }
-
     parabola_scale = arc_height / (peakDist * peakDist);
-
     xMat3x3 finalMat;
     xMat3x3Euler(&finalMat, DEG2RAD(dest_pointer->yaw), DEG2RAD(dest_pointer->pitch), DEG2RAD(dest_pointer->roll));
     xQuatFromMat(&destQuat, &finalMat);
-
     xMat3x3* curMat = xEntGetFrame(ent);
     xQuatFromMat(&startQuat, curMat);
 }

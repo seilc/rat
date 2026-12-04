@@ -133,16 +133,16 @@ void zParticleGeneratorPuffer::update(F32 dt)
         if (emit > 0) {
             emitted -= emit;
 
-            F32 lifetime = a.lifetime, drift = a.drift, rotSpeed = a.rotSpeed, gravity = -a.gravity;
-
+            F32 lifetime = a.lifetime;
+            F32 drift = a.drift;
+            F32 rotSpeed = a.rotSpeed;
+            F32 gravity = -a.gravity;
             for (; emit > 0;) {
                 U8* mem;
                 S32 have = xParticleBatchEmit(batch_id, emit, &mem);
                 if (!have)
                     break;
-
                 zParticleSystemPuffer::particle_instance* p = (zParticleSystemPuffer::particle_instance*)mem, *endp = p + have;
-
                 for (; p != endp; p++) {
                     p->loc = curLoc;
                     p->vel.x = drift * xrand_RandomBipolarUnitFloat();

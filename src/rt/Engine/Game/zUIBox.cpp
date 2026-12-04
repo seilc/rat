@@ -272,8 +272,8 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
             }
 
             RwCamera* camera = globals.screen == NULL ? RwCameraGetCurrentCamera() : globals.screen->icam;
-            RwReal cz = camera ? RwCameraGetNearClipPlane(camera) : 0.01f, cooz = 1.0f / z;
-
+            RwReal cz = camera ? RwCameraGetNearClipPlane(camera) : 0.01f;
+            RwReal cooz = 1.0f / z;
             F32 offset_x = 0.0f;
             F32 offset_y = 0.0f;
             F32 offset_px = 0.0f;

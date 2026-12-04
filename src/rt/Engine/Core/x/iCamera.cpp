@@ -335,10 +335,11 @@ void iCameraSetFogParams(iFogParams* fp, F32 time)
 
 void iCameraUpdateFog(RwCamera*, iTime t)
 {
-    iFogParams* fp = &xglobals->fog, *fa = &xglobals->fogA, *fb = &xglobals->fogB;
+    iFogParams* fp = &xglobals->fog;
+    iFogParams* fa = &xglobals->fogA;
+    iFogParams* fb = &xglobals->fogB;
     F32 a;
     RwRGBA ca, cb, color;
-
 #if DEBUG
     if (xglobals->fog.type == rwFOGTYPENAFOGTYPE || xglobals->fog_t0 == 0) {
         return;
@@ -351,7 +352,6 @@ void iCameraUpdateFog(RwCamera*, iTime t)
         return;
     }
 #endif
-
     t = iTimeGet();
 
     a = iTimeDiffSec(xglobals->fog_t0, t) / iTimeDiffSec(xglobals->fog_t0, xglobals->fog_t1);

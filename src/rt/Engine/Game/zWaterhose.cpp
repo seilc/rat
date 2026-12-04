@@ -240,14 +240,14 @@ bool zWaterhose::Cull()
         cullFade = 1.0f;
     }
 
-    xVec3 start = pos, end, step;
-
+    xVec3 start = pos;
+    xVec3 end;
+    xVec3 step;
     xVec3Normalize(&emitterDir, &emitterDir);
     end.AddScale(pos, emitterDir, 24.0f);
     step.ScaleDiff(end, pos, 0.1f);
     S32 i = 11;
     bool doDraw = false;
-
     while (i != 0) {
         i--;
         xIF_SPHERE_VISIBLE(pos.m_RwV3d, 4.0f) {
@@ -449,9 +449,9 @@ void zWaterhose::UpdateParticles(F32 dt)
             particle.vel.y -= gravity * dt;
             particle.vel.AddScale(particle.vel, crossCardMesh.segmentLength * (-friction * dt) / speed);
 
-            F32 time = 1.0f - particle.life / particle.lifeAtStart, size;
+            F32 time = 1.0f - particle.life / particle.lifeAtStart;
+            F32 size;
             U8 alpha;
-
             if (particle.gen == 0) {
                 if (time < 0.65f) {
                     size = 2.5f * (0.2f + (0.98f - 0.2f) * (time / 0.65f));
@@ -670,9 +670,9 @@ void zWaterhose::CreateCardEdge(S32 l, F32 dirX, F32 dirY)
     xMat3x3RMulVec(&dir, &mat, &dir);
 
     for (S32 i = 1; i < 8; i++) {
-        xVec3 move, acc = { 0.0f, -9.8f, 0.0f };
+        xVec3 move;
+        xVec3 acc = { 0.0f, -9.8f, 0.0f };
         acc.y = -gravity;
-
         move.Scale(dir, crossCardMesh.segmentLength / speed);
         dir.AddScale(acc, crossCardMesh.segmentLength / speed);
         dir.AddScale(dir, -friction * crossCardMesh.segmentLength / speed);
@@ -709,9 +709,9 @@ void zWaterhose::GetSecondEmitterPoint()
     xMat3x3RMulVec(&dir, &mat, &dir);
 
     for (S32 i = 0; i < 3; i++) {
-        xVec3 move, acc = { 0.0f, -9.8f, 0.0f };
+        xVec3 move;
+        xVec3 acc = { 0.0f, -9.8f, 0.0f };
         acc.y = -gravity;
-
         move.Scale(dir, crossCardMesh.segmentLength / speed);
         dir.AddScale(acc, crossCardMesh.segmentLength / speed);
         pos += move;

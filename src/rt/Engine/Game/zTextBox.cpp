@@ -152,10 +152,10 @@ void init_textbox(ztextbox& e)
 
     if (a.expand < ztextbox::asset_type::MAX_EX && a.max_height > a.bounds.h) {
         S32 lines;
-        F32 minh = e.tb.bounds.h, maxh = a.max_height - a.inset.top - a.inset.bottom;
+        F32 minh = e.tb.bounds.h;
+        F32 maxh = a.max_height - a.inset.top - a.inset.bottom;
         e.tb.bounds.h = maxh;
         e.tb.bounds.h = MIN(e.tb.yextent(maxh, lines, false) + a.inset.top + a.inset.bottom + 2.0f * a.backdrop.borderHeight, maxh);
-
         if (e.tb.bounds.h > minh) {
             F32 hmore = e.tb.bounds.h - minh;
             if (a.expand == ztextbox::asset_type::EX_CENTER)

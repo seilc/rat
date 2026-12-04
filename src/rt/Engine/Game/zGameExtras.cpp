@@ -332,8 +332,8 @@ U32 sCheatPressed[CHEAT_COUNT] = { 0 };
 
 static S32 TestCheat(U32* cheat_info)
 {
-    S32 i = CHEAT_COUNT - 1, enable_cheat = TRUE;
-
+    S32 i = CHEAT_COUNT - 1;
+    S32 enable_cheat = TRUE;
     xASSERT_L(1013, cheat_info[i] != 0);
     if (cheat_info[i] == 0) return FALSE;
     while (i >= 0) {

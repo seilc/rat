@@ -226,7 +226,8 @@ void uber_laser::Destroy()
 
 uber_laser::uber_laser() : zLightweight<uber_laser, MAX_UBER_LASERS>(false), cfg(NULL)
 {
-    U32 ball_model_id = xStrHash("orb_white"), size;
+    U32 ball_model_id = xStrHash("orb_white");
+    U32 size;
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(ball_model_id, &size);
     if (!imodel) {
         orb_model_outer = NULL;
@@ -234,7 +235,6 @@ uber_laser::uber_laser() : zLightweight<uber_laser, MAX_UBER_LASERS>(false), cfg
         model = NULL;
         return;
     }
-
     orb_model_inner = xModelInstanceAlloc(imodel, NULL, 0);
     xModelInstanceSetID_L(354, orb_model_inner, ball_model_id);
     orb_model_inner->Pipe.Flags |= eBRIGHT;

@@ -56,8 +56,8 @@ void zNPCMove::check_movement(F32 dt)
     if (!has_mesh()) {
         return;
     }
-
-    xVec3 position = owner->frame->mat.pos, dpos = owner->frame->getDpos();
+    xVec3 position = owner->frame->mat.pos;
+    xVec3 dpos = owner->frame->getDpos();
     move_to(owner->navigation_behavior->get_destination(), dt, owner->navigation_behavior->get_move_away(), false, false, xsqr(0.4f));
     owner->navigation_behavior->dont_apply_dpos();
 }
@@ -189,12 +189,12 @@ bool zNPCMove::physics_move(F32 dt)
         succeeded = false;
     }
     else if (!xfeq0(actual_length) && !xfeq0(target_length)) {
-        xVec2 target = { target_dpos.x, target_dpos.z }, actual = { actual_dpos.x, actual_dpos.z };
+        xVec2 target = { target_dpos.x, target_dpos.z };
+        xVec2 actual = { actual_dpos.x, actual_dpos.z };
         target.normalize();
         actual.normalize();
         succeeded = target.dot(actual) > 0.95f;
     }
-
     owner->navigation_behavior->apply_dpos(dt);
     owner->navigation_behavior->update_stuck(dt);
     return succeeded;

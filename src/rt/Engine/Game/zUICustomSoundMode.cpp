@@ -57,7 +57,8 @@ bool zUICustomSoundMode::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U3
         }
 
         if (gSnd.sndMode == xSndMode_Mono) {
-            S32 oldMode = gSnd.sndMode, newMode = gSnd.sndMode + 1;
+            S32 oldMode = gSnd.sndMode;
+            S32 newMode = gSnd.sndMode + 1;
             if (newMode >= xSndMode_Count)
                 newMode = xSndMode_Count - 1;
             if (newMode != gSnd.sndMode)
@@ -67,7 +68,6 @@ bool zUICustomSoundMode::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U3
             ui->Signal(eEventIncrementFailed);
         }
         break;
-
     case eEventDecrement:
         if (globals.ForceMono) {
             ui->Signal(eEventDecrementFailed);
@@ -75,7 +75,8 @@ bool zUICustomSoundMode::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U3
         }
 
         if (gSnd.sndMode == xSndMode_Stereo) {
-            S32 oldMode = gSnd.sndMode, newMode = gSnd.sndMode - 1;
+            S32 oldMode = gSnd.sndMode;
+            S32 newMode = gSnd.sndMode - 1;
             if (newMode < 0)
                 newMode = 0;
             if (newMode != gSnd.sndMode)
@@ -86,6 +87,5 @@ bool zUICustomSoundMode::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U3
         }
         break;
     }
-
     return true;
 }

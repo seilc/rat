@@ -96,7 +96,8 @@ namespace
     xVec2 GetMeshDirection(const zMeshPosition& start, const zMeshPosition& destination, F32 radius)
     {
         zMeshPosition nonConstStart = start;
-        xVec2 leftNormal = { 0.0f, 0.0f }, rightNormal = { 0.0f, 0.0f };
+        xVec2 leftNormal = { 0.0f, 0.0f };
+        xVec2 rightNormal = { 0.0f, 0.0f };
         return GetMeshDirection(nonConstStart, destination, radius, leftNormal, rightNormal);
     }
 } // namespace
@@ -253,13 +254,13 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
         }
 #endif
 
-        xVec2 targetPos = currentCircle->GetCenter2(), toTarget;
+        xVec2 targetPos = currentCircle->GetCenter2();
+        xVec2 toTarget;
         xVec2Sub(&toTarget, &targetPos, &myPos2D);
         F32 theDot = toTarget.dot(dir);
         if (theDot < 1e-38f) {
             continue;
         }
-
         xVec2 closestPt, perpVec;
         closestPt = dir * theDot + myPos2D;
         perpVec = closestPt - targetPos;

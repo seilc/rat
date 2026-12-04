@@ -446,11 +446,11 @@ bool zBehaviorManager::TestForJumpBehaviorChange(F32)
 {
     zNPCCommon* npc = (zNPCCommon*)getCurrentBehavior()->getOwner();
 
-    xVec3 npcPos = npc->frame->mat.pos, landPoint;
+    xVec3 npcPos = npc->frame->mat.pos;
+    xVec3 landPoint;
     zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(npcPos, npc->bound.sph.r, eJumpVolume, eNPCJumpVolume);
     if (!npc->inJumpVolume && isectrigger) {
         npc->inJumpVolume = true;
-
         if (!getCurrentBehavior()->JumpTransitionAllowable()) {
             return false;
         }

@@ -748,11 +748,11 @@ void zNPCCommon::timestep(xScene* xscn, F32 dt)
 #endif
 
             if (model) {
-                F32 originalSpeed = model->Anim->Single->CurrentSpeed, frozenSpeed = 1.0f;
+                F32 originalSpeed = model->Anim->Single->CurrentSpeed;
+                F32 frozenSpeed = 1.0f;
                 if (!IsFrozen()) {
                     F32 factor = xsqr(1.0f - freezeValue);
                     factor = CLAMP(factor, 0.1f, 1.0f);
-
                     frozenSpeed = originalSpeed * factor;
                     model->Anim->Single->CurrentSpeed = frozenSpeed;
                 }
@@ -1636,13 +1636,13 @@ void zNPCCommon::GetNukeIconMatrix(xMat4x3* posMat)
 
 static void render_npc_nuke_ring_prepare(xModelInstance* ring, S32 ringNum, F32 ringEmitStep, F32 ratio, F32 sizeMultiplier, xMat3x3* orientMat, xMat3x3* rotMat)
 {
-    F32 nukeShockScale, step = ringEmitStep * ringNum;
+    F32 nukeShockScale;
+    F32 step = ringEmitStep * ringNum;
     if (ratio > step) {
         nukeShockScale = sizeMultiplier * (ratio - step);
     } else {
         nukeShockScale = sizeMultiplier * (ratio + (1.0f - step));
     }
-
     xVec3 scaleVec;
     scaleVec.assign(nukeShockScale, nukeShockScale, nukeShockScale);
     xMat3x3 scaleMat;
@@ -1895,8 +1895,8 @@ bool zNPCCommon::systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to
     case eEventNPCPlayTaunt:
     {
         zTransientNodeData transientData;
-        F32 taunt = to_param[0], times = to_param[1];
-
+        F32 taunt = to_param[0];
+        F32 times = to_param[1];
         transientData.contextDataF32[0] = taunt;
         transientData.contextDataF32[1] = times;
         manager.PushTransient(playTauntState, &transientData);
@@ -2722,17 +2722,17 @@ F32 zNPCCommon::CalcTranslucency()
 
     F32 screenArea = (F32)FB_XRES * (F32)FB_YRES;
 
-    F32 screenMinX = 0.0f, screenMaxX = FB_XRES, screenMinY = 0.0f, screenMaxY = FB_YRES;
-
+    F32 screenMinX = 0.0f;
+    F32 screenMaxX = FB_XRES;
+    F32 screenMinY = 0.0f;
+    F32 screenMaxY = FB_YRES;
     F32 squareMinX = screenCenter.x - circleRadius;
     F32 squareMaxX = screenCenter.x + circleRadius;
     F32 squareMinY = screenCenter.y - circleRadius;
     F32 squareMaxY = screenCenter.y + circleRadius;
-
     if (squareMinX >= screenMaxX || squareMaxX <= screenMinX || squareMinY >= screenMaxY || squareMaxY <= screenMinY) {
         return 1.0f;
     }
-
     F32 overlapArea = (MIN(squareMaxX, screenMaxX) - MAX(squareMinX, screenMinX)) * (MIN(squareMaxY, screenMaxY) - MAX(squareMinY, screenMinY));
     if (overlapArea / screenArea <= GetScreenBlockTolerance()) {
         return 1.0f;

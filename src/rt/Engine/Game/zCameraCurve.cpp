@@ -133,8 +133,8 @@ F32 zCameraCurve::Follower::CameraUFromPlayerU(F32 playerU, S32& outBeadIndex, F
     S32 index = mCurves->FindBeadPlayerU(playerU);
     const zCameraCurveBead* result = mCurves->Bead(index);
     playerU = CLAMP(playerU, 0.0f, 1.0f);
-
-    F32 frac, diffPlayerU = result[1].CurveU(eCamCurve_Player) - result->CurveU(eCamCurve_Player);
+    F32 frac;
+    F32 diffPlayerU = result[1].CurveU(eCamCurve_Player) - result->CurveU(eCamCurve_Player);
     if (diffPlayerU == 0.0f)
         frac = 0.0f;
     else
@@ -269,7 +269,8 @@ S32 zCameraCurve::FindBeadPlayerU(F32 playerU) const
 
     const zCameraCurveBead* search = mAsset->Beads();
 
-    S32 lo = 0, hi = mAsset->mNumBeads - 1;
+    S32 lo = 0;
+    S32 hi = mAsset->mNumBeads - 1;
     S32 test = 0;
     while (hi > lo) {
         test = (lo + hi) >> 1;
@@ -281,7 +282,6 @@ S32 zCameraCurve::FindBeadPlayerU(F32 playerU) const
         else
             return test;
     }
-
     if (test < lo)
         return test;
     return lo - 1;

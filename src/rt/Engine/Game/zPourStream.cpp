@@ -143,12 +143,12 @@ void zFX::zPourStreamParticleSystem::emit(const xVec3& position, const xVec3& no
         scene_setup();
     }
 
-    F32 denom = cfg->emit_rate * emit_scale, time_passed;
+    F32 denom = cfg->emit_rate * emit_scale;
+    F32 time_passed;
     if (denom != 0.0f)
         time_passed = (1.0f - emit_remaining) / (cfg->emit_rate * emit_scale);
     else
         time_passed = 1.0f - emit_remaining;
-
     emit_remaining += xParticleBatchRequest(textureSystems[systemIdx].system_id, cfg->emit_rate * emit_scale * dt);
 
     S32 emit = emit_remaining;

@@ -54,25 +54,25 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
     xASSERT_L(424, quat);
 #endif
 
-    U32 i, tidx, tranCount = data->TranCount, bcount = data->BoneCount, tcount = data->TimeCount;
+    U32 i;
+    U32 tidx;
+    U32 tranCount = data->TranCount;
+    U32 bcount = data->BoneCount;
+    U32 tcount = data->TimeCount;
     iAnimSKBKey* keys = (iAnimSKBKey*)(data + 1);
     U16* times = (U16*)(keys + data->KeyCount);
     S16* tran1 = (S16*)(times + ((tcount + 1) & ~1));
     U16* offsets = (U16*)(tran1 + ((tranCount * 3 + 1) & ~1));
-
     if (time < 0.0f) time = 0.0f;
-
     F32 timeX = 30.0f * time;
     if (timeX > times[tcount - 1]) {
         timeX = times[tcount - 1];
     }
-
     tidx = (tcount - 1) & 3;
     while (times[tidx] < timeX)
         tidx += 4;
     while (tidx && timeX <= times[tidx])
         tidx--;
-
     offsets += tidx * bcount;
 
     if (flags & 0x1) {
@@ -146,8 +146,8 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
             RtQuatSlerp((RtQuat*)quat, &q1, &q2, lerp, &qcache);
 
             xVec3 t1, t2;
-            S16* tmpTran0 = tran1 + k[0].TranIndex * 3, *tmpTran1 = tran1 + k[1].TranIndex * 3;
-
+            S16* tmpTran0 = tran1 + k[0].TranIndex * 3;
+            S16* tmpTran1 = tran1 + k[1].TranIndex * 3;
             t1.x = scalex * tmpTran0[0];
             t1.y = scaley * tmpTran0[1];
             t1.z = scalez * tmpTran0[2];

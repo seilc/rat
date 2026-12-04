@@ -924,8 +924,8 @@ inline bool is_wait_jot(S32 index)
 void update_page()
 {
     const xtextbox& tb = shared.active->dialog_box->tb;
-    S32 size, jots_size = shared.lt.jots_size();
-
+    S32 size;
+    S32 jots_size = shared.lt.jots_size();
     shared.begin_jot = shared.end_jot;
     tb.yextent(tb.bounds.h, size, shared.lt, shared.begin_jot, -1);
     if (size == 0 && jots_size > shared.begin_jot) {

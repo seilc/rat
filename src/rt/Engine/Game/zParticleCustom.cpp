@@ -250,8 +250,8 @@ void zParticleCustomEmitSpark(const xVec3* loc, const xVec3* vel, S32 amount, F3
     F32 yaccel = -0.5f * gravity;
     life_range *= 1.0f / 4294967296.0f;
     size_range *= 1.0f / 4294967296.0f;
-    F32 age = 0.0f, dage = dt / amount;
-
+    F32 age = 0.0f;
+    F32 dage = dt / amount;
     if (systemID == -1) systemID = system_id.spark;
 
     while (amount > 0) {
@@ -260,7 +260,8 @@ void zParticleCustomEmitSpark(const xVec3* loc, const xVec3* vel, S32 amount, F3
         if (!have)
             break;
 
-        spark_particle* p = (spark_particle*)mem, *endp = p + have;
+        spark_particle* p = (spark_particle*)mem;
+        spark_particle* endp = p + have;
         for (; p != endp; p++) {
             F32 life = life_min + life_range * xrand_RandomInt32();
             p->size = size_min + size_range * xrand_RandomInt32();
@@ -269,7 +270,6 @@ void zParticleCustomEmitSpark(const xVec3* loc, const xVec3* vel, S32 amount, F3
             p->yaccel = yaccel;
             p->loc = *loc;
             p->vel = *vel;
-
             loc++;
             vel++;
             age += dage;
@@ -381,8 +381,8 @@ void zParticleCustomEmitGlint(const xVec3* loc, const xVec3* vel, const F32* len
     width_range *= 1.0f / 4294967296.0f;
     length_range *= 1.0f / 4294967296.0f;
     length_clamp_range *= 1.0f / 4294967296.0f;
-    F32 age = 0.0f, dage = dt / amount;
-
+    F32 age = 0.0f;
+    F32 dage = dt / amount;
     if (systemID == -1) systemID = system_id.glint;
 
     while (amount > 0) {
@@ -395,7 +395,8 @@ void zParticleCustomEmitGlint(const xVec3* loc, const xVec3* vel, const F32* len
         if (!have)
             break;
 
-        glint_particle* p = (glint_particle*)mem, *endp = p + have;
+        glint_particle* p = (glint_particle*)mem;
+        glint_particle* endp = p + have;
         for (; p != endp; p++) {
             F32 life = life_min + life_range * xrand_RandomInt32();
             p->width = width_min + width_range * xrand_RandomInt32();
@@ -405,7 +406,6 @@ void zParticleCustomEmitGlint(const xVec3* loc, const xVec3* vel, const F32* len
             p->loc = *loc;
             p->vel = *vel;
             p->length_vel = *length_vel;
-
             F32 rlen = xrand_RandomInt32();
             p->length = length_min + length_range * rlen;
             p->length_clamp = length_clamp_min + length_clamp_range * rlen;
@@ -565,8 +565,8 @@ namespace
     {
         FPTANK_BEGIN(pos_color_size_uv2, apool);
 
-        F32 growth = tweak::dust::growth - 1.0f, vel_decay = dust_vel_decay;
-
+        F32 growth = tweak::dust::growth - 1.0f;
+        F32 vel_decay = dust_vel_decay;
         dust_particle* p = (dust_particle*)mem, *end = p + count;
         while (p != end) {
             p->age += dt;
@@ -646,10 +646,10 @@ namespace
 
         const U32 color = ((U32)base_blue << 8) + ((U32)base_green << 16) + ((U32)base_red << 24);
 
-        fire_smoke_particle* p = (fire_smoke_particle*)mem, *end = p + count;
+        fire_smoke_particle* p = (fire_smoke_particle*)mem;
+        fire_smoke_particle* end = p + count;
         while (p != end) {
             p->age += dt;
-
             F32 age1 = p->age;
             F32 t1 = age1 * p->age_rate;
             if (t1 >= 1.0f) {
@@ -658,8 +658,8 @@ namespace
                 continue;
             }
 
-            F32 age2 = age1 * age1, size = p->size + growth * (p->size * t1);
-
+            F32 age2 = age1 * age1;
+            F32 size = p->size + growth * (p->size * t1);
             xVec4 loc;
             loc.x = p->loc.x + p->vel.x * age1;
             loc.y = p->loc.y + p->vel.y * age1;
@@ -698,15 +698,16 @@ void zParticleCustomEmitFireSmoke(const xVec3* loc, const xVec3* vel, S32 amount
     life_range *= 1.0f / 4294967296.0f;
     size_range *= 1.0f / 4294967296.0f;
 
-    F32 age = 0.0f, dage = dt / amount;
-
+    F32 age = 0.0f;
+    F32 dage = dt / amount;
     while (amount > 0) {
         U8* mem;
         S32 have = xParticleBatchEmit(system_id.fire_smoke, amount, &mem);
         if (!have)
             break;
 
-        fire_smoke_particle* p = (fire_smoke_particle*)mem, *endp = p + have;
+        fire_smoke_particle* p = (fire_smoke_particle*)mem;
+        fire_smoke_particle* endp = p + have;
         for (; p != endp; p++) {
             F32 life = life_min + life_range * xrand_RandomInt32();
             p->size = size_min + size_range * xrand_RandomInt32();
@@ -716,7 +717,6 @@ void zParticleCustomEmitFireSmoke(const xVec3* loc, const xVec3* vel, S32 amount
             p->loc.x = loc->x + vel->x * age;
             p->loc.y = loc->y + vel->y * age;
             p->loc.z = loc->z + vel->z * age;
-
             U32 rval = xrand_RandomInt32();
             p->xflip = 1 - ((rval >> 1) & 0x2);
             p->yflip = 1 - ((rval >> 2) & 0x2);

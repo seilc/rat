@@ -589,10 +589,10 @@ void zDustRingEmitter::kickup(const xVec3& center, F32 force, F32 dt)
     F32 rot_vel_delta = (tweak::ring::rot_vel_max - rot_vel_min) * (2.0f * M_PI / 65535.0f);
     F32 growth = tweak::ring::growth;
 
-    F32 intensity_min = data->intensity_min, intensity_delta = data->intensity_delta;
+    F32 intensity_min = data->intensity_min;
+    F32 intensity_delta = data->intensity_delta;
     U8 alpha = data->alpha;
     S32 dirt_frames = tweak::dirt::texture_rows * tweak::dirt::texture_columns;
-
     for (S32 i = 0; i < RING_CHAINS; i++) {
         F32 emit_rate = tweak::ring::emit_rate * tweak::ring::chain[i].emit_rate * cfg->rate_scale;
         data->emitted[i] += xParticleBatchRequest(dirt_system_id, emit_rate * force * dt);
@@ -696,8 +696,8 @@ void zDustRingEmitter::update_all(F32 dt)
     ring_vel_decay = xexp(-tweak::ring::vel_decay * dt);
 
 #if DEBUG || RELEASE
-    activity_data* activity = activities, *end_activity = activity + activities_used;
-
+    activity_data* activity = activities;
+    activity_data* end_activity = activity + activities_used;
     for (; activity != end_activity; activity++)
         activity->owner->debug_update(dt);
 #endif

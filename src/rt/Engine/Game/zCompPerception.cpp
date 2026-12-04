@@ -375,8 +375,8 @@ bool zCompPerception::CheckCylinderPerception(zCompPerceptionDynamics& percpDyn)
 
 bool zCompPerception::CheckConePerception(zCompPerceptionDynamics& percpDyn)
 {
-    F32 hTheta = tanConeHTheta, coneD = params->coneD;
-
+    F32 hTheta = tanConeHTheta;
+    F32 coneD = params->coneD;
     if (remembered) {
         F32 coneRatio = params->coneRatio;
         hTheta *= coneRatio;

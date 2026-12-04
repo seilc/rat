@@ -117,16 +117,16 @@ void zParticleGeneratorEarthDust::update(F32 dt)
     if (emit > 0) {
         emitted -= emit;
 
-        F32 lifetime = a.lifetime, drift = a.drift, rotSpeed = a.rotSpeed, gravity = -a.gravity;
-
+        F32 lifetime = a.lifetime;
+        F32 drift = a.drift;
+        F32 rotSpeed = a.rotSpeed;
+        F32 gravity = -a.gravity;
         for (; emit > 0;) {
             U8* mem;
             S32 have = xParticleBatchEmit(batch_id, emit, &mem);
             if (!have)
                 break;
-
             zParticleSystemEarthDust::particle_instance* p = (zParticleSystemEarthDust::particle_instance*)mem, *endp = p + have;
-
             locator.make_locations(p, sizeof(zParticleSystemEarthDust::particle_instance), have, 0);
 
             for (; p != endp; p++) {

@@ -189,8 +189,8 @@ void zNPCGate::SetupPhysicalData()
 
     const xSphere* player_spheres[zPlayer::MAX_EXTRA_SPHERES];
     S32 num_spheres = CURPLAYERS[0]->GetCollisionSpheres(player_spheres);
-    F32 playerBound = player_spheres[0]->r, trigSizeInc = 2.0f + playerBound;
-
+    F32 playerBound = player_spheres[0]->r;
+    F32 trigSizeInc = 2.0f + playerBound;
     gateTrigger->triggerBox.upper.x += trigSizeInc;
     gateTrigger->triggerBox.upper.y += trigSizeInc;
     gateTrigger->triggerBox.upper.z += trigSizeInc;

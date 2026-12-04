@@ -503,11 +503,9 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
     }
 
     RpGeometryLock(model->geometry, rpGEOMETRYLOCKVERTICES);
-
     RwV3d* outverts;
     S32 numRun, numTargets;
     JDeltaTarget* dtgt;
-
     dtgt = (JDeltaTarget*)((S32*)deltaModel + 2);
     numTargets = ((S32*)deltaModel)[1];
     numRun = dtgt->numRuns;
@@ -516,7 +514,8 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
         F32 scale = dtgt->scale;
         S16* svert = (S16*)((U8*)deltaModel + ((((U8*)&dtgt->runs[dtgt->numRuns] - (U8*)deltaModel) + 15) & ~15));
         for (i = 0; i < numRun; i++) {
-            S32 j, cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
+            S32 j;
+            S32 cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
             for (j = dtgt->runs[i].VertIdx; j < cmpval; j++) {
                 outverts[j].x = scale * svert[0];
                 outverts[j].y = scale * svert[1];
@@ -527,14 +526,14 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
     } else {
         RwV3d* vert = (RwV3d*)((U8*)deltaModel + ((((U8*)&dtgt->runs[dtgt->numRuns] - (U8*)deltaModel) + 15) & ~15));
         for (i = 0; i < numRun; i++) {
-            S32 j, cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
+            S32 j;
+            S32 cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
             for (j = dtgt->runs[i].VertIdx; j < cmpval; j++) {
                 outverts[j] = *vert;
                 vert++;
             }
         }
     }
-
     currweight = outweight;
     numTargets--;
     dtgt = (JDeltaTarget*)((U8*)dtgt + dtgt->skipSize);
@@ -546,7 +545,8 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
                 F32 scale = dtgt->scale * *currweight;
                 S16* svert = (S16*)((U8*)deltaModel + ((((U8*)&dtgt->runs[dtgt->numRuns] - (U8*)deltaModel) + 15) & ~15));
                 for (i = 0; i < numRun; i++) {
-                    S32 j, cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
+                    S32 j;
+                    S32 cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
                     for (j = dtgt->runs[i].VertIdx; j < cmpval; j++) {
                         outverts[j].x += scale * svert[0];
                         outverts[j].y += scale * svert[1];
@@ -558,7 +558,8 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
                 F32 scale = *currweight;
                 RwV3d* vert = (RwV3d*)((U8*)deltaModel + ((((U8*)&dtgt->runs[dtgt->numRuns] - (U8*)deltaModel) + 15) & ~15));
                 for (i = 0; i < numRun; i++) {
-                    S32 j, cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
+                    S32 j;
+                    S32 cmpval = dtgt->runs[i].VertIdx + dtgt->runs[i].VertCt;
                     for (j = dtgt->runs[i].VertIdx; j < cmpval; j++) {
                         outverts[j].x += scale * vert->x;
                         outverts[j].y += scale * vert->y;
@@ -572,7 +573,6 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
         currweight++;
         numWeights--;
     }
-
     RpGeometryUnlock(model->geometry);
 }
 
@@ -794,7 +794,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     xVec3* currtmp = csnTmpArray;
                                     xVec3* outv = (xVec3*)model->geometry->morphTarget->verts;
                                     for (i = 0; i < numRun; i++) {
-                                        U32 j, cmpval = mphRun[i].VertIdx + mphRun[i].VertCt;
+                                        U32 j;
+                                        U32 cmpval = mphRun[i].VertIdx + mphRun[i].VertCt;
                                         for (j = mphRun[i].VertIdx; j < cmpval; j++) {
                                             outv[j] = *currtmp;
                                             currtmp++;
@@ -804,7 +805,6 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                 } else {
                                     void* deltaAnim = mphdata + 1;
                                     void* deltaModel = NULL;
-
                                     for (i = 0; i < csn->Info->NumData; i++)
                                         if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 6 && data->AssetID == csn->Data[i].AssetID) {
                                             deltaModel = csn->Data[i].DataPtr;

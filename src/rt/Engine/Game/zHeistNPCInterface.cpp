@@ -244,10 +244,10 @@ void zHeistNPCDetectorViewBlocker::SetViewedFrom(xVec3* viewedFrom, xColor* draw
 
     F32 viewAngle = xasin(blockerAsset->blockerRadius / distance);
 
-    xVec3 rightVec = viewVec, leftVec = viewVec;
+    xVec3 rightVec = viewVec;
+    xVec3 leftVec = viewVec;
     rightVec.rotateY(viewAngle);
     leftVec.rotateY(0.75f * viewAngle);
-
     xVec3 rightBottomFront, rightBottomBack, rightTopFront, rightTopBack, leftBottomFront, leftBottomBack, leftTopFront, leftTopBack;
 
     rightBottomFront = rightVec;
@@ -602,8 +602,8 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
 
         xVec3 rVec = xEntGetFrame(GetEnt())->at;
 
-        xVec3 straightVec = rVec, entPos = *xEntGetPos(GetEnt());
-
+        xVec3 straightVec = rVec;
+        xVec3 entPos = *xEntGetPos(GetEnt());
         F32 theta;
         for (S32 j = 0; j < 3; j++) {
             theta = -alertFOV / 2.0f;
@@ -852,9 +852,9 @@ U32 zHeistNPCDetectorEnemyInterface::Detect(xVec3* location)
     xASSERT_L(1051, detectionFOV <= alertFOV);
 
     if (GetEnt()) {
-        xVec3 testLoc = *location, npcEntLoc;
+        xVec3 testLoc = *location;
+        xVec3 npcEntLoc;
         xVec3Copy(&npcEntLoc, xEntGetPos(GetEnt()));
-
         if (npcEntLoc.y - npcAsset->detectBelowDist > location->y || npcEntLoc.y + npcAsset->detectionHeight < location->y) {
             return 2;
         }

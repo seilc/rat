@@ -170,8 +170,8 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
     bool toIdle = false;
     F32 translation = 0.0f;
     U32 animFlags = xEntGetAnimFlags(player);
-    bool moved = false, moveable = zContextObject::MatchOrientation(frame, targetAngle, dt);
-
+    bool moved = false;
+    bool moveable = zContextObject::MatchOrientation(frame, targetAngle, dt);
     if (animFlags & 0x10000) {
         frame->dpos.Scale(blendVel, dt);
         state = GetDesiredState();

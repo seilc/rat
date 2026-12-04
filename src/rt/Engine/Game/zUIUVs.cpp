@@ -15,8 +15,8 @@ F32* zUIUVs_Init(RpAtomic* atomic, U32& texCoordsCount)
 
         if (c) {
             S32 numcoordsets = RpGeometryGetNumTexCoordSets(geom);
-            S32 i, numVerts = RpGeometryGetNumVertices(geom);
-
+            S32 i;
+            S32 numVerts = RpGeometryGetNumVertices(geom);
             texCoordsCount = numVerts * 2;
             uvCoords = new (eMemStaticType_0, eMemMgrTag_HUD) F32[texCoordsCount];
 

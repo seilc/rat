@@ -114,13 +114,13 @@ private:
 template <class T>
 inline void zParticleSystem::update_generators(F32 dt)
 {
-    T** it = (T**)generators, **end_it = it + generators_size;
+    T** it = (T**)generators;
+    T** end_it = it + generators_size;
     for (; it != end_it; it++) {
         T& gen = **it;
         if (!(gen.flags & gen.FLAG_ON)) {
             continue;
         }
-
         bool cullUpdate = gen.cullUpdate();
         S32 isRunning = gen.flags & gen.FLAG_RUNNING;
 

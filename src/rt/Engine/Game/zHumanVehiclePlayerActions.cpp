@@ -403,9 +403,9 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
     else if (oldVelMag <= MIN_SPEED && started)
         accelerationFactor = (1.0f - surfaceSpeedPercentage) * MAX_ACCELERATION;
 
-    xVec3 newVelocity, acceleration = frame->mat.at;
+    xVec3 newVelocity;
+    xVec3 acceleration = frame->mat.at;
     acceleration.Scale(accelerationFactor);
-
     if (!(accel > 0.0f)) {
         xVec3 forwardVelocity = frame->mat.at;
         forwardVelocity.Scale(forwardSpeed);

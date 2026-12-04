@@ -269,8 +269,8 @@ void zUIImage::DoRender() const
     }
 
     RwCamera* camera = !globals.screen ? RwCameraGetCurrentCamera() : globals.screen->icam;
-    RwReal cz = camera ? RwCameraGetNearClipPlane(camera) : 1.0f, cooz = 1.0f / z;
-
+    RwReal cz = camera ? RwCameraGetNearClipPlane(camera) : 1.0f;
+    RwReal cooz = 1.0f / z;
     F32 offset_x = 0.0f;
     F32 offset_y = 0.0f;
     F32 offset_cx = 0.0f;

@@ -85,10 +85,10 @@ bool zContextObjectPoleSwing::CanMount(zCommonPlayer* player, MountData& mountDa
     xVec3 dir;
     dir.Sub(handPos, poleMat.pos);
 
-    F32 projection = dir.dot(poleMat.at), distance2;
+    F32 projection = dir.dot(poleMat.at);
+    F32 distance2;
     bool valid = false;
     xVec3 grabPoint;
-
     if (projection > length - HAND_WIDTH || projection < HAND_WIDTH) {
         grabPoint = poleMat.pos;
 

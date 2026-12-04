@@ -623,7 +623,8 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
     for (i = 0; i < zaTbl->NumFiles; i++) {
         zaFile[i].RawData = zaBytes + (U32)zaFile[i].RawData;
 
-        S32 k, num_raw_data = zaFile[i].NumAnims[0] * zaFile[i].NumAnims[1];
+        S32 k;
+        S32 num_raw_data = zaFile[i].NumAnims[0] * zaFile[i].NumAnims[1];
 #if DEBUG || RELEASE
         if (num_raw_data + num_used_file_used_animations < MAX_ANIMATION_IDS) {
             file_first_index[i] = num_used_file_used_animations;
@@ -632,7 +633,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
             file_first_index[i] = -1;
         }
 #endif
-
         for (k = 0; k < num_raw_data; k++) {
 #if DEBUG || RELEASE
             if (file_first_index[i] != -1) {

@@ -299,8 +299,8 @@ void zUICustomArtworkManager::AddArtworkIndex(char* buffer, S32 index)
     };
 
     buffer += strlen(buffer);
-
-    S32 realIndex = translationTable[index], unlockIndex = index;
+    S32 realIndex = translationTable[index];
+    S32 unlockIndex = index;
     if (unlockedBonus[unlockIndex])
         sprintf(buffer, "%d", realIndex);
     else

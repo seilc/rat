@@ -135,9 +135,9 @@ void zHeistMovementPath::RenderOverlay(S32 selectedPath)
     forwardVec.safe_normalize(xVec3::m_UnitAxisX);
 
     for (S32 i = 0; i < numPoints; i++) {
-        xVec3 centerPoint = *xMovePointGetPos(movePointChain[i]), sidewaysVec;
+        xVec3 centerPoint = *xMovePointGetPos(movePointChain[i]);
+        xVec3 sidewaysVec;
         xVec3Cross(&sidewaysVec, &xVec3::m_UnitAxisY, &forwardVec);
-
         xVec3 rightPoint, leftPoint;
         rightPoint.Add(centerPoint, sidewaysVec);
         sidewaysVec.negate();

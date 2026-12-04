@@ -177,8 +177,8 @@ void zCam2Player::clamp_secondary(F32)
 
     const xEnt* ent = mSecondary.ent;
     xVec3* center = &mSecondary.position;
-    F32 radius = mSecondary.radius, margin_angle = mSecondary.marginAngle;
-
+    F32 radius = mSecondary.radius;
+    F32 margin_angle = mSecondary.marginAngle;
     if (mHaveSecondary && ent) {
         *center = *xEntGetCenter(ent);
     }
@@ -661,10 +661,10 @@ void zCam2Player::update(xScene&, F32 dt)
             F32 lo = 0.0f;
             xVec3 loLoc = start.location;
             F32 hi = 1.0f;
-            xVec3 hiLoc = end.location, range;
+            xVec3 hiLoc = end.location;
+            xVec3 range;
             range.Sub(hiLoc, loLoc);
             F32 rangeLen2 = range.length2();
-
             for (S32 i = 0; i < 8 && rangeLen2 > xsqr(0.5f); i++) {
                 mBasis = mLastBasis;
                 F32 test = 0.5f * (lo + hi);

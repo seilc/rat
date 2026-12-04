@@ -705,9 +705,9 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 
                 temp_group.m_root = NULL;
 
-                xPar* save_next = p->m_next, *save_prev = p->m_prev;
+                xPar* save_next = p->m_next;
+                xPar* save_prev = p->m_prev;
                 xParGroupAddParP(&temp_group, p);
-
                 F32 u = -last_emit_time / emit_dt;
 
                 xVec3 pos_diff;

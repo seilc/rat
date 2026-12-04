@@ -299,8 +299,8 @@ void xDebugGraphSceneEnter()
 void xDebugGraphSceneExit()
 {
     xDebugRemoveTweaks(global_tweak_prefix);
-
-    graph_handle* gh = sorted_graphs, *endgh = gh + graphs_size;
+    graph_handle* gh = sorted_graphs;
+    graph_handle* endgh = gh + graphs_size;
     for (; gh != endgh; ++gh) {
         graph_context& graph = *gh->graph;
         destroy_graph(graph);
@@ -309,11 +309,11 @@ void xDebugGraphSceneExit()
 
 void xDebugGraphUpdate(F32 dt)
 {
-    graph_handle* gh = sorted_graphs, *endgh = gh + graphs_size;
+    graph_handle* gh = sorted_graphs;
+    graph_handle* endgh = gh + graphs_size;
     for (; gh != endgh; ++gh) {
         graph_context& graph = *gh->graph;
         if (!graph.binding) continue;
-
         graph.update_time += dt;
         if (graph.update_time < graph.update_delay) continue;
 

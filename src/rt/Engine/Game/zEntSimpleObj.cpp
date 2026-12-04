@@ -301,14 +301,14 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
 
 void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
 {
-    U32 i, currPipeFlags = 0, pipeMask = eCULL_MASK | eFOGDISABLE;
+    U32 i;
+    U32 currPipeFlags = 0;
+    U32 pipeMask = eCULL_MASK | eFOGDISABLE;
     RwFogType oldfogtype = xglobals->fog.type;
     if (!oldfogtype) {
         pipeMask &= ~eFOGDISABLE;
     }
-
     F32 camX = globals.cam->mat.pos.x, camY = globals.cam->mat.pos.y, camZ = globals.cam->mat.pos.z;
-
     zSimpleMgr* smgr = sMgrList;
     for (i = sMgrCount; i; i--, smgr++) {
 #if DEBUG || RELEASE

@@ -1268,7 +1268,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
     bool isCurve, isMinigame;
     S32 numCurves = 0, numCurvepoints = 0, numMinigames = 0, numActions = 0;
 
-    xIniSection* isec = ini->Sections, *end_sec = isec + ini->NumSections;
+    xIniSection* isec = ini->Sections;
+    xIniSection* end_sec = isec + ini->NumSections;
     while (isec != end_sec) {
         isCurve = isMinigame = true;
         for (S32 i = isec->first; i < isec->first + isec->count; i++) {
@@ -1292,7 +1293,6 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
         }
         isec++;
     }
-
     iprintf("%d curves\n", numCurves);
     iprintf("%d curvepoints\n", numCurvepoints);
     iprintf("%d minigames\n", numMinigames);
@@ -1616,15 +1616,15 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
     decTime = 0.0f;
     dinc = 0.0f;
     ddec = 0.0f;
-    F32 last = val->stick[stick].ang, delta, smoothed_delta = 0.0f;
+    F32 last = val->stick[stick].ang;
+    F32 delta;
+    F32 smoothed_delta = 0.0f;
     inc_dur = dec_dur = val->t;
     if (++val >= value + PAD_HISTORY_SIZE)
         val -= PAD_HISTORY_SIZE;
-
     n = 0;
     while (val->t <= now) {
         F32 ang = val->stick[stick].ang;
-
         delta = ang - last;
         if (delta > maxRot)
             delta -= 2 * M_PI;
@@ -1720,13 +1720,13 @@ void zMiniME::Update(F32 dt)
 
     mgr.HandleInput(dt);
 
-    zMinigame* mg = mgr.minigames, *mgend = mg + mgr.minigame_count;
+    zMinigame* mg = mgr.minigames;
+    zMinigame* mgend = mg + mgr.minigame_count;
     while (mg != mgend) {
         if (mg->active)
             mg->Update(dt);
         mg++;
     }
-
     zAnalogInput::Update(dt);
     zPourStreamManager::UpdateAll(dt);
 }
@@ -1735,13 +1735,13 @@ void zMiniME::Render()
 {
     zMiniME& mgr = GetMgr();
 
-    zMinigame* mg = mgr.minigames, *mgend = mg + mgr.minigame_count;
+    zMinigame* mg = mgr.minigames;
+    zMinigame* mgend = mg + mgr.minigame_count;
     while (mg != mgend) {
         if (mg->active)
             mg->Render();
         mg++;
     }
-
     if (mgr.minigame_count > 0) {
         mgr.history.Render();
     }
@@ -1753,8 +1753,8 @@ void zMiniME::Render()
 void zMiniME::StartMinigame(U32 replyWidgetID, U32 minigameID, const F32* params)
 {
     zMiniME& mgr = GetMgr();
-
-    zMinigame* mg = mgr.minigames, *mgend = mg + mgr.minigame_count;
+    zMinigame* mg = mgr.minigames;
+    zMinigame* mgend = mg + mgr.minigame_count;
     while (mg != mgend) {
         if (!mg->active && mg->minigameID == minigameID) {
             iprintf("Start Minigame %08X %6.2f %6.2f %6.2f %6.2f\n", minigameID, params[0], params[1], params[2],
@@ -1982,8 +1982,8 @@ void zMinigame::Render()
         return;
     }
 
-    zMinigameActions* action = actions, *end_action = action + action_count;
-
+    zMinigameActions* action = actions;
+    zMinigameActions* end_action = action + action_count;
     if (type == 0) {
         F32 total = 3.0f;
 
@@ -2500,9 +2500,9 @@ void zCMGPourWidget::Update(F32 dt)
                 spill += spillage;
                 fill = currentVolume;
             }
-
             if (fillOutput) {
-                F32 amt = fill / currentVolume, params[4] = { amt };
+                F32 amt = fill / currentVolume;
+                F32 params[4] = { amt };
                 zEntEvent(this, fillOutput, eEventAnalogValue, params);
             }
         }

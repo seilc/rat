@@ -1120,8 +1120,9 @@ void xMat3x3GetEuler(const xMat3x3* m, xVec3* a)
 {
     xWARN_INVALID_L(2698, "MATH", m->at.y >= -1);
     xWARN_INVALID_L(2699, "MATH", m->at.y <= 1);
-    F32 pitch = -xasin(m->at.y), yaw, roll;
-
+    F32 pitch = -xasin(m->at.y);
+    F32 yaw;
+    F32 roll;
     if (pitch < M_PI_2) {
         if (pitch > -M_PI_2) {
             yaw = xatan2(m->at.x, m->at.z);
@@ -1134,7 +1135,6 @@ void xMat3x3GetEuler(const xMat3x3* m, xVec3* a)
         yaw = -xatan2(-m->up.x, m->right.x);
         roll = 0.0f;
     }
-
     a->x = yaw;
     a->y = pitch;
     a->z = roll;
@@ -1646,14 +1646,14 @@ void xQuatInit(xQuat* q, F32 s, const xVec3* v)
 
 void xQuatFromMat(xQuat* q, const xMat3x3* m)
 {
-    F32 *mp = (F32*)m, *qvp = (F32*)q;
-    F32 tr = m->right.x + m->up.y + m->at.z, root;
+    F32* mp = (F32*)m;
+    F32* qvp = (F32*)q;
+    F32 tr = m->right.x + m->up.y + m->at.z;
+    F32 root;
     static S32 nxt[3] = { 1, 2, 0 };
-
     if (xMATH3_CHECKS && xMat3x3NormalError(m) > 0.001f) {
         xOutWarn("MATH", "xQuatFromMat: input matrix not normal.\n");
     }
-
     if (tr > 0.0f) {
         root = xsqrt(1.0f + tr);
         q->s = 0.5f * root;
@@ -1669,8 +1669,8 @@ void xQuatFromMat(xQuat* q, const xMat3x3* m)
         if (mp[10] > mp[i * 5]) {
             i = 2;
         }
-        S32 j = nxt[i], k = nxt[j];
-
+        S32 j = nxt[i];
+        S32 k = nxt[j];
         root = xsqrt(1.0f + (mp[i * 5] - mp[j * 5] - mp[k * 5]));
         if (xabs(root) < EPSILON) {
             xQuatCopy(q, &g_IQ);

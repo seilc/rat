@@ -862,10 +862,10 @@ namespace {
         F32 dx = cam_mat.at.x, dy = cam_mat.at.y, dz = cam_mat.at.z;
         F32 cam_depth = cam_mat.pos.dot(cam_mat.at);
 
-        mote* m = motes, * endm = motes + motes_used;
+        mote* m = motes;
+        mote* endm = motes + motes_used;
         for (; m != endm; ++m) {
             const runtime_config& cfg = runtime_configs[m->type];
-
             om->loc = m->loc;
 
             F32 scale = m->scale * m->anim.scale;
@@ -1095,10 +1095,10 @@ namespace {
 
         F32 Ax = cam_mat.at.x, Ay = cam_mat.at.y, Az = cam_mat.at.z;
 
-        streak_group* group = streak_groups, * end_group = group + streak_groups_used;
+        streak_group* group = streak_groups;
+        streak_group* end_group = group + streak_groups_used;
         for (; group != end_group; ++group) {
             if (!group->size) continue;
-
             pool.rs.texture = group->texture;
             pool.reset();
 
@@ -1155,10 +1155,10 @@ namespace {
 
         U8 min_alpha = xFXHighDynamicRangeGetBackgroundGlow();
 
-        spark_group* group = spark_groups, * end_group = group + spark_groups_used;
+        spark_group* group = spark_groups;
+        spark_group* end_group = group + spark_groups_used;
         for (; group != end_group; ++group) {
             if (!group->size) continue;
-
             pool.rs.texture = group->texture;
             pool.reset();
 
@@ -1749,13 +1749,13 @@ namespace {
 
             qsort(ini->Sections, ini->NumSections, sizeof(xIniSection), compare_ini_sections);
 
-            xIniSection* isec = ini->Sections, * end_isec = isec + ini->NumSections;
+            xIniSection* isec = ini->Sections;
+            xIniSection* end_isec = isec + ini->NumSections;
             xIniSection* osec = sections + ARRAY_LENGTH(default_types);
             for (; isec != end_isec; ++isec) {
                 if (isec > ini->Sections && !stricmp(isec->sec, isec[-1].sec)) {
                     continue;
                 }
-
                 bool is_default = false;
                 const default_type_loader* dtl = default_types, * end_dtl = dtl + ARRAY_LENGTH(default_types);
                 for (; dtl != end_dtl; ++dtl) {
@@ -1777,17 +1777,18 @@ namespace {
 
         ini_configs = new (eMemStaticType_0, eMemMgrTag_Explosion) ini_config[configs_size];
 
-        ini_config* cfg = ini_configs, * end_cfg = cfg + configs_size;
+        ini_config* cfg = ini_configs;
+        ini_config* end_cfg = cfg + configs_size;
         for (; cfg != end_cfg; ++cfg)
             reset_config(*cfg);
-
         for (S32 i = 0; i < ARRAY_LENGTH(default_types); ++i) {
             strcpy(ini_configs[i].name, default_types[i].name);
             default_types[i].load(ini_configs[i]);
         }
 
         if (ini) {
-            ini_config* cfg = ini_configs, * end_cfg = cfg + configs_size;
+            ini_config* cfg = ini_configs;
+            ini_config* end_cfg = cfg + configs_size;
             xIniSection* sec = sections;
             for (; cfg != end_cfg; ++cfg, ++sec) {
                 if (sec->sec) {
@@ -1796,7 +1797,6 @@ namespace {
                 }
             }
         }
-
         if (mem)
             RwFree(mem);
         if (ini)
@@ -1827,7 +1827,8 @@ namespace {
     {
         materials_used = 0;
 
-        runtime_config* cfg = runtime_configs, * end_cfg = cfg + configs_size;
+        runtime_config* cfg = runtime_configs;
+        runtime_config* end_cfg = cfg + configs_size;
         for (; cfg != end_cfg; ++cfg) {
             S32 mat_index = 0;
             for (; mat_index < materials_used; ++mat_index) {
@@ -1837,7 +1838,6 @@ namespace {
                     break;
                 }
             }
-
             if (mat_index >= materials_used) {
                 cfg->material_index = materials_used;
                 materials[materials_used].texture_fire = cfg->texture.fire;
@@ -1871,9 +1871,9 @@ namespace {
                 ++streak_groups_used;
             }
         }
-
         streaks_used = 0;
-        streak_group* sg = streak_groups, * endsg = sg + streak_groups_used;
+        streak_group* sg = streak_groups;
+        streak_group* endsg = sg + streak_groups_used;
         for (; sg != endsg; ++sg)
             sg->start = sg->size = 0;
     }
@@ -1902,9 +1902,9 @@ namespace {
                 ++spark_groups_used;
             }
         }
-
         sparks_used = 0;
-        spark_group* sg = spark_groups, * endsg = sg + spark_groups_used;
+        spark_group* sg = spark_groups;
+        spark_group* endsg = sg + spark_groups_used;
         for (; sg != endsg; ++sg)
             sg->start = sg->size = 0;
     }
@@ -2180,11 +2180,11 @@ namespace {
     {
         runtime_configs = new (eMemStaticType_0, eMemMgrTag_Explosion) runtime_config[configs_size];
 
-        ini_config* icfg = ini_configs, * end_icfg = icfg + configs_size;
+        ini_config* icfg = ini_configs;
+        ini_config* end_icfg = icfg + configs_size;
         runtime_config* ocfg = runtime_configs;
         for (; icfg != end_icfg; ++icfg, ++ocfg) {
             ocfg->id = xStrHash(icfg->name);
-
             ocfg->vel_decay = icfg->vel_decay;
             ocfg->emit_radius = icfg->emit_radius;
             ocfg->motes_min = icfg->motes_min;

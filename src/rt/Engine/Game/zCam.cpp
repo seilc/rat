@@ -686,7 +686,8 @@ void zCamUpdate(F32 dt)
 
 #if DEBUG || RELEASE
     if (allow60fpsEmulation && dt > 0.03333f) {
-        F32 step = 0.01666667f, remain = dt;
+        F32 step = 0.01666667f;
+        F32 remain = dt;
         while (remain > EPSILON) {
             globals.cam->update(*globals.sceneCur, step);
             remain -= step;
@@ -698,7 +699,6 @@ void zCamUpdate(F32 dt)
     {
         globals.cam->update(*globals.sceneCur, dt);
     }
-
     bool InDebugCam = update_debug_cam(dt);
     if (!InDebugCam) {
         if (globals.screen->fov != globals.cam->fov) {

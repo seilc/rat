@@ -281,10 +281,10 @@ namespace
     void set_cone_atomic_color_faded(RpAtomic* atomic, F32, F32, F32, xColor color)
     {
         RpGeometry* geom = RpAtomicGetGeometry(atomic);
-        xColor* lum = (xColor*)geom->preLitLum, * end_lum = lum + 256;
+        xColor* lum = (xColor*)geom->preLitLum;
+        xColor* end_lum = lum + 256;
         F32 rstart = color.r, gstart = color.g, bstart = color.b, astart = color.a;
         F32 dr = (1.0f / 7.0f) * -rstart, dg = (1.0f / 7.0f) * -gstart, db = (1.0f / 7.0f) * -bstart, da = (1.0f / 7.0f) * -astart;
-
         while (lum != end_lum) {
             F32 r = rstart, g = gstart, b = bstart, a = astart;
             xColor* end_column_lum = lum + 8;
@@ -955,8 +955,8 @@ void zSpotlight::render_aura()
 
     xRenderStateSetAlphaDiscard(0);
 
-    xColor color = asset->aura.color, warnColor = warnAuraColor;
-
+    xColor color = asset->aura.color;
+    xColor warnColor = warnAuraColor;
     iDrawSetFBMSK(0xFF000000);
 
     RwBlendFunction old_src_blend, old_dst_blend;
@@ -1024,7 +1024,8 @@ void zSpotlight::render_flares()
     }
 
     RwIm3DVertex* vert_buffer = gRenderArr.m_vertex;
-    RwIm3DVertex* vert = vert_buffer, * end_vert = vert + IRENDER_NUM_VERTEX - 6;
+    RwIm3DVertex* vert = vert_buffer;
+    RwIm3DVertex* end_vert = vert + IRENDER_NUM_VERTEX - 6;
     RwRaster* raster = (RwRaster*)-1;
     flare_element* flare = flares, * end_flare = flare + flares_used;
     for (; flare != end_flare; flare++) {
@@ -1036,7 +1037,6 @@ void zSpotlight::render_flares()
             raster = flare->raster;
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
         }
-
         const xMat4x3& mat = *flare->mat;
         xColor color = flare->color;
         F32 size = flare->size;
@@ -1071,8 +1071,8 @@ void zSpotlight::render_flares()
 void zSpotlight::render_auras()
 {
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-
-    cone_element* cone = cones, * end_cone = cone + cones_used;
+    cone_element* cone = cones;
+    cone_element* end_cone = cone + cones_used;
     for (; cone != end_cone; cone++)
         cone->spotlight->render_aura();
 }
@@ -1099,8 +1099,8 @@ void zSpotlight::debug_update(F32)
     if (debug->need_atomic_refresh) {
         debug->need_atomic_refresh = false;
 
-        F32 radius = asset->radius, max_dist = asset->max_dist;
-
+        F32 radius = asset->radius;
+        F32 max_dist = asset->max_dist;
         if (!debug->light_atomic) {
             debug->light_atomic = create_cone_atomic(radius, slope, max_dist);
             set_cone_verts(debug->light_atomic, radius, slope, max_dist);

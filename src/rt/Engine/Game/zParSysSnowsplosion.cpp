@@ -44,13 +44,13 @@ struct Particle
         pos = position;
         config = &cfg;
 
-        F32 theta = xrand_RandomFloatRange(0.0f, 2.0f * M_PI), phi;
+        F32 theta = xrand_RandomFloatRange(0.0f, 2.0f * M_PI);
+        F32 phi;
         if (config->spawnDown) {
             phi = xrand_RandomFloatRange(0.0f, 2.0f * M_PI);
         } else {
             phi = xrand_RandomFloatRange(-M_PI_2, M_PI_2);
         }
-
         dir.x = isin(phi) * icos(theta);
         dir.y = icos(phi);
         dir.z = isin(phi) * isin(theta);

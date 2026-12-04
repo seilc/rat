@@ -119,9 +119,9 @@ void zParticleGeneratorWaterfall::update(F32 dt)
     F32 green = (255.99f / 255.0f) * a.color.g;
     F32 blue = (255.99f / 255.0f) * a.color.b;
     U8 alpha = a.color.a;
-    F32 gravity = -a.gravity, ymin = mat.pos.y - a.kill_yoffset;
+    F32 gravity = -a.gravity;
+    F32 ymin = mat.pos.y - a.kill_yoffset;
     xASSERT_L(126, gravity < 0.0f);
-
     F32 height_start_min = a.height_start_min;
     F32 height_start_delta = (1.0f / 4294967296.0f) * (a.height_start_max - a.height_start_min);
     F32 height_vel = a.height_vel;

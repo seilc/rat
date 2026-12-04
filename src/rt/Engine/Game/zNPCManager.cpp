@@ -312,11 +312,11 @@ S32 zNPCManager::FindNumberOfNPCs(S32* typeCount)
         typeCount[i] = 0;
     }
 
-    S32 NPCNumber = 0, num_alldyn = xSTAssetCountByType('DYNA');
+    S32 NPCNumber = 0;
+    S32 num_alldyn = xSTAssetCountByType('DYNA');
     for (S32 i = 0; i < num_alldyn; i++) {
         U32 dynAssetSize;
         const xDynAsset* dynAsset = (const xDynAsset*)xSTFindAssetByType('DYNA', i, &dynAssetSize);
-
         xASSERT_L(RT_FIRST_PLAYABLE ? 385 : 414, dynAsset);
         if (!dynAsset) {
             continue;

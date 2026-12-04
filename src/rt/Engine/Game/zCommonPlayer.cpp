@@ -997,9 +997,9 @@ bool zCommonPlayer::DefaultCollisionResponse(const xVec3& currentDir, const Sphe
         if (base->baseType == eBaseTypeBoulder || base->baseType == eBaseTypeFrozenProjectile) {
             xEntBoulder* boulder = (xEntBoulder*)base;
             if (!(boulder->basset->flags & 0x2)) {
-                xVec3 force, normResponse = responseDpos;
+                xVec3 force;
+                xVec3 normResponse = responseDpos;
                 normResponse.safe_normalize(xVec3::m_Null);
-
                 force.Scale(sceneCollide.normal, -BOULDER_FORCE_MAX);
                 xEntBoulder_AddInstantForce(boulder, &force);
             }
@@ -2097,7 +2097,8 @@ void zCommonPlayer::Update_Velocity(F32 dt)
             v->y = 0.0f;
 
             if (rft < SLIDE_GROUND_FADE_TIME) {
-                F32 gft = SLIDE_GROUND_FADE_TIME - rft, s = gft / (gft + dt);
+                F32 gft = SLIDE_GROUND_FADE_TIME - rft;
+                F32 s = gft / (gft + dt);
                 v->x *= s;
                 v->z *= s;
             } else {
@@ -2107,7 +2108,8 @@ void zCommonPlayer::Update_Velocity(F32 dt)
             }
         } else {
             if (rft < SLIDE_AIR_FADE_TIME) {
-                F32 aft = SLIDE_AIR_FADE_TIME - rft, s = aft / (aft + dt);
+                F32 aft = SLIDE_AIR_FADE_TIME - rft;
+                F32 s = aft / (aft + dt);
                 v->x *= s;
                 v->z *= s;
             } else {
@@ -2117,7 +2119,6 @@ void zCommonPlayer::Update_Velocity(F32 dt)
             }
         }
     }
-
     F32 velen2 = xVec3Length2(v);
     if (xabs(velen2) < 0.0001f) {
         v->x = 0.0f;
@@ -2125,7 +2126,6 @@ void zCommonPlayer::Update_Velocity(F32 dt)
         v->z = 0.0f;
         return;
     }
-
     xCollis* colls = collis->colls;
     xCollis* coll = colls;
     S32 i = 0;
@@ -2448,13 +2448,13 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
 
     if (currentHitType == eHitType_BackGround || currentHitType == eHitType_FrontGround ||
         currentHitType == eHitType_BackAir || currentHitType == eHitType_FrontAir) {
-        F32 yaw = xatan2(frame->mat.at.x, frame->mat.at.z), targYaw;
+        F32 yaw = xatan2(frame->mat.at.x, frame->mat.at.z);
+        F32 targYaw;
         if (currentHitType & 0x1) {
             targYaw = xatan2(-damageVec.x, -damageVec.z);
         } else {
             targYaw = xatan2(damageVec.x, damageVec.z);
         }
-
         yaw = targYaw - yaw;
         if (yaw < -M_PI)
             yaw += 2.0f * M_PI;
@@ -2701,9 +2701,10 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
 
         if (surfSlickRatio && IsControlOn()) {
             if (mag) {
-                F32 accelMag, peakLerp, slickLerp = 1.3333334f * surfSlipTimer;
+                F32 accelMag;
+                F32 peakLerp;
+                F32 slickLerp = 1.3333334f * surfSlipTimer;
                 slickLerp = (1.0f - slickLerp) * surfSlickRatio + 20.0f * slickLerp * surfSlickRatio;
-
                 if (moveFlag == 2 || moveFlag == 10 || moveFlag == 1) {
                     accelMag = surfAccelWalk * slickLerp;
                     surfMaxSpeed = maxVelmag * surfPeakRatio;
@@ -2711,7 +2712,6 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
                     accelMag = surfAccelRun * slickLerp;
                     surfMaxSpeed = maxVelmag * surfPeakRatio;
                 }
-
                 F32 sinAngle = isin(angle);
                 frame->vel.x += dt * (sinAngle * accelMag);
                 F32 cosAngle = icos(angle);
@@ -3263,8 +3263,8 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
         return true;
     }
 
-    xVec3 point = nfpoly.nearpt, rightDirGuess = g_O3;
-
+    xVec3 point = nfpoly.nearpt;
+    xVec3 rightDirGuess = g_O3;
     right_offset.Sub(nfpoly.vert[secondPoint], nfpoly.vert[firstPoint]);
     right_offset.safe_normalize(frame->mat.right);
     if (xVec3Dot(&right_offset, &frame->mat.right) < 0.0f)

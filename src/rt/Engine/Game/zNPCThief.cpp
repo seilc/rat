@@ -233,8 +233,8 @@ void zCompLogicThief::StopNPC(F32 StopForceMag, F32 dt)
     }
 
     xEntFrame* entFrame = compNPCEntity->GetFrame();
-    xVec3* entVel = &entFrame->vel, *entOldVel = &entFrame->oldvel;
-
+    xVec3* entVel = &entFrame->vel;
+    xVec3* entOldVel = &entFrame->oldvel;
     F32 oldSpeed = entOldVel->length();
     if (oldSpeed < EPSILON) {
         return;

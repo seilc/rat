@@ -631,7 +631,8 @@ void zTransientModelEmitter::render()
 
     const xMat4x3& cam_mat = globals.cam->mat;
     F32 cx = cam_mat.pos.x, cy = cam_mat.pos.y, cz = cam_mat.pos.z;
-    F32 max_dist = act->cfg->kill_dist, max_dist2 = max_dist * max_dist;
+    F32 max_dist = act->cfg->kill_dist;
+    F32 max_dist2 = max_dist * max_dist;
     instance_list::node_type* it = act->head;
     for (S32 i = 0, end = act->active; i < end; i++) {
         transient_instance& inst = it->value;
@@ -642,7 +643,6 @@ void zTransientModelEmitter::render()
             it = module->fade_away(*act, it);
             continue;
         }
-
         F32 alpha = inst.alpha_scale * inst.age;
         if (alpha >= 1.0f / 255) {
             if (alpha > 1.0f)

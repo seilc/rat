@@ -95,24 +95,24 @@ bool zUICustomVolume::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U32)
         break;
 
     case eEventIncrement: {
-        F32 oldVol = GetVolume(), vol = oldVol;
+        F32 oldVol = GetVolume();
+        F32 vol = oldVol;
         vol += 1.0f / 11.0f;
         if (vol > 1.0f)
             vol = 1.0f;
         SetVolume(vol);
         ui->Signal(oldVol != vol ? eEventIncrementSuccess : eEventIncrementFailed);
-
         RefreshBars();
         break;
     }
     case eEventDecrement: {
-        F32 oldVol = GetVolume(), vol = oldVol;
+        F32 oldVol = GetVolume();
+        F32 vol = oldVol;
         vol -= 1.0f / 11.0f;
         if (vol < 0.0f)
             vol = 0.0f;
         SetVolume(vol);
         ui->Signal(oldVol != vol ? eEventDecrementSuccess : eEventDecrementFailed);
-
         RefreshBars();
         break;
     }

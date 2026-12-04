@@ -156,8 +156,9 @@ namespace {
             xIF_SPHERE_VISIBLE(p->loc.m_RwV3d, p->size) {
                 FPTANK_NEXT(pos_color_size_uv2);
 
-                F32 t1 = p->age, t2 = t1 * t1, t3 = t1 * t2;
-
+                F32 t1 = p->age;
+                F32 t2 = t1 * t1;
+                F32 t3 = t1 * t2;
                 F32 alpha = 8.067227f * t1 + -14.789916f * t2 + 6.722689f * t3;
                 if (alpha > 1.0f) alpha = 1.0f;
                 S32 a = alpha * (p->color.a + p->da * t1);
@@ -165,7 +166,6 @@ namespace {
                 S32 g = p->color.g + (S32)(p->dg * t1);
                 S32 b = p->color.b + (S32)(p->db * t1);
                 *(U32*)pool_color = a + (b << 8) + (g << 16) + (r << 24);
-
                 *pool_pos = p->loc;
                 pool_size->assign(p->size, p->size);
                 pool_uv[0] = p->uv[0];
@@ -339,10 +339,10 @@ void zSmokeEmitSphere(S32 system_id, const zSmokeSphereVolume& volume, S32 amoun
     F32 growth = volume.growth;
     F32 wind = volume.wind;
 
-    S32 texture_rows = volume.texture_rows, max_frame = texture_rows * volume.texture_columns;
+    S32 texture_rows = volume.texture_rows;
+    S32 max_frame = texture_rows * volume.texture_columns;
     F32 du = 1.0f / volume.texture_columns;
     F32 dv = 1.0f / texture_rows;
-
     amount = xParticleBatchRequest(system_id, amount);
     while (amount > 0) {
         U8* mem;

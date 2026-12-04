@@ -669,8 +669,8 @@ void zCamPlayer::update_mount(F32 dt)
         mount_offset = tweak::mount::max_offset;
         mount_height = target.loc.y + mount_offset;
     }
-
-    F32 dmount = mount_height - prev_mount_height, dfloor = floor_height - mount_height;
+    F32 dmount = mount_height - prev_mount_height;
+    F32 dfloor = floor_height - mount_height;
     if (!xsamesign(dmount, dfloor)) {
         floor_height += dmount;
     }
@@ -773,9 +773,9 @@ void zCamPlayer::update_zone_dist(F32 dt)
     zone.cur.dist -= dist_extend;
     rest_dist -= dist_extend;
 
-    F32 dist_away = zone.end.dist - zone.cur.dist, ddist = zone.vel.dist * dt;
+    F32 dist_away = zone.end.dist - zone.cur.dist;
+    F32 ddist = zone.vel.dist * dt;
     xMATCH_SIGN(ddist, dist_away);
-
     F32 dxz = xsqrt(xsqr(target.motion.x) + xsqr(target.motion.z));
     if (xabs(ddist) < dxz) {
         ddist = dxz;
@@ -889,19 +889,19 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
     F32 CAmag = xsqrt(xsqr(CAx) + xsqr(CAz));
     if (CAmag <= 0.01f) return;
 
-    F32 Vscale = 1.0f / CAmag, Vx = CAx * Vscale, Vz = CAz * Vscale;
-
-    F32 yaw_start = M_PI + basis.theta + zone.cur.yaw_offset, yaw_end;
+    F32 Vscale = 1.0f / CAmag;
+    F32 Vx = CAx * Vscale;
+    F32 Vz = CAz * Vscale;
+    F32 yaw_start = M_PI + basis.theta + zone.cur.yaw_offset;
+    F32 yaw_end;
     if (CAmag > radius) {
         F32 Px, Pz, Qx, Qz;
         bound_sphere_xz(Px, Pz, Qx, Qz, Cx, Cz, radius, Vx, Vz, CAmag);
-
         F32 yaw_P = xatan2(Px - Ax, Pz - Az);
         F32 yaw_Q = xatan2(Qx - Ax, Qz - Az);
         F32 dyaw1 = xrmod(M_PI + (yaw_P - yaw_start)) - M_PI;
         F32 dyaw2 = xrmod(M_PI + (yaw_Q - yaw_start)) - M_PI;
         F32 max_dyaw = range_limit(0.5f * fov + margin_angle, 0.0f, M_PI);
-
         if (0.5f * xabs(dyaw2 - dyaw1) > max_dyaw) {
             yaw_end = zone.cur.yaw_offset + xatan2(Cx - Bx, Cz - Bz);
         }
@@ -1091,8 +1091,8 @@ void zCamPlayer::update_result(F32 dt)
 
 void zCamPlayer::update_pitch(F32 dt)
 {
-    F32 goal_pitch_rest = get_current_default_pitch(), goal_pitch_clamp0;
-
+    F32 goal_pitch_rest = get_current_default_pitch();
+    F32 goal_pitch_clamp0;
     F32 dx = target_goal.loc.x - result.loc.x, dz = target_goal.loc.z - result.loc.z;
     F32 xzdist = xsqrt(xsqr(dx) + xsqr(dz));
     F32 target_height = target_goal.loc.y;

@@ -502,8 +502,8 @@ inline void refresh_spike(frobridge_spike& spike)
 
 void emit_spikes(const xVec3& A, const xVec3& B, F32 dt)
 {
-    F32 width = frodata->config->spike_width, rand_offset_x = frodata->config->path_width;
-
+    F32 width = frodata->config->spike_width;
+    F32 rand_offset_x = frodata->config->path_width;
     F32 ABx = B.x - A.x, ABy = B.y - A.y, ABz = B.z - A.z;
     F32 ABmag = xsqrt(xsqr(ABx) + xsqr(ABy) + xsqr(ABz));
     const F32 old_emitted = frodata->spikes_emitted;
@@ -621,7 +621,8 @@ void transform_spikes(xVec3* pos, xVec2* uv, U32* color, U32*, const frobridge_s
         F32 bx = mat.pos.x + mat.up.x * bscale;
         F32 by = mat.pos.y + mat.up.y * bscale;
         F32 bz = mat.pos.z + mat.up.z * bscale;
-        F32 lower_scale = spike.lower_scale, oscale = spike.scale_out;
+        F32 lower_scale = spike.lower_scale;
+        F32 oscale = spike.scale_out;
         F32 tox = mat.right.x * oscale, toy = mat.right.y * oscale, toz = mat.right.z * oscale;
         F32 box = lower_scale * tox, boy = lower_scale * toy, boz = lower_scale * toz;
         pos->x = tx - tox; pos->y = ty - toy; pos->z = tz - toz; pos++;
@@ -630,7 +631,6 @@ void transform_spikes(xVec3* pos, xVec2* uv, U32* color, U32*, const frobridge_s
         *pos = pos[-2]; pos++;
         *pos = pos[-2]; pos++;
         pos->x = bx + box; pos->y = by + boy; pos->z = bz + boz; pos++;
-
         tox = mat.at.x * oscale; toy = mat.at.y * oscale; toz = mat.at.z * oscale;
         box = lower_scale * tox; boy = lower_scale * toy; boz = lower_scale * toz;
 
@@ -650,8 +650,8 @@ void transform_spikes(xVec3* pos, xVec2* uv, U32* color, U32*, const frobridge_s
         *cap_pos = cap_pos[-2]; cap_pos->y -= cap_off; cap_pos++;
         *cap_pos = pos[-11]; cap_pos->y -= cap_off; cap_pos++;
 
-        U32 upper_color = *(U32*)&spike.upper_color, lower_color = *(U32*)&spike.lower_color;
-
+        U32 upper_color = *(U32*)&spike.upper_color;
+        U32 lower_color = *(U32*)&spike.lower_color;
         *color = upper_color; color++;
         *color = upper_color; color++;
         *color = lower_color; color++;
@@ -776,9 +776,9 @@ void render_spikes()
     if (spikes_size > 0) {
         quicksort_int(sspikes, spikes_size, sizeof(frobridge_spike_ref), 0);
 
-        S32 verts_size = spikes_size * 12, verts_size_top = spikes_size * 6;
+        S32 verts_size = spikes_size * 12;
+        S32 verts_size_top = spikes_size * 6;
         xVec3* spike_cap_pos = (xVec3*)xMEMPUSHTEMP_L(verts_size_top * sizeof(xVec3), 0, 1038);
-
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, frodata->spike_raster);
 
         xVec3* pos;
@@ -936,7 +936,8 @@ void emit_decay_particles(frobridge_spike& spike, F32 dt)
             if (r & 0x8)
                 p->width = -p->width;
 
-            F32 yrand = (1.0f / 4294967296.0f) * r, xzscale = 1.0f + xzscale_range * yrand;
+            F32 yrand = (1.0f / 4294967296.0f) * r;
+            F32 xzscale = 1.0f + xzscale_range * yrand;
             xVec3 offset = {
                 xzscale * (xz_min + xz_range * xrand_RandomInt32()),
                 y_min + y_range * yrand,
@@ -947,7 +948,6 @@ void emit_decay_particles(frobridge_spike& spike, F32 dt)
             p->z = offset.z;
             p->y0 = offset.y;
             p->y1 = offset.y - tweak::decay::start_height;
-
             F32 red = red_lower + red_range * yrand;
             F32 green = green_lower + green_range * yrand;
             F32 blue = blue_lower + blue_range * yrand;
@@ -1276,8 +1276,10 @@ bool zFrozoneIceEvalRecord(xVec3& v0, xVec3& v1, F32 t0, F32 t1, const zFrozoneI
         return false;
     }
 
-    const zFrozoneIceRecordEntry *e0, *e1, *end = record + record_size, *tail = end - 1;
-
+    const zFrozoneIceRecordEntry* e0;
+    const zFrozoneIceRecordEntry* e1;
+    const zFrozoneIceRecordEntry* end = record + record_size;
+    const zFrozoneIceRecordEntry* tail = end - 1;
     e0 = binary_find_partial(record, end, t0, cb_compare_records());
     e1 = binary_find_partial(record, end, t1, cb_compare_records());
     if (e0 > record)
@@ -1285,12 +1287,10 @@ bool zFrozoneIceEvalRecord(xVec3& v0, xVec3& v1, F32 t0, F32 t1, const zFrozoneI
     if (e1 > record)
         e1--;
     xASSERT_L(1806, e0 <= e1);
-
     if (e0 >= tail) {
         v0 = v1 = record[record_size - 1].loc;
         return false;
     }
-
     if (e1 == end)
         e1--;
 

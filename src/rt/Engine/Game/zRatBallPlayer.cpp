@@ -211,8 +211,8 @@ void zRatBallPlayer::BoundUpdate(xVec3*)
 
     numExtraSpheres = 0;
 
-    U32 animFlags = xEntGetAnimFlags(this), playerMove = animFlags & 0xF;
-
+    U32 animFlags = xEntGetAnimFlags(this);
+    U32 playerMove = animFlags & 0xF;
     if (numExtraSpheres + 1 <= MAX_EXTRA_SPHERES)
         BoundUpdateMidSphere(6, RB_PLSBOUND_MIDRADIUS);
 

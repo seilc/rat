@@ -86,11 +86,11 @@ S32 zNPCAsset_CountNPCs(S32* typeCount)
 {
     zNPCAsset_Startup();
 
-    S32 count_NPC = 0, num_alldyn = xSTAssetCountByType('DYNA');
+    S32 count_NPC = 0;
+    S32 num_alldyn = xSTAssetCountByType('DYNA');
     for (S32 i = 0; i < num_alldyn; i++) {
         U32 dynAssetSize;
         const xDynAsset* dynAsset = (const xDynAsset*)xSTFindAssetByType('DYNA', i, &dynAssetSize);
-
         xASSERT_FMT_L(195, dynAsset->type != xStrHash("Enemy:IN2:Test"),
                       "Type NPC Test found.  This type is no longer supported in the engine.  Please use NPC Humanoid instead.");
 

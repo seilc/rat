@@ -430,27 +430,27 @@ void zIncrediSlam::UpdateWaves(F32 dt)
 
             waveTimer = cfg->waveParams.gentime;
 
-            F32 lengthA = -cfg->waveParams.height, lengthB, dLength, angleA, velY, velDY;
+            F32 lengthA = -cfg->waveParams.height;
+            F32 lengthB;
+            F32 dLength;
+            F32 angleA;
+            F32 velY;
+            F32 velDY;
             S32 i, j;
             F32 angleB;
-
             for (i = 0, velY = 0.0f, velDY = 0.02f, angleA = 0.0f; i < INCREDISLAM_WAVE_LAYERS; i++, velY += velDY, velDY += 0.02f, angleA += M_PI * 10.0f / 180.0f) {
                 F32 cosA = lengthA * icos(angleA);
                 F32 sinA = lengthA * isin(angleA);
-
                 lengthB = 0.01f;
                 dLength = 20.0f * (lengthB / 20.0f);
                 F32 ddLength = 2.0f * (-dLength / 20.0f);
-
                 for (j = 0, angleB = 0.0f; j < INCREDISLAM_LAYER_POINTS; j++, lengthB += dLength, dLength += ddLength, angleB += 2.0f * M_PI / (INCREDISLAM_LAYER_POINTS - 1)) {
                     F32 cosB = icos(angleB);
                     F32 sinB = isin(angleB);
-
                     xVec3& pos = wave[nextWave].layer[i].point[j].pos;
                     pos.x = cosA * sinB - lengthB * sinB;
                     pos.y = sinA - lengthA;
                     pos.z = cosA * cosB - lengthB * cosB;
-
                     xVec3& vel = wave[nextWave].layer[i].point[j].vel;
                     vel.x = (-0.05f * sinB) * (cfg->waveParams.speed - 15.0f * (cfg->num_waves - nextWave));
                     vel.y = velY;
@@ -553,9 +553,9 @@ void zIncrediSlam::RenderWave()
     texScroll = 0.0f;
 
     RwIm3DVertex vert[INCREDISLAM_LAYER_POINTS * 2];
-    xColor color1 = { 0xFF, 0xFF, 0xFF, 0xFF }, color2 = { 0xFF, 0xFF, 0xFF, 0xFF };
+    xColor color1 = { 0xFF, 0xFF, 0xFF, 0xFF };
+    xColor color2 = { 0xFF, 0xFF, 0xFF, 0xFF };
     F32 alphaTable[] = { 0.0f, 128.0f, 255.0f, 200.0f, 160.0f, 120.0f, 80.0f, 40.0f, 0.0f };
-
     if (cfg->textureRaster) {
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)cfg->textureRaster);
     }

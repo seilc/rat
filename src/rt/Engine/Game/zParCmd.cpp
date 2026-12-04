@@ -354,13 +354,13 @@ void xParCmdCustom_Update(xParCmd* c, xParGroup* ps, F32 dt)
     switch (cmd->user_id) {
     case 0:
     {
-        F32 mdt = 4.0f * dt, radSqr = xsqr(4.0f), epsilon = 0.001f;
-
+        F32 mdt = 4.0f * dt;
+        F32 radSqr = xsqr(4.0f);
+        F32 epsilon = 0.001f;
         xVec3 center;
         center.x = CURPLAYERS[0]->model->Mat->pos.x;
         center.y = CURPLAYERS[0]->model->Mat->pos.y;
         center.z = CURPLAYERS[0]->model->Mat->pos.z;
-
         while (p) {
             xVec3 dir;
             xVec3Sub(&dir, &center, &p->m_pos);

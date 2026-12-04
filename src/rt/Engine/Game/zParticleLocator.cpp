@@ -423,8 +423,8 @@ namespace {
         } else {
             activity.get_offset = edge_only ? get_offset_capsule_edge : get_offset_capsule;
 
-            F32 r = line.radius, d = line.length;
-
+            F32 r = line.radius;
+            F32 d = line.length;
             F32 rr = r * (edge_only ? 2.0f : 4.0f / 3.0f);
             ovolume.line.cap_weight = 4294967296.0f * (rr / (d + rr));
         }
@@ -861,12 +861,12 @@ inline void SkinXformVertAndNormal(xVec3* vert, xVec3* norm, const xVec3* in_ver
 
         const xMat4x3* pMatrix;
         const F32* fwt = cur_wt;
-        U32 wtidx = cur_idx, maxwt = 4;
+        U32 wtidx = cur_idx;
+        U32 maxwt = 4;
         xVec3 accumV = { 0.0f, 0.0f, 0.0f };
         for (; *fwt && maxwt; fwt++, --maxwt) {
             pMatrix = &catmat[wtidx & 0xFF];
             wtidx >>= 8;
-
             xVec3 v;
             xMat4x3ToWorld(&v, pMatrix, cur_in_vert);
             v *= *fwt;

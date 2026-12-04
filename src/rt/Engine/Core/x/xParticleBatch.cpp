@@ -280,7 +280,8 @@ namespace {
     {
         system.best_block = 0;
 
-        block_info *b = system.block_list, **pb = &system.block_list;
+        block_info* b = system.block_list;
+        block_info** pb = &system.block_list;
         for (; b; b = *pb) {
             if (b->used <= 0) {
                 *pb = b->next;
@@ -290,7 +291,6 @@ namespace {
                 pb = &b->next;
             }
         }
-
         if (system.blocks_used > 1)
             merge_blocks(system);
     }

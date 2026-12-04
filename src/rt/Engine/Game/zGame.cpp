@@ -2294,8 +2294,8 @@ static void DoTheMenuMasher()
 
     static S32 enableLogging = TRUE;
     if (enableLogging) {
-        S64 elap, tym = iTimeGet();
-
+        S64 elap;
+        S64 tym = iTimeGet();
         if (tym < tym_last)
             elap = tym + (0xFFFFFFFF - tym_last);
         else

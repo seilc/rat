@@ -357,11 +357,11 @@ void zFlameEmitter::destroy_flames()
     if (!zFire::enabled()) return;
 
     if (flames) {
-        zFire::handle* flame = flames, *end_flame = flame + flames_size;
+        zFire::handle* flame = flames;
+        zFire::handle* end_flame = flame + flames_size;
         for (; flame != end_flame; flame++)
             zFire::destroy(*flame);
     }
-
     flames_size = 0;
     end_flames_sound();
 

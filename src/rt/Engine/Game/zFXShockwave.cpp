@@ -181,14 +181,14 @@ void zFXShockwaveSceneReset()
 
 void zFXShockwaveUpdate(F32 dt)
 {
-    zFXShockwave* currWave = usedList, *prevWave = NULL;
+    zFXShockwave* currWave = usedList;
+    zFXShockwave* prevWave = NULL;
     while (currWave != NULL) {
         if (currWave->Update(dt)) {
             prevWave = currWave;
             currWave = currWave->next;
             continue;
         }
-
         zFXShockwave* next = ListRemove(usedList, currWave, prevWave);
         ListPush(freeList, currWave);
         currWave = next;

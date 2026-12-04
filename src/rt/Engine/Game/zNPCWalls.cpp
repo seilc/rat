@@ -189,16 +189,16 @@ void zNPCWalls::zWall::Initialize(xVec3* point1, xVec3* point2)
 #if RT_FIRST_PLAYABLE
 bool zNPCWalls::zWall::IntersectsRay(const xVec2& iRayStart, const xVec2& iRayDelta, F32& oDistRatio, xVec2& oIPoint)
 {
-    F32 dx = end.x - start.x, dy = end.y - start.y, dx2 = iRayDelta.x, dy2 = iRayDelta.y;
+    F32 dx = end.x - start.x;
+    F32 dy = end.y - start.y;
+    F32 dx2 = iRayDelta.x;
+    F32 dy2 = iRayDelta.y;
     F32 dxStart = iRayStart.x - start.x, dyStart = iRayStart.y - start.y;
-
     F32 Bot = dx2 * dy - dy2 * dx;
-
     if (Bot == 0.0f) {
         oDistRatio = 0.0f;
         return false;
     }
-
     F32 s = (dyStart * dx2 - dxStart * dy2) / Bot;
 
     if (s >= 0.0f && s < 1.0f) {
@@ -297,20 +297,20 @@ bool zNPCWalls::zWall::IntersectsSweptCircle(zSweptCircle& swCircle)
 #else
 bool zNPCWalls::zWall::Intersects(const xVec3& iPointA, const xVec3& iDirection, F32& oDistRatio, xVec3& oIPoint)
 {
-    F32 dx2 = iDirection.x, dz2 = iDirection.z, dxStart = iPointA.x - x, dzStart = iPointA.z - z;
-
+    F32 dx2 = iDirection.x;
+    F32 dz2 = iDirection.z;
+    F32 dxStart = iPointA.x - x;
+    F32 dzStart = iPointA.z - z;
     F32 Bot = dx2 * dz - dz2 * dx;
-
     if (Bot == 0.0f) {
         oDistRatio = 0.0f;
         return false;
     }
-
-    F32 sTop = dzStart * dx2 - dxStart * dz2, s = sTop / Bot;
-
+    F32 sTop = dzStart * dx2 - dxStart * dz2;
+    F32 s = sTop / Bot;
     if (s >= 0.0f && s < 1.0f) {
-        F32 rTop = dzStart * dx - dxStart * dz, r = rTop / Bot;
-
+        F32 rTop = dzStart * dx - dxStart * dz;
+        F32 r = rTop / Bot;
         if (r >= 0.0f && r < 1.0f) {
             oDistRatio = r;
             oIPoint.AddScale(iPointA, iDirection, r);

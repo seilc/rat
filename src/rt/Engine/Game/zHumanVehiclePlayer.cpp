@@ -260,8 +260,8 @@ void zHumanVehiclePlayer::BoundUpdate(xVec3*)
 
     numExtraSpheres = 0;
 
-    U32 animFlags = xEntGetAnimFlags(this), playerMove = animFlags & 0xF;
-
+    U32 animFlags = xEntGetAnimFlags(this);
+    U32 playerMove = animFlags & 0xF;
     if (numExtraSpheres + 4 <= MAX_EXTRA_SPHERES) {
         BoundUpdateMidSphere(3, PLSBOUND_MIDRADIUS);
         BoundUpdateMidSphere(9, PLSBOUND_RADIUS);

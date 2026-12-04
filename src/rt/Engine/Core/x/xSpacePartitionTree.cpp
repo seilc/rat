@@ -110,10 +110,10 @@ void xSpacePartitionTree2D::clear()
     memset(cell_buffer, 0, cell_buffer_size * sizeof(cell));
 #endif
 
-    cell* gc = grid, *end_gc = gc + grid_size_x * grid_size_y;
+    cell* gc = grid;
+    cell* end_gc = gc + grid_size_x * grid_size_y;
     for (; gc != end_gc; ++gc)
         create_cell(*gc, INVALID_INDEX, 0);
-
     free_entries = entry_buffer;
     entry_data* fe = entry_buffer, *end_fe = fe + entry_buffer_size - 1;
     for (; fe != end_fe; ++fe) fe->next_free_entry = fe + 1;
@@ -674,14 +674,14 @@ void xSpacePartitionTree2D::debug_validate_cell(const cell* c) const
         for (S32 j = e->owner_size; j < MAX_OWNERS; ++j)
             xASSERT_L(805, e->owner[j] == INVALID_INDEX);
 
-        U16* owner = e->owner, *end_owner = owner + e->owner_size;
+        U16* owner = e->owner;
+        U16* end_owner = owner + e->owner_size;
         for (; owner != end_owner; ++owner) {
             if (*owner == key) break;
         }
         xASSERT_L(812, owner != end_owner);
         i = n->next;
     }
-
     xASSERT_L(817, !any_layer_empty(c));
 }
 

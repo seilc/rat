@@ -40,8 +40,8 @@ void zNPCJump::Init(const xVec3& inSource, const xVec3& inTarget, F32 inGravity,
     source_to_target.Sub(target, source);
     F32 distance = xsqrt(xsqr(source_to_target.x) + xsqr(source_to_target.z));
 
-    F32 up_y = height, down_y = height + (source.y - target.y);
-
+    F32 up_y = height;
+    F32 down_y = height + (source.y - target.y);
     timeUp = xsqrt(2.0f * up_y / gravity);
     velocity = timeUp * gravity;
 

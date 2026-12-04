@@ -100,7 +100,8 @@ void zNPCPerceptionTarget::UpdatePriorityHealth(zNPC::zNPCCommon*, F32 importanc
 
 void zNPCPerceptionTarget::UpdatePriorityDistance(zNPC::zNPCCommon* owner, F32 importance)
 {
-    F32 distPriority, maxRange = owner->WeaponGetMaxRange();
+    F32 distPriority;
+    F32 maxRange = owner->WeaponGetMaxRange();
     maxRange *= maxRange;
     if (distSq <= maxRange)
         distPriority = 1.0f;
@@ -144,7 +145,8 @@ void zNPCPerceptionTarget::UpdatePriorityEquallyDivide(zNPC::zNPCCommon*, F32 im
             otherTotal = CURPLAYERS[i]->NPCAttackerGetTotal(ezNPCAT_All);
     }
     S32 diff = otherTotal - ourTotal;
-    F32 maxDiff = 5.0f, dividePriority = diff / maxDiff;
+    F32 maxDiff = 5.0f;
+    F32 dividePriority = diff / maxDiff;
     CLAMP021(0.0f, &dividePriority);
     AddToPriority("EquallyDivide", dividePriority, importance);
 }

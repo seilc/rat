@@ -617,8 +617,8 @@ static void zLightningFunc_Render(zLightning* l)
         l->alphaRamp += 0.1f;
     }
 
-    F32 pstep2 = xsqr(pstep), pstep3 = pstep * pstep2;
-
+    F32 pstep2 = xsqr(pstep);
+    F32 pstep3 = pstep * pstep2;
     LIGHTNING_FDIFF_INIT(w1func, 0, l->func.scale);
     LIGHTNING_FDIFF_INIT(w2func, 4, l->func.scale);
     LIGHTNING_FDIFF_INIT(wsumfunc, 8, l->func.scale * l->func.width);
@@ -799,7 +799,8 @@ void zLightningRender()
             zLightning* l = sLightning[i].nextBranch;
             while (l) {
                 if (0.0f != l->branchSpeed) {
-                    S32 start = l->parentSegment, end = start + 1;
+                    S32 start = l->parentSegment;
+                    S32 end = start + 1;
                     F32 frac = l->parentSegment - start;
                     xVec3 oldEndPoint = l->func.endPoint[0];
                     l->func.endPoint[0].Lerp(posArray[start], posArray[end], frac);
@@ -807,7 +808,6 @@ void zLightningRender()
                 } else {
                     l->func.endPoint[0] = posArray[(S32)l->parentSegment];
                 }
-
                 if (l->randomizeBranchEndPoint) {
                     l->func.endPoint[1].x = l->func.endPointB.x + 0.3f * (xurand() - 0.5f);
                     l->func.endPoint[1].y = l->func.endPointB.y + 0.3f * (xurand() - 0.5f);

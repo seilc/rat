@@ -40,14 +40,14 @@ static F32 sCos2Angle;
 
 static F32 sNPCDodgeListGetCos2BetweenVectors(const xVec3& vec1, const xVec3& vec2, F32& a2b2)
 {
-    F32 dotVec1Vec2, sqVec1 = xVec3Length2(&vec1);
+    F32 dotVec1Vec2;
+    F32 sqVec1 = xVec3Length2(&vec1);
     F32 sqVec2 = xVec3Length2(&vec2);
     a2b2 = sqVec1 * sqVec2;
     dotVec1Vec2 = xVec3Dot(&vec1, &vec2);
     if (a2b2 == 0.0f) {
         return 2.0f;
     }
-
     if (dotVec1Vec2 < 0.0f) {
         return -xsqr(dotVec1Vec2);
     }

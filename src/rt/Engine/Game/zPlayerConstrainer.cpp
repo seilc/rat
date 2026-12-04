@@ -324,12 +324,12 @@ U32 zPlayerConstrainer::PositionOOB(OOBExtent& extent, const xMat4x3& camMat, F3
     atNormalizedXZ.normalize();
     extent.magDepen = 0.0f;
 
-    F32 adjustedFarWall = sFarWall - cPlayerRadius, dist2 = DotXZ(to, to);
+    F32 adjustedFarWall = sFarWall - cPlayerRadius;
+    F32 dist2 = DotXZ(to, to);
     if (dist2 > xsqr(adjustedFarWall)) {
         flags |= flag_OOBFarWall;
         extent.nearFarDist = xsqrt(dist2) - adjustedFarWall;
     }
-
     F32 perpDistance = DotXZ(atNormalizedXZ, to) - cPlayerRadius;
     if (perpDistance < sNearWall) {
         flags |= flag_OOBNearWall;

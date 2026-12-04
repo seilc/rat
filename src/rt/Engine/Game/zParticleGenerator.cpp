@@ -105,13 +105,13 @@ void sort_generators()
 {
     qsort(generators, generators_used, sizeof(zParticleGenerator*), compare_generator_systems_function);
 
-    zParticleSystem** sys = systems, **end_sys = sys + zParticleAsset::MAX_SYSTEM;
-    zParticleGenerator** first_gen = generators, **last_gen = first_gen + generators_used;
-
+    zParticleSystem** sys = systems;
+    zParticleSystem** end_sys = sys + zParticleAsset::MAX_SYSTEM;
+    zParticleGenerator** first_gen = generators;
+    zParticleGenerator** last_gen = first_gen + generators_used;
     for (; sys != end_sys; sys++) {
         if (first_gen == last_gen)
             break;
-
         S32 system_type = sys - systems, next_system_type = system_type + 1;
         zParticleGenerator** found_gen = first_gen;
         for (; found_gen < last_gen; found_gen++) {
@@ -182,23 +182,23 @@ void zParticleSceneEnter()
     create_handler_sets();
     sort_handler_sets();
 
-    zParticleSystem** set = system_handler_set[0], **end_set = set + system_handler_set_size[0];
+    zParticleSystem** set = system_handler_set[0];
+    zParticleSystem** end_set = set + system_handler_set_size[0];
     for (; set != end_set; set++)
         (*set)->scene_enter();
-
     create_generators();
 }
 
 void zParticleSceneExit()
 {
-    zParticleGenerator** gen = generators, **end_gen = gen + generators_used;
+    zParticleGenerator** gen = generators;
+    zParticleGenerator** end_gen = gen + generators_used;
     for (; gen != end_gen; gen++)
         systems[(*gen)->asset->system_type]->destroy_generator(*gen);
-
-    zParticleSystem** set = system_handler_set[1], **end_set = set + system_handler_set_size[1];
+    zParticleSystem** set = system_handler_set[1];
+    zParticleSystem** end_set = set + system_handler_set_size[1];
     for (; set != end_set; set++)
         (*set)->scene_exit();
-
     zParticleLocator::scene_exit();
 }
 

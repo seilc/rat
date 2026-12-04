@@ -720,7 +720,8 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
 
         xASSERT_L(936, cstate->animList->nanimations);
 
-        S32 low = 1, up = cstate->animList->nanimations;
+        S32 low = 1;
+        S32 up = cstate->animList->nanimations;
         S32 idx = low + (S32)xrand_RandomInt32() % (up - low + 1);
         xASSERT_L(940, idx > 0 && idx <= (int)cstate->animList->nanimations &&"incorrect index of the animation !");
         zDestructible_PlayAnim(ent, dest, cstate, idx - 1);
@@ -732,7 +733,6 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
         if (!cstate->animList) {
             break;
         }
-
         S32 idx = (S32)toParam[0];
         xASSERT_L(952, idx > 0 && idx <= (int)cstate->animList->nanimations &&"incorrect index of the animation !");
         zDestructible_PlayAnim(ent, dest, cstate, idx - 1);

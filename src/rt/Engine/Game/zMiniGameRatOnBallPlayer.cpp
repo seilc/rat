@@ -350,9 +350,9 @@ void zMiniGameRatOnBallPlayer::UpdateUIMarker(bool onff)
 
         zEntEvent(uiMarker, eEventVisible);
 
-        xVec3 worldPos = *xEntGetPos(this), screenPos;
+        xVec3 worldPos = *xEntGetPos(this);
+        xVec3 screenPos;
         globals.screen->world_to_screen(screenPos, worldPos);
-
         screenPos.x *= 620.0f;
         screenPos.y *= FB_YRES;
 

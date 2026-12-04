@@ -372,8 +372,8 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
     S32 isok = 1;
     S32 iv = 0;
     en_DISPATCH_COMMAND cmd = cmdCtxt->cmd;
-    void* indata = cmdCtxt->indata, *result = cmdCtxt->result;
-
+    void* indata = cmdCtxt->indata;
+    void* result = cmdCtxt->result;
     static S32 warned = 0;
     if (!warned) {
         DBprintf(DBML_WARN, "ZDSP: Routine not available: Set Controller Config\n");

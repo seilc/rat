@@ -126,11 +126,11 @@ void zParticleGeneratorBurrowKickup::update(F32 dt)
     if (emit > 0) {
         emitted -= emit;
 
-        F32 lifetime = a.lifetime, rotSpeed = a.rotSpeed, gravity = -a.gravity;
-
+        F32 lifetime = a.lifetime;
+        F32 rotSpeed = a.rotSpeed;
+        F32 gravity = -a.gravity;
         xVec3 upVel = { 0.0f, a.initUpVel, 0.0f };
         xMat3x3RMulVec(&upVel, &volumeFrame, &upVel);
-
         for (; emit > 0;) {
             U8* mem;
             S32 have = xParticleBatchEmit(batch_id, emit, &mem);

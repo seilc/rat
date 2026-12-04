@@ -83,12 +83,12 @@ static void hack_flag_shadows(zScene* s)
 {
     const U32* end_special_models = special_models + ARRAY_LENGTH(special_models);
 
-    xBase** it = s->base, **end = it + s->num_base;
+    xBase** it = s->base;
+    xBase** end = it + s->num_base;
     for (; it != end; it++) {
         xEnt* ent = (xEnt*)*it;
         if (!ent || !(ent->baseFlags & k_XBASE_IS_ENTITY) || !ent->asset)
             continue;
-
         for (U32* id = special_models; id != end_special_models; id++) {
             if (ent->asset->modelInfoID == *id) {
                 ent->chkby |= k_XENT_COLLTYPE_UNK_0x80;

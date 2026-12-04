@@ -548,13 +548,13 @@ void iMemInit()
 
 U32 iMemSniffStackUsage()
 {
-    U32 min = StackBase, max = StackBase + StackSize - 4, usage;
-
+    U32 min = StackBase;
+    U32 max = StackBase + StackSize - 4;
+    U32 usage;
     U32* p = NULL, *lp;
     do {
         lp = p;
         p = (U32*)((((min + max) >> 1) & ~3) | 0x80000000);
-
         if (*p == 0x77777777 || *p == 0xDEADBABE) {
             min = (U32)p;
         } else {

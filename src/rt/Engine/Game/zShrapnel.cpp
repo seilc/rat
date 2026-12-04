@@ -352,8 +352,8 @@ void zShrapnel_SceneInit(zScene*)
 
     zShrapnel_SceneInit_Cinematic();
 
-    S32 numShrapnel = xSTAssetCountByType('SHRP'), j;
-
+    S32 numShrapnel = xSTAssetCountByType('SHRP');
+    S32 j;
     for (i = 0; i < numShrapnel; i++) {
         zShrapnelAsset* sa = (zShrapnelAsset*)xSTFindAssetByType('SHRP', i, NULL);
 

@@ -157,12 +157,12 @@ void ResultScreen::Update(F32 dt)
     }
 
     for (S32 j = 0; j < playerCount; j++) {
-        F32 half = 0.5f * scores[j], rate;
+        F32 half = 0.5f * scores[j];
+        F32 rate;
         if (dispScores[j] < half)
             rate = xsqr(dispScores[j]);
         else
             rate = xsqr(scores[j] - dispScores[j]);
-
         rate *= 0.1f;
 
         if (rate < 1.0f)

@@ -2426,7 +2426,8 @@ namespace {
             }
 
             if (automenu_enable.opened) {
-                value_type* v = values, *endv = v + values_size;
+                value_type* v = values;
+                value_type* endv = v + values_size;
                 for (; v != endv; v++) {
                     if (v->type != DT_BRANCH) continue;
                     if (!(v->flags & DTF_EXPANDED)) continue;
@@ -2435,7 +2436,6 @@ namespace {
                     iFileWrite(&file, write_buffer, strlen(write_buffer));
                 }
             }
-
             iFileClose(&file);
         }
 
@@ -2467,10 +2467,10 @@ namespace {
             flush_and_relink();
 
             if (automenu_enable.opened) {
-                xIniValue* it = ini->Values, *end = it + ini->NumValues;
+                xIniValue* it = ini->Values;
+                xIniValue* end = it + ini->NumValues;
                 for (; it != end; it++) {
                     if (strcmp(it->tok, "opened") != 0) continue;
-
                     hex_to_badchar(name, it->val);
                     size_t at = find_lowest(name);
                     if (at == INVALID_INDEX) continue;
@@ -2485,7 +2485,8 @@ namespace {
 
             if (automenu_enable.selected) {
                 const char* selected_text = NULL, *first_visible_text = NULL;
-                xIniValue* it = ini->Values, *end = it + ini->NumValues;
+                xIniValue* it = ini->Values;
+                xIniValue* end = it + ini->NumValues;
                 for (; it != end; it++) {
                     if (!selected_text && strcmp(it->tok, "selected") == 0)
                         selected_text = it->val;
@@ -2504,7 +2505,6 @@ namespace {
                     select(name);
                 }
             }
-
         done:
             if (opened) iFileClose(&file);
             if (ini) xIniDestroy(ini);

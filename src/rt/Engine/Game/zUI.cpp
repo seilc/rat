@@ -528,14 +528,14 @@ void zUI::RunMotion(zUIMotionAsset* asset, bool loop, bool reset)
 
 F32 zUI::CalcAcceleratedDistance(F32, F32 totalDistance, F32 startTime, F32 endTime, F32 accelTime, F32 decelTime)
 {
-    F32 timePassed = motionTime - startTime, timeLength = endTime - startTime;
-
+    F32 timePassed = motionTime - startTime;
+    F32 timeLength = endTime - startTime;
     xASSERT_L(772, startTime <= endTime);
     xASSERT_L(773, accelTime + decelTime <= timeLength);
     xASSERT_L(774, timeLength > 0);
 
-    F32 topVelocity = totalDistance / (timeLength - 0.5f * (accelTime + decelTime)), curDistance;
-
+    F32 topVelocity = totalDistance / (timeLength - 0.5f * (accelTime + decelTime));
+    F32 curDistance;
     if (motionTime < startTime + accelTime) {
         curDistance = timePassed * (0.5f * topVelocity * timePassed) / accelTime;
     }
@@ -1003,7 +1003,8 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
 {
     zUI* ui;
     const zUIAsset* asset = GetAsset();
-    U32 id = asset->*item, autoMenuLimit = 0;
+    U32 id = asset->*item;
+    U32 autoMenuLimit = 0;
     for (; autoMenuLimit++ < 32;) {
         if (!id)
             return;
@@ -1013,7 +1014,6 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
         if (ui == this) {
             return;
         }
-
         bool bAllowAutoMenu = ui->visible;
         if (ui->custom) {
             bAllowAutoMenu &= ui->custom->PreAutoMenu();

@@ -1032,10 +1032,10 @@ xBase* zNPCMgr::CreateDynNPC(const xEntAsset* ent_asset, const xDynAsset* dyn_as
 
     xASSERT_FMT_L(1496, ent_asset->modelInfoID, "'0x%08X' not assigned a model", ent_asset->id);
 
-    U32 size, aid_minf = xStrHashCat(ent_asset->modelInfoID, ".MINF");
+    U32 size;
+    U32 aid_minf = xStrHashCat(ent_asset->modelInfoID, ".MINF");
     void* thing = xSTFindAsset(aid_minf, &size);
     const xModelAssetInfo* modelInfoAsset = (const xModelAssetInfo*)thing;
-
     xASSERT_FMT_L(1515, modelInfoAsset, "'0x%08X' missing model (MINF: 0x%08X)", ent_asset->id, aid_minf);
 
     xEntAsset* hackiness = (xEntAsset*)ent_asset;
