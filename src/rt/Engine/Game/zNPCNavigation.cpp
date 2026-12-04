@@ -105,12 +105,12 @@ void zNPCNavigate::reset()
 }
 
 // UNUSED: needed to match (code from RotU GC)
-U8 zNPCNavigate::PickRandomPos(const xVec3& centerPos, F32 innerRadius, F32 outerRadius, xVec3& pointOnMesh) const
+bool zNPCNavigate::PickRandomPos(const xVec3& centerPos, F32 innerRadius, F32 outerRadius, xVec3& pointOnMesh) const
 {
     pointOnMesh.assign(2000.0f);
 
     if (!meshPosition->Valid()) {
-        return 0;
+        return false;
     }
 
     return zMeshNavigationFindRandomPosition(meshPosition->GetMesh(), centerPos, innerRadius, outerRadius, pointOnMesh, 0);

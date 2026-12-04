@@ -50,8 +50,8 @@ public:
     zNPCNavigate(zNPC::zNPCCommon* npc);
 
     void reset();
-    U8 PickRandomPos(const xVec3& centerPos, F32 innerRadius, F32 outerRadius, xVec3& pointOnMesh) const; // UNUSED
-    U8 GetClosestPosition(const xVec3& anyPosition, xVec3& pointOnMesh); // UNUSED
+    bool PickRandomPos(const xVec3& centerPos, F32 innerRadius, F32 outerRadius, xVec3& pointOnMesh) const; // UNUSED
+    bool GetClosestPosition(const xVec3& anyPosition, xVec3& pointOnMesh); // UNUSED
     bool findChangedNavMesh();
     void collide(F32 dt);
     bool IsStuck() const;
@@ -59,7 +59,7 @@ public:
     void apply_dpos(F32 dt);
     bool on_mesh(); // UNUSED
     void remove();
-    U8 add(); // UNUSED
+    bool add(); // UNUSED
     void GetDirection(const xVec3& destination, F32, xVec3& direction);
     void update_stuck(F32 dt);
     void InvalidateMeshPosition();

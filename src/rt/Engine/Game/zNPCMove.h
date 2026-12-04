@@ -21,8 +21,8 @@ public:
     bool is_stuck(const xVec3& destination, bool move_away) const; // UNUSED
     bool is_stuck() const;
     bool stopped_on_edge() const; // UNUSED
-    U8 PickRandomPos(const xVec3& centerPos, F32 minRadius, F32 maxRadius, xVec3& pointOnMesh) const; // UNUSED
-    inline U8 PickRandomPos(const xVec3& center, F32 radius, xVec3& pos) const; // UNUSED
+    bool PickRandomPos(const xVec3& centerPos, F32 minRadius, F32 maxRadius, xVec3& pointOnMesh) const; // UNUSED
+    inline bool PickRandomPos(const xVec3& center, F32 radius, xVec3& pos) const; // UNUSED
 
 private:
     xVec3 last_destination;
