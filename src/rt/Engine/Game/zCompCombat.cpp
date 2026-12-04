@@ -3,7 +3,6 @@
 
 #include "xCam.h"
 #include "xModel.h"
-#include "xPtankPool.h"
 #include "zAnimCache.h"
 #include "zCombatSystem.h"
 #include "zGlobals.h"

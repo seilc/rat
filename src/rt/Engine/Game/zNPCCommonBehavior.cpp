@@ -7,7 +7,6 @@
 #include "xGroup.h"
 #include "xHud.h"
 #include "xMovePoint.h"
-#include "xPtankPool.h"
 #include "xRand.h"
 #include "zBase.h"
 #include "zEvent.h"

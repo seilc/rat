@@ -5,7 +5,6 @@
 #include "xCam.h"
 #include "xEntMotion.h"
 #include "xHud.h"
-#include "xPtankPool.h"
 #include "zPlayerContainer.h"
 
 namespace {

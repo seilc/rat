@@ -8,7 +8,6 @@
 #include "xEntMotion.h"
 #include "xFilter.h"
 #include "xHud.h"
-#include "xPtankPool.h"
 #include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "zBase.h"

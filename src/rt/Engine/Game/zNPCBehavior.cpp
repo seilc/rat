@@ -7,7 +7,6 @@
 #include "xGlobals.h"
 #include "xHud.h"
 #include "xMovePoint.h"
-#include "xPtankPool.h"
 #include "xSpacePartitionTree.h"
 #include "xSpline.h"
 #include "zCombatSystem.h"
