@@ -88,14 +88,13 @@ static st_HIPLOADDATA* HIPLCreate(const char* filename, char* dblbuf, S32 bufsiz
 
     xVALIDATE_L(232, filename);
 
-    for (i = 0; i < MAX_LOADINST; i++) {
+    for (i = 0; i < MAX_LOADINST; i++)
         if (!(g_loadlock & (1 << i))) {
             uselock = i;
             g_loadlock |= 1 << i;
             lddata = &g_hiploadinst[i];
             break;
         }
-    }
 
     xASSERT_L(243, lddata);
 

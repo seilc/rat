@@ -61,10 +61,9 @@ void pool_list_base::reset(S32 node_size)
 pool_list_base::node_base* pool_list_base::insert(node_base* it)
 {
     node_base* alive = head.next;
-    for (; alive; alive = alive->next) {
+    for (; alive; alive = alive->next)
         if (it == alive)
             break;
-    }
     xASSERT_L(77, alive != 0);
 
     node_base* n = alloc();
@@ -81,10 +80,9 @@ pool_list_base::node_base* pool_list_base::erase(node_base* it)
 {
 #if DEBUG || RELEASE
     node_base* alive = head.next;
-    for (; alive != &tail; alive = alive->next) {
+    for (; alive != &tail; alive = alive->next)
         if (it == alive)
             break;
-    }
     xASSERT_L(96, alive != &tail);
 
     xASSERT_L(98, it != &tail);
