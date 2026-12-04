@@ -118,14 +118,14 @@ bool zPlayerConstrainer::SweptSphereToCameraSideWalls(xSweptSphere& sws)
         F32 startDistToPlane = toStart.dot(planeInfo.nPlane);
         if (startDistToPlane <= sws.radius) {
             sws.curdist = 0.0f;
-            sws.worldPos.AddScale(sws.start, planeInfo.nPlane, -sws.radius);
+            sws.worldContact.AddScale(sws.start, planeInfo.nPlane, -sws.radius);
         } else {
             F32 t = -(startDistToPlane - sws.radius) / dirDotPlane;
             sws.curdist = t;
 
             xVec3 intersection;
             intersection.AddScale(sws.start, sws.dir, t);
-            sws.worldPos.AddScale(intersection, planeInfo.nPlane, -sws.radius);
+            sws.worldContact.AddScale(intersection, planeInfo.nPlane, -sws.radius);
         }
         return true;
     }
@@ -153,7 +153,7 @@ bool zPlayerConstrainer::SweptSphereToCameraNearWall(xSweptSphere& sws)
             F32 planarDistToStart = DotXZ(toStart, globals.cam->coll_atXZ) - sws.radius;
             if (planarDistToStart <= sNearWall) {
                 sws.curdist = 0.0f;
-                sws.worldPos.AddScale(sws.start, globals.cam->coll_atXZ, -sws.radius);
+                sws.worldContact.AddScale(sws.start, globals.cam->coll_atXZ, -sws.radius);
             } else {
                 F32 t = -(planarDistToStart - sNearWall) / atDotDir;
                 xASSERT(t < sws.curdist);
@@ -161,7 +161,7 @@ bool zPlayerConstrainer::SweptSphereToCameraNearWall(xSweptSphere& sws)
 
                 xVec3 intersection;
                 intersection.AddScale(sws.start, sws.dir, t);
-                sws.worldPos.AddScale(intersection, globals.cam->coll_atXZ, -sws.radius);
+                sws.worldContact.AddScale(intersection, globals.cam->coll_atXZ, -sws.radius);
             }
             return true;
         }
@@ -202,7 +202,7 @@ bool zPlayerConstrainer::SweptSphereToCameraFarWall(xSweptSphere& sws)
                 inverseSurfNormal.normalize();
                 if (inverseSurfNormal.dot(sws.dir) > 0.0115f) {
                     sws.curdist = 0.0f;
-                    sws.worldPos.AddScale(sws.start, inverseSurfNormal, sws.radius);
+                    sws.worldContact.AddScale(sws.start, inverseSurfNormal, sws.radius);
                 } else {
                     return false;
                 }
@@ -234,7 +234,7 @@ bool zPlayerConstrainer::SweptSphereToCameraFarWall(xSweptSphere& sws)
                 center.AddScale(sws.start, sws.dir, t);
 
                 xVec3 toSphereXZ = { center.x - camMat.pos.x, 0.0f, center.z - camMat.pos.z };
-                sws.worldPos.AddScale(sws.start, toSphereXZ, sws.radius / toSphereXZ.length());
+                sws.worldContact.AddScale(sws.start, toSphereXZ, sws.radius / toSphereXZ.length());
             }
             return true;
         }
