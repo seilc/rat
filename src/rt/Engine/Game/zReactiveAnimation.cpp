@@ -199,9 +199,9 @@ void load_genre(zReactiveGenre& genre, const asset_entry& entry)
 
     genre.model_static = xModelFindAtomic(entry.model_static, &model_static_id);
     xASSERT_FMT_L(240, genre.model_static != 0, "Reactive Animation %d: Could not find static model %s", &genre - genres, xSTAssetNameOrID(entry.model_static));
-    genre.model_bound = xModelFindAtomic(entry.model_bound, NULL);
+    genre.model_bound = xModelFindAtomic(entry.model_bound);
     xASSERT_FMT_L(242, genre.model_bound != 0, "Reactive Animation %d: Could not find bound model %s", &genre - genres, xSTAssetNameOrID(entry.model_bound));
-    genre.model_burnt = xModelFindAtomic(entry.model_burnt, NULL);
+    genre.model_burnt = xModelFindAtomic(entry.model_burnt);
     genre.sound_idle = xSndMgrGetSoundGroup(entry.sound_idle);
     genre.sound_move_through = xSndMgrGetSoundGroup(entry.sound_move_through);
     genre.sound_hit = xSndMgrGetSoundGroup(entry.sound_hit);

@@ -897,7 +897,7 @@ void zNPCProjectileGrubHitExplosionSceneSetup()
 
 void zNPCProjectileGrubHitExplosionSceneReset()
 {
-    RpAtomic* data = xModelFindAtomic(HIT_EXPLOSION_MODEL_ID, NULL);
+    RpAtomic* data = xModelFindAtomic(HIT_EXPLOSION_MODEL_ID);
 
     for (S32 i = 0; i < MAX_HIT_EXPLOSIONS; i++) {
         if (sHitExplosions[i].model) {
@@ -1014,7 +1014,7 @@ void zNPCProjectileGrubBigHitExplosionSceneSetup()
 
 void zNPCProjectileGrubBigHitExplosionSceneReset()
 {
-    RpAtomic* data = xModelFindAtomic(BIG_HIT_EXPLOSION_MODEL_ID, NULL);
+    RpAtomic* data = xModelFindAtomic(BIG_HIT_EXPLOSION_MODEL_ID);
 
     for (S32 i = 0; i < MAX_BIG_HIT_EXPLOSIONS; i++) {
         if (sBigHitExplosions[i].model) {
