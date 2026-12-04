@@ -132,7 +132,7 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
 
         if (!(entList[i]->sflags & 0x10)) {
             if ((entList[i]->destructible || entList[i]->move || entList[i]->moreFlags & k_MORE_FLAGS_THROWABLE ||
-                 entList[i]->moreFlags & k_MORE_FLAGS_ANIM_COLL || entList[i]->moreFlags & k_MORE_FLAGS_UNK_0x80 || entList[i]->miscflags & 0x1 ||
+                 entList[i]->moreFlags & k_MORE_FLAGS_ANIM_COLL || entList[i]->moreFlags & k_MORE_FLAGS_LEDGE_GRAB || entList[i]->miscflags & 0x1 ||
                  entList[i]->atbl || entList[i]->sflags & 0x4 || entList[i]->sflags & 0x8 || !entList[i]->model ||
                  entList[i]->model->Next || entList[i]->model->Anim || entList[i]->anim ||
                  entList[i]->baseType == eBaseTypeTrackPhysics || entList[i]->driver) &&
