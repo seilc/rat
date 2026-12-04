@@ -119,10 +119,12 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
 
             xBase* sendTo;
 
-            if (toEvent != idx->srcEvent)
+            if (toEvent != idx->srcEvent) {
                 continue;
-            if (idx->chkAssetID && (!from || idx->chkAssetID != from->id))
+            }
+            if (idx->chkAssetID && (!from || idx->chkAssetID != from->id)) {
                 continue;
+            }
 
             if (idx->dstAssetID == HASH_THIS_PLYR) {
                 sendTo = zSceneFindObject(gThisPlayer);

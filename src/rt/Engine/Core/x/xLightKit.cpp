@@ -143,18 +143,21 @@ S32 xLightKit_Compare(xLightKitBlendInfo& lkitInfo1, xLightKitBlendInfo& lkitInf
 {
     if (lkitInfo1.lightKit < lkitInfo2.lightKit)
         return 1;
-    if (lkitInfo1.lightKit > lkitInfo2.lightKit)
+    if (lkitInfo1.lightKit > lkitInfo2.lightKit) {
         return -1;
+    }
 
     if (lkitInfo1.lightKitBlend < lkitInfo2.lightKitBlend)
         return 1;
-    if (lkitInfo1.lightKitBlend > lkitInfo2.lightKitBlend)
+    if (lkitInfo1.lightKitBlend > lkitInfo2.lightKitBlend) {
         return -1;
+    }
 
     if (lkitInfo1.blendPercentage < lkitInfo2.blendPercentage)
         return 1;
-    if (lkitInfo1.blendPercentage > lkitInfo2.blendPercentage)
+    if (lkitInfo1.blendPercentage > lkitInfo2.blendPercentage) {
         return -1;
+    }
     return 0;
 }
 

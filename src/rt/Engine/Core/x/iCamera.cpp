@@ -197,8 +197,9 @@ void iCameraBegin(RwCamera* cam, S32 clear)
     if (clear) {
         if (xglobals->fog.type != rwFOGTYPENAFOGTYPE) {
             RwCameraClear(cam, &xglobals->fog.bgcolor, rwCAMERACLEARIMAGE | rwCAMERACLEARZ | rwCAMERACLEARSTENCIL);
-        } else
+        } else {
             RwCameraClear(cam, NULL, rwCAMERACLEARZ);
+        }
     }
 #endif
 
@@ -339,13 +340,16 @@ void iCameraUpdateFog(RwCamera*, iTime t)
     RwRGBA ca, cb, color;
 
 #if DEBUG
-    if (xglobals->fog.type == rwFOGTYPENAFOGTYPE || xglobals->fog_t0 == 0)
+    if (xglobals->fog.type == rwFOGTYPENAFOGTYPE || xglobals->fog_t0 == 0) {
         return;
+    }
 #else
-    if (xglobals->fog.type == rwFOGTYPENAFOGTYPE)
+    if (xglobals->fog.type == rwFOGTYPENAFOGTYPE) {
         return;
-    if (xglobals->fog_t0 == 0)
+    }
+    if (xglobals->fog_t0 == 0) {
         return;
+    }
 #endif
 
     t = iTimeGet();

@@ -21,8 +21,9 @@ void xRenderStateSetZBias(RwReal bias)
 
     RwCamera* cam = RwCameraGetCurrentCamera();
     xASSERT_L(184, cam != 0);
-    if (!cam)
+    if (!cam) {
         return;
+    }
 
     static xTWEAKABLE RwReal bias_scale = 0.005f;
     bias *= bias_scale;
