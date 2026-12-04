@@ -12,6 +12,8 @@
 #include "zParSysSnowsplosion.h"
 #include "zPlayerContainer.h"
 
+#define MAX_SHOCKWAVES 6
+
 U32 gFXSurfaceFlags = 0;
 
 void zFXModelRender()
@@ -43,7 +45,7 @@ void zFX_SceneEnter(RpWorld* world)
     xFXanimUV2PSetTexture(NULL);
     xFX_SceneEnter(world);
     zFXGoo_SceneEnter();
-    zFXShockwaveSceneEnter(6);
+    zFXShockwaveSceneEnter(MAX_SHOCKWAVES);
     zParSysSnowsplosionSceneSetup();
     zFXScreenDecalSceneEnter();
     zNPCProjectileGrubFX_SceneSetup();
