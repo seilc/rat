@@ -13,7 +13,8 @@ enum ezRemyPlayerActions
     ezRemyPlayerActions_UseSwipe,
     ezRemyPlayerActions_UseHide,
     ezRemyPlayerActions_UseGlide,
-    ezRemyPlayerActions_UseRoll
+    ezRemyPlayerActions_UseRoll,
+    ezRemyPlayerActions_Count
 };
 
 class zBallForces

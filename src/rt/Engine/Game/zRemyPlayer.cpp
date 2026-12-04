@@ -873,7 +873,7 @@ S32* zRemyPlayer::GetHeadBones()
 
 void zRemyPlayer::InitActions()
 {
-    actionManager.Init(44);
+    actionManager.Init(ezRemyPlayerActions_Count);
 
     actionManager.Add(this, new (eMemStaticType_0, eMemMgrTag_Player) zRemyPlayerIdle);
     actionManager.Add(this, new (eMemStaticType_0, eMemMgrTag_Player) zRemyPlayerSkidStop);
