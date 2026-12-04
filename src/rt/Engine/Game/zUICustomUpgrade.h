@@ -9,7 +9,7 @@ class zUIText;
 class zUICustomUpgrade : public zUICustom
 {
 public:
-    static void StaticSetup(); // UNUSED
+    void StaticSetup(); // UNUSED
 
     zUICustomUpgrade(zUI* ui);
 
