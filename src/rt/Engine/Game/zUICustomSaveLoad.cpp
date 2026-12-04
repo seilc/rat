@@ -85,8 +85,8 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
         switch (sysMsgType) {
         case 7:
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->infoNoPressTriangle = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->infoNoPressTriangle = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitConfirm, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
@@ -95,14 +95,14 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetInvisible(backText);
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetInvisible(selectText);
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitInfo);
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitInfo, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
             break;
         case 2:
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitConfirm, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
@@ -113,7 +113,7 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
                 xTextFindString(xStrHash("UI TXT SYS MESSAGE CONTINUE")));
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->itemNo->SetText(
                 xTextFindString(xStrHash("UI TXT SYS MESSAGE RETRY")));
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
@@ -124,7 +124,7 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
                 xTextFindString(xStrHash("UI TXT SYS MESSAGE CONTINUE WITHOUT SAVING")));
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->itemNo->SetText(
                 xTextFindString(xStrHash("UI TXT SYS MESSAGE RETRY")));
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
@@ -137,7 +137,7 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
                 xTextFindString(xStrHash("UI TXT FORMAT CARD GC")));
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->itemNoExtra->SetText(
                 xTextFindString(xStrHash("UI TXT SYS MESSAGE RETRY")));
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitResponseExtra, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
@@ -150,14 +150,14 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
                 xTextFindString(xStrHash("UI TXT FORMAT CARD GC")));
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->itemNoExtra->SetText(
                 xTextFindString(xStrHash("UI TXT SYS MESSAGE RETRY")));
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitResponseExtra, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
             break;
         default:
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = 0;
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
                 NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
                 xTextFindString(*(const U32*)&toParam[0]));
