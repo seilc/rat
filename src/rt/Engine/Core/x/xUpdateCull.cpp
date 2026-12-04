@@ -173,7 +173,7 @@ xUpdateCullMgr* xUpdateCull_Init(void** ent, U32 entCount, xGroup** group, U32 g
         gcnt = xGroupGetCount(group[i]);
         for (j = 0; j < gcnt; j++) {
             xBase* base = xGroupGetItemPtr(group[i], j);
-            for (k = 0; k < entCount; k++) {
+            for (k = 0; k < entCount; k++)
                 if (base == ent[k]) {
                     m->mgrList[mgrIndex].index = k;
                     m->mgrList[mgrIndex].groupIndex = grpIndex;
@@ -197,7 +197,6 @@ xUpdateCullMgr* xUpdateCull_Init(void** ent, U32 entCount, xGroup** group, U32 g
                     mgrIndex++;
                     entsInThisGroup++;
                 }
-            }
         }
         if (entsInThisGroup) {
             m->grpList[grpIndex].active = TRUE;
@@ -300,12 +299,11 @@ void xUpdateCull_SetCB(xUpdateCullMgr* m, void* entity, xUpdateCullEntCallback c
     xASSERT_L(404, m != NULL);
     xASSERT_L(405, entity != NULL);
 
-    for (U32 i = 0; i < m->mgrCount; i++) {
+    for (U32 i = 0; i < m->mgrCount; i++)
         if (m->ent[m->mgrList[i].index] == entity) {
             m->mgrList[i].update_cull_cb = cb;
             m->mgrList[i].cbdata = cbdata;
         }
-    }
 }
 
 void xUpdateCull_Reset(xUpdateCullMgr* m)

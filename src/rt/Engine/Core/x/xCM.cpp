@@ -572,10 +572,9 @@ void xCMupdate(F32 dt)
 
     F32 scale = dtscale;
 
-    for (S32 i = 0; i < k_XPAD_MAX; i++) {
+    for (S32 i = 0; i < k_XPAD_MAX; i++)
         if (xTRCPadGetPadStatePort(i) == TRC_PadStateMissingDuringGameplay)
             return;
-    }
 
     S32 port = -1;
     if (globals.sceneCur->sceneID != IDTAG('M','N','U','S')) {
