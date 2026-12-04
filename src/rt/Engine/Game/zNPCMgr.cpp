@@ -1322,11 +1322,11 @@ void zNPCMgr_SurroundedUpdate(F32)
 
                     xVec3 midPoint = npcA->moveToPos;
 
-                    (midPoint.x += vec.x * distHalf, midPoint.y += vec.y * distHalf, midPoint.z += vec.z * distHalf);
+                    v3maddto(midPoint., vec., distHalf);
                     npcA->moveToPos = midPoint;
-                    (npcA->moveToPos.x -= vec.x * 2.0f, npcA->moveToPos.y -= vec.y * 2.0f, npcA->moveToPos.z -= vec.z * 2.0f);
+                    v3msubto(npcA->moveToPos., vec., 2.0f);
                     npcB->moveToPos = midPoint;
-                    (npcB->moveToPos.x += vec.x * 2.0f, npcB->moveToPos.y += vec.y * 2.0f, npcB->moveToPos.z += vec.z * 2.0f);
+                    v3maddto(npcB->moveToPos., vec., 2.0f);
                 }
             }
         }
