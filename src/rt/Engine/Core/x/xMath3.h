@@ -189,31 +189,29 @@ public:
         return false;
     }
 
-    void BestFit(const xVec3* points, S32 count);
-};
+    void BestFit(const xVec3* points, S32 count)
+    {
+        norm.assign(0.0f);
+        const xVec3* prevPoint = &points[count - 1];
 
-inline void xPlane::BestFit(const xVec3* points, S32 count)
-{
-    norm.assign(0.0f);
-    const xVec3* prevPoint = &points[count - 1];
+        xVec3 pointsSum = xVec3::m_Null;
 
-    xVec3 pointsSum = xVec3::m_Null;
+        for (S32 i = 0; i < count; i++) {
+            const xVec3* currentPoint = &points[i];
 
-    for (S32 i = 0; i < count; i++) {
-        const xVec3* currentPoint = &points[i];
+            norm.x += (prevPoint->z + currentPoint->z) * (prevPoint->y - currentPoint->y);
+            norm.y += (prevPoint->x + currentPoint->x) * (prevPoint->z - currentPoint->z);
+            norm.z += (prevPoint->y + currentPoint->y) * (prevPoint->x - currentPoint->x);
 
-        norm.x += (prevPoint->z + currentPoint->z) * (prevPoint->y - currentPoint->y);
-        norm.y += (prevPoint->x + currentPoint->x) * (prevPoint->z - currentPoint->z);
-        norm.z += (prevPoint->y + currentPoint->y) * (prevPoint->x - currentPoint->x);
+            prevPoint = currentPoint;
+            pointsSum.Add(*currentPoint);
+        }
 
-        prevPoint = currentPoint;
-        pointsSum.Add(*currentPoint);
+        norm.normalize();
+
+        d = pointsSum.dot(norm) / count;
     }
-
-    norm.normalize();
-
-    d = pointsSum.dot(norm) / count;
-}
+};
 
 extern const xVec3 g_O3;
 extern const xVec3 g_X3;
