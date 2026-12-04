@@ -44,7 +44,7 @@ void zEditorLinkRefresh()
 void zEditorLinkInitCB()
 {
     xprintf("Hit X to refresh data\n");
-    
+
     if (zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
         zEditorLinkRefresh();
     }

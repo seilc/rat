@@ -145,7 +145,7 @@ bool xOneLiner::PlaySoundCore()
 {
     if (NoInhibitions()) {
         F32 timeNow = iTimeGetGame();
-        
+
         F32 timeToPlay;
         if (mFlags & 0x40)
             timeToPlay = mSoonestTimeToPlay;

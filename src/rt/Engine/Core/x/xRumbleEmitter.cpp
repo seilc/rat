@@ -30,7 +30,7 @@ void emitter_EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
     {
         xASSERT_FMT_L(60, (toParam && (toParam[0] >= 0.0f) && (toParam[0] < 4.0f)),
                      "No such pad exists, so of course it can't rumble");
-        
+
         xRumble::emitterBase* pEffect = (xRumble::emitterBase*)to;
         S32 startidx = 0;
         while (xTRCPadFindFirst(startidx, TRC_PadActive)) {
@@ -112,7 +112,7 @@ effect::effect(effectAsset* pAsset)
 
     pEffectAsset = pAsset;
     eventFunc = emitter_EventCB;
-    
+
     if (linkCount) {
         link = (xLinkAsset*)((U8*)pAsset + sizeof(effectAsset));
     }
@@ -127,7 +127,7 @@ void effect::AddTweaks()
 {
     char prefix[256];
     sprintf(prefix, "FX|Rumble|Effect|%s|", xSceneID2Name(xglobals->sceneCur, id));
-    
+
     pEffectAsset->AddTweaks(prefix);
 }
 #endif
@@ -224,7 +224,7 @@ bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) cons
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;
-    
+
     if (pAsset->onlyOnFloor && !CURPLAYERS[charIndex]->IsFloorColliding()) {
         return false;
     }

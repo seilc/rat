@@ -40,14 +40,14 @@ void* RyzMemData::operator new(size_t amt, S32 who, U32 memtag, RyzMemGrow* grow
                  growCtxt->ptr,
                  who,
                  amt);
-    
+
         mem = xMEMGROWALLOC(amt, memtag);
     } else {
         xOutInfo("RyzMemData",
                  "RMemAlloc for [0x%08X] size %d\n",
                  who,
                  amt);
-        
+
         mem = xMEMALLOC_L(amt, 0, memtag, who, 112);
     }
 

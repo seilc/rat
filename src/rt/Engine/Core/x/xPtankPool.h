@@ -241,7 +241,7 @@ struct ptank_pool__pos_color_size_uv2 : ptank_pool
             size = (xVec2*)((U8*)size + stride_size);
             uv = (xVec2*)((U8*)uv + stride_uv);
         }
-        
+
         used++;
     }
 

@@ -31,7 +31,7 @@ void zCompSteeringFlockingBrain::PreUpdate(xScene*, F32)
         flockingCenter.Add(*neighbourEntityPos);
         flockingAlignment.Add(*neighbourEntityHeading);
     }
-    
+
     F32 oneOverNumbers = 1.0f / numberNeighbourNPCs;
     flockingCenter.Scale(oneOverNumbers);
     flockingAlignment.Scale(oneOverNumbers);

@@ -205,9 +205,9 @@ namespace {
             255.0f * g->col.green,
             255.0f * g->col.blue,
             255.0f * g->col.alpha);
-        
+
         vert++;
-        
+
         RwIm3DVertexSetPos(vert,
             g_pos.x - w.x + h.x,
             g_pos.y - w.y + h.y,
@@ -218,7 +218,7 @@ namespace {
             255.0f * g->col.green,
             255.0f * g->col.blue,
             255.0f * g->col.alpha);
-        
+
         vert++;
 
         RwIm3DVertexSetPos(vert,
@@ -231,7 +231,7 @@ namespace {
             255.0f * g->col.green,
             255.0f * g->col.blue,
             255.0f * g->col.alpha);
-        
+
         vert++;
 
         RwIm3DVertexSetPos(vert,
@@ -244,9 +244,9 @@ namespace {
             255.0f * g->col.green,
             255.0f * g->col.blue,
             255.0f * g->col.alpha);
-        
+
         vert++;
-        
+
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)g->raster);
         xIMRenderLegacy(sStripVert, 4, NULL, rwPRIMTYPETRISTRIP);
     }

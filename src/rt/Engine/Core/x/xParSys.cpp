@@ -68,7 +68,7 @@ inline bool using_ptank_render(const xParSysAsset& sys)
             (U32*)&ptank_render_mode, ptank_render_mode_labels,
             NULL,
             MAX_PTANK_RENDER,
-            NULL, 
+            NULL,
             NULL,
             0);
     }
@@ -258,7 +258,7 @@ void xParSysInit(xBase* b, xParSysAsset* tasset)
         cmd.dir = 0.0f;
     }
 #endif
-    
+
     t->group = (xParGroup*)xMEMALLOC_L(sizeof(xParGroup), 0, eMemMgrTag_Particle, 0, 395);
 
     xASSERT_L(397, t->group);
@@ -402,7 +402,7 @@ static void xParGroupUpdateR(xParSys* s, xParGroup* g, F32 dt)
     xASSERT_L(629, s);
     xASSERT_L(630, g);
     xASSERT_FMT_L(632, s != s->parent, "Particle system has itself as a parent!");
-    
+
     if (s->parent) {
         xParGroupUpdateR(s->parent, g, dt);
     }

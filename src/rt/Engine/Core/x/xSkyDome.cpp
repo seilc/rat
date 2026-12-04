@@ -42,7 +42,7 @@ void xSkyDome_AddEntity(xEnt* ent, S32 sortorder, S32 lockY, S32 lockXZ, S32 ZRe
         xASSERT_L(66, info.ent == ent);
         return;
     }
-    
+
     bool inList = false;
     S32 i, j;
     for (i = 0; i < sSkyCount; i++) {
@@ -145,7 +145,7 @@ void xSkyDome_Render()
         RwCameraEndUpdate(cam);
         RwCameraSetFarClipPlane(cam, far_clip);
     }
-    
+
     RwRGBA color = { 0, 0, 0, 0 };
     RwCameraClear(cam, &color, (rwCAMERACLEARZ|rwCAMERACLEARSTENCIL));
     RwCameraBeginUpdateWrapper(cam);

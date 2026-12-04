@@ -98,7 +98,7 @@ void xEntDriveDismount(xEntDrive* drv, F32 dmt)
     drv->introTime = 0.0f;
     drv->introTimer = 0.0f;
     drv->flags &= ~0x2;
-    
+
     xVec3Copy(&drv->lastDrivenPos, &drv->driven->frame->mat.pos);
     xMat4x3ToLocal(&drv->drivenPosInOldDriver, (xMat4x3*)drv->oldDriver->model->Mat, &drv->lastDrivenPos);
 }

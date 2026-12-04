@@ -143,17 +143,17 @@ void xCamTransition::Start()
         xASSERT_DESIGN_L(189,
             !globals.cam->primary || globals.cam->primary->find_camera(srcCamera->id),
             "WARNING: Designer Error? Current camera is not transition source camera");
-        
+
         if (globals.cam->primary && destCamera->id == globals.cam->primary->owner)
             return;
-        
+
         break;
     }
     default:
         xFAIL_ONCE_L(196, "%s", "Illegal Transition Type!");
         return;
     }
-    
+
     xCamTransitionParams params;
     GetParams(params);
 
@@ -179,7 +179,7 @@ void xCamTransition::Start()
         }
 
         globals.cam->transition_to(*followCam, &params, false, false);
-        
+
         zHumanVehiclePlayerDrive::CameraRestartHack();
     }
 }
@@ -199,7 +199,7 @@ void xCamTransition::Completed(bool sendCompletionEvents)
             break;
         }
         }
-    
+
 }
 
 void zCamTransition_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
@@ -261,7 +261,7 @@ void xCamPathBias::ResetCurve()
         "Cannot Find Control Curve ID %x for Camera Transition Volume %s. This is BAD!",
         mTrigger->Asset().camTransition.curveID,
         xSTAssetName(mTrigger->id));
-    
+
     if (!mCurve) {
         return;
     }
@@ -273,12 +273,12 @@ void xCamPathBias::ResetCurve()
         "DESIGNER WARNING: 0.0 end of Curve %s is outside of owning Camera Transition Volume %s",
         xSTAssetName(mTrigger->Asset().camTransition.curveID),
         xSTAssetName(mTrigger->id));
-    
+
     xASSERT_FMT_L(335, mTrigger->PointIntersects(mCurveEnd1),
         "DESIGNER WARNING: 1.0 end of Curve %s is outside of owning Camera Transition Volume %s",
         xSTAssetName(mTrigger->Asset().camTransition.curveID),
         xSTAssetName(mTrigger->id));
-    
+
     xVec3 normal;
     normal.Sub(mCurveEnd1, mCurveEnd0);
     normal.y = 0.0f;
@@ -444,7 +444,7 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
         segmentV.Sub(hiPt, loPt);
         segmentLen2 = segmentV.length2();
     }
-    
+
     F32 t = -(plane.norm.dot(loPt) - plane.d) / plane.norm.dot(segmentV);
     u = t * (hiU - loU) + loU;
     return u;
@@ -458,7 +458,7 @@ void xCamPathBias::DebugRender()
     const xNurbs* pCurve = mCurve;
 
     xDrawSetColor(255, 0, 255);
-    
+
     F32 step = mRenderIncU;
     F32 end = pCurve->end();
     F32 u = pCurve->start();
@@ -468,7 +468,7 @@ void xCamPathBias::DebugRender()
 
     xVec3 end0 = p0;
     bool p0OutOfBounds = !mTrigger->PointIntersects(p0);
-    
+
     while (u < end) {
         u += step;
         u = MIN(u, end);
@@ -482,11 +482,11 @@ void xCamPathBias::DebugRender()
             xDrawSetColor(255, 0, 255);
 
         xDrawLine(&p0, &p1);
-        
+
         p0 = p1;
         p0OutOfBounds = p1OutOfBounds;
     }
-    
+
     xVec3 end1 = p1;
 
     xDrawSetColor(255, 255, 255);

@@ -53,7 +53,7 @@ xLightKit* xLightKit_Prepare(void* data)
         if (currlight->color.red > 1.0f || currlight->color.green > 1.0f || currlight->color.blue > 1.0f) {
             iprintf("BOGUS LIGHT COLOR:  % 5.2f % 5.2f % 5.2f\n",
                     currlight->color.red, currlight->color.green, currlight->color.blue);
-            
+
             RwReal s = MAX3(currlight->color.red, currlight->color.green, currlight->color.blue);
             s = MAX(s, EPSILON);
             s = 1.0f / s;
@@ -251,5 +251,5 @@ void xLightKit_Destroy(xLightKit* lkit)
 
         currLight++;
     }
-    
+
 }

@@ -64,7 +64,7 @@ struct xVec3
 
         F32 len = xsqrt(len2);
         *this *= 1.0f / len;
-        
+
         return len;
     }
 

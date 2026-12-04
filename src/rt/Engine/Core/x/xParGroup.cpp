@@ -163,7 +163,7 @@ void xParGroupAnimate(xParGroup* ps, F32 dt)
             xParGroupKillPar(ps, tmp);
             continue;
         }
-        
+
         col = CLAMP_COLOR(i->m_cfl[0] + i->m_cvel[0] * dt, 0.0f, 255.0f);
         i->m_cfl[0] = col;
         i->m_c[0] = col;
@@ -183,7 +183,7 @@ void xParGroupAnimate(xParGroup* ps, F32 dt)
         i->m_size += i->m_sizeVel * dt;
 
         i = i->m_next;
-    }    
+    }
 }
 
 void xParGroupSetSortDistance(F32 sortDistance, U32 sortID)
@@ -205,7 +205,7 @@ void xParGroupAddParP(xParGroup* ps, xPar* p)
 
     if (ps->m_root) {
         if (sSortID != 0) {
-            xPar* test, *prev; 
+            xPar* test, *prev;
 
             p->m_dist2Camera = sSortDistance;
             p->m_sortID = sSortID;
@@ -280,7 +280,7 @@ xPar* xParGroupAddPar(xParGroup* ps)
             p = NULL;
         }
     }
-    
+
     if (p) {
         xParInit(p);
         xParGroupAddParP(ps, p);

@@ -118,7 +118,7 @@ zMeshCircle* xNavigationMeshAsset::GetNearbyCircles(const xVec3& position, F32 r
             nearbyCircles = circle;
         }
     }
-    
+
     return nearbyCircles;
 }
 
@@ -237,10 +237,10 @@ S32 xNavigationMeshAssetSubMesh::getTriangle(const xVec3& point, S32 current_tri
                 }
         }
     }
-    
+
     xASSERT_FMT_L(510, numTriangles >= 0 && numTriangles < MAX_TRIANGLES_PER_SUB_MESH,
                  "Corrupted navigation mesh.  Invalid triangle count!");
-    
+
     for (S32 i = 0; i < numTriangles; i++) {
         if (inTriangle(i, point)) {
             F32 triangleHeight = getHeight(i, point.x, point.z);
@@ -249,7 +249,7 @@ S32 xNavigationMeshAssetSubMesh::getTriangle(const xVec3& point, S32 current_tri
             }
         }
     }
-    
+
     return NO_TRIANGLE;
 }
 
@@ -358,7 +358,7 @@ void xNavigationMeshAsset::CheckSubMeshExits(S32& subMeshIndex, S32& triangleInd
     xNavigationMeshAssetSubMesh* subMesh = &subMeshes[subMeshIndex];
 
     xFAIL_RETURN_IF_L(727, triangleIndex < 0 || triangleIndex >= subMesh->numTriangles);
-    
+
     for (S32 i = 0; i < subMesh->numExits; i++) {
         if (triangleIndex == subMesh->exits[i].exitTriangleIndex) {
             subMeshIndex = subMesh->exits[i].neighborMeshIndex;

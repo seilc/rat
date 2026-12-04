@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 namespace xhud {
-    
+
 void font_meter_widget::load(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(14, asset, asset_size, font_meter_asset, font_meter_asset::type_name());

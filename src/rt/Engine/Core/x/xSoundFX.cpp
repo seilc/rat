@@ -26,7 +26,7 @@ static bool xSoundFXWillSendDone(xSoundFX* pSoundFX)
                 return true;
         }
     }
-    
+
     return false;
 }
 
@@ -183,7 +183,7 @@ static void xSoundFXPlay(xSoundFX* t)
             xSndMgrStop(t->sndHandle);
         }
     }
-    
+
     S32 sndFlags = 0;
 
     if (xSoundFXIsAttached(t->asset)) {

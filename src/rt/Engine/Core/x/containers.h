@@ -78,7 +78,7 @@ public:
         }
 
         T& operator*() const { xASSERT_L(130, valid()); return _owner->_buffer[_it]; }
-        
+
     private:
         bool valid() const
         {

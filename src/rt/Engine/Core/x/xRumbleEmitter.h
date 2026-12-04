@@ -35,7 +35,7 @@ struct effectAsset : xDynAsset
 struct emitterBase : xBase
 {
     effectAsset* pEffectAsset;
-    
+
     virtual bool GetIntensity(const xVec3& playerPos, F32& intensity) const
     {
         intensity = pEffectAsset->intensity;
@@ -51,7 +51,7 @@ struct emitterBase : xBase
 struct effect : emitterBase
 {
     static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
-    
+
     effect(effectAsset* pAsset);
 
 #if DEBUG || RELEASE
@@ -87,7 +87,7 @@ struct boxEmitter : emitterBase
     static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
 
     boxEmitter(boxEmitterAsset* pAsset);
-    
+
     virtual bool GetIntensity(const xVec3& playerPos, F32& intensity) const;
 };
 

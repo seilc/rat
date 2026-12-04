@@ -130,7 +130,7 @@ void xFunctionGenerator::Update(F32 dt)
             }
         }
     } while (firedAny);
-    
+
 #if DEBUG || RELEASE
     xDebugGraphAdd(graphName, currentState ? 1 : 0);
     xDebugGraphSetOriginValue(graphName, 0.5f);

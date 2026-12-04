@@ -29,7 +29,7 @@ bool xLightEffectIsValid(xBase* base)
 void xLightEffectFlicker::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(48, asset, asset_size, xLightEffectFlickerAsset, "effect:Light Effect Flicker");
-    
+
     xLightEffectFlicker* flickerEffect = (xLightEffectFlicker*)&data;
     new (flickerEffect) xLightEffectFlicker();
 
@@ -50,7 +50,7 @@ void xLightEffectFlicker::InitDebugTweak()
 
     sprintf(name, "Widgets|Light Effects|%s", effectName);
     xTWEAK_BRANCH(name, NULL, NULL, 0x2);
-    
+
     sprintf(buffer, "%s|Max Color Variation R", name);
     xTWEAK(buffer, &tasset->maxColorVariation.r, 0.0f, 1.0f, NULL, NULL, 0x2);
 

@@ -107,7 +107,7 @@ void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5
     for (j = 0; j <= degree; j++) {
         ders[0][j] = ndu[j][degree];
     }
-    
+
     F32 a[2][5];
     S32 r;
     for (r = 0; r <= degree; r++) {
@@ -146,7 +146,7 @@ void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5
             s2 = temp;
         }
     }
-    
+
     r = degree;
     for (S32 k = 1; k <= order; k++) {
         for (S32 j = 0; j <= degree; j++) {
@@ -195,7 +195,7 @@ void xNurbs::evaluate(F32 u, S32 d, xVec3& point) const
     if (d > degree) {
         return;
     }
-    
+
     S32 span = find_span(u);
     F32 ders[5][5];
     find_derivative_basis_functions(u, span, d, ders);
@@ -230,7 +230,7 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
         evaluate(guess, curve_point);
         length2 = point.Distance2(curve_point);
     }
-    
+
     F32 minLength2 = length2;
     F32 minU = guess;
     xVec3 minPoint = curve_point;
@@ -276,7 +276,7 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
 
         guess -= curve_tangent.dot(point_to_curve) / denom;
         guess = CLAMP(guess, start(), end());
-        
+
         evaluate(guess, curve_point);
 
         length2 = curve_point.Distance2(point);
@@ -383,7 +383,7 @@ void xNurbs::DrawCrossSection(S32 segments, F32 width) const
 
     RwBlendFunction srcBlend, destBlend;
     xRenderStateBlendModesGet(&srcBlend, &destBlend);
-    
+
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)NULL);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)FALSE);
     xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDZERO, TRUE, TRUE);
@@ -413,7 +413,7 @@ bool xNurbs::advance_u(F32 start_u, F32 distance, bool forward, F32& new_u) cons
     if (start_u < spline_start) start_u = spline_start; else if (start_u > spline_end) start_u = spline_end;
 
     new_u = start_u;
-    
+
     xVec3 velocity_vec;
     evaluate(start_u, 1, velocity_vec);
 

@@ -117,7 +117,7 @@ pool_list_base::node_base* pool_list_base::erase(node_base* first, node_base* la
         n = next;
         _size--;
     }
-    
+
     return last;
 }
 

@@ -18,7 +18,7 @@ static xBase* zTimeDebugModeIteratorCB(xBase* b, zScene* s, void*)
     xASSERT_L(67, b);
     xASSERT_L(68, s);
     xASSERT_L(69, b->baseType == eBaseTypeTimer);
-    
+
     xprintf("%s %s (sec=%f)\n",
         zSceneGetName(t),
         t->state == 1 ? "Run"
@@ -26,6 +26,6 @@ static xBase* zTimeDebugModeIteratorCB(xBase* b, zScene* s, void*)
             : t->state == 0 ? "Idle"
             : "???",
         t->secondsLeft);
-    
+
     return b;
 }

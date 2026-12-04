@@ -42,7 +42,7 @@ void zEntEvent(U32 toID, U32 toEvent)
     xASSERT_L(77, toID);
 
     xBase* sendTo;
-    
+
     sendTo = zSceneFindObject(toID);
 
     if (sendTo)
@@ -143,7 +143,7 @@ void zEntEvent(xBase* from, U32 fromEvent, xBase* to, U32 toEvent, const F32* to
             zEntEvent(to, toEvent, sendTo, idx->dstEvent, idx->param, b, idx->paramWidgetAssetID);
         }
     }
-    
+
 #if DEBUG || RELEASE
     reentrantCount--;
 #endif

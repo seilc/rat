@@ -33,7 +33,7 @@ namespace {
             S32 render_bound = -1;
             S32 render_rect = -1;
             bool force_default_color = false;
-            
+
         }
 #endif
 
@@ -140,7 +140,7 @@ void xModelWarpSetEffect(RpAtomic* atomic, const xBox* box, const xFColor* color
     render_context& context = render_contexts[render_contexts_size];
     render_contexts_size++;
     context.flags = 0;
-    
+
     RpGeometry* geom = RpAtomicGetGeometry(atomic);
     RpMaterial* material = RpGeometryGetMaterial(geom, 0);
 

@@ -258,7 +258,7 @@ static void HIPLBlockExit(st_HIPLOADDATA* lddata)
     }
 
     top = &lddata->stk[lddata->top--];
-    
+
     lddata->fli->skipBytes(lddata->fli, top->endpos - lddata->pos);
     lddata->pos = top->endpos;
 }

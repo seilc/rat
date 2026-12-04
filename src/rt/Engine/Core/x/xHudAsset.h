@@ -36,7 +36,7 @@ struct image_asset : asset
 struct text_asset : asset
 {
     enum { VERSION = 1 };
-    
+
     U32 text_box;
     U32 text;
 

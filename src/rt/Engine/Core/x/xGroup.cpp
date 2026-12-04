@@ -30,7 +30,7 @@ void xGroupInit(xBase* b, xGroupAsset* asset)
         t->link = NULL;
 
     U32 count = xGroupGetCount(t);
-    
+
     t->item = (count > 0) ? (xBase**)xMEMALLOC_L(sizeof(xBase*) * count, 0, eMemMgrTag_Scene, 0, 53) : NULL;
     t->last_index = 0;
     t->ptr_last_index = 0;
@@ -57,7 +57,7 @@ void xGroupSetup(xGroup* g)
             }
         }
     }
-    
+
     g->flg_group |= 0x1;
 
     xASSERT_FMT_L(99, ((XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET) & g->flg_group) != (

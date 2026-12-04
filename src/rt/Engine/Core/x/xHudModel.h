@@ -24,7 +24,7 @@ public:
     static void load(xBase& data, xDynAsset& asset, size_t asset_size);
 
     model_widget(const model_asset& a);
-    
+
     void destruct();
     virtual void destroy();
     virtual U32 type() const;

@@ -238,7 +238,7 @@ void iCameraUpdatePos(RwCamera* cam, xMat4x3* pos)
     m = RwFrameGetLTM(f);
     xASSERT_L(394, m);
     xMat4x3Copy((xMat4x3*)m, pos);
-    
+
     RwFrameOrthoNormalize(f);
     RwFrameUpdateObjects(f);
 }
@@ -387,7 +387,7 @@ static inline void iCameraFogOffWrapper()
 void iCameraSetFogRenderStates()
 {
     RwCamera* pCamera;
-    
+
     pCamera = RwCameraGetCurrentCamera();
     if (!pCamera) return;
 
