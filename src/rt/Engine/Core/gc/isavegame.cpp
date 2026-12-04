@@ -2217,9 +2217,9 @@ static S32 iSG_mc_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S32
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEREGISTER(skipbyte);
-    (void)skipbyte;
+    DECOMP_FORCEVREGS(skipbyte);
     DECOMP_FORCEREGISTER(bufsize);
-    (void)buf;
+    DECOMP_FORCEVREGS(buf);
 }
 
 static S32 iSG_mcqa_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S32 skipbyte)
@@ -2315,7 +2315,7 @@ static S32 iSG_mc_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)
 
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEREGISTER(mcdata);
-    (void)mcdata;
+    DECOMP_FORCEVREGS(mcdata);
     DECOMP_FORCEREGISTER(rc);
     DECOMP_FORCEREGISTER(rc);
     DECOMP_FORCEREGISTER(rc);
@@ -2325,9 +2325,9 @@ static S32 iSG_mc_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)
     DECOMP_FORCEREGISTER(finf);
     DECOMP_FORCEREGISTER(finf);
     DECOMP_FORCEREGISTER(n);
-    (void)n;
+    DECOMP_FORCEVREGS(n);
     DECOMP_FORCEREGISTER(stat);
-    (void)data;
+    DECOMP_FORCEVREGS(data);
 }
 
 static S32 iSG_mcqa_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)

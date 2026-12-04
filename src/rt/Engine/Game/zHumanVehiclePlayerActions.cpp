@@ -619,7 +619,7 @@ void zHumanVehiclePlayerDrive::SphereCollision(const xVec3* pNewPosition, const 
             xASSERT_L(902, pSurfaceProps && pSurfaceProps->asset);
 
             U32 surfaceType = pSurfaceProps->asset->surf_type;
-            (void)(U32)pSurfaceProps->asset->surf_type;
+            DECOMP_FORCEVREGS((U32)pSurfaceProps->asset->surf_type);
             if (surfaceType == 16) {
                 pCurrentSurface = &surfaceDescriptors[1];
                 collisionTypes[1] = 1;

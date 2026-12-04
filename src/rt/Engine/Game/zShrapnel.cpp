@@ -1578,7 +1578,7 @@ void zFrag_ProjectileManager(F32 dt)
 
                     F32 newScale = percent * (maxScale - minScale) + minScale;
                     if (proj->fasset->_scaleCurve) {
-                        (void)proj->fasset->_scaleCurve;
+                        DECOMP_FORCEVREGS(proj->fasset->_scaleCurve);
                     }
 
                     proj->scale = newScale;

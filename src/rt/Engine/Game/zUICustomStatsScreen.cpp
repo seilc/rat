@@ -437,7 +437,7 @@ void zUICustomParrBestScreen::SetupText()
     DECOMP_FORCEREGISTER(i);
     DECOMP_FORCEREGISTER(i);
     (void)i;
-    (void)this;
+    DECOMP_FORCEVREGS(this);
     DECOMP_FORCEVREGS(passed ? points : goal);
     DECOMP_FORCEVREGS(passed ? points : goal);
     DECOMP_FORCEVREGS(passed ? points : goal);
