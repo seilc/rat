@@ -222,7 +222,7 @@ void zUICustomMissionSelect::SetLevelImageState()
         motion = GetColorMotionScene(i);
         if (i >= numStoryScenes + 1) {
             bool allComplete = false, allUnlocked = false;
-            SetLevelBubblesExtraState(i, allComplete, allUnlocked, selectedStage == i);
+            SetLevelBubblesExtraState(i, allComplete, allUnlocked, i == selectedStage);
             motion = GetColorMotion(allComplete, allUnlocked);
         }
 
