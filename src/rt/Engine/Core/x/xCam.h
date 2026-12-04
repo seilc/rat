@@ -256,7 +256,16 @@ struct xCamGroup
     void add(xCam& cam, bool force_cut);
     void remove(xCam& cam, bool);
     void get_view_window(xVec2& vw); // UNUSED
-    void stop(xCam& cam);
+
+    void stop(xCam& cam)
+    {
+        if (cam.started()) {
+            cam.stop();
+        }
+
+        cam.group = NULL;
+    }
+
     void notify_released(xCam& cam);
     void set_child_flags(S32 add, S32 remove);
 #if DEBUG || RELEASE
@@ -286,15 +295,6 @@ private:
     S32 child_flags_mask;
     xCamBlend* blend_cam[MAX_BLEND_CAMS];
 };
-
-inline void xCamGroup::stop(xCam& cam)
-{
-    if (cam.started()) {
-        cam.stop();
-    }
-
-    cam.group = NULL;
-}
 
 struct xCamScreen
 {
