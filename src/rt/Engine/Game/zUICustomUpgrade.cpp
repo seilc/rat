@@ -64,7 +64,7 @@ void zUICustomUpgrade::Setup()
 
     zUICustom::Setup();
 
-    leftOrRight = columnNum ? "RIGHT" : "LEFT";
+    leftOrRight = columnNum == 0 ? "LEFT" : "RIGHT";
     for (i = 0; i < numItems; i++) {
         sprintf(temp, "UI UPGRADE %s STAT %d", leftOrRight, i + 1);
         menuitem = (zUIText*)zSceneFindObject(xStrHash(temp));
