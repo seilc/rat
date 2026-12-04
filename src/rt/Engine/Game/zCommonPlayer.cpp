@@ -1975,7 +1975,7 @@ void zCommonPlayer::ApplyAnimPhysics(F32)
         frame->vel.y = 0.0f;
     }
 
-    if (model->Anim->Single->SingleFlags & 0x4) {
+    if (model->Anim->Single->SingleFlags & AnimSingle_PhysDisp) {
         F32 yawDisp = model->Anim->Single->YawDisp;
         if (yawDisp != 0.0f) {
             frame->drot.angle = yawDisp;
@@ -1988,7 +1988,7 @@ void zCommonPlayer::ApplyAnimPhysics(F32)
 
         xVec3Init(&model->Anim->Single->PhysDisp, 0.0f, 0.0f, 0.0f);
         model->Anim->Single->YawDisp = 0.0f;
-        model->Anim->Single->SingleFlags &= ~0x4;
+        model->Anim->Single->SingleFlags &= ~AnimSingle_PhysDisp;
 
         if (DRAW_ANIM_PHYSICS) {
             xAnimSingle* single = model->Anim->Single;
@@ -2731,7 +2731,7 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
                 }
             }
 
-            if (!(model->Anim->Single->SingleFlags & 0x4)) {
+            if (!(model->Anim->Single->SingleFlags & AnimSingle_PhysDisp)) {
                 F32 sinAngle = isin(angle);
                 frame->setDpos().x = sinAngle * mag;
                 F32 cosAngle = icos(angle);

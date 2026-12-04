@@ -544,7 +544,7 @@ static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*,
     xASSERT_L(RT_FIRST_PLAYABLE ? 988 : 987, acteffect);
     xASSERT_L(RT_FIRST_PLAYABLE ? 989 : 988, acteffect->Effect);
 
-    if (cbenum == 1) {
+    if (cbenum == AnimEffectCB_Start) {
         if (xrand_RandomChoice(100) < acteffect->Effect->Probability) {
             zAnimFxSoundGroup* snd = (zAnimFxSoundGroup*)(acteffect->Effect + 1);
             ent_tmp = (xEnt*)object;
@@ -558,7 +558,7 @@ static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*,
         }
     }
 
-    if (cbenum == 3) {
+    if (cbenum == AnimEffectCB_End) {
         xSndMgrStop(acteffect->SndHandle);
     }
 

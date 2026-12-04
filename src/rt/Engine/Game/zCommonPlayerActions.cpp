@@ -381,7 +381,7 @@ void zPlayerWalk::AddTransitionsFrom(xAnimTable* table, const char* fromStates, 
 
 void zPlayerWalk::AddRunTransitionsFrom(xAnimTable* table, const char* fromStates)
 {
-    xAnimTableNewTransition(table, fromStates, "Walk01", anWalkCheck, NULL, 0x20, 0, 0.0f, 0.0f, 1100, 0, 0.0f);
+    xAnimTableNewTransition(table, fromStates, "Walk01", anWalkCheck, NULL, AnimTransition_TimeKeep, 0, 0.0f, 0.0f, 1100, 0, 0.0f);
 }
 
 namespace
@@ -457,7 +457,7 @@ void zPlayerRun::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U
 
 void zPlayerRun::AddWalkTransitionsFrom(xAnimTable* table, const char* fromStates)
 {
-    AddActionTransition(table, fromStates, "Run01", anRunCheck, 1100, 0.0f, 0x20, 0);
+    AddActionTransition(table, fromStates, "Run01", anRunCheck, 1100, 0.0f, AnimTransition_TimeKeep, 0);
 }
 
 void zPlayerRun::Begin()

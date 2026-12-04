@@ -71,7 +71,7 @@ void move::accelerate(F32 dt, const xVec3& direction, bool change_anim_speed, F3
         owner->model->Anim->Single->CurrentSpeed = owner->move_speed_multiply;
     }
 
-    if (owner->model->Anim->Single->SingleFlags & 0x4) {
+    if (owner->model->Anim->Single->SingleFlags & AnimSingle_PhysDisp) {
         speed = owner->frame->dpos.length() / dt;
         return;
     }

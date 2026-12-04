@@ -546,7 +546,7 @@ void zNPCCommon::create_anim_table(xAnimTable* table)
 
 void zNPCCommon::apply_anim_physics()
 {
-    if (model->Anim && (model->Anim->Single->SingleFlags & 0x4)) {
+    if (model->Anim && (model->Anim->Single->SingleFlags & AnimSingle_PhysDisp)) {
         if (model->Anim->Single->State->Data->FileFlags & AnimFile_PhysicsKillVelY) {
             frame->vel.y = 0.0f;
         }
@@ -564,7 +564,7 @@ void zNPCCommon::apply_anim_physics()
 
         xVec3Init(&model->Anim->Single->PhysDisp, 0.0f, 0.0f, 0.0f);
         model->Anim->Single->YawDisp = 0.0f;
-        model->Anim->Single->SingleFlags &= ~0x4;
+        model->Anim->Single->SingleFlags &= ~AnimSingle_PhysDisp;
 
         if (DRAW_ANIM_PHYSICS) {
             xAnimSingle* single = model->Anim->Single;
