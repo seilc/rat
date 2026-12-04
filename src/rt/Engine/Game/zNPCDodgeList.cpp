@@ -148,7 +148,7 @@ S32 zNPCDodgeListAdd(xEnt* inFlyingObject, xEnt* inTarget)
 {
     xASSERT(inFlyingObject);
 
-    for (S32 i = 8; i < MAX_DODGE_LIST_OBJECTS; i++) {
+    for (S32 i = 8; i < MAX_DODGE_LIST_OBJECTS - 1; i++) {
         if (!sNPCDodgeListObjects[i].flyingObject) {
             sNPCDodgeListObjects[i].flyingObject = inFlyingObject;
             sNPCDodgeListObjects[i].target = inTarget;
