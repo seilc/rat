@@ -10,7 +10,6 @@
 #include "xPtankPool.h"
 #include "xRand.h"
 #include "xScrFx.h"
-#include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "xutil.h"
 #include "iMath.h"

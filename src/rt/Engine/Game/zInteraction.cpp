@@ -16,7 +16,6 @@
 #include "xMemory.h"
 #include "xRenderState.h"
 #include "xScene.h"
-#include "xSpacePartitionTree.h"
 #include "xString.h"
 #include "xstransvc.h"
 #include "zCommonPlayer.h"

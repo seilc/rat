@@ -2,7 +2,6 @@
 #include "zMission.h"
 
 #include "xDebugTweak.h"
-#include "xSpacePartitionTree.h"
 #include "xEvent.h"
 #include "xserializer.h"
 #include "xstransvc.h"

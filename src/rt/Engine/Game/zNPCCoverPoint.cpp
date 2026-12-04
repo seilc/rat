@@ -6,7 +6,6 @@
 #include "xFont.h"
 #include "xGlobals.h"
 #include "xHud.h"
-#include "xSpacePartitionTree.h"
 #include "zBase.h"
 #include "zBehavior.h"
 #include "zDestructible.h"

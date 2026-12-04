@@ -12,7 +12,6 @@
 #include "xGroup.h"
 #include "xMemMgr.h"
 #include "xRand.h"
-#include "xSpacePartitionTree.h"
 #include "xShadow.h"
 #include "xSurface.h"
 #include "xUpdateCull.h"

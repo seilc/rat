@@ -2,7 +2,6 @@
 #include "zMeshPosition.h"
 
 #include "xNavigationMeshAsset.h"
-#include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "zBase.h"
 #include "zEntTrigger.h"

@@ -8,7 +8,6 @@
 #include "xMovePoint.h"
 #include "xNavigationMeshAsset.h"
 #include "xPtankPool.h"
-#include "xSpacePartitionTree.h"
 #include "zBase.h"
 #include "zCam.h"
 #include "zEntTrigger.h"
