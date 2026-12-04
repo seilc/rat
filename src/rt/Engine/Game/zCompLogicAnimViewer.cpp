@@ -24,6 +24,8 @@ bool zCompLogicAnimViewer::mActionPressed;
 bool zCompLogicAnimViewer::mIsActive;
 U32 zCompLogicAnimViewer::mAutoAction;
 
+#define MAX_AUTO_VALUES 2
+
 namespace
 {
     zCompLogicAnimViewer* viewer;
@@ -696,13 +698,13 @@ void zCompLogicAnimViewer::AddAllTweaks()
     static const tweak_callback cb_tweak_reload_ini = { TweakCB_ReloadINI };
     static const tweak_callback cb_tweak_action = { TweakCB_Action };
     static const tweak_callback cb_tweak_autoAction = { NULL, NULL, NULL, TweakCB_AutoAction };
-    static const char* autoLabels[] = { "Off", "On" };
-    static const U32 autoValues[] = { 0, 1 };
+    static const char* autoLabels[MAX_AUTO_VALUES] = { "Off", "On" };
+    static const U32 autoValues[MAX_AUTO_VALUES] = { 0, 1 };
 
     xDebugResetTweaks();
     xTWEAK_MESSAGE("AnimViewer|Reload", "Go!", &cb_tweak_reload_ini, NULL, 0x4);
     xTWEAK_MESSAGE("AnimViewer|Action", "Go!", &cb_tweak_action, NULL, 0x4);
-    xTWEAK_SELECT("AnimViewer|Auto", &mAutoAction, autoLabels, autoValues, ARRAY_LENGTH(autoLabels), &cb_tweak_autoAction, NULL, 0x4);
+    xTWEAK_SELECT("AnimViewer|Auto", &mAutoAction, autoLabels, autoValues, MAX_AUTO_VALUES, &cb_tweak_autoAction, NULL, 0x4);
     sAnimSequence.AddTweaks("AnimViewer|");
     sAnimFrameStepper.AddTweaks("AnimViewer|");
 
