@@ -180,7 +180,7 @@ bool zNPCInstance::ShouldHaveData()
         return flags.living && !flags.visibilityCull;
 
         zNPCCommon* npc = (zNPCCommon*)get_data();
-        F32 distToArea2 = xEntGetPos(npc)->Distance2(moveRadiusCenter);
+        F32 distToArea2 = npc->frame->mat.pos.Distance2(moveRadiusCenter);
         if (distToArea2 > moveRadius2) {
             if (npc->flags & k_XENT_IS_VISIBILITY_CULLED) {
                 xEntVisibilityCullOff(npc);
