@@ -866,7 +866,7 @@ void zHumanVehiclePlayerDrive::PreventPoppingThroughWorld(const xVec3* pStartPos
     ray.min_t = 0.0f;
     ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;
     xCollis collision;
-    collision.flags = k_HIT_CALC_BOUND | k_HIT_CALC_NORM;
+    collision.flags = k_HIT_CALC_DIST | k_HIT_CALC_NORM;
 
     xRayHitsEnv(&ray, globals.sceneCur->env, &collision);
 

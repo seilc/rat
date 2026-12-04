@@ -2557,7 +2557,7 @@ void zSceneStoreCheckPoint(zPlayerCheckPoint* checkPoints, U32 initialCameraID)
 
 static void ActivateCB(xBase* base)
 {
-    base->baseFlags &= (U8)~k_XBASE_UNK_0x40;
+    base->baseFlags &= (U8)~k_XBASE_IS_UPDATE_CULLED;
     if (base->baseType == eBaseTypeNPC) {
         ((zNPC::zNPCCommon*)base)->culling_changed();
     }
@@ -2565,7 +2565,7 @@ static void ActivateCB(xBase* base)
 
 static void DeactivateCB(xBase* base)
 {
-    base->baseFlags |= k_XBASE_UNK_0x40;
+    base->baseFlags |= k_XBASE_IS_UPDATE_CULLED;
 
     if (base->baseType == eBaseTypeNPC) {
         ((zNPC::zNPCCommon*)base)->culling_changed();
@@ -3255,7 +3255,7 @@ void zSceneUpdate(F32 elapsedSec)
             continue;
         }
 
-        if (bob->baseFlags & k_XBASE_UNK_0x40) {
+        if (bob->baseFlags & k_XBASE_IS_UPDATE_CULLED) {
             continue;
         }
 

@@ -465,7 +465,7 @@ namespace
 
         xCollis coll;
         center.y = 1000.0f;
-        coll.flags = k_HIT_CALC_BOUND;
+        coll.flags = k_HIT_CALC_DIST;
         xRayHitsScene(&s, &ray, &coll);
         ent.bound.type = old_bound_type;
         ent.bound.sph.r = old_bound_radius;

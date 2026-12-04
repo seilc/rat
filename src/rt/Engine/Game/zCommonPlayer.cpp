@@ -711,9 +711,9 @@ void zCommonPlayer::SetExternalColorControl(bool set)
 {
     for (xModelInstance* modelItr = model; modelItr; modelItr = modelItr->Next) {
         if (set) {
-            modelItr->Flags |= ModelInstance_Unk0x4000;
+            modelItr->Flags |= ModelInstance_ExternalColor;
         } else {
-            modelItr->Flags &= (U16)~ModelInstance_Unk0x4000;
+            modelItr->Flags &= (U16)~ModelInstance_ExternalColor;
         }
     }
 }

@@ -759,7 +759,7 @@ bool swept_sphere_hits_scene(xSweptSphere& sws, const xVec3& start, const xVec3&
 bool sphere_hits_scene(const xSphere& o, xCollis& coll)
 {
     coll.dist = HUGE;
-    coll.flags |= k_HIT_CALC_BOUND;
+    coll.flags |= k_HIT_CALC_DIST;
     xSphereHitsEnv(&o, ((xScene*)xglobals->sceneCur)->env, &coll);
     if (coll.dist <= 0.0f) {
         return true;
@@ -1121,7 +1121,7 @@ bool xCamSupportLOSBar::collide_compress()
     o.r = cfg.compress_ball_radius;
 
     xCollis coll;
-    coll.flags = 0x800;
+    coll.flags = k_HIT_CALC_DEPEN;
     sphere_hits_scene(o, coll);
     if (losbar_tweak::render_coll_compress && (coll.flags & k_HIT_IT)) {
         xDrawSetColor(g_MAGENTA);

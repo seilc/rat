@@ -49,7 +49,7 @@ enum
     ModelInstance_AnimColl = 0x800,
     ModelInstance_AnimCollValid = 0x1000,
     ModelInstance_NoMatrices = 0x2000,
-    ModelInstance_Unk0x4000 = 0x4000,
+    ModelInstance_ExternalColor = 0x4000,
     ModelInstance_Unk0x8000 = 0x8000
 };
 

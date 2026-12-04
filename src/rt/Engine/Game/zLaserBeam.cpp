@@ -1078,7 +1078,7 @@ void zLaserBeam::collide(motion_data& m)
 
     xCollis coll = { 0 };
     coll.dist = HUGE;
-    coll.flags = k_HIT_CALC_BOUND;
+    coll.flags = k_HIT_CALC_DIST;
 
     xBound bound;
     bound.type = k_XBOUNDTYPE_BOX;

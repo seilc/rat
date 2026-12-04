@@ -412,7 +412,7 @@ void set_static_model(zEntSimpleObj& ent, zReactiveGenre& genre)
 
     swap_model(ent, genre.model_static);
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = 1.0f;
-    ent.model->Flags &= (U16)~ModelInstance_Unk0x4000;
+    ent.model->Flags &= (U16)~ModelInstance_ExternalColor;
 
     zSimpleMgr* temp = ent.smgr; U32 visible = ent.smgr->flags & 0x1;
     ent.smgr = ent.smgrExtra;
@@ -430,7 +430,7 @@ void set_burnt_model(zEntSimpleObj& ent)
 
     swap_model(ent, genre.model_burnt);
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = tweak::fire::burnt_color;
-    ent.model->Flags |= (U16)ModelInstance_Unk0x4000;
+    ent.model->Flags |= (U16)ModelInstance_ExternalColor;
 
     zSimpleMgr* temp = ent.smgr; U32 visible = ent.smgr->flags & 0x1;
     ent.smgr = ent.smgrExtra;
@@ -599,7 +599,7 @@ void apply_fire_damage(zEntSimpleObj& ent, F32)
 
     zReactiveAnimationData& react = *ent.reactiveAnimationData;
     react.kill_flags |= 0x4;
-    ent.model->Flags |= ModelInstance_Unk0x4000;
+    ent.model->Flags |= ModelInstance_ExternalColor;
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = 1.0f;
     play_anim(ent, genre.anim_burn, 1.0f, false);
 

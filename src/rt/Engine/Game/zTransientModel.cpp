@@ -592,7 +592,7 @@ void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 fla
         model->RedMultiplier = act->cfg->color.r * intensity;
         model->GreenMultiplier = act->cfg->color.g * intensity;
         model->BlueMultiplier = act->cfg->color.b * intensity;
-        model->Flags |= ModelInstance_Unk0x4000;
+        model->Flags |= ModelInstance_ExternalColor;
     }
 
     if (act->cfg->overlap_max > 0 && !xTransient::space_tree.full())

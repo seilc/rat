@@ -582,7 +582,7 @@ void zShrapnelEmitterSphere::init_projectile(zFrag* frag)
         proj.model->RedMultiplier = intensity * act->cfg->color.r;
         proj.model->GreenMultiplier = intensity * act->cfg->color.g;
         proj.model->BlueMultiplier = intensity * act->cfg->color.b;
-        proj.model->Flags |= ModelInstance_Unk0x4000;
+        proj.model->Flags |= ModelInstance_ExternalColor;
     }
 
     proj.angVel = act->cfg->rot_vel_min + act->rot_vel_range * xrand_RandomInt32();

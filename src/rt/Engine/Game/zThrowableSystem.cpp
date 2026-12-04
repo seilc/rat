@@ -345,7 +345,7 @@ RunningThrow* AllocateThrow(xEnt* object, const zThrowableProperty* property)
     xASSERT(index != -1);
 
     object->bupdate(object, (xVec3*)&object->model->Mat->pos);
-    object->baseFlags |= k_XBASE_UNK_0x80;
+    object->baseFlags |= k_XBASE_NO_UPDATE_CULL;
 
     RunningThrow* thr = &runningThrows[index];
     thr->object = object;
@@ -1081,7 +1081,7 @@ void zThrowableSystemUpdate(F32 dt)
             continue;
         }
 
-        if (thr.object->baseFlags & k_XBASE_UNK_0x40) {
+        if (thr.object->baseFlags & k_XBASE_IS_UPDATE_CULLED) {
             zEntEvent(thr.object, thr.object, eEventDestroy);
             DestroyThrow(thr);
             continue;

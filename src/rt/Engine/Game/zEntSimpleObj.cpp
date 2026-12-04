@@ -147,7 +147,7 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
                     entList[i]->frame->mat = *(xMat4x3*)entList[i]->model->Mat;
                 }
             } else {
-                entList[i]->baseFlags |= k_XBASE_UNK_0x80;
+                entList[i]->baseFlags |= k_XBASE_NO_UPDATE_CULL;
                 tempEntList[tempEntCount] = entList[i];
                 tempEntCount++;
 
@@ -406,7 +406,7 @@ void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
 #endif
 
         xLightAddLocal(ent->model);
-        if (smgr->model->Flags & ModelInstance_Unk0x4000) {
+        if (smgr->model->Flags & ModelInstance_ExternalColor) {
             xModelMaterialMul(smgr->model, smgr->model->RedMultiplier, smgr->model->GreenMultiplier, smgr->model->BlueMultiplier);
             iModelRender(modelData, smgr->mat);
             xModelResetMaterial(smgr->model);

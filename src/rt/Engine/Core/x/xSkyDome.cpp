@@ -77,7 +77,7 @@ void xSkyDome_AddEntity(xEnt* ent, S32 sortorder, S32 lockY, S32 lockXZ, S32 ZRe
     ent->render = xSkyDome_EmptyRender;
     ent->baseFlags &= (U16)~k_XBASE_RECEIVES_SHADOWS;
     if (ent->baseType == eBaseTypePlatform) {
-        ent->baseFlags |= k_XBASE_UNK_0x80;
+        ent->baseFlags |= k_XBASE_NO_UPDATE_CULL;
     }
 
     zEntEvent(ent, eEventCollisionOff);

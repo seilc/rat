@@ -2081,7 +2081,7 @@ static void zFrag_GooManager(F32 dt)
 
             if (goo->t <= 0.0f) {
                 goo->t = GOO_FADE_TIME;
-                model->Flags |= ModelInstance_Unk0x4000;
+                model->Flags |= ModelInstance_ExternalColor;
                 goo->state = ezGooState_Fade;
             }
         }
