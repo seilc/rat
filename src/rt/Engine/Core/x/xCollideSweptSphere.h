@@ -9,6 +9,7 @@ struct RpCollTree;
 struct xBound;
 struct xEnv;
 struct xScene;
+struct xSweptSphere;
 struct zPlayer;
 
 typedef RwBool (*RpCollTreeLeafCB)(RwInt32 numTriangles, RwInt32 triOffset, void* data);
@@ -20,6 +21,9 @@ enum xCollideSphereHitType
     exCOLLIDESPHEREHITTYPE_EDGE,
     exCOLLIDESPHEREHITTYPE_VERTEX
 };
+
+void xSweptSpherePrepare(xSweptSphere& sws, const xVec3& start, const xVec3& dir, F32 dist, F32 radius, U32 filterFlags);
+void xSweptSpherePrepare(xSweptSphere* sws, const xVec3* start, const xVec3* end, F32 radius, U32 filterFlags);
 
 struct xSweptSphere
 {
@@ -47,8 +51,12 @@ struct xSweptSphere
     xCollideSphereHitType type;
     xPlane tri_plane;
 
-    xSweptSphere();
-    xSweptSphere(const xVec3& start, const xVec3& end, F32 radius, U16 filterFlags);
+    xSweptSphere() { xEntFilterFlags = 0; }
+
+    xSweptSphere(const xVec3& start, const xVec3& end, F32 radius, U16 filterFlags)
+    {
+        xSweptSpherePrepare(this, &start, &end, radius, filterFlags);
+    }
 };
 
 struct SphereCollisionResults
@@ -89,8 +97,6 @@ struct xCollideProcessedTri
 };
 
 void xSweptSphereDetectInitialPenetration(xSweptSphere& sws);
-void xSweptSpherePrepare(xSweptSphere& sws, const xVec3& start, const xVec3& dir, F32 dist, F32 radius, U32 filterFlags);
-void xSweptSpherePrepare(xSweptSphere* sws, const xVec3* start, const xVec3* end, F32 radius, U32 filterFlags);
 void xSweptSphereResetCollision(xSweptSphere* sws);
 void xSweptSphereGetResults(xSweptSphere* sws);
 S32 xSweptSphereToEnv(xSweptSphere* sws, xEnv* env);
@@ -117,13 +123,6 @@ void xSweptSphereDrawContact(xSweptSphere* sws); // UNUSED
 inline S32 xSweptSphereToSphere(xSweptSphere* sws, const xSphere* sph)
 {
     return xSweptSphereToSphere(*sws, sph->center, sph->r);
-}
-
-inline xSweptSphere::xSweptSphere() { xEntFilterFlags = 0; }
-
-inline xSweptSphere::xSweptSphere(const xVec3& start, const xVec3& end, F32 radius, U16 filterFlags)
-{
-    xSweptSpherePrepare(this, &start, &end, radius, filterFlags);
 }
 
 #endif
