@@ -40,8 +40,8 @@ U32 zThrowableSystemGetAnimCode(U32 model); // UNUSED
 zThrowableProperty* zThrowableSystemGetProperty(U32 model); // UNUSED
 bool zThrowableSystemModelAddedBeforeSort(U32 model);
 bool zThrowableSystemModelAdded(U32 model); // UNUSED
-F32 zThrowableSystemGetLaunchPointAngle(xEnt* ent, xEnt*, const xEnt*, const xVec3* point, const xVec3* velocity); // UNUSED
-void zThrowableSystemLaunchPoint(xEnt* ent, xEnt*, const xEnt* target, const xVec3* point, const xVec3*,
+F32 zThrowableSystemGetLaunchPointAngle(xEnt*, xEnt* ent, const xEnt*, const xVec3* point, const xVec3* velocity); // UNUSED
+void zThrowableSystemLaunchPoint(xEnt*, xEnt* ent, const xEnt* target, const xVec3* point, const xVec3*,
                                  zCommonPlayerUpgradeLevel throwUpgradeLevel, xVec3* throwVelocity); // UNUSED
 F32 zThrowableSystemGetLaunchDirAngle(); // UNUSED
 F32 zThrowableSystemGetLaunchVelocity(xEnt* ent); // UNUSED
