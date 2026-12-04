@@ -6,12 +6,13 @@
 #include "xPad.h"
 #include "xPtankPool.h"
 #include "xRand.h"
+#include "zNPCTypes.h"
 
 const zNPCTypeInfoIN2* zNPCTypesGetInfo()
 {
     static const zNPCTypeInfoIN2 info[] = {
-        { 1, NULL, NULL, NULL, NULL, NULL },
-        { 2, NULL, NULL, NULL, NULL, NULL },
+        { NPC_TYPE_THIEF, NULL, NULL, NULL, NULL, NULL },
+        { NPC_TYPE_CHEF, NULL, NULL, NULL, NULL, NULL },
         {}
     };
 
