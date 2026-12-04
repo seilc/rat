@@ -86,9 +86,7 @@ void XOrdInsert(st_XORDEREDARRAY* array, void* elt, XOrdCompareCallback compare)
 
 S32 XOrdLookup(st_XORDEREDARRAY* array, const void* key, XOrdTestCallback test)
 {
-    S32 da_idx = -1;
-    S32 k0 = 0;
-    S32 k1 = 0, k = 0, v = 0;
+    S32 da_idx = -1, k0 = 0, k1 = 0, k = 0, v = 0;
 
     k0 = 0;
     k1 = array->cnt;
@@ -110,9 +108,7 @@ void XOrdSort(st_XORDEREDARRAY* array, XOrdCompareCallback test)
 {
     void** list = array->list;
     S32 num = array->cnt;
-    S32 i = 0;
-    S32 j = 0;
-    S32 h = 0;
+    S32 i = 0, j = 0, h = 0;
     void* v = NULL;
 
     h = 1;
