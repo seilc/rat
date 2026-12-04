@@ -193,27 +193,16 @@ struct xResponseCurve
         return (inode*)((U8*)curve + index * (_values * sizeof(F32) + sizeof(node)));
     }
 
-    bool valid() const
-    {
-        return curve && _nodes >= 2 && _values;
-    }
+    bool valid() const { return curve && _nodes >= 2 && _values; }
 
     U32 values() const
     {
         return _values;
     }
 
-    F32 start_t() const
-    {
-        xASSERT_L(1007, valid());
-        return curve->t;
-    }
+    F32 start_t() const { xASSERT_L(1007, valid()); return curve->t; }
 
-    F32 end_t() const
-    {
-        xASSERT_L(1010, valid());
-        return get_node(_nodes - 1)->t;
-    }
+    F32 end_t() const { xASSERT_L(1010, valid()); return get_node(_nodes - 1)->t; }
 
     F32 clamp_t_min_max(F32 t) const
     {

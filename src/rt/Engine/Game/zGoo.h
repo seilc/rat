@@ -16,10 +16,6 @@ void zGooStopTide(); // UNUSED
 void zGooMeltFinished(RpAtomic* atomic);
 xEnt* zGooFindEnt(RpAtomic* atomic); // UNUSED
 
-inline S32 zGooIs(xEnt* obj)
-{
-    F32 dummy;
-    return zGooIs(obj, dummy);
-}
+inline S32 zGooIs(xEnt* obj) { F32 dummy; return zGooIs(obj, dummy); }
 
 #endif
