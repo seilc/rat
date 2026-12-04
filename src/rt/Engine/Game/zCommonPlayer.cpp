@@ -190,9 +190,9 @@ struct MoveParamSingleSpeed
     {
         char prefix[256];
         sprintf(prefix, "Player|Move Speeds|%s|", name);
-        xAUTOTWEAK(prefix, "stickMagMin", &stickMagMin, 0.0f, 1.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "stickMagMax", &stickMagMax, 0.0f, 1.0f, NULL, NULL, 0, true);
-        xAUTOTWEAK(prefix, "moveSpeedMax", &moveSpeedMax, 0.0f, 100.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, stickMagMin, 0.0f, 1.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, stickMagMax, 0.0f, 1.0f, NULL, NULL, 0, true);
+        xAUTOTWEAK_VAR(prefix, moveSpeedMax, 0.0f, 100.0f, NULL, NULL, 0, true);
     }
 #endif
 };

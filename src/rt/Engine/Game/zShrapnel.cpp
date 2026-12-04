@@ -122,7 +122,7 @@ void zFrag_Throttler_AddTweaks(const char* prefix)
 {
     zAUTOTWEAK(prefix, "Max Frags", &cFragThrottleCeiling, 15, MAX_FRAGS, NULL, NULL, 2);
     zAUTOTWEAK(prefix, "Threshold Percent", &cFragThrottleThresholdPercent, 0.1f, 1.0f, NULL, NULL, 2);
-    xAUTOTWEAK(prefix, "sNumActiveFrags", &sNumActiveFrags, 0, MAX_FRAGS, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, sNumActiveFrags, 0, MAX_FRAGS, NULL, NULL, 1, true);
 }
 #endif
 

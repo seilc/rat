@@ -2068,7 +2068,7 @@ void zNPCCommon::add_tweaks(const char* prefix)
     xAUTOTWEAK(prefix, "bound|bound_bone", &bound_bone, -1, 100, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "bound|bound_offset", &bound_offset, 0, 0, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "bound|sphere_radius", &bound.sph.r, 0, 1000, NULL, NULL, 0, false);
-    xAUTOTWEAK(prefix, "mass", &mass, 0, 1000, NULL, NULL, 0, false);
+    xAUTOTWEAK_VAR(prefix, mass, 0, 1000, NULL, NULL, 0, false);
     if (get_combat()) {
         xAUTOTWEAK(prefix, "combat|current hit points", &get_combat()->currentHitPoints, 0, 1000, NULL, NULL, 0, false);
     }
