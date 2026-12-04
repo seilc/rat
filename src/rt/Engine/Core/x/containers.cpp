@@ -62,7 +62,8 @@ pool_list_base::node_base* pool_list_base::insert(node_base* it)
 {
     node_base* alive = head.next;
     for (; alive; alive = alive->next) {
-        if (it == alive) break;
+        if (it == alive)
+            break;
     }
     xASSERT_L(77, alive != 0);
 
@@ -81,7 +82,8 @@ pool_list_base::node_base* pool_list_base::erase(node_base* it)
 #if DEBUG || RELEASE
     node_base* alive = head.next;
     for (; alive != &tail; alive = alive->next) {
-        if (it == alive) break;
+        if (it == alive)
+            break;
     }
     xASSERT_L(96, alive != &tail);
 

@@ -71,8 +71,10 @@ void xScreenFade::update(F32 seconds)
     }
 #endif
 
-    if (zGameIsPaused()) return;
-    if (state == eScreenFadeStateOff) return;
+    if (zGameIsPaused())
+        return;
+    if (state == eScreenFadeStateOff)
+        return;
 
     xASSERT_L(121, ScreenFade::GlobalData::cnt_fadesInProgress > 0);
 

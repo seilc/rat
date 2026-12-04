@@ -41,7 +41,8 @@ void xGroupSetup(xGroup* g)
 {
     xASSERT_L(64, g);
 
-    if (g->flg_group & 0x1) return;
+    if (g->flg_group & 0x1)
+        return;
 
     U32 count = xGroupGetCount(g);
     for (U32 i = 0; i < count; i++) {

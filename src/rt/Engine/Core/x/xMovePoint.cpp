@@ -158,7 +158,8 @@ F32 xMovePointGetNext(const xMovePoint* m, const xMovePoint* prev, xMovePoint** 
             *next = NULL;
         } else {
             previousOption = *next;
-            if (rnd < 0) break;
+            if (rnd < 0)
+                break;
         }
     }
 

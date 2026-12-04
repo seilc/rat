@@ -83,7 +83,8 @@ void xMemoryManagerGeneral::DumpAllocatedHeap() const
         return;
     }
 
-    while (it->next) it = it->next;
+    while (it->next)
+        it = it->next;
 
     S32 count = 0;
     while (it) {
