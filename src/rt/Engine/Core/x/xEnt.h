@@ -53,6 +53,7 @@ typedef U32(*xEntCollisDepenQueryCallback)(xEnt*, xEnt*, xScene*, F32, xCollis*)
 
 // xEntFrame::mode
 #define k_XENT_SET_DPOS (1 << 1)
+#define k_XENT_SET_VEL (1 << 2)
 #define k_XENT_SET_ROT (1 << 4)
 #define k_XENT_SET_DROT (1 << 5)
 
