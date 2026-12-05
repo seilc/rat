@@ -39,7 +39,6 @@
 #include "iModel.h"
 #include "zHitParameters.h"
 #include "xQuickCull.h"
-#include "xMemMgr.h"
 #include "xSurface.h"
 #include "xModelAsset.h"
 #include "zINPC.h"

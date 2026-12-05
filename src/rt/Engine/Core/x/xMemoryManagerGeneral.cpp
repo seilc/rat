@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "xMemoryManagerGeneral.h"
 
-#include "xMemMgr.h"
-
 #include "decomp.h"
 
 #include <stdio.h>

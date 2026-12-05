@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zDebugTweakBranch.h"
 
-#include "xMemMgr.h"
-
 static S32 gDebugTweakBranchMemUsed = 0;
 
 zDebugTweakBranch::zDebugTweakBranch(const char* name, zDebugTweakBranchCallback addTweaksFunction)

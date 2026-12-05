@@ -2,9 +2,7 @@
 #include "xBound.h"
 
 #include "xCollide.h"
-#include "xDebug.h"
 #include "xDraw.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xQuickCull.h"
 

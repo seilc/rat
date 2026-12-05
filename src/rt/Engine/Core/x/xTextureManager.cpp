@@ -2,7 +2,6 @@
 #include "xTextureManager.h"
 
 #include "xBase.h"
-#include "xDebug.h"
 #include "xMemory.h"
 #include "xPad.h"
 #include "xRand.h"

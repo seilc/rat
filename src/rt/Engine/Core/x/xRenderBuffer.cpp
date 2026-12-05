@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "xRenderBuffer.h"
 
-#include "xMemMgr.h"
 #include "iCamera.h"
 
 iRenderArrays gRenderArr;

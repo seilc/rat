@@ -3,13 +3,10 @@
 
 #include "xCam.h"
 #include "xColor.h"
-#include "xDebug.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xGlobals.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xModel.h"
 #include "xMorph.h"
 #include "xRenderBuffer.h"

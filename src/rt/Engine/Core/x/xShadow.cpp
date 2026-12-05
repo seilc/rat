@@ -2,7 +2,6 @@
 #include "xShadow.h"
 
 #include "containers.h"
-#include "xDebug.h"
 #include "xClumpColl.h"
 #include "xCollide.h"
 #include "xCam.h"
@@ -20,7 +19,6 @@
 #include "xutil.h"
 #include "xIM.h"
 #include "xLightKit.h"
-#include "xMemMgr.h"
 #include "xModel.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"

@@ -4,8 +4,6 @@
 #include "xRand.h"
 #include "xString.h"
 #include "xordarray.h"
-#include "xDebug.h"
-#include "xMemMgr.h"
 #include "xMath.h"
 #include "xutil.h"
 

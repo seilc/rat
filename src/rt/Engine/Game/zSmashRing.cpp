@@ -5,7 +5,6 @@
 #include "xEnt.h"
 #include "xIM.h"
 #include "xMath.h"
-#include "xMemMgr.h"
 #include "xRand.h"
 #include "xRenderState.h"
 #include "xstransvc.h"

@@ -3,10 +3,8 @@
 
 #include "iCamera.h"
 #include "xCamTransition.h"
-#include "xDebug.h"
 #include "xDraw.h"
 #include "xGlobals.h"
-#include "xMemMgr.h"
 #include "containers.h"
 #include "xScene.h"
 #include "xstransvc.h"

@@ -6,7 +6,6 @@
 #include "xFont.h"
 #include "xstransvc.h"
 #include "xDebugTweak.h"
-#include "xMemMgr.h"
 #include "zVar.h"
 
 #include <string.h>

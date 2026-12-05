@@ -7,7 +7,6 @@
 #include "xLightKit.h"
 #include "iDraw.h"
 #include "zRenderState.h"
-#include "xMemMgr.h"
 #include "iCamera.h"
 #include "xRenderState.h"
 

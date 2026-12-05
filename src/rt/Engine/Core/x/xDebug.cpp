@@ -12,7 +12,6 @@
 #include "xFX.h"
 #include "xFont.h"
 #include "xGlobals.h"
-#include "xMemMgr.h"
 #include "xMath.h"
 #include "xModel.h"
 #include "xPad.h"

@@ -2,7 +2,6 @@
 #include "xRenderState.h"
 
 #include "xMath.h"
-#include "xDebug.h"
 
 RwReal old_near_plane = -HUGE;
 RwReal old_far_plane = -HUGE;

@@ -5,7 +5,6 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xGlobals.h"
-#include "xMemMgr.h"
 #include "zPlayer.h"
 
 #include <stdio.h>

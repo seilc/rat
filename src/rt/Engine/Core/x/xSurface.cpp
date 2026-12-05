@@ -1,9 +1,6 @@
 #include "xCommon.h"
 #include "xSurface.h"
 
-#include "xMemMgr.h"
-#include "xDebug.h"
-
 #include "decomp.h"
 
 static xSurface* surfs;

@@ -1,9 +1,6 @@
 #include "xCommon.h"
 #include "xIM.h"
 
-#include "xDebug.h"
-#include "xMemMgr.h"
-
 #include "decomp.h"
 
 #include <rwcore.h>

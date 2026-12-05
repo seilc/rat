@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "xMemoryManagerFixed.h"
 
-#include "xMemMgr.h"
-
 #include "decomp.h"
 
 #if DEBUG || RELEASE

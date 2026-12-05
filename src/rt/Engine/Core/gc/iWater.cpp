@@ -8,7 +8,6 @@
 #include "xFX.h"
 #include "xLightKit.h"
 #include "xMath.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xRenderState.h"
 #include "xShadow.h"

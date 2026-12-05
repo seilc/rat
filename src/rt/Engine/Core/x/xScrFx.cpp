@@ -6,7 +6,6 @@
 #include "xEnt.h"
 #include "xGroup.h"
 #include "xIM.h"
-#include "xMemMgr.h"
 #include "xRand.h"
 #include "xRenderState.h"
 #include "xScrPulseGlare.h"

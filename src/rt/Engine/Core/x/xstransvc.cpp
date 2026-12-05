@@ -1,10 +1,8 @@
 #include "xCommon.h"
 #include "xstransvc.h"
 
-#include "xDebug.h"
 #include "xFile.h"
 #include "xGlobals.h"
-#include "xMemMgr.h"
 #include "xOutputMgr.h"
 #include "xPad.h"
 #include "xutil.h"

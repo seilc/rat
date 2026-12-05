@@ -4,7 +4,6 @@
 #include "xAnim.h"
 #include "xClumpColl.h"
 #include "xCollide.h"
-#include "xDebug.h"
 #include "xEnt.h"
 #include "xGrid.h"
 #include "xJSP.h"

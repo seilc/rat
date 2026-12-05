@@ -2,10 +2,7 @@
 #include "xDraw.h"
 
 #include "xColor.h"
-#include "xDebug.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xRand.h"
 #include "xRenderState.h"
 #include "xutil.h"

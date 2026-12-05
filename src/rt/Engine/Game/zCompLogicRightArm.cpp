@@ -4,7 +4,6 @@
 #include "iModel.h"
 #include "xAnim.h"
 #include "xDebugTweak.h"
-#include "xMath3.h"
 #include "xModel.h"
 #include "xPad.h"
 #include "xString.h"

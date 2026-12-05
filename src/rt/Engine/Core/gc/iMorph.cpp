@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "iMorph.h"
 
-#include "xDebug.h"
-#include "xMemMgr.h"
 #include "iModel.h"
 
 #include <rpusrdat.h>

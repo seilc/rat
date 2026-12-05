@@ -11,8 +11,6 @@
 #include "xFXHighDynamicRange.h"
 #include "xIni.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xPtankPool.h"
 #include "xRand.h"
 #include "xScreenWarp.h"

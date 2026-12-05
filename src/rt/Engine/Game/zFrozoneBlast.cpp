@@ -8,7 +8,6 @@
 #include "xDebugTweak.h"
 #include "xGlobals.h"
 #include "xLight.h"
-#include "xMemMgr.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"
 #include "xRand.h"

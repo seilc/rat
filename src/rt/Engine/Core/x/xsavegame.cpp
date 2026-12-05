@@ -2,8 +2,6 @@
 #include "xsavegame.h"
 
 #include "xsavegamepv.h"
-#include "xDebug.h"
-#include "xMemMgr.h"
 #include "xutil.h"
 
 #include "decomp.h"

@@ -11,7 +11,6 @@
 #include "xGlobals.h"
 #include "xLight.h"
 #include "xLightEffect.h"
-#include "xMath3.h"
 #include "xRand.h"
 #include "xScene.h"
 #include "xSndMgr.h"

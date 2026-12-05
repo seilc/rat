@@ -2,7 +2,6 @@
 #include "xPar.h"
 
 #include "i2dQuadBuffer.h"
-#include "xDebug.h"
 
 xPar gParPool[XPAR_POOL_MAX];
 xPar* gParDead;

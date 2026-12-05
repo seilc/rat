@@ -8,8 +8,6 @@
 #include "xEnt.h"
 #include "xFont.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xPad.h"
 #include "xRand.h"
 #include "xSndMgr.h"

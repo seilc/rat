@@ -2,7 +2,6 @@
 #include "xDebugTweak.h"
 
 #include "containers.h"
-#include "xDebug.h"
 #include "xFile.h"
 #include "xFont.h"
 #include "xGlobals.h"
@@ -11,7 +10,6 @@
 #include "xIni.h"
 #include "xMath.h"
 #include "xMath2.h"
-#include "xMemMgr.h"
 #include "xString.h"
 #include "xutil.h"
 #include "zGame.h"

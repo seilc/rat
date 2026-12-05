@@ -3,7 +3,6 @@
 
 #include "xstransvc.h"
 #include "xString.h"
-#include "xDebug.h"
 
 const char* xTextFindString(U32 key, U32* len)
 {

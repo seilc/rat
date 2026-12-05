@@ -7,7 +7,6 @@
 #include "xCollideSphereBox.h"
 #include "xCollideSpherePolygon.h"
 #include "xCollideSpherePolygonUnprocessed.h"
-#include "xDebug.h"
 #include "xEnv.h"
 #include "xGlobals.h"
 #include "xMath.h"

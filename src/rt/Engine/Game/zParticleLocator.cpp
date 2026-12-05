@@ -7,8 +7,6 @@
 #include "xEnt.h"
 #include "xGlobals.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xModel.h"
 #include "xRand.h"
 #include "xVec3.h"

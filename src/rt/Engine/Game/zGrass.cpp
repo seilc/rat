@@ -5,7 +5,6 @@
 #include "xCam.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xMemMgr.h"
 #include "xModel.h"
 #include "xModelPipe.h"
 #include "xRenderState.h"

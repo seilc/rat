@@ -5,7 +5,6 @@
 #include "xEntMotion.h"
 #include "xHud.h"
 #include "xIM.h"
-#include "xMemMgr.h"
 #include "xPad.h"
 #include "xPtankPool.h"
 #include "xRenderState.h"

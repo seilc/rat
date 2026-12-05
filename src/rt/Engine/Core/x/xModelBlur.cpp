@@ -10,7 +10,6 @@
 #include "xFont.h"
 #include "xDraw.h"
 #include "xMath.h"
-#include "xMemMgr.h"
 #include "xPad.h"
 #include "xRenderState.h"
 #include "iDraw.h"

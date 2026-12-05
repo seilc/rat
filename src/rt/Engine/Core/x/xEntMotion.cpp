@@ -3,11 +3,9 @@
 
 #include "containers.h"
 #include "xCam.h"
-#include "xDebug.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFont.h"
-#include "xMemMgr.h"
 #include "xMovePoint.h"
 #include "xOutputMgr.h"
 #include "xSpline.h"

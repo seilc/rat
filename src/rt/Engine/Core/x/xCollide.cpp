@@ -2,7 +2,6 @@
 #include "xCollide.h"
 
 #include "xClumpColl.h"
-#include "xDebug.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xEnv.h"

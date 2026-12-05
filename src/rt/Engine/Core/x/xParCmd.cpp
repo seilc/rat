@@ -1,9 +1,7 @@
 #include "xCommon.h"
 #include "xParCmd.h"
 
-#include "xDebug.h"
 #include "xMath.h"
-#include "xMath3.h"
 #include "xParEmitter.h"
 #include "xParGroup.h"
 #include "xParSys.h"

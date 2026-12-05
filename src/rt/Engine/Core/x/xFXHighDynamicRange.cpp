@@ -2,13 +2,10 @@
 #include "xFXHighDynamicRange.h"
 
 #include "containers.h"
-#include "xDebug.h"
 #include "xDebugTweak.h"
 #include "xColor.h"
 #include "xGlobals.h"
 #include "xMath.h"
-#include "xMath3.h"
-#include "xMemMgr.h"
 #include "xPad.h"
 #include "xPtankPool.h"
 #include "xRenderState.h"
