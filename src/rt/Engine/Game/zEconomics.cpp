@@ -43,7 +43,7 @@ void zEconomics::ParseINI(xIniFile* ini)
     for (S32 level = 0; level < MAX_LEVELS; level++) {
         const char* levelName = GetLevelName(level);
 
-        for (S32 npc = 1; npc < MAX_NPC_TYPES; npc++) {
+        for (S32 npc = 1; npc < eNPCTypeCount; npc++) {
             const char* NPCName = GetNPCName(npc);
 
             sprintf(normal, "%s.%s.Normal", NPCName, levelName);
