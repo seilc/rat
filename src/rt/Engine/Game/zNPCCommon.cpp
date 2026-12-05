@@ -460,7 +460,7 @@ xModelInstance* zNPCCommonFindFXModel(U32 modelID)
     xModelInstance* minstance = NULL;
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID, NULL);
     if (imodel) {
-        minstance = xModelInstanceAlloc(imodel, NULL, 0, 0, NULL);
+        minstance = xModelInstanceAlloc(imodel, NULL, 0);
         xModelInstanceSetIDSafe_L(827, minstance, modelID);
     }
 

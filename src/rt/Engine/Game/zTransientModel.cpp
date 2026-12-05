@@ -549,7 +549,7 @@ void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 fla
             return;
     }
 
-    xModelInstance* model = xModelInstanceAlloc(act->models[model_index], NULL, 0, 0, NULL);
+    xModelInstance* model = xModelInstanceAlloc(act->models[model_index], NULL, 0);
     xModelInstanceSetIDSafe_L(658, model, (U32)0);
     if (!model)
         return;
