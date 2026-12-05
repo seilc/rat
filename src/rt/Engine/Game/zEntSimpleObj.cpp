@@ -540,7 +540,7 @@ void zEntSimpleObj_Init(zEntSimpleObj* ent, xEntAsset* asset, bool physparams, b
     void* animData = NULL;
     if (!(ent->miscflags & 0x1) && ent->asset->modelInfoID && ent->model && ent->model->Anim &&
         ent->model->Anim->Table && !strcmp("xEntAutoEventSimple", ent->model->Anim->Table->Name)) {
-        xAnimPlaySetState(ent->model->Anim->Single, ent->model->Anim->Table->StateList, 0.0f);
+        xAnimPlaySetState(ent->model->Anim->Single, ent->model->Anim->Table->StateList);
         ent->miscflags |= 0x1;
     }
     else if (asset->animListID && !ent->atbl) {

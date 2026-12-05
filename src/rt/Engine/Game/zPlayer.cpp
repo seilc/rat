@@ -997,7 +997,7 @@ void zPlayer::Reset()
         xAnimState* firstState = model->Anim->Table->StateList;
         xAnimSingle* single = model->Anim->Single;
 
-        xAnimPlaySetState(single, firstState, 0.0f);
+        xAnimPlaySetState(single, firstState);
 
         if (firstState->BeforeEnter) {
             firstState->BeforeEnter(single->Play, firstState, single->Play->Object);

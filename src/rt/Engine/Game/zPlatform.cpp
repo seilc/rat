@@ -157,23 +157,23 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
 
         if (spring_anim || idle_anim) {
             gxAnimUseGrowAlloc = 1;
-            plat->atbl = xAnimTableNew("", 0);
+            plat->atbl = xAnimTableNew("");
             xAnimTableNewState(
                 plat->atbl, "Idle", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL,
-                xAnimDefaultBeforeEnter, NULL, NULL);
+                xAnimDefaultBeforeEnter);
 
             if (spring_anim) {
                 xAnimTableNewState(
                     plat->atbl, "Spring", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL,
-                    xAnimDefaultBeforeEnter, NULL, NULL);
+                    xAnimDefaultBeforeEnter);
                 xAnimTableNewTransition(
-                    plat->atbl, "Spring", "Idle", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.1f, NULL);
-                spring_file = xAnimFileNew(spring_anim, "", 0, NULL);
+                    plat->atbl, "Spring", "Idle", NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.1f);
+                spring_file = xAnimFileNew(spring_anim, "");
                 xAnimTableAddFile(plat->atbl, spring_file, "Spring");
             }
 
             if (idle_anim) {
-                idle_file = xAnimFileNew(idle_anim, "", 0, NULL);
+                idle_file = xAnimFileNew(idle_anim, "");
                 xAnimTableAddFile(plat->atbl, idle_file, "Idle");
             } else {
                 xAnimTableAddFile(plat->atbl, spring_file, "Idle");
@@ -934,7 +934,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
             if (ast) {
                 xAnimSingle* single = plat->model->Anim->Single;
                 xASSERT_L(1383, single);
-                xAnimPlaySetState(single, ast, 0.0f);
+                xAnimPlaySetState(single, ast);
                 single->CurrentSpeed = 1.0f;
                 xModelEval(plat->model);
                 plat->tmr = single->State->Data->Duration;
@@ -973,7 +973,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
 
                     xAnimSingle* single = plat->model->Anim->Single;
                     xASSERT_L(1434, single);
-                    xAnimPlaySetState(single, ast, 0.0f);
+                    xAnimPlaySetState(single, ast);
                     single->CurrentSpeed = 1.0f;
                     xModelEval(plat->model);
                 }
@@ -1007,7 +1007,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
             if (ast) {
                 xAnimSingle* single = plat->model->Anim->Single;
                 xASSERT_L(1481, single);
-                xAnimPlaySetState(single, ast, 0.0f);
+                xAnimPlaySetState(single, ast);
                 single->CurrentSpeed = 1.0f;
                 xModelEval(plat->model);
                 plat->tmr = single->State->Data->Duration;
@@ -1035,7 +1035,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
             if (ast) {
                 xAnimSingle* single = plat->model->Anim->Single;
                 xASSERT_L(1514, single);
-                xAnimPlaySetState(single, ast, 0.0f);
+                xAnimPlaySetState(single, ast);
                 single->CurrentSpeed = 1.0f;
                 xModelEval(plat->model);
             }

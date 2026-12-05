@@ -129,14 +129,14 @@ void zRatBallPlayerDrive::Reset()
 
     physicsMat = player->frame->mat;
 
-    xAnimPlaySetState(player->model->Anim->Single, xAnimTableGetState(player->model->Anim->Table, "Idle01"), 0.0f);
+    xAnimPlaySetState(player->model->Anim->Single, xAnimTableGetState(player->model->Anim->Table, "Idle01"));
     manager->SetCurrentAction(this);
 }
 
 void zRatBallPlayerDrive::Begin()
 {
     initPending = true;
-    xAnimPlaySetState(player->model->Anim->Single, xAnimTableGetState(player->model->Anim->Table, "Idle01"), 0.0f);
+    xAnimPlaySetState(player->model->Anim->Single, xAnimTableGetState(player->model->Anim->Table, "Idle01"));
     physicsMat = player->frame->mat;
 }
 

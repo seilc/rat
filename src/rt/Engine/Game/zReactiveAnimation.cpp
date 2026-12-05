@@ -166,7 +166,7 @@ xAnimState* add_anim_state(xAnimTable* table, U32 id, const char* name, xAnimSta
         return NULL;
     }
 
-    xAnimFile* afile = xAnimFileNew(anim_data, "", 0, NULL);
+    xAnimFile* afile = xAnimFileNew(anim_data, "");
     xASSERT_L(208, afile != 0);
 
     U32 end;
@@ -174,11 +174,11 @@ xAnimState* add_anim_state(xAnimTable* table, U32 id, const char* name, xAnimSta
     else if (transitionTo) end = AnimState_EndTransition;
     else end = AnimState_EndStop;
 
-    xAnimState* state = xAnimTableNewState(table, name, end, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter, NULL, NULL);
+    xAnimState* state = xAnimTableNewState(table, name, end, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
     xAnimTableAddFile(table, afile, name);
 
     if (transitionTo)
-        xAnimTableNewTransition(table, name, transitionTo->Name, AlwaysConditional, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f, NULL);
+        xAnimTableNewTransition(table, name, transitionTo->Name, AlwaysConditional, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.0f);
 
     return state;
 }
@@ -212,7 +212,7 @@ void load_genre(zReactiveGenre& genre, const asset_entry& entry)
     strcpy(genre.name, debug_name);
 #endif
 
-    genre.table = xAnimTableNew("", 0);
+    genre.table = xAnimTableNew("");
     genre.anim_idle = add_anim_state(genre.table, entry.anim_idle, "ReactiveIdle", NULL, true);
     genre.anim_move_through = add_anim_state(genre.table, entry.anim_move_through, "MoveThrough", genre.anim_idle, false);
     genre.anim_hit = add_anim_state(genre.table, entry.anim_hit, "Hit", genre.anim_idle, false);
@@ -556,7 +556,7 @@ void play_anim(zEntSimpleObj& ent, xAnimState* state, F32 speed, bool force_rest
     if (from == state && !force_restart)
         return;
 
-    xAnimTransition* tran = xAnimTempTransitionAlloc(NULL);
+    xAnimTransition* tran = xAnimTempTransitionAlloc();
     xASSERT_L(702, tran != 0);
     if (!tran)
         return;
