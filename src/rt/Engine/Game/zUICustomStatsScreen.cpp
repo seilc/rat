@@ -17,12 +17,12 @@
 #include "zUIIncredibles.h"
 #include "zUIText.h"
 
-#include "decomp.h"
-
 #include <stdio.h>
 
 namespace {
 S32 cheapCreditsCheat;
+// UNUSED: needed to match (code from RotU GC)
+S32 oldCurSceneFlags;
 }
 
 static const en_zStatistics PlayerStats[] = {
@@ -386,62 +386,101 @@ bool zUICustomParrBestScreen::IsSignalAllowed(U32 toEvent)
 
 void zUICustomParrBestScreen::SetCompletedGoalsFlags()
 {
-    return;
-
     S32 points, goal;
     bool passed;
     U32 targetFlag;
     Scene* sceneCur;
     S32 sceneFlags, i;
-    DECOMP_FORCEREGISTER(points);
-    DECOMP_FORCEREGISTER(goal);
-    DECOMP_FORCEREGISTER(passed);
-    DECOMP_FORCEREGISTER(passed);
-    (void)passed;
-    DECOMP_FORCEREGISTER(targetFlag);
-    (void)targetFlag;
-    DECOMP_FORCEREGISTER(sceneCur);
-    DECOMP_FORCEREGISTER(sceneCur);
-    DECOMP_FORCEREGISTER(sceneFlags);
-    DECOMP_FORCEREGISTER(sceneFlags);
-    (void)sceneFlags;
-    DECOMP_FORCEREGISTER(i);
-    DECOMP_FORCEREGISTER(i);
-    DECOMP_FORCEREGISTER(i);
-    (void)i;
-    (void)this;
-    DECOMP_FORCEVREGS(passed ? points : goal);
+    return;
+
+    sceneCur = zUIIncrediblesFindCurrentScene();
+    sceneFlags = zUIIncrediblesFindCurrentScene()->flags;
+    oldCurSceneFlags = sceneFlags;
+
+    for (i = 0; i <= 2; i += 2) {
+        points = ComputeScore(i / 2, 0);
+        goal = i == 0 ? sceneCur->goalOffenseMrI : sceneCur->goalOffenseFrozone;
+        passed = points >= goal;
+        if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
+            if (sceneFlags & (0x4 << i)) {
+                passed = true;
+            }
+        }
+        if (passed) {
+            targetFlag = 0x4 << i;
+            zUIIncrediblesFindCurrentScene()->flags |= targetFlag;
+        }
+    }
+
+    for (i = 1; i < 4; i += 2) {
+        points = ComputeScore(i / 2, 1);
+        goal = 0;
+        passed = points <= goal;
+        if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
+            if (sceneFlags & (0x4 << i)) {
+                passed = true;
+            }
+        }
+        if (passed) {
+            targetFlag = 0x4 << i;
+            zUIIncrediblesFindCurrentScene()->flags |= targetFlag;
+        }
+    }
 }
 
 void zUICustomParrBestScreen::SetupText()
 {
-    doneUpdating = true;
-    return;
-
     S32 points, goal;
     bool passed;
     Scene* sceneCur;
     S32 sceneFlags, i;
-    DECOMP_FORCEREGISTER(points);
-    DECOMP_FORCEREGISTER(goal);
-    DECOMP_FORCEREGISTER(passed);
-    DECOMP_FORCEREGISTER(passed);
-    DECOMP_FORCEREGISTER(sceneCur);
-    DECOMP_FORCEREGISTER(sceneCur);
-    DECOMP_FORCEREGISTER(sceneFlags);
-    DECOMP_FORCEREGISTER(sceneFlags);
-    DECOMP_FORCEREGISTER(sceneFlags);
-    (void)sceneFlags;
-    DECOMP_FORCEREGISTER(i);
-    DECOMP_FORCEREGISTER(i);
-    DECOMP_FORCEREGISTER(i);
-    DECOMP_FORCEREGISTER(i);
-    (void)i;
-    DECOMP_FORCEVREGS(this);
-    DECOMP_FORCEVREGS(passed ? points : goal);
-    DECOMP_FORCEVREGS(passed ? points : goal);
-    DECOMP_FORCEVREGS(passed ? points : goal);
-    DECOMP_FORCEVREGS(passed ? points : goal);
+    doneUpdating = true;
+    return;
+
+    sceneCur = zUIIncrediblesFindCurrentScene();
+    sceneFlags = oldCurSceneFlags;
+
+    for (i = 0; i <= 2; i += 2) {
+        points = ComputeScore(i / 2, 0);
+        goal = i == 0 ? sceneCur->goalOffenseMrI : sceneCur->goalOffenseFrozone;
+        passed = points >= goal;
+        if (!(sceneFlags & SCENEFLAGS_WAS_COMPLETED)) {
+            sprintf(numBuff1[i], "%d", points);
+            sprintf(numBuff2[i], "%d", goal);
+            scoreNum[i]->SetText(numBuff1[i]);
+            goalNum[i]->SetText(numBuff2[i]);
+        } else {
+            if (sceneFlags & (0x4 << i)) {
+                goalNum[i]->SetText(xTextFindString(xStrHash("UI TXT PARRBEST N/A")));
+                passed = true;
+            } else {
+                sprintf(numBuff2[i], "%d", goal);
+                goalNum[i]->SetText(numBuff2[i]);
+            }
+            sprintf(numBuff1[i], "%d", points);
+            scoreNum[i]->SetText(numBuff1[i]);
+        }
+        zEntEvent(statusText[i], passed ? eEventSuccess : eEventFailure);
+    }
+
+    for (i = 1; i < 4; i += 2) {
+        points = ComputeScore(i / 2, 1);
+        goal = 0;
+        passed = points <= goal;
+        if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
+            if (sceneFlags & (0x4 << i)) {
+                passed = true;
+            }
+        }
+        zEntEvent(statusText[i], passed ? eEventSuccess : eEventFailure);
+        zEntEvent(goalNum[i], passed ? eEventSuccess : eEventFailure);
+        if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
+            if (sceneFlags & (0x4 << i)) {
+                zEntEvent(goalNum[i], eEventUIResetMotion);
+                goalNum[i]->SetText(xTextFindString(xStrHash("UI TXT PARRBEST N/A")));
+            }
+        }
+    }
 }
 
 void zUICustomParrBestScreen::AllocateBuffers()
