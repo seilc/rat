@@ -272,7 +272,7 @@ bool zMeshPosition::UpdatePositionAutoY(const xVec3& newPos, const xEnt& ent)
     }
 
     if (ent.baseType == eBaseTypePlayer) {
-        return UpdatePositionAutoY(newPos, 0x200);
+        return UpdatePositionAutoY(newPos, ePlayerJumpVolume);
     }
 
     return UpdatePositionAutoY(newPos);

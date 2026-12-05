@@ -92,7 +92,7 @@ void zNPCNavigate::reset()
 
     currentThreatCircle = NULL;
 
-    meshPosition->FindAnyValidAutoY(npc->frame->mat.pos, 0x400, false);
+    meshPosition->FindAnyValidAutoY(npc->frame->mat.pos, eNPCJumpVolume, false);
 
     if (meshPosition->GetMesh() != NULL) {
         meshPosition->GetMesh()->AddCircle(&my_circle);
@@ -121,7 +121,7 @@ bool zNPCNavigate::findChangedNavMesh()
         return false;
     }
 
-    bool navMeshFound = meshPosition->FindAnyValidAutoY(npc->frame->mat.pos, 0x400, false);
+    bool navMeshFound = meshPosition->FindAnyValidAutoY(npc->frame->mat.pos, eNPCJumpVolume, false);
 
     if (navMeshFound) {
         if (my_circle.GetMesh() != NULL) {
