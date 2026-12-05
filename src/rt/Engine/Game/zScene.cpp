@@ -110,6 +110,7 @@
 #include "zGrass.h"
 #include "zGrid.h"
 #include "zHangable.h"
+#include "zHashes.h"
 #include "zHeistInteractionObject.h"
 #include "zHeistLookoutPoint.h"
 #include "zHeistManager.h"
@@ -835,7 +836,7 @@ static void PipeForAllSceneModels(void (*pipeCB)(RpAtomic*, xModelPipe&, U32))
             for (j = 0; j < xModelPipeNumTables; j++) {
                 for (k = 0; k < xModelPipeCount[j]; k++) {
                     if (ainfo.aid == xModelPipeData[j][k].ModelHashID || ainfo.aid == xStrHashCat(xModelPipeData[j][k].ModelHashID, ".dff")) {
-                        static U32 modelToCheck = 0x5869D5BB;
+                        static U32 modelToCheck = HASH_glass_tubing_mm;
                         if (ainfo.aid == modelToCheck) {
                             S32 asdf = 123;
                         }

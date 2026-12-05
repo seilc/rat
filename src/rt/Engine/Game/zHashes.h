@@ -97,6 +97,7 @@
 #define HASH_gc_wbump                           0xBE266DB6 // xStrHash("gc_wbump")
 #define HASH_generator_switch_rs                0x2FB3EB28 // xStrHash("generator_switch_rs")
 #define HASH_glare_hit_64                       0x68726BF6 // xStrHash("glare_hit_64")
+#define HASH_glass_tubing_mm                    0x5869D5BB // xStrHash("glass_tubing_mm")
 #define HASH_gloss_edge                         0xB8C2351E // xStrHash("gloss_edge")
 #define HASH_grate_circular_room_bb             0x216EE348 // xStrHash("grate_circular_room_bb")
 #define HASH_grate_rotating_tower_bb            0x64F7DEF5 // xStrHash("grate_rotating_tower_bb")
