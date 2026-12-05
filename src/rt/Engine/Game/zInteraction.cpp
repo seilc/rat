@@ -118,7 +118,7 @@ void zInteraction_Render()
     zScene* zsc = globals.sceneCur;
 
     bool wasBright = xFXHighDynamicRangeIsBright();
-    xFXHighDynamicRangeBrighten(true, false);
+    xFXHighDynamicRangeBrighten(true);
 
     xRenderStateSetAlphaDiscard(1);
 
@@ -146,7 +146,7 @@ void zInteraction_Render()
         launchList[i].Render();
     }
 
-    xFXHighDynamicRangeBrighten(wasBright, false);
+    xFXHighDynamicRangeBrighten(wasBright);
 
     xRenderStateResetAlphaDiscard();
 }
@@ -238,12 +238,12 @@ void zTriggerInteraction::Render()
     }
 
     bool wasBright = xFXHighDynamicRangeIsBright();
-    xFXHighDynamicRangeBrighten(true, false);
-    xFXHighDynamicRangeSetGlowClamp(2, false);
+    xFXHighDynamicRangeBrighten(true);
+    xFXHighDynamicRangeSetGlowClamp(2);
 
     zIcon_Render(mat, logoAlpha, type);
 
-    xFXHighDynamicRangeBrighten(wasBright, false);
+    xFXHighDynamicRangeBrighten(wasBright);
     xFXHighDynamicRangeResetGlowClamp();
 }
 

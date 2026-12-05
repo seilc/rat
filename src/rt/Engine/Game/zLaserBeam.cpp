@@ -1253,7 +1253,7 @@ void zLaserBeam::render()
     bool bright = asset->beam.color.a != 0;
     if (bright != brightening) {
         flush_vert_buffer();
-        xFXHighDynamicRangeBrighten(bright, false);
+        xFXHighDynamicRangeBrighten(bright);
         brightening = bright;
     }
 
