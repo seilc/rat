@@ -388,7 +388,8 @@ void zUICustomMissionSelect::FormatLevelGoals(char* buffer)
     Scene* sceneCur = zUIIncrediblesGetScene(count);
     const char* checkBox = xTextFindString(xStrHash("UI CHECKBOX ICON"));
     const char* uncheckBox = xTextFindString(xStrHash("UI UNCHECKBOX ICON"));
-    sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s", sceneCur->flags & 0x4 ? checkBox : uncheckBox,
-            sceneCur->flags & 0x8 ? checkBox : uncheckBox, sceneCur->flags & 0x10 ? checkBox : uncheckBox,
-            sceneCur->flags & 0x20 ? checkBox : uncheckBox);
+    sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s", sceneCur->flags & SCENEFLAGS_GOAL1 ? checkBox : uncheckBox,
+            sceneCur->flags & SCENEFLAGS_GOAL2 ? checkBox : uncheckBox,
+            sceneCur->flags & SCENEFLAGS_GOAL3 ? checkBox : uncheckBox,
+            sceneCur->flags & SCENEFLAGS_GOAL4 ? checkBox : uncheckBox);
 }

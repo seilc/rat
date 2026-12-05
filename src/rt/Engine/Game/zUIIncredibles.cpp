@@ -261,12 +261,12 @@ bool zUIIncrediblesAllGoalsCompleted(U32 i)
     S32 j;
 
     for (j = 0; j <= 2; j += 2) {
-        if (!(scene->flags & (0x4 << j)))
+        if (!(scene->flags & (SCENEFLAGS_GOAL1 << j)))
             return false;
     }
 
     for (j = 1; j < 4; j += 2) {
-        if (!(scene->flags & (0x4 << j)))
+        if (!(scene->flags & (SCENEFLAGS_GOAL1 << j)))
             return false;
     }
     return true;
@@ -296,14 +296,14 @@ S32 zUIIncrediblesGoalsCompletedInPercent()
 
         for (j = 0; j <= 2; j += 2) {
             totalGoals++;
-            if (scene->flags & (0x4 << j)) {
+            if (scene->flags & (SCENEFLAGS_GOAL1 << j)) {
                 totalPoints += pointsPerGoal;
             }
         }
 
         for (j = 1; j < 4; j += 2) {
             totalGoals++;
-            if (scene->flags & (0x4 << j))
+            if (scene->flags & (SCENEFLAGS_GOAL1 << j))
                 totalPoints += pointsPerGoal;
         }
     }

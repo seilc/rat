@@ -30,6 +30,10 @@ struct Scene
 // Scene::flags
 static const U32 SCENEFLAGS_COMPLETED = 0x1;
 static const U32 SCENEFLAGS_UNLOCKED = 0x2;
+#define SCENEFLAGS_GOAL1 0x4
+#define SCENEFLAGS_GOAL2 0x8
+#define SCENEFLAGS_GOAL3 0x10
+#define SCENEFLAGS_GOAL4 0x20
 static const U32 SCENEFLAGS_GALLERY = 0x40;
 static const U32 SCENEFLAGS_WAS_COMPLETED = 0x80;
 
