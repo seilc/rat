@@ -74,7 +74,7 @@ static F32 FREEZING_MUL_G = 0.2f;
 static F32 FREEZING_MUL_B = 0.9f;
 xTWEAKABLE F32 TEST_ALPHA = 1.0f;
 
-static S32 sNPCHitPoints[3][2] = { { 0, 0 }, { 1, 1 }, { 0, 0 } };
+static S32 sNPCHitPoints[NPC_TYPE_COUNT][2] = { { 0, 0 }, { 1, 1 }, { 0, 0 } };
 
 namespace zNPC {
 
