@@ -294,7 +294,7 @@ bool zTriggerInteraction::StartInteracting(zCommonPlayer* player)
     return false;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED: needed to match (code from RotU GC)
 void zTriggerInteraction::Update(F32 dt)
 {
     logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos, activated && !interactingPlayer, 40.0f);
