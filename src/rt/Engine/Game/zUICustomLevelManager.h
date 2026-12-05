@@ -33,10 +33,12 @@ static const U32 SCENEFLAGS_UNLOCKED = 0x2;
 static const U32 SCENEFLAGS_GALLERY = 0x40;
 static const U32 SCENEFLAGS_WAS_COMPLETED = 0x80;
 
+#define MAX_SCENE_UNLOCKS 4
+
 struct SceneUnlock
 {
     U32 sceneID;
-    U32 sceneID_Unlock[4];
+    U32 sceneID_Unlock[MAX_SCENE_UNLOCKS];
 };
 
 extern S32 numScenes;
