@@ -71,7 +71,6 @@ class zForceFieldEffect
     void impact_surface(const xVec2& grid_center, const xVec3& dir, F32 radius, F32 mag, bool depress); // UNUSED
     void shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor);
     void Setup();
-    void FadeOutShield();
     void updateColor(F32 dt);
     void updateDestroyEffects(F32 dt);
     void RenderBack();
@@ -88,6 +87,7 @@ public:
     void FreeForceField();
     void Move(const xMat4x3& mat);
     static F32 GetShieldFadeOutTime();
+    void FadeOutShield();
     void Update(F32 dt);
     void DestroyShield(F32 dt, xModelInstance* model);
     static void RenderAll();
