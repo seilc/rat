@@ -73,6 +73,7 @@ extern F32 gSceneUpdateTime;
 
 bool zSceneIsLoadingPackFile();
 void zSceneSet(xBase* b, S32 idx);
+void zScenePipeForAllNonSceneModels(); // UNUSED
 void zSceneInit(U32 theSceneID, S32 reloadInProgress);
 void zScene_SetMinVSync();
 void zSceneExit(S32 beginReload);

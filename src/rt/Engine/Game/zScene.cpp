@@ -868,13 +868,13 @@ static void PipeForAllSceneModels(void (*pipeCB)(RpAtomic*, xModelPipe&, U32))
     }
 }
 
-// UNUSED: needed to match (speculative code)
-static void zScenePipeForAllNonSceneModels()
+// UNUSED: needed to match (code from RotU GC)
+void zScenePipeForAllNonSceneModels()
 {
     static bool ScenePipeForAllNonSceneModelsCalled = false;
 
     if (!ScenePipeForAllNonSceneModelsCalled) {
-        ScenePipeForAllNonSceneModelsCalled = true;
+        xModelInit();
 
         xModelPipeNumTables = xSTAssetCountByType('PIPT');
         xASSERT(xModelPipeNumTables < MAX_PIPE_TABLES);
@@ -898,6 +898,8 @@ static void zScenePipeForAllNonSceneModels()
         xModelBucket_PreCountAlloc(512);
         PipeForAllSceneModels(xModelBucket_InsertBucket);
         xModelBucket_Init();
+
+        ScenePipeForAllNonSceneModelsCalled = true;
     }
 }
 
