@@ -151,24 +151,6 @@ U32 throwModelMapMaxCount;
 
 } // namespace
 
-struct zThrowableProperty
-{
-    F32 minThrowSpeed;
-    F32 maxThrowSpeed;
-    F32 dropSpeed;
-    F32 maxThrowTime;
-    F32 rotationRate;
-    zThrowableCollideCallback collideCB;
-    void* collideCBData;
-    zThrowableDestroyCallback destroyCB;
-    void* destroyCBData;
-    zShrapnelAsset* shrapnel;
-    S32 splashID;
-    U32 flags;
-    xVec3 preferOffset;
-    xVec3 preferUp;
-};
-
 namespace {
 
 zThrowableProperty* throwProperties;
