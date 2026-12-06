@@ -360,8 +360,12 @@ namespace
     const char* var_text_UpgradePoints1()
     {
         static char buffer[5];
-        zCommonPlayer* play;
-        DECOMP_FORCEREGISTER(play); if (0) sprintf(buffer, "%d", play->GetAvailableUpgradePoints());
+        return buffer;
+
+        zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[1];
+        if (play)
+            sprintf(buffer, "%d", play->GetAvailableUpgradePoints());
+
         return buffer;
     }
 
