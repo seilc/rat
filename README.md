@@ -1,6 +1,6 @@
-Ratatouille (Jan 18, 2006 prototype)  
+# Ratatouille (Jan 18, 2006 prototype)
+
 [![Build Status]][actions] [![DEBUG Progress]][treemap] [![RELEASE Progress]][treemap] [![MASTERDEBUG Progress]][treemap] [![MASTER Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
-=============
 
 [Build Status]: https://github.com/seilc/rat/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/rat/actions/workflows/build.yml
@@ -19,29 +19,40 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress decompilation of [Ratatouille (Jan 18, 2006 prototype)](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype)).
+A decompilation of a [Ratatouille prototype](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype))
+for the GameCube, from January 18, 2006. The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine),
+Heavy Iron Studios' (unofficially named) game engine for the PlayStation 2, GameCube, and Xbox. All of Heavy Iron's code
+is decompiled, the engine included, and each build matches its original executable byte for byte. The engine's own
+decompilation, [evilengine](https://github.com/seilc/evilengine), started from this one.
+
+This prototype is the only known build of Ratatouille that runs on EvilEngine. Its disc holds 4 builds of the game, each
+with its debug info, and the `DEBUG` build keeps it in full. That info names the functions, types, and variables, and
+records which source line each piece of code came from. No other EvilEngine game's GameCube build keeps this info, so
+this prototype is the best starting point for decompiling EvilEngine and its games.
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Full disclosure: code matched before October 21, 2026 was decompiled by hand. Since then, the project has been
-AI-assisted: new code is decompiled with the help of an LLM, then reviewed and checked against the original binaries.
-Matching code is byte-identical to the original, but names, types and source structure beyond what the binaries
-and their debug info prove may be guesses.
+Code matched before October 21, 2026 was decompiled by hand. Since then, new code has been decompiled with the help
+of an LLM, then reviewed and checked against the original binaries. Matching code is byte-for-byte identical to the
+original. Names, types, and the layout of the source may still be guesses where the binaries and their debug info
+don't show them.
 
-Supported versions:
+## Builds
 
-- `DEBUG` - ratsgc_d.elf
-- `RELEASE` - ratsgc_r.elf
-- `MASTERDEBUG` - ratsgc_md.elf
-- `MASTER` - ratsgc_m.elf
+The prototype disc (disc ID `RELSAB`) holds 4 builds of the game. This repository builds all of them:
 
-Dependencies
-============
+| Build | Executable | Description |
+| --- | --- | --- |
+| `DEBUG` | `files/ratsgc_d.elf` | Unoptimized, with asserts, debug menus, and full debug info |
+| `RELEASE` | `files/ratsgc_r.elf` | Optimized, with asserts and debug menus. Built from the `RT_First_Playable` branch, with prototype Wii controller support |
+| `MASTERDEBUG` | `files/ratsgc_md.elf` | `MASTER` with debug info for all of its code, plus a few development features |
+| `MASTER` | `files/ratsgc_m.elf` | Optimized for size, with no debug features and debug info for only part of its code |
 
-Windows
---------
+## Dependencies
+
+### Windows
 
 On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
 When running under WSL, [objdiff](#diffing) is unable to get filesystem notifications for automatic rebuilds.
@@ -51,8 +62,7 @@ When running under WSL, [objdiff](#diffing) is unable to get filesystem notifica
 - Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
   - Quick install via pip: `pip install ninja`
 
-macOS
-------
+### macOS
 
 - Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
 
@@ -72,20 +82,18 @@ After OS upgrades, if macOS complains about `Wine Crossover.app` being unverifie
 sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 ```
 
-Linux
-------
+### Linux
 
 - Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages).
 - For non-x86(_64) platforms: Install wine from your package manager.
   - For x86(_64), [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
 
-Building
-========
+## Building
 
 - Clone the repository:
 
   ```sh
-  git clone https://github.com/seilweiss/rat.git
+  git clone https://github.com/seilc/rat.git
   ```
 
 - Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/RELSAB`.
@@ -98,9 +106,10 @@ Building
 - Configure:
 
   ```sh
-  python configure.py -v VERSION
+  python configure.py -v DEBUG
   ```
-  Replace `VERSION` with `DEBUG`, `RELEASE`, `MASTERDEBUG`, or `MASTER`.
+
+  Replace `DEBUG` with `RELEASE`, `MASTERDEBUG`, or `MASTER` to build another one.
 
 - Build:
 
@@ -108,20 +117,53 @@ Building
   ninja
   ```
 
-Code style
-==========
+  The game's executable is written to `build/<BUILD>/`, such as `build/DEBUG/ratsgc_d.dol`.
 
-The game code is formatted by hand, not by clang-format, and some of it looks inconsistent on purpose. The DEBUG
-build's debug info records which source line each piece of code came from, so the layout follows it where it can: a loop or
-`if` written on one line without braces, several statements on one line, or brace style changing within a file
-usually reflect which statements shared a line in the original source. Assert conditions are spelled exactly as
-in the original binary's assert strings (`0==xSTFindAsset(...)`), since the compiler stringifies them.
+## Running
 
-Please don't run an auto-formatter over the C/C++ source. New code follows the surrounding code: 4-space indent,
-function braces on their own line, control-statement braces on the same line.
+To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in
+Dolphin.
 
-Diffing
-=======
+The `RELEASE` build was made for a prototype Wii controller, but it also reads a GameCube controller. It only does so
+when all 4 controller ports have a controller, otherwise it ignores the controller and crashes on the loading screen.
+In Dolphin, set every port to Standard Controller (Options > Controller Settings).
+
+### Memory
+
+The `DEBUG` and `RELEASE` builds need more memory than a retail GameCube has. Set the memory size to 35 MB in two
+places:
+
+1. Dolphin's memory override. Right-click the game in Dolphin, open Properties > Game Config > Editor, and add this to
+   the User Config:
+
+   ```ini
+   [Core]
+   RAMOverrideEnable = True
+   MEM1Size = 36700160
+   ```
+
+2. The disc's memory size. Write the bytes `02 30 00 00` at offset 4 of `sys/bi2.bin`. The game takes its memory size
+   from this file, not from Dolphin's setting.
+
+Don't use more memory than this. From 36 MB up, Dolphin shows some textures and text as noise.
+
+### Debug overlay
+
+In the `DEBUG` and `RELEASE` builds, press Z+Start to show the debug overlay. If you set `ShowMenuOnBoot = 1` in
+`files/rats.ini`, map your controller to both port 1 and port 2 in Dolphin first. With port 1 alone, Z+Start then
+turns the player's controls off and on instead of showing the overlay.
+
+## Code style
+
+The game code is formatted by hand, not with clang-format, and some of it looks inconsistent on purpose. The `DEBUG`
+build records which source line each piece of code came from, and the layout follows that where it can. For example,
+an `if` without braces on one line, or two statements on one line, usually means the original source had them that
+way. Assert conditions are spelled exactly as the original assert messages show them (`0==xSTFindAsset(...)`).
+
+Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their
+own line, and keeps control-statement braces on the same line.
+
+## Diffing
 
 Once the initial build succeeds, an `objdiff.json` should exist in the project root.
 
@@ -131,8 +173,11 @@ Select an object from the left sidebar to begin diffing. Changes to the project 
 
 ![](assets/objdiff.png)
 
-Credits
-=======
+## Credits
 
 **[@bluisblu](https://github.com/bluisblu)** -
 Matching `iAnim.cpp`, cleaning up includes.
+
+**[@encounter](https://github.com/encounter)** -
+Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
+[dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
