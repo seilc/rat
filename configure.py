@@ -27,7 +27,6 @@ from tools.project import (
 )
 
 # Game versions
-DEFAULT_VERSION = 0
 VERSIONS = [
     "DEBUG",       # 0
     "RELEASE",     # 1
@@ -48,7 +47,7 @@ parser.add_argument(
     "--version",
     choices=VERSIONS,
     type=str.upper,
-    default=VERSIONS[DEFAULT_VERSION],
+    required=True,
     help="version to build",
 )
 parser.add_argument(
