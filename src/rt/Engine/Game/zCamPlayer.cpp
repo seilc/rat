@@ -358,7 +358,7 @@ void zCamPlayer::set_pitch_offset(F32 pitch_offset, F32 blend_speed)
     zone.pitch_offset_speed = blend_speed;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED: needed to match (code from Incredibles GC, Incredibles PS2)
 void zCamPlayer::snap_to(const xMat4x3& mat)
 {
     if (started()) {
