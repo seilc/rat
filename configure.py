@@ -193,8 +193,10 @@ config.reconfig_deps = []
 # Can be overridden in libraries or objects
 config.scratch_preset_id = None
 
-# xParSys includes "xPTankPool.h", zToss.h "zlightweight.h": __FILE__ needs each exact file. Made on Linux with any
-# wrapper: wibo resolves file names case-insensitively, so without them __FILE__ is the file's own name
+# xDecal.cpp, xParSys.cpp and zParSysSnowsplosion.cpp include "xPTankPool.h", and zToss.h includes "zlightweight.h".
+# Both names are spelled unlike the files in the tree.
+# Linux builds get a link under each name, whatever the wrapper, since __FILE__ must keep those spellings.
+# Without the links, wibo resolves the names case-insensitively and __FILE__ takes the file's real name.
 if sys.platform == "linux":
     for alias, target in (
         ("src/rt/Engine/Core/x/xPTankPool.h", "xPtankPool.h"),
@@ -258,7 +260,7 @@ cflags_runtime = [
     "-O4,p",
 ]
 
-# Dolphin SDK flags (dolsdk2004's Makefile). D links the debug libraries, R/MD/M the release ones.
+# Dolphin SDK flags, from dolsdk2004's Makefile. DEBUG links the debug libraries, the other builds the release ones.
 cflags_sdk_base = [
     "-char unsigned",
     "-nodefaults",
@@ -293,8 +295,9 @@ cflags_sdk_release = [
 cflags_sdk = cflags_sdk_debug if version_num == 0 else cflags_sdk_release
 sdk_char_signed = ["-char signed"]
 
-# SDK_REVISION: each library's build date (YYYYMMDD) from its version string; libraries without one get the date
-# most libraries carry. OS and GX are the Nov 10 2004 patch in D/MD/M, the unpatched Apr 5 2004 ones in R.
+# SDK_REVISION is each library's build date (YYYYMMDD), read from its version string.
+# A library without one gets the date most libraries carry.
+# OS and GX are the Nov 10 2004 patch, except in RELEASE, which has the unpatched Apr 5 2004 ones.
 sdk_dates = {
     "gx": [20041110, 20040405, 20041110, 20041110][version_num],
     "os": [20041110, 20040405, 20041110, 20041110][version_num],
@@ -501,9 +504,8 @@ cflags_rat_list = [
 cflags_rat = cflags_rat_list[version_num]
 config.linker_version = "GC/2.6"
 
-# Game code prefix: include/prefix.pch++, precompiled per build with the game flags into
-# build/<version>/include/prefix.mch (found through -i build/<version>/include) and passed to
-# every game unit with -prefix (cflags_rat_base).
+# include/prefix.pch++ is precompiled once per build, with the game flags, into build/<version>/include/prefix.mch.
+# Every game unit gets it through -prefix (cflags_rat_base), found with -i build/<version>/include.
 config.precompiled_headers = [
     {
         "source": "prefix.pch++",
@@ -511,7 +513,7 @@ config.precompiled_headers = [
         "cflags": [f for f in cflags_rat if f != "-prefix prefix.mch"],
     }
 ]
-# decomp.me contexts read the prefix header itself (scratches can't use the .mch).
+# decomp.me can't use the .mch, so its contexts read the prefix header itself.
 config.context_prefixes = {"prefix.mch": Path("include/prefix.pch++")}
 
 
@@ -556,7 +558,7 @@ def MatchingFor(*versions):
     return config.version in versions
 
 
-# A game object; keyword flags become compiler flags (sym="on" -> -sym on)
+# A game object. Keyword flags become compiler flags (sym="on" -> -sym on).
 def GameObject(completed: bool, name: str, **flags: Any) -> Object:
     return Object(completed, name, extra_cflags=[f"-{flag} {value}" for flag, value in flags.items()])
 
