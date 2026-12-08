@@ -13,7 +13,7 @@ block_relocations:
 - target: 0x808080FF
 - target: 0x80CC99FF
 add_relocations:
-# Hardcoded linker-symbol and TRK addresses dtk leaves as numbers (shiftability, 2026-10-25).
+# Hardcoded linker-symbol and TRK addresses dtk leaves as numbers.
 - source: .text:0x80392B68
   type: hi
   target: _db_stack_addr

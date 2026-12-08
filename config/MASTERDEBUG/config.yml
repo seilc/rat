@@ -252,7 +252,7 @@ add_relocations:
   type: sda21
   target: "@1841!.sdata2:0x803C9140"
   addend: -4
-# Hardcoded linker-symbol and TRK addresses dtk leaves as numbers (shiftability, 2026-10-25).
+# Hardcoded linker-symbol and TRK addresses dtk leaves as numbers.
 - source: .text:0x80213B98
   type: hi
   target: _db_stack_addr
