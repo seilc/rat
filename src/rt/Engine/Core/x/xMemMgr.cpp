@@ -1367,14 +1367,14 @@ void xMemPoolFree(xMemPool* pool, void* data)
         U32 flags = pool->Flags;
 
         if (flags & 0x1) {
-            void* prev = &pool->UsedList;
+            void** prev = &pool->UsedList;
             void* curr = pool->UsedList;
             while (curr && curr != data) {
-                prev = (U8*)curr + next;
+                prev = (void**)((U8*)curr + next);
                 curr = *(void**)((U8*)curr + next);
             }
             if (curr) {
-                *(void**)prev = *(void**)((U8*)curr + next);
+                *prev = *(void**)((U8*)curr + next);
             }
         }
 
