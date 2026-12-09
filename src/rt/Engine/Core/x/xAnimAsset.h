@@ -18,7 +18,7 @@ struct xAnimAssetFile
     F32 Duration;
     F32 TimeOffset;
     U16 NumAnims[2];
-    void* RawData;
+    void** RawData;
     S32 Physics;
     S32 StartPose;
     S32 EndPose;
