@@ -20,10 +20,12 @@ See https://decomp.dev/api for an API overview.
 [discord]: https://discord.gg/dVbGFdYU6A
 
 A decompilation of a [Ratatouille prototype](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype))
-for the GameCube, from January 18, 2006. The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine),
-Heavy Iron Studios' (unofficially named) game engine for the PlayStation 2, GameCube, and Xbox. All of Heavy Iron's code
-is decompiled, the engine included, and each build matches its original executable byte for byte. The engine's own
-decompilation, [evilengine](https://github.com/seilc/evilengine), started from this one.
+for the GameCube, from January 18, 2006. All of Heavy Iron's code is decompiled, the engine included, and each build
+matches its original executable byte for byte.
+
+The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
+game engine for the PlayStation 2, GameCube, and Xbox. The engine's own decompilation,
+[evilengine](https://github.com/seilc/evilengine), started from this one.
 
 This prototype is the only known build of Ratatouille that runs on EvilEngine. Its disc holds 4 builds of the game, each
 with its debug info, and the `DEBUG` build keeps it in full. That info names the functions, types, and variables, and
