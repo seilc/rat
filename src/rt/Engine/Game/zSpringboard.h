@@ -50,12 +50,12 @@ public:
     State GetState() const { return state; }
     U8 GetType() { return asset->type; }
 
-    static U32 anChargeboardCheck(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->ChargeboardCheck(tran, anim); }
-    static U32 anCompressCheck(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->CompressCheck(tran, anim); }
-    static U32 anLaunchCheck(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->LaunchCheck(tran, anim); }
-    static U32 anLaunchCB(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->LaunchCB(tran, anim); }
-    static U32 anIdleCB(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->IdleCB(tran, anim); }
-    static U32 anCompressedCB(xAnimTransition* tran, xAnimSingle* anim, void* object) { return ((zSpringboard*)object)->CompressedCB(tran, anim); }
+    ANIM_CALLBACK(zSpringboard, ChargeboardCheck)
+    ANIM_CALLBACK(zSpringboard, CompressCheck)
+    ANIM_CALLBACK(zSpringboard, LaunchCheck)
+    ANIM_CALLBACK(zSpringboard, LaunchCB)
+    ANIM_CALLBACK(zSpringboard, IdleCB)
+    ANIM_CALLBACK(zSpringboard, CompressedCB)
 
     void Launch();
     void Compress();

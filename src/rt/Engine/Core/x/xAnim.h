@@ -174,6 +174,12 @@ struct xAnimState
 
 typedef U32(*xAnimTransitionCallback)(xAnimTransition*, xAnimSingle*, void*);
 
+#define ANIM_CALLBACK(cls, method)                                                                \
+    static U32 an##method(xAnimTransition* tran, xAnimSingle* anim, void* object)                 \
+    {                                                                                             \
+        return ((cls*)object)->method(tran, anim);                                                \
+    }
+
 struct xAnimTransition
 {
     xAnimTransition* Next;
