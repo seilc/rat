@@ -118,7 +118,7 @@ void zEGenerator_Reset(zEGenerator* egen, xScene*)
         zEGenerator_TurnOff(egen);
     }
 
-    if (zasset->moreFlags & 0x4) {
+    if (zasset->moreFlags & k_MORE_FLAGS_COLL_OFF) {
         egen->chkby = k_XENT_COLLTYPE_NONE;
     } else {
         egen->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
@@ -367,7 +367,7 @@ void zEGeneratorEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBas
         break;
 
     case eEventCollisionReset:
-        if (egen->asset->moreFlags & 0x4) {
+        if (egen->asset->moreFlags & k_MORE_FLAGS_COLL_OFF) {
             egen->chkby = k_XENT_COLLTYPE_NONE;
         } else {
             egen->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
