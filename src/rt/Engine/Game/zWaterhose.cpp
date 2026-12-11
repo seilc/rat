@@ -807,7 +807,7 @@ void zWaterhose::UpdateCollision()
 void zWaterhose::Collide(const xBound& bound)
 {
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        xSphere* player_spheres[5];
+        xSphere* player_spheres[zPlayer::MAX_EXTRA_SPHERES];
         S32 player_spheres_size = CURPLAYERS[i]->GetCollisionSpheres((const xSphere**)player_spheres);
 
         for (S32 j = 0; j < player_spheres_size; j++) {
