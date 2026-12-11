@@ -62,7 +62,7 @@ void xGridInit(xGrid* grid, const xBox* bounds, U16 nx, U16 nz, U8 ingrid_id)
 
     grid->iter_active = 0;
     grid->maxr = 0.25f * MIN(grid->csizex, grid->csizez);
-    grid->cells = (xGridBound**)xMEMALLOC_L((U32)nx * nz * sizeof(xGridBound*), 0, eMemMgrTag_EnvAbstract, 0, 64);
+    grid->cells = (xGridBound**)xMEMALLOC_L((U32)nx * nz * sizeof(xGridBound*), 0, eMemMgrTag_EnvAbstract, 0, 64); // FAKEMATCH: cast
     xASSERT_L(65, grid->cells);
     memset(grid->cells, 0, nx * nz * sizeof(xGridBound*));
 

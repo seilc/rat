@@ -259,7 +259,7 @@ st_ZDISPATCH_DATA* zDispatcher_memPool(S32 cnt)
     xVALIDATE_L(308, cnt);
     if (cnt < 1) return pool;
 
-    pool = (st_ZDISPATCH_DATA*)xMEMALLOC_L(cnt * (S32)sizeof(st_ZDISPATCH_DATA), 0, eMemMgrTag_Message, IDTAG('Z','D','S','P'), 311);
+    pool = (st_ZDISPATCH_DATA*)xMEMALLOC_L(cnt * (S32)sizeof(st_ZDISPATCH_DATA), 0, eMemMgrTag_Message, IDTAG('Z','D','S','P'), 311); // FAKEMATCH: cast
     xVALIDATE_L(312, pool);
     memset(pool, 0, cnt * sizeof(st_ZDISPATCH_DATA));
 

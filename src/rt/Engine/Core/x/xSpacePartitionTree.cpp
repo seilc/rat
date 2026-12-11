@@ -440,7 +440,7 @@ S32 xSpacePartitionTree2D::get_cell_bound(const cell* c, F32& x, F32& y, F32& r)
     x = 0.0f; y = 0.0f;
     r = cell_size[0];
     for (; c->parent != INVALID_INDEX; c = cell_list + c->parent, ++depth) {
-        S32 ix = (U32)c->cid & 1, iy = c->cid / 2;
+        S32 ix = (U32)c->cid & 1, iy = c->cid / 2; // FAKEMATCH: cast
         x += ix; y += iy;
         x *= 0.5f; y *= 0.5f;
         r *= 0.5f;
