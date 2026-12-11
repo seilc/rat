@@ -34,8 +34,7 @@ toss::toss(xEnt* ent, pointer_asset* dest_pointer, F32 arc_height, F32 speed, F3
     F32 a = -toDest.y;
     F32 b = -2.0f * arc_height * dist;
     F32 c = arc_height * dist * dist;
-    F32 m0;
-    F32 m1;
+    F32 m0, m1;
     U32 num = xMathSolveQuadratic(a, b, c, &m0, &m1);
     xASSERT_L(69, num>0);
     peakDist = m0;
