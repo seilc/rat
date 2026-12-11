@@ -57,7 +57,7 @@ U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags)
         return NULL;
     U32 fsize = iFileGetSize(&file);
 
-    if (*size) {
+    if (*size) { // FAKEMATCH: invented condition
     }
 
     fsize += 31;

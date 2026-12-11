@@ -637,8 +637,8 @@ void zPlayerJump::Move(xScene* s, F32 dt, xEntFrame* frame)
     } else {
 #if RT_FIRST_PLAYABLE
         F32 fallTime = time - JUMP_TIME_TOTAL;
-        if (fallTime > 1.0f) {
-            fallTime = 1.0f;
+        if (fallTime > 1.0f) { // FAKEMATCH: invented condition
+            fallTime = 1.0f; // FAKEMATCH: dead store
         }
         frame->dpos.y += JUMP_FLOAT * (time - JUMP_TIME_TOTAL) * dt;
 #else
