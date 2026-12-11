@@ -236,7 +236,7 @@ void zLightningInit()
         sLightning[i].sndHandle = XSNDMGR_INVALID_SND_HANDLE;
     }
 
-    sLightningParticleRaster = (RwTexture*)xSTFindAsset(HASH_lightning, NULL);
+    sLightningParticleRaster = (RwTexture*)xSTFindAsset(HASH_lightning);
 
     posArray = (xVec3*)xMEMALLOC_L(MAX_LIGHTNING_POINTS * sizeof(xVec3), 0, eMemMgrTag_Lightning, 0, 304);
 
@@ -359,13 +359,13 @@ zLightning* _zLightningAdd(LightningAdd* add)
 
     if (add->isMain) {
         xASSERT_FMT_L(484, add->mainTexture, "Please include a texture for the main bolt of the lightning effect");
-        RwTexture* tex = (RwTexture*)xSTFindAsset(add->mainTexture, NULL);
+        RwTexture* tex = (RwTexture*)xSTFindAsset(add->mainTexture);
         if (tex) {
             l->mainTexture = RwTextureGetRaster(tex);
         }
 
         xASSERT_FMT_L(492, add->branchTexture, "Please include a texture for the branch bolts of the lightning effect");
-        tex = (RwTexture*)xSTFindAsset(add->branchTexture, NULL);
+        tex = (RwTexture*)xSTFindAsset(add->branchTexture);
         if (tex) {
             l->branchTexture = RwTextureGetRaster(tex);
         }

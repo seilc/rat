@@ -553,7 +553,7 @@ static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*,
                 sndhandle = npc->play_sound(snd);
             } else {
                 xEnt* EntObject = (xEnt*)object;
-                sndhandle = xSndMgrPlay(xSndMgrGetSoundGroup(snd->ID), xSnd_FOLLOW, NULL, NULL, EntObject, NULL, NULL);
+                sndhandle = xSndMgrPlay(xSndMgrGetSoundGroup(snd->ID), xSnd_FOLLOW, NULL, NULL, EntObject);
             }
         }
     }

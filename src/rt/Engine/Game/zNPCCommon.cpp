@@ -458,7 +458,7 @@ static void onChange(const tweak_info& info); // UNUSED
 xModelInstance* zNPCCommonFindFXModel(U32 modelID)
 {
     xModelInstance* minstance = NULL;
-    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID, NULL);
+    RpAtomic* imodel = (RpAtomic*)xSTFindAsset(modelID);
     if (imodel) {
         minstance = xModelInstanceAlloc(imodel, NULL, 0);
         xModelInstanceSetIDSafe_L(827, minstance, modelID);
@@ -521,7 +521,7 @@ zNPCCommon::~zNPCCommon()
 
 void zNPCCommon::SceneSetup()
 {
-    whiteTex = (RwTexture*)xSTFindAsset(xStrHash("npc_freezing_white"), NULL);
+    whiteTex = (RwTexture*)xSTFindAsset(xStrHash("npc_freezing_white"));
 
     sNPCCommonDestroyShieldGeneratorSparks.SetDefaults();
     sNPCCommonDestroyShieldGeneratorSparks.num_sparks = 10;
@@ -708,11 +708,11 @@ void zNPCCommon::timestep(xScene* xscn, F32 dt)
                     boneIndex = 0;
                 }
                 if (boneIndex == 0) {
-                    xShadowSimple_Add(simpShadow, this, shadow_radius, 1.0f);
+                    xShadowSimple_Add(simpShadow, this, shadow_radius);
                 } else {
                     xMat4x3 boneMat;
                     xModelGetBoneMat(boneMat, *model, boneIndex);
-                    xShadowSimple_Add(simpShadow, &boneMat, shadow_radius, 1.0f);
+                    xShadowSimple_Add(simpShadow, &boneMat, shadow_radius);
                 }
             }
         }
@@ -725,7 +725,7 @@ void zNPCCommon::timestep(xScene* xscn, F32 dt)
             }
 
             if (draw_npc_bounds) {
-                xDrawSetColor(0, 0, 255, 255);
+                xDrawSetColor(0, 0, 255);
                 switch (bound.type) {
                 case k_XBOUNDTYPE_SPHERE:
                     xDrawSphere(&bound.sph);
@@ -938,7 +938,7 @@ void zNPCCommon::update_npc(F32 dt)
         xMat3x3RMulVec(&disp, &npcDrive.driver->frame->mat, &disp);
         frame->mat.pos += disp;
     } else {
-        xEntDriveUpdate(&npcDrive, globals.sceneCur, dt, NULL);
+        xEntDriveUpdate(&npcDrive, globals.sceneCur, dt);
     }
 
     UpdateBlurs(dt);
@@ -1377,7 +1377,7 @@ void zNPCCommon::init(zNPCInstance* init_inst)
 #endif
 
     if (commonFlags.cast_shadow) {
-        xShadowSimple_CacheInit(simpShadow, this, 0x50);
+        xShadowSimple_CacheInit(simpShadow, this);
         if (commonFlags.complex_shadow) {
             shadow_strength = 0.3f;
         } else {
@@ -1430,15 +1430,15 @@ void zNPCCommon::SetDefaultLightKit()
     xEnvAsset* easset = zen->easset;
 
     if (easset->objectLightKit) {
-        lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
     }
 
     if (!lightKit && easset->bspLightKit) {
-        lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit);
     }
 
     if (npcAsset->lightKitID) {
-        lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID, NULL);
+        lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID);
     }
 
     xASSERT_DESIGN_L(2259, lightKit && model, "Bad initialization... Cannot set the default enemy light kit!");

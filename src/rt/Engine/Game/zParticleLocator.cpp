@@ -1201,7 +1201,7 @@ void zParticleLocator::debug_render()
         xDrawMarker(&center, 0.5f, 0);
         break;
     case zParticleAsset::VOLUME_SPHERE:
-        xDrawSphere(&center, radius, 0xC0006);
+        xDrawSphere(&center, radius);
         break;
     case zParticleAsset::VOLUME_CIRCLE:
         xDrawArc(amat, radius, debug->asset->volume.circle.arc_length, 16);

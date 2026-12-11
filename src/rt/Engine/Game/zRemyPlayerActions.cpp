@@ -664,7 +664,7 @@ void zRemyPlayerCarry::TryGrab()
 
 #if DEBUG || RELEASE
         if (drawGrabCheck) {
-            xDrawSetColor(0, 0, 255, 255);
+            xDrawSetColor(0, 0, 255);
             xBoundDraw(&carryableObject->bound);
         }
 #endif
@@ -852,7 +852,7 @@ void zRemyPlayerUseHide::Update(F32 dt)
     player->DefaultUpdate(dt);
 
     if (GetCommonPlayer()->Get_Hidden()) {
-        xDrawSetColor(0, 100, 100, 255);
+        xDrawSetColor(0, 100, 100);
         xDrawSphere2(xEntGetPos(player), 3.0f, 16);
     }
 }
@@ -909,7 +909,7 @@ void zRemyPlayerUseAttract::Update(F32 dt)
     player->DefaultUpdate(dt);
 
     if (xEntIsMagnetic(GetCommonPlayer()->carry.grabbed)) {
-        xDrawSetColor(0, 255, 255, 255);
+        xDrawSetColor(0, 255, 255);
         xDrawCircle(xEntGetPos(GetCommonPlayer()->carry.grabbed), sREMYUSEATTRACT_RADIUS, 16);
         sREMYUSEATTRACT_RADIUS -= 15.0f * dt;
         if (sREMYUSEATTRACT_RADIUS < 0.0f) {
@@ -969,7 +969,7 @@ void zRemyPlayerUseRepel::Update(F32 dt)
     player->DefaultUpdate(dt);
 
     if (xEntIsMagnetic(GetCommonPlayer()->carry.grabbed)) {
-        xDrawSetColor(255, 0, 0, 255);
+        xDrawSetColor(255, 0, 0);
         xDrawCircle(xEntGetPos(GetCommonPlayer()->carry.grabbed), sREMYUSEATTRACT_RADIUS, 16);
         sREMYUSEATTRACT_RADIUS += 15.0f * dt;
         if (sREMYUSEATTRACT_RADIUS > 10.0f) {
@@ -1055,7 +1055,7 @@ void zRemyPlayerUseGlide::Update(F32 dt)
 {
     player->DefaultUpdate(dt);
 
-    xDrawSetColor(0, 100, 100, 255);
+    xDrawSetColor(0, 100, 100);
     xVec3 position;
     xVec3Copy(&position, xEntGetPos(GetCommonPlayer()->carry.grabbed));
     xDrawSphere2(&position, 3.0f, 16);

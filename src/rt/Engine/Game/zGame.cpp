@@ -303,7 +303,7 @@ static void zGameInit_Guts(U32 theSceneID)
     zNPC::init_system();
 
     zGameInitPlayer(theSceneID);
-    zCamReset(true);
+    zCamReset();
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         CURPLAYERS[i]->SceneEnter(globals.sceneCur);
@@ -1854,7 +1854,7 @@ static void zGameResetPlayerToSceneStart()
         frame->rot.axis = xVec3::m_UnitAxisY;
         xMat3x3Euler(&CURPLAYERS[0]->frame->mat, frame->rot.angle, 0.0f, 0.0f);
         xMat4x3Copy((xMat4x3*)CURPLAYERS[0]->model->Mat, &frame->mat);
-        zCamReset(true);
+        zCamReset();
     } else {
         xMarkerAsset* marker = (xMarkerAsset*)xSTFindAsset(sPlayerMarkerStartID);
 

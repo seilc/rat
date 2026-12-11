@@ -442,7 +442,7 @@ void zForceFieldEffect::create_sphere_mesh()
 
 void zForceFieldEffect::load_energy_raster()
 {
-    RwTexture* texture = !energy::texture ? NULL : (RwTexture*)xSTFindAsset(energy::texture, NULL);
+    RwTexture* texture = !energy::texture ? NULL : (RwTexture*)xSTFindAsset(energy::texture);
     energy_raster = !texture ? NULL : RwTextureGetRaster(texture);
 }
 
@@ -639,7 +639,7 @@ void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3
 
 void zForceFieldEffect::SceneSetup()
 {
-    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_shield_arc"), NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_shield_arc"));
 
     xParticleBatchSystem batch_system;
     batch_system.context = NULL;

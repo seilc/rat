@@ -236,14 +236,14 @@ void zShrapnel_GameInit()
 void zShrapnel_FragShrapnelSceneInit(zFragShrapnelAsset* asset)
 {
     if (asset->shrapnelID) {
-        asset->shrapAsset = (zShrapnelAsset*)xSTFindAsset(asset->shrapnelID, NULL);
+        asset->shrapAsset = (zShrapnelAsset*)xSTFindAsset(asset->shrapnelID);
     }
 }
 
 void zShrapnel_ProjectileSceneInit(zFragProjectileAsset* asset)
 {
     if (asset->modelInfoID) {
-        asset->modelFile = (RpAtomic*)xSTFindAsset(asset->modelInfoID, NULL);
+        asset->modelFile = (RpAtomic*)xSTFindAsset(asset->modelInfoID);
     }
 
     if (asset->_scaleCurveID) {
@@ -251,7 +251,7 @@ void zShrapnel_ProjectileSceneInit(zFragProjectileAsset* asset)
     }
 
     if (asset->childID) {
-        asset->child = (zShrapnelAsset*)xSTFindAsset(asset->childID, NULL);
+        asset->child = (zShrapnelAsset*)xSTFindAsset(asset->childID);
     }
 }
 
@@ -290,15 +290,15 @@ void zShrapnel_SmokeSceneInit(zFragSmokeAsset* asset)
 void zShrapnel_GooSceneInit(zFragGooAsset* asset)
 {
     if (asset->dropModelInfoID) {
-        asset->dropModelFile = (RpAtomic*)xSTFindAsset(asset->dropModelInfoID, NULL);
+        asset->dropModelFile = (RpAtomic*)xSTFindAsset(asset->dropModelInfoID);
     }
 
     if (asset->splatModelInfoID) {
-        asset->splatModelFile = (RpAtomic*)xSTFindAsset(asset->splatModelInfoID, NULL);
+        asset->splatModelFile = (RpAtomic*)xSTFindAsset(asset->splatModelInfoID);
     }
 
     if (asset->splatSndID) {
-        asset->splatSnd = (zShrapnelAsset*)xSTFindAsset(asset->splatSndID, NULL);
+        asset->splatSnd = (zShrapnelAsset*)xSTFindAsset(asset->splatSndID);
     }
 
     xTWEAK_BOOL("FX|Shrapnel|Goo|DrawBoundingSphere", &GOO_DRAW_BOUNDING_SPHERE, NULL, NULL, 0);
@@ -668,7 +668,7 @@ inline void zShrapnel_GameInit_Cinematic()
 inline void zShrapnel_SceneInit_Cinematic()
 {
     const char* dummyModel = "light_card_b_tl";
-    sCinModel = (RpAtomic*)xSTFindAsset(xStrHash(dummyModel), NULL);
+    sCinModel = (RpAtomic*)xSTFindAsset(xStrHash(dummyModel));
 }
 
 // UNUSED: needed to match (code from Incredibles GC, TSSM GC, BFBB GC)
@@ -1204,8 +1204,8 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
         xASSERT_L(1548, easset->objectLightKit);
-        xModelSetLightKit(goo->dropModel, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
-        xModelSetLightKit(goo->splatModel, (xLightKit*)xSTFindAsset(easset->objectLightKit, NULL), 0.0f);
+        xModelSetLightKit(goo->dropModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
+        xModelSetLightKit(goo->splatModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
 
         xEntDriveSimpleInit(&goo->drivenData, (xMat4x3*)goo->splatModel->Mat);
 
@@ -1216,7 +1216,7 @@ bool zFrag_DefaultInit(zFrag* frag, zFragAsset* fasset)
         goo->decalContext.curve = NULL;
         goo->decalContext.uv[0].assign(0.0f, 0.0f);
         goo->decalContext.uv[1].assign(1.0f, 1.0f);
-        goo->decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_smear_reg"), NULL);
+        goo->decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_smear_reg"));
         goo->decalContext.life = GOO_FADE_TIME;
         goo->decalContext.max_dist = 3.0f;
         goo->decalContext.size.assign(1.0f, 1.0f);

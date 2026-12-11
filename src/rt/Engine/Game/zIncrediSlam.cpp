@@ -414,7 +414,7 @@ void zIncrediSlam::Start(const xMat4x3& _startMat, F32 _hitRadius, S16 _hitPoint
         xCameraFXShake(shake_time, shake_mag, shake_cycle_max, shake_rot_mag, shake_radius, &cfg->center.pos, NULL, true);
     }
 
-    xSndMgrPlay(sound, 0, NULL, NULL, NULL, NULL, NULL);
+    xSndMgrPlay(sound, 0, NULL);
 
     isActive = true;
 

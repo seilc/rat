@@ -1849,14 +1849,14 @@ void zMinigame::Update(F32 dt)
                             eEventPadPressStart
                         };
 
-                        zEntEvent(replyToID, eEventCMG_DDRSuccess, 0.0f, 0.0f, 0.0f, 0.0f);
-                        zEntEvent(replyToID, eventMap[input->input], 0.0f, 0.0f, 0.0f, 0.0f);
+                        zEntEvent(replyToID, eEventCMG_DDRSuccess, 0.0f);
+                        zEntEvent(replyToID, eventMap[input->input], 0.0f);
                         zMiniME::NewGoodFX();
 
                         groupOr = true;
                     } else if (delta > 0.15f && delta <= 0.3f) {
                         zMINIME_PRINT("%6.2f bad input1 %d %6.3f delta %6.3f\n", t, input->input, input->time, delta);
-                        zEntEvent(replyToID, eEventCMG_DDRFailure, 0.0f, 0.0f, 0.0f, 0.0f);
+                        zEntEvent(replyToID, eEventCMG_DDRFailure, 0.0f);
                         groupAnd = false;
                     }
                 } else {
@@ -1864,7 +1864,7 @@ void zMinigame::Update(F32 dt)
                         if (t - last_hit[input->input] > 0.3f) {
                             zMINIME_PRINT(
                                 "%6.2f bad input2 %d %6.3f delta %6.3f\n", t, input->input, input->time, delta);
-                            zEntEvent(replyToID, eEventCMG_DDRFailure, 0.0f, 0.0f, 0.0f, 0.0f);
+                            zEntEvent(replyToID, eEventCMG_DDRFailure, 0.0f);
                             groupAnd = false;
                         }
                     }
@@ -1875,10 +1875,10 @@ void zMinigame::Update(F32 dt)
                         zMINIME_PRINT("group stop (type %d)\n", groupType);
 
                         if (((groupType & 1) && groupAnd) || ((groupType & 2) && groupOr)) {
-                            zEntEvent(replyToID, eEventCMG_DDRGroupSuccess, 0.0f, 0.0f, 0.0f, 0.0f);
+                            zEntEvent(replyToID, eEventCMG_DDRGroupSuccess, 0.0f);
                             zMINIME_PRINT("group success\n");
                         } else {
-                            zEntEvent(replyToID, eEventCMG_DDRGroupFailure, 0.0f, 0.0f, 0.0f, 0.0f);
+                            zEntEvent(replyToID, eEventCMG_DDRGroupFailure, 0.0f);
                             zMINIME_PRINT("group failure\n");
                         }
                     }
@@ -1974,7 +1974,7 @@ void zMinigame::Render()
 
     for (S32 i = 1; i < ARRAY_LENGTH(textures); i++) {
         if (!textures[i].texture) {
-            textures[i].texture = (RwTexture*)xSTFindAsset(textures[i].id, NULL);
+            textures[i].texture = (RwTexture*)xSTFindAsset(textures[i].id);
         }
     }
 
@@ -2038,7 +2038,7 @@ namespace {
 void zMiniME::NewGoodFX()
 {
     if (!sGoodFXTex) {
-        sGoodFXTex = (RwTexture*)xSTFindAsset(HASH_ui_cake_reticle, NULL);
+        sGoodFXTex = (RwTexture*)xSTFindAsset(HASH_ui_cake_reticle);
     }
 
     if (sNumGoodFX < MAX_GOOD_FX) {
@@ -2351,26 +2351,26 @@ void zAnalogInputTwiddler::Update(F32)
     case 0:
         switch (asset->axis) {
         case 0:
-            zEntEvent(twiddlee, eEventRotToAbsoluteX, val, 0.015f, 0.0f, 0.0f);
+            zEntEvent(twiddlee, eEventRotToAbsoluteX, val, 0.015f);
             break;
         case 1:
-            zEntEvent(twiddlee, eEventRotToAbsoluteY, val, 0.015f, 0.0f, 0.0f);
+            zEntEvent(twiddlee, eEventRotToAbsoluteY, val, 0.015f);
             break;
         case 2:
-            zEntEvent(twiddlee, eEventRotToAbsoluteZ, val, 0.015f, 0.0f, 0.0f);
+            zEntEvent(twiddlee, eEventRotToAbsoluteZ, val, 0.015f);
             break;
         }
         break;
     case 1:
         switch (asset->axis) {
         case 0:
-            zEntEvent(twiddlee, eEventTransToAbsoluteX, val, 0.015f, 0.0f, 0.0f);
+            zEntEvent(twiddlee, eEventTransToAbsoluteX, val, 0.015f);
             break;
         case 1:
-            zEntEvent(twiddlee, eEventTransToAbsoluteY, val, 0.015f, 0.0f, 0.0f);
+            zEntEvent(twiddlee, eEventTransToAbsoluteY, val, 0.015f);
             break;
         case 2:
-            zEntEvent(twiddlee, eEventTransToAbsoluteZ, val, 0.015f, 0.0f, 0.0f);
+            zEntEvent(twiddlee, eEventTransToAbsoluteZ, val, 0.015f);
             break;
         }
         break;
@@ -2513,7 +2513,7 @@ U32 pourBarTexID = 0xD0E52711;
 
 void zCMGPourWidget::Render()
 {
-    RwTexture* tex = (RwTexture*)xSTFindAsset(pourBarTexID, NULL);
+    RwTexture* tex = (RwTexture*)xSTFindAsset(pourBarTexID);
     if (!tex) {
         return;
     }

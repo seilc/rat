@@ -360,7 +360,7 @@ void zPlayerTightrope::TightropeMove(F32 dt, xEntFrame* frame, const zContextObj
         xDrawSetColor(g_YELLOW);
         xVec3 drawPos;
         tightrope->GetCurve()->evaluate(orientationLookAheadU, drawPos);
-        xDrawSphere(&drawPos, lookAheadDist, 0xC0006);
+        xDrawSphere(&drawPos, lookAheadDist);
         xVec3 drawDir = lookAheadSplineDir;
         drawDir.y = 0.0f;
         drawDir.normalize();

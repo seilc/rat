@@ -553,7 +553,7 @@ void zMiniGameRatOnBallPlayer::Render()
         model->Mat->pos.y += 2.0f;
         xEntShow(this);
         xEntRender(this);
-        xShadowSimple_Add(simpShadow, this, 2.1f, 1.0f);
+        xShadowSimple_Add(simpShadow, this, 2.1f);
 
         if (ballModel) {
             xModelSetScale(ballModel, 1.0f);
@@ -574,7 +574,7 @@ void zMiniGameRatOnBallPlayer::Render()
             model->Mat->pos.y += 2.0f * scale;
             xEntShow(this);
             xEntRender(this);
-            xShadowSimple_Add(simpShadow, this, 2.1f * scale, 1.0f);
+            xShadowSimple_Add(simpShadow, this, 2.1f * scale);
 
             if (ballModel) {
                 xModelSetScale(ballModel, scale);

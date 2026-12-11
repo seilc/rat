@@ -642,7 +642,7 @@ void zLaserBeam::load_beam_raster()
     beam_raster = NULL;
     if (!asset->beam.texture) return;
 
-    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->beam.texture, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->beam.texture);
     if (!texture) return;
     beam_raster = RwTextureGetRaster(texture);
     xFXHighDynamicRangeTunePalette(beam_raster, 1.0f);
@@ -652,7 +652,7 @@ void zLaserBeam::load_ribbon()
 {
     ribbon = NULL;
     if (!asset->ribbon.texture) return;
-    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->ribbon.texture, NULL);
+    RwTexture* texture = (RwTexture*)xSTFindAsset(asset->ribbon.texture);
     if (!texture) return;
 
     if (asset->ribbon.life_time <= 0.0f) return;
@@ -1472,7 +1472,7 @@ void zLaserBeam::refresh_color_anim_tweaks()
     sprintf(prefix, "FX|Laser Beam|%s|color_anim_data|", debug->name);
 
     if (debug->color_anim_tweaking != -1) {
-        xDebugRemoveTweaks(prefix, NULL, NULL);
+        xDebugRemoveTweaks(prefix);
         copy_color_anim(*debug, *asset, debug->color_anim_tweaking);
     }
 

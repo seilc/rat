@@ -160,7 +160,7 @@ xAnimState* add_anim_state(xAnimTable* table, U32 id, const char* name, xAnimSta
         return NULL;
 
     id = xStrHashCat(id, ".anm");
-    void* anim_data = xSTFindAsset(id, NULL);
+    void* anim_data = xSTFindAsset(id);
     if (!anim_data) {
         xASSERT_FMT_L(204, false, "Missing animation 0x%08x", id);
         return NULL;

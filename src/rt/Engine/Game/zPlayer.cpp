@@ -196,14 +196,14 @@ void zPlayer::Init(xEntAsset* asset)
     entShadow = &entShadow_embedded;
     simpShadow = &simpShadow_embedded;
 
-    xShadowSimple_CacheInit(simpShadow, this, 0x50);
+    xShadowSimple_CacheInit(simpShadow, this);
     xVec3Copy(&entShadow->pos, &asset->pos);
     xVec3Init(&entShadow->vec, 0.0f, 1.0f, 0.0f);
     entShadow->shadowModel = NULL;
 
     xEntPlayerAsset* plyrAsset = (xEntPlayerAsset*)((xLinkAsset*)(asset + 1) + linkCount);
     if (plyrAsset->lightKitID) {
-        xLightKit* pLightKit = (xLightKit*)xSTFindAsset(plyrAsset->lightKitID, NULL);
+        xLightKit* pLightKit = (xLightKit*)xSTFindAsset(plyrAsset->lightKitID);
         if (pLightKit && pLightKit->tagID != IDTAG('T','I','K','L')) {
             pLightKit = NULL;
         }
@@ -224,7 +224,7 @@ void zPlayer::Init(xEntAsset* asset)
     if (!lorezModelID)
         lorezModel = hirezModel;
     else {
-        RpAtomic* file = (RpAtomic*)xSTFindAsset(lorezModelID, NULL);
+        RpAtomic* file = (RpAtomic*)xSTFindAsset(lorezModelID);
         xASSERT_L(327, file != NULL);
         lorezModel = xEntLoadModel(NULL, file);
         xASSERT_L(329, lorezModel);
@@ -279,7 +279,7 @@ void zPlayer::Init(xEntAsset* asset)
     reticleTarget = NULL;
     reticleRot = 0.0f;
     reticleAlpha = 0.0f;
-    reticleModel = (RpAtomic*)xSTFindAsset(HASH_target_reticle, NULL);
+    reticleModel = (RpAtomic*)xSTFindAsset(HASH_target_reticle);
 
     mblur_setup();
     if (model->Anim)
@@ -895,9 +895,9 @@ void zPlayer::RenderTransparent(F32 alpha)
 
     U8 player_trans = int_alpha;
 
-    iDrawSetFBMSK(0xFFFFFFFF, 0xFFFFFF, true);
+    iDrawSetFBMSK(0xFFFFFFFF, 0xFFFFFF);
     xModelRender(model);
-    iDrawSetFBMSK(0, 0xFFFFFF, true);
+    iDrawSetFBMSK(0, 0xFFFFFF);
 
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLFRONT);
     xModelInstance* minst = model;
