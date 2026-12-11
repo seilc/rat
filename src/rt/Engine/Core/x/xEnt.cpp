@@ -1370,7 +1370,7 @@ static void xEntRotationToMatrix(xEntFrame* frame)
     xASSERT_L(2661, frame);
 
     if (frame->mode & k_XENT_SET_DROT) {
-        if (frame->mode & 0x400) {
+        if (frame->mode & k_XENT_DROT_EULER) {
             xVec3AddTo(&frame->rot.axis, &frame->drot.axis);
             xMat3x3Euler(&frame->mat, frame->rot.axis.x, frame->rot.axis.y, frame->rot.axis.z);
         } else {
@@ -1396,7 +1396,7 @@ void xEntMotionToMatrix(xEnt* ent, xEntFrame* frame)
     }
 
     if (frame->mode & k_XENT_SET_DPOS) {
-        if (frame->mode & 0x800) {
+        if (frame->mode & k_XENT_LOCAL_DPOS) {
             xMat3x3RMulVec(&frame->setDpos(), &frame->mat, &frame->getDpos());
         }
 
@@ -1404,8 +1404,8 @@ void xEntMotionToMatrix(xEnt* ent, xEntFrame* frame)
         ent->frame->setDpos().assign(0.0f);
     }
 
-    if (frame->mode & 0x8) {
-        if (frame->mode & 0x800) {
+    if (frame->mode & k_XENT_SET_DVEL) {
+        if (frame->mode & k_XENT_LOCAL_DPOS) {
             xMat3x3RMulVec(&frame->dvel, &frame->mat, &frame->dvel);
         }
 
