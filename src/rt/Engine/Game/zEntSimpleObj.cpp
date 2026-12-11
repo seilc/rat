@@ -585,7 +585,7 @@ void zEntSimpleObj_Init(zEntSimpleObj* ent, xEntAsset* asset, bool physparams, b
                 ent->destructible->has_animation = true;
 
                 if (ent->destructible->dstates->animList) {
-                    ent->anim = *(void**)ent->destructible->dstates->animList->animData;
+                    ent->anim = *ent->destructible->dstates->animList->animData;
                 }
 
 #if DEBUG || RELEASE
@@ -757,7 +757,7 @@ void zEntSimpleObj_Reset(zEntSimpleObj* ent, xScene*)
             ent->destructible->has_animation = true;
 
             if (ent->destructible->dstates->animList) {
-                ent->anim = *(void**)ent->destructible->dstates->animList->animData;
+                ent->anim = *ent->destructible->dstates->animList->animData;
             }
         }
     }

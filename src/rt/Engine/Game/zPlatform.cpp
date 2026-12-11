@@ -212,7 +212,7 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
         plat->destructible->has_animation = true;
 
         if (plat->destructible->dstates->animList) {
-            plat->anim = *(void**)plat->destructible->dstates->animList->animData;
+            plat->anim = *plat->destructible->dstates->animList->animData;
         }
 
 #if DEBUG || RELEASE
@@ -338,7 +338,7 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
             plat->destructible->has_animation = true;
 
             if (plat->destructible->dstates->animList) {
-                plat->anim = *(void**)plat->destructible->dstates->animList->animData;
+                plat->anim = *plat->destructible->dstates->animList->animData;
             }
         }
     }
