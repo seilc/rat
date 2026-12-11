@@ -25,7 +25,7 @@
 
 #define ISODD(x) ((x)&1)
 
-#define XSG_NOOP
+#define XSG_NOOP // GUESSED NAME
 
 #if DEBUG || RELEASE
 #define XSG_PRINT DBprintf
@@ -127,7 +127,7 @@ S32 xSGDone(st_XSAVEGAME_DATA* xsgdata)
         XSG_PRINT(DBML_VDBG, "xSGD: Save Aborted - releasing instance\n");
     }
 
-    XSG_NOOP("EndPoint", 0);
+    XSG_NOOP("EndPoint", 0); // FAKEMATCH: invented arguments
 
     if (xsgdata->isgsess) {
         iSGSessionEnd(xsgdata->isgsess);
@@ -549,7 +549,7 @@ S32 xSGProcess(st_XSAVEGAME_DATA* xsgdata)
             if (!rc) result = FALSE;
         }
 
-        XSG_NOOP("MidPoint *clients processed* ", 0);
+        XSG_NOOP("MidPoint *clients processed* ", 0); // FAKEMATCH: invented arguments
 
         if (result) {
             rc = xSG_sv_bldchksum(xsgdata);
@@ -1047,7 +1047,7 @@ S32 xSG_sv_prepdest(st_XSAVEGAME_DATA* xsgdata)
         result = FALSE;
     } else {
         xsgdata->memsize = xsgdata->cltmax + xsgdata->chdrneed + 16;
-        XSG_NOOP("Preliminary", 0);
+        XSG_NOOP("Preliminary", 0); // FAKEMATCH: invented arguments
         xsgdata->membuf = (char*)xMEMPUSHTEMP_L(xsgdata->memsize, 'XSGS', 1832);
         xASSERT_L(1833, xsgdata->membuf);
         if (!xsgdata->membuf) {
@@ -1116,7 +1116,7 @@ S32 xSG_sv_bldchksum(st_XSAVEGAME_DATA* xsgdata)
     char* bufptr = NULL;
     S32 bufamt = 0;
 
-    XSG_NOOP(xsgdata->membuf, xsgdata->memsize);
+    XSG_NOOP(xsgdata->membuf, xsgdata->memsize); // FAKEMATCH: invented arguments
 
     xASSERT_L(1921, xsgdata->readsize==xsgdata->loadsize);
 
@@ -1262,7 +1262,7 @@ S32 xSG_sv_commit(st_XSAVEGAME_DATA* xsgdata)
     xASSERT_L(2117, !(xsgdata->stage & XSG_STG_ABORT));
     xASSERT_L(2118, xsgdata->mode == XSG_MODE_SAVE);
 
-    XSG_NOOP(0, 0);
+    XSG_NOOP(0, 0); // FAKEMATCH: invented arguments
 
     XSG_PRINT(DBML_VDBG, "Committing Save Game to disk\n");
 
@@ -1385,7 +1385,7 @@ S32 xSG_ld_validate(st_XSAVEGAME_DATA* xsgdata)
 {
     S32 result = TRUE;
 
-    XSG_NOOP(xsgdata->loadbuf, xsgdata->loadsize);
+    XSG_NOOP(xsgdata->loadbuf, xsgdata->loadsize); // FAKEMATCH: invented arguments
 
     xASSERT_L(2328, xsgdata->readsize<=xsgdata->loadsize);
     xsgdata->loadsize = xsgdata->readsize;
