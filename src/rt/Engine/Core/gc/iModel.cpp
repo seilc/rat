@@ -368,6 +368,7 @@ static RpAtomic* iModelCacheAtomic(RpAtomic* model)
 {
     return model;
 
+    // FAKEMATCH: dead code after return
     U32 maddr;
     U8* a_ptr, *g_ptr, *m_ptr;
     U32 a_len, g_len, m_len, tot_len;

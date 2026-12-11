@@ -1542,6 +1542,7 @@ void PadHistory::Render()
 {
     return;
 
+    // FAKEMATCH: dead code after return
     PadValue* val;
     F32 lx, ly;
     DECOMP_FORCEREGISTER(val);

@@ -2204,6 +2204,7 @@ static S32 iSG_mc_fread(st_ISG_MEMCARD_DATA* mcdata, char* buf, S32 bufsize, S32
 
     return iSG_mcqa_fread(mcdata, buf, bufsize, skipbyte);
 
+    // FAKEMATCH: dead code after return
     DECOMP_FORCEREGISTER(rc);
     DECOMP_FORCEREGISTER(rc);
     DECOMP_FORCEREGISTER(rc);
@@ -2313,6 +2314,7 @@ static S32 iSG_mc_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)
 
     return iSG_mcqa_fwrite(mcdata, data, n);
 
+    // FAKEMATCH: dead code after return
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEREGISTER(mcdata);
     DECOMP_FORCEVREGS(mcdata);

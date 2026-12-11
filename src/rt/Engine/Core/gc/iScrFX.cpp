@@ -118,8 +118,8 @@ static void iCameraOverlayRender(RwCamera*, RwRaster* ras, RwRGBA col)
 
 S32 iScrFxMotionBlurOpen(RwCamera* camera)
 {
-    (void)camera;
     return 0;
+    (void)camera; // FAKEMATCH: dead code after return
 }
 
 S32 iScrFxCameraDestroyed(RwCamera*)
