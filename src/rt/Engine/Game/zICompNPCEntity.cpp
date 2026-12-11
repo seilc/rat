@@ -502,7 +502,7 @@ bool zICompNPCEntity::IsAnimationTranstitionFinished(U32 AnimationID)
 
 bool zICompNPCEntity::SystemEvent(xBase*, xBase*, U32 to_event, const F32*, xBase*, U32)
 {
-    (void)to_event;
+    (void)to_event; // FAKEMATCH: unused reference
     return false;
 }
 

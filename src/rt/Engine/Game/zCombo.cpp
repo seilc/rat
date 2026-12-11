@@ -17,8 +17,8 @@ void zCombo_Add(F32 points, zComboType type)
 {
     S32 rewardLevel;
     DECOMP_FORCEREGISTER(rewardLevel);
-    (void)points;
-    (void)type;
+    (void)points; // FAKEMATCH: unused reference
+    (void)type; // FAKEMATCH: unused reference
 }
 
 DECOMP_FORCEACTIVE(

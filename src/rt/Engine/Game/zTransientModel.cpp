@@ -136,7 +136,7 @@ namespace
 
     void get_scene_parameters(S32& emitters_max, S32& instances_max)
     {
-        (void)globals;
+        (void)globals; // FAKEMATCH: unused reference
         emitters_max = DEFAULT_EMITTERS_MAX;
         instances_max = DEFAULT_INSTANCES_MAX;
     }

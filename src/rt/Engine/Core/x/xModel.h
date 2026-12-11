@@ -156,7 +156,7 @@ inline bool xModelPoolStressTesting()
 #define xModelInstanceSetID(m, id) xModelInstanceSetID_L(__LINE__, m, id)
 #define xModelInstanceSetID_L(line, m, id)                                                        \
     xModelInstanceCheckAlloc_L(line, m, xSTAssetName(id));                                        \
-    (void)(m);                                                                                    \
+    (void)(m); /* FAKEMATCH: unused reference */                                                  \
     (m)->modelID = (id)
 
 #define xModelInstanceSetIDSafe(m, id) xModelInstanceSetIDSafe_L(__LINE__, m, id)
