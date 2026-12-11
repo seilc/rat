@@ -966,7 +966,7 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
         S16 idx = heap->opp_heap[i];
         if (idx != -1) {
             xMemHeap* other = &gxHeap[idx];
-            other = &gxHeap[idx];
+            other = &gxHeap[idx]; // FAKEMATCH: dead store
             xHeapState* op = &other->state[other->state_idx];
             U32 collision = FALSE;
             xASSERT_L(RT_FIRST_PLAYABLE ? 1647 : 1637, (((heap->flags ^ other->flags) & eMemHeapGrowsDown) != 0,"xMemMgr internal error"));
