@@ -978,7 +978,7 @@ bool zSpecialTriggersTree::xEntIntersectsJumpTrigger(const xEnt& ent, const zEnt
         return false;
     }
 
-    F32 facingDotProduct, planeDist[MAX_FACES];
+    F32 facingDotProduct, planeDist[MAX_FACES]; // FAKEMATCH: declaration order
     S32 i, closeFace;
     F32 jumpDistance;
     bool closeFaceFound;
