@@ -1,0 +1,16 @@
+{
+  "game": "Rat",
+  "versions": [
+    "DEBUG",
+    "RELEASE",
+    "MASTERDEBUG",
+    "MASTER"
+  ],
+  "username": "Remy",
+  "abbrevs": {
+    "DEBUG": "D",
+    "RELEASE": "R",
+    "MASTERDEBUG": "MD",
+    "MASTER": "M"
+  }
+}
