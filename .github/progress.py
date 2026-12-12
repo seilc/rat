@@ -8,12 +8,13 @@ Usage:
 Each directory holds <VERSION>_report/report.json, as downloaded from the Build workflow's artifacts.
 The Game files are the units in objdiff's CATEGORY progress category.
 
-The message starts with one line per version of MAIN_VERSIONS. Each line shows:
-- the code matched, as objdiff's fuzzy_match_percent
-- the Game files matched
-- the change in each since PREV_DIR, when it moved
+The message starts with one line for all versions together. It shows:
+- the code matched, as every version's fuzzy-matched code over every version's code
+- the Game files complete, over the Game files, each version's copy of a file counted, as its code is
+- the change in each since PREV_DIR, when it moved and every version has a PREV_DIR report
 - a 🎉 when the percentage passed a multiple of 10% since PREV_DIR
-The other versions' percentages share one line below them.
+The second line lists each version's percentage, the names in bold, with its change since PREV_DIR when it moved.
+A version takes a 🎉 only when it reached 100% since PREV_DIR, as the versions mostly pass the other multiples of 10% together.
 
 With PREV_DIR, the Game files whose match changed come next. A file not yet complete also lists its changed functions.
 Newly matched files come first, then rising ones, then falling ones, each group sorted by bytes changed, biggest first.
@@ -28,7 +29,7 @@ The line naming who pushed what reads these optional environment variables:
 - HEAD_SHA and PREV_SHA
 - COMMITS, the number of commits pushed
 
-With --badges, it writes a shields.io endpoint badge for each version's line instead, as OUT_DIR/<VERSION>.json.
+With --badges, it writes a shields.io endpoint badge for each version instead, as OUT_DIR/<VERSION>.json.
 They are published to GitHub Pages with treemap.py's image, for the README.
 """
 import json
@@ -38,7 +39,7 @@ from pathlib import Path
 
 GAME = "Rat"
 VERSIONS = ["DEBUG", "RELEASE", "MASTERDEBUG", "MASTER"]
-MAIN_VERSIONS = VERSIONS  # a line each, the other versions share one
+MAIN_VERSIONS = VERSIONS  # a changed file's line shows its change in these versions, when it has one there
 USERNAME = "Remy"
 CATEGORY = "game"
 ABBREVS = {"DEBUG": "D", "RELEASE": "R", "MASTERDEBUG": "MD", "MASTER": "M"}
@@ -93,6 +94,23 @@ def pct(m, key, total):
     return 100.0 * m.get(key, 0) / m[total] if m.get(total) else 0.0
 
 
+def summed(loaded):
+    """The code and the files of load()'s results summed, each version's copy of a file counted as its bytes are."""
+    return {key: sum(m.get(key, 0) for m, _ in loaded)
+            for key in ("fuzzy_code", "total_code", "matched_files", "total_files")}
+
+
+def pct_change(cur, prev):
+    """(percentage, its change since prev, the fuzzy-matched bytes gained, " 🎉" when it passed a multiple of 10%).
+    Without prev, or when the fuzzy-matched code didn't move, the change is None and the 🎉 is empty."""
+    cur_pct = pct(cur, "fuzzy_code", "total_code")
+    if not prev or cur.get("fuzzy_code", 0) == prev.get("fuzzy_code", 0):
+        return cur_pct, None, 0, ""
+    prev_pct = pct(prev, "fuzzy_code", "total_code")
+    party = " 🎉" if round(cur_pct, 2) // 10 > round(prev_pct, 2) // 10 else ""
+    return cur_pct, cur_pct - prev_pct, cur.get("fuzzy_code", 0) - prev.get("fuzzy_code", 0), party
+
+
 def step(name, before, after, prev_size, size):
     """OK's `name -> (+pct%, +bytes) -> pct%`, bytes as the fuzzy-matched share of the code."""
     gained = round(size * after / 100) - round(prev_size * before / 100)
@@ -141,10 +159,9 @@ def contributor():
 
 
 def badges(out_dir, cur_dir):
-    """Write OUT_DIR/<VERSION>.json for each version of MAIN_VERSIONS.
-    Each badge shows the percentage of its version's line, labelled with the version, or "decompiled" when there is
-    only one."""
-    rows = [(ver, load(cur_dir, ver)) for ver in MAIN_VERSIONS]
+    """Write OUT_DIR/<VERSION>.json for each version of VERSIONS.
+    Each badge shows the version's code percentage, labelled with the version, or "decompiled" when there is only one."""
+    rows = [(ver, load(cur_dir, ver)) for ver in VERSIONS]
     rows = [(ver, loaded[0]) for ver, loaded in rows if loaded]
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     for ver, cur in rows:
@@ -172,37 +189,31 @@ def main():
         if prev is None:
             changed = True
         else:
-            prev, prev_units = prev
-            changed |= ver in MAIN_VERSIONS and cur.get("fuzzy_code", 0) != prev.get("fuzzy_code", 0)
+            prev_units = prev[1]
+            changed |= cur.get("fuzzy_code", 0) != prev[0].get("fuzzy_code", 0)
             for key, u in cur_units.items():
                 change = unit_change(prev_units.get(key), u)
                 if change:
                     changes.setdefault(key, []).append((ver, change))
-        rows.append((ver, cur, prev))
+        rows.append((ver, (cur, cur_units), prev))
     if not changed and not changes:
         return
 
-    lines, others = [], []
-    mains = [ver for ver, _, _ in rows if ver in MAIN_VERSIONS]
-    for ver, cur, prev in rows:
-        stats = f"{cur.get('fuzzy_code', 0):,} / {cur.get('total_code', 0):,}"
-        cur_pct, end, moved = pct(cur, "fuzzy_code", "total_code"), ".", ""
-        if prev and cur.get("fuzzy_code", 0) != prev.get("fuzzy_code", 0):
-            prev_pct = pct(prev, "fuzzy_code", "total_code")
-            gained = cur.get("fuzzy_code", 0) - prev.get("fuzzy_code", 0)
-            moved = f"({cur_pct - prev_pct:+.2f}% {gained:+,})"
-            if round(cur_pct, 2) // 10 > round(prev_pct, 2) // 10:
-                end = " 🎉"
-        if ver not in MAIN_VERSIONS:
-            others.append(f"{ver} {cur_pct:.2f}%")
-            continue
-        stats = f"{moved}, {stats}" if moved else stats
-        files = cur["matched_files"] - prev["matched_files"] if prev else 0
-        stats += f" · {cur['matched_files']:,} / {cur['total_files']:,} files" + (f" ({files:+})" if files else "")
-        who = f"{GAME} {ver}" if len(mains) > 1 else GAME
-        lines.append(f"{who} is **{cur_pct:.2f}%** decompiled{end} `{stats}`")
-    if others:
-        lines.append(f"Other versions: `{' · '.join(others)}`")
+    versions = []
+    for ver, (cur, _), prev in rows:
+        cur_pct, moved, _, _ = pct_change(cur, prev and prev[0])
+        done = prev and 0 < cur.get("total_code", 0) == cur.get("matched_code") \
+            and prev[0].get("matched_code") != prev[0].get("total_code")
+        versions.append(f"**{ver}** {cur_pct:.2f}%" + (f" ({moved:+.2f}%)" if moved is not None else "")
+                        + (" 🎉" if done else ""))
+    cur = summed([loaded for _, loaded, _ in rows])
+    prev = summed([prev for _, _, prev in rows]) if all(prev for _, _, prev in rows) else None
+    cur_pct, moved, gained, party = pct_change(cur, prev)
+    stats = f"{cur['fuzzy_code']:,} / {cur['total_code']:,}"
+    stats = f"({moved:+.2f}% {gained:+,}), {stats}" if moved is not None else stats
+    files = cur["matched_files"] - prev["matched_files"] if prev else 0
+    stats += f" · {cur['matched_files']:,} / {cur['total_files']:,} files" + (f" ({files:+})" if files else "")
+    lines = [f"{GAME} is **{cur_pct:.2f}%** decompiled{party or '.'} `{stats}`", " · ".join(versions)]
 
     vers = [ver for ver, _, prev in rows if prev]
     items = []
