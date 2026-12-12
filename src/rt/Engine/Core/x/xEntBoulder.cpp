@@ -171,7 +171,7 @@ void xEntBoulder_ApplyForces(zPlayer* player, xEntCollis* collis)
                 }
                 xEntBoulder_AddForce(boul, &f);
                 if (boul->basset->flags & 0x2)
-                    player->Damage(zCombatDamageInfo(boul, 1, zHS_PROJECTILE, zHT_GENERAL, f, xVec3::m_Null, xVec3::m_Null, 0));
+                    player->Damage(zCombatDamageInfo(boul, 1, zHS_PROJECTILE, zHT_GENERAL, f, xVec3::m_Null, xVec3::m_Null));
             }
     }
 }
@@ -370,7 +370,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
             }
 
             if (ent->basset->flags & 0x8) {
-                ((zNPC::zNPCCommon*)ent->collis->colls[i].optr)->damage(zCombatDamageInfo(boulder, boulder->basset->hitpoints, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                ((zNPC::zNPCCommon*)ent->collis->colls[i].optr)->damage(zCombatDamageInfo(boulder, boulder->basset->hitpoints, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
                 F32 hitParams[6] = { 25.0f, 12.0f, 0.0f, ent->vel.x, ent->vel.y, ent->vel.z };
                 zEntEvent(ent, npc, eEventHit, hitParams);
             }
@@ -383,7 +383,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
     sws.radius *= 0.95f;
     if (xSweptSphereToPlayer(&sws, globals.sceneCur, ent, &player, k_XENT_COLLTYPE_DYN, k_XENT_COLLTYPE_DYN)) {
         if (boulder->basset->flags & 0x2) {
-            player->Damage(zCombatDamageInfo(boulder, boulder->basset->hitpoints, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+            player->Damage(zCombatDamageInfo(boulder, boulder->basset->hitpoints, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
         } else {
             xSweptSphereGetResults(&sws);
 

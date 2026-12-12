@@ -1432,7 +1432,7 @@ U32 zThrowableSystemGeneralCollideCB(F32& blastRadius, xEnt* thrown, xEnt* hit, 
         sphere_damage(CURPLAYERS[0], *pos, blastRadius, 0, damage, knockback.length(), 0.0f, zHS_THROW, hitTarget);
     } else if (hit) {
         blastRadius = 0.0f;
-        zCombatDamage(hit, zCombatDamageInfo(CURPLAYERS[0], damage, zHS_THROW, hitTarget, knockback, *pos, xVec3::m_Null, 0));
+        zCombatDamage(hit, zCombatDamageInfo(CURPLAYERS[0], damage, zHS_THROW, hitTarget, knockback, *pos, xVec3::m_Null));
     }
 
     if (hit && hit->baseType == eBaseTypeNPCEntity) {

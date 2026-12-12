@@ -207,7 +207,7 @@ void xParCmdDamagePlayer_Update(xParCmd* c, xParGroup* ps, F32)
             }
 
             if (collis.flags & k_HIT_IT) {
-                CURPLAYERS[0]->Damage(zCombatDamageInfo(NULL, 1, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                CURPLAYERS[0]->Damage(zCombatDamageInfo(NULL, 1, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
         }
 

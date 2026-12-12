@@ -384,7 +384,7 @@ void zRatBallPlayerDrive::SphereCollision(const xVec3* pNewPosition, const xVec3
 
                 knockback *= KNOCKBACK_DIST;
 
-                ((zNPC::zNPCCommon*)pEntity)->damage(zCombatDamageInfo(CURPLAYERS[0], 0, zHS_KNOCKBACK, zHT_GENERAL, knockback, xVec3::m_Null, xVec3::m_Null, 0));
+                ((zNPC::zNPCCommon*)pEntity)->damage(zCombatDamageInfo(CURPLAYERS[0], 0, zHS_KNOCKBACK, zHT_GENERAL, knockback, xVec3::m_Null, xVec3::m_Null));
 
                 F32 hitParams[6] = { 0.0f, 34.0f, 0.0f, velocity.x, velocity.y, velocity.z };
                 zEntEvent(CURPLAYERS[0], pEntity, eEventHit, hitParams);

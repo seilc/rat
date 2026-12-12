@@ -214,12 +214,12 @@ void zCommonPlayerDamageDebug()
 
     if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) {
         for (S32 i = 0; i < CURPLAYERS.size(); i++)
-            CURPLAYERS[i]->Damage(zCombatDamageInfo(NULL, 10, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+            CURPLAYERS[i]->Damage(zCombatDamageInfo(NULL, 10, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
     }
 
     if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
         for (S32 i = 0; i < CURPLAYERS.size(); i++)
-            CURPLAYERS[i]->Damage(zCombatDamageInfo(NULL, 100000, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+            CURPLAYERS[i]->Damage(zCombatDamageInfo(NULL, 100000, zHS_GENERAL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
     }
 }
 
@@ -1118,7 +1118,7 @@ void zCommonPlayer::DoCollision(F32 dt)
 
             currentHitType = eHitType_FallInGoo;
         } else if (surfaceDamage > 0) {
-            Damage(zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL, surfaceKnockback, xVec3::m_Null, xVec3::m_Null, 0));
+            Damage(zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL, surfaceKnockback, xVec3::m_Null, xVec3::m_Null));
         }
     }
 
@@ -1665,7 +1665,7 @@ void DoDamageTweakCB(const tweak_info&)
         xMat3x3RMulVec(&knockback, (xMat3x3*)CURPLAYERS[i]->model->Mat, &sTweakDamageKnockback);
 
         zCombatDamage(CURPLAYERS[i],
-                      zCombatDamageInfo(NULL, sTweakDamagePoints, zHS_GENERAL, zHT_GENERAL, knockback, xVec3::m_Null, xVec3::m_Null, 0));
+                      zCombatDamageInfo(NULL, sTweakDamagePoints, zHS_GENERAL, zHT_GENERAL, knockback, xVec3::m_Null, xVec3::m_Null));
     }
 }
 
@@ -1926,7 +1926,7 @@ void zCommonPlayer::EGenUpdate(F32)
             xLine3VecDist2(&eg->src_pos, &eg->dst_pos, &bound.sph.center, &isx);
             F32 ra = bound.sph.r;
             if (isx.dist < xsqr(ra) + 2.0f * ra * 0.1f + xsqr(0.1f)) {
-                Damage(zCombatDamageInfo(eg, 1, zHS_EXPLOSION, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0));
+                Damage(zCombatDamageInfo(eg, 1, zHS_EXPLOSION, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
             }
         }
     }

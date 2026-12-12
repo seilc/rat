@@ -70,7 +70,7 @@ namespace
             xVec3 hit_pos;
             if (from != &ent && boundHitsBound(*bound, ent.bound, hit_pos)) {
                 xVec3 hit = getKnockback(bound, *xEntGetPos(&ent), away_speed, up_speed);
-                zCombatDamage(&ent, zCombatDamageInfo(from, damage, hit_source, hit_target, hit, hit_pos, xVec3::m_Null, 0));
+                zCombatDamage(&ent, zCombatDamageInfo(from, damage, hit_source, hit_target, hit, hit_pos, xVec3::m_Null));
             }
 
             return true;
@@ -113,7 +113,7 @@ void bound_damage(xBound& bound, xEnt* fromEnt, S32 player_damage, S32 obj_damag
                 if (boundHitsBound(bound, test_bound, hit_pos)) {
                     xVec3 hit = getKnockback(&bound, *xEntGetPos(CURPLAYERS[i]), awayKnockback, upKnockback);
                     zCombatDamage(CURPLAYERS[i], zCombatDamageInfo(fromEnt, player_damage, hitSource, hitTarget, hit,
-                                                                   hit_pos, xVec3::m_Null, 0));
+                                                                   hit_pos, xVec3::m_Null));
                 }
             }
         }

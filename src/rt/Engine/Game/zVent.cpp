@@ -198,7 +198,7 @@ void zVent::update(F32 dt)
         xCollis collide;
         memset(&collide, 0, sizeof(collide));
         if (checkHitPlayer(CURPLAYERS[i], &collide)) {
-            zCombatDamageInfo params(this, asset->damagePoints, zHS_FIRE, zHT_GENERAL, asset->dir, xVec3::m_Null, xVec3::m_Null, 0);
+            zCombatDamageInfo params(this, asset->damagePoints, zHS_FIRE, zHT_GENERAL, asset->dir, xVec3::m_Null, xVec3::m_Null);
             zCombatDamage(CURPLAYERS[i], params);
         }
     }
