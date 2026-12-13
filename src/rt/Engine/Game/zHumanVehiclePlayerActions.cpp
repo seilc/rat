@@ -124,8 +124,8 @@ void zHumanVehiclePlayerDrive::AddStates(xAnimTable* table)
     NewState(table, "Idle01", AnimState_EndLoop, 0);
     NewState(table, "Walk01", AnimState_EndLoop, 0);
     NewState(table, "Run01", AnimState_EndLoop, 0x10);
-    NewState(table, "SmHitReact01", 0, 0);
-    NewState(table, "LgHitReact01", 0, 0);
+    NewState(table, "SmHitReact01", AnimState_EndStop, 0);
+    NewState(table, "LgHitReact01", AnimState_EndStop, 0);
 }
 
 void zHumanVehiclePlayerDrive::AddActionTransitions(xAnimTable*)

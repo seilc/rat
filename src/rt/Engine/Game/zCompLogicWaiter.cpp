@@ -100,10 +100,10 @@ bool zCompLogicWaiter::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to_p
 
 void zCompLogicWaiter::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "Custom01", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "Custom01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewState(table, "WAITER_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewState(table, "WAITER_L_RUN01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
-    xAnimTableNewState(table, "WAITER_L_HITREACT01", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "WAITER_L_HITREACT01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     zICompLogic::CreateAnimTable(table);
 }
 
