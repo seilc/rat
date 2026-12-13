@@ -192,6 +192,7 @@ struct xCam
     static xVec3& convert(xVec3& o, const xCamCoordCylinder& i);
     static xVec3& convert(xVec3& o, const xCamCoordSphere& i);
     static xVec3& convert(xVec3& o, const xCamCoordPolar& i);
+    static inline xCamCoordPolar& convert(xCamCoordPolar& o, const xVec3& i); // UNUSED
     static xCamCoordCylinder& convert(xCamCoordCylinder& o, const xCamCoordSphere& i);
     static xCamCoordSphere& convert(xCamCoordSphere& o, const xCamCoordCylinder& i);
     static xQuat& convert(xQuat& o, const xCamOrientEuler& i);
