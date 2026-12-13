@@ -539,7 +539,7 @@ void zNPCCommon::create_anim_table(xAnimTable* table)
 {
     zNPCCommonNukeTransient::create_anim_table(table);
 
-    xAnimTableNewState(table, "ERROR", 0, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "ERROR", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     xAnimTableNewTransition(table, "*", "ERROR", NULL, ErrorCB, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.1f);
 }
