@@ -557,7 +557,7 @@ namespace {
         xASSERT_L(741, (sysid1 < systems_size) && (sysid2 < systems_size));
         const xParticleBatchSystem& isys1 = systems[sysid1];
         const xParticleBatchSystem& isys2 = systems[sysid2];
-        return compare_systems(systems[sysid1], systems[sysid2]);
+        return compare_systems(systems[sysid1], systems[sysid2]); // FAKEMATCH: invented arguments
     }
 
 }

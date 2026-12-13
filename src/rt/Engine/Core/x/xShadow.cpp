@@ -170,9 +170,9 @@ static S32 SetupShadow()
     }
 
     if (ShadowAA) {
-        res2 = res * 2;
+        res2 = res * 2; // FAKEMATCH: invented values
     } else {
-        res2 = res;
+        res2 = res; // FAKEMATCH: invented values
     }
 
     ShadowCamera = ShadowCameraCreatePersp(res);
