@@ -5,6 +5,7 @@
 #include "zCompParameters.h"
 
 // zCompPerceptionParams::flags
+// GUESSED NAMES
 #define k_ZCOMPPERCEPTIONPARAMS_SPHERE 0x1
 #define k_ZCOMPPERCEPTIONPARAMS_SOUND_SPHERE 0x2
 #define k_ZCOMPPERCEPTIONPARAMS_CYLINDER 0x4

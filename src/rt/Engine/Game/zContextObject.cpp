@@ -20,8 +20,9 @@
 #include "zGlobals.h"
 #include "zScene.h"
 
-#define MAX_ENT_FX 16
+#define MAX_ENT_FX 16 // GUESSED NAME
 
+// GUESSED NAME
 #define CALL_EACH(type, base, func)                                                               \
     {                                                                                             \
         S32 baseType = base, count = globals.sceneCur->baseCount[baseType];                       \
@@ -31,6 +32,7 @@
         }                                                                                         \
     }
 
+// GUESSED NAMES
 enum
 {
     FX_TIGHTROPE_ENDS,

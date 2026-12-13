@@ -83,7 +83,7 @@ class zCompPerceptionDynamics
         tanThetaCalculated = true;
     }
 
-    inline void CalculateInNPCWalls();
+    inline void CalculateInNPCWalls(); // GUESSED NAME
 
 public:
     bool Reset(zICompNPCEntity* npcEnt, xEnt* perceivedObj)

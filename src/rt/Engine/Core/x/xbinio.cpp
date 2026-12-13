@@ -7,7 +7,7 @@
 
 #include <string.h>
 
-#define MAX_LOADINST 8
+#define MAX_LOADINST 8 // GUESSED NAME
 #define FIOIO_GUESS_ALIGN 2
 
 struct st_BINIO_XTRADATA

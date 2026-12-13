@@ -29,10 +29,11 @@ enum
     MAX_SUBST_TRANSITION = 32
 };
 
+// GUESSED NAMES
 #define xANIMALLOC_L(size, line) (gxAnimUseGrowAlloc ? xMEMGROWALLOC((size), eMemMgrTag_Anim) : xMEMALLOC_L((size), 0, eMemMgrTag_Anim, 0, (line)))
 #define xANIMALLOC(size) xANIMALLOC_L(size, __LINE__)
 
-#define xAnimFileRawDuration(afile) (((afile)->FileFlags & AnimFile_Morph) ? xMorphSeqDuration((xMorphSeqFile*)(afile)->RawData[0]) : iAnimDuration((afile)->RawData[0]))
+#define xAnimFileRawDuration(afile) (((afile)->FileFlags & AnimFile_Morph) ? xMorphSeqDuration((xMorphSeqFile*)(afile)->RawData[0]) : iAnimDuration((afile)->RawData[0])) // GUESSED NAME
 
 static bool _xSingleCompare(char ch, char pattern)
 {
@@ -1977,8 +1978,8 @@ void xAnimPoolCB(xMemPool* pool, void* data)
     play->Pool = pool;
 }
 
-#define XBITCOUNT4(x) (((x) & 1) + (((x) >> 1) & 1) + (((x) >> 2) & 1) + (((x) >> 3) & 1))
-#define XBITCOUNT16(x) (XBITCOUNT4(x) + XBITCOUNT4(x >> 4) + XBITCOUNT4(x >> 8) + XBITCOUNT4(x >> 12))
+#define XBITCOUNT4(x) (((x) & 1) + (((x) >> 1) & 1) + (((x) >> 2) & 1) + (((x) >> 3) & 1)) // GUESSED NAME
+#define XBITCOUNT16(x) (XBITCOUNT4(x) + XBITCOUNT4(x >> 4) + XBITCOUNT4(x >> 8) + XBITCOUNT4(x >> 12)) // GUESSED NAME
 
 void xAnimPoolInit(xMemPool* pool, U32 count, U32 singles, U32 blendFlags, U32 effectMax)
 {

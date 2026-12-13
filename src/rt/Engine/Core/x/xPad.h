@@ -6,6 +6,7 @@
 #include "xDebug.h"
 
 #define k_XPAD_MAX 4
+// GUESSED NAMES
 #define k_XPAD_BUTTON_MAX 22
 #define k_XPAD_ANALOG_MAX 2
 
@@ -28,20 +29,20 @@
 #define k_XPAD_DOWN 0x40
 #define k_XPAD_RIGHT 0x20
 #define k_XPAD_LEFT 0x80
-#define k_XPAD_ANY 0x3f77f3
+#define k_XPAD_ANY 0x3f77f3 // GUESSED NAME
 
 typedef struct _tagPadAnalog
 {
     S8 x;
     S8 y;
-} PadAnalog;
+} PadAnalog; // GUESSED NAME
 
 typedef enum _tagPadState
 {
     ePad_Disabled,
     ePad_Enabled,
     ePad_Total
-} PadState;
+} PadState; // GUESSED NAME
 
 typedef struct _tagxPad
 {
@@ -71,7 +72,7 @@ typedef struct _tagxPad
     F32 up_tmr[k_XPAD_BUTTON_MAX];
     F32 down_tmr[k_XPAD_BUTTON_MAX];
     analog_data analog[k_XPAD_ANALOG_MAX];
-} xPad;
+} xPad; // GUESSED NAME
 
 extern xPad mPad[k_XPAD_MAX];
 

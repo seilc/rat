@@ -12,7 +12,7 @@ struct zMovePoint : xMovePoint
 #endif
 };
 
-typedef S32 (*zMovePointLOSCallback)(void*, xVec3*, const zMovePoint*);
+typedef S32 (*zMovePointLOSCallback)(void*, xVec3*, const zMovePoint*); // GUESSED NAME
 
 zMovePoint* zMovePoint_GetMemPool(S32 cnt, U32 memtag);
 void zMovePointInit(zMovePoint* m, xMovePointAsset* asset);

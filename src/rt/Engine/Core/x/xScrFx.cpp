@@ -29,12 +29,14 @@
 #include <float.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define MAX_GLARES 10
 #define MAX_CAMERA_FX 10
 #define MAX_LENS_FLARES 128
 #define NUM_QVERTS 9
 #define LENS_FLARE_SOURCE_VERSION 3
 
+// GUESSED NAMES
 #define CAMERAFX_ACTIVE 0x1
 #define CAMERAFX_KILL 0x2
 
@@ -153,7 +155,7 @@ typedef struct _xFadeData
     F32 time_passed;
     F32 time_total;
     xColor current_color;
-} xFadeData;
+} xFadeData; // GUESSED NAME
 
 static xFadeData mFade;
 
@@ -608,6 +610,7 @@ void xCameraFXBegin(const xMat4x3& mat)
     xMat4x3Copy(&sCameraFXMatOld, &mat);
 }
 
+// GUESSED NAMES
 enum
 {
     eZoomIn,
@@ -618,6 +621,7 @@ enum
 
 enum
 {
+    // GUESSED NAMES, except eCameraFXShake
     eCameraFXNone,
     eCameraFXZoom,
     eCameraFXShake,

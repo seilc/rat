@@ -46,6 +46,7 @@ struct xPEVCyl
     F32 deflection;
 };
 
+// GUESSED NAMES
 enum eParBoneRegion
 {
     eParBoneRegionPoint,
@@ -72,6 +73,7 @@ struct xPEEntBone
     F32 deflection;
 };
 
+// GUESSED NAMES
 enum eParBoundRegion
 {
     eParBoundRegionVolume,
@@ -88,6 +90,7 @@ struct xPEEntBound
     F32 deflection;
 };
 
+// GUESSED NAMES
 enum eParRegion
 {
     eParRegionPoint,
@@ -135,6 +138,7 @@ struct xParEmitterAsset : xBaseAsset
     F32 cull_dist_sqr;
 };
 
+// GUESSED NAMES
 enum eParInterp
 {
     eParInterpConstA,

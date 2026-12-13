@@ -52,7 +52,7 @@ typedef union _zMinigameActions
     zMinigameEvent event;
     zMinigameInput input;
     zMinigameText text;
-} zMinigameActions;
+} zMinigameActions; // GUESSED NAME
 
 class zMinigame
 {
@@ -88,7 +88,7 @@ struct PadValue
     xPad::analog_data stick[2];
 };
 
-#define PAD_HISTORY_SIZE 300
+#define PAD_HISTORY_SIZE 300 // GUESSED NAME
 
 class PadHistory
 {

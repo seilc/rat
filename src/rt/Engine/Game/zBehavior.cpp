@@ -61,9 +61,9 @@ static void BehaviorLog(behavior* inBehavior, const char* inTxt1, const char* in
     }
 }
 
-#define zBEHAVIOR_LOG(b, ...) BehaviorLog((b), __VA_ARGS__)
+#define zBEHAVIOR_LOG(b, ...) BehaviorLog((b), __VA_ARGS__) // GUESSED NAME
 #else
-#define zBEHAVIOR_LOG(b, ...)
+#define zBEHAVIOR_LOG(b, ...) // GUESSED NAME
 #endif
 
 zBehaviorManager::zBehaviorManager()

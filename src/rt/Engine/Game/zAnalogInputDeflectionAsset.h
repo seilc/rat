@@ -3,7 +3,7 @@
 
 #include "xDynAsset.h"
 
-#define MAX_DEFLECTION_OUTPUTS ((U32)2)
+#define MAX_DEFLECTION_OUTPUTS ((U32)2) // GUESSED NAME
 
 struct zAnalogInputDeflectionAsset : xDynAsset
 {

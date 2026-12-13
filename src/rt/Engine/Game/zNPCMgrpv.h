@@ -20,7 +20,7 @@ class zNPCBaseIN2;
 class zNPCInstance;
 }
 
-#define k_MAX_RUMBLE_PER_TYPE 5
+#define k_MAX_RUMBLE_PER_TYPE 5 // GUESSED NAME
 #define k_POSSIBLE_ACTOR_MAX 16
 
 struct zNPCRumble

@@ -49,7 +49,7 @@ enum
     MAX_SL = 4
 };
 
-#define MAX_VAR_TEXT_SIZE 0xFC00
+#define MAX_VAR_TEXT_SIZE 0xFC00 // GUESSED NAME
 
 namespace
 {

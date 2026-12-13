@@ -23,8 +23,9 @@ struct xParSys : xBase
 #endif
 };
 
-enum eParSysRenderFunc
+enum eParSysRenderFunc // GUESSED NAME
 {
+    // GUESSED NAMES, except eParSysRenderFuncCount
     eParSysRenderFuncSprite,
     eParSysRenderFuncStreak,
     eParSysRenderFuncFlat,

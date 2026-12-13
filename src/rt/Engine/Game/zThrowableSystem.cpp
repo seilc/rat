@@ -55,7 +55,7 @@ xTWEAKABLE F32 SPLASH_MIN_DIST = 1.5f;
 xTWEAKABLE F32 FALLING_DECELERATION_XZ = 60.0f;
 xTWEAKABLE F32 FALLING_GRAVITY = 50.0f;
 
-#define runningThrowsMaxCount ((U32)8)
+#define runningThrowsMaxCount ((U32)8) // GUESSED NAME
 
 namespace {
 

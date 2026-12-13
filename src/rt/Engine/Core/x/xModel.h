@@ -35,6 +35,7 @@ enum eModelPoolStressor
 // xModelInstance::Flags
 enum
 {
+    // GUESSED NAMES, except ModelInstance_ChildTransform
     ModelInstance_Render = 0x1,
     ModelInstance_Eval = 0x2,
     ModelInstance_UpdateAnim = 0x4,
@@ -53,7 +54,7 @@ enum
     ModelInstance_Unk0x8000 = 0x8000
 };
 
-#define k_MAX_MODEL_LIGHTS 4
+#define k_MAX_MODEL_LIGHTS 4 // GUESSED NAME
 
 struct xModelInstance
 {
@@ -149,21 +150,25 @@ inline bool xModelPoolStressTesting()
 }
 #endif
 
+// GUESSED NAMES
 #define xModelInstanceCheckAlloc(m, name) xModelInstanceCheckAlloc_L(__LINE__, m, name)
 #define xModelInstanceCheckAlloc_L(line, m, name)                                                 \
     xASSERT_FMT_L(line, (m || xModelPoolStressTesting()), "xModelInstanceAlloc fn couldn't allocate pool space for Model %s !", name)
 
+// GUESSED NAMES
 #define xModelInstanceSetID(m, id) xModelInstanceSetID_L(__LINE__, m, id)
 #define xModelInstanceSetID_L(line, m, id)                                                        \
     xModelInstanceCheckAlloc_L(line, m, xSTAssetName(id));                                        \
     (void)(m); /* FAKEMATCH: unused reference */                                                  \
     (m)->modelID = (id)
 
+// GUESSED NAMES
 #define xModelInstanceSetIDSafe(m, id) xModelInstanceSetIDSafe_L(__LINE__, m, id)
 #define xModelInstanceSetIDSafe_L(line, m, id)                                                    \
     xModelInstanceCheckAlloc_L(line, m, xSTAssetName(id));                                        \
     if (m) (m)->modelID = (id)
 
+// GUESSED NAMES
 #define xModelInstanceSetIDSafeDesign(m, id) xModelInstanceSetIDSafeDesign_L(__LINE__, m, id)
 #define xModelInstanceSetIDSafeDesign_L(line, m, id)                                              \
     xASSERT_DESIGN_L(line, (m || xModelPoolStressTesting()),                                      \
@@ -189,10 +194,10 @@ void xModelInstanceDump(); // UNUSED
 #if DEBUG || RELEASE
 void xModelInstanceFreeDebug(xModelInstance* modelInst, bool animFree, const char* file, S32 line, const char* function);
 #define xModelInstanceFree(modelInst, animFree) xModelInstanceFree_L(modelInst, animFree, __LINE__)
-#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFreeDebug(modelInst, animFree, __FILE__, line, __FUNCTION__)
+#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFreeDebug(modelInst, animFree, __FILE__, line, __FUNCTION__) // GUESSED NAME
 #else
 void xModelInstanceFree(xModelInstance* modelInst, bool animFree);
-#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFree(modelInst, animFree)
+#define xModelInstanceFree_L(modelInst, animFree, line) xModelInstanceFree(modelInst, animFree) // GUESSED NAME
 #endif
 void xModelInstanceAttach(xModelInstance* inst, xModelInstance* parent);
 void xModelInstanceUpgradeBrotherShared(xModelInstance* inst, U32 flags); // UNUSED

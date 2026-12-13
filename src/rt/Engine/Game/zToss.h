@@ -8,7 +8,7 @@ struct xBase;
 struct xEnt;
 struct pointer_asset;
 
-#define MAX_TOSSES 10
+#define MAX_TOSSES 10 // GUESSED NAME
 
 namespace z {
 class toss : public zLightweight<toss, MAX_TOSSES>

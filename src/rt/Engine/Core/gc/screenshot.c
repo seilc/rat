@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+// GUESSED NAMES
 #define SCREEN_WIDTH 640
 #define SCREEN_HEIGHT 480
 #define XFB_SIZE (SCREEN_WIDTH * SCREEN_HEIGHT * 2)

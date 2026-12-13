@@ -11,7 +11,7 @@
 #include "zModuleMgr_Registry.h"
 #include "zScene.h"
 
-#define MAX_MODULES 32
+#define MAX_MODULES 32 // GUESSED NAME
 
 static st_XORDEREDARRAY g_modlist;
 static st_XORDEREDARRAY g_modlistUpdateSort;

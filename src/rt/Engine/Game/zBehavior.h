@@ -11,9 +11,9 @@ struct SphereCollisionResults;
 struct zPlayer;
 
 // behavior::behaviorFlags
-static const U32 zBEHAVIORFLAG_Attack = 0x1;
+static const U32 zBEHAVIORFLAG_Attack = 0x1; // GUESSED NAME
 static const U32 zBEHAVIORFLAG_Uninterruptable = 0x2;
-static const U32 zBEHAVIORFLAG_NukeImmune = 0x4;
+static const U32 zBEHAVIORFLAG_NukeImmune = 0x4; // GUESSED NAME
 static const U32 zBEHAVIORFLAG_Jumping = 0x10;
 
 enum GrabType
@@ -42,7 +42,7 @@ protected:
     xEnt* owner;
 
 public:
-    typedef bool(*testFunc)(xEnt*, behavior*, behavior*);
+    typedef bool(*testFunc)(xEnt*, behavior*, behavior*); // GUESSED NAME
 
     behavior();
 

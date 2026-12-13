@@ -3,7 +3,7 @@
 
 #include "xDynAsset.h"
 
-#define MAX_CONNECTING_PATHS 3
+#define MAX_CONNECTING_PATHS 3 // GUESSED NAME
 
 struct zHeistMovementPathAsset : xDynAsset
 {

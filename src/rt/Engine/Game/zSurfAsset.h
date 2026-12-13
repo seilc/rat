@@ -45,6 +45,7 @@ struct zSurfUVFX
 };
 
 // zSurfAssetBase::phys_flags
+// GUESSED NAMES
 #define k_ZSURFASSETBASE_SLIDE 0x1
 #define k_ZSURFASSETBASE_NOSTAND 0x8
 #define k_ZSURFASSETBASE_OOB 0x10

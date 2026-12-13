@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-#define xDebugLinkPrintf
+#define xDebugLinkPrintf // GUESSED NAME
 
 class xDebugLink;
 
@@ -42,7 +42,7 @@ struct CommandHandlerMap
     eError (xDebugLink::*handler)(char** argv, S32 argc, void*);
 };
 
-#define MAX_COMMAND_HANDLERS ((U32)16)
+#define MAX_COMMAND_HANDLERS ((U32)16) // GUESSED NAME
 
 class xDebugLink
 {

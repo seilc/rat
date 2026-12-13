@@ -37,9 +37,9 @@
 #include "decomp.h"
 
 #if DEBUG || RELEASE
-#define ZPLAT_PRINT DBprintf
+#define ZPLAT_PRINT DBprintf // GUESSED NAME
 #else
-#define ZPLAT_PRINT
+#define ZPLAT_PRINT // GUESSED NAME
 #endif
 
 struct zPlatFMEventsTable

@@ -16,7 +16,7 @@
 
 #include <stdio.h>
 
-#define MAX_TEXDATA 8
+#define MAX_TEXDATA 8 // GUESSED NAME
 
 bool HDR_brightening;
 

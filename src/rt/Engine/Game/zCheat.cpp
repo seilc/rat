@@ -292,7 +292,7 @@ Cheat cheats[] = {
     { "Unstoppable", Cheat_Invincible },
 };
 
-#define NUM_CHEATS (sizeof(cheats) / sizeof(cheats[0]))
+#define NUM_CHEATS (sizeof(cheats) / sizeof(cheats[0])) // GUESSED NAME
 
 } // namespace
 

@@ -10,6 +10,7 @@
 #include <string.h>
 
 #define MAX_SUB_MESH_COUNT 3
+// GUESSED NAMES
 #define MAX_SUB_MESH_TRIANGLES 256
 #define MAX_RECURSIVE_CALLS 64
 #define MAX_SCENE_COLLISIONS 8

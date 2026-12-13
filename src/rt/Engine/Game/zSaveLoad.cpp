@@ -45,10 +45,11 @@
 enum
 {
     SL_FALSE,
-    SL_TRUE,
+    SL_TRUE, // GUESSED NAME
     SL_CANCEL
 };
 
+// GUESSED NAMES
 enum
 {
     SL_UI_LD_GAMESLOT_GROUP,

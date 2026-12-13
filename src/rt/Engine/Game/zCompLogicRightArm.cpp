@@ -47,6 +47,7 @@ namespace
     };
 } // namespace
 
+// GUESSED NAMES
 enum eRightArmState
 {
     eRightArmState_Idle,

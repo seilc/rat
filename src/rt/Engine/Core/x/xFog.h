@@ -10,7 +10,7 @@ struct xScene;
 typedef struct _xFog : xBase
 {
     xFogAsset* tasset;
-} xFog;
+} xFog; // GUESSED NAME
 
 void xFogClearFog();
 void xFogInit(void* b, void* tasset);

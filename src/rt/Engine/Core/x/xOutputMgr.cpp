@@ -15,7 +15,7 @@ struct xOutModstat
     xOutSeverity trumpsev;
 };
 
-#define XOUT_MAX_MOD_STAT 128
+#define XOUT_MAX_MOD_STAT 128 // GUESSED NAME
 
 static xOutModstat xout_mss[XOUT_MAX_MOD_STAT];
 static S32 xout_sev = xOutSevWarn;
@@ -111,6 +111,7 @@ DECOMP_FORCEACTIVE(
     "\t\t      --empty--\n"
 )
 
+// GUESSED NAME
 #define xOUT_VPRINT(prefix)                     \
     char buf[1024];                             \
     va_list args;                               \

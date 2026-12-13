@@ -3,7 +3,7 @@
 
 #include "xVec3.h"
 
-#define XPAR_POOL_MAX 500
+#define XPAR_POOL_MAX 500 // GUESSED NAME
 
 struct xParEmitterAsset;
 

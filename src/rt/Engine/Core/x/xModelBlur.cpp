@@ -18,7 +18,7 @@
 
 #include "decomp.h"
 
-#define MAX_PATH_NODES 32
+#define MAX_PATH_NODES 32 // GUESSED NAME
 
 namespace {
 

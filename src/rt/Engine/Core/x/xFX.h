@@ -78,7 +78,7 @@ RpWorld* xFXanimUVWorldSectorSetup(RpWorld* world); // UNUSED
 S32 xFXanimUVCreate();
 void xFXanimUVDestroy(); // UNUSED
 
-#define MAX_ACTIVITIES 32
+#define MAX_ACTIVITIES 32 // GUESSED NAME
 
 struct xFXRibbon
 {
@@ -93,6 +93,7 @@ struct xFXRibbon
         F32 alpha;
     };
 
+    // GUESSED NAMES
     typedef tier_queue<joint_data> joint_queue;
     typedef joint_queue::iterator joint_iterator;
 
@@ -160,7 +161,7 @@ struct xFXRibbon
     void eval_joint(const joint_data& joint, xColor& color, F32& width);
 
 #if DEBUG || RELEASE
-    typedef void (*tweaked_callback)(xFXRibbon&, void*);
+    typedef void (*tweaked_callback)(xFXRibbon&, void*); // GUESSED NAME
 
     void add_tweaks(const char* debug_name, const char* tweak_prefix, tweaked_callback tweaked, void* context);
     void add_spiral_tweaks();

@@ -7,7 +7,7 @@ typedef enum _tagGameVidMode
 {
     eGameVidModeNTSC,
     eGameVidModePAL
-} eGameVidMode;
+} eGameVidMode; // GUESSED NAME
 
 extern U32 FB_XRES;
 extern U32 FB_YRES;

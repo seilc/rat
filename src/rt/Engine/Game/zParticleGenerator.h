@@ -18,6 +18,7 @@ public:
     };
 
     // need
+    // GUESSED NAMES
     enum
     {
         NEED_SCENE_ENTER = 0x1,
@@ -62,9 +63,9 @@ public:
 };
 
 #if DEBUG || RELEASE
-#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need, name)
+#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need, name) // GUESSED NAME
 #else
-#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need)
+#define zPARTICLESYSTEM(type, need, name) zParticleSystem(type, need) // GUESSED NAME
 #endif
 
 struct zParticleGenerator : xBase

@@ -21,6 +21,7 @@
 #include <float.h>
 #include <stdio.h>
 
+// GUESSED NAMES
 enum eThiefState
 {
     eThiefState_Patrol,

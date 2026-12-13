@@ -11,14 +11,14 @@
 #define DoAllocate(size, options, file, function, line) DoAllocate(size, options, file, function, line)
 #define DoReallocate(pointer, size, options, file, function, line) DoReallocate(pointer, size, options, file, function, line)
 #define HandleOutOfMemory(size, options, file, function, line) HandleOutOfMemory(size, options, file, function, line)
-#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, file, function, line)
+#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, file, function, line) // GUESSED NAME
 #else
 #define Allocate(size, options, file, function, line) Allocate(size, options)
 #define Reallocate(pointer, size, options, file, function, line) Reallocate(pointer, size, options)
 #define DoAllocate(size, options, file, function, line) DoAllocate(size, options)
 #define DoReallocate(pointer, size, options, file, function, line) DoReallocate(pointer, size, options)
 #define HandleOutOfMemory(size, options, file, function, line) HandleOutOfMemory(size, options)
-#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, NULL, NULL, 0)
+#define _SetupDebugBlock(memory, size, file, function, line) SetupDebugBlock(memory, size, NULL, NULL, 0) // GUESSED NAME
 #endif
 
 namespace {

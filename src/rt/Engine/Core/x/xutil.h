@@ -161,6 +161,7 @@ T binary_find_partial(T first, T last, const V& value, C cmp)
     return first;
 }
 
+// GUESSED NAME
 #define XUTIL_SWAP(a, b, width)                 \
 do {                                            \
     U8* _b0 = (a);                              \

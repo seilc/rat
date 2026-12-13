@@ -36,6 +36,7 @@
 #include "zPad.h"
 #endif
 
+// GUESSED NAMES
 typedef zComponentPool<zCompSteeringBasic, zICompSteering, zNPCBase> zCompSteeringBasicPool;
 typedef zComponentPool<zCompSteeringFlockingBrain, zICompSteering, zNPCBase> zCompSteeringFlockingBrainPool;
 typedef zComponentPool<zCompSteeringFlocking, zICompSteering, zNPCBase> zCompSteeringFlockingPool;

@@ -453,6 +453,7 @@ S32 xSpacePartitionTree2D::get_cell_bound(const cell* c, F32& x, F32& y, F32& r)
     return depth;
 }
 
+// GUESSED NAME
 #define CLIP_MIN(v0, u0, v1, u1)                \
 do {                                            \
     if ((v1) >= 0.0f) {                         \
@@ -470,6 +471,7 @@ do {                                            \
     }                                           \
 } while (0)
 
+// GUESSED NAME
 #define CLIP_MAX(v0, u0, v1, u1, c)                                                               \
 do {                                                                                              \
     F32 _c = (c);                                                                                 \
@@ -497,6 +499,7 @@ bool xSpacePartitionTree2D::clip_line(F32& x0, F32& y0, F32& x1, F32& y1) const
     return true;
 }
 
+// GUESSED NAME
 #define SET_INFINITE(v, sign)                   \
 do {                                            \
     (v) = 1e9f;                                 \

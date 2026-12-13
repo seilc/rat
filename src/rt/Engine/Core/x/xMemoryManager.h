@@ -4,6 +4,7 @@
 #include "xMemory.h"
 
 #if DEBUG || RELEASE
+// GUESSED NAME
 #define _xMEMORYMANAGER_ASSERT(line, cond, condstr)                                               \
 do {                                                                                              \
     if (!(cond)) {                                                                                \
@@ -12,9 +13,11 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAMES
 #define xMEMORYMANAGER_ASSERT(cond) _xMEMORYMANAGER_ASSERT(__LINE__, cond, #cond)
 #define xMEMORYMANAGER_ASSERT_L(line, cond) _xMEMORYMANAGER_ASSERT(line, cond, #cond)
 #else
+// GUESSED NAMES
 #define xMEMORYMANAGER_ASSERT(cond)
 #define xMEMORYMANAGER_ASSERT_L(line, cond)
 #endif

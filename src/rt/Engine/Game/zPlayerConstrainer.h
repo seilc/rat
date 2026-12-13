@@ -26,6 +26,7 @@ public:
     // OOBExtent::flags
     enum
     {
+        // GUESSED NAMES, except flag_OOBCameraFlags
         flag_OOBNearWall = 0x1,
         flag_OOBFarWall = 0x2,
         flag_OOBLeftPlane = 0x4,

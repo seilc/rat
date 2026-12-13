@@ -17,7 +17,7 @@
 
 #include <stdio.h>
 
-#define NUM_FEELERS 3
+#define NUM_FEELERS 3 // GUESSED NAME
 
 static xVec3 LocalFeeler[NUM_FEELERS] = {
     { 0.0f, 0.0f, 1.0f },

@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define TOTAL_BONUS ((U32)80)
+#define TOTAL_BONUS ((U32)80) // GUESSED NAME
 
 enum
 {

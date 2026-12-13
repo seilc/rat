@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_RECORDS 1024
+#define MAX_RECORDS 1024 // GUESSED NAME
 
 enum { MAX_SPIKES = 128 };
 

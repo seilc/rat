@@ -13,6 +13,7 @@ struct xMovePoint;
 struct xScene;
 struct xSpline3;
 
+// GUESSED NAMES
 enum xEntMechState
 {
     k_XENTMECHSTATE_SLIDE_FORTH,

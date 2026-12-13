@@ -21,6 +21,7 @@ inline U32 iDrawGetFBMSK()
 }
 
 // iDrawShadedQuad, iDrawShadedTri: cullmode
+// GUESSED NAMES
 #define IDRAW_CULL_BACK 1
 #define IDRAW_CULL_FRONT 2
 

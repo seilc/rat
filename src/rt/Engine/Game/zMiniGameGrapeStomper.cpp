@@ -20,7 +20,7 @@
 
 #include <stdio.h>
 
-#define NUM_DECAL_TEXTURES 3
+#define NUM_DECAL_TEXTURES 3 // GUESSED NAME
 
 namespace
 {

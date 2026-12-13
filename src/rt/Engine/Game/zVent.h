@@ -21,6 +21,7 @@ enum eVentState
 };
 
 // zVent::asset_type::flags
+// GUESSED NAMES
 #define k_ZVENT_BOULDER_DESTROY 0x1
 #define k_ZVENT_USE_TIMERS 0x2
 #define k_ZVENT_DAMAGE_SPONGEBALL 0x4

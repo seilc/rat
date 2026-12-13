@@ -11,6 +11,7 @@
 #include <string.h>
 
 #if DEBUG || RELEASE
+// GUESSED NAMES
 #define SPHERE_NUM_PTS 50
 #define MARKER_NUM_LINES 7
 

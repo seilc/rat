@@ -24,7 +24,7 @@ bool zCompLogicAnimViewer::mActionPressed;
 bool zCompLogicAnimViewer::mIsActive;
 U32 zCompLogicAnimViewer::mAutoAction;
 
-#define MAX_AUTO_VALUES 2
+#define MAX_AUTO_VALUES 2 // GUESSED NAME
 
 namespace
 {
@@ -374,7 +374,7 @@ void AnimViewerStates::CreateAnimTable(xAnimTable* table)
 
 AnimViewerStates sAnimViewerStates;
 
-#define MAX_STEPS 16
+#define MAX_STEPS 16 // GUESSED NAME
 
 class AnimSequence
 {

@@ -12,6 +12,7 @@ struct xSerial;
 struct xScene;
 
 // xParEmitter::emit_flags
+// GUESSED NAMES
 #define k_XPAREMITTER_ACTIVE (1 << 0)
 #define k_XPAREMITTER_CULL_DIST (1 << 1)
 #define k_XPAREMITTER_ATTACH_VELOCITY (1 << 3)

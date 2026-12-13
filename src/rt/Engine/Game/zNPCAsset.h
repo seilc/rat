@@ -7,6 +7,7 @@
 struct zScene;
 
 // zNPCAssetRATS::flags
+// GUESSED NAMES
 #define k_ZNPCASSETRATS_SPAWN_AT_START 0x1
 #define k_ZNPCASSETRATS_NO_UPDATE_DISTANCE 0x2
 

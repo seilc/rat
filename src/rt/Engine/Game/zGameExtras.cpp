@@ -19,7 +19,7 @@
 
 #include <string.h>
 
-#define CHEAT_COUNT 16
+#define CHEAT_COUNT 16 // GUESSED NAME
 
 struct EGGItem;
 

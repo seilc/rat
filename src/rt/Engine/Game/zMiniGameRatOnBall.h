@@ -4,7 +4,7 @@
 #include "zMiniGameBase.h"
 #include "zMiniGamePickups.h"
 
-#define NUM_ONION_SLICES 7
+#define NUM_ONION_SLICES 7 // GUESSED NAME
 
 struct xEnt;
 class zUIImage;

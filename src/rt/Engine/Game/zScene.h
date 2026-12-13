@@ -56,7 +56,7 @@ struct zScene : xScene
     bool enableDrawing;
 };
 
-typedef xBase*(*zSceneCallback)(xBase*, zScene*, void*);
+typedef xBase*(*zSceneCallback)(xBase*, zScene*, void*); // GUESSED NAME
 
 extern const char** all_entity_labels;
 extern U32* all_entity_ids;

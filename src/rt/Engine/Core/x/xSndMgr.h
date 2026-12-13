@@ -30,15 +30,15 @@ enum xSndMixerFaderName
 
 enum
 {
-    xSndCat_ALL = -3,
-    xSndCat_ALL_BUT_MUSIC = -2,
+    xSndCat_ALL = -3, // GUESSED NAME
+    xSndCat_ALL_BUT_MUSIC = -2, // GUESSED NAME
     xSndCat_GAME_3D = 0,
-    xSndCat_GAME_2D,
-    xSndCat_DIALOG,
+    xSndCat_GAME_2D, // GUESSED NAME
+    xSndCat_DIALOG, // GUESSED NAME
     xSndCat_DIALOG_3D,
-    xSndCat_MUSIC,
-    xSndCat_CUTSCENE,
-    xSndCat_UI,
+    xSndCat_MUSIC, // GUESSED NAME
+    xSndCat_CUTSCENE, // GUESSED NAME
+    xSndCat_UI, // GUESSED NAME
     xSndCat_FIRST_CATEGORY = xSndCat_GAME_3D,
     xSndCat_LAST_CATEGORY = xSndCat_UI
 };

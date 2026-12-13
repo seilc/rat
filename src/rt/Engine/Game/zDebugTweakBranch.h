@@ -3,7 +3,7 @@
 
 #include "xDebugTweak.h"
 
-typedef void(*zDebugTweakBranchCallback)(const char*);
+typedef void(*zDebugTweakBranchCallback)(const char*); // GUESSED NAME
 
 class zDebugTweakBranch
 {

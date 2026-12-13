@@ -14,7 +14,7 @@
 
 #include "decomp.h"
 
-#define MAX_CIRCLES 50
+#define MAX_CIRCLES 50 // GUESSED NAME
 
 #if !MASTER
 DECOMP_FORCEFLOAT(1.0f)

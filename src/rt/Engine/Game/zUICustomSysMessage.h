@@ -6,7 +6,7 @@
 #include "zUIText.h"
 #include "zUIImage.h"
 
-#define MAX_INVISIBLE_UI ((U32)4)
+#define MAX_INVISIBLE_UI ((U32)4) // GUESSED NAME
 
 class zUICustomSysMessageManager : public zUICustom
 {

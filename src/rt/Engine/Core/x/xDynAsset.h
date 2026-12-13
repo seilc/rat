@@ -12,6 +12,7 @@ struct xDynAsset : xBaseAsset
     U16 handle;
 };
 
+// GUESSED NAME
 #define xDynAssetValidate_L(line, asset, asset_size, T, type_name)                                \
 do {                                                                                              \
     xASSERT_FMT_L((line), (asset).version == T::VERSION,                                          \
@@ -30,8 +31,9 @@ do {                                                                            
     xASSERT_L((line), (asset).type == xStrHash(type_name));                                       \
 } while (0)
 
-#define xDynAssetValidate(asset, asset_size, T, type_name) xDynAssetValidate_L(__LINE__, asset, asset_size, T, type_name)
+#define xDynAssetValidate(asset, asset_size, T, type_name) xDynAssetValidate_L(__LINE__, asset, asset_size, T, type_name) // GUESSED NAME
 
+// GUESSED NAME
 #define xDynAssetValidateMin_L(line, asset, asset_size, T, type_name)                             \
 do {                                                                                              \
     xASSERT_FMT_L((line), (asset).version == T::VERSION,                                          \
@@ -50,6 +52,6 @@ do {                                                                            
     xASSERT_L((line), (asset).type == xStrHash(type_name));                                       \
 } while (0)
 
-#define xDynAssetValidateMin(asset, asset_size, T, type_name) xDynAssetValidateMin_L(__LINE__, asset, asset_size, T, type_name)
+#define xDynAssetValidateMin(asset, asset_size, T, type_name) xDynAssetValidateMin_L(__LINE__, asset, asset_size, T, type_name) // GUESSED NAME
 
 #endif

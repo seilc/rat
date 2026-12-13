@@ -108,7 +108,7 @@ zGlobals globals;
 xGlobals* xglobals = &globals;
 F32 ShortbreadCookieJar;
 
-#define PLAYBACK_BUFFER_KB 422
+#define PLAYBACK_BUFFER_KB 422 // GUESSED NAME
 
 enum eStartupErrors
 {

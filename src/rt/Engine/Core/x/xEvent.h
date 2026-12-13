@@ -10,7 +10,7 @@ enum ForceEvent
 };
 
 #if DEBUG || RELEASE
-#define MAX_EVENT_LOG_LINES 20
+#define MAX_EVENT_LOG_LINES 20 // GUESSED NAME
 
 extern char zEventLogBuf[MAX_EVENT_LOG_LINES][256];
 #endif

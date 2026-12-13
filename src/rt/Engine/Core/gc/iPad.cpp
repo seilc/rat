@@ -18,9 +18,9 @@
 #include <string.h>
 
 #if RT_GRC
-#define iPadControlMotor(chan, cmd) WPADControlMotor(chan, cmd)
+#define iPadControlMotor(chan, cmd) WPADControlMotor(chan, cmd) // GUESSED NAME
 #else
-#define iPadControlMotor(chan, cmd) PADControlMotor(chan, cmd)
+#define iPadControlMotor(chan, cmd) PADControlMotor(chan, cmd) // GUESSED NAME
 #endif
 
 F32 g_rumblingThreshold;
@@ -28,7 +28,7 @@ F32 g_rumblingThreshold;
 #if RT_GRC
 namespace {
 
-#define MAX_KPAD_READS 10
+#define MAX_KPAD_READS 10 // GUESSED NAME
 
 KPADStatus kpads[PAD_MAX_CONTROLLERS][MAX_KPAD_READS] = {};
 S32 kpad_reads;

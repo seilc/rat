@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+// GUESSED NAMES
 typedef void* (*SCREENSHOTAllocator)(u32 size);
 typedef void (*SCREENSHOTDeallocator)(void* block);
 

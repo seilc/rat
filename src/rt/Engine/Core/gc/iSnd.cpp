@@ -22,6 +22,7 @@
 #include <string.h>
 
 #define MAX_SND_TABLES (12)
+// GUESSED NAMES
 #define MAX_TEMP_STREAMS (4)
 #define MAX_EXTERNAL_STREAMS (2)
 
@@ -72,7 +73,7 @@ static void iSndCloseStream(S32 idx, bool bFreeRef = true);
 static bool iSndPlayDone(xSndVoiceInfo* vp);
 
 #if DEBUG
-#define MAX_CHK_STREAMS 10
+#define MAX_CHK_STREAMS 10 // GUESSED NAME
 
 U32 gChkStreams[MAX_CHK_STREAMS] = { 0 };
 U32* pChk = gChkStreams;

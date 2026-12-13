@@ -3,7 +3,7 @@
 
 #include "xDynAsset.h"
 
-#define ZMINIGAME_TYPE_PREFIX "MiniGame"
+#define ZMINIGAME_TYPE_PREFIX "MiniGame" // GUESSED NAME
 
 struct zMiniGameAsset : xDynAsset
 {

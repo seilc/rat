@@ -485,6 +485,7 @@ bool zCompStateTransEventFIFO::AppendDebugString(char* string, S32 stringSize, b
 }
 
 #if DEBUG || RELEASE
+// GUESSED NAMES
 enum { DEBUG_EVENTS_FIFO_SIZE = 24 };
 enum { MAX_TRANSITIONS = 16 };
 

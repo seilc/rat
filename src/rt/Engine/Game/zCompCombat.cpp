@@ -9,7 +9,7 @@
 #include "zICompNPCEntity.h"
 #include "zNPCBase.h"
 
-#define MAX_COMBAT_BOUNDS 16
+#define MAX_COMBAT_BOUNDS 16 // GUESSED NAME
 
 S32 zCompCombat::Initialize()
 {

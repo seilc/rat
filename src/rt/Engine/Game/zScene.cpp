@@ -211,9 +211,9 @@
 #include <cstring>
 
 #if DEBUG || RELEASE
-#define ZSCENE_PRINT DBprintf
+#define ZSCENE_PRINT DBprintf // GUESSED NAME
 #else
-#define ZSCENE_PRINT
+#define ZSCENE_PRINT // GUESSED NAME
 #endif
 
 #if DEBUG || RELEASE
@@ -3077,7 +3077,7 @@ S32 zSceneSetup_serialTraverseCB(U32 clientID, xSerial* xser)
     return 1;
 }
 
-#define NUM_PAUSE_TIMERS 10
+#define NUM_PAUSE_TIMERS 10 // GUESSED NAME
 
 F32 gSceneUpdateTime;
 static xVec3 sOldPosPlayer;
@@ -4901,7 +4901,7 @@ struct compare_asset_type_tweak_map
     }
 };
 
-#define MAX_ASSET_TYPES 256
+#define MAX_ASSET_TYPES 256 // GUESSED NAME
 
 void create_asset_type_map()
 {

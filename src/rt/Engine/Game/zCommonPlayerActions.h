@@ -4,6 +4,7 @@
 #include "zCommonPlayer.h"
 #include "zInteraction.h"
 
+// GUESSED NAMES
 enum ezCommonPlayerActions
 {
     ezCommonPlayerActions_Idle,

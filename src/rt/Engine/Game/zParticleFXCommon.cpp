@@ -21,6 +21,7 @@ class EnergyPulseSystem : public RegisterOnFirstEmitSystem<zParticleUVStaticTile
 
 static EnergyPulseSystem energy_pulse_system;
 
+// GUESSED NAMES
 typedef zParticlePoolType<ptank_pool__pos_color_size, zParticleBase> pos_color_size_particle;
 typedef zParticleRadiusPercent<pos_color_size_particle> radius_percent_particle;
 
@@ -39,7 +40,7 @@ class RubbleSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeSurfac
 
 static RubbleSystem rubble_system;
 
-typedef zParticleMoverLinearVel<radius_percent_particle> linear_vel_particle;
+typedef zParticleMoverLinearVel<radius_percent_particle> linear_vel_particle; // GUESSED NAME
 
 class FlameConeSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<zParticleColorToBlackFadeOut<linear_vel_particle> >, FlameConeSystem>
 {

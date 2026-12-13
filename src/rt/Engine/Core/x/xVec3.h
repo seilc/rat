@@ -117,11 +117,13 @@ struct xVec3
     inline F32 NormalizeSafe(); // UNUSED
 };
 
+// GUESSED NAMES
 #define xVec3AddMacro(o, a, b) ((o)->x = (a)->x + (b)->x, (o)->y = (a)->y + (b)->y, (o)->z = (a)->z + (b)->z)
 #define xVec3SubMacro(o, a, b) ((o)->x = (a)->x - (b)->x, (o)->y = (a)->y - (b)->y, (o)->z = (a)->z - (b)->z)
 #define xVec3AddToMacro(a, b) ((a)->x += (b)->x, (a)->y += (b)->y, (a)->z += (b)->z)
 #define xVec3SMulByMacro(v, s) ((v)->x *= (s), (v)->y *= (s), (v)->z *= (s))
 
+// GUESSED NAME
 #define xVec3AddScaleMacro(o, a, b, s)          \
 {                                               \
     (o)->x = (a)->x + (s) * (b)->x;             \
@@ -129,6 +131,7 @@ struct xVec3
     (o)->z = (a)->z + (s) * (b)->z;             \
 }
 
+// GUESSED NAME
 #define xVec3NormalizeMacro(o, v, outlen)                                                         \
 {                                                                                                 \
     F32 len2 = xsqr((v)->x) + xsqr((v)->y) + xsqr((v)->z);                                        \
@@ -151,6 +154,7 @@ struct xVec3
     }                                                                                             \
 }
 
+// GUESSED NAME
 #define xVec3NormalizeXZMacro(o, v, outlen)     \
 {                                               \
     F32 len2 = xsqr((v)->x) + xsqr((v)->z);     \
@@ -170,6 +174,7 @@ struct xVec3
     }                                           \
 }
 
+// GUESSED NAME
 #define xVec3HdngMacro(o, a, b, outlen)                                                           \
 do {                                                                                              \
     F32 dx__ = (b)->x - (a)->x;                                                                   \
@@ -195,6 +200,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAME
 #define xVec3DistMacro(a, b, outlen)                                                              \
 do {                                                                                              \
     F32 dx__ = (a)->x - (b)->x;                                                                   \
@@ -203,6 +209,7 @@ do {                                                                            
     *(outlen) = xsqrt(dx__ * dx__ + dy__ * dy__ + dz__ * dz__);                                   \
 } while (0)
 
+// GUESSED NAME
 #define xVec3DistFastMacro(a, b, outlen)                                                          \
 do {                                                                                              \
     F32 dx__ = (a)->x - (b)->x;                                                                   \
@@ -211,6 +218,7 @@ do {                                                                            
     xsqrtfast(*(outlen), dx__ * dx__ + dy__ * dy__ + dz__ * dz__);                                \
 } while (0)
 
+// GUESSED NAME
 #define xVec3Dist2Macro(a, b, outlen)                                                             \
 do {                                                                                              \
     F32 dx__ = (a)->x - (b)->x;                                                                   \
@@ -221,7 +229,7 @@ do {                                                                            
 
 #define v3dot(a, b) (a##x * b##x + a##y * b##y + a##z * b##z)
 #define v3maddto(o, v, s) (o##x += v##x * (s), o##y += v##y * (s), o##z += v##z * (s))
-#define v3msubto(o, v, s) (o##x -= v##x * (s), o##y -= v##y * (s), o##z -= v##z * (s))
+#define v3msubto(o, v, s) (o##x -= v##x * (s), o##y -= v##y * (s), o##z -= v##z * (s)) // GUESSED NAME
 #define v3cross(o, a, b)                        \
     (o##x = a##y * b##z - b##y * a##z, o##y = a##z * b##x - b##z * a##x, o##z = a##x * b##y - b##x * a##y)
 

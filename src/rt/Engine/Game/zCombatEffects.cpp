@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define MAX_DECAL_EMITTERS 1
 #define MAX_PAR_EMITTERS 3
 #define MAX_SLAM_LAND_RIBBONS 3

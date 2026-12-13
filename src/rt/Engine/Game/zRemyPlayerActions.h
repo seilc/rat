@@ -3,9 +3,10 @@
 
 #include "zCommonPlayerActions.h"
 
-enum ezRemyPlayerActions
+enum ezRemyPlayerActions // GUESSED NAME
 {
     ezRemyPlayerActions_Carry = 0x23,
+    // GUESSED NAMES
     ezRemyPlayerActions_GrabWhif,
     ezRemyPlayerActions_UseGeneric,
     ezRemyPlayerActions_UseAttract,
@@ -90,7 +91,7 @@ public:
     static inline U32 anGrabCB(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anGrabDestroyCB(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anGrabDoneCB(xAnimTransition* tran, xAnimSingle* anim, void*);
-    static inline U32 anGrabFailed(xAnimTransition* tran, xAnimSingle* anim, void*);
+    static inline U32 anGrabFailed(xAnimTransition* tran, xAnimSingle* anim, void*); // GUESSED NAME
     static inline U32 anGrabKillCB(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anGrabThrowLight(xAnimTransition* tran, xAnimSingle* anim, void*);
 

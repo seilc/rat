@@ -49,6 +49,7 @@ void* xDebugTweak_StaticAlloc(U32 size)
 namespace {
     struct tweak_callback_wrapper : tweak_callback
     {
+// GUESSED NAMES
 #define WRAP_EVENT_L(name, first, second, line)                                                   \
         static void wrap_##name(const tweak_info& info)                                           \
         {                                                                                         \
@@ -225,6 +226,7 @@ namespace {
     const char whitespace_buffer[] = "                                                                                                    ";
     bool debug_tweak_inited;
 
+    // GUESSED NAMES
     enum
     {
         DT_BRANCH,
@@ -239,6 +241,7 @@ namespace {
 
     enum
     {
+        // GUESSED NAMES, except DTF_BUFFER
         DTF_READ_ONLY = 0x1,
         DTF_BUFFER = 0x2,
         DTF_NO_LOAD = 0x4,
@@ -281,6 +284,7 @@ namespace {
 
         enum
         {
+            // GUESSED NAMES, except MAX_VALUES, MAX_NAME, INVALID_INDEX
             VALUE_MEM = (sizeof(HIMEM_DEBUG_TWEAK_BASE) * 4 / 7 + 3) & ~3,
             STRING_MEM = sizeof(HIMEM_DEBUG_TWEAK_BASE) - VALUE_MEM,
             MAX_VALUES = VALUE_MEM / (sizeof(value_type) + sizeof(stripped_value_type)),
@@ -291,6 +295,7 @@ namespace {
             INVALID_INDEX = 0xFFFF
         };
 
+        // GUESSED NAMES
         typedef fixed_stack_list<string_type, MAX_STRINGS> string_list;
         typedef fixed_stack_list<tweak_info, MAX_INSERTS> insert_list;
 
@@ -2697,7 +2702,7 @@ namespace {
             xDebugRemoveTweak("\001{c=ffffff00}Tweak Box|tester|Overflow Data");
         }
 
-#define MAX_TEST_SELECT_VALUES 9
+#define MAX_TEST_SELECT_VALUES 9 // GUESSED NAME
 
         void add_test_tweaks()
         {
@@ -2941,6 +2946,7 @@ bool xDebugTweakSelected(const char* name)
     return false;
 }
 
+// GUESSED NAMES
 #define ADD_TWEAK_L(T, dt, ctx, line)                                                                                                               \
     void xDebugAddTweak(const char* name, T* v, T vmin, T vmax, const tweak_callback* cb, void* context, U32 flags)                                 \
     {                                                                                                                                               \
@@ -2992,6 +2998,7 @@ void xDebugAddTweak(const char* name, size_t* v, size_t vmin, size_t vmax, const
     xDebugAddTweak(ti);
 }
 
+// GUESSED NAMES
 #define ADD_SELECT_TWEAK_L(T, line)                                                                                                                                                                   \
     void xDebugAddSelectTweak(const char* name, T* v, const char** labels, const T* values, U32 labels_size, const tweak_callback* cb, void* context, U32 flags)                                      \
     {                                                                                                                                                                                                 \
@@ -3030,6 +3037,7 @@ ADD_SELECT_TWEAK_L(F32, 3740)
 #undef ADD_SELECT_TWEAK
 #undef ADD_SELECT_TWEAK_L
 
+// GUESSED NAMES
 #define ADD_FLAG_TWEAK_L(T, line)                                                                                                                   \
     void xDebugAddFlagTweak(const char* name, T* v, T mask, const tweak_callback* cb, void* context, U32 flags)                                     \
     {                                                                                                                                               \
@@ -3332,6 +3340,7 @@ namespace {
     };
 }
 
+// GUESSED NAME
 #define TWEAK_FORCE(cb, ioffset, foffset)                                                         \
     switch (info.type) {                                                                          \
     case DT_INT: force_change(info, (S32)(ioffset), cb<S32>()); break;                            \

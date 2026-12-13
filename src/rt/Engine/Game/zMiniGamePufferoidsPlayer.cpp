@@ -14,7 +14,7 @@
 #include "zTextBox.h"
 #include "zUIImage.h"
 
-#define MAX_PLAYER_SHOTS 50
+#define MAX_PLAYER_SHOTS 50 // GUESSED NAME
 
 namespace
 {

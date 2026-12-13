@@ -7,6 +7,7 @@ struct substr;
 struct xSerial;
 
 // zVarEntry::entry
+// GUESSED NAMES
 enum
 {
     eVarEntrySndMode,

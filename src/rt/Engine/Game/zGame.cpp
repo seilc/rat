@@ -373,6 +373,7 @@ namespace
 void on_change(const tweak_info& info); // UNUSED
 } // namespace
 
+// GUESSED NAMES
 #define FORCE_UPDATE_COUNT 13
 #define FPS_MONITOR_COUNT 6
 
@@ -1378,7 +1379,7 @@ void zGameStall()
 static void zGame_HackDrawCard(F32 x, F32 y, F32 w, F32 h, RwRaster* rast); // UNUSED
 
 #if DEBUG || RELEASE
-#define MAX_HEAP_BLOCKS 1024
+#define MAX_HEAP_BLOCKS 1024 // GUESSED NAME
 
 void* barray[MAX_HEAP_BLOCKS];
 size_t sarray[MAX_HEAP_BLOCKS];
@@ -2156,7 +2157,7 @@ static void SpamTheFaceButtons()
     }
 }
 
-#define MASHER_ACTION_COUNT 18
+#define MASHER_ACTION_COUNT 18 // GUESSED NAME
 
 static void DoTheMenuMasher()
 {
@@ -2306,7 +2307,7 @@ static void DoTheMenuMasher()
     superSoakExtraPadPressInput = action;
 }
 
-#define MAX_LOOPED_SOUNDS 256
+#define MAX_LOOPED_SOUNDS 256 // GUESSED NAME
 
 static void DoTheAudioAnnihilator(F32 dt)
 {

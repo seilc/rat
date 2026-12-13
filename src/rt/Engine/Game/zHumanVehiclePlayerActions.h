@@ -8,7 +8,7 @@ static const U32 MAX_OBJECT_COLLISIONS = 12;
 static const U32 MAX_COLLISIONS = MAX_JSP_COLLISIONS + MAX_OBJECT_COLLISIONS;
 static const S32 NUM_BOUNDS = 5;
 
-#define NUM_DRIVE_SURFACES ((U32)4)
+#define NUM_DRIVE_SURFACES ((U32)4) // GUESSED NAME
 
 // zHumanVehiclePlayerDrive::collisionUserFlags
 static const U32 zCOLLISION_NEEDS_REFLECTION = 0x1;

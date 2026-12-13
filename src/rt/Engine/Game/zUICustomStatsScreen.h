@@ -6,6 +6,7 @@
 
 class zUIText;
 
+// GUESSED NAMES
 #define NUM_STATS_LINES ((U32)7)
 #define NUM_PARRBEST_LINES ((U32)4)
 

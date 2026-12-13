@@ -71,6 +71,7 @@ public:
 // zHUDCompassObject::timerState
 enum
 {
+    // GUESSED NAMES, except eCompassObjectTimerOff
     eCompassObjectTimerStopped,
     eCompassObjectTimerRunning,
     eCompassObjectTimerOff = 3

@@ -26,6 +26,7 @@
 #include <string.h>
 
 enum { k_MAX_X_LIGHTS = 128 };
+// GUESSED NAMES
 #define k_MAX_TEMP_LIGHTS 16
 #define k_MAX_LIGHT_FLASHES 4
 

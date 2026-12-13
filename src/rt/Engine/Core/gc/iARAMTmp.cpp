@@ -31,7 +31,7 @@ struct tempTransfer
     U32 type;
 };
 
-#define MAX_TEMP_TRANSFERS ((U32)2)
+#define MAX_TEMP_TRANSFERS ((U32)2) // GUESSED NAME
 
 static tempTransfer activeTransfers[MAX_TEMP_TRANSFERS];
 

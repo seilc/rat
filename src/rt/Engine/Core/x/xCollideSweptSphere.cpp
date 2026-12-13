@@ -420,6 +420,7 @@ struct RpCollSectorCapsuleIt
     RpCollSectorLineItNodeInfo* curr;
 };
 
+// GUESSED NAME
 #define _rpCollCapsuleIntervalTestMacro(_result, _start, _end, _inf, _sup, _radius, _pa, _pb)     \
 MACRO_START                                                                                       \
 {                                                                                                 \
@@ -444,6 +445,7 @@ MACRO_START                                                                     
 }                                                                                                 \
 MACRO_STOP
 
+// GUESSED NAME
 #define _rpCollCapsuleBBoxTestMacro(_result, _line, _bb, _radius, _pa, _pb)                                                                         \
 MACRO_START                                                                                                                                         \
 {                                                                                                                                                   \
@@ -467,6 +469,7 @@ MACRO_STOP
     }                                                                                             \
 }
 
+// GUESSED NAME
 #define _rpCollCapsuleItInitMacro(_it, _root, _line, _radius, _pa, _pb)                           \
 MACRO_START                                                                                       \
 {                                                                                                 \
@@ -1190,6 +1193,7 @@ S32 xNPCSweptSphereToEnt(xSweptSphere* sws, xEnt* ent, xRay3* ray)
     return FALSE;
 }
 
+// GUESSED NAME
 #define xSweptSphereInitRay(ray, sws)                                                             \
 MACRO_START                                                                                       \
 {                                                                                                 \

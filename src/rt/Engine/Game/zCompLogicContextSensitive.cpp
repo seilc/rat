@@ -13,6 +13,7 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+// GUESSED NAMES
 enum eContextSensitiveState
 {
     eContextSensitiveState_Patrol,

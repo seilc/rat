@@ -52,7 +52,7 @@ struct xSB
     char* disp;
 };
 
-#define MAX_DEBUG_MODES 68
+#define MAX_DEBUG_MODES 68 // GUESSED NAME
 
 struct DebugModeData
 {
@@ -1284,6 +1284,7 @@ U32 XDG_XMAX = 620;
 U32 XDG_YHEIGHT = 400;
 F32 XDG_XSCALE;
 
+// GUESSED NAMES
 #define XDG_MAX_GRAPHS 6
 #define XDG_MAX_VALUES 101
 
@@ -2107,7 +2108,7 @@ typedef struct _xDrawTextInfo_t
     xVec3 vPosWS;
     F32 fWidth;
     F32 fHeight;
-} xDrawTextInfo;
+} xDrawTextInfo; // GUESSED NAME
 
 static xDrawTextInfo* _pInfo;
 static xSB _xDrawTextSB;

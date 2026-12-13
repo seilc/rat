@@ -22,7 +22,7 @@
 #include <string.h>
 
 #define MAX_NEARBY_TRIGGERS 48
-#define MAX_SPECIAL_TRIGGERS 448
+#define MAX_SPECIAL_TRIGGERS 448 // GUESSED NAME
 
 #if DEBUG || RELEASE
 bool gDrawAllTriggers;

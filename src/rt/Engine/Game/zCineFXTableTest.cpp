@@ -8,6 +8,7 @@
 #include "zParEmitter.h"
 #include "zPlayerContainer.h"
 
+// GUESSED NAMES
 #define DEFINE_CINFX_PAR_UPD_L(name, emitname, line)                                                                                                \
     static void zCinFX_Par_##name##_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)                                                          \
     {                                                                                                                                               \

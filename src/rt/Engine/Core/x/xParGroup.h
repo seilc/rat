@@ -4,7 +4,7 @@
 #include "xPar.h"
 
 struct xParGroup;
-typedef void(*xParGroupRenderFunction)(void* data, xParGroup* ps);
+typedef void(*xParGroupRenderFunction)(void* data, xParGroup* ps); // GUESSED NAME
 
 struct xParCmdTex;
 

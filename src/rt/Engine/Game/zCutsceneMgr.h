@@ -14,6 +14,7 @@ struct zCutsceneMgr : xCutsceneMgr
 };
 
 // zCutsceneHack::flags
+// GUESSED NAMES
 #define k_ZCUTSCENEHACK_ATOMICS ((U32)(1 << 0))
 #define k_ZCUTSCENEHACK_NOSHADOW ((U32)(1 << 1))
 #define k_ZCUTSCENEHACK_SCALE ((U32)(1 << 2))

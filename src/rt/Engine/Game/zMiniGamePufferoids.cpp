@@ -21,7 +21,7 @@
 
 #include <stdio.h>
 
-#define MAX_PUFFS 50
+#define MAX_PUFFS 50 // GUESSED NAME
 
 namespace
 {

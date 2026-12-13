@@ -53,15 +53,15 @@
 #include <string.h>
 
 #if DEBUG || RELEASE
-#define ZMENU_PRINT DBprintf
+#define ZMENU_PRINT DBprintf // GUESSED NAME
 #else
-#define ZMENU_PRINT
+#define ZMENU_PRINT // GUESSED NAME
 #endif
 
 #if DEBUG
-#define ATTRACTMODE_WAITTIME 5.0f
+#define ATTRACTMODE_WAITTIME 5.0f // GUESSED NAME
 #else
-#define ATTRACTMODE_WAITTIME 45.0f
+#define ATTRACTMODE_WAITTIME 45.0f // GUESSED NAME
 #endif
 
 S32 sFirstBoot = TRUE;

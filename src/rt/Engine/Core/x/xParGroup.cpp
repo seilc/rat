@@ -5,7 +5,7 @@
 
 #include "decomp.h"
 
-#define REG_TABLE_MAX 255
+#define REG_TABLE_MAX 255 // GUESSED NAME
 
 static S32 sParGroupRegTableInit = FALSE;
 static S32 sParGroupRegTableCount = 0;
@@ -14,7 +14,7 @@ xParGroup* sParGroupRegTable[REG_TABLE_MAX];
 static F32 sSortDistance = 0.0f;
 static U32 sSortID = 0;
 
-#define CLAMP_COLOR(x,a,b) ((x) < (a) ? (a) : ((x) > (b) ? (b) : (x)))
+#define CLAMP_COLOR(x,a,b) ((x) < (a) ? (a) : ((x) > (b) ? (b) : (x))) // GUESSED NAME
 
 void xParGroupInit(xParGroup* ps)
 {

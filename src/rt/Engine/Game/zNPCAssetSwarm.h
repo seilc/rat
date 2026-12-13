@@ -4,6 +4,7 @@
 #include "zNPCAsset.h"
 
 // zNPCAssetSwarm::flags
+// GUESSED NAMES
 #define k_ZNPCASSETSWARM_SEEK_CHECK_OBJECT_USAGE 0x1
 #define k_ZNPCASSETSWARM_FLEE_CHECK_OBJECT_USAGE 0x2
 

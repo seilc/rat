@@ -11,7 +11,7 @@ extern S32 xent_entent;
 extern S32 xent_nqcrejects;
 #endif
 
-#define NUM_SEPERATION_AXES 13
+#define NUM_SEPERATION_AXES 13 // GUESSED NAME
 
 // UNUSED: needed to match (speculative code)
 void xBoundMakeSphere(xBound& b, const xVec3& center, F32 radius)

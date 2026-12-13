@@ -8,9 +8,9 @@
 struct RwCamera;
 
 #if DEBUG || RELEASE
-#define iprintf OSReport
+#define iprintf OSReport // GUESSED NAME
 #else
-#define iprintf
+#define iprintf // GUESSED NAME
 #endif
 
 #if DEBUG || RELEASE

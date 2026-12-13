@@ -10,7 +10,7 @@
 struct xEnt;
 struct xModelInstance;
 
-#define SHADOW_CACHE_ENT_MAX 16
+#define SHADOW_CACHE_ENT_MAX 16 // GUESSED NAME
 
 struct xShadowPoly
 {

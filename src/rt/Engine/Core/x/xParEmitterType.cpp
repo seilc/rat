@@ -16,7 +16,7 @@ typedef struct _xMat2x2
 {
     xVec2 right;
     xVec2 up;
-} xMat2x2;
+} xMat2x2; // GUESSED NAME
 
 static void xParEmitterAngleVariation(xPar* p, xParEmitterAsset* a);
 

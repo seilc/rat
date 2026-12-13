@@ -28,6 +28,7 @@ static zMovePoint* mp[100];
 static S32 mp_count;
 static U32 replyToID;
 
+// GUESSED NAMES
 enum eStirringRemyState
 {
     eStirringRemyState_Idle,

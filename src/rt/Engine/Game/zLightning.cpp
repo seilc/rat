@@ -29,10 +29,11 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_LIGHTNING 80
+#define MAX_LIGHTNING 80 // GUESSED NAME
 #define MAX_LIGHTNING_POINTS 100
 #define LFUNC_PERIOD 10
 
+// GUESSED NAME
 #define LIGHTNING_FDIFF_INIT(name, idx, scale)                                                                                                      \
     F32 name, name##B, name##C, name##D, name##End;                                                                                                 \
     {                                                                                                                                               \
@@ -44,6 +45,7 @@
         name##End = _scl * (l->weightParam[(idx)] + l->weightParam[(idx) + 1] + l->weightParam[(idx) + 2] + l->weightParam[(idx) + 3]);             \
     }
 
+// GUESSED NAME
 #define LIGHTNING_FDIFF_STEP(name)              \
     name += name##B;                            \
     name##B += name##C;                         \

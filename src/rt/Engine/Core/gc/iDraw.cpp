@@ -56,6 +56,7 @@ void iDrawSetDisplayOffset(F32 x, F32 y)
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE("iDraw.cpp", "count <= 64", "%s", "count <= MAX_VERTS")
 
+// GUESSED NAMES
 #define MAX_LINE_VERTS 10000
 #define MAX_LINE_INDICES 40000
 #define MAX_SHADED_VERTS 10000

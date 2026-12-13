@@ -24,6 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define MAX_TEXTURES 8
 #define MAX_CHAIN_LINKS 8
 

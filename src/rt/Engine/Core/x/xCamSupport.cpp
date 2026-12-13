@@ -23,7 +23,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_SUBDIV_SIZE 16
+#define MAX_SUBDIV_SIZE 16 // GUESSED NAME
 
 #if DEBUG || RELEASE
 struct xCamSupportPath::debug_context
@@ -493,7 +493,7 @@ struct ent_cache_entry
     xEnt* ent;
 };
 
-#define MAX_ENT_CACHE_SIZE 256
+#define MAX_ENT_CACHE_SIZE 256 // GUESSED NAME
 
 ent_cache_entry ent_cache[MAX_ENT_CACHE_SIZE];
 S32 ent_cache_size;

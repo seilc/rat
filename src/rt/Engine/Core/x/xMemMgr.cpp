@@ -23,12 +23,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+// GUESSED NAMES, except MAX_ALLOC_IDENTIFIERS
 #define XMEM_GUARD_BREAK_ADDR 0x234D060
 #define MAX_ALLOC_IDENTIFIERS ((U32)4)
 #define MAX_GENERIC_MALLOC_TAGS 8
 
 enum
 {
+    // GUESSED NAMES, except eMemActive, eMemHeapGrowsDown
     eMemActive = 0x2,
     eMemHeapGuarded = 0x20,
     eMemHeapGrowsDown = 0x100,

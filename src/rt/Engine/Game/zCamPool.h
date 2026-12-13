@@ -5,7 +5,7 @@
 
 struct xCam;
 
-#define MAX_POOL_CAMERAS 4
+#define MAX_POOL_CAMERAS 4 // GUESSED NAME
 
 class zCamPoolBase
 {

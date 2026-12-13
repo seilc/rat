@@ -32,9 +32,9 @@
 #include <string.h>
 
 #if DEBUG || RELEASE
-#define EXTRA_DEBUG_BOUNDS 16
+#define EXTRA_DEBUG_BOUNDS 16 // GUESSED NAME
 #else
-#define EXTRA_DEBUG_BOUNDS 0
+#define EXTRA_DEBUG_BOUNDS 0 // GUESSED NAME
 #endif
 
 namespace {
@@ -406,7 +406,7 @@ void zCombat::ExplodeCombatTweaks(const char* base, S32 baseSize)
 }
 #endif
 
-#define MAX_DAMAGE_INFO_STACK 4
+#define MAX_DAMAGE_INFO_STACK 4 // GUESSED NAME
 
 namespace {
 

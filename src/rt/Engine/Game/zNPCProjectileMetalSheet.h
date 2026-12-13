@@ -18,7 +18,7 @@ struct MetalSheetConfig
     U32 attachBone;
 };
 
-#define METAL_SHEET_MAX_PROJECTILES 20
+#define METAL_SHEET_MAX_PROJECTILES 20 // GUESSED NAME
 
 class zNPCProjectileMetalSheet
     : public zNPCProjectileBase<zNPCProjectileMetalSheet, eProjectileMetalSheet, METAL_SHEET_MAX_PROJECTILES>

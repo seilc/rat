@@ -110,7 +110,7 @@ typedef struct _ProjectionParam
     S32 fade;
     U32 numIm3DBatch;
     U32 shadowWord;
-} ProjectionParam;
+} ProjectionParam; // GUESSED NAME
 
 static S32 SetupShadow();
 static RwCamera* ShadowCameraCreatePersp(S32 size);

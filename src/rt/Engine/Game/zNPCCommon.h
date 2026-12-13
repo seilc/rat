@@ -23,7 +23,7 @@ struct xModelAssetParam;
 struct zNPCCombatInitData;
 
 #if DEBUG || RELEASE
-#define NPC_DEBUG_HISTORY_SIZE 8
+#define NPC_DEBUG_HISTORY_SIZE 8 // GUESSED NAME
 
 struct zDebugStoredEvents
 {
@@ -42,6 +42,7 @@ struct zDebugStoredAnimChanges
 };
 #endif
 
+// GUESSED NAME
 #define zNPC_ADD_BEHAVIOR(state, type)                                                            \
     if (!(state)) {                                                                               \
         (state) = new (eMemStaticType_0, eMemMgrTag_Enemy) type;                                  \
@@ -49,16 +50,17 @@ struct zDebugStoredAnimChanges
     }
 
 #if DEBUG || RELEASE
+// GUESSED NAME
 #define zNPC_STORE_EVENT(from, to, to_event, to_param, to_param_widget)                           \
     StoreEvent((from), (to), (to_event), (F32*)(to_param), (to_param_widget))
 #else
-#define zNPC_STORE_EVENT(from, to, to_event, to_param, to_param_widget)
+#define zNPC_STORE_EVENT(from, to, to_event, to_param, to_param_widget) // GUESSED NAME
 #endif
 
 #if DEBUG || RELEASE
-#define zNPC_STORE_ANIM_CHANGE(npc) (npc)->StoreAnimChange()
+#define zNPC_STORE_ANIM_CHANGE(npc) (npc)->StoreAnimChange() // GUESSED NAME
 #else
-#define zNPC_STORE_ANIM_CHANGE(npc)
+#define zNPC_STORE_ANIM_CHANGE(npc) // GUESSED NAME
 #endif
 
 namespace zNPC {

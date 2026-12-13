@@ -3,7 +3,7 @@
 
 #include "xMath3.h"
 
-typedef struct _tagActionLine ActionLine;
+typedef struct _tagActionLine ActionLine; // GUESSED NAME
 
 void zActionLineInit();
 ActionLine* zActionLineAdd(xVec3* start, xMat3x3* mat, F32 len, F32 wid, F32 duration); // UNUSED

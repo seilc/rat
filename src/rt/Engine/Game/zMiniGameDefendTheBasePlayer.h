@@ -4,7 +4,7 @@
 #include "zMiniGamePlayer.h"
 #include "zMiniGameBase.h"
 
-#define MAX_PLAYER_SHOTS 20
+#define MAX_PLAYER_SHOTS 20 // GUESSED NAME
 
 class zMiniGameDefendTheBasePlayer;
 

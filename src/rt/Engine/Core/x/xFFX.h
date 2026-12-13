@@ -3,7 +3,7 @@
 
 #include "xEnt.h"
 
-typedef void(*xFFXEffectCallback)(xEnt*, xScene*, F32, void*);
+typedef void(*xFFXEffectCallback)(xEnt*, xScene*, F32, void*); // GUESSED NAME
 
 struct xFFX
 {

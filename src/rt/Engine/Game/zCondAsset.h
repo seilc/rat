@@ -4,6 +4,7 @@
 #include "xBase.h"
 
 // zCondAsset::op
+// GUESSED NAMES
 #define k_ZCONDASSET_OP_EQ 0
 #define k_ZCONDASSET_OP_GT 1
 #define k_ZCONDASSET_OP_LT 2

@@ -13,6 +13,7 @@ class xCamTransition;
 enum
 {
     eEntTriggerTypeBox,
+    // GUESSED NAMES
     eEntTriggerTypeSphere,
     eEntTriggerTypeCylinder,
     eEntTriggerTypeCircle,

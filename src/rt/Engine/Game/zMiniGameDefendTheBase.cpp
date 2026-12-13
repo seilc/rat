@@ -21,7 +21,7 @@
 
 #include <stdio.h>
 
-#define MAX_ENEMIES 50
+#define MAX_ENEMIES 50 // GUESSED NAME
 
 static zMiniGameDefendTheBaseEnemy sEnemies[MAX_ENEMIES];
 static zMiniGameDefendTheBaseEnemy* sEnemyPool = sEnemies;

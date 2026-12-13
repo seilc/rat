@@ -13,6 +13,7 @@
 #include "zINPC.h"
 #include "zPlayer.h"
 
+// GUESSED NAMES
 enum eSimpletonState
 {
     eSimpletonState_MoveTo,

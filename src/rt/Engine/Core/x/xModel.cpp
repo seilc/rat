@@ -1209,7 +1209,7 @@ enum
     MAX_RL_SORT
 };
 
-const S32 MAX_RENDER_LOG = 1000;
+const S32 MAX_RENDER_LOG = 1000; // GUESSED NAME
 
 struct render_log_entry
 {

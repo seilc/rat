@@ -25,6 +25,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define DEFAULT_EMITTERS_MAX 8
 #define DEFAULT_INSTANCES_MAX 128
 #define TWEAK_INSTANCES_MAX 64
@@ -64,7 +65,7 @@ namespace
         xSpacePartitionTree2D::entry_data* space_entry;
     };
 
-    typedef pool_list<transient_instance> instance_list;
+    typedef pool_list<transient_instance> instance_list; // GUESSED NAME
 } // namespace
 
 struct zTransientModelEmitter::activity_data

@@ -59,9 +59,10 @@ typedef enum _SDRenderState
     eRenderStateBossBrain,
     eRenderStatePlayerEffects,
     eRenderStateTotal = -1
-} SDRenderState;
+} SDRenderState; // GUESSED NAME
 
 // sRSBits
+// GUESSED NAMES
 #define k_ZRENDERSTATE_TEXTUREFILTER 0x1
 #define k_ZRENDERSTATE_TEXTUREADDRESS 0x2
 #define k_ZRENDERSTATE_FOG 0x4

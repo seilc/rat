@@ -14,7 +14,7 @@
 
 #include "decomp.h"
 
-#define MAX_ICICLES 128
+#define MAX_ICICLES 128 // GUESSED NAME
 
 namespace
 {

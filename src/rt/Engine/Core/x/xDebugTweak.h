@@ -11,6 +11,7 @@ typedef struct xColor_tag xColor;
 
 struct tweak_callback
 {
+    // GUESSED NAMES
     typedef void(*event_callback)(const tweak_info&);
     typedef void(*convert_callback)(const tweak_info&, void*);
 
@@ -101,7 +102,7 @@ struct tweak_info
     };
 };
 
-typedef bool(*xDebugRemoveTweaksCallback)(const tweak_info&, void*);
+typedef bool(*xDebugRemoveTweaksCallback)(const tweak_info&, void*); // GUESSED NAME
 
 #if DEBUG || RELEASE
 void xDebugTweak_StaticReset();
@@ -193,7 +194,7 @@ extern const tweak_callback cb_tweak_force_gteq;
 extern const tweak_callback cb_tweak_convert_degrees;
 extern const tweak_callback cb_tweak_convert_cos;
 
-#define MAX_TWEAK_BLEND_MODES 11
+#define MAX_TWEAK_BLEND_MODES 11 // GUESSED NAME
 
 extern const char* tweak_blend_mode_labels[MAX_TWEAK_BLEND_MODES];
 extern const U32 tweak_blend_mode_values[MAX_TWEAK_BLEND_MODES];
@@ -239,6 +240,7 @@ template <>
 inline void _t_auto_tweak(const char* prefix, const char* name, xColor* v, S32 vmin, S32 vmax, const tweak_callback* cb, void* context, U32 flags, bool process)
 { _auto_tweak(prefix, name, v, cb, context, flags, process); }
 
+// GUESSED NAMES
 #define xTWEAK(name, v, vmin, vmax, cb, context, flags) xDebugAddTweak(name, v, vmin, vmax, cb, context, flags)
 #define xTWEAK_SELECT(name, v, labels, values, labels_size, cb, context, flags) xDebugAddSelectTweak(name, v, labels, values, labels_size, cb, context, flags)
 #define xTWEAK_FLAG(name, v, mask, cb, context, flags) xDebugAddFlagTweak(name, v, mask, cb, context, flags)
@@ -249,6 +251,7 @@ inline void _t_auto_tweak(const char* prefix, const char* name, xColor* v, S32 v
 #define xTWEAK_MESSAGE(name, message, cb, context, flags) xDebugAddTweak(name, message, cb, context, flags)
 #define xTWEAK_REMOVE(name) xDebugRemoveTweak(name)
 
+// GUESSED NAMES
 #define xAUTOTWEAK(prefix, name, v, vmin, vmax, cb, context, flags, process) _t_auto_tweak(prefix, name, v, vmin, vmax, cb, context, flags, process)
 #define xAUTOTWEAK_BOOL(prefix, name, v, cb, context, flags, process) _t_auto_tweak(prefix, name, v, 0, 0, cb, context, flags, process)
 #define xAUTOTWEAK_SELECT(prefix, name, v, labels, values, labels_size, cb, context, flags, process) _t_auto_tweak_select(prefix, name, v, labels, values, labels_size, cb, context, flags, process)
@@ -261,13 +264,14 @@ inline void _t_auto_tweak(const char* prefix, const char* name, xColor* v, S32 v
 #define xAUTOTWEAK_BOOL_VAR(prefix, v, cb, context, flags, process) xAUTOTWEAK_BOOL(prefix, #v, &v, cb, context, flags, process)
 #define xAUTOTWEAK_SELECT_VAR(prefix, v, labels, values, labels_size, cb, context, flags, process) xAUTOTWEAK_SELECT(prefix, #v, &v, labels, values, labels_size, cb, context, flags, process)
 
+// GUESSED NAME
 #define xTEMPTWEAKS_BEGIN(prefix_name)                                                            \
     static bool _temp_tweaks_registered = false;                                                  \
     if (!_temp_tweaks_registered) {                                                               \
         _temp_tweaks_registered = true;                                                           \
         const char* prefix_name = "Temp|";
 
-#define xTEMPTWEAKS_END }
+#define xTEMPTWEAKS_END } // GUESSED NAME
 
 #else
 inline void xDebugAddTweak(const char*, const S32*, S32, S32, const tweak_callback*, void*, U32) {}
@@ -281,6 +285,7 @@ inline void xDebugRemoveTweaks(const char*, xDebugRemoveTweaksCallback = NULL, v
 
 inline void xDebugSelectTweak(const char*) {}
 
+// GUESSED NAMES
 #define xTWEAK(name, v, vmin, vmax, cb, context, flags) xDebugAddTweak(name, v, vmin, vmax, cb, context, flags)
 #define xTWEAK_SELECT(name, v, labels, values, labels_size, cb, context, flags)
 #define xTWEAK_FLAG(name, v, mask, cb, context, flags)
@@ -291,6 +296,7 @@ inline void xDebugSelectTweak(const char*) {}
 #define xTWEAK_MESSAGE(name, message, cb, context, flags)
 #define xTWEAK_REMOVE(name) xDebugRemoveTweak(name)
 
+// GUESSED NAMES
 #define xAUTOTWEAK(prefix, name, v, vmin, vmax, cb, context, flags, process)
 #define xAUTOTWEAK_BOOL(prefix, name, v, cb, context, flags, process)
 #define xAUTOTWEAK_SELECT(prefix, name, v, labels, values, labels_size, cb, context, flags, process)

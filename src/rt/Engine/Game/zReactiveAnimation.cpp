@@ -22,7 +22,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_ACTIVITIES 64
+#define MAX_ACTIVITIES 64 // GUESSED NAME
 
 struct zReactiveGenre
 {

@@ -24,6 +24,7 @@
 
 #define HANIMMATRIXSTACKHEIGHT 32
 #define IMODEL_MAX_MATERIALS 32
+// GUESSED NAMES
 #define IMODEL_MAX_ATOMICS 256
 #define IMODEL_NUM_EMPTY_DIRLIGHTS 4
 
@@ -677,6 +678,7 @@ void iModelTagEval(RpAtomic* model, const xModelTag* tag, RwMatrix* mat, xVec3* 
 }
 
 #if DEBUG
+// GUESSED NAMES
 #define WIRE_MAX_VERTS 6000
 #define WIRE_MAX_INDICES 40000
 

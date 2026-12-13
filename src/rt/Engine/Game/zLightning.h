@@ -30,11 +30,13 @@ typedef enum _tagLightningType
 {
     eLT_Line,
     eLT_Rotating,
+    // GUESSED NAMES
     eLT_Zeus,
     eLT_Func
-} LightningType;
+} LightningType; // GUESSED NAME
 
 // zLightning::flags
+// GUESSED NAMES, except f_LIGHTNING_PERSIST
 #define f_LIGHTNING_ACTIVE (1u<<0)
 #define f_LIGHTNING_NODECAY (1u<<4)
 #define f_LIGHTNING_VISIBLE (1u<<6)
@@ -122,7 +124,7 @@ typedef struct _tagLightningAdd
     xSndHandle sndHandle;
     bool collisionEnabled;
     bool isMain;
-} LightningAdd;
+} LightningAdd; // GUESSED NAME
 
 zLightning* lightningStart(zLightningAsset* asset);
 void lightningAddTweaks(zLightning* l);

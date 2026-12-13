@@ -11,6 +11,7 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
+// GUESSED NAMES
 enum eSpringBoardState
 {
     eSpringBoardState_Patrol,

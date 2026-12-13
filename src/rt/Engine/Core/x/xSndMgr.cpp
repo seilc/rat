@@ -29,7 +29,7 @@
 #include <fmodgc.h>
 #include <string.h>
 
-#define XSND_DEFAULT_PRIORITY ((U8)128)
+#define XSND_DEFAULT_PRIORITY ((U8)128) // GUESSED NAME
 
 struct SndMixerFadersEntry
 {

@@ -15,6 +15,7 @@ enum xOutSeverity
 };
 
 #if DEBUG || RELEASE
+// GUESSED NAME
 #define _xWARN_INVALID(line, name, cond, condstr)                                                                                                   \
 do {                                                                                                                                                \
     if (!(cond) && (xOutTrumps((name), xOutSevWarn) || xOutEnabled((name)) && xOutGetSev() >= xOutSevWarn)) {                                       \
@@ -24,11 +25,13 @@ do {                                                                            
     }                                                                                                                                               \
 } while (0)
 
+// GUESSED NAMES
 #define xWARN_INVALID(name, cond) _xWARN_INVALID(__LINE__, name, cond, #cond)
 #define xWARN_INVALID_L(line, name, cond) _xWARN_INVALID(line, name, cond, #cond)
 
-#define xFUNCTION_FMT(fmt) "%s: " fmt, __FUNCTION__
+#define xFUNCTION_FMT(fmt) "%s: " fmt, __FUNCTION__ // GUESSED NAME
 
+// GUESSED NAME
 #define xTRACE_FUNCTION_L(line, name)                                                                                                               \
 do {                                                                                                                                                \
     if (xOutTrumps((name), xOutSevInfo) || (xOutEnabled((name)) && xOutGetSev() >= xOutSevInfo)) {                                                  \
@@ -37,6 +40,7 @@ do {                                                                            
     }                                                                                                                                               \
 } while (0)
 
+// GUESSED NAME
 #define xTRACE_FUNCTION_TIME_L(line, name)                                                                                                          \
 {                                                                                                                                                   \
     if (xOutTrumps((name), xOutSevInfo) || (xOutEnabled((name)) && xOutGetSev() >= xOutSevInfo)) {                                                  \
@@ -47,6 +51,7 @@ do {                                                                            
     }                                                                                                                                               \
 }
 
+// GUESSED NAME
 #define xTRACE_INFO_L(line, name, ...)                                                                                                              \
 {                                                                                                                                                   \
     if (xOutTrumps((name), xOutSevInfo) || (xOutEnabled((name)) && xOutGetSev() >= xOutSevInfo)) {                                                  \
@@ -83,11 +88,13 @@ void xOutWarn(U32 hval, const char* fmt, ...); // UNUSED
 void xOutInfo(U32 hval, const char* fmt, ...); // UNUSED
 void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 #else
+// GUESSED NAMES
 #define xWARN_INVALID(name, cond)
 #define xWARN_INVALID_L(line, name, cond)
 
-#define xFUNCTION_FMT(fmt) "%s: " fmt
+#define xFUNCTION_FMT(fmt) "%s: " fmt // GUESSED NAME
 
+// GUESSED NAMES
 #define xTRACE_FUNCTION_L(line, name)
 #define xTRACE_FUNCTION_TIME_L(line, name)
 #define xTRACE_INFO_L(line, name, ...)
@@ -104,6 +111,7 @@ void xOutBabble(U32 hval, const char* fmt, ...); // UNUSED
 #define xOutBabble
 #endif
 
+// GUESSED NAMES
 #define xTRACE_FUNCTION(name) xTRACE_FUNCTION_L(__LINE__, name)
 #define xTRACE_FUNCTION_TIME(name) xTRACE_FUNCTION_TIME_L(__LINE__, name)
 #define xTRACE_INFO(name, ...) xTRACE_INFO_L(__LINE__, name, __VA_ARGS__)

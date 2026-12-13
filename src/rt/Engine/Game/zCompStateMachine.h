@@ -18,7 +18,7 @@ enum eStateTranstitionType
     eStateTestTypeForceInt = FORCEENUMSIZEINT
 };
 
-typedef bool (*zCompStateTestFunc)(zNPCBase*, zCompState*, zCompState*);
+typedef bool (*zCompStateTestFunc)(zNPCBase*, zCompState*, zCompState*); // GUESSED NAME
 
 struct zCompStateTest
 {
@@ -30,7 +30,7 @@ struct zCompStateTest
     F32 remainingTime;
 };
 
-typedef zCompState* (*zCompStateNewFunc)(S32&);
+typedef zCompState* (*zCompStateNewFunc)(S32&); // GUESSED NAME
 
 template <class T>
 zCompState* zCompState_New(S32& memAcc)

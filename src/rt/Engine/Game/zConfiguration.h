@@ -15,7 +15,7 @@ typedef enum _PLAYER_ENUM
     MG5_CONGALINE_PLAYER,
     MG6_AVOIDTHESTUFF_PLAYER,
     PLAYER_COUNT
-} PLAYER_ENUM;
+} PLAYER_ENUM; // GUESSED NAME
 
 U32 zConfig_getPlayerEnumIdx(U32 _player_tag);
 U32 zConfig_getPlayerTagFromEnum(PLAYER_ENUM player); // UNUSED

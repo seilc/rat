@@ -21,7 +21,7 @@ struct GrubConfig
     F32 speed;
 };
 
-#define GRUB_MAX_PROJECTILES 40
+#define GRUB_MAX_PROJECTILES 40 // GUESSED NAME
 
 class zNPCProjectileGrub : public zNPCProjectileBase<zNPCProjectileGrub, eProjectileGrub, GRUB_MAX_PROJECTILES>
 {

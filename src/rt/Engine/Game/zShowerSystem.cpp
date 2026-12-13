@@ -80,7 +80,7 @@ void zShowerParticle::Exit()
     model = NULL;
 }
 
-typedef pool_list<zShowerParticle> particle_list;
+typedef pool_list<zShowerParticle> particle_list; // GUESSED NAME
 
 // UNUSED: needed to match (code from RotU GC)
 void zShowerParticle::Update(particle_list& list, xEnt* owner, zShowerCBInterface* collideCallback, F32 dt)

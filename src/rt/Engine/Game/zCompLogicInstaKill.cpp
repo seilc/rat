@@ -14,6 +14,7 @@
 #include "zPlayerContainer.h"
 #include "zScene.h"
 
+// GUESSED NAMES
 enum eInstaKillState
 {
     eInstaKillState_PatrolXZ,

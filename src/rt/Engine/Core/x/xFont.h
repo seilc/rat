@@ -99,7 +99,7 @@ public:
 
     struct tag_type
     {
-        typedef void(*tag_callback)(jot&, const xtextbox&, const xtextbox&, const split_tag&);
+        typedef void(*tag_callback)(jot&, const xtextbox&, const xtextbox&, const split_tag&); // GUESSED NAME
 
         substr name;
         tag_callback parse_tag;
@@ -256,7 +256,7 @@ struct xtextbox::jot_line
     bool page_break;
 };
 
-#define JOT_BLOCK_SIZE 16
+#define JOT_BLOCK_SIZE 16 // GUESSED NAME
 
 struct xtextbox::jot_block
 {
@@ -265,7 +265,7 @@ struct xtextbox::jot_block
     bool used;
 };
 
-#define JOT_LINE_BLOCK_SIZE 4
+#define JOT_LINE_BLOCK_SIZE 4 // GUESSED NAME
 
 struct xtextbox::jot_line_block
 {

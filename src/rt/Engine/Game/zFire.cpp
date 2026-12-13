@@ -278,7 +278,7 @@ namespace zFire {
 
 }
 
-#define MAX_IM_FLAMES 64
+#define MAX_IM_FLAMES 64 // GUESSED NAME
 
 namespace {
 

@@ -11,6 +11,7 @@
 struct xBound;
 struct xEnt;
 
+// GUESSED NAMES
 #define FLAMETHROWER_MAX_PARTICLES 200
 #define MAX_FLAMETHROWERS 10
 

@@ -25,6 +25,7 @@ static inline void add_tweak(const char* name, xColor* v, S32, S32, const tweak_
 
 }
 
+// GUESSED NAME
 #define zAUTOTWEAK(prefix, name, v, vmin, vmax, cb, context, flags)                               \
 do {                                                                                              \
     char _buffer[128];                                                                            \
@@ -33,6 +34,7 @@ do {                                                                            
     auto_tweak::add_tweak(_buffer, v, vmin, vmax, cb, context, flags);                            \
 } while (0)
 
+// GUESSED NAME
 #define zAUTOTWEAK_SELECT(prefix, name, v, labels, values, labels_size, cb, context, flags)       \
 do {                                                                                              \
     char _buffer[128];                                                                            \
@@ -41,6 +43,7 @@ do {                                                                            
     xTWEAK_SELECT(_buffer, v, labels, values, labels_size, cb, context, flags);                   \
 } while (0)
 
+// GUESSED NAME
 #define zAUTOTWEAK_FLAG(prefix, name, v, mask, cb, context, flags)                                \
 do {                                                                                              \
     char _buffer[128];                                                                            \
@@ -49,6 +52,7 @@ do {                                                                            
     xTWEAK_FLAG(_buffer, v, mask, cb, context, flags);                                            \
 } while (0)
 
+// GUESSED NAME
 #define zAUTOTWEAK_MESSAGE(prefix, name, message, cb, context, flags)                             \
 do {                                                                                              \
     char _buffer[128];                                                                            \
@@ -57,6 +61,7 @@ do {                                                                            
     xTWEAK_MESSAGE(_buffer, message, cb, context, flags);                                         \
 } while (0)
 #else
+// GUESSED NAMES
 #define zAUTOTWEAK(prefix, name, v, vmin, vmax, cb, context, flags)
 #define zAUTOTWEAK_SELECT(prefix, name, v, labels, values, labels_size, cb, context, flags)
 #define zAUTOTWEAK_FLAG(prefix, name, v, mask, cb, context, flags)

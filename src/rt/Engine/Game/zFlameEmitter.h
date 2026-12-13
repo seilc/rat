@@ -16,7 +16,7 @@ struct zFlameEmitter : public xBase
     // flags
     enum
     {
-        FLAG_ON = 0x2
+        FLAG_ON = 0x2 // GUESSED NAME
     };
 
 #if DEBUG || RELEASE

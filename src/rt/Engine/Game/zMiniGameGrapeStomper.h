@@ -5,7 +5,7 @@
 #include "xSnd.h"
 #include "zPlayerContainer.h"
 
-#define NUM_PREP_STAGES 3
+#define NUM_PREP_STAGES 3 // GUESSED NAME
 
 struct ztextbox;
 class zUIImage;

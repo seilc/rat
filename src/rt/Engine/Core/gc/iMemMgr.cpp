@@ -27,6 +27,7 @@
 
 #define MAX_TEMP 32
 
+// GUESSED NAMES
 #define iMEMMGR_SHOULD_WARN(n) ((n) < 2 || ((n) % 10 == 0 && ((n) < 100 || (n) % 100 == 0) && ((n) < 1000 || (n) % 1000 == 0)))
 #define iMEMMGR_KB(x) (((x) + 512) / 1024)
 

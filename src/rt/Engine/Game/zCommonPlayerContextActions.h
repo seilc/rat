@@ -50,6 +50,7 @@ public:
     U32 CatchLeftCheck(xAnimTransition* tran, xAnimSingle* anim); // UNUSED
     U32 CatchRightCheck(xAnimTransition* tran, xAnimSingle* anim); // UNUSED
     PLAYER_ACTION_CHECK_L(zPlayerTightrope, CaughtCheck, 85)
+    // GUESSED NAMES
     static inline U32 anCatchLeftCheck(xAnimTransition* tran, xAnimSingle* anim, void*);
     static inline U32 anCatchRightCheck(xAnimTransition* tran, xAnimSingle* anim, void*);
 

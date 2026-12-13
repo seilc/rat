@@ -21,9 +21,11 @@
 #include <string.h>
 
 #define ISG_MAXSTR_SAVENAME 32
+// GUESSED NAMES
 #define ISG_MAX_TARGET 2
 #define ISG_MAX_SAVEGAME 3
 
+// GUESSED NAMES
 #define ISG_ROUNDUP(n, a) (((n) + (a) - 1) & -(a))
 #define ISG_TRACE(what, rc) DBprintf(_g_mlvl, "ISG: -- %s (%d)\n", what, rc)
 

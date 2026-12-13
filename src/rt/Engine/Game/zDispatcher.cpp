@@ -52,6 +52,7 @@
 #include <string.h>
 
 #define ZDSP_LOOP_SAFETY 31000
+// GUESSED NAMES
 #define MAX_WORLDS 20
 #define MAX_TASKS 10
 
@@ -137,10 +138,10 @@ static void ZDSP_db_drawinfo(); // UNUSED
 static void ZDSP_db_messages(); // UNUSED
 static void ZDSP_db_keystroke(); // UNUSED
 
-#define ZDSP_DB_CMD(cmd) DBprintf(DBML_DBG, "ZDSP: Processing Command %s\n", ZDSP_db_cmdStr(cmd))
+#define ZDSP_DB_CMD(cmd) DBprintf(DBML_DBG, "ZDSP: Processing Command %s\n", ZDSP_db_cmdStr(cmd)) // GUESSED NAME
 #else
 #define ZDSP_db_cmdStr(cmd) (cmd)
-#define ZDSP_DB_CMD(cmd)
+#define ZDSP_DB_CMD(cmd) // GUESSED NAME
 #endif
 
 void zDispatcherParseINI(xIniFile* ini)

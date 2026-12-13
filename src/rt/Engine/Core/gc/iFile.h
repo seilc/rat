@@ -9,13 +9,14 @@
 
 // iFile::flags
 #define IFILE_OPENED 1
-#define IFILE_READ (1<<0)
+#define IFILE_READ (1<<0) // GUESSED NAME
 #define IFILE_WRITE (1<<1)
-#define IFILE_FULLPATH (1<<4)
+#define IFILE_FULLPATH (1<<4) // GUESSED NAME
 #define IFILE_HOST_IO (1<<7)
-#define IFILE_TEXT (1<<8)
+#define IFILE_TEXT (1<<8) // GUESSED NAME
 #define IFILE_APPEND (1<<9)
 
+// GUESSED NAMES
 typedef struct tag_xFile xFile;
 typedef void (*iFileReadAsyncCallback)(xFile*);
 

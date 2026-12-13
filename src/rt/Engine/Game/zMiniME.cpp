@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// GUESSED NAMES
 #define zMINIME_PRINT
 #define SMOOTHING_WINDOW 15
 #define MAX_GOOD_FX 8

@@ -51,6 +51,7 @@ struct xEnt::anim_coll_data
     xVec3* normals;
 };
 
+// GUESSED NAME
 #define ANIM_COLL_SETUP_L(line)                                                                   \
     xASSERT_L(line, ent.model != 0);                                                              \
     xASSERT_L(line, ent.model->Mat != 0);                                                         \
@@ -60,7 +61,7 @@ struct xEnt::anim_coll_data
     xMat4x3& mat = *(xMat4x3*)model.Mat;                                                          \
     xEnt::anim_coll_data& ac = *ent.anim_coll;
 
-#define ANIM_COLL_SETUP() ANIM_COLL_SETUP_L(__LINE__)
+#define ANIM_COLL_SETUP() ANIM_COLL_SETUP_L(__LINE__) // GUESSED NAME
 
 char* g_xEnt_FMT = "";
 static F32 nsn_angle = M_PI / 6.0f;
@@ -68,7 +69,7 @@ static xBox all_ents_box;
 static S32 all_ents_box_init;
 
 #if DEBUG || RELEASE
-#define MAX_DBG_XENTS 2500
+#define MAX_DBG_XENTS 2500 // GUESSED NAME
 
 static xEnt** dbg_xents;
 static U16 dbg_num;
@@ -91,7 +92,7 @@ struct xModCollRec
 static xModCollRec* mcrecs;
 static S32 num_mcrecs;
 static S64 mctime;
-#define MAX_MCRECS 150
+#define MAX_MCRECS 150 // GUESSED NAME
 
 static xModCollRec smcrecs[MAX_MCRECS];
 
@@ -2315,7 +2316,7 @@ static char* xEntBoundValStr(char* str, const xBound* b)
     return str;
 }
 
-#define NUM_SCOLL_NAMES 6
+#define NUM_SCOLL_NAMES 6 // GUESSED NAME
 
 static char scoll_name[NUM_SCOLL_NAMES][6] = { "floor", "ceil", "front", "left", "rear", "right" };
 

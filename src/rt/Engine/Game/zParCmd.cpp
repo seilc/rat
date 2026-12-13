@@ -26,7 +26,7 @@
 
 #define k_DAMAGE_PLAYER_SKIP_MAX 10
 
-#define MAX_CLIP_VOLUMES 32
+#define MAX_CLIP_VOLUMES 32 // GUESSED NAME
 
 static zVolume* sClipVolume[MAX_CLIP_VOLUMES];
 static S32 sClipVolumeTotal;

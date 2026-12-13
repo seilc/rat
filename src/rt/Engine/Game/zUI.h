@@ -202,6 +202,7 @@ void* zUIAllocStaticMemory(U32 size);
 void zUI_ExpandMotionTweaks(const tweak_info& info);
 #endif
 
+// GUESSED NAMES
 typedef void* (*zUICustomStaticAllocator)(U32, void*);
 typedef void (*zUICustomSignalHandler)(zUI*, U32, U32, const F32*, xBase*, U32, void*);
 

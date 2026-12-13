@@ -38,7 +38,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_ARAM_BLOCKS 32
+#define MAX_ARAM_BLOCKS 32 // GUESSED NAME
 
 struct AramAllocNode
 {

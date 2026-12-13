@@ -41,8 +41,9 @@ enum zCommonPlayerUpgradeLevel
     ezCommonPlayerUpgradeLevel_Count
 };
 
-enum ezCommonPlayerRumbleType
+enum ezCommonPlayerRumbleType // GUESSED NAME
 {
+    // GUESSED NAMES, except ezCommonPlayerRumbleType_Count
     ezCommonPlayerRumbleType_Small,
     ezCommonPlayerRumbleType_Medium,
     ezCommonPlayerRumbleType_Large,

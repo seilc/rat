@@ -18,7 +18,7 @@ struct zGrassMeshFace;
 
 #define GRASS_MAX_TRI_SCALE ((10.0f))
 #define GRASS_MAX_VIEW_CELL_WIDTH ((int)(2.0f * (50.0f) / (0.5f*GRASS_MAX_TRI_SCALE) + 0.999f) + 4)
-#define GRASS_NUM_WAVES 4
+#define GRASS_NUM_WAVES 4 // GUESSED NAME
 
 class zGrass
 {
@@ -40,7 +40,7 @@ public:
         // flags
         enum
         {
-            FLAG_VISIBLE = 0x1
+            FLAG_VISIBLE = 0x1 // GUESSED NAME
         };
 
         U8 orient;
@@ -69,7 +69,7 @@ public:
         // flags
         enum
         {
-            FLAG_OWN_ATOMIC = 0x2
+            FLAG_OWN_ATOMIC = 0x2 // GUESSED NAME
         };
 
         S32 flags;
@@ -153,6 +153,7 @@ public:
         enum
         {
             FLAG_INSTANCED = 0x1,
+            // GUESSED NAMES
             FLAG_VISIBLE = 0x2,
             FLAG_FADED = 0x4
         };

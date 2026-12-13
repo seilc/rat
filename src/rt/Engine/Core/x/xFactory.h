@@ -14,6 +14,7 @@ protected:
     friend struct xFactory;
 };
 
+// GUESSED NAMES
 typedef xFactoryInst* (*xFactoryCreateCallback)(S32, RyzMemGrow*, void*);
 typedef void (*xFactoryDestroyCallback)(xFactoryInst*);
 typedef S32 (*xFactoryTraverseCallback)(xFactoryInst*, void*);

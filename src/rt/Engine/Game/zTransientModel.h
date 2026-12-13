@@ -7,7 +7,7 @@
 struct tweak_callback;
 
 // zTransientModelEmitter::spawn::flags
-#define k_ZTRANSIENT_MODEL_SPAWN_GROUNDED 0x1
+#define k_ZTRANSIENT_MODEL_SPAWN_GROUNDED 0x1 // GUESSED NAME
 
 class zTransientModelEmitter
 {

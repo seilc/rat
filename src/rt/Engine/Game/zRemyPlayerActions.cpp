@@ -30,7 +30,7 @@
 #include "zShrapnel.h"
 #include "zSurface.h"
 
-#define MAX_CARRY_OBJECTS 32
+#define MAX_CARRY_OBJECTS 32 // GUESSED NAME
 
 namespace
 {

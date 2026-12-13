@@ -21,7 +21,7 @@ typedef enum _tagTransType
     eTransType_Interp3Rev,
     eTransType_Interp4Rev,
     eTransType_Total
-} eTransType;
+} eTransType; // GUESSED NAME
 
 struct xCamFollowAsset
 {
@@ -39,24 +39,24 @@ typedef struct _tagxCamShoulderAsset
     F32 height;
     F32 realign_speed;
     F32 realign_delay;
-} xCamShoulderAsset;
+} xCamShoulderAsset; // GUESSED NAME
 
 typedef struct _tagp2CamStaticAsset
 {
     U32 unused;
-} xCamStaticAsset;
+} xCamStaticAsset; // GUESSED NAME
 
 typedef struct _tagxCamPathAsset
 {
     U32 assetID;
     F32 time_end;
     F32 time_delay;
-} xCamPathAsset;
+} xCamPathAsset; // GUESSED NAME
 
 typedef struct _tagp2CamStaticFollowAsset
 {
     F32 rubber_band;
-} xCamStaticFollowAsset;
+} xCamStaticFollowAsset; // GUESSED NAME
 
 struct xCamAsset : xBaseAsset
 {

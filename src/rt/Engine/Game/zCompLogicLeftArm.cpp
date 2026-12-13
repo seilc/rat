@@ -48,6 +48,7 @@ namespace
     };
 } // namespace
 
+// GUESSED NAMES
 enum eLeftArmState
 {
     eLeftArmState_Idle,

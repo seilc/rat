@@ -490,6 +490,7 @@ void xParCmdTex_Update(xParCmd* c, xParGroup* ps, F32)
     xASSERT_L(1090, ps);
 }
 
+// GUESSED NAMES
 #define TEXIDX_NEXT(idx, count) idx++; if (idx >= count) idx = 0
 #define TEXIDX_PREV(idx, count) if (idx == 0) idx = count - 1; else idx--
 
@@ -655,7 +656,7 @@ void xParCmd_DampenSpeed_Update(xParCmd* c, xParGroup* ps, F32 dt)
     }
 }
 
-#define NUM_SEGS 3
+#define NUM_SEGS 3 // GUESSED NAME
 
 void xParCmd_SizeInOut_Update(xParCmd* c, xParGroup* ps, F32)
 {

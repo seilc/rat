@@ -8,7 +8,7 @@
 #include <rwcore.h>
 #include <rpworld.h>
 
-#define XJSP_MAX_NODE_LIGHTS 8
+#define XJSP_MAX_NODE_LIGHTS 8 // GUESSED NAME
 
 struct xJSPNodeInfo
 {
@@ -74,7 +74,7 @@ struct xJSPHeader
     xJSPNodeLight* nodelight;
 };
 
-typedef S32(*xJSPLeafNodeCallback)(xJSPHeader*, xJSPNodeTreeLeaf*, RwBBox*, void*);
+typedef S32(*xJSPLeafNodeCallback)(xJSPHeader*, xJSPNodeTreeLeaf*, RwBBox*, void*); // GUESSED NAME
 
 xJSPHeader* xJSP_StreamRead(RwStream* stream, U32); // UNUSED
 U32 get_matid(const xJSPHeader* jsp, U32 old_mat_id, U32 jspAssetID);

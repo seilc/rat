@@ -21,6 +21,7 @@ enum en_VERBOSE_MSGLEVEL
 };
 
 #if DEBUG
+// GUESSED NAME
 #define _xVALIDATE(line, cond, msg)                                                               \
 do {                                                                                              \
     static S32 been_here;                                                                         \
@@ -31,6 +32,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAME
 #define _xVALIDATE_EQ(line, a, b, msg)                                                            \
 do {                                                                                              \
     static S32 been_here;                                                                         \
@@ -44,6 +46,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAMES
 #define xVALIDATE(cond) _xVALIDATE(__LINE__, cond, #cond)
 #define xVALIDATE_L(line, cond) _xVALIDATE(line, cond, #cond)
 #define xVALIDATE_FAIL_L(line) _xVALIDATE(line, 0, "*always*")
@@ -51,6 +54,7 @@ do {                                                                            
 #define xVALIDATE_EQ(a, b) _xVALIDATE_EQ(__LINE__, a, b, #a "==" #b)
 #define xVALIDATE_EQ_L(line, a, b) _xVALIDATE_EQ(line, a, b, #a "==" #b)
 #else
+// GUESSED NAMES
 #define xVALIDATE(cond)
 #define xVALIDATE_L(line, cond)
 #define xVALIDATE_FAIL_L(line)
@@ -59,13 +63,15 @@ do {                                                                            
 #define xVALIDATE_EQ_L(line, a, b)
 #endif
 
+// GUESSED NAMES
 #define xVALIDATE_FAIL() xVALIDATE_FAIL_L(__LINE__)
 #define xVALIDATE_MSG(cond, msg) xVALIDATE_MSG_L(__LINE__, cond, msg)
 
 #if DEBUG || RELEASE
-#define _xSTR(x) #x
+#define _xSTR(x) #x // GUESSED NAME
 #define xSTR(x) _xSTR(x)
 
+// GUESSED NAME
 #define _xFAIL(line, condstr, ...)                                                                \
 {                                                                                                 \
     xDebug_assert2_info(__FUNCTION__, __FILE__, line, condstr);                                   \
@@ -74,6 +80,7 @@ do {                                                                            
     if (xDebugBoing()) iDebugBreak();                                                             \
 }
 
+// GUESSED NAME
 #define _xASSERT(line, cond, condstr, ...)      \
 do {                                            \
     if (!(cond)) {                              \
@@ -81,6 +88,7 @@ do {                                            \
     }                                           \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT(cond) _xASSERT(__LINE__, cond, _xSTR(cond), "%s", #cond)
 #define xASSERT_L(line, cond) _xASSERT(line, cond, _xSTR(cond), "%s", #cond)
 #define xASSERT_MSG(cond, msg) _xASSERT(__LINE__, cond, _xSTR(cond), "%s", msg)
@@ -88,17 +96,21 @@ do {                                            \
 #define xASSERT_FMT(cond, ...) _xASSERT(__LINE__, cond, #cond, __VA_ARGS__)
 #define xASSERT_FMT_L(line, cond, ...) _xASSERT(line, cond, #cond, __VA_ARGS__)
 #if DEBUG
+// GUESSED NAMES
 #define xASSERT_FMT_DEBUG(cond, ...) _xASSERT(__LINE__, cond, #cond, __VA_ARGS__)
 #define xASSERT_FMT_DEBUG_L(line, cond, ...) _xASSERT(line, cond, #cond, __VA_ARGS__)
 #else
+// GUESSED NAMES
 #define xASSERT_FMT_DEBUG(cond, ...)
 #define xASSERT_FMT_DEBUG_L(line, cond, ...)
 #endif
 
+// GUESSED NAMES
 #define xFAIL_MSG_L(line, msg) do { _xFAIL(line, "*always*", "%s", msg) } while (0)
 #define xFAIL_FMT_L(line, ...) do { _xFAIL(line, "*always*", __VA_ARGS__) } while (0)
 #define xFAIL_RETURN_VALUE_L(line, retval) do { _xFAIL(line, "*always*", "%s", "*always*") return (retval); } while (0)
 
+// GUESSED NAME
 #define xFAIL_ONCE_L(line, ...)                                                                   \
 do {                                                                                              \
     static bool done = false;                                                                     \
@@ -108,6 +120,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAME
 #define _xASSERT_ONCE(line, cond, condstr)      \
 do {                                            \
     static bool done = false;                   \
@@ -117,9 +130,11 @@ do {                                            \
     }                                           \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_ONCE(cond) _xASSERT_ONCE(__LINE__, cond, #cond)
 #define xASSERT_ONCE_L(line, cond) _xASSERT_ONCE(line, cond, #cond)
 
+// GUESSED NAME
 #define _xASSERT_DESIGN(line, cond, condstr, ...)                                                 \
 do {                                                                                              \
     static bool already_asserted = false;                                                         \
@@ -129,54 +144,66 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_DESIGN(cond, ...) _xASSERT_DESIGN(__LINE__, cond, #cond, __VA_ARGS__)
 #define xASSERT_DESIGN_L(line, cond, ...) _xASSERT_DESIGN(line, cond, #cond, __VA_ARGS__)
 
+// GUESSED NAME
 #define _xASSERT_EQ(line, a, b, msg)                                                              \
 do {                                                                                              \
     size_t il = (a), ir = (b);                                                                    \
     _xASSERT(line, il == ir, _xSTR(il == ir), "%s", msg);                                         \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_EQ(a, b) _xASSERT_EQ(__LINE__, a, b, #a "==" #b)
 #define xASSERT_EQ_L(line, a, b) _xASSERT_EQ(line, a, b, #a "==" #b)
 
+// GUESSED NAME
 #define _xASSERT_LE(line, a, b, msg)                                                              \
 do {                                                                                              \
     size_t il = (a), ir = (b);                                                                    \
     _xASSERT(line, il <= ir, _xSTR(il <= ir), "%s", msg);                                         \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_LE(a, b) _xASSERT_LE(__LINE__, a, b, #a "<=" #b)
 #define xASSERT_LE_L(line, a, b) _xASSERT_LE(line, a, b, #a "<=" #b)
 
+// GUESSED NAME
 #define _xASSERT_LT(line, a, b, msg)                                                              \
 do {                                                                                              \
     size_t il = (a), ir = (b);                                                                    \
     _xASSERT(line, il < ir, _xSTR(il < ir), "%s", msg);                                           \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_LT(a, b) _xASSERT_LT(__LINE__, a, b, #a "<" #b)
 #define xASSERT_LT_L(line, a, b) _xASSERT_LT(line, a, b, #a "<" #b)
 
+// GUESSED NAME
 #define _xASSERT_GT(line, a, b, msg)                                                              \
 do {                                                                                              \
     size_t il = (a), ir = (b);                                                                    \
     _xASSERT(line, il > ir, _xSTR(il > ir), "%s", msg);                                           \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_GT(a, b) _xASSERT_GT(__LINE__, a, b, #a ">" #b)
 #define xASSERT_GT_L(line, a, b) _xASSERT_GT(line, a, b, #a ">" #b)
 
+// GUESSED NAME
 #define _xASSERT_GE(line, a, b, msg)                                                              \
 do {                                                                                              \
     size_t il = (a), ir = (b);                                                                    \
     _xASSERT(line, il >= ir, _xSTR(il >= ir), "%s", msg);                                         \
 } while (0)
 
+// GUESSED NAMES
 #define xASSERT_GE(a, b) _xASSERT_GE(__LINE__, a, b, #a ">=" #b)
 #define xASSERT_GE_L(line, a, b) _xASSERT_GE(line, a, b, #a ">=" #b)
 #else
+// GUESSED NAMES
 #define _xFAIL(line, condstr, ...)
 #define xASSERT(cond)
 #define xASSERT_L(line, cond)
@@ -206,6 +233,7 @@ do {                                                                            
 #define xASSERT_GE_L(line, a, b)
 #endif
 
+// GUESSED NAMES
 #define xFAIL_L(line) xFAIL_MSG_L(line, "*always*")
 #define xFAIL() xFAIL_L(__LINE__)
 #define xFAIL_FMT(...) xFAIL_FMT_L(__LINE__, __VA_ARGS__)
@@ -213,6 +241,7 @@ do {                                                                            
 #define xFAIL_RETURN_VALUE(retval) xFAIL_RETURN_VALUE_L(__LINE__, retval)
 #define xFAIL_ONCE(...) xFAIL_ONCE_L(__LINE__, __VA_ARGS__)
 
+// GUESSED NAME
 #define _xFAIL_RETURN_IF(line, cond, condstr, retval)                                             \
 do {                                                                                              \
     if ((cond)) {                                                                                 \
@@ -221,11 +250,13 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAMES
 #define xFAIL_RETURN_IF(cond) _xFAIL_RETURN_IF(__LINE__, cond, #cond, )
 #define xFAIL_RETURN_IF_L(line, cond) _xFAIL_RETURN_IF(line, cond, #cond, )
 #define xFAIL_RETURN_VALUE_IF(cond, retval) _xFAIL_RETURN_IF(__LINE__, cond, #cond, (retval))
 #define xFAIL_RETURN_VALUE_IF_L(line, cond, retval) _xFAIL_RETURN_IF(line, cond, #cond, (retval))
 
+// GUESSED NAME
 #define xFIX_NAN_L(line, x)                     \
 if ((x) && !((x) > 0.0f) && !((x) < 0.0f)) {    \
     static bool done = false;                   \
@@ -236,9 +267,10 @@ if ((x) && !((x) > 0.0f) && !((x) < 0.0f)) {    \
     (x) = 0.0f;                                 \
 }
 
-#define xFIX_NAN(x) xFIX_NAN_L(__LINE__, x)
+#define xFIX_NAN(x) xFIX_NAN_L(__LINE__, x) // GUESSED NAME
 
 #if DEBUG || RELEASE
+// GUESSED NAMES
 #define xFIX_NAN_ELEM_L(line, x)                \
 if ((x) && !((x) > 0.0f) && !((x) < 0.0f)) {    \
     xFAIL_MSG_L(line, "NAN");                   \
@@ -254,16 +286,18 @@ if ((x) && !((x) > 0.0f) && !((x) < 0.0f)) {    \
     xFIX_NAN_ELEM_L(line, (v).y);               \
     xFIX_NAN_ELEM_L(line, (v).z)
 #else
+// GUESSED NAMES
 #define xFIX_NAN_ELEM_L(line, x)
 #define xFIX_NAN_ELEM_MSG_L(line, x, msg)
 #define xFIX_NAN_VEC3_L(line, v)
 #endif
 
+// GUESSED NAMES
 #define xFIX_NAN_ELEM(x) xFIX_NAN_ELEM_L(__LINE__, x)
 #define xFIX_NAN_ELEM_MSG(x, msg) xFIX_NAN_ELEM_MSG_L(__LINE__, x, msg)
 #define xFIX_NAN_VEC3(v) xFIX_NAN_VEC3_L(__LINE__, v)
 
-typedef void(*xDebugModeCallback)();
+typedef void(*xDebugModeCallback)(); // GUESSED NAME
 
 void xDebugValidateFailed();
 
@@ -354,7 +388,7 @@ typedef struct tagBITMAPFILEHEADER
     S16 bfReserved1;
     S16 bfReserved2;
     S32 bfOffBits;
-} BITMAPFILEHEADER;
+} BITMAPFILEHEADER; // GUESSED NAME
 
 typedef struct tagBITMAPINFOHEADER
 {
@@ -369,7 +403,7 @@ typedef struct tagBITMAPINFOHEADER
     S32 biYPelsPerMeter;
     S32 biClrUsed;
     S32 biClrImportant;
-} BITMAPINFOHEADER;
+} BITMAPINFOHEADER; // GUESSED NAME
 
 struct BmpMegaHeader
 {
@@ -422,11 +456,13 @@ struct xStats
 extern xStats gStats;
 extern xStats gPendingStats;
 
+// GUESSED NAMES
 #define xSTATS_BEGIN(t) iTime t = iTimeGet()
 #define xSTATS_END(t, stat) gPendingStats.stat += iTimeGet() - (t)
 #define xSTATS_BEGIN_CPU() gPendingStats.cpu = iTimeGet()
 #define xSTATS_END_CPU() gPendingStats.cpu = iTimeGet() - gPendingStats.cpu
 #else
+// GUESSED NAMES
 #define xSTATS_BEGIN(t)
 #define xSTATS_END(t, stat)
 #define xSTATS_BEGIN_CPU()
@@ -434,9 +470,9 @@ extern xStats gPendingStats;
 #endif
 
 #if DEBUG || RELEASE
-#define xTWEAKABLE
+#define xTWEAKABLE // GUESSED NAME
 #else
-#define xTWEAKABLE const
+#define xTWEAKABLE const // GUESSED NAME
 #endif
 
 #endif

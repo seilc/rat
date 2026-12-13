@@ -10,6 +10,7 @@ struct xTableAsset : xBaseAsset
     U32 numRows;
 };
 
+// GUESSED NAME
 #define xTableAssetValidate_L(line, asset, asset_size, T, entry_type, type_name)                  \
 do {                                                                                              \
     xASSERT_FMT_L((line), (asset).version == T::VERSION,                                          \
@@ -28,6 +29,7 @@ do {                                                                            
                expected_asset_size);                                                              \
 } while (0)
 
+// GUESSED NAME
 #define xTableAssetValidate(asset, asset_size, T, entry_type, type_name)                          \
     xTableAssetValidate_L(__LINE__, asset, asset_size, T, entry_type, type_name)
 

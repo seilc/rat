@@ -27,7 +27,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define WAITER_NUM_SPHERES 5
+#define WAITER_NUM_SPHERES 5 // GUESSED NAME
 
 namespace
 {

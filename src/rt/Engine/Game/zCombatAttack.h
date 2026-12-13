@@ -6,6 +6,7 @@
 struct zAnimCacheEntry;
 struct zShrapnelAsset;
 
+// GUESSED NAMES
 #define MAX_HIT_BONES 4
 #define MAX_EFFECT_BONES 2
 
@@ -38,6 +39,7 @@ enum zAttackEffect
 };
 
 // zCombatAttack::flags
+// GUESSED NAMES, except zASF_USE_ENV_COLLISION_CB
 #define zASF_DAMAGE_FALLOFF 0x1
 #define zASF_STREAK_FOLLOWS_ATTACKER 0x2
 #define zASF_USE_ENV_COLLISION_CB 0x4
@@ -46,7 +48,7 @@ enum zAttackEffect
 class zCombatAttack
 {
 public:
-    typedef void(*hitCallback)(xEnt*, const zCombatAttack*, xEnt*, const xVec3*, const xVec3*);
+    typedef void(*hitCallback)(xEnt*, const zCombatAttack*, xEnt*, const xVec3*, const xVec3*); // GUESSED NAME
 
     struct hitBoneInfo
     {

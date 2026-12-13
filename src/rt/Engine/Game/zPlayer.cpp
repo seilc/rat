@@ -61,7 +61,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_COLLISION_DEPTH 8
+#define MAX_COLLISION_DEPTH 8 // GUESSED NAME
 
 xTWEAKABLE F32 PREDICT_SMOOTH = 0.1f;
 xTWEAKABLE F32 TERMINAL_VELOCITY = 19.0f;

@@ -14,11 +14,12 @@ static bool line_vs_square(F32 tx0, F32 ty0, F32 tx1, F32 ty1)
 }
 
 #if DEBUG || RELEASE
-#define SPT_DEBUG_INTERSECT_CELL(c) debug_intersect_cell(c)
+#define SPT_DEBUG_INTERSECT_CELL(c) debug_intersect_cell(c) // GUESSED NAME
 #else
-#define SPT_DEBUG_INTERSECT_CELL(c)
+#define SPT_DEBUG_INTERSECT_CELL(c) // GUESSED NAME
 #endif
 
+// GUESSED NAME
 #define SPT_VISIT_CELL(c, node_list, entry_list, cb, stop)                                        \
 do {                                                                                              \
     SPT_DEBUG_INTERSECT_CELL(c);                                                                  \
@@ -30,6 +31,7 @@ do {                                                                            
     }                                                                                             \
 } while (0)
 
+// GUESSED NAME
 #define SPT_VISIT_CELL_ONCE(c, node_list, entry_list, searchid, cb, stop)                         \
 do {                                                                                              \
     SPT_DEBUG_INTERSECT_CELL(c);                                                                  \
@@ -51,7 +53,7 @@ public:
     enum
     {
         MAX_OWNERS = 4,
-        MAX_DEPTH = 8,
+        MAX_DEPTH = 8, // GUESSED NAME
         INVALID_INDEX = 0xFFFF
     };
 
@@ -93,7 +95,7 @@ public:
         };
     };
 
-    typedef bool (*intersect_callback)(entry_data*, void*);
+    typedef bool (*intersect_callback)(entry_data*, void*); // GUESSED NAME
 
 #if DEBUG || RELEASE
     S32 total_cells_used;

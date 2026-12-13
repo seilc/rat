@@ -12,7 +12,7 @@ struct xScene;
 struct xSweptSphere;
 struct zPlayer;
 
-typedef RwBool (*RpCollTreeLeafCB)(RwInt32 numTriangles, RwInt32 triOffset, void* data);
+typedef RwBool (*RpCollTreeLeafCB)(RwInt32 numTriangles, RwInt32 triOffset, void* data); // GUESSED NAME
 
 enum xCollideSphereHitType
 {

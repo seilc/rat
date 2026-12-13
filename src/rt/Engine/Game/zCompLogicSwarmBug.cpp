@@ -17,6 +17,7 @@
 
 #include <float.h>
 
+// GUESSED NAMES
 enum eSwarmBugState
 {
     eSwarmBugState_Wander

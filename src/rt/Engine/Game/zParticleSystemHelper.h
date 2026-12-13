@@ -159,9 +159,11 @@ public:
 };
 
 #if DEBUG || RELEASE
+// GUESSED NAME
 #define zPARTICLESYSTEM_REGISTER_NAMED(src_blend, dst_blend, flags, context, texture, name)       \
     RegisterOnFirstEmitSystem::Register((src_blend), (dst_blend), (flags), (context), (texture), (name), 0)
 #else
+// GUESSED NAME
 #define zPARTICLESYSTEM_REGISTER_NAMED(src_blend, dst_blend, flags, context, texture, name)       \
     RegisterOnFirstEmitSystem::Register((src_blend), (dst_blend), (flags), (context), (texture))
 #endif

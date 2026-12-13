@@ -7,7 +7,7 @@
 
 struct xVec3;
 
-#define xToUpper(c) (((c) >= 'a' && (c) <= 'z') ? (c) - 32 : (c))
+#define xToUpper(c) (((c) >= 'a' && (c) <= 'z') ? (c) - 32 : (c)) // GUESSED NAME
 
 struct substr
 {
