@@ -732,8 +732,8 @@ static RwCamera* ShadowCameraUpdatePreRendered(RwCamera* shadowCamera, void* mod
             F32 vp[6];
 
             GXGetViewportv(vp);
-            GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-            GXSetScissor(0, 0, 640, 480);
+            GXSetViewport(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0.0f, 1.0f);
+            GXSetScissor(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
             GXSetScissorBoxOffset(512, (S16)-((preRenderedSlot + 1) * RwRasterGetHeight(shadowCamera->frameBuffer)));
             shadowCamera->frameBuffer->nOffsetX = 0;
             shadowCamera->frameBuffer->nOffsetY = 0;

@@ -1183,7 +1183,7 @@ namespace {
         {
             help_box = xtextbox::create();
             help_box.font.id = 1;
-            help_box.font.width = 18.0f / 640.0f;
+            help_box.font.width = 18.0f / SCREEN_WIDTH;
             help_box.font.height = 22.0f / 448.0f;
             help_box.flags = 0x2;
             help_box.font.color = tweak_box_help_color;

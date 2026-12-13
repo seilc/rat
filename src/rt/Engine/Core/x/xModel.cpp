@@ -633,7 +633,7 @@ void xModelRender2D(xModelInstance* modelInst, basic_rect<F32>* sr, xVec3* from,
     shearmat.right.y = 0.0f;
     shearmat.right.z = 0.0f;
     shearmat.up.x = 0.0f;
-    shearmat.up.y = 448.0f * viewscale / 480.0f;
+    shearmat.up.y = 448.0f * viewscale / SCREEN_HEIGHT;
     shearmat.up.z = 0.0f;
     shearmat.at.x = shearX;
     shearmat.at.y = shearY;

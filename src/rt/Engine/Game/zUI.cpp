@@ -457,7 +457,7 @@ void zUI::DoAddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|X", baseName);
-    xTWEAK(buffer, &current.x, -640.0f, 640.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.x, -SCREEN_WIDTH, SCREEN_WIDTH, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Y", baseName);
     xTWEAK(buffer, &current.y, -640.0f, 640.0f, NULL, NULL, 0x2);
 
@@ -466,9 +466,9 @@ void zUI::DoAddTweaks(const char* baseName)
     xTWEAK(buffer, &z, 0.0f, 1000.0f, &cbChangeZ, NULL, 0x2);
 
     sprintf(buffer, "%s|Width", baseName);
-    xTWEAK(buffer, &current.width, 0.0f, 640.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.width, 0.0f, SCREEN_WIDTH, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Height", baseName);
-    xTWEAK(buffer, &current.height, 0.0f, 480.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.height, 0.0f, SCREEN_HEIGHT, NULL, NULL, 0x2);
 
     sprintf(buffer, "%s|Brightness", baseName);
     xTWEAK(buffer, &current.brightness, 0, 255, NULL, NULL, 0x2);
