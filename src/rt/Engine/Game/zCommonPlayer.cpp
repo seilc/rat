@@ -2876,7 +2876,7 @@ bool zCommonPlayer::AutoDampenControls(F32* angle, F32* mag, F32)
 
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE("!(numLerp & 1)", "numLerp should be even", "numLerp >= 4", "numLerp should be at least 4",
-                   "num_segments <= 2", "num_segments <= MAX_SUPRESS_CURVE_SEGS");
+                   "num_segments <= 2", "num_segments <= MAX_SUPRESS_CURVE_SEGS")
 #endif
 
 void zCommonPlayer::Update_MoveSupression(F32 dt)
@@ -2972,7 +2972,7 @@ void zCommonPlayer::LeanUpdate(F32 diffAngle, F32 dt)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("SHAGGY8: Unsupported magnet type...\n");
+DECOMP_FORCEACTIVE("SHAGGY8: Unsupported magnet type...\n")
 #endif
 
 bool zCommonPlayer::DoCriticalCollisionCheck() const

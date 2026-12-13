@@ -744,5 +744,5 @@ void zICompNPCEntity::SetFrameFromYaw(F32 yaw)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("(xglobals->players)[i]->numExtraSpheres + 1 < 10", "CURPLAYERS[i]->numExtraSpheres + 1 < 10", "zPlayerContainer.h", "index >= 0 && index < numPlayers");
+DECOMP_FORCEACTIVE("(xglobals->players)[i]->numExtraSpheres + 1 < 10", "CURPLAYERS[i]->numExtraSpheres + 1 < 10", "zPlayerContainer.h", "index >= 0 && index < numPlayers")
 #endif

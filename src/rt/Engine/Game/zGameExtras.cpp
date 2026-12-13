@@ -159,7 +159,7 @@ static S32 GE_SceneIsOk(U32 tag_scene); // UNUSED
 static S32 EGG_check_Standard(EGGItem*); // UNUSED
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("HB01");
+DECOMP_FORCEACTIVE("HB01")
 #endif
 
 // UNUSED: needed to match (speculative code)

@@ -944,4 +944,4 @@ void add_tweaks_destructible(const char* prefix)
 
 static xDestructibleAsset* zDestructible_GetDestructible(U32 assetID, U32& destructibleAssetID); // UNUSED
 
-DECOMP_FORCEACTIVE("_destruct");
+DECOMP_FORCEACTIVE("_destruct")

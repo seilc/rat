@@ -67,7 +67,7 @@ bool xModelPoolStressTesting()
 #if DEBUG || RELEASE
 static void _xModelPipeBlendFlagsToString(U32 flag, char*& buffer); // UNUSED
 
-DECOMP_FORCEACTIVE("Layer %i%c", "Alpha Discard %i%c");
+DECOMP_FORCEACTIVE("Layer %i%c", "Alpha Discard %i%c")
 #endif
 
 xModelPipe modelDefaultPipe = { 0 };
@@ -284,7 +284,7 @@ void xModelDebugPrintPoolUsage()
 #endif
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("ModelPool:", "  %dx%d", "\n");
+DECOMP_FORCEACTIVE("ModelPool:", "  %dx%d", "\n")
 #endif
 
 #define cFreeID 0xFFFFFFFF
@@ -1099,7 +1099,7 @@ void xModelSetLightKit(xModelInstance* minst, xLightKit* lightKit, F32 transitio
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("in->geometry->triangles", "ostream != 0", "istream != 0", "result != 0", "*out != 0");
+DECOMP_FORCEACTIVE("in->geometry->triangles", "ostream != 0", "istream != 0", "result != 0", "*out != 0")
 #endif
 
 bool xModelIsPreinstanced(const xModelInstance* model)

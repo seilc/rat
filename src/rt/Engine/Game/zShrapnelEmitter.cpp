@@ -409,7 +409,7 @@ void zShrapnelEmitterSphere::set_default_config(config_type& cfg)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("asset.type == eFragProjectile");
+DECOMP_FORCEACTIVE("asset.type == eFragProjectile")
 #endif
 
 void zShrapnelEmitterSphere::create()

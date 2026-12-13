@@ -118,7 +118,7 @@ bool zUIIncrediblesSceneIsUnlocked(U32 level)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("0");
+DECOMP_FORCEACTIVE("0")
 #endif
 
 struct Group

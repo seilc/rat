@@ -600,7 +600,7 @@ void xEntBoulder_Kill(xEntBoulder* ent)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("s");
+DECOMP_FORCEACTIVE("s")
 #endif
 
 void xEntBoulder_Setup(xEntBoulder* ent)

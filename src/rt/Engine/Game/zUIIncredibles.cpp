@@ -400,7 +400,7 @@ void zUIIncrediblesStartup()
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("Debugging Options|Scene Flags|Completed|%s", "Debugging Options|Scene Flags|Unlocked|%s");
+DECOMP_FORCEACTIVE("Debugging Options|Scene Flags|Completed|%s", "Debugging Options|Scene Flags|Unlocked|%s")
 #endif
 
 void zUIIncrediblesResetGame()

@@ -276,7 +276,7 @@ st_ZDISPATCH_DATA* zDispatcher_getInst(st_ZDISPATCH_DATA* pool, S32 idx)
 }
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (idx<depot->raw_cnt) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (idx<depot->raw_cnt) in '%s'\n")
 #endif
 
 void zDispatcher_Init(st_ZDISPATCH_DATA* dspdata, xBaseAsset* bass)
@@ -1045,11 +1045,11 @@ static void ZDSP_db_screenlog()
 }
 
 DECOMP_FORCEACTIVE("ZDSP_DB: Keystroke: ", "X\n", "O\n", "Tri\n", "Square\n", "R1\n", "R2\n", "L1\n", "L2\n", "Up\n", "Down\n",
-                   "Left\n", "Right\n", "\n");
+                   "Left\n", "Right\n", "\n")
 #endif
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("task > 0", "Use 1..n ordering for tasks");
+DECOMP_FORCEACTIVE("task > 0", "Use 1..n ordering for tasks")
 #endif
 
 void zDispatcher_FindWorldTask(U32 sceneID, S32& world, S32& task)

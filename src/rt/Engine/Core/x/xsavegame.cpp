@@ -183,7 +183,7 @@ S32 xSGTgtPhysSlotIdx(st_XSAVEGAME_DATA* xsgdata, S32 tidx)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("XSG: MemCard has %d free blocks (%d basis)\n");
+DECOMP_FORCEACTIVE("XSG: MemCard has %d free blocks (%d basis)\n")
 #endif
 
 S32 xSGTgtIsFormat(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32* badEncode)
@@ -790,7 +790,7 @@ S32 xSGWriteData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_WRITECONTEXT* wctxt, c
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("str", "len", "cnt==len");
+DECOMP_FORCEACTIVE("str", "len", "cnt==len")
 #endif
 
 S32 xSGWriteStrLen(const char* str)
@@ -880,7 +880,7 @@ S32 xSGReadData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT* rctxt, cha
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("amt", "safety++<10000", "xSGRS: String buffer insufficient (provided %d; need %d;)\n", "byt=='\\0'");
+DECOMP_FORCEACTIVE("amt", "safety++<10000", "xSGRS: String buffer insufficient (provided %d; need %d;)\n", "byt=='\\0'")
 #endif
 
 S32 xSGReadData(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT* rctxt, char* buff, S32 n)

@@ -447,7 +447,7 @@ static S32 zMechIsStartingForth(zPlatform* plat, U16 state); // UNUSED
 static S32 zMechIsStartingBack(zPlatform* plat, U16 state); // UNUSED
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("plat->subType == ePlatformTypeMech");
+DECOMP_FORCEACTIVE("plat->subType == ePlatformTypeMech")
 #endif
 
 static F32 SolvePaddleMotion(zPlatform* plat, F32* time, F32 tmr)
@@ -604,7 +604,7 @@ static U32 zPlatform_PaddleCollide(xCollis* coll, const xVec3* hitsource, const 
                                    U32 worldSpaceNorm); // UNUSED
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("plat->baseType == eBaseTypePlatform", "plat->subType == ePlatformTypePaddle");
+DECOMP_FORCEACTIVE("plat->baseType == eBaseTypePlatform", "plat->subType == ePlatformTypePaddle")
 #endif
 
 static void zPlatFM_Update(zPlatform* plat, xScene*, F32 dt)

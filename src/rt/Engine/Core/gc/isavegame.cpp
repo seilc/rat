@@ -372,10 +372,10 @@ S32 iSGTgtPhysSlotIdx(st_ISGSESSION*, S32 tidx)
 }
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (rc||(form==ISG_TNAM_FMTNOSLOT)) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (rc||(form==ISG_TNAM_FMTNOSLOT)) in '%s'\n")
 #endif
 DECOMP_FORCEACTIVE("Slot %c", "Memory Card Slot %c", "Nintendo GameCube Memory Card in Slot %c",
-                   "Nintendo GameCube%s Memory Card in Slot %c", "^", "Nintendo GameCube%s Memory Card");
+                   "Nintendo GameCube%s Memory Card in Slot %c", "^", "Nintendo GameCube%s Memory Card")
 
 S32 iSGTgtFormat(st_ISGSESSION* isgdata, S32 tgtidx, S32, S32* canRecover)
 {
@@ -494,7 +494,7 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
 }
 
 DECOMP_FORCEACTIVE("is damaged and cannot be used", "unsupprted sector size", "is formatted for another market",
-                   "encountered unexpected error (%d)");
+                   "encountered unexpected error (%d)")
 
 S32 iSGTgtFreeSpace(st_ISGSESSION* isgdata, S32 tgtidx, S32* clustsize, S32* availFile)
 {
@@ -626,10 +626,10 @@ S32 iSGTgtHaveRoom(st_ISGSESSION* isgdata, S32, S32 fsize, const char*, const ch
 
 #if DEBUG
 DECOMP_FORCEACTIVE("%s(%d) : (isgdata->idx_actvcard>=0) in '%s'\n",
-                   "%s(%d) : (mcdata->myphys == isgdata->idx_actvcard) in '%s'\n");
+                   "%s(%d) : (mcdata->myphys == isgdata->idx_actvcard) in '%s'\n")
 #endif
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("ISG: FileCount Query - MemCard not mounted\n");
+DECOMP_FORCEACTIVE("ISG: FileCount Query - MemCard not mounted\n")
 #endif
 
 S32 iSGFileSize(st_ISGSESSION* isgdata, const char* fname)
@@ -712,7 +712,7 @@ void iSGMakeTimeStamp(char* str)
 }
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (fname) in '%s'\n", "%s(%d) : (didDel) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (fname) in '%s'\n", "%s(%d) : (didDel) in '%s'\n")
 #endif
 
 S32 iSGSelectGameDir(st_ISGSESSION* isgdata, const char*)
@@ -1395,7 +1395,7 @@ static S32 iSG_mc_settgt(st_ISG_MEMCARD_DATA* mcdata, S32 cardslot)
 static S32 iSG_find_nthfile(st_ISG_MEMCARD_DATA* mcdata, S32 nth, char* namebuf, S32* tot); // UNUSED
 
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (namebuf || tot) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (namebuf || tot) in '%s'\n")
 #endif
 
 static S32 iSG_get_fcnt(st_ISG_MEMCARD_DATA* mcdata); // UNUSED
@@ -2187,7 +2187,7 @@ static S32 iSG_mc_fdel(st_ISG_MEMCARD_DATA* mcdata, const char* fname)
 static S32 iSG_mc_frename(st_ISG_MEMCARD_DATA* mcdata, const char* oldname, const char* newname); // UNUSED
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("CARDRename", "ISG: Rename Failed '%s' -> '%s' - %s\n", "Rename OK ('%s' --> '%s')\n");
+DECOMP_FORCEACTIVE("CARDRename", "ISG: Rename Failed '%s' -> '%s' - %s\n", "Rename OK ('%s' --> '%s')\n")
 #endif
 
 static void iSG_cb_asyndone(s32, s32 retcode)
@@ -2416,7 +2416,7 @@ static S32 iSG_is_MCOP_realerr(S32 mcop, S32 que_rc); // UNUSED
 
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE("Operation '%s' Queued Successfully\n", "Operation '%s' Failed - reason unkown (%d)\n",
-                   "Operation '%s' Failed -  '%s' is in progress\n", "MemCard: Unknown SCE MCOP code (%d)\n");
+                   "Operation '%s' Failed -  '%s' is in progress\n", "MemCard: Unknown SCE MCOP code (%d)\n")
 #endif
 
 S32 iSGCheckForWrongDevice()
@@ -2586,13 +2586,13 @@ DECOMP_FORCEACTIVE("ISG_EXEC_NONE", "ISG_EXEC_CARDCancel", "ISG_EXEC_CARDCheck",
                    "ISG_EXEC_CARDSetCommentAddress", "ISG_EXEC_CARDSetIconAddress", "ISG_EXEC_CARDSetIconAnim",
                    "ISG_EXEC_CARDSetIconFormat", "ISG_EXEC_CARDSetIconSpeed", "ISG_EXEC_CARDSetStatus",
                    "ISG_EXEC_CARDSetStatusAsync", "ISG_EXEC_CARDUnmount", "ISG_EXEC_CARDWrite",
-                   "ISG_EXEC_CARDWriteAsync");
+                   "ISG_EXEC_CARDWriteAsync")
 #endif
 #if DEBUG
-DECOMP_FORCEACTIVE("%s(%d) : (id>=ISG_EXEC_NONE) in '%s'\n", "%s(%d) : (id<ISG_EXEC_NOMORE) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (id>=ISG_EXEC_NONE) in '%s'\n", "%s(%d) : (id<ISG_EXEC_NOMORE) in '%s'\n")
 #endif
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("<ERROR:EXECIDOutOfRange>");
+DECOMP_FORCEACTIVE("<ERROR:EXECIDOutOfRange>")
 #endif
 
 #if DEBUG
@@ -2611,7 +2611,7 @@ void iSGDB_TgtForceFormat(st_ISGSESSION* session, S32 tgtidx)
 
 static S32 iSGDB_mc_contents(st_ISG_MEMCARD_DATA*, const char*, S32); // UNUSED
 
-DECOMP_FORCEACTIVE("%s(%d) : (result) in '%s'\n");
+DECOMP_FORCEACTIVE("%s(%d) : (result) in '%s'\n")
 
 static S32 iSGDB_mc_fill(st_ISG_MEMCARD_DATA* mcdata, char* fname, char* data, S32 datasize, S32 fillamt)
 {

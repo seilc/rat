@@ -554,10 +554,10 @@ U32 g_hash_xentanim[XENT_ANIM_NOMORE] = { 0 };
 char* g_strz_xentanim[XENT_ANIM_NOMORE] = { "Idle01", "Anim02", "Anim03", "Anim04", "Anim05" };
 
 #if DEBUG
-DECOMP_FORCEACTIVE("il == ir", "XENT_ANIM_IDLE==0");
+DECOMP_FORCEACTIVE("il == ir", "XENT_ANIM_IDLE==0")
 #endif
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("i==1", "deftran");
+DECOMP_FORCEACTIVE("i==1", "deftran")
 #endif
 
 void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)

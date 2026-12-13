@@ -55,7 +55,7 @@ void zMovePointSetup(zMovePoint* mvpt, zScene* scn)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("MOVP", "zMovePoint Find Failed for Asset ID %d\n");
+DECOMP_FORCEACTIVE("MOVP", "zMovePoint Find Failed for Asset ID %d\n")
 #endif
 
 void zMovePointSave(zMovePoint* ent, xSerial* s)

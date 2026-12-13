@@ -1306,7 +1306,7 @@ static void DisplayExitCard(U32 assetID, F32 min_time, F32 max_time, F32 x, F32 
                             bool forcesize); // UNUSED
 static void zMainExitScreen(); // UNUSED
 
-DECOMP_FORCEACTIVE("ui_DEMO_I2_Splash_Screen_6_24");
+DECOMP_FORCEACTIVE("ui_DEMO_I2_Splash_Screen_6_24")
 
 static void zMainShutDown(); // UNUSED
 

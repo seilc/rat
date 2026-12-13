@@ -1154,7 +1154,7 @@ void zFrozoneIceSceneExit()
 
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE("spike_emit", "spike_width", "path_width", "parabola_dist_min", "parabola_dist_max",
-                   "parabola_height_min", "parabola_height_max", "min_height", "rand_height");
+                   "parabola_height_min", "parabola_height_max", "min_height", "rand_height")
 #endif
 
 void zFrozoneIceUpdate(F32 dt)

@@ -1128,7 +1128,7 @@ const char* zEventName(U32 eventEnum)
     return sEventTable[eventEnum];
 }
 
-DECOMP_FORCEACTIVE("name");
+DECOMP_FORCEACTIVE("name")
 #if DEBUG
-DECOMP_FORCEACTIVE("il == ir", "enumEvents==stringEvents");
+DECOMP_FORCEACTIVE("il == ir", "enumEvents==stringEvents")
 #endif

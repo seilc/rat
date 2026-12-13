@@ -74,5 +74,5 @@ void zUICustomImageSlideshow::UpdateTexture()
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("index < m_NumImages");
+DECOMP_FORCEACTIVE("index < m_NumImages")
 #endif

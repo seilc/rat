@@ -563,7 +563,7 @@ void zLightningUpdate(F32 dt)
 
 static void zLightningDebugCB(); // UNUSED
 
-DECOMP_FORCEACTIVE("X to test lightning\n", "               ", "1", "0", "\n");
+DECOMP_FORCEACTIVE("X to test lightning\n", "               ", "1", "0", "\n")
 
 static void zLightningFunc_Render(zLightning* l)
 {
@@ -841,7 +841,7 @@ void _zLightningKill(zLightning* l)
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("seg < 100", "seg < MAX_LIGHTNING_POINTS");
+DECOMP_FORCEACTIVE("seg < 100", "seg < MAX_LIGHTNING_POINTS")
 #endif
 
 void zLightningModifyEndpoints(zLightning* l, const xVec3* start, const xVec3* end)

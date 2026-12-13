@@ -586,7 +586,7 @@ void zForceFieldEffect::copy_buffers(xIMLockContext& energy_lock, const xVec3* v
 }
 
 #if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("(lower_ix >= 0) && (lower_ix < cols)");
+DECOMP_FORCEACTIVE("(lower_ix >= 0) && (lower_ix < cols)")
 #endif
 
 void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor)

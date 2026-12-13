@@ -46,8 +46,8 @@ Decal decals[MAX_DECALS];
 } // namespace
 
 #if DEBUG || RELEASE
-DECOMP_FORCEFLOAT(0.0f);
-DECOMP_FORCEFLOAT(1.0f);
+DECOMP_FORCEFLOAT(0.0f)
+DECOMP_FORCEFLOAT(1.0f)
 #endif
 
 void zFXScreenDecalSceneEnter()

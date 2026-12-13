@@ -268,7 +268,7 @@ namespace
     };
 } // namespace
 
-DECOMP_FORCEACTIVE("it != it_fade");
+DECOMP_FORCEACTIVE("it != it_fade")
 
 void module_type::add_tweaks()
 {

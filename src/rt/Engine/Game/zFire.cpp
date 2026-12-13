@@ -385,9 +385,9 @@ namespace {
     void create_anim(card_animator& anim, const zFire::card_info& info, U32 reserve); // UNUSED
 
 #if DEBUG || RELEASE
-    DECOMP_FORCEACTIVE("zFire.cpp", "(textures != 0)", "%s", "Out of Memory", "textures[j] != 0", "Could not find texture: %s", "(cells != 0)", iDebugBreak);
+    DECOMP_FORCEACTIVE("zFire.cpp", "(textures != 0)", "%s", "Out of Memory", "textures[j] != 0", "Could not find texture: %s", "(cells != 0)", iDebugBreak)
 #else
-    DECOMP_FORCEFLOAT(30.0f);
+    DECOMP_FORCEFLOAT(30.0f)
 #endif
 
     void spread_heat(F32 dt)
@@ -1870,6 +1870,6 @@ void zFlame::refresh_nearby()
 
 #if DEBUG || RELEASE
 namespace {
-    DECOMP_FORCEACTIVE("textures_size > 0", "cells_size > 0", "max_cards > 0", "zFire.h", "head_link.next != &tail_link", "subframe < groups_size", "offset < (groups_size * cards_per_group)", "(U32)(card - group.cards) < group.used");
+    DECOMP_FORCEACTIVE("textures_size > 0", "cells_size > 0", "max_cards > 0", "zFire.h", "head_link.next != &tail_link", "subframe < groups_size", "offset < (groups_size * cards_per_group)", "(U32)(card - group.cards) < group.used")
 }
 #endif

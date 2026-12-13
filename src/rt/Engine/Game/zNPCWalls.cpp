@@ -112,7 +112,7 @@ bool zNPCWalls::IntersectsRayXZ(const xVec3& iRayStart, const xVec3& iRayDelta, 
     return false;
 }
 
-DECOMP_FORCEACTIVE("wallID<numberOfWalls && wallID>=0");
+DECOMP_FORCEACTIVE("wallID<numberOfWalls && wallID>=0")
 
 bool zNPCWalls::IntersectsSweptCircle(zSweptCircle& swCircle, S32& wallID)
 {
