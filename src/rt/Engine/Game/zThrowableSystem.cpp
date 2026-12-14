@@ -1124,7 +1124,7 @@ void zThrowableSystemUpdate(F32 dt)
                 }
             }
             else if (zThrowableSystemHandleCollision(thr.property, thr.object, (xEnt*)sws.optr, &sws.worldPos,
-                                                       &sws.worldContact, &thr.velocity, thr.upgradeLevel)) {
+                                                     &sws.worldContact, &thr.velocity, thr.upgradeLevel)) {
                 DestroyThrow(thr);
                 continue;
             }

@@ -29,7 +29,7 @@ void emitter_EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
     case eEventStopRumbleEffect:
     {
         xASSERT_FMT_L(60, (toParam && (toParam[0] >= 0.0f) && (toParam[0] < 4.0f)),
-                     "No such pad exists, so of course it can't rumble");
+                      "No such pad exists, so of course it can't rumble");
 
         xRumble::emitterBase* pEffect = (xRumble::emitterBase*)to;
         S32 startidx = 0;

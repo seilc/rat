@@ -59,9 +59,9 @@ void xGroupSetup(xGroup* g)
     g->flg_group |= 0x1;
 
     xASSERT_FMT_L(99, ((XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET) & g->flg_group) != (
-                       XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET),
-                 "ERROR:  Group 0x%08x  \"%s\" has both widgets and assets!\n",
-                 g->id, xSTAssetName(g->id));
+                        XGRP_FLG_HASWIDGET|XGRP_FLG_HASASSET),
+                  "ERROR:  Group 0x%08x  \"%s\" has both widgets and assets!\n",
+                  g->id, xSTAssetName(g->id));
 }
 
 void xGroupSave(xGroup* ent, xSerial* s)

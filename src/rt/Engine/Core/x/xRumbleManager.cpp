@@ -109,7 +109,7 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
     F32 timeToLive = pEmitter->pEffectAsset->time;
     bool rumbleForever = (pEmitter->pEffectAsset->time == 0.0f);
     xASSERT_FMT_L(149, (!(rumbleForever || timeToLive > RUMBLELIVE_MAXTHRESHOLD )),
-                 "Rumble effect was started with lifetime higher than %f", RUMBLELIVE_MAXTHRESHOLD);
+                  "Rumble effect was started with lifetime higher than %f", RUMBLELIVE_MAXTHRESHOLD);
 
     effectInternal* currentExclusive = pInfo->m_currentExclusive;
     const emitterBase* pCurrentEmitter = NULL;

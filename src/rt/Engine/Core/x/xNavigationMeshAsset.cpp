@@ -54,8 +54,8 @@ void xNavigationMeshAsset::RegisterEntity(U32 id)
 
     if (entity->frame == 0) {
         xASSERT_FMT_L(82, entity->frame != 0,
-                     "Entity %s added to navigation mesh but it doesn't have a frame.  Maybe a bad Maya reference.",
-                     xSceneID2Name(xglobals->sceneCur, entity->id));
+                      "Entity %s added to navigation mesh but it doesn't have a frame.  Maybe a bad Maya reference.",
+                      xSceneID2Name(xglobals->sceneCur, entity->id));
         return;
     }
     xCylinder cylinder;
@@ -233,7 +233,7 @@ S32 xNavigationMeshAssetSubMesh::getTriangle(const xVec3& point, S32 current_tri
         }
     }
     xASSERT_FMT_L(510, numTriangles >= 0 && numTriangles < MAX_TRIANGLES_PER_SUB_MESH,
-                 "Corrupted navigation mesh.  Invalid triangle count!");
+                  "Corrupted navigation mesh.  Invalid triangle count!");
 
     for (S32 i = 0; i < numTriangles; i++) {
         if (inTriangle(i, point)) {

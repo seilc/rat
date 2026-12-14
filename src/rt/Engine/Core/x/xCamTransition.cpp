@@ -239,18 +239,18 @@ void xCamPathBias::ResetCurve()
 {
     mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID);
     xASSERT_FMT_L(327, mCurve,
-        "Cannot Find Control Curve ID %x for Camera Transition Volume %s. This is BAD!",
-        mTrigger->Asset().camTransition.curveID,
-        xSTAssetName(mTrigger->id));
+                  "Cannot Find Control Curve ID %x for Camera Transition Volume %s. This is BAD!",
+                  mTrigger->Asset().camTransition.curveID,
+                  xSTAssetName(mTrigger->id));
     if (!mCurve) {
         return;
     }
     mCurve->evaluate(0.0f, mCurveEnd0);
     mCurve->evaluate(1.0f, mCurveEnd1);
     xASSERT_FMT_L(334, mTrigger->PointIntersects(mCurveEnd0),
-        "DESIGNER WARNING: 0.0 end of Curve %s is outside of owning Camera Transition Volume %s",
-        xSTAssetName(mTrigger->Asset().camTransition.curveID),
-        xSTAssetName(mTrigger->id));
+                  "DESIGNER WARNING: 0.0 end of Curve %s is outside of owning Camera Transition Volume %s",
+                  xSTAssetName(mTrigger->Asset().camTransition.curveID),
+                  xSTAssetName(mTrigger->id));
     xASSERT_FMT_L(335, mTrigger->PointIntersects(mCurveEnd1), "DESIGNER WARNING: 1.0 end of Curve %s is outside of owning Camera Transition Volume %s", xSTAssetName(mTrigger->Asset().camTransition.curveID), xSTAssetName(mTrigger->id));
 
     xVec3 normal;
