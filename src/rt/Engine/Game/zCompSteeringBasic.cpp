@@ -28,7 +28,7 @@ static xVec3 LocalFeeler[NUM_FEELERS] = {
 static zCompSteeringBasicParams gDefaultSteeringBasicParams;
 
 #if RT_FIRST_PLAYABLE
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCompSteeringBasicParams::AddTweaks(const char* parentName, const char* branchName)
 {
     char prefix[256];

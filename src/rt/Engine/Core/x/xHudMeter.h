@@ -22,7 +22,7 @@ public:
 
     meter_widget(const meter_asset& a);
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     ~meter_widget() {}
 
     void destruct();

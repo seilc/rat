@@ -52,35 +52,9 @@ void zNPCChefRun::enterBehavior(const zNPCCommonBehavior*)
     arrived = false;
 }
 
-// UNUSED: needed to match (speculative code)
-void zNPCChefRun::updateBehavior(F32 dt)
-{
-    bool getNewDest = false;
-
-    DECOMP_FORCEVREGS(dt);
-
-    xVec3 toDest;
-    toDest.Sub(targetPos, *xEntGetPos(owner));
-    if (toDest.length2() <= xsqr(0.4f)) {
-        if (zNPC::CheckForPlayerInRange2(owner, PLAYER_TOLERANCE_DISTANCE2)) {
-            getNewDest = true;
-        } else {
-            arrived = true;
-        }
-    }
-
-    if (is_stuck()) {
-        getNewDest = true;
-    }
-
-    if (!arrived) {
-        if (getNewDest) {
-            PickDest();
-            toDest.Sub(targetPos, *xEntGetPos(owner));
-        }
-        apply_angle_diff(get_angle_difference(&owner->frame->mat.at, &toDest), dt, 2.0f * M_PI);
-    }
-}
+DECOMP_FORCEBLOCK((xEnt* ent) {
+    xEntGetPos(ent);
+})
 
 zNPCChef::zNPCChef()
 {

@@ -12,7 +12,7 @@
 static zCompSteeringFlockingParams gDefaultFlockingParams;
 
 #if RT_FIRST_PLAYABLE
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCompSteeringFlockingParams::AddTweaks(const char* parentName, const char* branchName)
 {
     char prefix[256];

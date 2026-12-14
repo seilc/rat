@@ -13,6 +13,8 @@
 #include "zUICustomOptionsManager.h"
 #include "zUIText.h"
 
+#include "decomp.h"
+
 struct zUICustomControlOverlayLineList
 {
     F32 x1;
@@ -90,45 +92,20 @@ void zUICustomControlOverlay::PreUpdate(F32)
     UpdatePlayerText();
 }
 
-// UNUSED: needed to match (speculative code)
-static void DrawGrid()
-{
-    RwIm2DVertex vertex[2];
+static void DrawGrid(); // UNUSED
 
-    RwReal z = RwIm2DGetNearScreenZ();
+DECOMP_FORCEBLOCK((RwIm2DVertex* vertex, RwReal z) {
     if (xabs(z) <= EPSILON)
         z = (z >= 0.0f) ? EPSILON : -EPSILON;
-
     RwIm2DVertexSetScreenZ(&vertex[0], z);
-    RwIm2DVertexSetRecipCameraZ(&vertex[0], 1.0f / z);
-    RwIm2DVertexSetIntRGBA(&vertex[0], 255, 255, 255, 255);
-    RwIm2DVertexSetScreenZ(&vertex[1], z);
-    RwIm2DVertexSetRecipCameraZ(&vertex[1], 1.0f / z);
-    RwIm2DVertexSetIntRGBA(&vertex[1], 255, 255, 255, 255);
-
-    RwIm2DVertexSetScreenY(&vertex[0], 0.0f);
-    RwIm2DVertexSetScreenY(&vertex[1], FB_YRES);
 
     F32 i = 1.0f;
-    U32 count;
-    for (count = 0; count < 64; count++) {
+    for (U32 count = 0; count < 64; count++) {
         RwIm2DVertexSetScreenX(&vertex[0], i * FB_XRES * (1.0f / SCREEN_WIDTH));
-        RwIm2DVertexSetScreenX(&vertex[1], i * FB_XRES * (1.0f / SCREEN_WIDTH));
-        RwIm2DRenderLine(vertex, 2, 0, 1);
-        i += 10.0f;
-    }
-
-    RwIm2DVertexSetScreenX(&vertex[0], 0.0f);
-    RwIm2DVertexSetScreenX(&vertex[1], FB_XRES);
-
-    i = 1.0f;
-    for (count = 0; count < 48; count++) {
         RwIm2DVertexSetScreenY(&vertex[0], i * FB_YRES * (1.0f / SCREEN_HEIGHT));
-        RwIm2DVertexSetScreenY(&vertex[1], i * FB_YRES * (1.0f / SCREEN_HEIGHT));
         RwIm2DRenderLine(vertex, 2, 0, 1);
-        i += 10.0f;
     }
-}
+})
 
 bool zUICustomControlOverlay::PreRender()
 {

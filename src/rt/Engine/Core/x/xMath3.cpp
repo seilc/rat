@@ -1785,15 +1785,12 @@ F32 xQuatNormalize(xQuat* o, const xQuat* q)
     return len;
 }
 
-// UNUSED: needed to match (speculative code)
-void xQuatInv(xQuat* o, const xQuat* q)
-{
-    F32 len2 = xQuatLength2(q);
-    xASSERT(len2);
-    F32 one_len = 1.0f / len2;
+#if DEBUG || RELEASE
+DECOMP_FORCEACTIVE("len2")
+#endif
+DECOMP_FORCEBLOCK((xQuat* o, const xQuat* q) {
     xQuatConj(o, q);
-    xQuatSMul(o, o, one_len);
-}
+})
 
 void xQuatSlerp(xQuat* o, const xQuat* a, const xQuat* b, F32 t)
 {

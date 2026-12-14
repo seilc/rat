@@ -7,6 +7,8 @@
 #include "xScene.h"
 #include "iAsync.h"
 
+#include "decomp.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -100,161 +102,12 @@ static RpAtomic* ListAtomicCB(RpAtomic* atomic, void* data)
     return atomic;
 }
 
-// UNUSED: needed to match (speculative code)
-xJSPHeader* xJSP_StreamRead(RwStream* stream, U32)
-{
-    RpClump* clump;
-    xClumpCollBSPTree* colltree;
-    RwBool rwresult;
-    xJSPHeaderEx* hdr;
-    U32 lengthOut;
-    char idtag[4];
-    U32 version, nodecount;
-
-    rwresult = RwStreamFindChunk(stream, rwID_CLUMP, NULL, NULL);
-    xASSERT(rwresult);
-    clump = RpClumpStreamRead(stream);
-
-    rwresult = RwStreamFindChunk(stream, rwID_HI_COLLTREE, NULL, NULL);
-    xASSERT(rwresult);
-    colltree = xClumpColl_StreamRead(stream);
-
-    rwresult = RwStreamFindChunk(stream, rwID_HI_JSPINFO, &lengthOut, NULL);
-    xASSERT(rwresult);
-    xASSERT(lengthOut >= 12);
-
-    RwStreamRead(stream, idtag, sizeof(idtag));
-    RwStreamReadInt32(stream, (RwInt32*)&version, sizeof(U32));
-    RwStreamReadInt32(stream, (RwInt32*)&nodecount, sizeof(U32));
-    xASSERT((idtag[3] == 0) && !strcmp(idtag,"JSP"));
-    xASSERT((version == 3) || (version == 4) || (version == 5));
-
-    hdr = (xJSPHeaderEx*)RwMalloc(sizeof(xJSPHeaderEx) + nodecount * sizeof(xJSPNodeInfo), rwMEMHINTDUR_NADURATION);
-    memset(hdr, 0, sizeof(xJSPHeaderEx));
-    strncpy(hdr->idtag, idtag, sizeof(hdr->idtag));
-    hdr->version = version;
-    hdr->jspNodeCount = nodecount;
-    hdr->clump = clump;
-    hdr->colltree = colltree;
-    hdr->jspNodeList = (xJSPNodeInfo*)(hdr + 1);
-
-    if (version < 5) {
-        xASSERT(lengthOut >= 12 + 8*nodecount);
-        RwStreamSkip(stream, lengthOut - (12 + 8*nodecount));
-    } else {
-        xASSERT(lengthOut >= 12 + 32);
-        RwStreamSkip(stream, 5 * sizeof(U32));
-        RwStreamReadInt16(stream, (RwInt16*)&hdr->vertDataFlags, sizeof(U16));
-        RwStreamReadInt16(stream, (RwInt16*)&hdr->vertDataStride, sizeof(U16));
-        RwStreamSkip(stream, 2 * sizeof(U32));
-    }
-
-    for (U32 i = 0; i < nodecount; i++) {
-        S32 tmpNodeFlags;
-        RwStreamReadInt32(stream, &hdr->jspNodeList[i].originalMatIndex, sizeof(S32));
-        RwStreamReadInt32(stream, &tmpNodeFlags, sizeof(S32));
-        hdr->jspNodeList[i].nodeFlags = tmpNodeFlags;
-        hdr->jspNodeList[i].sortOrder = tmpNodeFlags >> 16;
-    }
-
-    for (S32 i = 0; i < colltree->numTriangles; i++) {
-        colltree->triangles[i].matIndex = hdr->jspNodeList[colltree->triangles[i].matIndex].originalMatIndex;
-    }
-
-    if (version == 5) {
-        xJSPNodeTree temptree;
-        RwStreamReadInt32(stream, (RwInt32*)&temptree, sizeof(xJSPNodeTree));
-
-        xJSPNodeTree* jntree = (xJSPNodeTree*)RwMalloc(sizeof(xJSPNodeTree) + temptree.numBranchNodes * sizeof(xJSPNodeTreeBranch) + temptree.numLeafNodes * sizeof(xJSPNodeTreeLeaf), rwMEMHINTDUR_NADURATION);
-        jntree->numBranchNodes = temptree.numBranchNodes;
-        jntree->numLeafNodes = temptree.numLeafNodes;
-        jntree->branchNodes = (xJSPNodeTreeBranch*)(jntree + 1);
-        jntree->leafNodes = (xJSPNodeTreeLeaf*)(jntree->branchNodes + jntree->numBranchNodes);
-        for (S32 i = 0; i < jntree->numBranchNodes; i++) {
-            RwStreamReadInt16(stream, (RwInt16*)&jntree->branchNodes[i].leftNode, 2 * sizeof(U16));
-            RwStreamRead(stream, &jntree->branchNodes[i].leftType, 2 * sizeof(U8) + sizeof(U16));
-            RwStreamReadReal(stream, &jntree->branchNodes[i].leftValue, 2 * sizeof(F32));
-        }
-        if (!RwStreamReadInt32(stream, (RwInt32*)jntree->leafNodes, jntree->numLeafNodes * sizeof(xJSPNodeTreeLeaf))) {
-            DBprintf(DBML_WARN, "Error reading JSP data!!!\n");
-            xFAIL();
-        }
-        hdr->nodetree = jntree;
-
-        RwStreamReadInt32(stream, (RwInt32*)&hdr->stripVecCount, sizeof(U32));
-        hdr->stripVecList = (RwV3d*)RwMalloc(hdr->stripVecCount * (sizeof(RwV3d) + hdr->vertDataStride), rwMEMHINTDUR_NADURATION);
-        if (!RwStreamReadReal(stream, (RwReal*)hdr->stripVecList, hdr->stripVecCount * sizeof(RwV3d))) {
-            DBprintf(DBML_WARN, "Error reading JSP data!!!\n");
-            xFAIL();
-        }
-
-        S32 vertDataFlags = hdr->vertDataFlags;
-        U32* vertData = (U32*)(hdr->stripVecList + hdr->stripVecCount);
-        for (U32 i = 0; i < hdr->stripVecCount; i++) {
-            if (vertDataFlags & 0x1) {
-                RwStreamRead(stream, vertData, sizeof(U32));
-                vertData++;
-            }
-            if (vertDataFlags & 0x2) {
-                RwStreamRead(stream, vertData, sizeof(U32));
-                vertData++;
-            }
-            if (vertDataFlags & 0x4) {
-                RwStreamReadInt16(stream, (RwInt16*)vertData, 2 * sizeof(S16));
-                vertData++;
-            }
-            if (vertDataFlags & 0x8) {
-                RwStreamReadReal(stream, (RwReal*)vertData, 2 * sizeof(F32));
-                vertData += 2;
-            }
-        }
-
-        for (S32 i = 0; i < colltree->numTriangles; i++) {
-            colltree->triangles[i].v.p = &hdr->stripVecList[colltree->triangles[i].v.rawIdx];
-        }
-    } else {
-        rwresult = RwStreamFindChunk(stream, rwID_HI_STRIPVECS, NULL, NULL);
-        if (rwresult) {
-            RwStreamReadInt32(stream, (RwInt32*)&hdr->stripVecCount, sizeof(U32));
-            hdr->stripVecList = (RwV3d*)RwMalloc(hdr->stripVecCount * sizeof(RwV3d), rwMEMHINTDUR_NADURATION);
-            if (!RwStreamReadReal(stream, (RwReal*)hdr->stripVecList, hdr->stripVecCount * sizeof(RwV3d))) {
-                DBprintf(DBML_WARN, "Error reading JSP data!!!\n");
-                xFAIL();
-            }
-            sAtomicStartCount = RpClumpGetNumAtomics(clump);
-            sAtomicStartVert = (RwV3d**)RwMalloc(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION);
-
-            RwV3d* currVec = hdr->stripVecList;
-            RpClumpForAllAtomics(clump, AddAtomicPrecalcedVertCB, &currVec);
-        } else {
-            hdr->stripVecCount = 0;
-            sAtomicStartCount = 0;
-            RpClumpForAllAtomics(clump, CountAtomicCB, &hdr->stripVecCount);
-
-            hdr->stripVecList = (RwV3d*)RwMalloc(hdr->stripVecCount * sizeof(RwV3d), rwMEMHINTDUR_NADURATION);
-            xASSERT(hdr->stripVecList);
-            sAtomicStartVert = (RwV3d**)RwMalloc(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION);
-
-            RwV3d* currVec = hdr->stripVecList;
-            RpClumpForAllAtomics(clump, AddAtomicCB, &currVec);
-        }
-
-        for (S32 i = 0; i < colltree->numTriangles; i++) {
-            colltree->triangles[i].v.p = sAtomicStartVert[colltree->triangles[i].v.i.atomIndex] + colltree->triangles[i].v.i.meshVertIndex;
-        }
-
-        RwFree(sAtomicStartVert);
-        hdr->nodetree = xJSPNodeTreeBuild(hdr);
-    }
-
-    rwresult = RwStreamFindChunk(stream, rwID_HI_EXTRAINFO, NULL, NULL);
-    if (rwresult) {
-        RwStreamRead(stream, &hdr->extraInfo, sizeof(xJSPExtraInfo));
-    }
-
-    xJSPNodeLightBuild(hdr);
-    return hdr;
-}
+#if DEBUG || RELEASE
+DECOMP_FORCEACTIVE("xJSP.cpp", "rwresult", "%s", "lengthOut >= 12", "JSP",
+                   "(idtag[3] == 0) && !strcmp(idtag,\"JSP\")", "(version == 3) || (version == 4) || (version == 5)",
+                   "lengthOut >= 12 + 8*nodecount", "lengthOut >= 12 + 32", "Error reading JSP data!!!\n", "*always*",
+                   "hdr->stripVecList")
+#endif
 
 U32 get_matid(const xJSPHeader* jsp, U32 old_mat_id, U32 jspAssetID)
 {
