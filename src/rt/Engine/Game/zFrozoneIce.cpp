@@ -729,8 +729,7 @@ void render_spikes()
     if (spikes_size <= 0)
         return;
     frobridge_spike* unsorted_spikes = frodata->spikes;
-    frobridge_spike_ref* sspikes =
-        (frobridge_spike_ref*)xMEMPUSHTEMP_L(spikes_size * sizeof(frobridge_spike_ref), 0, 1007);
+    frobridge_spike_ref* sspikes = (frobridge_spike_ref*)xMEMPUSHTEMP_L(spikes_size * sizeof(frobridge_spike_ref), 0, 1007);
     frobridge_spike_ref* sspike;
 
     const xMat4x3& cam_mat = *(xMat4x3*)RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera()));
