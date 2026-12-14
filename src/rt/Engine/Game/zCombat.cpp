@@ -235,8 +235,8 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
                 xASSERT_L(336, runningAttack);
 
                 if (!runningAttack) {
-                    xASSERT_FMT_L(341, 0,
-                                  "Warning: cannot find animation state %s in state definition\n", animationState->Name);
+                    xASSERT_FMT_L(341, 0, "Warning: cannot find animation state %s in state definition\n",
+                                  animationState->Name);
                 } else {
                     currentDamage = runningAttack->damage;
                 }

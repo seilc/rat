@@ -978,13 +978,13 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
             destBlend = destBlend ? destBlend : (RwBlendFunction)((lastPipeFlags >> eDESTBLEND_SHIFT) & 0xf);
 
             if (xorPipeFlags & eSRCBLEND_MASK) {
-                xASSERT_FMT_L(2034,
-                              ((curPipeFlags >> eSRCBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR, "Model %s: SRCBLEND=SRCCOLOR not supported.  Use SRCBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
+                xASSERT_FMT_L(2034, ((curPipeFlags >> eSRCBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR,
+                              "Model %s: SRCBLEND=SRCCOLOR not supported.  Use SRCBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
             }
 
             if (xorPipeFlags & eDESTBLEND_MASK) {
-                xASSERT_FMT_L(2041,
-                              ((curPipeFlags >> eDESTBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR, "Model %s: DESTBLEND=SRCCOLOR not supported.  Use DESTBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
+                xASSERT_FMT_L(2041, ((curPipeFlags >> eDESTBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR,
+                              "Model %s: DESTBLEND=SRCCOLOR not supported.  Use DESTBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
             }
 
             if ((xorPipeFlags & eSRCBLEND_MASK) || (xorPipeFlags & eDESTBLEND_MASK)) {

@@ -791,8 +791,8 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
         break;
     }
 
-    xASSERT_FMT_L(1919, mem, "Layer Alloc Failed: %s -> LIDX %d (%s)\n", pr->packfile,
-                  layer->laytyp, g_strz_layername[layer->laytyp]);
+    xASSERT_FMT_L(1919, mem, "Layer Alloc Failed: %s -> LIDX %d (%s)\n", pr->packfile, layer->laytyp,
+                  g_strz_layername[layer->laytyp]);
 
     return mem;
 }
@@ -1678,8 +1678,8 @@ static S32 OrdTest_R_AssetID(const void* vkey, void* vitem)
     U32 key = (U32)vkey;
     st_PACKER_ATOC_NODE* item = (st_PACKER_ATOC_NODE*)vitem;
 
-    xASSERT_FMT_L(3393, (key&&item), "Key == 0x%08X; item == 0x%08X; tested ID == 0x%08X", key,
-                  item, item ? item->aid : 0);
+    xASSERT_FMT_L(3393, (key&&item), "Key == 0x%08X; item == 0x%08X; tested ID == 0x%08X", key, item,
+                  item ? item->aid : 0);
 
     if (key < item->aid) rc = -1;
     else if (key > item->aid) rc = 1;

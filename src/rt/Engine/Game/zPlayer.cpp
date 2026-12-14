@@ -1642,8 +1642,8 @@ void zPlayer::AnimPhysicsDebugUpdate(F32)
         xASSERT_DESIGN_L(2426, physicsDebug.posCount < physicsDebug.POS_COUNT_MAX,
                          "Sorry, you are trying to collect too much physics data. Increase the size of the array or don't play in slow motion or something");
         if (physicsDebug.posCount < physicsDebug.POS_COUNT_MAX) {
-            xASSERT_FMT_L(2429,
-                          xfeq0( frame->dpos.x ) && xfeq0( frame->dpos.y ) && xfeq0( frame->dpos.z ), "Dpos being applied in a wierd place.... It will probably get lost");
+            xASSERT_FMT_L(2429, xfeq0( frame->dpos.x ) && xfeq0( frame->dpos.y ) && xfeq0( frame->dpos.z ),
+                          "Dpos being applied in a wierd place.... It will probably get lost");
             physicsDebug.positions[physicsDebug.posCount] = frame->mat.pos;
             physicsDebug.posCount++;
         }

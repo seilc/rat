@@ -693,8 +693,8 @@ void xEntSetup(xEnt* ent)
         }
 
         if ((xabs(ent->asset->scale.y - ent->asset->scale.x) > 0.001f || xabs(ent->asset->scale.z - ent->asset->scale.x) > 0.001f) && ent->chkby) {
-            xFAIL_FMT_L(1270,
-                        "Non-uniform scale on model with collision--FATAL ERROR\nEntity:  %s\n", xSTAssetNameOrID(ent->id));
+            xFAIL_FMT_L(1270, "Non-uniform scale on model with collision--FATAL ERROR\nEntity:  %s\n",
+                        xSTAssetNameOrID(ent->id));
         }
     }
 #endif

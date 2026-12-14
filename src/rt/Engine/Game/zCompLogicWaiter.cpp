@@ -86,8 +86,8 @@ bool zCompLogicWaiter::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to_p
         return true;
     }
     case eEventNPCMoveTo:
-        xASSERT_FMT_L(118,
-                      to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint, "%s is not a move point", xSceneID2Name(xglobals->sceneCur, to_param_widget_id));
+        xASSERT_FMT_L(118, to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint,
+                      "%s is not a move point", xSceneID2Name(xglobals->sceneCur, to_param_widget_id));
         if (to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint) {
             curPatrolPoint = (xMovePoint*)to_param_widget;
         }
