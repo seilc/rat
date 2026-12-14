@@ -587,12 +587,7 @@ inline void xMat4x3ToLocal(xVec3* o, const xMat4x3* m, const xVec3* v)
     xMat3x3Tolocal(o, m, o);
 }
 
-// UNUSED (reconstruction)
-inline void xMat4x3ToLocal(xVec3* o, const xMat3x3* m, const xVec3* pos, const xVec3* v)
-{
-    xVec3SubMacro(o, v, pos);
-    xMat3x3Tolocal(o, m, o);
-}
+inline void xMat4x3ToLocal(xVec3* o, const xMat3x3* m, const xVec3* pos, const xVec3* v); // UNUSED
 
 inline void xQuatCopy(xQuat* o, const xQuat* q)
 {

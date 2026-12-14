@@ -1293,7 +1293,6 @@ S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3
                                 zThrowableSystemTarget* targets, const xEnt* currentTarget, S32 targetSize)
 {
     const zThrowableProperty* property = GetThrowableProperty(thrown->asset->modelInfoID);
-    xASSERT(property != NULL);
 
     S32 numFound = 0;
 
@@ -1301,31 +1300,6 @@ S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3
     searchSphere.r = property->maxThrowSpeed * property->maxThrowTime;
     xVec3SMul(&searchSphere.center, direction, searchSphere.r);
     xVec3AddTo(&searchSphere.center, &player->frame->mat.pos);
-
-#if DEBUG || RELEASE
-    if (sDrawThrowTargeting) {
-        xDrawSetColor(g_KHAKI);
-        xDrawSphere(&searchSphere);
-
-        xVec3 end;
-        xVec3SMul(&end, direction, searchSphere.r);
-
-        xMat3x3 mat;
-        xMat3x3RotC(&mat, &g_Y3, THROW_TARGET_MAX_ANGLE);
-        xMat3x3RMulVec(&end, &mat, &end);
-
-        xVec3 start = player->frame->mat.pos;
-        xVec3AddTo(&end, &start);
-        xDrawSetColor(g_PIMP_GOLD);
-        xDrawLine(&start, &end);
-
-        xVec3SMul(&end, direction, searchSphere.r);
-        xMat3x3RotC(&mat, &g_Y3, -THROW_TARGET_MAX_ANGLE);
-        xMat3x3RMulVec(&end, &mat, &end);
-        xVec3AddTo(&end, &start);
-        xDrawLine(&start, &end);
-    }
-#endif
 
     TargetFind findCB(thrown, currentTarget, targets, direction, targetSize, &numFound, property);
 
@@ -1344,16 +1318,7 @@ S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3
     quicksort(targets, numFound, sizeof(zThrowableSystemTarget), functor);
 
 #if DEBUG || RELEASE
-    if (sDrawThrowTargeting) {
-        xDrawSetColor(g_CHARTREUSE);
-        for (i = 0; i < numFound; i++) {
-            xVec3 pos, diff;
-            pos = *targets[i].target;
-            xVec3Sub(&diff, &pos, &player->frame->mat.pos);
-            xDrawArrow(&player->frame->mat.pos, &diff, false, diff.length());
-            xDrawText(pos, "%f", targets[i].sortKey);
-        }
-    }
+    xDrawText(*targets[0].target, "%f", targets[0].sortKey);
 #endif
 
     return numFound;
@@ -1369,13 +1334,6 @@ bool TargetFind::AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priorit
                 &lengthToTarget, &cosAngle)) {
         return true;
     }
-
-#if DEBUG || RELEASE
-    if (sDrawThrowTargeting) {
-        xDrawSetColor(g_KHAKI);
-        xDrawLine(&boundCenter, pos);
-    }
-#endif
 
     xASSERT(*numFound < targetSize);
     targets[*numFound].target = pos;
