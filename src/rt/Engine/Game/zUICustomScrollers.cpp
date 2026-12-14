@@ -167,7 +167,6 @@ bool zUICustomDescriptionScroller::HandleEvent(xBase*, U32 toEvent, const F32*, 
 void zUICustomDescriptionScroller::AddTweaks(const char* baseName)
 {
     char buffer[128];
-
     sprintf(buffer, "%s|Text Scroll Speed", baseName);
     xTWEAK(buffer, &DESCRIPTION_SCROLLER_SPEED, 0.0f, 1000.0f, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Text Scroll Extra Chars", baseName);
@@ -203,7 +202,6 @@ bool zUICustomMapScroller::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, 
         SignalEffect();
         return true;
     }
-
     return true;
 }
 
@@ -227,7 +225,6 @@ void zUICustomMapScroller::PreUpdate(F32 dt)
             if (currentSpeed > MAP_SCROLLER_MAX_SPEED)
                 currentSpeed = MAP_SCROLLER_MAX_SPEED;
         }
-
         F32 maxMove = currentSpeed * dt;
         if (distance < maxMove) {
             currentX = destX;
@@ -253,7 +250,6 @@ void zUICustomMapScroller::PreUpdate(F32 dt)
 void zUICustomMapScroller::AddTweaks(const char* baseName)
 {
     char buffer[128];
-
     sprintf(buffer, "%s|Scroll Acceleration", baseName);
     xTWEAK(buffer, &MAP_SCROLLER_ACCELERATION, 0.0f, 1000.0f, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Max Scroll Speed", baseName);
@@ -315,7 +311,6 @@ void zUICustomNumberScroller::PreUpdate(F32 dt)
 void zUICustomNumberScroller::AddTweaks(const char* baseName)
 {
     char buffer[128];
-
     sprintf(buffer, "%s|Scroll Switch Time", baseName);
     xTWEAK(buffer, &NUMBER_SCROLLER_SWITCH_TIME, 0.0001f, 1000.0f, NULL, NULL, 0x2);
 }

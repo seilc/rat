@@ -21,9 +21,9 @@ void xMovePointInit(xMovePoint* m, xMovePointAsset* asset)
 #if DEBUG || RELEASE
     m->start_point_of_id = 0;
 #endif
-
     if (asset->numPoints > 0) {
-        m->nodes = (xMovePoint**)xMEMALLOC_L(sizeof(xMovePoint*) * asset->numPoints, 0, eMemMgrTag_MovePoint, 0, 43);
+        m->nodes = (xMovePoint**)xMEMALLOC_L(sizeof(xMovePoint*) * asset->numPoints, 0,
+                                             eMemMgrTag_MovePoint, 0, 43);
     } else {
         m->nodes = NULL;
     }
@@ -76,7 +76,6 @@ void xMovePointSetup(xMovePoint* m, xScene* sc)
 
         m->nodes[idx] = (xMovePoint*)xSceneResolvID(sc, id[idx]);
         xASSERT_FMT_L(121, m->nodes[idx], "Move point ID %08X is not found!", id[idx]);
-
         m->node_wt_sum += m->nodes[idx]->asset->wt;
         m->nodes[idx]->prev = m;
     }
@@ -135,7 +134,6 @@ F32 xMovePointGetNext(const xMovePoint* m, const xMovePoint* prev, xMovePoint** 
     S32 rnd;
     U16 idx;
     xMovePoint* previousOption;
-
     xASSERT_L(218, m);
 
     if (m->asset->numPoints < 1) {
@@ -145,7 +143,6 @@ F32 xMovePointGetNext(const xMovePoint* m, const xMovePoint* prev, xMovePoint** 
 
     previousOption = NULL;
     rnd = xrand_RandomInt32() % m->node_wt_sum;
-
     for (idx = 0; idx < m->asset->numPoints; idx++) {
         *next = m->nodes[idx];
         rnd -= (*next)->asset->wt;
@@ -171,7 +168,6 @@ F32 xMovePointGetNext(const xMovePoint* m, const xMovePoint* prev, xMovePoint** 
     if (hdng) {
         return xVec3Hdng(hdng, m->pos, (*next)->pos);
     }
-
     return 0.0f;
 }
 

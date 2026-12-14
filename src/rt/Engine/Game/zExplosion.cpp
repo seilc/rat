@@ -782,7 +782,6 @@ namespace {
         if (group < 0) {
             return;
         }
-
         if (cfg.streak.life <= 0.0f) {
             xASSERT_DESIGN_L(1018, cfg.streak.life, "Streak in asset 0x%x has zero life.", cfg.id);
             return;
@@ -824,7 +823,6 @@ namespace {
         if (group < 0) {
             return;
         }
-
 #if DEBUG || RELEASE
         if (cfg.spark_group_index < 0 || cfg.spark.life <= 0.0f) {
             return;
@@ -866,7 +864,6 @@ namespace {
         for (; m != endm; ++m) {
             const runtime_config& cfg = runtime_configs[m->type];
             om->loc = m->loc;
-
             F32 scale = m->scale * m->anim.scale;
             if (m->anim.heat <= 0.0f) {
                 om->scale_fire = scale * cfg.scale_smoke;
@@ -909,7 +906,6 @@ namespace {
             if (!om->alpha_fire && !om->alpha_smoke) {
                 continue;
             }
-
             F32 dirdot = m->dir.x * dx + m->dir.y * dy + m->dir.z * dz;
             om->dirsign = xsignbit(dirdot);
             om->type = m->type;
@@ -972,7 +968,6 @@ namespace {
             pool.color->a = om->alpha_smoke;
             pool.size->assign(om->scale_smoke);
         }
-
         if (material_index != -1)
             pool.flush();
     }
@@ -984,7 +979,6 @@ namespace {
         pool.rs.src_blend = rwBLENDONE;
         pool.rs.dst_blend = rwBLENDONE;
         pool.order_index = 5;
-
         S32 material_index = -1;
         U8 min_glow = xFXHighDynamicRangeGetBackgroundGlow();
 
@@ -1017,7 +1011,6 @@ namespace {
             pool.color->a = MAX(om->glow, min_glow);
             pool.size->assign(om->scale_fire);
         }
-
         if (material_index != -1)
             pool.flush();
     }
@@ -1069,7 +1062,6 @@ namespace {
             pool.color->a = om->alpha_smoke;
             pool.size->assign(om->scale_smoke);
         }
-
         if (material_index != -1)
             pool.flush();
     }
@@ -1079,7 +1071,6 @@ namespace {
         if (streaks_used <= 0) {
             return;
         }
-
         RwFrame* cam_frame = RwCameraGetFrame(globals.screen->icam);
         const xMat4x3& cam_mat = *(const xMat4x3*)RwFrameGetMatrix(cam_frame);
 
@@ -1141,7 +1132,6 @@ namespace {
         if (sparks_used <= 0) {
             return;
         }
-
         RwFrame* cam_frame = RwCameraGetFrame(globals.screen->icam);
         const xMat4x3& cam_mat = *(const xMat4x3*)RwFrameGetMatrix(cam_frame);
 
@@ -1168,7 +1158,6 @@ namespace {
                     if (!pool.valid()) {
                         break;
                     }
-
                     *pool.pos = spark->loc;
                     pool.size->assign(spark->scale);
 
@@ -1212,7 +1201,6 @@ namespace {
         if (tweak::debug::render_sparks) {
             ptank_render_sparks();
         }
-
         xMemScratchPop(om_buffer);
     }
 
@@ -1314,14 +1302,12 @@ namespace {
         if (iv)
             v = atof(iv->val);
     }
-
     inline void read_value(U32& v, const char* name, const xIniValue* values, S32 values_size)
     {
         const xIniValue* iv = get_value(name, values, values_size);
         if (iv)
             v = atoi(iv->val);
     }
-
     inline void read_value(xColor& v, const char* name, const xIniValue* values, S32 values_size)
     {
         const xIniValue* iv = get_value(name, values, values_size);
@@ -1334,19 +1320,16 @@ namespace {
             }
         }
     }
-
     inline void read_hashed_text(U32& v, const char* name, const xIniValue* values, S32 values_size)
     {
         const xIniValue* iv = get_value(name, values, values_size);
         if (iv)
             v = xStrHash(iv->val);
     }
-
     inline U32 read_list(F32* v, U32 vsize, const char* name, const xIniValue* values, S32 values_size)
     {
         const xIniValue* iv = get_value(name, values, values_size);
         if (!iv) return 0;
-
         char* nextoken;
         char* s = xStrTok((char*)iv->val, " \t,;{}", &nextoken);
         U32 total = 0;
@@ -1444,7 +1427,6 @@ namespace {
             if (!get_value(buffer, values, sec.count))
                 break;
         }
-
         if (total > 0) {
             cfg.anim_size = (total == 1) ? 2 : total;
             cfg.anim = new (eMemStaticType_0, eMemMgrTag_Anim) curve_node[cfg.anim_size];
@@ -1454,7 +1436,6 @@ namespace {
                 sprintf(buffer, "anim %d", i);
                 read_list((F32*)&cfg.anim[i], 6, buffer, values, sec.count);
             }
-
             if (total == 1)
                 cfg.anim[1] = cfg.anim[0];
         }
@@ -1741,7 +1722,6 @@ namespace {
         void* mem = iFileLoad(ini_filename, NULL, &memsize);
         if (mem) {
             ini = xIniParse((char*)mem, memsize);
-
             U32 max_sections = ini->NumSections + ARRAY_LENGTH(default_types);
             sections = (xIniSection*)RwMallocL(max_sections * sizeof(xIniSection), rwMEMHINTDUR_NADURATION, 2130);
             memset(sections, 0, ARRAY_LENGTH(default_types) * sizeof(xIniSection));
@@ -1767,7 +1747,6 @@ namespace {
 
                 if (is_default)
                     continue;
-
                 *osec = *isec;
                 ++osec;
                 ++configs_size;
@@ -1825,7 +1804,6 @@ namespace {
     void refresh_materials()
     {
         materials_used = 0;
-
         runtime_config* cfg = runtime_configs;
         runtime_config* end_cfg = cfg + configs_size;
         for (; cfg != end_cfg; ++cfg) {
@@ -1863,7 +1841,6 @@ namespace {
                     break;
                 }
             }
-
             if (i == streak_groups_used) {
                 cfg->streak_group_index = i;
                 streak_groups[i].texture = cfg->texture.streak;
@@ -1894,7 +1871,6 @@ namespace {
                     break;
                 }
             }
-
             if (i == spark_groups_used) {
                 cfg->spark_group_index = i;
                 spark_groups[i].texture = cfg->texture.spark;
@@ -1938,7 +1914,6 @@ namespace {
                 presence->trail->presence = presence;
             }
         }
-
 #if DEBUG || RELEASE
         memset(tail_presence, 0, sizeof(presence_node));
 #endif
@@ -2015,14 +1990,12 @@ namespace {
                     ++presence;
                     continue;
                 }
-
                 presence->time += dt;
                 if (presence->time >= presence->end_time) {
                     destroy_presence(presence);
                     --end;
                     continue;
                 }
-
                 presence->radius += presence->radius_vel * dt;
             }
 
@@ -2069,13 +2042,11 @@ namespace {
             if (emitter->delay >= 0.0f) {
                 continue;
             }
-
             F32 time = dt;
             emitter->life -= dt;
             if (emitter->life < 0.0f) {
                 time = dt - emitter->life;
             }
-
             const runtime_config& cfg = runtime_configs[emitter->type];
             emitter->emitted += cfg.streak.rate * time;
             S32 emit = (S32)emitter->emitted;
@@ -2112,7 +2083,6 @@ namespace {
             if (streak->length > streak->length_max) {
                 streak->length = streak->length_max;
             }
-
             ++streak;
         }
     }
@@ -2127,13 +2097,11 @@ namespace {
             if (emitter->delay >= 0.0f) {
                 continue;
             }
-
             F32 time = dt;
             emitter->life -= dt;
             if (emitter->life < 0.0f) {
                 time = dt - emitter->life;
             }
-
             const runtime_config& cfg = runtime_configs[emitter->type];
             emitter->emitted += cfg.spark.rate * time;
             S32 emit = (S32)emitter->emitted;
@@ -2178,7 +2146,6 @@ namespace {
     void load_runtime_configs()
     {
         runtime_configs = new (eMemStaticType_0, eMemMgrTag_Explosion) runtime_config[configs_size];
-
         ini_config* icfg = ini_configs;
         ini_config* end_icfg = icfg + configs_size;
         runtime_config* ocfg = runtime_configs;
@@ -2242,7 +2209,6 @@ namespace {
         xASSERT_L(2843, (cfg.decal.type > DECAL_TYPE_NONE) && (cfg.decal.type < MAX_DECAL_TYPE));
         if (!cfg.texture.decal)
             return;
-
         xDecal::emit_context ec;
         memset(&ec, 0, sizeof(ec));
         ec.owner = IDTAG('X','P','L','D');
@@ -2257,9 +2223,7 @@ namespace {
         ec.uv[1] = 1.0f;
         ec.curve = &decal_curve[cfg.decal.type - 1];
 
-        xDecal::sphere_emit(ec, loc, cfg.decal.radius,
-                            k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC |
-                                k_XENT_COLLTYPE_ENV);
+        xDecal::sphere_emit(ec, loc, cfg.decal.radius, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC | k_XENT_COLLTYPE_ENV);
     }
 
 #if DEBUG || RELEASE
@@ -2277,7 +2241,6 @@ namespace {
         if (type < 0) type = xrand_RandomInt32() % configs_size;
         zExplosion::emit(type, center);
     }
-
     void debug_emit(const tweak_info&)
     {
         test_emit();
@@ -2302,7 +2265,6 @@ namespace {
         labels[0] = "Randomize";
         for (U32 i = 1; i < labels_size; ++i)
             labels[i] = ini_configs[i - 1].name;
-
         xTWEAK_SELECT("FX|Explosion|\001Globals|test|type", &tweak::test::type, labels, NULL, labels_size, NULL, NULL, 0);
         xTWEAK_SELECT("FX|Explosion|\001Globals|test_spiral|type", &tweak::test_spiral::type, labels, NULL, labels_size, NULL,
                       NULL, 0);
@@ -2318,7 +2280,6 @@ namespace {
     {
         if (tweak::test::repeat_every <= 0.0f)
             return;
-
         repeat_time += dt;
         if (repeat_time >= tweak::test::repeat_every) {
             test_emit();
@@ -2344,7 +2305,6 @@ namespace {
         if (spiral_time >= tweak::test_spiral::duration) {
             spiral_time = xfmod(spiral_time, tweak::test_spiral::duration);
         }
-
         static xVec3 center = { 0.0f, 0.0f, 0.0f };
         if (tweak::test_spiral::bind_to_player || !was_active) {
             const xMat4x3& mat = *(xMat4x3*)CURPLAYERS[0]->model->Mat;
@@ -2356,7 +2316,6 @@ namespace {
         F32 ang = 2.0f * M_PI * (frac * tweak::test_spiral::freq);
         F32 radius = tweak::test_spiral::radius_inner +
                      (tweak::test_spiral::radius_outer - tweak::test_spiral::radius_inner) * isin(M_PI * frac);
-
         xVec3 norm = { isin(ang), 0.0f, icos(ang) }, loc;
         loc.AddScale(center, norm, radius);
 
@@ -2384,10 +2343,8 @@ namespace {
             emitted -= emit - remaining;
             emit = remaining;
         }
-
         if (emit <= 0)
             return;
-
         emitted -= emit;
 
         S32 type = tweak::test_streaks::type - 1;
@@ -2434,10 +2391,8 @@ namespace {
             emitted -= emit - remaining;
             emit = remaining;
         }
-
         if (emit <= 0)
             return;
-
         emitted -= emit;
 
         S32 type = tweak::test_sparks::type - 1;
@@ -2578,7 +2533,6 @@ void zExplosion::emit(S32 type, const xVec3& loc)
     if (cfg.motes_min > motes_available) {
         return;
     }
-
     create_presence(loc, cfg.presence.delay, cfg.presence.life, cfg.presence.knockback, cfg.presence.radius_begin,
                     cfg.presence.radius_end, cfg.presence.damage_player, cfg.presence.damage_npc,
                     cfg.presence.damage_other, false, NULL);
@@ -2608,7 +2562,6 @@ void zExplosion::emit(S32 type, const xVec3& loc)
     if (cfg.sound != ISND_INVALID_SND_GROUP_HANDLE) {
         xSndMgrPlay(cfg.sound, 0, &loc);
     }
-
     if (cfg.decal.type != DECAL_TYPE_NONE)
         paint_decals(loc, cfg);
 }
@@ -2626,7 +2579,6 @@ void zExplosion::trail_emitter::start(S32 type, const xVec3& loc)
     streaks_emitted = 0.0f;
     spark_delay = cfg.spark.emit_delay;
     sparks_emitted = 0.0f;
-
     presence = create_presence(loc, cfg.presence.delay, cfg.presence.life, cfg.presence.knockback,
                                cfg.presence.radius_begin, cfg.presence.radius_begin, cfg.presence.damage_player,
                                cfg.presence.damage_npc, cfg.presence.damage_other, true, this);
@@ -2644,15 +2596,12 @@ void zExplosion::trail_emitter::stop()
     if (presence) {
         destroy_presence((presence_node*)presence);
     }
-
     if (glare_id >= 0) {
         xScrFXGlareDisable(glare_id);
     }
-
     if (tracking_sound != XSNDMGR_INVALID_SND_HANDLE) {
         xSndMgrStop(tracking_sound);
     }
-
     type = -1;
 }
 
@@ -2715,6 +2664,5 @@ void zExplosion::trail_emitter::update(const xVec3& loc, F32 dt, F32 intensity)
     if (glare_id >= 0) {
         xScrFXGlareChange(glare_id, &loc, HUGE, intensity);
     }
-
     this->loc = loc;
 }

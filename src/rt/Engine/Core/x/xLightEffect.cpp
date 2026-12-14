@@ -16,7 +16,6 @@ bool xLightEffectIsValid(xBase* base)
     if (!base) {
         return false;
     }
-
     switch (base->baseType) {
     case eBaseTypeLightEffectFlicker:
     case eBaseTypeLightEffectStrobe:
@@ -34,7 +33,6 @@ void xLightEffectFlicker::Init(xBase& data, xDynAsset& asset, size_t asset_size)
     new (flickerEffect) xLightEffectFlicker();
 
     xBaseInit(&data, &asset);
-
     flickerEffect->tasset = (xLightEffectFlickerAsset*)&asset;
 
 #if DEBUG || RELEASE
@@ -53,22 +51,16 @@ void xLightEffectFlicker::InitDebugTweak()
 
     sprintf(buffer, "%s|Max Color Variation R", name);
     xTWEAK(buffer, &tasset->maxColorVariation.r, 0.0f, 1.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Max Color Variation G", name);
     xTWEAK(buffer, &tasset->maxColorVariation.g, 0.0f, 1.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Max Color Variation B", name);
     xTWEAK(buffer, &tasset->maxColorVariation.b, 0.0f, 1.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Flicker Color Channels Together", name);
     xTWEAK_FLAG(buffer, &tasset->flags, 0x1, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Constant Flicker Time", name);
     xTWEAK(buffer, &tasset->flickerRate, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Random Flicker Time", name);
     xTWEAK(buffer, &tasset->randomFlickerRate, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Blend Time", name);
     xTWEAK(buffer, &tasset->blendTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
 }
@@ -80,7 +72,6 @@ void xLightEffectFlicker::StartEffect(xLight& light, bool resetEffect)
         xLightGetColor(&light, light.flickerData.initialColor);
         light.flickerData.time = 0.0f;
     }
-
     light.lightEffectRunning = true;
 }
 
@@ -114,7 +105,6 @@ void xLightEffectFlicker::UpdateEffect(xLight& light, F32 dt)
         }
 
         F32 blendtime = MIN(tasset->blendTime, flickerData.time);
-
         xLightSetColor(&light, newColor, blendtime);
     }
 }
@@ -127,7 +117,6 @@ void xLightEffectStrobe::Init(xBase& data, xDynAsset& asset, size_t asset_size)
     new (strobeEffect) xLightEffectStrobe();
 
     xBaseInit(&data, &asset);
-
     strobeEffect->tasset = (xLightEffectStrobeAsset*)&asset;
     strobeEffect->tasset->minColor.a = 1.0f;
 
@@ -147,28 +136,20 @@ void xLightEffectStrobe::InitDebugTweak()
 
     sprintf(buffer, "%s|Min Color R", name);
     xTWEAK(buffer, &tasset->minColor.r, 0.0f, 1.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Min Color G", name);
     xTWEAK(buffer, &tasset->minColor.g, 0.0f, 1.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Min Color B", name);
     xTWEAK(buffer, &tasset->minColor.b, 0.0f, 1.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Fade Up Time", name);
     xTWEAK(buffer, &tasset->fadeUpTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Fade Down Time", name);
     xTWEAK(buffer, &tasset->fadeDownTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Constant Time At Max", name);
     xTWEAK(buffer, &tasset->timeMax, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Constant Time At Min", name);
     xTWEAK(buffer, &tasset->timeMin, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Random Time At Max", name);
     xTWEAK(buffer, &tasset->randomTimeMax, 0.0f, 1000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Random Time At Min", name);
     xTWEAK(buffer, &tasset->randomTimeMin, 0.0f, 1000.0f, NULL, NULL, 0x2);
 }
@@ -181,7 +162,6 @@ void xLightEffectStrobe::StartEffect(xLight& light, bool resetEffect)
         light.strobeData.time = 0.0f;
         light.strobeData.stage = 1;
     }
-
     light.lightEffectRunning = true;
 }
 

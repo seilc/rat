@@ -16,7 +16,6 @@ S32 zCompCombat::Initialize()
     parameters = NULL;
     return combatData.Setup(NULL, MAX_COMBAT_BOUNDS);
 }
-
 void zCompCombat::Attached()
 {
 }

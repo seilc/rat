@@ -270,7 +270,6 @@ void zUI_SysMessage(S32 msgType, U32 event, bool delay)
 void zUI_SysMessageID(S32 msgType, U32 msgID, bool delay)
 {
     F32 toParams[4] = { 0.0f, msgType, 0.0f, 0.0f };
-
     *(U32*)&toParams[0] = msgID;
     pUICustomSaveLoadManager->HandleEvent(NULL, eEventVisible, toParams, NULL, 0);
     if (delay)
@@ -301,7 +300,6 @@ void UnselectGameSlot(bool resetMotion)
 void zSaveLoad_Tick()
 {
     saveload_time_current = (1.0f / OS_TIMER_CLOCK) * iTimeGet();
-
     saveload_time_elapsed = saveload_time_current - saveload_time_last;
     if (saveload_time_elapsed < 0.0f) {
         saveload_time_elapsed = SECS_PER_VBLANK;
@@ -368,7 +366,6 @@ void zSaveLoad_Tick()
         iDebugScreenDump(globals.screen->icam);
     }
 #endif
-
     iCameraShowRaster(globals.screen->icam);
     gFrameCount++;
 }
@@ -437,32 +434,26 @@ S32 zSaveLoadSGDone(st_XSAVEGAME_DATA* xsgdata)
 {
     return xSGDone(xsgdata);
 }
-
 S32 zSaveLoad_getgame()
 {
     return currentGame;
 }
-
 S32 zSaveLoad_getcard()
 {
     return currentCard;
 }
-
 S32 zSaveLoad_getMCavailable()
 {
     return sAvailable;
 }
-
 S32 zSaveLoad_getMCneeded()
 {
     return sNeeded;
 }
-
 S32 zSaveLoad_getMCAccessType()
 {
     return sAccessType;
 }
-
 S32 zSaveLoadGetAutoSaveCard()
 {
     return autoSaveCard;
@@ -1404,7 +1395,6 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
                 zSaveLoadGameTable[i].size = xSGGameSize(svinst, i);
 
                 zSaveLoadGameTable[i].size = (zSaveLoadGameTable[i].size + 8191) & ~8191;
-
                 zSaveLoadGameTable[i].size /= 8192;
                 zSaveLoadGameTable[i].size += 3;
 
@@ -1429,7 +1419,6 @@ S32 zSaveLoad_GameSelect(S32 mode, bool waitInput)
         }
 
         badCard = FALSE;
-
         if (!waitInput) {
             return 1;
         }
@@ -2427,7 +2416,6 @@ S32 xSGT_SaveInfoCB(void*, st_XSAVEGAME_DATA*, S32* need, S32* most)
     DBprintf(DBML_TEST, "SaveGame Test - Info callback called\n");
 
     slen = xSGWriteStrLen(currSceneStr);
-
     *need = slen;
     *most = *need * 2;
     DBprintf(DBML_TEST, "SaveGame Test - Info Requesting %d (max: %d)\n", *need, *most);
@@ -2463,7 +2451,6 @@ S32 xSGT_SaveInfoPrefsCB(void*, st_XSAVEGAME_DATA*, S32* need, S32* most)
     slen += sizeof(S32);
     slen += sizeof(S32);
     slen += sizeof(S32);
-
     *need = slen;
     *most = *need * 2;
     DBprintf(DBML_TEST, "SaveGame Prefs - Info Requesting %d (max: %d)\n", *need, *most);
@@ -2572,7 +2559,6 @@ S32 xSGT_LoadPrefsCB(void*, st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_READCONTEXT
             xPadRumbleEnable(padPort, 1);
         }
     }
-
     return !compdiff;
 }
 
@@ -2585,7 +2571,6 @@ void zSaveLoad_TriggerAutoSave()
     if (!zSaveLoadGetPreAutoSave()) {
         return;
     }
-
     S32 result = zSaveLoad_DoAutoSave();
     if (result < 0) {
         zUI_SysMessageID(7, xStrHash("AUTO SAVE FAILED TXT"), false);

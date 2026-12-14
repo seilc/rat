@@ -86,7 +86,6 @@ void zHumanVehiclePlayer::Rumble(U32 rumbleType)
 void zHumanVehiclePlayer::Init(xEntAsset* asset)
 {
     zPlayer::Init(asset);
-
     if (pad) {
         lastUsedPadMRI = pad->GetPadPort();
         if (xTRCPadCountWereActiveTotal() == 1)
@@ -132,7 +131,6 @@ void zHumanVehiclePlayer::InitAtomicRenderOrder()
             xASSERT_L(283, idx >= 0 && idx < MAX_MULTIATOMICS_COUNT);
             atomics_order[atomics_count++] = idx;
         }
-
         param = zParamGetNext(param, &size);
     }
 }
@@ -171,7 +169,6 @@ void zHumanVehiclePlayer::DefaultBeginUpdate(F32 dt)
             m->Mat[i + 1].pos.y -= bone_adjust.y;
             m->Mat[i + 1].pos.z -= bone_adjust.z;
         }
-
         m = m->Next;
     }
 
@@ -189,7 +186,8 @@ void zHumanVehiclePlayer::DefaultBeginUpdate(F32 dt)
     xVec3Sub(&update_motion, &frame->mat.pos, &frame->oldmat.pos);
     UpdatePlayerDrive(dt);
 
-    xASSERT_FMT_L(353, collis->idx <= k_XENT_MAX_COLL, "The collision index is off, which could potentially cause a bad array access. Please fix this immediately!");
+    xASSERT_FMT_L(353, collis->idx <= k_XENT_MAX_COLL,
+                  "The collision index is off, which could potentially cause a bad array access. Please fix this immediately!");
 }
 
 void zHumanVehiclePlayer::DefaultUpdate(F32 dt)
@@ -316,7 +314,6 @@ F32 zHumanVehiclePlayer::InitialDepenetrationVelocity()
 
     return zPlayer::InitialDepenetrationVelocity();
 }
-
 S32* zHumanVehiclePlayer::GetHeadBones()
 {
     return NULL;

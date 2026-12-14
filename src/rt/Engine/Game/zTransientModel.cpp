@@ -247,7 +247,6 @@ instance_list::node_type* module_type::fade_away(zTransientModelEmitter::activit
         act.head = it->next;
     if (act.tail == it)
         act.tail = it->prev;
-
     instance_list::node_type* dead = it;
     it = it->next;
     act.active--;
@@ -306,7 +305,6 @@ void module_type::debug_update(F32 dt)
             debug->test.emitter.spawn(mat, -1.0f, 0);
         }
     }
-
     if (debug->test.emitter.active()) {
         debug->test.emitter.set_config(debug->test.cfg);
         if (debug->test.emitter.size() <= 0)
@@ -434,7 +432,6 @@ void zTransientModelEmitter::activate(const config_type& cfg)
     xASSERT_L(481, !active());
     if (module->activities.full())
         return;
-
     act = alloc_activity();
     act->owner = this;
     act->cfg = &cfg;
@@ -475,7 +472,6 @@ void zTransientModelEmitter::set_config(const config_type& cfg)
             act->models_size++;
         }
     }
-
     xASSERT_L(530, act->models_size > 0);
 }
 
@@ -581,7 +577,6 @@ void zTransientModelEmitter::spawn(const xMat4x3& mat, F32 fade_in_time, U32 fla
     xMat4x3& model_mat = *(xMat4x3*)inst.model->Mat;
     xMat3x3MulScaleC(&model_mat, &mat, scale, scale, scale);
     model_mat.pos = mat.pos;
-
     F32& radius = model->Data->worldBoundingSphere.radius;
     xVec3& center = (xVec3&)model->Data->worldBoundingSphere.center;
     radius = model->Data->boundingSphere.radius * scale;
@@ -628,7 +623,6 @@ void zTransientModelEmitter::update(F32 dt)
 void zTransientModelEmitter::render()
 {
     xASSERT_L(759, active());
-
     const xMat4x3& cam_mat = globals.cam->mat;
     F32 cx = cam_mat.pos.x, cy = cam_mat.pos.y, cz = cam_mat.pos.z;
     F32 max_dist = act->cfg->kill_dist;

@@ -35,7 +35,6 @@ void zSparkEmitterAsset::SetDefaults()
 
 #if DEBUG || RELEASE
 const char* defaultTweakPrefix = "FX|Spark Emitters";
-
 void zSparkEmitterAsset::AddTweaks(const char* prefix)
 {
     xAUTOTWEAK_VAR(prefix, update_distance, 0.0f, 100000.0f, NULL, NULL, 0, true);
@@ -154,7 +153,6 @@ void zSparkEmitter::EmitOnce(xEnt* ent)
     time_until_emit = 0.0f;
 
     xASSERT_L(160, ent);
-
     xVec3 cur_pos, cur_dir;
     xMat4x3ToWorld(&cur_pos, (xMat4x3*)ent->model->Mat, &asset->position);
     xMat3x3RMulVec(&cur_dir, (xMat3x3*)ent->model->Mat, &emit_dir);
@@ -196,7 +194,6 @@ void zSparkEmitter::Update(F32 dt)
 
         if (!track_entity) {
             successfulEmit = EmitSparks(*asset, asset->position, emit_dir, dt, mSparkSystemId, mGlintSystemId, sparkSound);
-
 #if DEBUG || RELEASE
             mLastDir = emit_dir;
 #endif
@@ -207,7 +204,6 @@ void zSparkEmitter::Update(F32 dt)
             xMat3x3RMulVec(&cur_dir, (xMat3x3*)track_entity->model->Mat, &emit_dir);
 
             successfulEmit = EmitSparks(*asset, cur_pos, cur_dir, dt, mSparkSystemId, mGlintSystemId, sparkSound);
-
 #if DEBUG || RELEASE
             mLastDir = cur_dir;
 #endif
@@ -274,7 +270,6 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
     F32* lenVelList = (F32*)xMEMPUSHTEMP_L(num_particles * sizeof(F32), 0, 302);
 
     F32 cosangle = icos(emitData.dir_vary);
-
     xMat3x3 dirMat;
     xMat3x3LookVec(&dirMat, &dir);
 
@@ -344,7 +339,6 @@ void zSparkEmitter::Reset()
     F32 cpitch = icos(a->pitch);
     emit_dir.assign(cpitch * isin(a->yaw), isin(a->pitch), cpitch * icos(a->yaw));
 }
-
 void zSparkEmitter::Event(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                           U32 toParamWidgetID)
 {

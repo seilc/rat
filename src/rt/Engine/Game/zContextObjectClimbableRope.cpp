@@ -84,7 +84,6 @@ void zCollidable::UpdateCollision(const xVec3& pos)
     xVec3 dpos;
     dpos.Sub(pos, collisionMat.pos);
     bound.box.center.Add(dpos);
-
     collisionMat.pos = pos;
 
     xQuickCullForBound(&bound.qcd, &bound);
@@ -164,13 +163,11 @@ void zContextObjectClimbableRope::Update(F32 dt)
     F32 acceleration = gravityAcceleration + swingInput * SWING_INPUT_ACCEL * swingAngleMax;
     F32 newVel = swingAngleVel + acceleration * dt;
     F32 maxVel = SWING_ANGULAR_FREQ * swingAngleMax * xsqrt(MAX(0.0f, 1.0f - xsqr(swingAngle / swingAngleMax)));
-
     if (xfeq0(maxVel)) {
         newVel = swingAngleVel + gravityAcceleration * dt;
     } else {
         newVel = CLAMP(newVel, -maxVel, maxVel);
     }
-
     if (xfeq0(swingInput)) {
         if (climberEnt) {
             newVel *= 1.0f - SWING_DAMPEN_K * dt;
@@ -214,7 +211,6 @@ void zContextObjectClimbableRope::Update(F32 dt)
     bottomBox.box.lower.y = climberRopePos - GetLength();
     bottomBox.center.y = 0.5f * (bottomBox.box.upper.y + bottomBox.box.lower.y);
     collidables[1].UpdateCollision(climberHandPos);
-
     xDrawSetColor(g_RED);
     for (S32 i = 0; i < 2; i++) {
         xBoundDraw(&collidables[i].bound);
@@ -228,7 +224,6 @@ void zContextObjectClimbableRope::Update(F32 dt)
 void zContextObjectClimbableRope::Render() const
 {
     S32 vertexCount = (ROPE_SEGMENTS + 1) * 4;
-
     xIMLockContext lock;
     xIMLock(lock, XIM_TRISTRIP, vertexCount);
     xIMVertexIterator currentVertex(lock);
@@ -262,11 +257,9 @@ void zContextObjectClimbableRope::Render() const
         F32 angle = asset->yaw + 2.0f * M_PI * fraction;
         F32 sinRadius = ROPE_RADIUS * isin(angle);
         F32 cosRadius = ROPE_RADIUS * icos(angle);
-
         xVec3 topPos = GetPos();
         topPos.AddScale(orientation.at, sinRadius);
         topPos.AddScale(topRight, cosRadius);
-
         *currentVertex.color = g_WHITE;
         *currentVertex.pos = topPos;
         currentVertex.uv->x = fraction;
@@ -276,7 +269,6 @@ void zContextObjectClimbableRope::Render() const
         xVec3 bottomPos = climberHandPos;
         bottomPos.AddScale(orientation.at, sinRadius);
         bottomPos.AddScale(bottomRight, cosRadius);
-
         *currentVertex.pos = bottomPos;
         *currentVertex.color = g_WHITE;
         currentVertex.uv->x = fraction;
@@ -296,7 +288,6 @@ void zContextObjectClimbableRope::Render() const
         xVec3 bottomPos = climberHandPos;
         bottomPos.AddScale(orientation.at, sinRadius);
         bottomPos.AddScale(bottomRight, cosRadius);
-
         *currentVertex.pos = bottomPos;
         *currentVertex.color = g_WHITE;
         currentVertex.uv->x = fraction;
@@ -322,7 +313,6 @@ void zContextObjectClimbableRope::RenderAll()
     zContextObjectClimbableRope* ropeList = (zContextObjectClimbableRope*)globals.sceneCur->baseList[eBaseTypeClimbableRope];
     bool* rendered = (bool*)xMEMPUSHTEMP_L(count, 0, 371);
     memset(rendered, 0, count);
-
     for (U32 i = 0; i < count; i++) {
         if (rendered[i]) {
             continue;
@@ -339,7 +329,6 @@ void zContextObjectClimbableRope::RenderAll()
             }
         }
     }
-
     xMEMPOPTEMP(rendered);
 }
 
@@ -372,7 +361,6 @@ void zContextObjectClimbableRope::Setup()
         attachEnt = true;
         ent = (xEnt*)zSceneFindObject(asset->mountObjectID);
     }
-
     RwTexture* texture = NULL;
     // BUG: shadows the outer texture
     if (asset->textureID)
@@ -380,7 +368,6 @@ void zContextObjectClimbableRope::Setup()
     if (texture) {
         raster = RwTextureGetRaster(texture);
     }
-
     xBox box;
     box.upper.x = ROPE_RADIUS;
     box.upper.y = 0.0f;
@@ -409,12 +396,10 @@ bool zContextObjectClimbableRope::CanMount(zCommonPlayer* player, MountData& mou
 {
     xVec3 playerPos;
     xMat4x3ToWorld(&playerPos, &player->frame->mat, &GRAB_POINT_UP);
-
     const xVec3& ropePos = GetPos();
     if (playerPos.y > Y_ABOVE + ropePos.y) {
         return false;
     }
-
     if (playerPos.y < ropePos.y - asset->length - Y_BELOW) {
         return false;
     }
@@ -422,12 +407,10 @@ bool zContextObjectClimbableRope::CanMount(zCommonPlayer* player, MountData& mou
     xVec3 dir;
     dir.Sub(ropePos, playerPos);
     dir.y = 0.0f;
-
     F32 length2 = dir.length2();
     if (!xfeq0(length2) && dir.dot(player->frame->mat.at) / xsqrt(length2) < DIR_COS) {
         return false;
     }
-
     F32 currPriority = GetPriority(length2);
     if (length2 < xsqr(MOUNT_RADIUS) && currPriority < priority) {
         priority = currPriority;
@@ -463,7 +446,6 @@ bool zContextObjectClimbableRope::Mount(zCommonPlayer* player, MountData& mountD
     F32 minTranslation2 = xsqr(SPEED_XZ_MIN * dt);
     dpos.x = 0.0f;
     dpos.z = 0.0f;
-
     if (!xfeq0(diffXZLength2)) {
         if (diffXZLength2 < MAX(minTranslation2, dposXZLength2)) {
             dpos.Add(diff);
@@ -472,7 +454,6 @@ bool zContextObjectClimbableRope::Mount(zCommonPlayer* player, MountData& mountD
             return false;
         }
     }
-
     if (match) {
         climberHandPos.Add(playerPos, dpos);
         climberRopePos = climberHandPos.Distance(ropePos);

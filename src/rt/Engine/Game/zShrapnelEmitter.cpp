@@ -164,7 +164,6 @@ namespace
         sphere_emitters_max = DEFAULT_SPHERE_EMITTERS_MAX;
         frag_asset_max = DEFAULT_FRAG_ASSET_MAX;
     }
-
     module_type::module_type(S32 sphere_emitters_max, S32 frag_asset_max, bool tweak_alloc)
         : sphere_emitters_max(sphere_emitters_max), frag_asset_max(frag_asset_max)
     {
@@ -188,11 +187,9 @@ namespace
     {
         sphere_emitters_used = 0;
         memset(frag_asset_buffer, 0, frag_asset_max * sizeof(shared_frag_asset));
-
         shared_frag_asset* proj = frag_asset_buffer, *end_proj = proj + frag_asset_max - 1;
         for (; proj != end_proj; proj++)
             proj->next = proj + 1;
-
         proj->next = NULL;
         frag_asset_head = frag_asset_buffer;
     }
@@ -280,7 +277,6 @@ namespace
         debug->test_sphere.emitter.set_default_config(debug->test_sphere.cfg);
         debug->test_sphere.cfg.models = test_models;
         debug->test_sphere.cfg.models_size = ARRAY_LENGTH(test_models);
-
         debug->test_sphere.emitter.add_config_tweaks("FX|Shrapnel Emitter|debug|test_sphere|", debug->test_sphere.cfg, NULL, NULL);
     }
 
@@ -291,13 +287,11 @@ namespace
                 debug->test_sphere.center = xEntGetFrame(CURPLAYERS[0])->pos;
                 debug->test_sphere.center.y += tweak::debug::test_sphere::yoffset;
             }
-
             debug->test_sphere.repeat_time += dt;
             if (debug->test_sphere.repeat_time >= tweak::debug::test_sphere::repeat_delay) {
                 debug->test_sphere.repeat_time -= tweak::debug::test_sphere::repeat_delay;
                 if (debug->test_sphere.repeat_time >= tweak::debug::test_sphere::repeat_delay)
                     debug->test_sphere.repeat_time = tweak::debug::test_sphere::repeat_delay;
-
                 bool havamodel = false;
                 for (S32 i = 0; i < debug->test_sphere.cfg.models_size; i++) {
                     if (xModelFindAtomic(debug->test_sphere.cfg.models[i])) {
@@ -305,7 +299,6 @@ namespace
                         break;
                     }
                 }
-
                 if (havamodel) {
                     debug->test_sphere.emitter.activate(debug->test_sphere.cfg);
                     F32 yaw = DEG2RAD(tweak::debug::test_sphere::dir_yaw);
@@ -315,12 +308,10 @@ namespace
                         yaw = xrmod(yaw);
                         tweak::debug::test_sphere::dir_yaw = RAD2DEG(yaw);
                     }
-
                     if (roll != xrmod(roll)) {
                         roll = xrmod(roll);
                         tweak::debug::test_sphere::dir_roll = RAD2DEG(roll);
                     }
-
                     xMat4x3 mat;
                     xMat3x3Euler(&mat, yaw, pitch, roll);
                     mat.pos = debug->test_sphere.center;
@@ -426,7 +417,6 @@ void zShrapnelEmitterSphere::activate(const config_type& cfg)
         return;
     if (!module->frag_asset_head)
         return;
-
     act = alloc_activity();
     act->owner = this;
     act->cfg = &cfg;
@@ -477,7 +467,6 @@ void zShrapnelEmitterSphere::set_config(const config_type& cfg)
     act->scale_range = (1.0f / 4294967296.0f) * (cfg.scale_max - cfg.scale_min);
     act->zmin = isin(cfg.pitch_min);
     act->zmax = isin(cfg.pitch_max);
-
     act->flag.modulate_color = cfg.intensity_min < 1.0f || cfg.intensity_max < 1.0f || cfg.color.r < 1.0f ||
                                cfg.color.g < 1.0f || cfg.color.b < 1.0f;
 
@@ -519,7 +508,6 @@ void zShrapnelEmitterSphere::spawn(const xMat4x3& mat, S32 amount)
     if (amount <= 0) {
         return;
     }
-
     act->mat = mat;
 
     xVec3* dir_buffer = (xVec3*)xMEMPUSHTEMP_L(amount * sizeof(xVec3), 0, 555);
@@ -653,7 +641,6 @@ void zShrapnelEmitterSphere::add_config_tweaks(const char* prefix, config_type& 
     U32 frags = zSceneGetAssetTweakMap(frag_labels, frag_ids, 'SHRP', 0);
     U32 models = zSceneGetModelTweakMap(model_labels, model_ids);
     xAUTOTWEAK_SELECT_MEMBER(prefix, cfg., child, frag_labels, frag_ids, frags, cb, context, 0, true);
-
     for (S32 i = 0; i < cfg.models_size; i++) {
         char name[128];
         U32 actual_id;

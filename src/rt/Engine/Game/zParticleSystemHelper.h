@@ -32,7 +32,6 @@ public:
         }
 
         DECOMP_FORCEVREGS(count);
-
         padded_particle* padded_particles = (padded_particle*)mem;
         S32 source_particle_index = 0;
         padded_particle* cur_padded_particle = padded_particles;
@@ -48,7 +47,6 @@ public:
                 if (particle == last_particle) {
                     break;
                 }
-
                 memcpy(particle, last_particle, sizeof(P));
                 continue;
             }
@@ -151,7 +149,6 @@ public:
 #else
         Init(particles);
 #endif
-
         xMemAllocFreeable(xMEMALLOC_L(4 + sizeof(xMemFreeLink), 0, eMemMgrTag_Particle, 0, 412), 4, (xMemFreeFunc)UnRegister, this);
     }
 

@@ -243,14 +243,12 @@ S32 zConfig_getPlayers(U32 sceneID, U32* players)
     S32 i, j;
     *players = 0;
     S32 playerCount = 0;
-
     for (i = 0; i < scene_player_map_max; i++) {
         if (sceneID == scene_player_map[i].scene_tag) {
             for (j = 0; j < scene_player_map[i].playerCount; j++) {
                 // BUG: = instead of |=
                 *players = 1 << scene_player_map[i].player_enum[j];
             }
-
             return scene_player_map[i].playerCount;
         }
     }

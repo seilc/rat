@@ -78,7 +78,6 @@ void zICompNPCEntity::Attached()
     collType = k_XENT_COLLTYPE_NPC;
     collLev = k_XENT_COLLLEV_BOUND;
     bound.type = k_XBOUNDTYPE_SPHERE;
-
     moreFlags |= k_MORE_FLAGS_HITTABLE;
     collis = NULL;
     baseFlags |= k_XBASE_IS_NPC;
@@ -134,7 +133,6 @@ void zICompNPCEntity::Attached()
     xEntEnable(this);
 
     SetDefaultLightKit(owner);
-
 #if RT_FIRST_PLAYABLE
     Reset();
 #else
@@ -147,7 +145,6 @@ void zICompNPCEntity::Detached()
 #if RT_FIRST_PLAYABLE
     xModelInstanceFree_L(model, true, 228);
 #endif
-
     chkby = k_XENT_COLLTYPE_NONE;
     penby = k_XENT_COLLTYPE_NONE;
     xGridRemove(&gridb);
@@ -238,7 +235,6 @@ void zICompNPCEntity::Reset(zNPCBase* ownerNPC)
         m->Alpha = 1.0f;
         m = m->Next;
     }
-
 #if RT_FIRST_PLAYABLE
     InitializeShadowFlag();
 #endif
@@ -281,14 +277,12 @@ void zICompNPCEntity::InitializeBounds(xVec3& modelScale)
         F32 width = bound.box.box.upper.x - bound.box.box.lower.x;
         F32 height = bound.box.box.upper.y - bound.box.box.lower.y;
         F32 length = bound.box.box.upper.z - bound.box.box.lower.z;
-
         bound.box.box.lower.x += 0.5f * (width - width * modelScale.x);
         bound.box.box.lower.y += 0.5f * (height - height * modelScale.y);
         bound.box.box.lower.z += 0.5f * (length - length * modelScale.z);
         bound.box.box.upper.x -= 0.5f * (width - width * modelScale.x);
         bound.box.box.upper.y -= 0.5f * (height - height * modelScale.y);
         bound.box.box.upper.z -= 0.5f * (length - length * modelScale.z);
-
         bound.box.box.lower += Params()->boundOffset;
         bound.box.box.upper += Params()->boundOffset;
 
@@ -297,7 +291,6 @@ void zICompNPCEntity::InitializeBounds(xVec3& modelScale)
     }
     else if (Params()->boundRadius != 0.0f) {
         bound.type = k_XBOUNDTYPE_SPHERE;
-
         bound.sph.r = Params()->boundRadius;
         bound.sph.center = *(xVec3*)&model->Mat->pos;
         bound.sph.center.AddScale(*(xVec3*)&model->Mat->up, bound.sph.r);
@@ -408,7 +401,6 @@ void zICompNPCEntity::SetAnimState(U32 new_stateID, F32 blend, xModelInstance* m
     } else {
         transition->BlendRecip = 1.0f / blend;
     }
-
     transition->Dest = xAnimTableGetStateID(model->Anim->Table, new_stateID);
 
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 573 : 536, (transition->Dest), "0x%08x - destination state doesn't exists, fix me now !", new_stateID);
@@ -438,7 +430,6 @@ void zICompNPCEntity::SetAnimState(U32 new_stateID, F32 blend, F32 dest_time, xM
     } else {
         transition->BlendRecip = 1.0f / blend;
     }
-
     transition->Dest = xAnimTableGetStateID(model->Anim->Table, new_stateID);
     transition->DestTime = dest_time;
 
@@ -660,7 +651,6 @@ void zICompNPCEntity::UpdatePosition(F32 dt)
     if (pflags & k_XENT_IS_MOVING)
         xEntMove(this, globals.sceneCur, dt);
 }
-
 #if RT_FIRST_PLAYABLE
 void zICompNPCEntity::ApplyPosConstraints(xVec3& dPos, F32 velCorrectionRatio)
 #else

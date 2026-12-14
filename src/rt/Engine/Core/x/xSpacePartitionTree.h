@@ -235,7 +235,6 @@ inline void xSpacePartitionTree2D::erase(entry_data* e)
 {
     erase_internal(e);
     free_entry(e);
-
 #if DEBUG
     debug_validate();
 #endif
@@ -245,7 +244,6 @@ inline void xSpacePartitionTree2D::move(entry_data* e, F32 x, F32 y, F32 r)
 {
     erase_internal(e);
     insert_internal(e, x - r, y - r, x + r, y + r, 2.0f * r);
-
 #if DEBUG
     debug_validate();
 #endif
@@ -259,7 +257,6 @@ void xSpacePartitionTree2D::intersect_point(F32 x, F32 y, T& cb)
     S32 ix = (S32)x, iy = (S32)y;
     if (ix < 0 || ix >= grid_size_x || iy < 0 || iy >= grid_size_y)
         return;
-
     cell* c = &grid_cell(ix, iy);
     x -= ix; y -= iy;
 
@@ -463,7 +460,6 @@ descend:
                 S32 right = left + code_width;
                 S32 top = cc->ycode;
                 S32 bottom = top + code_width;
-
                 if (left <= xcode1 && right > xcode0 && top <= ycode1 && bottom > ycode0) {
                     c = cc;
                     index = 0;
@@ -473,7 +469,6 @@ descend:
         }
 
         if (c == topc) return true;
-
         index = c->cid + 1;
         c = cell_list + c->parent;
     }

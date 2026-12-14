@@ -72,7 +72,6 @@ void xParEmitterEmitCircleEdge(xPar* p, xParEmitterAsset* a, F32)
     new_vec.x *= a->e_circle.radius;
     new_vec.y = xVec2Dot(&rot_mat.up, &vec2);
     new_vec.y *= a->e_circle.radius;
-
     p->m_pos.x += new_vec.x;
     p->m_pos.z += new_vec.y;
 
@@ -104,7 +103,6 @@ void xParEmitterEmitCircle(xPar* p, xParEmitterAsset* a, F32)
     F32 rr = xurand();
     rr = 1.0f - rr * rr;
     vec2.y = rr * a->e_circle.radius;
-
     xVec2 new_vec;
     new_vec.x = xVec2Dot(&rot_mat.right, &vec2);
     new_vec.y = xVec2Dot(&rot_mat.up, &vec2);
@@ -148,7 +146,6 @@ void xParEmitterEmitRectEdge(xPar* p, xParEmitterAsset* a, F32)
         p->m_pos.x -= a->e_rect.x_len;
 
     rand = xurand();
-
     val = 2.0f * (rand * a->e_rect.z_len);
     if (val >= a->e_rect.z_len)
         p->m_pos.z += a->e_rect.z_len;
@@ -311,7 +308,6 @@ void xParEmitterEmitOffsetPoint(xParEmitter* pe, xPar* p, xParEmitterAsset* a, F
     } else {
         p->m_pos += a->e_offsetp.offset;
     }
-
     xParEmitterAngleVariation(p, a);
 }
 
@@ -358,7 +354,6 @@ inline void ocircle_emit(xPar& p, xParEmitterAsset& a, F32, F32 radius)
 }
 
 }
-
 void xParEmitterEmitOCircleEdge(xPar* p, xParEmitterAsset* a, F32 dt)
 {
     xASSERT_L(514, p != 0);
@@ -381,7 +376,6 @@ namespace {
 inline xVec3 get_random_offset(const xPEEntBone& region, const xMat4x3& mat)
 {
     xVec3 offset;
-
     switch (region.type) {
     case eParBoneRegionPoint:
         offset = 0.0f;
@@ -450,7 +444,6 @@ inline xVec3 get_random_offset(const xPEEntBone& region, const xMat4x3& mat)
     }
         break;
     }
-
     return offset;
 }
 
@@ -493,7 +486,6 @@ inline xVec3 get_random_offset(const xBound& bound, F32 expand, U32 vtype)
         U32 pick = xrand_RandomInt32() >> 13;
         U32 side = pick % 3;
         F32 sign = (pick & 4) ? 1.0f : -1.0f;
-
         xVec3 scale;
         if (side == 0) {
             scale.assign(sign, 2.0f * xurand() - 1.0f, 2.0f * xurand() - 1.0f);
@@ -503,7 +495,6 @@ inline xVec3 get_random_offset(const xBound& bound, F32 expand, U32 vtype)
         } else {
             scale.assign(2.0f * xurand() - 1.0f, 2.0f * xurand() - 1.0f, sign);
         }
-
         offset.SubAdd(bound.box.box.upper, bound.box.center, expandVec);
         offset.ScaleComponents(scale);
     }
@@ -512,7 +503,6 @@ inline xVec3 get_random_offset(const xBound& bound, F32 expand, U32 vtype)
         U32 pick = xrand_RandomInt32() >> 13;
         U32 side = pick % 3;
         F32 sign = (pick & 4) ? 1.0f : -1.0f;
-
         xVec3 scale;
         if (side == 0) {
             scale.assign(sign, 2.0f * xurand() - 1.0f, 2.0f * xurand() - 1.0f);
@@ -522,14 +512,12 @@ inline xVec3 get_random_offset(const xBound& bound, F32 expand, U32 vtype)
         } else {
             scale.assign(2.0f * xurand() - 1.0f, 2.0f * xurand() - 1.0f, sign);
         }
-
         offset.Add(bound.box.box.upper, expandVec);
         offset.ScaleComponents(scale);
         xMat3x3RMulVec(&offset, bound.mat, &offset);
     }
         break;
     }
-
     return offset;
 }
 
@@ -555,7 +543,6 @@ inline void transform_ent_bone(xVec3& loc, xVec3& vel, const xParEmitterAsset& a
             loc.y = region.offset.y;
         }
     }
-
     if (region.flags & 0x4)
         loc.y = region.offset.y;
 }
@@ -568,7 +555,6 @@ xMat4x3* xParEmitterTransformEntBone(xVec3& loc, xVec3& vel, const xParEmitterAs
     const xModelInstance& model = *ent.model;
 
     xASSERT_L(750, region.bone <= model.BoneCount);
-
     static xMat4x3 buffer_mat;
     const xMat4x3& root_mat = *(const xMat4x3*)model.Mat;
     const xMat4x3* mat;

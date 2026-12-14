@@ -74,7 +74,6 @@ F32 zNPCProjectileGrub::GetRadius() { return GRUB_RADIUS; }
 void zNPCProjectileGrub::Freeze()
 {
     xASSERT_L(127, bugModel);
-
     xVec3 velocity;
     velocity.Scale(dir, speed);
     zNPCProjectileFreeze(*(xMat4x3*)bugModel->Mat, velocity, ezNPCProjectileFrozenType_Grub);
@@ -106,7 +105,6 @@ void zNPCProjectileGrub::Update(F32 dt)
         Destroy();
         return;
     }
-
     xVec3 velocity, dpos;
     velocity.Scale(dir, speed);
     dpos.Scale(velocity, dt);
@@ -143,7 +141,6 @@ void zNPCProjectileGrub::Render()
     xASSERT_L(200, bugModel);
     xMat4x3* frame = (xMat4x3*)bugModel->Mat;
     xVec3Copy(&frame->pos, &position);
-
     xMat3x3 rotMat;
     xMat3x3RotZ(&rotMat, 2.0f * M_PI * globals.update_dt);
     xMat3x3Mul(frame, &rotMat, frame);
@@ -215,7 +212,6 @@ bool zNPCProjectileGrub::Setup(void* configData)
     decalContext.uv[0].assign(0.0f, 0.0f);
     decalContext.uv[1].assign(1.0f, 1.0f);
     decalContext.texture = (RwTexture*)xSTFindAsset(xStrHash("fx_grub_splat_reg"));
-
     decalContext.life = 5.0f;
     decalContext.max_dist = 3.0f;
     decalContext.size.assign(GRUB_DECAL_SIZE, GRUB_DECAL_SIZE);
@@ -257,7 +253,6 @@ void zNPCProjectileGrub::Collide(const xVec3& dpos, F32)
 
     S32 result = xSweptSphereToStatDyn(&sws, xglobals->sceneCur, owner, k_XENT_COLLTYPE_PC, 0) ||
                  xSweptSphereToEnv(&sws, xglobals->sceneCur->env);
-
     xClumpColl_RestoreFilterFlags(old_filter_flags);
 
     if (result) {
@@ -268,7 +263,6 @@ void zNPCProjectileGrub::Collide(const xVec3& dpos, F32)
         xMat4x3 mat;
         xVec3Copy(&mat.pos, &sws.worldContact);
         mat.pos.AddScale(sws.worldNormal, 0.5f * decalContext.max_dist);
-
         xVec3 at;
         xVec3Copy(&at, &sws.worldNormal);
         xMat3x3LookVec(&mat, &at);
@@ -302,7 +296,6 @@ void zNPCProjectileGrub::Explode(bool inflictDamage, const xEnt* ent)
     if (inflictDamage)
         sphere_damage(owner, position, GRUB_EXPLOSION_RADIUS, damage, damage, damage, GRUB_AWAY_KNOCKBACK,
                       GRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE);
-
     if (ent && ent->baseType == eBaseTypePlayer)
         zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model);
     else if (ent && ent->baseType == eBaseTypeNPC)

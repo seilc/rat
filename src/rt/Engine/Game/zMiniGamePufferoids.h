@@ -34,7 +34,6 @@ public:
         sph.center = mat.pos;
         sph.r = GetRadius();
     }
-
 protected:
     S32 ownerIndex;
     F32 currentSize;
@@ -43,11 +42,9 @@ protected:
     xMat4x3 mat;
     xModelInstance* models[MAX_PLAYERS_PER_SCENE + 1];
     S32 state;
-
 public:
     zMiniGamePufferoidsPuff* next;
 };
-
 struct zMiniGameAssetPufferoidsStage : zMiniGameAsset
 {
     U32 totalPuffs;
@@ -59,20 +56,16 @@ struct zMiniGameAssetPufferoidsStage : zMiniGameAsset
     U32 pickupSpawnGroupID;
     U32 nextStageID;
 };
-
 struct zMiniGameAssetPufferoids : zMiniGameAsset
 {
     enum { VERSION = 1 };
-
     U32 playerLives;
     U32 firstStageID;
 };
-
 class zMiniGamePufferoids : public zMiniGameBase
 {
 public:
     zMiniGamePufferoids(zMiniGameAsset* a);
-
     static void CreatePlayers(xDynAsset*); // UNUSED
     static void Init(xBase& data, xDynAsset& asset, size_t asset_size);
     void SpawnPuffs(S32 num);
@@ -86,7 +79,6 @@ public:
 #if DEBUG || RELEASE
     virtual void AddTweaks(const char*);
 #endif
-
     zMiniGameAssetPufferoids* GetAsset() const { return (zMiniGameAssetPufferoids*)asset; }
 
     zMiniGamePufferoidsPuff* GetActivePuffs() { return activePuffs; }

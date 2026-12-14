@@ -55,7 +55,6 @@ inline void xParabolaEvalPos(const xParabola* p, xVec3* pos, F32 time)
     pos->AddScale(p->initVel, time);
     pos->y -= 0.5f * p->gravity * time * time;
 }
-
 inline void xParabolaEvalVel(const xParabola* p, xVec3* vel, F32 time)
 {
     xVec3Copy(vel, &p->initVel);
@@ -146,7 +145,6 @@ inline bool xSphereHitsSphere(const xVec3& loc1, F32 r1, const xVec3& loc2, F32 
     F32 max_dist = r1 + r2;
     return dist2 <= max_dist * max_dist;
 }
-
 inline bool xSphereHitsSphere(const xSphere& o1, const xSphere& o2)
 {
     return xSphereHitsSphere(o1.center, o1.r, o2.center, o2.r);
@@ -163,7 +161,6 @@ inline bool xSphereHitsOBB(const xVec3& c, F32 r, const xBox& b, const xMat4x3& 
     xMat4x3ToLocal(&lc, &mat, &c);
     return xSphereHitsBox(lc, r, b);
 }
-
 inline bool xSphereHitsOBB(const xSphere& o, const xBox& b, const xMat4x3& mat)
 {
     return xSphereHitsOBB(o.center, o.r, b, mat);
@@ -198,7 +195,6 @@ inline bool xVecHitsOBB(const xVec3& v, const xBox& b, const xMat4x3& mat)
     xMat4x3ToLocal(&loc, &mat, &v);
     return xVecHitsBox(loc, b);
 }
-
 inline bool xBoxHitsBox(const xBox& a, const xBox& b)
 {
     return a.upper.x >= b.lower.x && a.upper.y >= b.lower.y && a.upper.z >= b.lower.z &&

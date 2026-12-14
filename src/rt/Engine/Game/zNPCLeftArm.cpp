@@ -35,11 +35,9 @@ void zNPCLeftArm::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     if (compNPCEntity) {
         compNPCEntity->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
@@ -49,6 +47,5 @@ void zNPCLeftArm::Render()
     if (compNPCEntity) {
         compNPCEntity->Render();
     }
-
     DebugRenderAllComponents();
 }

@@ -78,8 +78,7 @@ bool zUICustomPauseScreenManager::HandleEvent(xBase* from, U32 toEvent, const F3
             xTRCPadReOrder();
             globals.autoSaveFeature = false;
             globals.UnlimitedNukes = false;
-            S32 portInitiatedSysMsg =
-                ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->GetPortInititatedSystemMessage();
+            S32 portInitiatedSysMsg = ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->GetPortInititatedSystemMessage();
             zUIIncrediblesSetSceneCurrent(1);
             if (globals.demoType == zDT_OPM)
                 ZDSP_elcb_event(ui, ui, eEventUIXboxDemoExitToLauncher);

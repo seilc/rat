@@ -40,7 +40,6 @@ void iSphereIsectVec(const xSphere* s, const xVec3* v, xIsect* isx)
     isx->dist = xVec3Length(&isx->norm);
     isx->penned = isx->dist - s->r;
 }
-
 void iSphereIsectRay(const xSphere* s, const xRay3* r, xIsect* isx)
 {
     xASSERT_L(102, s);
@@ -115,12 +114,10 @@ void iSphereIsectSphere(const xSphere* s, const xSphere* p, xIsect* isx)
     isx->penned = isx->dist - p->r - s->r;
     isx->contained = isx->dist - s->r;
 }
-
 void iSphereInitBoundVec(xSphere* s, const xVec3* v)
 {
     xASSERT_L(248, s);
     xASSERT_L(249, v);
-
     xVec3Copy(&s->center, v);
     s->r = EPSILON;
 }
@@ -143,13 +140,11 @@ void iSphereInitBoundOBB(xSphere* s, const xBox* b, const xMat4x3* m)
                  xsqr(r.y) * (xsqr(m->up.x) + xsqr(m->up.y) + xsqr(m->up.z)) +
                  xsqr(r.z) * (xsqr(m->at.x) + xsqr(m->at.y) + xsqr(m->at.z)));
 }
-
 void iSphereBoundVec(xSphere* o, const xSphere* s, const xVec3* v)
 {
     xASSERT_L(310, o);
     xASSERT_L(311, s);
     xASSERT_L(312, v);
-
     xIsect isx;
     F32 scale;
     xSphere temp;
@@ -163,13 +158,11 @@ void iSphereBoundVec(xSphere* o, const xSphere* s, const xVec3* v)
         }
         return;
     }
-
     if (usetemp) {
         tp = &temp;
     } else {
         tp = o;
     }
-
     xVec3Copy(&tp->center, &isx.norm);
     scale = (isx.dist - s->r) / (2.0f * isx.dist);
     xVec3SMul(&tp->center, &tp->center, scale);
@@ -185,7 +178,6 @@ void iSphereBoundSphere(xSphere* o, const xSphere* a, const xSphere* b)
     xASSERT_L(398, o);
     xASSERT_L(399, a);
     xASSERT_L(400, b);
-
     xIsect isx;
     F32 scale;
     xSphere temp;
@@ -199,18 +191,15 @@ void iSphereBoundSphere(xSphere* o, const xSphere* a, const xSphere* b)
         }
         return;
     }
-
     if (isx.dist + a->r < b->r) {
         memcpy(o, b, sizeof(xSphere));
         return;
     }
-
     if (usetemp) {
         tp = &temp;
     } else {
         tp = o;
     }
-
     xVec3Copy(&tp->center, &isx.norm);
     scale = (b->r + (isx.dist - a->r)) / (2.0f * isx.dist);
     xVec3SMul(&tp->center, &tp->center, scale);
@@ -461,7 +450,6 @@ static U32 ClipPlane(F32 denom, F32 numer, F32* t_in, F32* t_out)
         return numer <= 0.0f;
     }
 }
-
 static U32 ClipBox(const xVec3* E, const xVec3* P, const xVec3* D, F32* t_in, F32* t_out)
 {
     return ClipPlane(D->x, -P->x - E->x, t_in, t_out) && ClipPlane(-D->x, P->x - E->x, t_in, t_out) &&
@@ -548,7 +536,6 @@ void iBoxIsectSphere(const xBox* box, const xSphere* p, xIsect* isx)
         isx->penned = 1.0f;
         return;
     }
-
     a.y = p->center.y - p->r;
     b.y = p->center.y + p->r;
     ycode = AXIS_CODE(a.y, b.y, box->lower.y, box->upper.y);
@@ -557,7 +544,6 @@ void iBoxIsectSphere(const xBox* box, const xSphere* p, xIsect* isx)
         isx->penned = 1.0f;
         return;
     }
-
     a.z = p->center.z - p->r;
     b.z = p->center.z + p->r;
     zcode = AXIS_CODE(a.z, b.z, box->lower.z, box->upper.z);
@@ -570,7 +556,6 @@ void iBoxIsectSphere(const xBox* box, const xSphere* p, xIsect* isx)
     iBoxIsectVec(box, &p->center, isx);
     if (isx->penned < 0.0f) {
         xVec3 bc;
-
         xVec3Add(&bc, &box->lower, &box->upper);
         xVec3SMulBy(&bc, 0.5f);
         xVec3Sub(&isx->norm, &p->center, &bc);

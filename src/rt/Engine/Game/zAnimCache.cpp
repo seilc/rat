@@ -28,14 +28,11 @@ void fillInCache(zAnimCacheEntry* cacheEntry, RpAtomic* model, F32 startTime, F3
     xVec3 tempPositions[IANIM_MAX_BONES];
     xQuat tempQuats[IANIM_MAX_BONES];
     xMat4x3 tempMats[IANIM_MAX_BONES];
-
     if (endTime < 0.0f) {
         endTime = cacheEntry->animFile->Duration;
     }
-
     currentCacheIndex += (U32)std::ceilf((endTime - startTime) / (1.0f / 240.0f));
     xASSERT_FMT_L(51, currentCacheIndex <= kMaxSamples, "The animation cache size needs to be increased to at least %i", currentCacheIndex);
-
     xVec3* currentCachePos = cacheEntry->data;
     for (F32 time = startTime; time <= endTime; time += (1.0f / 240.0f)) {
         xAnimFileEval(cacheEntry->animFile, time, NULL, 0, tempPositions, tempQuats);
@@ -49,15 +46,12 @@ inline bool operator!=(const zAnimCacheEntry& entry1, const zAnimCacheEntry& ent
 {
     return entry1.animFile != entry2.animFile || entry1.bone != entry2.bone;
 }
-
 } // namespace
-
 void zAnimCacheClear()
 {
     cachedAnimations = 0;
     currentCacheIndex = 0;
 }
-
 void zAnimCacheCreateData(zCombatAttack* attackTableStates, U32 attackTableCount, xAnimPlay* animPlay)
 {
     xASSERT_FMT_L(84, attackTableStates && animPlay, "Invalid data passed into zAnimCacheCreateData");
@@ -65,7 +59,6 @@ void zAnimCacheCreateData(zCombatAttack* attackTableStates, U32 attackTableCount
         if (attackTableStates[i].effect != zAE_SIMPLE_STREAK) {
             continue;
         }
-
         for (U32 j = 0; j < MAX_EFFECT_BONES; j++) {
             attackTableStates[i].effectBones[j].positionCache = NULL;
             if (attackTableStates[i].effectBones[j].bone != 0xFFFF) {
@@ -74,26 +67,22 @@ void zAnimCacheCreateData(zCombatAttack* attackTableStates, U32 attackTableCount
                 xASSERT_FMT_L(94, state, "Invalid animation ID in the attack table state");
                 if (!state)
                     continue;
-
                 newCacheEntry.animFile = state->Data;
                 newCacheEntry.bone = attackTableStates[i].effectBones[j].bone;
                 U32 entryIndex = 0;
                 while (entryIndex < cachedAnimations && cachedEntry[entryIndex] != newCacheEntry) {
                     entryIndex++;
                 }
-
                 if (entryIndex == cachedAnimations) {
                     xASSERT_FMT_L(106, cachedAnimations < kMaxCachedAnimations, "Sorry, the animation cache entry table is full. Please increase the size");
                     if (cachedAnimations >= kMaxCachedAnimations)
                         break;
-
                     cachedAnimations++;
                     cachedEntry[entryIndex] = newCacheEntry;
                     cachedEntry[entryIndex].data = &cache[currentCacheIndex];
 
                     fillInCache(&cachedEntry[entryIndex], animPlay->ModelInst->Data, attackTableStates[i].effectStart, attackTableStates[i].effectEnd);
                 }
-
                 attackTableStates[i].effectBones[j].positionCache = &cachedEntry[entryIndex];
             }
         }

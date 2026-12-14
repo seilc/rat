@@ -160,7 +160,6 @@ U32 zPlayerIdle::IdleCB(xAnimTransition*, xAnimSingle*)
         GetCommonPlayer()->currentHitType == zCommonPlayer::eHitType_BackPlayerHit) {
         GetCommonPlayer()->currentHitType = zCommonPlayer::eHitType_None;
     }
-
     GetCommonPlayer()->extraIdleTimer = 0.0f;
     return 0;
 }
@@ -186,7 +185,6 @@ U32 zPlayerIdle::IdleNormalCheck(xAnimTransition* tran, xAnimSingle* anim)
            ((!GetCommonPlayer()->Get_stopping() || GetCommonPlayer()->GetRunTimer() <= GetCommonPlayer()->GetMinimumRunTime()) ||
             GetCommonPlayer()->GetMinimumRunTime() < 0.0f);
 }
-
 U32 zPlayerIdle::IdleEnemyCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
     return (IdleAnyCheck(tran, anim) && player->Get_nearEnemy()) &&
@@ -284,7 +282,6 @@ U32 zPlayerSkidStop::IdleNormalStopCheck(xAnimTransition*, xAnimSingle*)
     return ((GetCommonPlayer()->Get_stopping() && !player->Get_nearEnemy()) && GetCommonPlayer()->GetMinimumRunTime() >= 0.0f) &&
            GetCommonPlayer()->GetRunTimer() > GetCommonPlayer()->GetMinimumRunTime();
 }
-
 U32 zPlayerSkidStop::IdleEnemyStopCheck(xAnimTransition*, xAnimSingle*)
 {
     return ((GetCommonPlayer()->Get_stopping() && player->Get_nearEnemy()) && GetCommonPlayer()->GetMinimumRunTime() >= 0.0f) &&
@@ -295,7 +292,6 @@ void zPlayerWalkStart::AddStates(xAnimTable* table)
 {
     NewState(table, "StartWalk01", AnimState_EndTransition, 0xD, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
-
 void zPlayerWalkStart::AddActionTransitions(xAnimTable* table)
 {
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_SkidStop, table, GetTransitionString());
@@ -344,7 +340,6 @@ void zPlayerWalk::AddStates(xAnimTable* table)
 {
     NewState(table, "Walk01", AnimState_EndLoop, 0x12, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
-
 void zPlayerWalk::AddActionTransitions(xAnimTable* table)
 {
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString());
@@ -474,7 +469,6 @@ void zPlayerRun::Update(F32 dt)
     } else {
         runTimer = 0.0f;
     }
-
     player->DefaultUpdate(dt);
 }
 
@@ -492,7 +486,6 @@ void zPlayerSlip::AddStates(xAnimTable* table)
 {
     NewState(table, "Slip01", AnimState_EndLoop, 0x2, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
-
 void zPlayerSlip::AddActionTransitions(xAnimTable* table)
 {
     manager->AddStandardTransitionsTo(ezCommonPlayerActions_Idle, table, GetTransitionString());
@@ -562,7 +555,6 @@ namespace
 void zPlayerJump::AddTweaks()
 {
     static const tweak_callback recalcJumpParamsCB = { RecalcJumpParams };
-
     const char* prefix = "Player|Jump|";
     xAUTOTWEAK_VAR(prefix, JUMP_TIME_TOTAL, 0.0f, 1000.0f, &recalcJumpParamsCB, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, JUMP_TIME_DECEL, 0.0f, 1000.0f, &recalcJumpParamsCB, NULL, 0, true);
@@ -645,7 +637,6 @@ void zPlayerJump::Move(xScene* s, F32 dt, xEntFrame* frame)
         frame->dpos.y += JUMP_FLOAT * dt;
 #endif
     }
-
     GetCommonPlayer()->HandleMovement(s, dt, frame);
     GetCommonPlayer()->DoCollision(dt);
 }
@@ -653,7 +644,6 @@ void zPlayerJump::Move(xScene* s, F32 dt, xEntFrame* frame)
 F32 zPlayerJump::GetY(F32 t) const
 {
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 859 : 853, t <= JUMP_TIME_TOTAL, "The Y value generated for this function is only valid for the jump");
-
     F32 yVal = y + t * JUMP_VELOCITY;
     if (t >= JUMP_TIME_CONST) {
         F32 decelTime = t - JUMP_TIME_CONST;
@@ -663,7 +653,6 @@ F32 zPlayerJump::GetY(F32 t) const
         yVal -= 0.5f * JUMP_DECEL * xsqr(decelTime);
 #endif
     }
-
     return yVal;
 }
 
@@ -979,7 +968,6 @@ void zPlayerDodge::AddStates(xAnimTable* table)
     NewState(table, "DodgeBack01", AnimState_EndTransition, 0x4000026);
     NewState(table, "DodgeFront01", AnimState_EndTransition, 0x4000026);
 }
-
 void zPlayerDodge::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, "Dodge*", 1000, 0.15f);
@@ -1022,7 +1010,6 @@ void zPlayerDodge::Move(xScene* s, F32 dt, xEntFrame* frame)
 
         dodgeState = DODGE_NONE;
     }
-
     player->DefaultMove(s, dt, frame);
 }
 
@@ -1080,7 +1067,6 @@ void zPlayerDodge::StartDodgeBlur()
         if (!player->mblur_activate(0.0f, 0.0f))
             return;
     }
-
     dodgeBlurring = true;
     player->mblur_set_lifetime(DODGE_BLUR_LIFE, DODGE_BLUR_FADE_IN_TIME);
     player->mblur_set_alpha(DODGE_BLUR_ALPHA, DODGE_BLUR_FADE_IN_TIME);
@@ -1092,7 +1078,6 @@ void zPlayerDodge::StopDodgeBlur()
         player->mblur_set_lifetime(0.0f, DODGE_BLUR_FADE_OUT_TIME);
         player->mblur_set_alpha(0.0f, DODGE_BLUR_FADE_OUT_TIME);
     }
-
     dodgeBlurring = false;
 }
 
@@ -1251,7 +1236,6 @@ void zPlayerHit::AddStates(xAnimTable* table)
     NewState(table, "HitFront01", AnimState_EndTransition, 0x1020);
     NewState(table, "HitBack01", AnimState_EndTransition, 0x1020);
 }
-
 void zPlayerHit::AddInternalTransitions(xAnimTable* table)
 {
     xAnimTableNewTransition(table, "HitBack01", "HitFront01", anHitFrontCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
@@ -1474,7 +1458,6 @@ void zPlayerFallToDeath::Update(F32 dt)
     if (timer >= FALL_TIMER) {
         zSceneBlastDoorReset();
     }
-
     player->DefaultUpdate(dt);
 }
 
@@ -1482,7 +1465,6 @@ void zPlayerCheat::AddStates(xAnimTable* table)
 {
     NewState(table, "Cheat01", AnimState_EndLoop, 2, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
-
 void zPlayerCheat::AddActionTransitions(xAnimTable* table)
 {
     AddActionTransition(table, "*", "Cheat01", anCheatBeginCheck, 64000, 0.0f, 0, 0);
@@ -1515,7 +1497,6 @@ void zPlayerPunch::AddStates(xAnimTable* table)
     NewState(table, "AttackPunch3R01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
     NewState(table, "AttackPunch4R01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
-
 void zPlayerPunch::AddActionTransitions(xAnimTable* table)
 {
     zCommonPlayerActionsNormalTransitions(manager, table, GetTransitionString(), 1000, 0.15f);
@@ -1557,7 +1538,6 @@ void zPlayerPunch::Begin()
     Punch1CB(NULL, NULL);
     GetCommonPlayer()->lastHitNPC = NULL;
 }
-
 void zPlayerPunch::End()
 {
 }
@@ -1603,21 +1583,18 @@ U32 zPlayerPunch::Punch1CB(xAnimTransition*, xAnimSingle*)
     zOneLinerSystemPlay(player, (zOneLinerTypes)0);
     return 0;
 }
-
 U32 zPlayerPunch::Punch2CB(xAnimTransition*, xAnimSingle*)
 {
     GetCommonPlayer()->finishingMove = FALSE;
     zOneLinerSystemPlay(player, (zOneLinerTypes)0);
     return 0;
 }
-
 U32 zPlayerPunch::Punch3CB(xAnimTransition*, xAnimSingle*)
 {
     GetCommonPlayer()->finishingMove = FALSE;
     zOneLinerSystemPlay(player, (zOneLinerTypes)1);
     return 0;
 }
-
 U32 zPlayerPunch::Punch4CB(xAnimTransition*, xAnimSingle*)
 {
     GetCommonPlayer()->finishingMove = FALSE;
@@ -1640,7 +1617,6 @@ void zPlayerPunch::Update(F32 dt)
         xASSERT_L(RT_FIRST_PLAYABLE ? 2077 : 2071, 0);
         break;
     }
-
     player->model->Anim->Single->BilinearLerp[0] = lerp;
     player->DefaultUpdate(dt);
 }
@@ -1758,7 +1734,6 @@ void zPlayerSwitchLever::Begin()
 {
     zOneLinerSystemPlay(player, (zOneLinerTypes)0xA);
     zPlayerInteraction::Begin();
-
     started = false;
     xMat4x3Copy((xMat4x3*)player->model->Mat, (xMat4x3*)GetCommonPlayer()->currAction->GetObject()->model->Mat);
 }

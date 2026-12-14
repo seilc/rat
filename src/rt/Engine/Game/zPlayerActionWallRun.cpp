@@ -69,7 +69,6 @@ void zPlayerActionWallRun::Move(xScene* s, F32 dt, xEntFrame* frame)
     if (facingCorrectDir && (animFlags & 0xC000)) {
         xRay3 ray;
         xCollis collisionResults;
-
         ray.dir = player->frame->mat.right;
         if (xEntGetAnimFlags(player) & 0x8000) {
             ray.dir.negate();
@@ -230,7 +229,6 @@ void zPlayerActionWallRunJump::Begin()
     if (xEntGetAnimFlags(player) & 0x4000) {
         playerMat.right.negate();
     }
-
     xMat3x3RMulVec(&player->frame->vel, &playerMat, &JUMP_VEL);
 }
 

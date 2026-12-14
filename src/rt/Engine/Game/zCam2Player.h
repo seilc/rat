@@ -59,7 +59,6 @@ protected:
             phiRestore.Update(dt);
             distRestore.Update(dt);
         }
-
         void snap_springs()
         {
             origin.SnapGoal();
@@ -85,7 +84,6 @@ protected:
             phiRestore.SnapTo(lPhi);
             distRestore.SnapTo(lDist);
         }
-
         void sync_polar_goals()
         {
             sync_polar_goals(origin.Goal());
@@ -141,8 +139,7 @@ protected:
 
     static void calc_goal_position(xVec3& position, const basis_traits& polar_basis)
     {
-        polar_to_cart(position, polar_basis.origin.Goal(), polar_basis.theta.Goal(), polar_basis.phi.Goal(),
-                      polar_basis.dist.Goal());
+        polar_to_cart(position, polar_basis.origin.Goal(), polar_basis.theta.Goal(), polar_basis.phi.Goal(), polar_basis.dist.Goal());
     }
 
     F32 theta_to_yaw_goal(F32 basisTheta)

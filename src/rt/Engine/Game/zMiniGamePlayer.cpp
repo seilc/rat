@@ -95,12 +95,10 @@ void zMiniGamePlayer::SceneExit(zScene* scene)
     if (pad) {
         port = pad->GetPadPort();
     }
-
     if (port != -1 && port != sFirstPlayerPadPort) {
         if (xTRCPadGetPadStatePort(port) == TRC_PadStatePresent && xTRCPadGetStatePort(port) == TRC_PadActive) {
             xTRCPadSetStatePadPort(port, TRC_PadInserted);
         }
     }
-
     zPlayer::SceneExit(scene);
 }

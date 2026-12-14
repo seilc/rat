@@ -111,7 +111,6 @@ void zNPCBase::Reset()
     activated = false;
     taggedForSpawn = (npcAsset->flags & k_ZNPCASSETRATS_SPAWN_AT_START) != 0;
     taggedForKill = false;
-
 #if RT_FIRST_PLAYABLE
     ResetAllComponents();
 #else
@@ -120,7 +119,6 @@ void zNPCBase::Reset()
     }
 #endif
 }
-
 #if RT_FIRST_PLAYABLE
 void zNPCBase::BaseTimeStep(xVec3* cullOrigin, xScene* xscn, F32 dt)
 #else
@@ -165,7 +163,6 @@ void zNPCBase::BaseRender()
     if (!activated) {
         return;
     }
-
     Render();
 
     if (children)
@@ -233,7 +230,6 @@ bool zNPCBase::BaseSpawn()
         children[i].activated = true;
         children[i].alive = true;
     }
-
     return true;
 }
 
@@ -262,7 +258,6 @@ bool zNPCBase::BaseActivate()
         children[i].AllAttached();
         children[i].activated = true;
     }
-
     return true;
 }
 
@@ -380,23 +375,18 @@ bool zNPCBase::ForwardEventToComponents(xBase* from, xBase* to, U32 to_event, co
     if (npcLogicComp && npcLogicComp->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
         return true;
     }
-
     if (npcEntityComp && npcEntityComp->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
         return true;
     }
-
     if (npcSteeringComp && npcSteeringComp->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
         return true;
     }
-
     if (npcPerceptionComp && npcPerceptionComp->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
         return true;
     }
-
     if (npcSoundComp && npcSoundComp->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
         return true;
     }
-
     if (npcCombatComp && npcCombatComp->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
         return true;
     }

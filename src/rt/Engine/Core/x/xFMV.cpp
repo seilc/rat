@@ -21,7 +21,6 @@ static xFMVPauseSoundCallback sxFMVPauseSoundCB = DefaultFMVPauseSoundCB;
 void xFMVPauseSound(bool doPause)
 {
     sxFMVPauseSoundCB(doPause);
-
     if (doPause)
         xSndMgrUpdate(0.0f);
 }
@@ -36,7 +35,6 @@ static void DefaultFMVPauseSoundCB(bool doPause)
                 xSndMgrPauseSounds(xSndCat_ALL, doPause);
             }
         }
-
         if (doPause) {
             xSndMgrStopSounds(xSndCat_DIALOG, true);
         }
@@ -57,7 +55,6 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
         iprintf("NULL MOVIE ERROR ENCOUNTERED\n");
         return NULL;
     }
-
     if (!pMovie->hBink) {
         return NULL;
     }
@@ -65,7 +62,6 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
     if (endframe == 0) {
         endframe = pMovie->hBink->Frames;
     }
-
     if (pMovie->hBink->LastFrameNum == 0xFFFFFFFF) {
         BinkGoto(pMovie->hBink, startframe + 1, 0);
     }
@@ -84,7 +80,6 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
                 pMovie->hBink->skippedblits);
     }
 #endif
-
     RwRaster* pBinkRaster = RwTextureGetRaster(pMovie->pBinkTexture);
 
     if (!BinkWait(pMovie->hBink)) {
@@ -94,16 +89,12 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
 
         RwInt32 format = RwRasterGetFormat(pBinkRaster);
         RwInt32 pixformat = format & rwRASTERFORMATPIXELFORMATMASK;
-
         xASSERT_L(194, pBits);
-
         RwInt32 nDestPitch = RwRasterGetStride(pBinkRaster);
-
         S32 bFailed = BinkCopyToBuffer(pMovie->hBink, pBits, nDestPitch, RwRasterGetHeight(pBinkRaster), 0, 0, BINKCOPYALL | BINKSURFACE32);
         xASSERT_L(197, !bFailed);
         if (bFailed)
             return NULL;
-
         RwRaster* pNullOnErr = RwRasterUnlock(pBinkRaster);
         xASSERT_L(201, pNullOnErr);
 
@@ -125,6 +116,5 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
             BinkWait(pMovie->hBink);
         }
     }
-
     return pMovie->pBinkTexture;
 }

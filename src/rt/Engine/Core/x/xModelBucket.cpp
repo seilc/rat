@@ -104,7 +104,6 @@ namespace {
         if (b1.OriginalData != b2.OriginalData) {
             return (U32)b1.OriginalData - (U32)b2.OriginalData;
         }
-
         return b2.ClipFlags - b1.ClipFlags;
     }
 }
@@ -119,7 +118,6 @@ U32 xModelBucket_HackPipeFlags(RpAtomic* data, U32 pipeFlags, U32 aid)
             if (xglobals->fromLauncher) xASSERT_FMT_L(191, 0, "ART BUG:  Model 0x%08x\n\"%s\" set to CLONE, but has env map!\nFix setting in pipespec.", aid, xSTAssetName(aid));
             pipeFlags = (pipeFlags & ~ePIPELINE_MASK) | ePIPELINE_BOTH;
         }
-
         if (RpSkinGeometryGetSkin(data->geometry)) {
             if (xglobals->fromLauncher) xASSERT_FMT_L(196, 0, "ART BUG:  Model 0x%08x\n\"%s\" set to CLONE, but has skinning!\nFix setting in pipespec.", aid, xSTAssetName(aid));
             pipeFlags = (pipeFlags & ~ePIPELINE_MASK) | ePIPELINE_BOTH;
@@ -183,7 +181,6 @@ void xModelBucket_PreCountBucket(RpAtomic* data, xModelPipe& pipe, U32 subObject
         if (subObjects & 1) {
             modelcount++;
         }
-
         subObjects >>= 1;
         data = iModelFile_RWMultiAtomic(data);
     } while (data);
@@ -201,7 +198,6 @@ void xModelBucket_PreCountAlloc(S32 maxAlphaModels)
 
     xASSERT_L(296, sBucketDummyWorld == 0);
     xASSERT_L(297, sBucketDummyCamera == 0);
-
     RwBBox bbox;
     bbox.sup.x = 100000.0f;
     bbox.sup.y = 100000.0f;
@@ -285,7 +281,8 @@ void FullAtomicDupe(RpAtomic* atomic, S32 count, RpAtomic** output)
         RwBool result = RwStreamFindChunk(stream, rwID_CLUMP, NULL, NULL);
         xASSERT_L(412, result);
         RpClump* tempClump = RpClumpStreamRead(stream);
-        xASSERT_FMT_L(415, tempClump, "tempClump is NULL\nRan out of memory for model data...  Crash is likely.\nNeed to remove models, compress anims\nor add textures to texspec.\n");
+        xASSERT_FMT_L(415, tempClump,
+                      "tempClump is NULL\nRan out of memory for model data...  Crash is likely.\nNeed to remove models, compress anims\nor add textures to texspec.\n");
         RwStreamClose(stream, &rwmemA);
         RpClumpForAllAtomics(tempClump, GimmeAtomicCallback, &tempAtom);
         xASSERT_L(419, tempAtom);
@@ -313,7 +310,8 @@ void FullAtomicDupe(RpAtomic* atomic, S32 count, RpAtomic** output)
         RwFree(rwmemB.start);
         _rwFrameSyncDirty();
         iModelUnload(tempAtom);
-        xASSERT_FMT_L(537, output[i], "output[%d] is NULL\nRan out of memory for model data...  Crash is likely.\nNeed to remove models, compress anims\nor add textures to texspec.\n", i, i + 1, count);
+        xASSERT_FMT_L(537, output[i],
+                      "output[%d] is NULL\nRan out of memory for model data...  Crash is likely.\nNeed to remove models, compress anims\nor add textures to texspec.\n", i, i + 1, count);
         if (output[i]) {
             RpHAnimHierarchy* pHier = iModelGetHierarchy(output[i]);
             RpSkin* pSkin = RpSkinGeometryGetSkin(output[i]->geometry);
@@ -435,7 +433,6 @@ void xModelBucket_InsertBucket(RpAtomic* data, xModelPipe& pipe, U32 subObjects)
             sBucketCurr += numbuckets;
             sBucketClipCullCurr += 2;
         }
-
         subObjects >>= 1;
         data = iModelFile_RWMultiAtomic(data);
     } while (data);
@@ -522,9 +519,7 @@ void xModelBucket_Add(xModelInstance* minst, bool)
         return;
     }
 #endif
-
     RpAtomic* model = minst->Data;
-
 #if DEBUG || RELEASE
     if (gScreenDump != exSD_MASSIVE)
 #endif
@@ -538,7 +533,6 @@ void xModelBucket_Add(xModelInstance* minst, bool)
     F32 camdist2 = xsqr(model->worldBoundingSphere.center.x - cammat->pos.x) +
                    xsqr(model->worldBoundingSphere.center.y - cammat->pos.y) +
                    xsqr(model->worldBoundingSphere.center.z - cammat->pos.z);
-
     if (camdist2 >= xsqr(minst->FadeEnd)) {
         return;
     }
@@ -547,7 +541,6 @@ void xModelBucket_Add(xModelInstance* minst, bool)
     F32 camdot = cammat->at.x * (model->worldBoundingSphere.center.x - cammat->pos.x) +
                  cammat->at.y * (model->worldBoundingSphere.center.y - cammat->pos.y) +
                  cammat->at.z * (model->worldBoundingSphere.center.z - cammat->pos.z);
-
     if (camdot < 1.5f * model->worldBoundingSphere.radius) {
         bucket = minst->Bucket[1];
     } else {
@@ -560,7 +553,6 @@ void xModelBucket_Add(xModelInstance* minst, bool)
         if (alphaFade <= 0.0f) {
             return;
         }
-
         alphaFade = MIN(alphaFade, 1.0f);
     }
 
@@ -623,9 +615,7 @@ void xModelBucket_AddAlphaFade(xModelInstance* minst, F32 alphaFade, bool)
         return;
     }
 #endif
-
     RpAtomic* model = minst->Data;
-
 #if DEBUG || RELEASE
     if (gScreenDump != exSD_MASSIVE)
 #endif
@@ -639,7 +629,6 @@ void xModelBucket_AddAlphaFade(xModelInstance* minst, F32 alphaFade, bool)
     F32 camdist2 = xsqr(model->worldBoundingSphere.center.x - cammat->pos.x) +
                    xsqr(model->worldBoundingSphere.center.y - cammat->pos.y) +
                    xsqr(model->worldBoundingSphere.center.z - cammat->pos.z);
-
     if (camdist2 >= xsqr(minst->FadeEnd)) {
         return;
     }
@@ -648,7 +637,6 @@ void xModelBucket_AddAlphaFade(xModelInstance* minst, F32 alphaFade, bool)
     F32 camdot = cammat->at.x * (model->worldBoundingSphere.center.x - cammat->pos.x) +
                  cammat->at.y * (model->worldBoundingSphere.center.y - cammat->pos.y) +
                  cammat->at.z * (model->worldBoundingSphere.center.z - cammat->pos.z);
-
     if (camdot < 1.5f * model->worldBoundingSphere.radius) {
         bucket = minst->Bucket[1];
     } else {
@@ -707,7 +695,6 @@ void xModelBucket_RenderOpaque(S32 maxLayer)
             continue;
         }
 #endif
-
         xModelBucket* bucket = &sBucketList[i];
         RpAtomic* data = bucket->Data;
         xModelInstance* minst = bucket->List;
@@ -728,7 +715,6 @@ void xModelBucket_RenderOpaque(S32 maxLayer)
                         S32 asdf = 1234;
                     }
                 }
-
                 static U32 check_ent = 0;
                 if (check_ent) {
                     if (minst->Object && ((xBase*)minst->Object)->id == check_ent) {
@@ -787,7 +773,8 @@ void xModelBucket_RenderOpaque(S32 maxLayer)
 #endif
 
             if (minst == minst->BucketNext) {
-                xFAIL_MSG_L(1573, "BucketNext is the same as minst.!!\nModel may be added twice. Please look at:\nminst->BucketNext = bucket->List;\nbucket->List = minst;\nin xModelBucket_Add");
+                xFAIL_MSG_L(1573,
+                            "BucketNext is the same as minst.!!\nModel may be added twice. Please look at:\nminst->BucketNext = bucket->List;\nbucket->List = minst;\nin xModelBucket_Add");
             }
             minst = minst->BucketNext;
         }
@@ -821,7 +808,6 @@ void ValidateRenderStateExpectations(const xModelInstance* model, U32 pipeFlags)
     if (!enableValidation) {
         return;
     }
-
     static const xModelInstance* lastModel = NULL;
     if (!model) {
         lastModel = NULL;
@@ -831,7 +817,8 @@ void ValidateRenderStateExpectations(const xModelInstance* model, U32 pipeFlags)
     }
 
     S32 isProblem = 0;
-    isProblem += xRenderStateCheckBlendModes((RwBlendFunction)((pipeFlags >> eSRCBLEND_SHIFT) & 0xf), (RwBlendFunction)((pipeFlags >> eDESTBLEND_SHIFT) & 0xf));
+    isProblem += xRenderStateCheckBlendModes(
+        (RwBlendFunction)((pipeFlags >> eSRCBLEND_SHIFT) & 0xf), (RwBlendFunction)((pipeFlags >> eDESTBLEND_SHIFT) & 0xf));
 
     if ((pipeFlags & eZBUFFER_MASK) == ePIPEZBUFFER_DISABLE)
         isProblem += xRenderStateCheckState(rwRENDERSTATEZWRITEENABLE, (void*)FALSE);
@@ -936,7 +923,6 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
         if (layer > maxLayer) {
             break;
         }
-
         minst = sAlphaList[sAlphaStart].MInst;
 
 #if DEBUG
@@ -947,7 +933,6 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
                 S32 asdf = 1234;
             }
         }
-
         static U32 check_ent = 0;
         if (check_ent) {
             if (minst->Object && ((xBase*)minst->Object)->id == check_ent) {
@@ -979,7 +964,8 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
         minst->Alpha *= fade;
 
 #if DEBUG
-        xRenderStateCheckBlendModes((RwBlendFunction)((lastPipeFlags >> eSRCBLEND_SHIFT) & 0xf), (RwBlendFunction)((lastPipeFlags >> eDESTBLEND_SHIFT) & 0xf));
+        xRenderStateCheckBlendModes((RwBlendFunction)((lastPipeFlags >> eSRCBLEND_SHIFT) & 0xf),
+                                    (RwBlendFunction)((lastPipeFlags >> eDESTBLEND_SHIFT) & 0xf));
 #endif
 
         U32 xorPipeFlags = curPipeFlags ^ lastPipeFlags;
@@ -992,11 +978,13 @@ static void xModelBucket_RenderAlphaLayerInternal(S32 maxLayer)
             destBlend = destBlend ? destBlend : (RwBlendFunction)((lastPipeFlags >> eDESTBLEND_SHIFT) & 0xf);
 
             if (xorPipeFlags & eSRCBLEND_MASK) {
-                xASSERT_FMT_L(2034, ((curPipeFlags >> eSRCBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR, "Model %s: SRCBLEND=SRCCOLOR not supported.  Use SRCBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
+                xASSERT_FMT_L(2034,
+                              ((curPipeFlags >> eSRCBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR, "Model %s: SRCBLEND=SRCCOLOR not supported.  Use SRCBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
             }
 
             if (xorPipeFlags & eDESTBLEND_MASK) {
-                xASSERT_FMT_L(2041, ((curPipeFlags >> eDESTBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR, "Model %s: DESTBLEND=SRCCOLOR not supported.  Use DESTBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
+                xASSERT_FMT_L(2041,
+                              ((curPipeFlags >> eDESTBLEND_SHIFT) & 0xf) != ePIPEBLEND_SRCCOLOR, "Model %s: DESTBLEND=SRCCOLOR not supported.  Use DESTBLEND=SRCALPHA.", xSTAssetNameFromPointer(minst->Data));
             }
 
             if ((xorPipeFlags & eSRCBLEND_MASK) || (xorPipeFlags & eDESTBLEND_MASK)) {
@@ -1158,7 +1146,8 @@ namespace {
         for (S32 i = 0; i < currentCountBadSetModels; i++) {
             xModelBadLayer& model = xModelBucket_BadSetModels[i];
             if (!model.asserted) {
-                xFAIL_FMT_L(2394, "Model 0x%08X just broke the alpha bucket list, \nmost likely because is not in any pipespec file or is missing a LAYER setting (but should have it). \nIf you see only 0s in the id then ask programmer for help !\nYou will see the assert for this model only once in this scene.", model.modelID);
+                xFAIL_FMT_L(2394,
+                            "Model 0x%08X just broke the alpha bucket list, \nmost likely because is not in any pipespec file or is missing a LAYER setting (but should have it). \nIf you see only 0s in the id then ask programmer for help !\nYou will see the assert for this model only once in this scene.", model.modelID);
                 model.asserted = TRUE;
             }
         }

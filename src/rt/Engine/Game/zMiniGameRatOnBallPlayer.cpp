@@ -130,7 +130,6 @@ void zRatOnBallForces::Update(zMiniGameRatOnBallPlayer* player, xMat4x3* directi
     if (ourPlayer->GetActivePickup() == 5) {
         turboVec.assign(0.0f, 0.0f, 0.0f);
     }
-
     velocity += turboVec;
 
     F32 decel = PLAYER_TURBO_DECEL * dt;
@@ -139,7 +138,6 @@ void zRatOnBallForces::Update(zMiniGameRatOnBallPlayer* player, xMat4x3* directi
     turboVec.z += -(decel * turboVec.z);
 
     velocity += collisionVec;
-
     decel = PLAYER_COLLISION_DECEL * dt;
     collisionVec.x += -(decel * collisionVec.x);
     collisionVec.y += -(decel * collisionVec.y);
@@ -199,7 +197,6 @@ void zMiniGameRatOnBallPlayer::Rumble(U32 rumbleType)
     if (!Get_humanPlayer() || !pad) {
         return;
     }
-
     xRumble::Manager::Get().Add(pad->GetXPad(), &rumbleEffects[rumbleType]);
 }
 
@@ -211,7 +208,6 @@ void zMiniGameRatOnBallPlayer::Init(xEntAsset* asset)
 
         xPadRumbleEnable(lastUsedPad, globals.option_vibration_p1);
     }
-
     SetupRumbles();
     ai.Init(this);
     forces.Reset(this);
@@ -243,11 +239,9 @@ void zMiniGameRatOnBallPlayer::BeginUpdate(F32 dt)
     if (!globals.mgManager->GetCurrentGame()->ShouldUpdatePlayer()) {
         return;
     }
-
     if (dt < EPSILON) {
         return;
     }
-
     if (!isAI) {
         if (GetControlOff()) {
             playerInput.Clear();
@@ -277,7 +271,6 @@ void zMiniGameRatOnBallPlayer::UpdateOrientation(F32 dt)
 
         worldStickVec.y = 0.0f;
         worldStickVec.safe_normalize(xVec3::m_Null);
-
         F32 angleDiff = GetAngleDiff(&frame->mat.at, &worldStickVec);
         ApplyAngleDiff(&frame->mat, angleDiff, dt, PLAYER_TURN_SPEED);
     }
@@ -296,8 +289,7 @@ void zMiniGameRatOnBallPlayer::UpdateTurbo(F32 dt)
     xVec3 turboVec = forces.GetTurbo();
     F32 len2 = turboVec.length2();
     if (len2 > 0.85f * PLAYER_TURBO) {
-        zFX::light_dust::emit(
-            frame->mat.pos, *xEntGetUpDirection(this), turbo_emit_remaining, g_O3, dt, &turbo_config);
+        zFX::light_dust::emit(frame->mat.pos, *xEntGetUpDirection(this), turbo_emit_remaining, g_O3, dt, &turbo_config);
     }
 }
 
@@ -322,7 +314,6 @@ void zMiniGameRatOnBallPlayer::UseAITurbo()
     if (GetActivePickup() == 6) {
         return;
     }
-
     if (GetActivePickup() == 3) {
         turboTimer = 0.0f;
 
@@ -345,7 +336,6 @@ void zMiniGameRatOnBallPlayer::UpdateUIMarker(bool onff)
         if (!uiMarker) {
             return;
         }
-
         zEntEvent(uiMarker, eEventVisible);
 
         xVec3 worldPos = *xEntGetPos(this);
@@ -401,7 +391,6 @@ void zMiniGameRatOnBallPlayer::UpdateUI(F32)
         uiImageIdx = 6;
         break;
     }
-
     if (uiImageIdx >= 0 && uiImage[uiImageIdx]) {
         zEntEvent(uiImage[uiImageIdx], eEventVisible);
     }
@@ -430,7 +419,6 @@ void zMiniGameRatOnBallPlayer::UpdateRespawningPause(F32 dt)
         if (soundGroupHandle) {
             xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(this));
         }
-
         if (!isAI)
             StartUIMarker();
     }
@@ -480,7 +468,6 @@ void zMiniGameRatOnBallPlayer::UpdateActive(F32 dt)
             deathPGenTimer = 1.0f;
             deathPGenOn = true;
         }
-
         if (lives <= 0) {
             lifeState = 2;
             forces.Dead();
@@ -796,7 +783,6 @@ void zMiniGameRatOnBallAI::Reset()
     if (aiTurboAngle > 0.75f) {
         aiTurboAngle = 0.75f;
     }
-
     aiTurboChance = 0.6f * xurand() + 0.2f;
 }
 

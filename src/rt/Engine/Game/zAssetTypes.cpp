@@ -226,7 +226,6 @@ eBrainType GetBrainType(U32 brainNameHash, U32 assetid)
     xASSERT_DESIGN_L(RT_FIRST_PLAYABLE ? 277 : 276, 0, "Can't find brain for npc asset %s!", xSceneID2Name(xglobals->sceneCur, assetid));
     return eBrainType_Unknown;
 }
-
 #if DEBUG || RELEASE
 const char* GetBrainName(eBrainType brainType)
 {
@@ -235,7 +234,6 @@ const char* GetBrainName(eBrainType brainType)
             return g_brainTable[i].name;
         }
     }
-
     char buff[5];
     memcpy(buff, &brainType, 4);
     buff[4] = '\0';
@@ -249,7 +247,6 @@ void zAssetStartup()
     xSTStartup(assetTypeHandlers);
     ATBL_Init();
 }
-
 void zAssetShutdown()
 {
     xSTShutdown();
@@ -318,7 +315,8 @@ static void* Navigation_Mesh_Read(void*, U32, void* indata, U32 insize, U32* out
     xNavigationMeshAsset* meshAsset = get_next_packed_mem<xNavigationMeshAsset, 4>(indata, 1);
     xASSERT_L(RT_FIRST_PLAYABLE ? 504 : 503, meshAsset->numSubMeshes > 0);
 
-    meshAsset->subMeshes = get_next_packed_mem<xNavigationMeshAssetSubMesh, 4>(indata, meshAsset->numSubMeshes);
+    meshAsset->subMeshes = get_next_packed_mem<xNavigationMeshAssetSubMesh, 4>(indata,
+                                                                               meshAsset->numSubMeshes);
 
     for (S32 m = 0; m < meshAsset->numSubMeshes; m++) {
         xNavigationMeshAssetSubMesh* sub_mesh = &meshAsset->subMeshes[m];
@@ -326,9 +324,11 @@ static void* Navigation_Mesh_Read(void*, U32, void* indata, U32 insize, U32* out
         sub_mesh->portalLookup = get_next_packed_mem<U8, 1>(indata, portal_lookup_size);
         sub_mesh->portal = get_next_packed_mem<U8, 1>(indata, sub_mesh->numTriangles * 3);
         sub_mesh->edgeShift = get_next_packed_mem<F32, 4>(indata, sub_mesh->numTriangles * 3);
-        sub_mesh->exits = get_next_packed_mem<xNavigationMeshAssetSubMesh::Exit, 4>(indata, sub_mesh->numExits);
+        sub_mesh->exits = get_next_packed_mem<xNavigationMeshAssetSubMesh::Exit, 4>(indata,
+                                                                                    sub_mesh->numExits);
         sub_mesh->vertices = get_next_packed_mem<xVec3, 4>(indata, sub_mesh->numVertices);
-        sub_mesh->triangles = get_next_packed_mem<xNavigationMeshAssetSubMesh::Triangle, 4>(indata, sub_mesh->numTriangles);
+        sub_mesh->triangles = get_next_packed_mem<xNavigationMeshAssetSubMesh::Triangle, 4>(indata,
+                                                                                            sub_mesh->numTriangles);
         sub_mesh->objects = get_next_packed_mem<U32, 4>(indata, sub_mesh->numObjects);
         sub_mesh->levelTwoRouteExits = get_next_packed_mem<U8, 1>(indata, meshAsset->numSubMeshes);
     }
@@ -502,7 +502,6 @@ void* RWTX_Read(void*, U32, void* indata, U32 insize, U32* outsize)
         *outsize = sizeof(RwTexture);
         return tex;
     }
-
 failed:
     *outsize = insize;
     return NULL;
@@ -535,7 +534,6 @@ static U32 dummyEffectCB(U32, xAnimActiveEffect*, xAnimSingle*, void*)
 {
     return 0;
 }
-
 static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*, void* object)
 {
     U32 sndhandle = 0;
@@ -557,7 +555,6 @@ static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*,
             }
         }
     }
-
     if (cbenum == AnimEffectCB_End) {
         xSndMgrStop(acteffect->SndHandle);
     }
@@ -572,9 +569,7 @@ static void* FindAssetCB(U32 ID, char*)
     U32 size;
     return xSTFindAsset(ID, &size);
 }
-
 #define MAX_ANIMATION_IDS 256 // GUESSED NAME
-
 static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
 {
     U32 i, j, debugNum = 0;
@@ -622,7 +617,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
 
     for (i = 0; i < zaTbl->NumFiles; i++) {
         zaFile[i].RawData = (void**)(zaBytes + (U32)zaFile[i].RawData);
-
         S32 k;
         S32 num_raw_data = zaFile[i].NumAnims[0] * zaFile[i].NumAnims[1];
 #if DEBUG || RELEASE
@@ -639,7 +633,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
                 file_used_animation[file_first_index[i] + k] = (U32)zaFile[i].RawData[k];
             }
 #endif
-
             zaFile[i].RawData[k] = zaRaw[(U32)zaFile[i].RawData[k]];
         }
     }
@@ -661,7 +654,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
                                         0,
 #endif
                                         zaFile[i].FileFlags, NULL, zaFile[i].NumAnims[0], zaFile[i].NumAnims[1]);
-
         if (zaFile[i].TimeOffset >= 0.0f) {
             xAnimFileSetTime(fList[i], zaFile[i].Duration, zaFile[i].TimeOffset);
         }
@@ -776,12 +768,12 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
             xOutWarn("ANIM", "Unknown anim state - AnimTable '%s' StateID: 0x%08X (Idx: %d)\n",
                      (table && table->Name) ? table->Name : "<name not available>", zaState[i].StateID,
                      zaState[i].FileIndex);
-            xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1351 : 1350, debugNum < 100, "Increase the size of the memory allocation for this string");
+            xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1351 : 1350, debugNum < 100,
+                          "Increase the size of the memory allocation for this string");
             sprintf(tmpstr, "Debug%02d", debugNum++);
             astate = xAnimTableNewState(table, tmpstr, AnimState_EndTransition, 0x80000000, 1.0f, NULL, NULL, 0.0f, NULL,
                                         NULL, xAnimDefaultBeforeEnter);
-            atran = xAnimTableNewTransition(table, tmpstr, NULL, NULL, NULL, AnimTransition_Default, 0,
-                                            0.0f, 0.0f, 0, 0, 0.2f);
+            atran = xAnimTableNewTransition(table, tmpstr, NULL, NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.2f);
             atran->Dest = table->StateList;
             xAnimTableAddFileID(table, fList[zaState[i].FileIndex], astate->ID, 0, 0);
 #else
@@ -789,7 +781,8 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
 #endif
         }
 
-        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1378 : 1377, astate, "You have something in the ini file that doesn't have a state defined for it");
+        xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1378 : 1377, astate,
+                      "You have something in the ini file that doesn't have a state defined for it");
         astate->Speed = zaState[i].Speed;
     }
 
@@ -820,7 +813,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
             if (astate->Default) {
                 endState = astate->Default->T->Dest;
             }
-
             for (U32 i = 0; i < astate->MultiFile->Count; i++) {
                 endPose = NULL;
                 xAnimFile* file = astate->MultiFile->Files[i].File;
@@ -836,7 +828,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
                         endPose = endState->Data;
                     }
                 }
-
                 if (file->FileFlags & (AnimFile_PhysicsX | AnimFile_PhysicsY | AnimFile_PhysicsZ | AnimFile_PhysicsYaw)) {
                     xAnimCalcPhysicsData(file, endPose);
                 }
@@ -846,7 +837,6 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
             if (astate->Default) {
                 endPose = astate->Default->T->Dest->Data;
             }
-
             xAnimCalcPhysicsData(astate->Data, endPose);
         }
 

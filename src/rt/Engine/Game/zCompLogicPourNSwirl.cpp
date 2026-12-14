@@ -54,7 +54,6 @@ void zCompLogicPourNSwirl::Update(xScene*, F32)
         if (pad->analog1.y > 0) {
             YPR.y = 90.0f * pad->analog1.y / 128.0f;
         }
-
         xVec3 pos = ((xMat4x3*)&large_glass_mat)->pos;
         xMat3x3Euler((xMat3x3*)&large_glass_mat, &YPR);
         xMat4x3SMul((xMat4x3*)&large_glass_mat, (xMat4x3*)&large_glass_mat, 0.1f);

@@ -312,7 +312,6 @@ void zCompLogicLeftArm::CreateAnimTable(xAnimTable* table)
     xAnimTableNewState(table, "LEFTARM_L_STIR01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, BeforeAnimMatrices);
     xAnimTableNewState(table, "LEFTARM_L_LL01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, BeforeAnimMatrices);
     xAnimTableNewState(table, "LEFTARM_L_UL01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, BeforeAnimMatrices);
-
     zICompLogic::CreateAnimTable(table);
 }
 
@@ -321,14 +320,11 @@ void zCompLogicLeftArm::SetupStateTranstitionTests()
     AddSwitchTest(eLeftArmState_Idle, eLeftArmState_Stir, IsPlayerStirring);
     AddSwitchTest(eLeftArmState_Idle, eLeftArmState_LL, LLTriggered);
     AddSwitchTest(eLeftArmState_Idle, eLeftArmState_UL, ULTriggered);
-
     AddSwitchTest(eLeftArmState_Stir, eLeftArmState_Idle, IsPlayerDoneStirring);
     AddSwitchTest(eLeftArmState_Stir, eLeftArmState_LL, LLTriggered);
     AddSwitchTest(eLeftArmState_Stir, eLeftArmState_UL, ULTriggered);
-
     AddSwitchTest(eLeftArmState_LL, eLeftArmState_Idle, IsAnimationStopped);
     AddSwitchTest(eLeftArmState_LL, eLeftArmState_UL, ULTriggered);
-
     AddSwitchTest(eLeftArmState_UL, eLeftArmState_Idle, IsAnimationStopped);
     AddSwitchTest(eLeftArmState_UL, eLeftArmState_LL, LLTriggered);
 }

@@ -17,7 +17,6 @@ void xParMemInit()
             gParDead->m_prev = p;
             p->m_next = gParDead;
         }
-
         gParDead = p;
     }
 }
@@ -35,7 +34,6 @@ xPar* xParAlloc()
     if (p->m_next) {
         p->m_next->m_prev = NULL;
     }
-
     gParDead = p->m_next;
     p->m_next = NULL;
     p->m_prev = NULL;
@@ -50,7 +48,6 @@ void xParFree(xPar* par)
     if (par->m_next) {
         par->m_next->m_prev = par->m_prev;
     }
-
     if (par->m_prev) {
         par->m_prev->m_next = par->m_next;
     }
@@ -58,7 +55,6 @@ void xParFree(xPar* par)
     if (gParDead) {
         gParDead->m_prev = par;
     }
-
     par->m_next = gParDead;
     par->m_prev = NULL;
     gParDead = par;

@@ -76,7 +76,6 @@ eError iDebugLink::ReadyForAssetData(char**, S32, void*)
             if (assetSize > 0x20000 - 0x508) {
                 return eGenericError;
             }
-
             S32 roundedAssetSize = OSRoundUp32B(assetSize);
 
             U8* buffer = new U8[roundedAssetSize];
@@ -92,7 +91,6 @@ eError iDebugLink::ReadyForAssetData(char**, S32, void*)
                 return retval;
             }
         }
-
         return eSuccess;
     }
 
@@ -122,8 +120,7 @@ eError iDebugLink::SendEntEvent(char**, S32, void*)
     xBase* sceneObject = zSceneFindObject(widgetID);
     if (sceneObject) {
         OSReport("Sending Event (%d) event to %s (0x%X)\n", event, xSTAssetName(widgetID), widgetID);
-        OSReport("Params: [ %8.4f %8.4f %8.4f %8.4f ] ParamWidgetID: [ 0x%X ]\n", params[0], params[1], params[2],
-                 params[3], paramWidgetID);
+        OSReport("Params: [ %8.4f %8.4f %8.4f %8.4f ] ParamWidgetID: [ 0x%X ]\n", params[0], params[1], params[2], params[3], paramWidgetID);
         zEntEvent(NULL, sceneObject, event, params, NULL, paramWidgetID);
     } else {
         OSReport("Unable to find widget (0x%X)\n", widgetID);
@@ -137,7 +134,6 @@ void iDebugLink::Update(F32)
 {
     if (!mailbox)
         return;
-
     if (mailbox == 3) {
         OSReport("UpdateAsset\n");
         xglobals->debugLink->ReadyForAssetData(NULL, 0, NULL);
@@ -152,7 +148,6 @@ void iDebugLink::Update(F32)
     } else {
         OSReport("Received unknown message.(%08X)\n", mailbox);
     }
-
     mailbox = 0;
 }
 

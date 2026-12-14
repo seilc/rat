@@ -30,12 +30,10 @@ struct Particle
     void Update(F32 dt)
     {
         lifeTime -= dt;
-
         speed -= config->deceleration * dt;
         if (speed > 0.0f) {
             pos.AddScale(dir, speed * dt);
         }
-
         pos.AddScale(xVec3::m_UnitAxisY, -config->speedDown * dt);
     }
 
@@ -67,7 +65,6 @@ S32 ParticleUpdate(U8* mem, S32 count, ptank_pool& apool, F32 dt, void*)
     ptank_pool__pos_color_size& pool = (ptank_pool__pos_color_size&)apool;
     Particle* p = (Particle*)mem;
     Particle* end = p + count;
-
     while (p != end) {
         p->Update(dt);
 
@@ -87,12 +84,10 @@ S32 ParticleUpdate(U8* mem, S32 count, ptank_pool& apool, F32 dt, void*)
             pool.size->assign(p->size, p->size);
             *pool.color = g_WHITE;
             pool.color->a = p->config->startAlpha;
-
             if (p->lifeTime < p->config->fadeStartTime) {
                 pool.color->a = p->config->startAlpha * p->lifeTime / p->config->fadeStartTime;
             }
         }
-
         p++;
     }
 
@@ -142,7 +137,6 @@ void zParSysSnowsplosionEmit(const xVec3& pos, const zParSysSnowsplosionConfig& 
 {
     S32 emitCount = xrand_RandomRange(config.minParticles, config.maxParticles);
     emitCount = xParticleBatchRequest(systemID, emitCount);
-
     while (emitCount > 0) {
         Particle* p;
         S32 count = xParticleBatchEmit(systemID, emitCount, (U8**)&p);

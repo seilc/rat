@@ -77,7 +77,6 @@ zPushableObject::zPushableObject(const Asset& theAsset) : asset(theAsset)
         fakeAsset.modelInfoID = asset.modelID;
         needInit = false;
     }
-
     fakeAsset.id = asset.id;
 
     xEntInit(this, &fakeAsset);
@@ -107,13 +106,11 @@ F32 zPushableObject::RoundToGrid(F32 pos)
 {
     F32 grid = pos / GRID_CELL_SIZE;
     S32 cell;
-
     if (pos > 0.0f) {
         cell = grid + 0.5f;
     } else {
         cell = grid - 0.5f;
     }
-
     return cell * GRID_CELL_SIZE;
 }
 
@@ -138,7 +135,6 @@ void zPushableObject::Move(xScene*, F32 dt, xEntFrame* frame)
             frame->dpos.x = gridPos - frame->mat.pos.x;
         }
     }
-
     frame->mode |= k_XENT_SET_DPOS;
 }
 

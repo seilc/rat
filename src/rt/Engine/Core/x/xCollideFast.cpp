@@ -12,7 +12,6 @@ U32 xRayHitsSphereFast(const xRay3* r, const xSphere* s)
 
     xVec3 diff;
     xVec3Sub(&diff, &r->origin, &s->center);
-
 #if DEBUG
     F32 a = xVec3Dot(&r->dir, &r->dir);
     xVALIDATE_L(33, xabs(a-1) < 1e-3f);
@@ -44,7 +43,6 @@ U32 xRayHitsBoxFast(const xRay3* r, const xBox* b)
 
     xIsect isx;
     iBoxIsectRay(b, r, &isx);
-
     return (isx.penned <= 0.0f || isx.contained <= 0.0f);
 }
 

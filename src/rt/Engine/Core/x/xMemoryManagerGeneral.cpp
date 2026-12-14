@@ -214,7 +214,6 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
         node->prev->next = node->next;
     else
         freeStart = node->next;
-
     if (node->next)
         node->next->prev = node->prev;
     else
@@ -244,7 +243,6 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
 #if DEBUG || RELEASE
     allocatedNode->next = allocatedHeap;
     allocatedNode->prev = NULL;
-
     if (allocatedHeap) {
         allocatedHeap->prev = allocatedNode;
     }
@@ -271,7 +269,6 @@ void xMemoryManagerGeneral::DoFree(void* pointer)
         allocatedNode->prev->next = allocatedNode->next;
     else
         allocatedHeap = allocatedHeap->next;
-
     if (allocatedNode->next) {
         allocatedNode->next->prev = allocatedNode->prev;
     }
@@ -389,7 +386,6 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
         while (afterNode != NULL && (FreeNode*)allocatedNode < afterNode)
             afterNode = afterNode->next;
     }
-
     FreeNode* beforeNode = afterNode ? afterNode->prev : freeEnd;
     U32 sizeBeforeNode = 0, sizeAfterNode = 0;
     if (dir == Up) {
@@ -428,7 +424,6 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
         void* newPointer = DoAllocate(size, options, file, function, line);
         if (newPointer == NULL)
             return NULL;
-
         xMemoryCopyUpA128(newPointer, pointer, nodeSize);
         DoFree(pointer);
 
@@ -631,7 +626,6 @@ xMemoryManagerGeneral::AllocatedNode* xMemoryManagerGeneral::ShortenNode(Allocat
     }
 
     allocatedNode->size = size;
-
     newNode->next = NULL;
     newNode->prev = NULL;
     newNode->size = nodeSize - size - sizeof(FreeNode);

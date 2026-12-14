@@ -241,7 +241,6 @@ void iBuildJSPBound(const xClumpCollBSPTree* colltree, xBox& box)
         }
     }
 }
-
 void iEnvLoadEnd(iEnv* env, S32 dataType)
 {
     if (dataType == 0) {
@@ -441,7 +440,6 @@ static S32 CmpMatOrder(const void* a, const void* b)
     } else if (amat->surfaceProps.diffuse < bmat->surfaceProps.diffuse) {
         return -1;
     }
-
     if (sColorCompare) {
         U32 acol = *(U32*)&amat->color;
         U32 bcol = *(U32*)&bmat->color;

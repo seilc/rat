@@ -88,7 +88,6 @@ void* RenderThread(void*)
 
     for (; !iAsyncIsDone();) {
         bool diskError = false;
-
         iAsyncBeginUpdate();
 
 #if DEBUG || RELEASE
@@ -100,7 +99,6 @@ void* RenderThread(void*)
             if (dt == 0.0f) {
                 dt = 0.0001f;
             }
-
             lastTime = curTime;
             xASSERT_L(146, cam);
 
@@ -120,7 +118,6 @@ void* RenderThread(void*)
                 if (diskError) {
                     iAsyncSuspend();
                 }
-
                 VIWaitForRetrace();
                 continue;
             }

@@ -52,7 +52,6 @@ void zNPCNavigationMesh::draw_all_meshes()
         xNavigationMeshAsset* asset = (xNavigationMeshAsset*)xSTFindAssetByType('NGMS', count, NULL);
         if (draw_bounds) {
             xDrawSetColor(g_RED);
-
             for (zMeshCircle* currentCircle = asset->circleList; currentCircle != NULL;
                  currentCircle = currentCircle->masterListNext) {
                 xVec3 center = currentCircle->center;
@@ -63,7 +62,8 @@ void zNPCNavigationMesh::draw_all_meshes()
                 }
 
                 xDrawCircle(&center, currentCircle->radius, 12);
-                xDrawText(currentCircle->center, "%s", xSceneID2Name(xglobals->sceneCur, currentCircle->ownerEntity->id));
+                xDrawText(currentCircle->center, "%s",
+                          xSceneID2Name(xglobals->sceneCur, currentCircle->ownerEntity->id));
             }
         }
 

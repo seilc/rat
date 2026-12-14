@@ -32,16 +32,13 @@ public:
 
     static void InitDynamic(xBase& data, xDynAsset& asset, size_t asset_size);
     void DestroyAllRubbles();
-
     zRubbleGenerator(zRubbleGeneratorAsset* asset, U32);
-
     void Update(F32 dt);
     void HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U32);
     void Reset();
     void Spawn();
     void Spawn(U32 marker); // UNUSED
     void Spawn(const zRubbleMarker& from);
-
     bool IsOn() const { return on; }
     bool IsFrozenObjectFountain() const { return frozenObjectFountain; }
     U32 GetSpawnLimit() const { return asset->spawnLimit == 0 ? spawnToCount : asset->spawnLimit; }

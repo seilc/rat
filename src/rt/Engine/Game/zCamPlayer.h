@@ -65,7 +65,6 @@ private:
     {
         xVec3 loc;
     };
-
     void snap_reset(const xMat4x3& mat);
     void reset();
     void reset_zone();
@@ -105,10 +104,8 @@ private:
     void debug_update(F32) {}
     void debug_init() {}
 #endif
-
     static void cart_to_polar(const xVec3& loc, const xVec3& origin, F32& theta, F32& phi, F32& dist);
     static void polar_to_cart(xVec3& loc, const xVec3& origin, F32 theta, F32 phi, F32 dist);
-
     target_traits target_goal;
     target_traits target;
     struct
@@ -217,24 +214,18 @@ private:
         F32 rest_dist;
         F32 collide_dist;
     } blend_speed;
-
 public:
 #if DEBUG || RELEASE
     struct debug_info;
-
     debug_info* debug;
-
     virtual void debug_render();
     virtual void add_tweaks(const char* prefix);
-
     void add_instance_tweaks(const char* prefix);
-
     static void on_test_dist_set(const tweak_info& info);
     static void on_test_dist_reset(const tweak_info& info);
     static void on_test_pitch_offset_set(const tweak_info& info);
     static void on_test_pitch_offset_reset(const tweak_info& info);
 #endif
-
     void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= 4; }
     void set_start_dist(F32 dist) { start_zone.dist = dist; start_zone.which |= 2; }
     void set_start_phi(F32 phi) { start_zone.phi = phi; start_zone.which |= 1; }

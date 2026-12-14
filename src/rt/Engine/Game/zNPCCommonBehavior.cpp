@@ -152,7 +152,6 @@ xEnt* zNPCCommonMoveToTransient::GetMoveToEnt()
     } else {
         entDest = (xEnt*)transientData->contextDataPtr[2];
     }
-
     xASSERT_FMT_L(195, entDest, "NPC %s", xSTAssetName(owner));
     return entDest;
 }
@@ -201,7 +200,6 @@ bool zNPCCommonMoveToTransient::HasReachedTarget()
 pointer_asset* zNPCCommonMoveToTransient::HasPointer()
 {
     xEnt* entDest = GetMoveToEnt();
-
     if (((pointer_asset*)entDest)->valid() && entDest->baseType == eBaseTypeUnknown) {
         pointer_asset* pointerAsset = (pointer_asset*)entDest;
         if (pointerAsset->valid()) {
@@ -349,7 +347,6 @@ zNPCInterestPointer* zNPCCommonInterestingIdle::PickInterestPointer()
 {
     xGroup* ipGroup = owner->GetInterestPointerGroup();
     xASSERT_FMT_L(461, ipGroup, "NPC %s tried to go to his Interesting Idle behavior but he has no Interest Pointer group", xSTAssetName(owner));
-
     if (ipGroup) {
         xASSERT_FMT_L(464, ipGroup->baseType == eBaseTypeGroup, "NPC %s tried to go to his Interesting Idle behavior but his Interest Pointer group object was not a Group.", xSTAssetName(owner));
 
@@ -393,7 +390,6 @@ void zNPCCommonPlayCustomTransient::updateBehavior(F32 dt)
 
     if (customAV->TurnToTarget()) {
         xVec3 turnToPos = *xEntGetPos((xEnt*)CURPLAYERS[0]);
-
         if (customAV->UsePlayerTarget()) {
             xVec3* priorityTargetPos = owner->perception.GetPriorityTargetPos();
             if (priorityTargetPos)

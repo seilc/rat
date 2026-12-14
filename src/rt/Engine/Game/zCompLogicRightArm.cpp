@@ -272,7 +272,6 @@ void zCompLogicRightArm::CreateAnimTable(xAnimTable* table)
     xAnimTableNewState(table, "RIGHTARM_R_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, BeforeAnimMatrices);
     xAnimTableNewState(table, "RIGHTARM_R_LR01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, BeforeAnimMatrices);
     xAnimTableNewState(table, "RIGHTARM_R_UR01", AnimState_EndStop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL, NULL, BeforeAnimMatrices);
-
     zICompLogic::CreateAnimTable(table);
 }
 

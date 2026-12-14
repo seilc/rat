@@ -14,7 +14,6 @@ void zCompSound::Attached()
     if (parameters == NULL) {
         parameters = &gDefaultSoundParams;
     }
-
     loopingSoundGroupPlaying = ISND_INVALID_SND_GROUP_HANDLE;
     loopingSoundPlaying = XSNDMGR_INVALID_SND_HANDLE;
 }

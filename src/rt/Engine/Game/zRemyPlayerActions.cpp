@@ -68,7 +68,6 @@ static void AddEffects(zCombatAttack* attack, zAttackHitEffect hitEffect, zAttac
 
 namespace
 {
-
 static inline bool ControlOff(zCommonPlayer* player)
 {
     return player->GetControlOff() || player->Get_cutsceneReady();
@@ -91,13 +90,11 @@ public:
     grab_collide_callback(zPlayer* player, U32& objectCount, zCarryableObject** objects) : player(player), objectCount(objectCount), objects(objects)
     {
     }
-
     bool operator()(xEnt& ent)
     {
         if (!(ent.chkby & k_XENT_COLLTYPE_PC)) {
             return true;
         }
-
         if (zCarryableObject::IsCarryable(ent)) {
             if (objectCount < MAX_CARRY_OBJECTS - 1) {
                 objects[objectCount] = (zCarryableObject*)&ent;
@@ -107,7 +104,6 @@ public:
                 return false;
             }
         }
-
         return true;
     }
 
@@ -116,7 +112,6 @@ private:
     U32& objectCount;
     zCarryableObject** objects;
 };
-
 bool IsStaticCarry(xEnt*)
 {
     return true;
@@ -159,7 +154,6 @@ void zRemyPlayerCarry::AddInternalTransitions(xAnimTable* table)
     xAnimTableNewTransition(table, "CarryWalk01", "CarryIdle01", anAnyStopCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
     xAnimTableNewTransition(table, "CarryWalk01 CarryIdle01", "CarryDrop01", anDropCheck, NULL, 0, 0, 0.0f, 0.0f, 1000, 0, 0.15f);
 }
-
 void zRemyPlayerCarry::AddActionTransitions(xAnimTable* table)
 {
     AddActionTransition(table, "Carry*", "Idle01", anControlOffCheck, 1010, 0.05f, 0, 0);
@@ -253,7 +247,6 @@ U32 zRemyPlayerCarry::GrabCheck(xAnimTransition*, xAnimSingle*)
     if (!GetCommonPlayer()->carry.grabbed && !tossObject && player->GetPlayerInput().pressed.contextMove) {
         TryGrab();
     }
-
     return grabFound != NULL;
 }
 
@@ -272,7 +265,6 @@ U32 zRemyPlayerCarry::WhifCheck(xAnimTransition*, xAnimSingle*)
     if (!GetCommonPlayer()->carry.grabbed && !tossObject) {
         TryGrab();
     }
-
     return grabFound != NULL;
 }
 
@@ -508,14 +500,12 @@ void zRemyPlayerCarry::Begin()
             else if (GetCommonPlayer()->carry.startRot < GetCommonPlayer()->carry.targetRot - M_PI) {
                 GetCommonPlayer()->carry.startRot += 2.0f * M_PI;
             }
-
             GetCommonPlayer()->carry.orientToPlayer = npc->player_orient_carry();
             xVec3Init(&GetCommonPlayer()->carry.objScale, 1.0f, 1.0f, 1.0f);
         } else {
             if (stat->BeforeEnter) {
                 stat->BeforeEnter(player->model->Anim, stat, player);
             }
-
             xVec3 tmptran;
             xQuat tmpquat;
             xMat4x3 objMat, targetMat;
@@ -550,7 +540,6 @@ void zRemyPlayerCarry::Begin()
         xMat3x3Mul(&GetCommonPlayer()->carry.spin, (xMat3x3*)grabFound->model->Mat, &GetCommonPlayer()->carry.spin);
         GetCommonPlayer()->carry.spin.pos = xVec3::m_Null;
     }
-
     xQuatFromMat(&GetCommonPlayer()->carry.startQuat, &GetCommonPlayer()->carry.spin);
 
     grabFound = NULL;
@@ -640,7 +629,6 @@ void zRemyPlayerCarry::TryGrab()
         if (dist > MAX_GRAB_DIST) {
             continue;
         }
-
         if (dist > EPSILON) {
             xVec3SMulBy(&disp, 1.0f / dist);
 
@@ -652,8 +640,8 @@ void zRemyPlayerCarry::TryGrab()
             ray.min_t = 0.0f;
             ray.max_t = dist;
             ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;
-
-            xRayHitsSceneFlags(globals.sceneCur, &ray, &rayCollis, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV);
+            xRayHitsSceneFlags(globals.sceneCur, &ray, &rayCollis, k_XENT_COLLTYPE_PC,
+                               k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV);
 
             if (rayCollis.flags & k_HIT_IT) {
                 if (rayCollis.optr != carryableObject) {
@@ -661,7 +649,6 @@ void zRemyPlayerCarry::TryGrab()
                 }
             }
         }
-
 #if DEBUG || RELEASE
         if (drawGrabCheck) {
             xDrawSetColor(0, 0, 255);
@@ -727,7 +714,6 @@ void zRemyPlayerUseGeneric::BeginHide()
 {
     GetCommonPlayer()->Set_Hidden();
 }
-
 void zRemyPlayerUseGeneric::Begin()
 {
     zCarryableGenericUseProperty* useProperty = (zCarryableGenericUseProperty*)GetCommonPlayer()->carry.grabbed->GetProperty();
@@ -746,7 +732,6 @@ void zRemyPlayerUseGeneric::EndHide()
 {
     GetCommonPlayer()->Clear_Hidden();
 }
-
 void zRemyPlayerUseGeneric::End()
 {
     zCarryableGenericUseProperty* useProperty = (zCarryableGenericUseProperty*)GetCommonPlayer()->carry.grabbed->GetProperty();
@@ -1091,11 +1076,9 @@ void zRemyPlayerUseGlide::Begin()
     if (player->frame->vel.y < REMYGLIDE_JUMPVEL && player->Get_floor_collision() && useProperty->DirectionOfFlight == HASH_Down) {
         player->frame->vel.y = REMYGLIDE_JUMPVEL;
     }
-
     if (player->Get_floor_collision()) {
         GetCommonPlayer()->carry.grabbed->SetTime(useProperty->timer);
     }
-
     player->Clear_floor_collision();
     zEntEvent(GetCommonPlayer()->carry.grabbed, eEventPickupUseStartAction);
 
@@ -1242,7 +1225,6 @@ bool zRemyPlayerUseRoll::CollisionResponse(const xVec3& currentDir, const Sphere
 
     xVec3 velocityVector = player->frame->dpos;
     velocityVector.Scale(-(PLAYER_BOUNCE / sTimeElapsed));
-
     xVec3 bounceVector;
     ReflectVector(bounceVector, velocityVector, sceneCollide.normal);
 
@@ -1334,7 +1316,6 @@ void zRemyPlayerPunch::SetUpgradeLevel(zCombatAttack* attackStates, zCommonPlaye
     attackStates[4].source = zHS_PUNCH_MRI_2_LEVEL1 + level;
     attackStates[6].source = zHS_PUNCH_MRI_3_LEVEL1 + level;
     attackStates[7].source = zHS_PUNCH_MRI_4_LEVEL1 + level;
-
     attackStates[1].source = zHS_PUNCH_MRI_1_LEVEL1 + level;
     attackStates[0].source = zHS_PUNCH_MRI_2_LEVEL1 + level;
     attackStates[2].source = zHS_PUNCH_MRI_3_LEVEL1 + level;
@@ -1344,7 +1325,6 @@ void zRemyPlayerPunch::SetUpgradeLevel(zCombatAttack* attackStates, zCommonPlaye
     attackStates[4].damage = szRemyHitPoints_Punch2[level];
     attackStates[6].damage = szRemyHitPoints_Punch3[level];
     attackStates[7].damage = szRemyHitPoints_Punch4[level];
-
     attackStates[1].damage = szRemyHitPoints_Punch1[level];
     attackStates[0].damage = szRemyHitPoints_Punch2[level];
     attackStates[2].damage = szRemyHitPoints_Punch3[level];
@@ -1353,29 +1333,45 @@ void zRemyPlayerPunch::SetUpgradeLevel(zCombatAttack* attackStates, zCommonPlaye
 
 void zRemyPlayerPunch::AddAttacks(zCombatAttack* attackStates, zCombatAttack::hitCallback hitCB)
 {
-    InitAttackState(&attackStates[5], "AttackPunch1L01", 0.11f, 0.35f, 0.7f, 0x11, zHS_PUNCH_MRI_1_LEVEL1, szRemyHitPoints_Punch1[0]);
-    AddEffects(&attackStates[5], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.14f, 0.24f, 0x11, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[5], "AttackPunch1L01", 0.11f, 0.35f, 0.7f, 0x11,
+                    zHS_PUNCH_MRI_1_LEVEL1, szRemyHitPoints_Punch1[0]);
+    AddEffects(&attackStates[5], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.14f, 0.24f, 0x11, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[4], "AttackPunch2L01", 0.11f, 0.35f, 0.7f, 0x1C, zHS_PUNCH_MRI_2_LEVEL1, szRemyHitPoints_Punch2[0]);
-    AddEffects(&attackStates[4], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.14f, 0.24f, 0x1C, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[4], "AttackPunch2L01", 0.11f, 0.35f, 0.7f, 0x1C,
+                    zHS_PUNCH_MRI_2_LEVEL1, szRemyHitPoints_Punch2[0]);
+    AddEffects(&attackStates[4], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.14f, 0.24f, 0x1C, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[6], "AttackPunch3L01", 0.11f, 0.35f, 0.7f, 0x1C, zHS_PUNCH_MRI_3_LEVEL1, szRemyHitPoints_Punch3[0]);
-    AddEffects(&attackStates[6], zAHE_PUNCH_NORMAL, zAE_SIMPLE_STREAK, 0.07f, 0.26f, 0x1C, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[6], "AttackPunch3L01", 0.11f, 0.35f, 0.7f, 0x1C,
+                    zHS_PUNCH_MRI_3_LEVEL1, szRemyHitPoints_Punch3[0]);
+    AddEffects(&attackStates[6], zAHE_PUNCH_NORMAL, zAE_SIMPLE_STREAK, 0.07f, 0.26f, 0x1C, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[7], "AttackPunch4L01", 0.11f, 0.35f, 0.7f, 0x1C, zHS_PUNCH_MRI_4_LEVEL1, szRemyHitPoints_Punch4[0]);
-    AddEffects(&attackStates[7], zAHE_PUNCH_HUGE, zAE_SIMPLE_STREAK, 0.14f, 0.25f, 0x11, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[7], "AttackPunch4L01", 0.11f, 0.35f, 0.7f, 0x1C,
+                    zHS_PUNCH_MRI_4_LEVEL1, szRemyHitPoints_Punch4[0]);
+    AddEffects(&attackStates[7], zAHE_PUNCH_HUGE, zAE_SIMPLE_STREAK, 0.14f, 0.25f, 0x11, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[1], "AttackPunch1R01", 0.11f, 0.35f, 0.7f, 0x11, zHS_PUNCH_MRI_1_LEVEL1, szRemyHitPoints_Punch1[0]);
-    AddEffects(&attackStates[1], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.07f, 0.14f, 0x11, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[1], "AttackPunch1R01", 0.11f, 0.35f, 0.7f, 0x11,
+                    zHS_PUNCH_MRI_1_LEVEL1, szRemyHitPoints_Punch1[0]);
+    AddEffects(&attackStates[1], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.07f, 0.14f, 0x11, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[0], "AttackPunch2R01", 0.11f, 0.35f, 0.7f, 0x11, zHS_PUNCH_MRI_2_LEVEL1, szRemyHitPoints_Punch2[0]);
-    AddEffects(&attackStates[0], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.07f, 0.14f, 0x11, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[0], "AttackPunch2R01", 0.11f, 0.35f, 0.7f, 0x11,
+                    zHS_PUNCH_MRI_2_LEVEL1, szRemyHitPoints_Punch2[0]);
+    AddEffects(&attackStates[0], zAHE_PUNCH_SMALL, zAE_SIMPLE_STREAK, 0.07f, 0.14f, 0x11, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[2], "AttackPunch3R01", 0.11f, 0.35f, 0.7f, 0x11, zHS_PUNCH_MRI_3_LEVEL1, szRemyHitPoints_Punch3[0]);
-    AddEffects(&attackStates[2], zAHE_PUNCH_NORMAL, zAE_SIMPLE_STREAK, 0.07f, 0.26f, 0x1C, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[2], "AttackPunch3R01", 0.11f, 0.35f, 0.7f, 0x11,
+                    zHS_PUNCH_MRI_3_LEVEL1, szRemyHitPoints_Punch3[0]);
+    AddEffects(&attackStates[2], zAHE_PUNCH_NORMAL, zAE_SIMPLE_STREAK, 0.07f, 0.26f, 0x1C, 0xFFFF,
+               hitCB);
 
-    InitAttackState(&attackStates[3], "AttackPunch4R01", 0.11f, 0.35f, 0.7f, 0x11, zHS_PUNCH_MRI_4_LEVEL1, szRemyHitPoints_Punch4[0]);
-    AddEffects(&attackStates[3], zAHE_PUNCH_HUGE, zAE_SIMPLE_STREAK, 0.14f, 0.25f, 0x11, 0xFFFF, hitCB);
+    InitAttackState(&attackStates[3], "AttackPunch4R01", 0.11f, 0.35f, 0.7f, 0x11,
+                    zHS_PUNCH_MRI_4_LEVEL1, szRemyHitPoints_Punch4[0]);
+    AddEffects(&attackStates[3], zAHE_PUNCH_HUGE, zAE_SIMPLE_STREAK, 0.14f, 0.25f, 0x11, 0xFFFF,
+               hitCB);
 }
 
 void zRemyPlayerPunch::AddActionTransitions(xAnimTable* table)
@@ -1426,7 +1422,6 @@ void zBallForces::Update(xMat4x3* directionMat, F32 xInput, F32 zInput, F32 dt)
     velocity += stickVec;
 
     velocity += collisionVec;
-
     F32 decel = PLAYER_COLLISION_DECEL * dt;
     collisionVec.x += -(decel * collisionVec.x);
     collisionVec.y += -(decel * collisionVec.y);

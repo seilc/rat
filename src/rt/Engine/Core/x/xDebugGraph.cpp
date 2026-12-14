@@ -119,7 +119,6 @@ namespace {
         "lavender",
         "pink"
     };
-
     xColor choose_color(const char* name)
     {
         U32 namehash = (xStrHash(name) + 7349) * 2003 / 4789;
@@ -149,7 +148,6 @@ namespace {
     }
 
     const tweak_callback cb_change_scale = { on_change_scale };
-
     void add_graph_tweaks(graph_context& graph)
     {
         const char* prefix = get_tweak_prefix(graph.name);
@@ -260,7 +258,6 @@ namespace {
         graph_handle* gh = grab_graph(name);
         if (!gh) return;
         graph_context& graph = *gh->graph;
-
         graph.binding = (void*)binding;
         graph.update_delay = update_delay;
         graph.update_time = 0.0f;
@@ -337,7 +334,6 @@ void xDebugGraphRender()
     F32 yoffset = sy + 0.5f * sh;
     F32 xscale = sw / 127.0f;
     S32 rendered = 0;
-
     graph_handle* gh = sorted_graphs, *endgh = gh + graphs_size;
     for (; gh != endgh; ++gh) {
         graph_context& graph = *gh->graph;
@@ -352,7 +348,6 @@ void xDebugGraphRender()
             point[i].x = xoffset + xscale * i;
             point[i].y = yoffset + yscale * (value - graph.originValue) - graph.offset;
         }
-
         xDrawSetColor(graph.color);
         xDrawPolyLine2D(point, graph.size);
     }

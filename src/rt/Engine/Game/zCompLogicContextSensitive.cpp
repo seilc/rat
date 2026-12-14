@@ -132,7 +132,6 @@ bool zCompLogicContextSensitive::GoToChase(zNPCBase* owner, zCompState*, zCompSt
     if (playerPos->Distance2(logicComp->zoneCenter) < xsqr(50.0f)) {
         return true;
     }
-
     return false;
 }
 
@@ -145,7 +144,6 @@ bool zCompLogicContextSensitive::BackToPatrol(zNPCBase* owner, zCompState*, zCom
     if (playerPos->Distance2(logicComp->zoneCenter) > xsqr(65.0f)) {
         return true;
     }
-
     return false;
 }
 
@@ -156,7 +154,6 @@ bool zCompLogicContextSensitive::IsInAttackDistance(zNPCBase* owner, zCompState*
     if (!compNPCEntity->IsAnimationTranstitionFinished(0)) {
         return false;
     }
-
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
     const xVec3* NPCPos = compNPCEntity->GetPosition();
 
@@ -181,7 +178,6 @@ bool zCompLogicContextSensitive::ButtonPressLast(zNPCBase* owner, zCompState*, z
     if (compNPCEntity->GetAnimTime() < 0.8f * compNPCEntity->GetAnimDuration()) {
         return false;
     }
-
     xPad* pad = &mPad[0];
 
     return (pad->pressed & k_XPAD_D) ? true : false;
@@ -200,7 +196,6 @@ bool zCompLogicContextSensitive::GroundAttackMissed(zNPCBase* owner, zCompState*
     if (compNPCEntity->GetPosition()->Distance2(*playerPos) < xsqr(12.0f)) {
         return false;
     }
-
     return true;
 }
 
@@ -217,7 +212,6 @@ bool zCompLogicContextSensitive::GroundAttackHit(zNPCBase* owner, zCompState*, z
     if (compNPCEntity->GetPosition()->Distance2(*playerPos) < xsqr(12.0f)) {
         return true;
     }
-
     return false;
 }
 

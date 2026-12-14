@@ -64,7 +64,6 @@ void zCamSplineCommonMix::DM_Draw()
             v.Sub(xEntGetFrame(CURPLAYERS[1])->pos, xEntGetFrame(CURPLAYERS[0])->pos);
             playersDistanceApart = v.length();
         }
-
         const zCameraCurve::BeadInfo& curBeadInfo = mCurveFollower.InterpBeadInfo();
 
         xprintf("Bead Index:%.3f  Player U:%.4f\n", curBeadInfo.mBeadIndex + curBeadInfo.mBeadIndexFrac, curBeadInfo.mCurveU[eCamCurve_Player]);
@@ -72,7 +71,6 @@ void zCamSplineCommonMix::DM_Draw()
     }
 #endif
 }
-
 #if DEBUG || RELEASE
 void zCamSplineCommonMix::AddTweaks(const char* prefix)
 {

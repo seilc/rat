@@ -24,12 +24,10 @@ void iCSSoundSetup(xCutscene* csn)
     U32 numData = csn->Play->NumData;
 
     xRegion eMyRegion = xSTGetLocalizationEnum();
-
     csn->SndAssetID[0] = csn->Info->AudioTracks[eMyRegion].uLeftSoundId;
     csn->SndAssetID[1] = csn->Info->AudioTracks[eMyRegion].uRightSoundId;
     csn->useDefaultTrack = false;
     csn->useDefaultTrackID = 0;
-
     if (csn->SndAssetID[0] == 0 && csn->SndAssetID[1] == 0) {
         for (S32 i = 0; i < eRegionCount; i++)
             if (csn->Info->AudioTracks[i].uLeftSoundId != 0) {
@@ -39,7 +37,6 @@ void iCSSoundSetup(xCutscene* csn)
                 break;
             }
     }
-
     xASSERT_L(47, csn->SndNumChannel == 0);
 
     dataIndex = 0;
@@ -64,7 +61,6 @@ void iCSSoundSetup(xCutscene* csn)
     if (csn->SndAssetID[1] != 0xFFFFFFFF) {
         csn->SndNumChannel++;
     }
-
     if (!bLeftFound) {
         csn->SndAssetID[0] = uDefaultLeftTrack;
         csn->SndAssetID[1] = 0;
@@ -124,7 +120,6 @@ void* iCSSoundGetData(U32 assetID, U32* len)
         iprintf("ERROR called cutscene streaming but no data at all!\n");
         return NULL;
     }
-
     if (channel != foundChannel) {
         iprintf("ERROR finding sound channel:  desired (%d)  found (%d)\n", channel, foundChannel);
     }
@@ -133,7 +128,6 @@ void* iCSSoundGetData(U32 assetID, U32* len)
         retdata = (U8*)retdata + 16;
         *len -= 16;
     }
-
     csn->SndChannelReq[channel]++;
     return retdata;
 }
@@ -142,11 +136,9 @@ static void iCSAsyncReadCB(xFile* txf)
 {
     S32 bytes, key;
     IFILE_READSECTOR_STATUS cdstat;
-
     if (!txf) {
         return;
     }
-
     key = txf->ps.akey;
     cdstat = iFileReadAsyncStatus(key, &bytes);
     if (cdstat == IFILE_RDSTAT_DONE) {
@@ -169,7 +161,6 @@ U32 iCSFileOpen(xCutscene* csn)
     if (!xSTGetAssetInfo(csn->Info->AssetID, &ainfo)) {
         return FALSE;
     }
-
     xASSERT_L(194, ainfo.plus_offset == 0);
     filename = xST_xAssetID_HIPFullPath(csn->Info->AssetID);
     xASSERT_L(196, filename);
@@ -181,7 +172,6 @@ U32 iCSFileOpen(xCutscene* csn)
     } else {
         return FALSE;
     }
-
     return TRUE;
 }
 
@@ -198,7 +188,6 @@ void iCSFileAsyncRead(xCutscene* csn, void* dest, U32 size)
         tp[i] = 0xDEADBEEF;
     }
 #endif
-
     iFileReadAsync(&csn->File, dest, size, iCSAsyncReadCB);
 }
 
@@ -207,7 +196,6 @@ void iCSFileAsyncSkip(xCutscene* csn, U32 size)
     csn->Waiting = TRUE;
     iFileSeek(&csn->File, size, 1);
 }
-
 void iCSFileClose(xCutscene* csn)
 {
     iFileReadStop();
@@ -227,7 +215,6 @@ S32 iCSLoadStep(xCutscene* csn)
         while (csn->DataLoading < (S32)csn->Info->NumData) {
             U32 tmpSize;
             void* foundModel;
-
             if (csn->Data[csn->DataLoading].DataType == 6) {
                 foundModel = NULL;
             } else {
@@ -236,7 +223,8 @@ S32 iCSLoadStep(xCutscene* csn)
 
             if (foundModel || csn->Data[csn->DataLoading].ChunkSize == 0) {
                 if (!foundModel) {
-                    iprintf("WARNING:  Model id 0x%08x missing!\n", csn->Data[csn->DataLoading].AssetID);
+                    iprintf("WARNING:  Model id 0x%08x missing!\n",
+                            csn->Data[csn->DataLoading].AssetID);
                 }
                 csn->Data[csn->DataLoading].DataPtr = foundModel;
                 skipAccum += (csn->Data[csn->DataLoading].ChunkSize + 0x7FF) & ~0x7FF;
@@ -249,9 +237,11 @@ S32 iCSLoadStep(xCutscene* csn)
 
                 if (csn->GotData) {
                     if (csn->Data[csn->DataLoading].DataType == 6) {
-                        csn->Data[csn->DataLoading].DataPtr = RwMallocL(csn->Data[csn->DataLoading].ChunkSize, rwMEMHINTDUR_NADURATION, 334);
+                        csn->Data[csn->DataLoading].DataPtr = RwMallocL(
+                            csn->Data[csn->DataLoading].ChunkSize, rwMEMHINTDUR_NADURATION, 334);
                         xASSERT_L(335, csn->Data[csn->DataLoading].DataPtr);
-                        memcpy(csn->Data[csn->DataLoading].DataPtr, csn->AlignBuf, csn->Data[csn->DataLoading].ChunkSize);
+                        memcpy(csn->Data[csn->DataLoading].DataPtr, csn->AlignBuf,
+                               csn->Data[csn->DataLoading].ChunkSize);
                     } else {
 #if DEBUG || RELEASE
                         gModelReadAssetIDDebug = csn->Data[csn->DataLoading].AssetID;
@@ -301,8 +291,10 @@ S32 iCSLoadStep(xCutscene* csn)
                     csn->SndChannelReq[0] = 0;
                     csn->SndChannelReq[1] = 0;
 
-                    csn->SndHandle[0] = xSndMgrPlay(leftSoundGroup, xSnd_CUTSCENE | xSnd_PANLEFT, NULL);
-                    csn->SndHandle[1] = xSndMgrPlay(rightSoundGroup, xSnd_CUTSCENE | xSnd_PANRIGHT, NULL);
+                    csn->SndHandle[0] = xSndMgrPlay(leftSoundGroup, xSnd_CUTSCENE | xSnd_PANLEFT,
+                                                    NULL);
+                    csn->SndHandle[1] = xSndMgrPlay(rightSoundGroup, xSnd_CUTSCENE | xSnd_PANRIGHT,
+                                                    NULL);
                 } else {
                     xSndGroup* pLeftGroup = xSndMgr_AllocGroup(1);
                     pLeftGroup->header.eSoundCategory = xSndCat_CUTSCENE;

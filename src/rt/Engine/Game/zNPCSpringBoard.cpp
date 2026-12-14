@@ -36,11 +36,9 @@ void zNPCSpringBoard::Update(xScene* xscn, F32 dt)
     PreUpdateAllComponents(xscn, dt);
 
     zICompLogic* logicComponent = GetLogicComponent();
-
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
@@ -50,6 +48,5 @@ void zNPCSpringBoard::Render()
     if (compNPCEntity) {
         compNPCEntity->Render();
     }
-
     DebugRenderAllComponents();
 }

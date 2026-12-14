@@ -81,9 +81,7 @@ namespace {
             NULL,
             NULL
         };
-
         char buffer[128];
-
         sprintf(buffer, "%s|Entry %2d", base, which);
         xTWEAK_BRANCH(buffer, &tweak_param_cb, bound, 0x2);
 
@@ -117,7 +115,6 @@ namespace {
                 break;
             nameEnd--;
         }
-
         memcpy(baseName, info.name.text, nameEnd - info.name.text);
         baseName[nameEnd-info.name.text] = '\0';
 
@@ -131,7 +128,6 @@ namespace {
             for (U32 i = bound->tweakInfo.lastCount; i < bound->count; i++)
                 AddHierarchyTweak(baseName, bound, i);
         }
-
         bound->tweakInfo.lastCount = bound->count;
     }
 
@@ -182,7 +178,6 @@ void xHierarchyBoundInit(xHierarchyBound* bound, const xHierarchyBoundInitData* 
     }
 
     xASSERT_L(246, count <= 255);
-
     U32 extraBounds = bound->maxCount - count;
     memset(bound->nodes + count, 0, sizeof(xHierarchyNode) * extraBounds);
 
@@ -211,7 +206,6 @@ bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16
         return false;
 
     xSweptSphereResetCollision(sphere);
-
     for (U32 i = 0; i < bound->count; i++)
         if (xSweptSphereToSphere(sphere, &bound->nodes[i].sphere)) {
             if (boundUserData)
@@ -239,7 +233,6 @@ void xHierarchyBoundAddDebugTweaks(xHierarchyBound* bound, const char* base, con
         NULL,
         NULL
     };
-
     static const tweak_callback entry_tweaks = {
         OnHierachyChangeCount,
         OnHierarchyRootSelect,
@@ -252,7 +245,6 @@ void xHierarchyBoundAddDebugTweaks(xHierarchyBound* bound, const char* base, con
         NULL,
         NULL
     };
-
     xASSERT_L(461, boneNames != NULL || boneCount > 0);
     xASSERT_L(462, boneCount < 64);
 
@@ -263,7 +255,6 @@ void xHierarchyBoundAddDebugTweaks(xHierarchyBound* bound, const char* base, con
 
     sprintf(buffer, "%s|\1Entry Count", base);
     xTWEAK(buffer, &bound->count, 1, bound->maxCount, &entry_tweaks, bound, 0x2);
-
     sprintf(buffer, "%s|\1Entry Max", base);
     xTWEAK(buffer, &bound->maxCount, 0, 0, &master_tweaks, bound, 0x3);
 

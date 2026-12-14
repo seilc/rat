@@ -34,10 +34,8 @@ void fire_trail::setup()
 
     need_setup = true;
 }
-
 bool fire_trail::need_setup = true;
 S32 fire_trail::system_id;
-
 void fire_trail::scene_setup()
 {
     RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("ExplosionFlash_Tan_64"));
@@ -60,7 +58,6 @@ void fire_trail::scene_setup()
 
     need_setup = false;
 }
-
 void fire_trail::add_tweaks(const char* prefix, config* fire)
 {
     xAUTOTWEAK_VAR(prefix, fire->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -82,9 +79,7 @@ void fire_trail::add_tweaks(const char* prefix, config* fire)
     xAUTOTWEAK_VAR(prefix, fire->size_delta2, -10000.0f, 1000.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, fire->start_speed, 0.0f, 10000.0f, NULL, NULL, 0, true);
 }
-
-void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_remaining, const xVec3& velocity, F32 dt,
-                      xVec3*, config* cfg)
+void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_remaining, const xVec3& velocity, F32 dt, xVec3*, config* cfg)
 {
     if (need_setup) {
         scene_setup();
@@ -146,7 +141,6 @@ void fire_trail::emit(const xVec3& position, const xVec3& normal, F32& emit_rema
             time_passed += 1.0f / cfg->emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }

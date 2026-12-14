@@ -57,7 +57,6 @@ void zUICustomPowerEffect::PostRender()
 void zUICustomPowerEffect::AddTweaks(const char* baseName)
 {
     char buffer[128];
-
     sprintf(buffer, "%s|Min Wait", baseName);
     xTWEAK(buffer, &POWER_EFFECT_MIN_WAIT, 0.0f, 1000.0f, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Max Wait", baseName);

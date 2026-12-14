@@ -21,7 +21,6 @@ void zCompSteeringFlockingBrain::PreUpdate(xScene*, F32)
 
     flockingCenter = xVec3::m_Null;
     flockingAlignment = xVec3::m_Null;
-
     const xVec3* neighbourEntityPos;
     const xVec3* neighbourEntityHeading;
     for (S32 i = 0; i < numberNeighbourNPCs; i++) {

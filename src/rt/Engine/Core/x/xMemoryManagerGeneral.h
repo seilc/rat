@@ -86,7 +86,6 @@ private:
         U32 pad[3];
 #endif
     };
-
     FreeNode* freeStart;
     FreeNode* freeEnd;
     Dir dir;
@@ -103,15 +102,12 @@ private:
     U32 reallocNOPs;
     AllocatedNode* allocatedHeap;
 #endif
-
     void MergeNodes(FreeNode* node);
     AllocatedNode* ShortenNode(AllocatedNode* allocatedNode, U32 size);
-
 #if DEBUG || RELEASE
     void UpdateLargestBlock();
     void VerifyMetrics() const; // UNUSED
 #endif
-
     FreeNode* NextBlockOfMemory(FreeNode* node) const
     {
         return dir == Up ?

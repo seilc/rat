@@ -56,13 +56,11 @@ public:
 void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
 {
     this->owner = owner;
-
     RpAtomic* data = xModelFindAtomic(SHOT_MODEL_ID);
     xASSERT_FMT_L(62, data, "Can't find model for shot!  Will crash later!");
     if (!data) {
         return;
     }
-
     shortModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(67, shortModel, SHOT_MODEL_ID);
 
@@ -71,7 +69,6 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
     if (!data) {
         return;
     }
-
     longModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(75, longModel, SHOT_LONG_MODEL_ID);
 
@@ -83,7 +80,6 @@ void zMiniGamePufferoidsShot::Update(F32 dt)
     if (!active) {
         return;
     }
-
     F32 disp = 14.0f * dt;
     currRange += disp;
     if (currRange >= range) {
@@ -93,7 +89,6 @@ void zMiniGamePufferoidsShot::Update(F32 dt)
 
     xSweptSphere sws;
     xVec3 start = mat.pos;
-
     xVec3 end = start;
     end.AddScale(mat.at, disp);
     xSweptSpherePrepare(&sws, &start, &end, GetRadius(), 1);
@@ -108,7 +103,6 @@ void zMiniGamePufferoidsShot::Update(F32 dt)
         if (CURPLAYERS[i] == owner) {
             continue;
         }
-
         if (xSweptSphereToSphere(&sws, &CURPLAYERS[i]->bound.sph)) {
             Kill();
             return;
@@ -136,7 +130,6 @@ void zMiniGamePufferoidsShot::Render()
     if (!active) {
         return;
     }
-
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
     xMat3x3LMulRotY((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, M_PI_2);
 
@@ -154,7 +147,6 @@ void zMiniGamePufferoidsShot::Fire(bool longRange, S32 power, F32 yRot)
     if (active) {
         return;
     }
-
     if (longRange) {
         model = longModel;
         range = 20.0f;
@@ -204,7 +196,6 @@ void zMiniGamePufferoidsPlayer::BeginUpdate(F32 dt)
     if (dt < EPSILON) {
         return;
     }
-
     if (GetControlOff()) {
         playerInput.Clear();
     } else {
@@ -248,7 +239,6 @@ void zMiniGamePufferoidsPlayer::UpdatePosition(F32 dt)
 
     xSweptSphere sws;
     xVec3 start = frame->mat.pos;
-
     xVec3 end = start;
     end.Add(moveVec);
     xSweptSpherePrepare(&sws, &start, &end, bound.sph.r, 1);
@@ -298,11 +288,9 @@ void zMiniGamePufferoidsPlayer::HitByPuff()
     if (GetActivePickup() == 4) {
         return;
     }
-
     if (state != 0) {
         return;
     }
-
     lives--;
     if (lives > 0) {
         fellTimer = 3.0f;
@@ -328,7 +316,6 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
     if (globals.mgManager->GetCurrentGame()->IsGameDone()) {
         return;
     }
-
     zMiniGamePlayer::Update(dt);
 
     switch (state) {

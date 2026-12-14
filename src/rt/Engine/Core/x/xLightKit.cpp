@@ -48,7 +48,6 @@ xLightKit* xLightKit_Prepare(void* data)
         xASSERT_L(258, currlight->color.red >= 0.0f);
         xASSERT_L(259, currlight->color.green >= 0.0f);
         xASSERT_L(260, currlight->color.blue >= 0.0f);
-
         if (currlight->color.red > 1.0f || currlight->color.green > 1.0f || currlight->color.blue > 1.0f) {
             iprintf("BOGUS LIGHT COLOR:  % 5.2f % 5.2f % 5.2f\n",
                     currlight->color.red, currlight->color.green, currlight->color.blue);
@@ -56,11 +55,9 @@ xLightKit* xLightKit_Prepare(void* data)
             RwReal s = MAX3(currlight->color.red, currlight->color.green, currlight->color.blue);
             s = MAX(s, EPSILON);
             s = 1.0f / s;
-
             currlight->color.red *= s;
             currlight->color.green *= s;
             currlight->color.blue *= s;
-
             iprintf("corrected to:       % 5.2f % 5.2f % 5.2f\n",
                     currlight->color.red, currlight->color.green, currlight->color.blue);
         }
@@ -83,15 +80,12 @@ xLightKit* xLightKit_Prepare(void* data)
         }
 
         xASSERT_L(296, currlight->platLight);
-
         RpLightSetColor(currlight->platLight, &currlight->color);
 
         if (currlight->type >= 2) {
             RwFrame* frame = RwFrameCreate();
-
             RwMatrix tmpmat;
             memset(&tmpmat, 0, sizeof(tmpmat));
-
             tmpmat.right.x = -currlight->matrix[0];
             tmpmat.right.y = -currlight->matrix[1];
             tmpmat.right.z = -currlight->matrix[2];
@@ -104,11 +98,9 @@ xLightKit* xLightKit_Prepare(void* data)
             tmpmat.pos.x = currlight->matrix[12];
             tmpmat.pos.y = currlight->matrix[13];
             tmpmat.pos.z = currlight->matrix[14];
-
             RwV3dNormalize(&tmpmat.right, &tmpmat.right);
             RwV3dNormalize(&tmpmat.up, &tmpmat.up);
             RwV3dNormalize(&tmpmat.at, &tmpmat.at);
-
             RwFrameTransform(frame, &tmpmat, rwCOMBINEREPLACE);
             RpLightSetFrame(currlight->platLight, frame);
         }
@@ -126,7 +118,8 @@ xLightKit* xLightKit_Prepare(void* data)
 
     lkit->blended = FALSE;
 
-    xASSERT_FMT_L(340, (numdir<=4)&&(numamb<=1), "ERROR:  Light kit with too many lights  %d dir, %d ambient!\n", numdir, numamb);
+    xASSERT_FMT_L(340, (numdir<=4)&&(numamb<=1),
+                  "ERROR:  Light kit with too many lights  %d dir, %d ambient!\n", numdir, numamb);
 
     return lkit;
 }
@@ -145,13 +138,11 @@ S32 xLightKit_Compare(xLightKitBlendInfo& lkitInfo1, xLightKitBlendInfo& lkitInf
     if (lkitInfo1.lightKit > lkitInfo2.lightKit) {
         return -1;
     }
-
     if (lkitInfo1.lightKitBlend < lkitInfo2.lightKitBlend)
         return 1;
     if (lkitInfo1.lightKitBlend > lkitInfo2.lightKitBlend) {
         return -1;
     }
-
     if (lkitInfo1.blendPercentage < lkitInfo2.blendPercentage)
         return 1;
     if (lkitInfo1.blendPercentage > lkitInfo2.blendPercentage) {
@@ -164,7 +155,8 @@ void xLightKit_Enable(const xModelInstance& model, RpWorld* world)
 {
     if (model.LightKitBlend) {
         xASSERT_L(441, model.BlendDuration);
-        xLightKit_Enable(model.LightKit, world, model.LightKitBlend, model.BlendTimeRemaining / model.BlendDuration);
+        xLightKit_Enable(model.LightKit, world, model.LightKitBlend,
+                         model.BlendTimeRemaining / model.BlendDuration);
     } else {
         xLightKit_Enable(model.LightKit, world);
     }
@@ -208,7 +200,6 @@ void xLightKit_Enable(xLightKit* lkit, RpWorld* world, xLightKit* lkit_blend, Rw
                                     blendPercentage * lkit_blend->lightList[i].color.blue;
                 RpLightSetColor(lkit->lightList[i].platLight, &blendedColor);
             }
-
             lkit->blended = TRUE;
 
             gLastLightKit.lightKitBlend = lkit_blend;
@@ -240,18 +231,14 @@ void xLightKit_Destroy(xLightKit* lkit)
     for (i = 0; i < lkit->lightCount; i++) {
         if (currLight->platLight) {
             _rwFrameSyncDirty();
-
             RwFrame* tframe = RpLightGetFrame(currLight->platLight);
             if (tframe) {
                 RpLightSetFrame(currLight->platLight, NULL);
                 RwFrameDestroy(tframe);
             }
-
             RpLightDestroy(currLight->platLight);
             currLight->platLight = NULL;
         }
-
         currLight++;
     }
-
 }

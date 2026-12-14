@@ -30,9 +30,7 @@ zNPCInstance::zNPCInstance(const xModelAssetInfo* model_asset, U32 type, zNPCAss
     flags.visibilityCull = true;
 
     canAttack = canDetect = canChase = true;
-
     hasNuke = false;
-
     ignoreAllDamage = false;
 
     noMoreSpawning = false;

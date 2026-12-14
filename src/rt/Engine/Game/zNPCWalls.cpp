@@ -65,7 +65,6 @@ void zNPCWalls::Initialize(xGroup* group, bool invertWallNormals)
             xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 102 : 100, "This NPC Wall point is not connected.");
             continue;
         }
-
 #if RT_FIRST_PLAYABLE
         if (invertWallNormals)
             walls[i].InitializeXZ(*mp1->pos, *mp2->pos);
@@ -127,8 +126,7 @@ bool zNPCWalls::IntersectsSweptCircle(zSweptCircle& swCircle, S32& wallID)
     return swCircle.hitSomething;
 }
 #else
-bool zNPCWalls::Intersects(const xVec3& iPointA, const xVec3& iDirection, F32& oDistRatio, xVec3& oIPoint,
-                           xVec3& oNormal)
+bool zNPCWalls::Intersects(const xVec3& iPointA, const xVec3& iDirection, F32& oDistRatio, xVec3& oIPoint, xVec3& oNormal)
 {
     S32 closestWall = -1;
     xVec3 curPoint, closestPoint;

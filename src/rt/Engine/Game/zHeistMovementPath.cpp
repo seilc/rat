@@ -74,24 +74,27 @@ void zHeistMovementPath::SceneEnter()
 bool zHeistMovementPath::ValidatePath()
 {
     if (startingPoint == endingPoint) {
-        xASSERT_FMT_L(98, 0, "Invalid heist path in %s, starting and ending points are the same", xSceneID2Name(xglobals->sceneCur, id));
+        xASSERT_FMT_L(98, 0, "Invalid heist path in %s, starting and ending points are the same",
+                      xSceneID2Name(xglobals->sceneCur, id));
         return false;
     }
-
     xMovePoint* next = startingPoint;
     numPoints = 1;
     while (next != endingPoint) {
         if (next->nodes && next->nodes[0]) {
-            xASSERT_FMT_L(107, next->asset->numPoints == 1, "A movepoint in the chain associated with %s contains multiple linked movepoints.", xSceneID2Name(xglobals->sceneCur, id));
+            xASSERT_FMT_L(107, next->asset->numPoints == 1,
+                          "A movepoint in the chain associated with %s contains multiple linked movepoints.", xSceneID2Name(xglobals->sceneCur, id));
             next = next->nodes[0];
             numPoints++;
         } else {
-            xASSERT_FMT_L(113, 0, "Invalid heist path in %s, path never reaches end point", xSceneID2Name(xglobals->sceneCur, id));
+            xASSERT_FMT_L(113, 0, "Invalid heist path in %s, path never reaches end point",
+                          xSceneID2Name(xglobals->sceneCur, id));
             return false;
         }
 
         if (next == startingPoint) {
-            xASSERT_FMT_L(119, 0, "Invalid heist path in %s, path loops back to start", xSceneID2Name(xglobals->sceneCur, id));
+            xASSERT_FMT_L(119, 0, "Invalid heist path in %s, path loops back to start",
+                          xSceneID2Name(xglobals->sceneCur, id));
             return false;
         }
     }
@@ -133,7 +136,6 @@ void zHeistMovementPath::RenderOverlay(S32 selectedPath)
     xVec3 forwardVec;
     forwardVec.Sub(*xMovePointGetPos(movePointChain[1]), *xMovePointGetPos(movePointChain[0]));
     forwardVec.safe_normalize(xVec3::m_UnitAxisX);
-
     for (S32 i = 0; i < numPoints; i++) {
         xVec3 centerPoint = *xMovePointGetPos(movePointChain[i]);
         xVec3 sidewaysVec;
@@ -200,7 +202,6 @@ void zHeistMovementPath::EventCB(xBase*, U32 toEvent, const F32*, xBase*, U32)
 void zHeistMovementPath::StoreConnectingPathIndices()
 {
     zHeistMovementPath *sPath, *ePath;
-
     for (S32 i = 0; i < MAX_CONNECTING_PATHS; i++) {
         if (pathAsset->connectStartPathIds[i]) {
             sPath = (zHeistMovementPath*)zSceneFindObject(pathAsset->connectStartPathIds[i]);
@@ -253,11 +254,9 @@ S32 zHeistMovementPath::GetNextPathSelectIdx(S32 currSelectIdx, S32 atStart)
                     if (i >= MAX_CONNECTING_PATHS) {
                         return GetPathArrayIdx();
                     }
-
                     if (connectStartPathArrayIdx[i] != -1) {
                         return connectStartPathArrayIdx[i];
                     }
-
                     i++;
                 }
             }
@@ -271,11 +270,9 @@ S32 zHeistMovementPath::GetNextPathSelectIdx(S32 currSelectIdx, S32 atStart)
                     if (i >= MAX_CONNECTING_PATHS) {
                         return GetPathArrayIdx();
                     }
-
                     if (connectEndPathArrayIdx[i] != -1) {
                         return connectEndPathArrayIdx[i];
                     }
-
                     i++;
                 }
             }
@@ -316,11 +313,9 @@ S32 zHeistMovementPath::GetPrevPathSelectIdx(S32 currSelectIdx, S32 atStart)
                     if (i < 0) {
                         return GetPathArrayIdx();
                     }
-
                     if (connectStartPathArrayIdx[i] != -1) {
                         return connectStartPathArrayIdx[i];
                     }
-
                     i--;
                 }
             }
@@ -334,11 +329,9 @@ S32 zHeistMovementPath::GetPrevPathSelectIdx(S32 currSelectIdx, S32 atStart)
                     if (i < 0) {
                         return GetPathArrayIdx();
                     }
-
                     if (connectEndPathArrayIdx[i] != -1) {
                         return connectEndPathArrayIdx[i];
                     }
-
                     i--;
                 }
             }
@@ -403,7 +396,6 @@ void zHeistMovementPathManager::RegisterPath(zHeistMovementPath* regPath)
         if (!pathArray) {
             pathArray = (zHeistMovementPath**)xMEMALLOC_L(pathCount * sizeof(zHeistMovementPath*), 0, eMemMgrTag_Heists, 0, 513);
         }
-
         InsertPath(regPath, regPath->GetPathArrayIdx());
     }
 }

@@ -34,7 +34,6 @@ void zZipLineSetup(zZipLine* zipline, zScene*)
         zipline->asset->boundEntity = (xEnt*)zSceneFindObject(id);
         xASSERT_FMT_L(52, zipline->asset->boundEntity, "Can't find zipline's bound Entity with id 0x%08x", id);
     }
-
     xASSERT_FMT_L(54, zipline->asset->startSplineID, "Zipline %s exists without a spline ID", xSceneID2Name(xglobals->sceneCur, zipline->id));
     U32 id = zipline->asset->startSplineID;
     zipline->asset->spline = (xNurbs*)xSTFindAsset(id);

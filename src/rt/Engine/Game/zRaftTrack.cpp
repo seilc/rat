@@ -24,10 +24,8 @@ void zRaftTrack::load(const asset_type& a)
     fastTrackCount = 0;
 
     if (!id) return;
-
     xBase* obj = zSceneFindObject(asset->track);
     if (!obj) return;
-
     if (obj->baseType == eBaseTypeGroup) {
         xGroup* group = (xGroup*)obj;
         for (U32 i = 0, end = xGroupGetCount(group); i < end; i++) {

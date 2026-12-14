@@ -60,7 +60,6 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
         if (!data) {
             return;
         }
-
         models[i] = xModelInstanceAlloc(data, NULL, 0);
         xModelInstanceSetIDSafe_L(62, models[i], PUFF_MODEL_IDS[i]);
     }
@@ -76,7 +75,6 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
     if (!IsActive()) {
         return;
     }
-
     xVec3 moveVec;
     switch (state) {
     case 0:
@@ -86,7 +84,6 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
 
         xSweptSphere sws;
         xVec3 start = mat.pos;
-
         xVec3 end = start;
         end.AddScale(mat.at, moveMag);
         xSweptSpherePrepare(&sws, &start, &end, GetRadius(), 1);
@@ -117,7 +114,6 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
         } else {
             mat.pos.Add(moveVec);
         }
-
         if (currentSize > 0.0f) {
             currentSize -= 0.5f * dt;
             if (currentSize < 0.0f)
@@ -134,7 +130,6 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
 
         xSweptSphere sws;
         xVec3 start = mat.pos;
-
         xVec3 end = start;
         end.AddScale(mat.at, moveMag);
         xSweptSpherePrepare(&sws, &start, &end, GetRadius(), 1);
@@ -146,7 +141,6 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
             state = 2;
             break;
         }
-
         mat.pos.Add(moveVec);
         break;
     }
@@ -178,7 +172,6 @@ void zMiniGamePufferoidsPuff::Render()
     if (!IsActive()) {
         return;
     }
-
     xModelInstance* model = models[ownerIndex + 1];
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
     model->Scale.assign(0.1f * currentSize + 1.0f);
@@ -210,7 +203,6 @@ void zMiniGamePufferoidsPuff::ProjectileHit(S32 owner, S32 value)
     if (currentSize > 30.0f) {
         currentSize = 30.0f;
     }
-
     if (currentSize == 30.0f)
         state = 1;
 }
@@ -386,7 +378,6 @@ void zMiniGamePufferoids::Update(F32 dt)
                     SpawnPuffs(num);
             }
         }
-
         prev = curr;
         curr = next;
     }
@@ -407,7 +398,6 @@ void zMiniGamePufferoids::Update(F32 dt)
     if (deadCount >= playerCount) {
         gameDone = true;
     }
-
     if (gameDone) {
         CheckWinLoseConditions();
         SetWinLoseDisplay();
@@ -426,13 +416,11 @@ void zMiniGamePufferoids::Render()
     if (gameDone) {
         return;
     }
-
     zMiniGamePufferoidsPuff* puff = activePuffs;
     while (puff) {
         puff->Render();
         puff = puff->next;
     }
-
     pickups.Render();
 }
 
@@ -452,7 +440,6 @@ void zMiniGamePufferoids::Reset()
         CURPLAYERS[i]->Reset();
         ((zMiniGamePufferoidsPlayer*)CURPLAYERS[i])->SetLives(GetAsset()->playerLives);
     }
-
     pickups.Reset();
     winner = -1;
     resetTimer = 0.0f;
@@ -462,7 +449,6 @@ void zMiniGamePufferoids::Reset()
             zEntEvent(statsText[i], eEventVisible, 0.0f);
         }
     }
-
     zEntEvent(resultImage, eEventInvisible, 0.0f);
 }
 

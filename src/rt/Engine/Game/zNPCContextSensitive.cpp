@@ -36,17 +36,14 @@ void zNPCContextSensitive::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
 void zNPCContextSensitive::Render()
 {
     zICompNPCEntity* compNPCEntity = GetEntityComponent();
-
     if (compNPCEntity) {
         compNPCEntity->Render();
     }
-
     DebugRenderAllComponents();
 }

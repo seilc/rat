@@ -40,7 +40,6 @@ protected:
 public:
     zFXShockwave* next;
 };
-
 void zFXShockwave::FreeModel()
 {
     if (model != NULL) {
@@ -68,7 +67,6 @@ void zFXShockwave::Start(zFXShockwaveConfig* cfg, const xVec3& pos, F32 instance
     model = xModelInstanceAlloc(config->modelFile, NULL, 0);
     if (model == NULL)
         return;
-
     xModelInstanceSetID_L(78, model, (U32)0);
     model->Surf = config->surface;
     xVec3Copy((xVec3*)&model->Mat->pos, &pos);
@@ -84,12 +82,10 @@ bool zFXShockwave::Update(F32 dt)
         Reset();
         return false;
     }
-
     if (model == NULL) {
         Reset();
         return false;
     }
-
     model->Scale.Scale(config->maxScale, scale * (time / config->maxTime));
     model->Alpha = 1.0f - time / config->maxTime;
 
@@ -126,7 +122,6 @@ zFXShockwave* ListPop(zFXShockwave*& list)
     if (list == NULL) {
         return NULL;
     }
-
     zFXShockwave* element = list;
     list = list->next;
     return element;

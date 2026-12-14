@@ -52,14 +52,12 @@ void zNPCFootstepsManager::UpdateFootsteps(zNPCCommon* npc, F32 dt)
                     table[i].frag->initCB(table[i].frag, npc->model, NULL, &vel, NULL);
                 }
             }
-
             if (tym_animCurr + table[i].animDuration > table[i].animTime && tym_animCurr <= table[i].animTime) {
                 xMat4x3* mat = (xMat4x3*)&npc->model->Mat[table[i].boneID];
                 xMat4x3 boneInWorld;
                 xMat4x3Mul(&boneInWorld, mat, (xMat4x3*)npc->model->Mat);
 
-                zFX::light_dust::emit(boneInWorld.pos, *xEntGetUpDirection(npc), table[i].emit_remaining, g_O3, dt,
-                                      table[i].config);
+                zFX::light_dust::emit(boneInWorld.pos, *xEntGetUpDirection(npc), table[i].emit_remaining, g_O3, dt, table[i].config);
             }
         }
     }

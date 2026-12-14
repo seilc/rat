@@ -428,7 +428,6 @@ F32 zCamPlayer::get_currDef_mount_min_offset()
 {
     return sCamPlayerTweakMountMinOffset + tweak::mount::min_offset;
 }
-
 void zCamPlayer::set_mount_min_offset_tweak(F32 tweak)
 {
     sCamPlayerTweakMountMinOffset = tweak;
@@ -443,7 +442,6 @@ void zCamPlayer::snap_reset(const xMat4x3& mat)
     xVec3 mount_origin = { target_goal.loc.x, target_goal.loc.y + pivot_height, target_goal.loc.z };
     F32 start_theta, start_phi, start_dist;
     cart_to_polar(mat.pos, mount_origin, start_theta, start_phi, start_dist);
-
     xVec3 start_euler;
     xMat3x3GetEuler(&mat, &start_euler);
     F32 start_yaw_offset = xrmod(start_euler.x - start_theta) - M_PI;
@@ -529,7 +527,6 @@ void zCamPlayer::reset_basis()
 
     rest_dist = basis.dist;
     rest_dist_vel = 0.0f;
-
     rest_phi = basis.phi;
     rest_phi_vel = 0.0f;
 }
@@ -549,7 +546,6 @@ void zCamPlayer::reset_mount()
     } else {
         floor_height = target_goal.loc.y;
     }
-
     mount_height = floor_height;
     mount_offset = mount_height - target_goal.loc.y;
 }
@@ -640,7 +636,6 @@ void zCamPlayer::update_mount(F32 dt)
 {
     if (zPlayer::IsAnyCheating()) {
         mount_height = floor_height = target.loc.y;
-
         mount_offset = 0.0f;
         grounded = false;
         return;
@@ -650,11 +645,9 @@ void zCamPlayer::update_mount(F32 dt)
         floor_height = target.loc.y;
         mount_height += target.motion.y;
     }
-
     if (CURPLAYERS[0]->IsFloorColliding()) {
         floor_height = CURPLAYERS[0]->GetFloorPosition()->y;
     }
-
     F32 prev_mount_height = mount_height;
     spring_interp(mount_height, blend_vel.mount, mount_height, floor_height, dt, tweak::blend_speed::mount);
 
@@ -785,7 +778,6 @@ void zCamPlayer::update_zone_dist(F32 dt)
     if (xabs(ddist) >= xabs(dist_away)) {
         ddist = dist_away;
     }
-
     zone.cur.dist += ddist;
 
     if (xsamesign(ddist, vel_drift.ddist) && xabs(ddist) > xabs(vel_drift.ddist)) {
@@ -869,7 +861,6 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
         if (ent && (ent->baseFlags & k_XBASE_IS_ENTITY) && ent->model && ent->model->Mat) {
             have_secondary = true;
             xBoundGetSphere(test_sphere, ent->bound);
-
             center = &test_sphere.center;
             radius = (tweak::debug::test_secondary::radius < 0.0f) ? test_sphere.r : tweak::debug::test_secondary::radius;
 
@@ -1013,9 +1004,11 @@ void zCamPlayer::update_restoration(F32 dt)
 
     if (tweak::rest_phi_max_vel <= 0.0f) {
         rest_phi = input.phi;
-        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt, tweak::blend_speed::rest_phi);
+        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt,
+                      tweak::blend_speed::rest_phi);
     } else {
-        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt, tweak::blend_speed::rest_phi);
+        spring_interp(basis.phi, blend_vel.restore_phi, basis.phi, rest_phi, dt,
+                      tweak::blend_speed::rest_phi);
         if (tweak::rest_phi_accel <= 0.0f) {
             F32 max_dphi = input.phi - rest_phi;
             F32 dphi = tweak::rest_phi_max_vel * dt;
@@ -1025,7 +1018,8 @@ void zCamPlayer::update_restoration(F32 dt)
             else
                 rest_phi += dphi;
         } else {
-            xAccelMove(rest_phi, rest_phi_vel, tweak::rest_phi_accel, dt, input.phi, tweak::rest_phi_max_vel);
+            xAccelMove(rest_phi, rest_phi_vel, tweak::rest_phi_accel, dt, input.phi,
+                       tweak::rest_phi_max_vel);
         }
     }
 
@@ -1179,7 +1173,6 @@ void zCamPlayer::collide_pivot()
     if (flags & 0x40) {
         return;
     }
-
     losbar.stern_loc = basis.loc;
     if (!losbar.collide_pivot()) return;
 
@@ -1308,7 +1301,6 @@ void zCamPlayer::add_tweaks(const char* prefix)
     xAUTOTWEAK_VAR(prefix, look_xz, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, defaultFOV, 0.0f, 1e9f, &cb_tweak_convert_degrees, NULL, 0, true);
     add_tweaks_common(prefix);
-
     char object_prefix[128], debug_prefix[128];
     sprintf(debug_prefix, "%s\001debug|", prefix);
     add_instance_tweaks(prefix);
@@ -1369,7 +1361,6 @@ void zCamPlayer::on_test_dist_set(const tweak_info& info)
     zCamPlayer& cam = *(zCamPlayer*)info.context;
     cam.set_rest_dist(cam.debug->test_dist_change.move_to, cam.debug->test_dist_change.lazy, cam.debug->test_dist_change.blend_time);
 }
-
 void zCamPlayer::on_test_dist_reset(const tweak_info& info)
 {
     zCamPlayer& cam = *(zCamPlayer*)info.context;
@@ -1381,7 +1372,6 @@ void zCamPlayer::on_test_pitch_offset_set(const tweak_info& info)
     zCamPlayer& cam = *(zCamPlayer*)info.context;
     cam.set_pitch_offset(cam.debug->test_pitch_offset.move_to, cam.debug->test_pitch_offset.blend_speed);
 }
-
 void zCamPlayer::on_test_pitch_offset_reset(const tweak_info& info)
 {
     zCamPlayer& cam = *(zCamPlayer*)info.context;

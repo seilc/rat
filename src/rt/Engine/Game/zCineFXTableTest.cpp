@@ -47,7 +47,6 @@ static void NCIN_upd_test(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 kill
     if (killit) {
         fxrec->flg_stat |= NCIN_FXF_DONE;
     }
-
     if (fxrec->flg_stat & NCIN_FXF_START) {
         PosInput* pi = &fxrec->basic;
         iprintf("NCIN: %8.4f Animate -\n"

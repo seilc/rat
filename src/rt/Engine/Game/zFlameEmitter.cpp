@@ -318,7 +318,6 @@ void zFlameEmitter::create_flames(S32 flags)
             xFAIL_MSG_L(393, "Could not find drivenBy object for flame emitter.");
         }
     }
-
     const xVec3& center = asset->loc;
     xVec3 dx = { mat.right.x * width, mat.right.y * width, mat.right.z * width };
     xVec3 dz = { mat.at.x * width, mat.at.y * width, mat.at.z * width };
@@ -344,7 +343,6 @@ void zFlameEmitter::create_flames(S32 flags)
         }
         corner += dx;
     }
-
 done:
     flames_size = flame - flames;
     start_flames_sound();
@@ -362,7 +360,6 @@ void zFlameEmitter::destroy_flames()
     }
     flames_size = 0;
     end_flames_sound();
-
 #if DEBUG
     xTransient::space_tree.debug_validate();
 #endif
@@ -505,13 +502,11 @@ void zFlameEmitter::on_change_visible(const tweak_info& info)
     else
         f->hide();
 }
-
 void zFlameEmitter::on_move(const tweak_info& info)
 {
     zFlameEmitter* f = (zFlameEmitter*)info.context;
     // BUG: casts the asset pointer itself, not the asset
     asset_type& a = (asset_type&)f->asset;
-
     a.dir.x = xrmod(a.dir.x);
     a.dir.y = xrmod(a.dir.y + M_PI) - M_PI;
     a.dir.z = xrmod(a.dir.z);
@@ -519,19 +514,16 @@ void zFlameEmitter::on_move(const tweak_info& info)
     f->destroy_flames();
     f->create_flames(0);
 }
-
 void zFlameEmitter::tweak_rtod(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
     f = RAD2DEG(f);
 }
-
 void zFlameEmitter::tweak_dtor(const tweak_info&, void* value)
 {
     F32& f = *(F32*)value;
     f = DEG2RAD(f);
 }
-
 void zFlameEmitter::update_heat_stats()
 {
     char* s = debug->flame_heat;
@@ -549,13 +541,11 @@ void zFlameEmitter::update_heat_stats()
         s += 4;
     }
 }
-
 void zFlameEmitter::on_update_flame_heat(const tweak_info& info)
 {
     zFlameEmitter* f = (zFlameEmitter*)info.context;
     f->update_heat_stats();
 }
-
 void zFlameEmitter::on_refresh_props(const tweak_info& info)
 {
     zFlameEmitter* f = (zFlameEmitter*)info.context;

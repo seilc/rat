@@ -98,7 +98,6 @@ void zUI_Init(zUI* text, zUIAsset* asset)
     if (asset->custom) {
         text->custom = zUICustomAllocate(asset->custom, text);
     }
-
     text->Init();
     text->Reset();
 }
@@ -119,7 +118,6 @@ void zUI::Signal(xBase* from, U32 event)
     if (custom && (!custom->IsSignalAllowed(event) || !custom->HandleEvent(from, event, NULL, NULL, 0))) {
         return;
     }
-
     if (!signalHandler) {
         for (S32 i = 0; i < linkCount; i++)
             if (link[i].srcEvent == (U16)event) {
@@ -594,8 +592,10 @@ void zUI::ApplyMotion()
                     frame.offsetX += cmd->distX;
                     frame.offsetY += cmd->distY;
                 } else {
-                    frame.offsetX += CalcAcceleratedDistance(motionTime, cmd->distX, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    frame.offsetY += CalcAcceleratedDistance(motionTime, cmd->distY, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.offsetX += CalcAcceleratedDistance(motionTime, cmd->distX, cmd->startTime,
+                                                             cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.offsetY += CalcAcceleratedDistance(motionTime, cmd->distY, cmd->startTime,
+                                                             cmd->endTime, cmd->accelTime, cmd->decelTime);
                 }
             }
             break;
@@ -638,7 +638,8 @@ void zUI::ApplyMotion()
                 if (motionTime >= cmd->endTime) {
                     frame.rotation += cmd->rotation;
                 } else {
-                    frame.rotation += CalcAcceleratedDistance(motionTime, cmd->rotation, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.rotation += CalcAcceleratedDistance(motionTime, cmd->rotation,
+                                                              cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
                 }
 
                 if (frame.rotation && (cmd->centerOffsetX || cmd->centerOffsetY)) {
@@ -718,7 +719,8 @@ void zUI::ApplyMotion()
                 if (motionTime >= cmd->endTime) {
                     frame.brightness = cmd->endBrightness;
                 } else {
-                    F32 brightnessChange = CalcAcceleratedDistance(motionTime, cmd->endBrightness - cmd->startBrightness, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 brightnessChange = CalcAcceleratedDistance(motionTime,
+                                                                   cmd->endBrightness - cmd->startBrightness, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
 
                     frame.brightness = cmd->startBrightness + brightnessChange;
                 }
@@ -736,9 +738,12 @@ void zUI::ApplyMotion()
                     frame.color.g = cmd->endGreen;
                     frame.color.b = cmd->endBlue;
                 } else {
-                    F32 redChange = CalcAcceleratedDistance(motionTime, cmd->endRed - cmd->startRed, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    F32 greenChange = CalcAcceleratedDistance(motionTime, cmd->endGreen - cmd->startGreen, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    F32 blueChange = CalcAcceleratedDistance(motionTime, cmd->endBlue - cmd->startBlue, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 redChange = CalcAcceleratedDistance(motionTime, cmd->endRed - cmd->startRed,
+                                                            cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 greenChange = CalcAcceleratedDistance(motionTime,
+                                                              cmd->endGreen - cmd->startGreen, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    F32 blueChange = CalcAcceleratedDistance(motionTime,
+                                                             cmd->endBlue - cmd->startBlue, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
 
                     frame.color.r = cmd->startRed + redChange;
                     frame.color.g = cmd->startGreen + greenChange;
@@ -758,7 +763,8 @@ void zUI::ApplyMotion()
                     frame.offsetV = cmd->amountV;
                 } else {
                     frame.offsetU = CalcAcceleratedDistance(motionTime, cmd->amountU, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
-                    frame.offsetV = CalcAcceleratedDistance(motionTime, cmd->amountV, cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
+                    frame.offsetV = CalcAcceleratedDistance(motionTime, cmd->amountV,
+                                                            cmd->startTime, cmd->endTime, cmd->accelTime, cmd->decelTime);
                 }
             }
             break;
@@ -766,7 +772,6 @@ void zUI::ApplyMotion()
         default:
             xFAIL_MSG_L(1077, "Invalid UI Motion.  Try repacking your menu files.");
         }
-
         entity += size;
     }
 
@@ -1026,7 +1031,6 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
     if (gSysMessageManager_active && (!pSysMessageManager_Custom->IsSystem(this) || gDontAutoMenu)) {
         return;
     }
-
     if (ui && ui->locked) {
         switch (event) {
         case eEventUIAutoMenuRunUp:
@@ -1036,7 +1040,6 @@ void zUI::AutoMenu(U32 zUIAsset::*item, U32 event)
             ui->AutoMenu(&zUIAsset::autoMenuDown, eEventUIAutoMenuRunDown);
             break;
         }
-
         Signal(eEventUIAutoMenuRun);
         Signal(event);
 

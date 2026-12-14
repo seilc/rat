@@ -121,7 +121,6 @@ namespace {
             MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2 = 8;
             break;
         }
-
         MAX_PTANKS = MAX_PTANKS_COLOR_MAT + MAX_PTANKS_COLOR_MAT_UV2 + MAX_PTANKS_POS_COLOR_SIZE +
                      MAX_PTANKS_POS_COLOR_SIZE_UV2 + MAX_PTANKS_POS_COLOR_SIZE_ROT +
                      MAX_PTANKS_POS_COLOR_SIZE_ROT_UV2;
@@ -143,7 +142,6 @@ namespace {
             xASSERT_L(348, it->max_size > 0);
             total += it->max_size;
         }
-
         size_t ptanks_size = total * sizeof(ptank_context);
         size_t buckets_size = (total + 2 * MAX_PGT) * sizeof(ptank_context*);
         U8* mem = (U8*)xMEMALLOC_L(ptanks_size + buckets_size, 0, eMemMgrTag_Particle, 0, 353);
@@ -170,13 +168,11 @@ namespace {
         if (!ptank) {
             return NULL;
         }
-
         RwFrame* frame = RwFrameCreate();
         if (!frame) {
             RpPTankAtomicDestroy(ptank);
             return NULL;
         }
-
         RwMatrixSetIdentity(RwFrameGetMatrix(frame));
         RpAtomicSetFrame(ptank, frame);
         RpPTankAtomicSetVertexAlpha(ptank, TRUE);
@@ -220,7 +216,8 @@ namespace {
             xRenderStateZModesSet(zwrite, !noztest);
         }
 
-        U32 oldtest = xFXHighDynamicRangeBrightenPtank(context.ptank, (context.flags & ptank_pool::FLAG_BRIGHT) != 0, -1);
+        U32 oldtest = xFXHighDynamicRangeBrightenPtank(context.ptank,
+                                                       (context.flags & ptank_pool::FLAG_BRIGHT) != 0, -1);
 
         RpAtomicRender(context.ptank);
 
@@ -238,7 +235,6 @@ namespace {
                 xFAIL_MSG_L(470, "Ran out of memory allocating PTank");
                 break;
             }
-
             it->flags = ptank_pool::FLAG_NOZTEST;
             it->next = *group.buckets;
             *group.buckets = it;
@@ -283,7 +279,8 @@ void xPTankPoolSceneEnter()
     for (group_data* it = groups, *end = it + MAX_PGT; it != end; ++it) {
         S32 want = 0.5f + it->max_size;
         S32 size = create_ptanks(*it, want);
-        xASSERT_MSG_L(532, (want == size), "Ran out of memory pre-allocating ptank pools.  This is not fatal, but it's bad.");
+        xASSERT_MSG_L(532, (want == size),
+                      "Ran out of memory pre-allocating ptank pools.  This is not fatal, but it's bad.");
     }
 
 #if DEBUG || RELEASE
@@ -345,7 +342,6 @@ void xPTankPoolRender()
                     p->flags |= 0x20000;
                 }
             }
-
             g->used = 0;
             sort_buckets(*g);
         }
@@ -381,7 +377,6 @@ void ptank_pool::grab_block(ptank_group_type type)
     if (group.used >= group.size && create_ptanks(group, 1) < 1) {
         return;
     }
-
     ptank_context** end = group.buckets + group.buckets_used;
 
     for (ptank_context** it = group.buckets + 2; it < end; ++it) {

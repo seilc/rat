@@ -240,7 +240,6 @@ void zForceFieldEffect::on_change_energy_uv(const tweak_info& info)
     zForceFieldEffect* ffe = (zForceFieldEffect*)info.context;
     ffe->refresh_energy_uv();
 }
-
 void zForceFieldEffect::on_reload_energy_texture(const tweak_info& info)
 {
     zForceFieldEffect* ffe = (zForceFieldEffect*)info.context;
@@ -316,7 +315,6 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
             *v++ = col_dir;
         }
     }
-
     v++->assign(0.0f, -1.0f + yoffset, 0.0f);
 
 #if DEBUG || RELEASE
@@ -344,7 +342,6 @@ void zForceFieldEffect::refresh_energy_uv()
     }
 
     xModelWarpSphereMapUVsByNormals(uv_buffer, mesh.verts_size, vertNormals);
-
     // BUG: tests wrap_u twice
     if (energy::wrap_u != 1 || energy::wrap_u != 1) {
         xMat4x3 uvmat = g_I3;
@@ -414,20 +411,13 @@ void zForceFieldEffect::create_sphere_mesh()
 #endif
     {
         mesh.verts = (xVec3*)xMEMALLOC_L(mesh.verts_size * sizeof(xVec3), 0, eMemMgrTag_ForceFieldEffect, 0, 668);
-        mesh.strip_indices = (U16*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(U16), 0, eMemMgrTag_ForceFieldEffect,
-                                               0, 669);
-        mesh.full_heightmap[0] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0,
-                                                   eMemMgrTag_ForceFieldEffect, 0, 670);
-        mesh.full_heightmap[1] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0,
-                                                   eMemMgrTag_ForceFieldEffect, 0, 671);
-        mesh.energy_uv = (xVec2*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xVec2), 0, eMemMgrTag_ForceFieldEffect,
-                                             0, 672);
-        mesh.refract_color = (xColor*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xColor), 0,
-                                                  eMemMgrTag_ForceFieldEffect, 0, 673);
-        mesh.cell_width_scale = (F32*)xMEMALLOC_L((mesh_rows - 1) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0,
-                                                  674);
+        mesh.strip_indices = (U16*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(U16), 0, eMemMgrTag_ForceFieldEffect, 0, 669);
+        mesh.full_heightmap[0] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 670);
+        mesh.full_heightmap[1] = (F32*)xMEMALLOC_L((heightmap_size + 2) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 671);
+        mesh.energy_uv = (xVec2*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xVec2), 0, eMemMgrTag_ForceFieldEffect, 0, 672);
+        mesh.refract_color = (xColor*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xColor), 0, eMemMgrTag_ForceFieldEffect, 0, 673);
+        mesh.cell_width_scale = (F32*)xMEMALLOC_L((mesh_rows - 1) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 674);
     }
-
     unit_sphere_calc_vertices(mesh.verts, mesh_rows, mesh_columns);
     unit_sphere_calc_indices(mesh.strip_indices, mesh_rows, mesh_columns);
     memset(mesh.full_heightmap[0], 0, (heightmap_size + 2) * sizeof(F32));
@@ -594,7 +584,6 @@ DECOMP_FORCEACTIVE("(lower_ix >= 0) && (lower_ix < cols)")
 void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3&, const xFColor* shieldColor)
 {
     const xMat4x3& cam_mat = *(xMat4x3*)RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera()));
-
     xVec3 cam_loc;
     xMat4x3ToLocal(&cam_loc, &ball_mat, &cam_mat.pos);
     F32 Cx = cam_loc.x, Cy = cam_loc.y, Cz = cam_loc.z;
@@ -743,7 +732,6 @@ void zForceFieldEffect::updateColor(F32 dt)
             shieldColorCycle =
                 shieldStrength * xrand_RandomFloatRange(color::min_flicker_time, color::max_flicker_time);
         }
-
         if (shieldColorCycle >= color::transition_time) {
             currentColor = baseShieldColor;
         } else {
@@ -788,7 +776,6 @@ void zForceFieldEffect::Update(F32 dt)
     if (shieldDestroyed) {
         updateDestroyEffects(dt);
     }
-
     animate_heightmap(dt);
 
     energy_spin += energy::spin_speed * dt;
@@ -834,14 +821,12 @@ void zForceFieldEffect::updateDestroyEffects(F32 dt)
 {
     if (electricModel)
         if (!xModelIsPreinstanced(electricModel))
-            zNPCProjectileGrubArc::Emit(
-                arcEmitRemaining, &sNPCProjectileGrubArcShieldBreakConfig, electricModel, NULL, dt, electricSystemID);
+            zNPCProjectileGrubArc::Emit(arcEmitRemaining, &sNPCProjectileGrubArcShieldBreakConfig, electricModel, NULL, dt, electricSystemID);
 }
 
 void zForceFieldEffect::RenderBack()
 {
 }
-
 void zForceFieldEffect::RenderFront()
 {
     if (skipFrame) {

@@ -35,14 +35,12 @@ void zScriptInit(xBase* b, xScriptAsset* tasset)
         S32 asdf = 0;
     }
 #endif
-
     if (t->linkCount) {
         t->link = (xLinkAsset*)(t->tasset + 1);
         t->link = (xLinkAsset*)((xScriptEventAsset*)t->link + tasset->eventCount);
     } else {
         t->link = NULL;
     }
-
     zScriptReset(t);
 }
 
@@ -188,7 +186,6 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                                 paramWidget = (xBase*)xSTFindAsset(t->current->paramWidget);
                             }
                         }
-
                         if (b != t) {
                             zEntEvent(t, b, t->current->paramEvent, t->current->param, paramWidget, t->current->paramWidget);
                         } else {
@@ -199,7 +196,6 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                         }
                     }
                 }
-
                 if (t->state == 0) {
                     return true;
                 }
@@ -229,7 +225,6 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
     xTEMPTWEAKS_BEGIN(prefix)
         xAUTOTWEAK_VAR(prefix, script_accel, 1.0f, 1000000000.0f, NULL, NULL, 0, true);
     xTEMPTWEAKS_END
-
     if (globals.settings.AccelScripts && (padToCheck->on & k_XPAD_L1)) {
         if (to == globals.sceneCur->baseList[eBaseTypeScript])
             xprintf("{g=0}AccelScripts = %.2f{~:g}\n", script_accel);

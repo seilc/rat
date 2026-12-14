@@ -53,7 +53,6 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
     xASSERT_L(423, tran);
     xASSERT_L(424, quat);
 #endif
-
     U32 i;
     U32 tidx;
     U32 tranCount = data->TranCount;
@@ -118,7 +117,6 @@ void iAnimEvalSKB(iAnimSKBHeader* data, F32 time, U32 flags, xVec3* tran, xQuat*
         F32 scaley = data->Scale[1];
         F32 scalez = data->Scale[2];
         F32 time1, time2, lerp;
-
         for (i = 0; i < bcount; i++) {
             iAnimSKBKey* k = &keys[*offsets];
             offsets++;
@@ -197,7 +195,6 @@ void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F3
     U16* offsets = (U16*)(tran + ((tranCount * 3 + 1) & ~1));
 
     xASSERT_L(1446, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
@@ -235,7 +232,6 @@ void _iAnimSKBAdjustTranslate(iAnimSKBHeader* data, U32 bone, F32* starttran, F3
                     ipos = factor[idx] * (data->Scale[idx] * tmpTran[idx] +
                         (starttran[idx] + (endtran[idx] - starttran[idx]) *
                         (((keys[i].Frame & 0x8000) ? (F32)(keys[i].Frame & ~0x8000) : (F32)keys[i].Frame) - timefirst) / (timelast - timefirst)));
-
                     if (ipos < -32767) ipos = -32767;
                     else if (ipos > 32767) ipos = 32767;
 
@@ -273,7 +269,6 @@ S32 _iAnimSKBNumExtract(iAnimSKBHeader* data, U32 bone)
     S32 tranFound = 0, lastTime, currTime;
 
     xASSERT_L(1555, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
@@ -308,7 +303,6 @@ S32 _iAnimSKBExtractTranslateAxis(iAnimSKBHeader* data, U32 bone, xVec3* tranArr
     S32 tranFound = 0, lastTime, currTime;
 
     xASSERT_L(1632, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 
@@ -358,7 +352,6 @@ S32 _iAnimSKBExtractTranslateAxis(iAnimSKBHeader* data, U32 bone, xVec3* tranArr
             tranCount--;
             tranFound++;
         }
-
         lastTime = currTime;
 
         for (j = 0; j < 3; j++) {
@@ -417,7 +410,6 @@ S32 _iAnimSKBExtractYaw(iAnimSKBHeader* data, U32 bone, F32* yawArray, S32 yawCo
     S32 yawFound = 0, lastTime, currTime;
 
     xASSERT_L(1805, bone < bcount);
-
     keyfirst = offsets[bone];
     keylast = offsets[bone + (tcount - 2) * bcount] + 1;
 

@@ -40,7 +40,6 @@ void zReferenceInit(zReference* t, zReferenceAsset* a)
         t->current = zSceneFindObject(a->initial);
         xASSERT_L(55, t->current != t);
     }
-
     t->eventFunc = zReferenceEventCB;
 
 #if DEBUG || RELEASE

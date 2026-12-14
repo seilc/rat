@@ -161,7 +161,6 @@ S32 zNPCProjectileGrubTrail::Update(U8* mem, S32 count, ptank_pool& pool_, F32 d
 
         p++;
     }
-
     return end - (Particle*)mem;
 }
 
@@ -170,7 +169,6 @@ void zNPCProjectileGrubTrail::Emit(F32& emit_remaining, const xVec3 position, co
     if (!cfg) {
         cfg = &defaultConfig;
     }
-
     F32 emit_rate;
     if (cfg->distance_emit) {
         emit_rate = cfg->SMOKE_EMIT_RATE * velocity.length();
@@ -215,7 +213,6 @@ void zNPCProjectileGrubTrail::Emit(F32& emit_remaining, const xVec3 position, co
             dt -= 1.0f / emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
@@ -302,7 +299,6 @@ S32 zNPCProjectileTGrubTrail::Update(U8* mem, S32 count, ptank_pool& pool_, F32 
 
         p++;
     }
-
     return end - (Particle*)mem;
 }
 
@@ -311,7 +307,6 @@ void zNPCProjectileTGrubTrail::Emit(F32& emit_remaining, const xVec3 position, c
     if (!cfg) {
         cfg = &defaultTConfig;
     }
-
     F32 emit_rate;
     if (cfg->distance_emit) {
         emit_rate = cfg->SMOKE_EMIT_RATE * velocity.length();
@@ -356,7 +351,6 @@ void zNPCProjectileTGrubTrail::Emit(F32& emit_remaining, const xVec3 position, c
             dt -= 1.0f / emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
@@ -482,7 +476,6 @@ S32 zNPCProjectileGrubSparks::Update(U8* mem, S32 count, ptank_pool& pool_, F32 
 
         p++;
     }
-
     return end - (Particle*)mem;
 }
 
@@ -491,7 +484,6 @@ void zNPCProjectileGrubSparks::Emit(F32& emit_remaining, const xVec3 position, c
     if (!cfg) {
         cfg = &defaultSparkConfig;
     }
-
     F32 emit_rate;
     if (cfg->distance_emit) {
         emit_rate = cfg->emitRate * velocity.length();
@@ -539,7 +531,6 @@ void zNPCProjectileGrubSparks::Emit(F32& emit_remaining, const xVec3 position, c
             dt -= 1.0f / emit_rate;
             p++;
         }
-
         emit -= count;
     }
 }
@@ -693,7 +684,6 @@ S32 zNPCProjectileEGrubSparks::Update(U8* mem, S32 count, ptank_pool& pool_, F32
 
         p++;
     }
-
     return end - (Particle*)mem;
 }
 
@@ -747,7 +737,6 @@ S32 zNPCProjectileGrubArc::Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt,
                 die = true;
             }
         }
-
         if (die) {
             *p = *--end;
             continue;
@@ -761,7 +750,6 @@ S32 zNPCProjectileGrubArc::Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt,
                 p->cell = 0;
             }
         }
-
         xVec3 newPos = p->pos;
         if (p->cfg->attachToParent) {
             xVec3 vertOffset;
@@ -814,7 +802,6 @@ S32 zNPCProjectileGrubArc::Update(U8* mem, S32 count, ptank_pool& pool_, F32 dt,
 
         p++;
     }
-
     return end - (Particle*)mem;
 }
 
@@ -827,13 +814,11 @@ void zNPCProjectileGrubArc::Emit(F32& emit_remaining, const ArcConfig* cfg, xMod
     if (xModelIsPreinstanced(model)) {
         return;
     }
-
     xASSERT_FMT_L(1010, cfg->emitAll || dt >= 0, "Prog Bug:\nIf ArcConfig.emitAll is false, you must supply a dt!");
 
     if (cfg->emitAll) {
         dt = 1.0f;
     }
-
     S32 emit;
     F32 emit_rate = cfg->emitRate * dt + emit_remaining;
     emit = emit_rate;
@@ -842,7 +827,6 @@ void zNPCProjectileGrubArc::Emit(F32& emit_remaining, const ArcConfig* cfg, xMod
     if (sysID == -1) {
         sysID = systemID;
     }
-
     while (emit > 0) {
         Particle* p;
         S32 count = xParticleBatchEmit(sysID, emit, (U8**)&p);
@@ -871,10 +855,8 @@ void zNPCProjectileGrubArc::Emit(F32& emit_remaining, const ArcConfig* cfg, xMod
                     iModelVertEval(model->Data, p->vertIdx, 1, model->Mat, NULL, &p->pos);
                 }
             }
-
             p++;
         }
-
         emit -= count;
     }
 }
@@ -904,7 +886,6 @@ void zNPCProjectileGrubHitExplosionSceneReset()
         if (sHitExplosions[i].model) {
             xModelInstanceFree_L(sHitExplosions[i].model, true, 1111);
         }
-
         if (data) {
             sHitExplosions[i].model = xModelInstanceAlloc(data, NULL, 0);
             xModelInstanceSetID_L(1116, sHitExplosions[i].model, HIT_EXPLOSION_MODEL_ID);
@@ -947,7 +928,6 @@ void zNPCProjectileGrubHitExplosionUpdate(F32 dt)
     if (!sHitExplosions) {
         return;
     }
-
     for (S32 i = 0; i < MAX_HIT_EXPLOSIONS; i++) {
         if (sHitExplosions[i].active) {
             sHitExplosions[i].currLife -= dt;
@@ -971,7 +951,6 @@ void zNPCProjectileGrubHitExplosionRender()
     if (!sHitExplosions) {
         return;
     }
-
     for (S32 i = 0; i < MAX_HIT_EXPLOSIONS; i++) {
         if (sHitExplosions[i].active) {
             xModelRender(sHitExplosions[i].model);
@@ -1021,7 +1000,6 @@ void zNPCProjectileGrubBigHitExplosionSceneReset()
         if (sBigHitExplosions[i].model) {
             xModelInstanceFree_L(sBigHitExplosions[i].model, true, 1248);
         }
-
         if (data) {
             sBigHitExplosions[i].model = xModelInstanceAlloc(data, NULL, 0);
             xModelInstanceSetID_L(1253, sBigHitExplosions[i].model, BIG_HIT_EXPLOSION_MODEL_ID);
@@ -1038,7 +1016,6 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
     if (!sBigHitExplosions) {
         return;
     }
-
     for (S32 i = 0; i < MAX_BIG_HIT_EXPLOSIONS; i++) {
         if (sBigHitExplosions[i].active) {
             sBigHitExplosions[i].currLife -= dt;
@@ -1051,9 +1028,7 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
             }
 
             if (sBigHitExplosions[i].modelCurrLife > 0.0f && sBigHitExplosions[i].model) {
-                F32 modelScale = 4.0f * (sBigHitExplosions[i].radius *
-                                         ((sBigHitExplosions[i].modelMaxLife - sBigHitExplosions[i].modelCurrLife) /
-                                          sBigHitExplosions[i].modelMaxLife));
+                F32 modelScale = 4.0f * (sBigHitExplosions[i].radius * ((sBigHitExplosions[i].modelMaxLife - sBigHitExplosions[i].modelCurrLife) / sBigHitExplosions[i].modelMaxLife));
                 modelScale = MAX(modelScale, 0.01f);
                 sBigHitExplosions[i].model->Scale.x = modelScale;
                 sBigHitExplosions[i].model->Scale.y = modelScale;
@@ -1061,7 +1036,6 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
                 sBigHitExplosions[i].model->Alpha =
                     (sBigHitExplosions[i].modelMaxLife - sBigHitExplosions[i].modelCurrLife) / sBigHitExplosions[i].modelMaxLife;
             }
-
             F32 fadeOut = sBigHitExplosions[i].ffe->GetShieldFadeOutTime();
 
             F32 maxLife = sBigHitExplosions[i].maxLife - fadeOut;
@@ -1070,12 +1044,10 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
             if (sBigHitExplosions[i].currLife <= fadeOut) {
                 scale = sBigHitExplosions[i].radius;
             }
-
             xVec3 position = sBigHitExplosions[i].ffeMat.pos;
             sphere_damage(
                 sBigHitExplosions[i].owner, position, scale, sBigHitExplosions[i].damage, sBigHitExplosions[i].damage,
                 sBigHitExplosions[i].damage, BIG_HIT_AWAY_KNOCKBACK, BIG_HIT_UP_KNOCKBACK, zHS_ENEMY_FLYBACK);
-
             xMat4x3 model_mat = sBigHitExplosions[i].ffeMat;
             model_mat.right *= scale;
             model_mat.up *= scale;
@@ -1084,7 +1056,6 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
                 sBigHitExplosions[i].ffe->EmitRandomRipple(0.75f);
                 sBigHitExplosions[i].rippleTimer = 0.2f;
             }
-
             sBigHitExplosions[i].ffe->Move(model_mat);
             sBigHitExplosions[i].ffe->Update(dt);
 
@@ -1101,7 +1072,6 @@ void zNPCProjectileGrubBigHitExplosionRender()
     if (!sBigHitExplosions) {
         return;
     }
-
     for (S32 i = 0; i < MAX_BIG_HIT_EXPLOSIONS; i++) {
         if (sBigHitExplosions[i].active) {
             if (sBigHitExplosions[i].modelCurrLife > 0.0f && sBigHitExplosions[i].model) {

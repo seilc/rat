@@ -88,7 +88,6 @@ namespace
             leftNormal.assign(portal[0].y - startPoint.y, -(portal[0].x - startPoint.x));
             rightNormal.assign(-(portal[1].y - startPoint.y), portal[1].x - startPoint.x);
         }
-
         start.AdvanceThroughPortal(portalSide);
         return GetMeshDirection(start, destination, radius, leftNormal, rightNormal);
     }
@@ -155,7 +154,6 @@ void zMeshNavigationCommon::DetermineSteeringDirection(xEnt* entity, const zMesh
     xVec3 entPos = entCircle.GetCenter();
 
     zMeshCircle* danglingList = threatCircle.GetMesh()->GetNearbyCircles(threatPos, threatCircle.GetRadius(), STEERING_FAKE_VELOCITY, threatCircle.ownerEntity, entity, 0xF);
-
     zMeshCircle* clusterList = &threatCircle;
     clusterList->nextNearbyCircle = NULL;
     zMeshCircle* endOfClusterList = clusterList;
@@ -167,7 +165,6 @@ void zMeshNavigationCommon::DetermineSteeringDirection(xEnt* entity, const zMesh
             zMeshCircle* nextDanglingCircle = currentDanglingCircle->nextNearbyCircle;
             xVec3 pos1 = circleToCheck->GetCenter();
             xVec3 pos2 = currentDanglingCircle->GetCenter();
-
             xVec3 diff;
             diff.Sub(pos1, pos2);
             F32 noIntersectDist2 = entCircle.GetRadius() + currentDanglingCircle->GetRadius() + circleToCheck->GetRadius();
@@ -184,7 +181,6 @@ void zMeshNavigationCommon::DetermineSteeringDirection(xEnt* entity, const zMesh
             } else {
                 prevDanglingCircle = currentDanglingCircle;
             }
-
             currentDanglingCircle = nextDanglingCircle;
         }
         circleToCheck = circleToCheck->nextNearbyCircle;
@@ -228,7 +224,6 @@ void zMeshNavigationCommon::DetermineSteeringDirection(xEnt* entity, const zMesh
 zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPosition* meshPosition, const zMeshCircle& my_circle, const xVec2& dir, xVec2& newDir)
 {
     xVec2 resultDir;
-
     xASSERT_L(323, meshPosition && meshPosition->Valid());
     if (!meshPosition || !meshPosition->Valid()) {
         xVec2Copy(&newDir, &dir);
@@ -296,7 +291,6 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
         xDrawLine(myCenter.x, myCenter.y, myCenter.z, myCenter.x + 10.0f * dir.x, myCenter.y, myCenter.z + 10.0f * dir.y);
     }
 #endif
-
     if (threatCircle) {
 #if DEBUG || RELEASE
         if (STEERING_DEBUG_RENDER) {
@@ -328,7 +322,6 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
         if (entity->baseType == eBaseTypePlayer) {
             scale *= 0.4f;
         }
-
 #if DEBUG || RELEASE
         if (STEERING_DEBUG_RENDER) {
             xVec3 myCenter = my_circle.GetCenter();
@@ -345,7 +338,6 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
     } else {
         xVec2Copy(&newDir, &dir);
     }
-
     return threatCircle;
 }
 
@@ -583,7 +575,8 @@ void zMeshNavigationCommon::SimpleSweptSphereCollide(xEnt& ent, const xSphere& s
             stuckCollisions++;
         }
 
-        SweptSphereCollideComputeResponse(stuckCollisions, sceneCollide, depth, currentDir, remainingDPos);
+        SweptSphereCollideComputeResponse(stuckCollisions, sceneCollide, depth, currentDir,
+                                          remainingDPos);
 
         currentDir = remainingDPos;
         currentDist = Normalize(currentDir);

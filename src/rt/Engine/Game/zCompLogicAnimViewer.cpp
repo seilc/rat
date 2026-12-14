@@ -62,18 +62,15 @@ public:
         EndTo(endAt);
         copy(work, start, end);
     }
-
     void Skip(char c)
     {
         if (*end && *end == c)
             end++;
     }
-
     const char* TokenAsStr()
     {
         return work;
     }
-
     S32 TokenAsInt()
     {
         return atoi(TokenAsStr());
@@ -84,7 +81,6 @@ public:
         end = ToChar(start, c);
         return end;
     }
-
     const char* StartSkip(char c)
     {
         start = SkipChar(end, c);
@@ -97,14 +93,12 @@ public:
             str++;
         return str;
     }
-
     static const char* SkipChar(const char* str, char c)
     {
         while (*str && *str == c)
             str++;
         return str;
     }
-
     static void copy(char* dest, const char* start, const char* end)
     {
         if (start != end)
@@ -133,7 +127,6 @@ public:
         timeScale = 1.0f;
         frame = CalcFrame(model->Anim->Single);
     }
-
     F32 PreUpdate(F32 dt)
     {
         if (pendingStep) {
@@ -164,7 +157,6 @@ public:
         }
         return timeToAdvance;
     }
-
     F32 Update()
     {
         if (timeToAdvance > 0.0f) {
@@ -184,7 +176,6 @@ public:
             timeToAdvance = 1.0f / 30.0f - remainder;
         }
     }
-
     void Resume() { paused = false; }
 
     void AdvanceOneStep()
@@ -222,17 +213,14 @@ private:
     bool needsAligning;
     xModelInstance* model;
 };
-
 void AnimFrameStepper::TweakCB_SingleStep(const tweak_info& info)
 {
     ((AnimFrameStepper*)info.context)->AdvanceOneStep();
 }
-
 void AnimFrameStepper::TweakCB_SingleStepEnter(const tweak_info& info)
 {
     ((AnimFrameStepper*)info.context)->Pause();
 }
-
 void AnimFrameStepper::TweakCB_SingleStepExit(const tweak_info& info)
 {
     ((AnimFrameStepper*)info.context)->Resume();
@@ -278,7 +266,6 @@ public:
             mHasInfo = false;
             mAnimState = NULL;
         }
-
         void SetFileName(const char* filename)
         {
             strncpy(mFileName, filename, sizeof(mFileName) - 1);
@@ -299,7 +286,6 @@ public:
             return NULL;
         }
     };
-
     AnimViewerStates();
     S32 NumStates() const { return mNumStates; }
     StateConfig& operator[](S32 i)
@@ -408,13 +394,11 @@ public:
         UpdateTweaks();
 #endif
     }
-
     void Advance() {
         if (mLoopsLeft > 1) {
             mLoopsLeft--;
             return;
         }
-
         mCurStep = NextIndex();
         mLoopsLeft = mSteps[mCurStep].numRepeats;
     }
@@ -444,12 +428,10 @@ void AnimSequence::Step::UpdateTweaks(const xModelInstance* model)
 {
     char frameBuf[16];
     frameBuf[0] = 0;
-
     const xAnimSingle* single = stateCfg->FindSingle(model);
     if (single) {
         sprintf(frameBuf, "[%2d]", AnimFrameStepper::CalcFrame(single));
     }
-
     if (numRepeats > 1)
         sprintf(tweakName, "%s%s[%d]", frameBuf, stateCfg->mFileName, numRepeats);
     else
@@ -462,7 +444,6 @@ void AnimSequence::Step::AddTweaks(const char* prefix, S32 index)
 
     sprintf(buf, "%s%2d Blend", prefix, index + 1);
     xTWEAK(buf, &blendFrames, 0, 60, NULL, NULL, 0x6);
-
     sprintf(buf, "%s%2d Name", prefix, index + 1);
     UpdateTweaks(NULL);
     xTWEAK_MESSAGE(buf, tweakName, NULL, NULL, 0x6);
@@ -525,11 +506,9 @@ bool AnimSequence::Init(const char* seqString, AnimViewerStates& animStates)
             i--;
         }
     }
-
     if (inTime) {
         mSteps[0].blendFrames = frames;
     }
-
     mLoopsLeft = mSteps[0].numRepeats;
     return true;
 }
@@ -557,7 +536,6 @@ public:
         coord_type = XCAM_COORD_CART;
         orient_type = XCAM_ORIENT_EULER;
     }
-
     virtual void update(xScene&, F32 dt)
     {
         if (!zCamGetDebugMode(NULL)) {
@@ -574,7 +552,6 @@ public:
         polar_to_cart(spatial.coord.cart, target, xClampAngle0_2PI(spatial.orient.euler.yaw - M_PI), spatial.orient.euler.pitch, distance);
         refresh_mat();
     }
-
     void Init(const xEnt* targetEnt)
     {
         target = *xEntGetCenter(targetEnt);
@@ -610,7 +587,6 @@ private:
     F32 distance;
     xVec3 target;
 };
-
 const F32 zAnimViewerCamera::MAX_DISTANCE = 30.0f;
 const F32 zAnimViewerCamera::MIN_DISTANCE = 1.0f;
 const F32 zAnimViewerCamera::START_DISTANCE = 9.0f;
@@ -618,9 +594,7 @@ const F32 zAnimViewerCamera::START_PITCH = 15.0f;
 const F32 zAnimViewerCamera::SPEED_PITCH = 1.0f;
 const F32 zAnimViewerCamera::SPEED_YAW = 2.0f;
 const F32 zAnimViewerCamera::SPEED_DISTANCE = 5.0f;
-
 static zAnimViewerCamera sAnimViewerCamera;
-
 zCompLogicAnimViewer::zCompLogicAnimViewer()
 {
 }
@@ -691,7 +665,6 @@ void zCompLogicAnimViewer::Reset()
 {
 }
 #endif
-
 void zCompLogicAnimViewer::AddAllTweaks()
 {
 #if DEBUG || RELEASE
@@ -700,7 +673,6 @@ void zCompLogicAnimViewer::AddAllTweaks()
     static const tweak_callback cb_tweak_autoAction = { NULL, NULL, NULL, TweakCB_AutoAction };
     static const char* autoLabels[MAX_AUTO_VALUES] = { "Off", "On" };
     static const U32 autoValues[MAX_AUTO_VALUES] = { 0, 1 };
-
     xDebugResetTweaks();
     xTWEAK_MESSAGE("AnimViewer|Reload", "Go!", &cb_tweak_reload_ini, NULL, 0x4);
     xTWEAK_MESSAGE("AnimViewer|Action", "Go!", &cb_tweak_action, NULL, 0x4);
@@ -732,12 +704,10 @@ void zCompLogicAnimViewer::TweakCB_ReloadINI(const tweak_info&)
     ReadINI(true);
     mNeedTweaks = 1;
 }
-
 void zCompLogicAnimViewer::TweakCB_Action(const tweak_info&)
 {
     mActionPressed = true;
 }
-
 void zCompLogicAnimViewer::TweakCB_AutoAction(const tweak_info&)
 {
     mAutoAction = !mAutoAction;
@@ -800,7 +770,6 @@ void zCompLogicAnimViewer::Update(xScene*, F32 dt)
     if (!sAnimViewerCamera.started()) {
         zCamAdd(sAnimViewerCamera, true);
     }
-
     if (mNeedTweaks && --mNeedTweaks == 0) {
         AddAllTweaks();
     }
@@ -827,7 +796,6 @@ void zCompLogicAnimViewer::Update(xScene*, F32 dt)
             transition = true;
         }
     }
-
     if (transition) {
         zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
         if (compNPCEntity) {
@@ -843,7 +811,6 @@ void zCompLogicAnimViewer::Update(xScene*, F32 dt)
             }
         }
     }
-
     sAnimSequence.Update(sAnimFrameStepper.Update());
 }
 

@@ -36,7 +36,6 @@ void zNPCStirringRemy::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
@@ -46,6 +45,5 @@ void zNPCStirringRemy::Render()
     if (compNPCEntity) {
         compNPCEntity->Render();
     }
-
     DebugRenderAllComponents();
 }

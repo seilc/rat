@@ -99,7 +99,6 @@ zCamPreset* zCamPreset::find_preset(bool scene_prepare)
         if (has_checkpoint && !preset->at_checkpoint()) {
             continue;
         }
-
         F32 dist2 = preset->distance2(to);
         if (dist2 < best_dist2) {
             best_dist2 = dist2; best_preset = preset;
@@ -127,7 +126,6 @@ bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
     PKRAssetTOCInfo ainfo;
     S32 found = xSTGetAssetInfo(asset->checkpoint, &ainfo);
     xASSERT_FMT_L(145, found, "Camera Preset %s - Could not find checkpoint: 0x%08x.", xSTAssetNameOrID(asset->id), asset->checkpoint);
-
     xBaseAsset* checkpoint = (xBaseAsset*)ainfo.mempos;
     U32 type = ainfo.typeref->typetag;
     if (type == 'PLYR') {
@@ -143,7 +141,6 @@ bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
     } else {
         xASSERT_L(169, false && "Unexpected checkpoint type.");
     }
-
     return false;
 }
 
@@ -249,7 +246,6 @@ void zCamPreset::add_tweaks()
     const U32* player_ids, * pointer_ids;
     U32 players = zSceneGetAssetTweakMap(player_labels, player_ids, 'PLYR', 0);
     U32 pointers = zSceneGetAssetTweakMap(pointer_labels, pointer_ids, 'DYNA', xStrHash(pointer_asset::type_name()));
-
     pointers--;
     pointer_labels++;
     pointer_ids++;

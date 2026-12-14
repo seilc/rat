@@ -90,11 +90,9 @@ static void DetectLeakStreamOpen(U32 sndID, const char* name)
     }
     *pChk = sndID;
 }
-
 static void DetectLeakStreamClose(U32 sndID)
 {
     gNumStreamsClosed++;
-
     for (U32 i = 0; i < MAX_CHK_STREAMS; i++) {
         if (sndID == gChkStreams[i]) {
             gChkStreams[i] = 0;
@@ -181,7 +179,6 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
     U32 uFileSize = 0;
     const char* hipname = xST_xAssetID_HIPFullPath(rAssetInfo.aid);
     xASSERT_L(266, hipname);
-
     xFile hopFile;
     U32 open = iFileOpen(hipname, IFILE_READ, &hopFile);
 
@@ -191,7 +188,6 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
     iFileRead(&hopFile, &rSoundAsset, sizeof(gcSoundInfoAsset));
 
     xASSERT_L(275, rSoundAsset.uSoundInfoID);
-
     U32 dataBufferSize = 0;
     dataBufferSize += rSoundAsset.nFSBFiles * sizeof(S32);
     dataBufferSize += rSoundAsset.nWavFiles * sizeof(gcWavInfo);
@@ -232,13 +228,11 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
 
         iprintf("%s static file size %f\n", hipname, uStaticBufferLength / 1024.0f);
 
-        rSoundAsset.pFMusicMod = FMUSIC_LoadSongEx(hipname, rSoundAsset.pFSBFileArray[0], uStaticBufferLength,
-                                                   FSOUND_NONBLOCKING | FSOUND_GCADPCM, NULL, 0);
+        rSoundAsset.pFMusicMod = FMUSIC_LoadSongEx(hipname, rSoundAsset.pFSBFileArray[0], uStaticBufferLength, FSOUND_NONBLOCKING | FSOUND_GCADPCM, NULL, 0);
         if (!rSoundAsset.pFMusicMod) {
             iprintf("failed static music load in %s\n", hipname);
             xFAIL_MSG_L(331, "failed static music load ");
         }
-
         volatile S32 nOpenState = FMUSIC_GetOpenState(rSoundAsset.pFMusicMod);
 
         while (nOpenState == -2) {
@@ -249,7 +243,6 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
             }
             iVSync();
         }
-
         switch (nOpenState) {
         case 0:
             iprintf("soundbank in %s loaded!\n", hipname);
@@ -277,7 +270,6 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
 
     return retval;
 }
-
 static bool unloadSoundInfoAsset(U32 uInfoArrayIndex)
 {
     gcSoundInfoAsset& rSoundAsset = sinfoArray[uInfoArrayIndex];
@@ -467,7 +459,6 @@ S8 iSndExternalCB(FSOUND_STREAM* stream, void* buff, S32 len, void* userdata)
         bytesToConsume -= len;
         pData = (U8*)pData + len;
     }
-
     bool retval = setBytesToConsume(stream, bytesToConsume);
     xASSERT_L(628, retval);
 
@@ -535,12 +526,10 @@ bool iSndPlay(xSndVoiceInfo* vp)
     gcSoundInfoAsset* pSoundBankInfo = NULL;
     iSndFileInfo* pSndInfo = vp->pSndFileInfo;
     FSOUND_SAMPLE* pSample;
-
     if (!(vp->flags & xSnd_CUTSCENE)) {
         if (!pSndInfo) {
             goto failed;
         }
-
         pSoundBankInfo = &sinfoArray[pSndInfo->uSoundInfoIndex];
         xASSERT_L(749, pSndInfo->uFSBIndex < pSoundBankInfo->nFSBFiles);
     }
@@ -562,9 +551,7 @@ bool iSndPlay(xSndVoiceInfo* vp)
             if (!pHeader) {
                 goto failed;
             }
-
-            vp->ps.pStream = FSOUND_Stream_Create(iSndExternalCB, 0x4000, uOpenMode | FSOUND_MONO, pHeader->sample_rate,
-                                                  (void*)vp->assetID);
+            vp->ps.pStream = FSOUND_Stream_Create(iSndExternalCB, 0x4000, uOpenMode | FSOUND_MONO, pHeader->sample_rate, (void*)vp->assetID);
             if (!vp->ps.pStream) {
 #if DEBUG
                 iprintf("Failed to create stream %d name = %s\n", vp->sndID.GetID(), xSTAssetName(vp->assetID));
@@ -574,7 +561,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
 #if DEBUG
             DetectLeakStreamOpen(vp->sndID.GetID(), xSTAssetName(vp->assetID));
 #endif
-
             xASSERT_L(784, vp->ps.pStream);
             bool retval = initBytesToConsume(vp->ps.pStream);
             xASSERT_L(786, retval == TRUE);
@@ -614,7 +600,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
                                   xSTAssetName(vp->assetID));
                     goto failed;
                 }
-
 #if DEBUG
                 DetectLeakStreamOpen(vp->sndID.GetID(), xSTAssetName(vp->assetID));
 #endif
@@ -625,7 +610,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
 
                 vp->flags = 0;
                 xASSERT_L(839, vp->ps.nChannel == -1);
-
                 U32 nIndex;
                 for (nIndex = 0; nIndex < MAX_TEMP_STREAMS; nIndex++) {
                     if (!pTempStreams[nIndex]) {
@@ -642,7 +626,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
                 iprintf("failed to find free voice, need to fix!!!\n");
                 goto failed;
             }
-
             iSndSetVol(pVoice, pVoice->vol);
             return true;
         }
@@ -656,7 +639,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
         if (!pSample) {
             goto failed;
         }
-
         U32 samplemode = 0;
         if (vp->flags & xSnd_CALC3D)
             samplemode = FSOUND_HW3D;
@@ -672,7 +654,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
         if (nChannel == -1) {
             goto failed;
         }
-
         xASSERT_L(894, nChannel!= -1);
         vp->ps.nChannel = nChannel;
     }
@@ -714,7 +695,6 @@ bool iSndPlay(xSndVoiceInfo* vp)
     }
     iSndSetVol(&gSnd.voice[nRawChanZero], gSnd.voice[nRawChanZero].vol);
     return iSndPlayDone(&gSnd.voice[nRawChanZero]);
-
 failed:
     return false;
 }
@@ -746,7 +726,6 @@ static bool iSndPlayDone(xSndVoiceInfo* vp)
         S8 bOK = FSOUND_3D_SetAttributes(gSnd.voice[nRawChanZero].ps.nChannel, (F32*)&vPosInvX, NULL);
         xASSERT_L(997, bOK);
     }
-
     if (m_eCurrentEffect == xSndEffect_CAVE) {
         if (gSnd.voice[nRawChanZero].flags & xSnd_EFFECTS) {
             if (!sReverbSetup) {
@@ -845,7 +824,6 @@ xSndVoiceInfo* iSndGetFreeVoiceInfo(U32 priority, S32 flags)
         if (!iSndGetFreeStreamInfo(priority))
             return NULL;
     }
-
     U32 lo_priority = 0xFFFFFFFF;
     U32 lo_voice = 0;
     S32 voiceIsUnused = FALSE;
@@ -863,13 +841,11 @@ xSndVoiceInfo* iSndGetFreeVoiceInfo(U32 priority, S32 flags)
             break;
         }
     }
-
 #if DEBUG
     if (i == ISND_MAX_VOICES) {
         iprintf("Voices are maxed. Channel %d : priority %d vs. PRI %d\n", lo_voice, lo_priority, priority);
     }
 #endif
-
     if (voiceIsUnused || priority >= lo_priority) {
         if (gSnd.voice[lo_voice].ps.nChannel != -1) {
             U32 loopMode = FSOUND_GetLoopMode(gSnd.voice[lo_voice].ps.nChannel);
@@ -880,13 +856,11 @@ xSndVoiceInfo* iSndGetFreeVoiceInfo(U32 priority, S32 flags)
                 iSndStop(&gSnd.voice[lo_voice], true);
             }
         }
-
         if (gSnd.voice[lo_voice].ps.nChannel != -1 && FSOUND_IsPlaying(gSnd.voice[lo_voice].ps.nChannel))
             return NULL;
         gSnd.voice[lo_voice].ps.nChannel = -1;
         return &gSnd.voice[lo_voice];
     }
-
     return NULL;
 }
 
@@ -913,7 +887,6 @@ void iSndUpdate()
             }
 
             xASSERT_L(1231, nOpenState == 0);
-
             bool bCloseStream = false;
             if (pTempStreams[i]->flags & xSnd_ACTIVE) {
                 S32 nChannel = FSOUND_Stream_PlayEx(FSOUND_FREE, pTempStreams[i]->ps.pStream, NULL, TRUE);
@@ -921,7 +894,6 @@ void iSndUpdate()
                 if (nChannel != -1) {
                     S32 nRawChanZero = FSOUND_GetSubChannel(nChannel, 0);
                     xASSERT_L(1249, nRawChanZero > -1);
-
 #if DEBUG
                     iprintf("pTempStream[%d] %d landed at chn:%d\n", i, pTempStreams[i]->sndID.GetID(), nRawChanZero);
 #endif
@@ -937,14 +909,12 @@ void iSndUpdate()
             } else {
                 bCloseStream = true;
             }
-
             if (bCloseStream) {
 #if DEBUG
                 iprintf("Closing pTempStream[%d] %d ", i, pTempStreams[i]->sndID.GetID());
                 DetectLeakStreamClose(pTempStreams[i]->sndID.GetID());
                 iprintf("\n");
 #endif
-
                 S8 closed = FSOUND_Stream_Close(pTempStreams[i]->ps.pStream);
                 xASSERT_L(1276, closed);
                 pTempStreams[i]->ps.pStream = NULL;
@@ -1018,8 +988,7 @@ void iSndUpdate()
 
     xVec3 vListenerPosInvX = gSnd.pos;
     vListenerPosInvX.x = -vListenerPosInvX.x;
-    FSOUND_3D_Listener_SetAttributes((F32*)&vListenerPosInvX, NULL, -gSnd.at.x, gSnd.at.y, gSnd.at.z, -gSnd.up.x,
-                                     gSnd.up.y, gSnd.up.z);
+    FSOUND_3D_Listener_SetAttributes((F32*)&vListenerPosInvX, NULL, -gSnd.at.x, gSnd.at.y, gSnd.at.z, -gSnd.up.x, gSnd.up.y, gSnd.up.z);
     FSOUND_Update();
 
     FSOUND_GetMemoryStats(&gCurrSoundMemoryUsed, &gHighwaterSoundMemoryUsed);

@@ -115,7 +115,6 @@ bool zBehaviorManager::systemEvent(xBase* from, xBase* to, U32 to_event, const F
             return true;
         }
     }
-
     behavior_node* node = behaviorEndOfList;
     while (node != &behaviorList) {
         xASSERT_L(152, node->data);
@@ -123,7 +122,6 @@ bool zBehaviorManager::systemEvent(xBase* from, xBase* to, U32 to_event, const F
             if (node->data->systemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id))
                 return true;
         }
-
         node = node->previous;
     }
     return false;
@@ -473,18 +471,15 @@ bool zBehaviorManager::TestForJumpBehaviorChange(F32)
         tranData.contextDataF32[0] = landPoint.x;
         tranData.contextDataF32[1] = landPoint.y;
         tranData.contextDataF32[2] = landPoint.z;
-
         xVec3 boxUpperWorld;
         xMat4x3ToWorld(&boxUpperWorld, &isectrigger->frame->mat, &isectrigger->triggerBox.upper);
         tranData.contextDataF32[3] = boxUpperWorld.y - npcPos.y;
         PushTransient(getJumpBehavior(), &tranData);
         return true;
     }
-
     if (npc->inJumpVolume && !isectrigger) {
         npc->inJumpVolume = false;
     }
-
     return false;
 }
 
@@ -501,7 +496,6 @@ bool zBehaviorManager::TestForShieldBehaviorChange(F32)
     if (!((zNPCCommon*)getCurrentBehavior()->getOwner())->ShieldHasEnergyToDeploy()) {
         return false;
     }
-
     xVec3 poi;
     U32 shieldDir = zNPCDodgeListGetDodgeDirection(getCurrentBehavior()->getOwner(), poi);
     if (shieldDir == 0) {
@@ -574,7 +568,6 @@ bool zBehaviorManager::testForCompleteChange(F32)
         PopTransient();
         return true;
     }
-
     return false;
 }
 
@@ -863,7 +856,6 @@ bool behavior::isAnimStateStopped(U32 stateID, xModelInstance* model) const
     if (astate->Flags & AnimState_EndMask) {
         return false;
     }
-
     return model->Anim->Single->Time >= astate->Data->Duration && model->Anim->Single->CurrentSpeed == 0.0f;
 }
 
@@ -892,21 +884,18 @@ void behavior::setAnimState(U32 new_stateID, F32 blend, xModelInstance* model)
     if (!model) {
         model = owner->model;
     }
-
     xAnimTransition* transition = xAnimTempTransitionAlloc();
     if (0.0f == blend) {
         transition->BlendRecip = 0.0f;
     } else {
         transition->BlendRecip = 1.0f / blend;
     }
-
     transition->Dest = xAnimTableGetStateID(model->Anim->Table, new_stateID);
 
     xASSERT_FMT_L(1270, (transition->Dest), "0x%08x - destination state doesn't exists, fix me now !", new_stateID);
     if (transition->Dest) {
         xAnimPlayStartTransition(model->Anim, transition);
     }
-
     zNPC_STORE_ANIM_CHANGE((zNPCCommon*)owner);
 }
 
@@ -925,14 +914,12 @@ void behavior::setAnimState(U32 new_stateID, F32 blend, F32 dest_time, xModelIns
     if (!model) {
         model = owner->model;
     }
-
     xAnimTransition* transition = xAnimTempTransitionAlloc();
     if (0.0f == blend) {
         transition->BlendRecip = 0.0f;
     } else {
         transition->BlendRecip = 1.0f / blend;
     }
-
     transition->Dest = xAnimTableGetStateID(model->Anim->Table, new_stateID);
     transition->DestTime = dest_time;
 
@@ -940,7 +927,6 @@ void behavior::setAnimState(U32 new_stateID, F32 blend, F32 dest_time, xModelIns
     if (transition->Dest) {
         xAnimPlayStartTransition(model->Anim, transition);
     }
-
     zNPC_STORE_ANIM_CHANGE((zNPCCommon*)owner);
 }
 
@@ -1056,10 +1042,8 @@ void behavior::insertTest(behavior* oldDestBehavior1, testFunc oldTestFunc1, beh
             node->next = insert_node;
             return;
         }
-
         node = node->next;
     }
-
     xASSERT_FMT_L(1446, 0, "Attempted to insert a state change test between two tests but at least one of them doesn't exist or they are in the wrong order.");
 }
 
@@ -1120,7 +1104,6 @@ bool behavior::isAttackState()
     if (behaviorFlags & zBEHAVIORFLAG_Attack) {
         return true;
     }
-
     return false;
 }
 
@@ -1131,7 +1114,6 @@ void zBehaviorManager::PushTransient(behavior* pushTransient, zTransientNodeData
     if (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable) {
         return;
     }
-
     xASSERT_L(1533, pushTransient);
     xASSERT_L(1534, transientTotal < transientMax);
 
@@ -1188,7 +1170,6 @@ void zBehaviorManager::PopTransient()
         enteredBehavior = 1;
         behaviorCurrentNonTransient->enterBehavior(poppedTransient);
     }
-
     ResetTimeInState();
 }
 

@@ -27,7 +27,6 @@ void zGooInit(S32 nobj)
     zgoo_gps = (zGooParams*)xMEMALLOC_L(nobj * sizeof(zGooParams), 0, eMemMgrTag_ScreenFX, 0, 29);
 
     xASSERT_L(31, zgoo_gps);
-
     zgoo_ngps = nobj;
     xASSERT_L(33, zgoo_nused == 0);
 }
@@ -56,13 +55,11 @@ S32 zGooAdd(xEnt* obj, F32 depth, S32 freezeGroup)
             return 1;
         }
     }
-
     if (zgoo_nused >= zgoo_ngps) {
         xASSERT_FMT_L(89, 0, "zGooAdd: out of space, cant add ent %s.", xSTAssetNameOrID(obj->id));
 
         return 0;
     }
-
     xASSERT_L(93, obj);
     if (depth < 0.0f) {
         xOutWarn("GAME", "%s: hmm, depth was supposed to be > 0...\n", __FUNCTION__);

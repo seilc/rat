@@ -53,7 +53,6 @@ namespace
         void add_tweaks() {}
 #endif
     } // namespace tweak
-
     struct ring_type
     {
         S32 sort_key;
@@ -75,18 +74,15 @@ namespace
         F32 dsin;
         xColor color0;
         xColor color1;
-
         void set_sort_key(S32 raster_id, S32 emitter_id, S32 ring_id)
         {
             sort_key = (raster_id << 24) | (emitter_id << 16) | ring_id;
         }
     };
-
     struct emitter_id_node
     {
         emitter_id_node* next;
     };
-
 #if DEBUG || RELEASE
     struct debug_info
     {
@@ -96,7 +92,6 @@ namespace
         F32 repeat_time;
     };
 #endif
-
     class module_type
     {
     public:
@@ -120,7 +115,6 @@ namespace
         void debug_init();
         void debug_update(F32 dt);
 #endif
-
         bool rings_full() const
         {
             return rings_used >= rings_max;
@@ -186,7 +180,6 @@ struct zSmashRingEmitter::activity_data
     F32 alpha1_start;
     F32 dalpha1;
 };
-
 module_type::module_type(S32 rings_max, S32 ring_emitters_max, bool tweak_alloc)
     : rings_max(rings_max), ring_emitters_max(ring_emitters_max), emitter_ids_max(ring_emitters_max)
 {
@@ -235,11 +228,9 @@ void module_type::update(F32 dt)
 
     for (; ring_emitter != end_ring_emitter; ring_emitter++)
         ring_emitter->owner->update(dt);
-
     if (rings_used > 0) {
         update_rings(dt);
     }
-
     debug_update(dt);
 }
 
@@ -280,7 +271,6 @@ S32 module_type::get_raster_id(RwRaster* raster)
 S32 module_type::alloc_emitter_id()
 {
     xASSERT_L(255, emitter_id_head != 0);
-
     S32 id = emitter_id_head - emitter_id_buffer;
     emitter_id_head = emitter_id_head->next;
     return id;
@@ -289,7 +279,6 @@ S32 module_type::alloc_emitter_id()
 void module_type::free_emitter_id(S32 id)
 {
     xASSERT_L(263, (id >= 0) && (id < emitter_ids_max));
-
 #if DEBUG || RELEASE
     emitter_id_node* it = emitter_id_head;
     for (; it; it = it->next) {
@@ -297,7 +286,6 @@ void module_type::free_emitter_id(S32 id)
         xASSERT_L(269, id != check_id);
     }
 #endif
-
     emitter_id_node* node = emitter_id_buffer + id;
     node->next = emitter_id_head;
     emitter_id_head = node;
@@ -339,7 +327,6 @@ void module_type::free_ring(ring_type* ring)
     if (tail != ring) {
         *ring = *tail;
     }
-
     flag.sort_rings = false;
 }
 
@@ -491,7 +478,6 @@ void module_type::debug_update(F32 dt)
             debug->test_ring_center = xEntGetFrame(CURPLAYERS[0])->pos;
             debug->test_ring_center.y += tweak::debug::test_ring::yoffset;
         }
-
         if (!debug->test_ring_emitter.active()) {
             debug->repeat_time += dt;
             if (debug->repeat_time >= tweak::debug::test_ring::repeat_delay) {
@@ -691,7 +677,6 @@ void zSmashRingEmitter::activate()
         return;
     if (module->ring_emitters_used >= module->ring_emitters_max)
         return;
-
     act = alloc_activity();
     act->owner = this;
     act->emitter_id = module->alloc_emitter_id();
@@ -712,7 +697,6 @@ void zSmashRingEmitter::add_config_tweaks(const char* prefix, config_type& cfg, 
     const char** texture_labels;
     const U32* texture_ids;
     U32 textures = zSceneGetTextureTweakMap(texture_labels, texture_ids);
-
     xAUTOTWEAK_SELECT_MEMBER(prefix, cfg., texture, texture_labels, texture_ids, textures, cb, context, 0, true);
     xAUTOTWEAK_MEMBER(prefix, cfg., texture_repeats, 1, 1000, cb, context, 0, true);
     xAUTOTWEAK_MEMBER(prefix, cfg., radius_inner, 0.0f, 100000.0f, cb, context, 0, true);

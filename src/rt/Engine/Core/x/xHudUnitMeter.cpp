@@ -47,7 +47,6 @@ unit_meter_widget::unit_meter_widget(const unit_meter_asset& a)
         registered = true;
         xTWEAK("Temp|HUD Unit Anim Delta", &tweak_anim_time_delta, 0.0f, 10.0f, NULL, NULL, 0);
     }
-
     res.offset.x = NSCREENX(a.offset.x);
     res.offset.y = NSCREENY(a.offset.y);
 }
@@ -81,11 +80,9 @@ static const tweak_callback tweakOffsetY = {
     NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, normalizedToScreenY, screenToNormalizedY
 };
 #endif
-
 void unit_meter_widget::setup()
 {
     presetup();
-
 #if DEBUG || RELEASE
     char name[128];
     sprintf(name, "HUD|%s|%s|", category(), xSTAssetName((void*)a));
@@ -94,7 +91,6 @@ void unit_meter_widget::setup()
     zAUTOTWEAK(prefix, "Offset \001X", &res.offset.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, 2);
     zAUTOTWEAK(prefix, "Offset \001Y", &res.offset.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, 2);
 #endif
-
     char tempString[128];
     S32 i;
     char* modelName[NUM_METER_MODELS] = { "ModelEmpty", "ModelFull" };

@@ -107,7 +107,6 @@ void iQueueLineList(xColor color, RwV3d* verts, U32* indices, RwMatrix* mat, U32
 
         xColorCopy((xColor*)&gLineVerts[i].r, color);
     }
-
     gNumLineVerts = maxi;
 }
 
@@ -125,7 +124,6 @@ void iDrawEnd()
 
     if (gNumShadedVerts < 3)
         return;
-
     RwInt32 cullstate, ztest;
     RwRenderStateGet(rwRENDERSTATECULLMODE, &cullstate);
     RwRenderStateGet(rwRENDERSTATEZTESTENABLE, &ztest);
@@ -147,7 +145,6 @@ void iDrawShadedQuad(xColor color, RwMatrix* mat, xVec3* v1, xVec3* v2, xVec3* v
     RwCamera* camera = globals.screen->icam;
     RwIm3DVertex* v3d;
     U32 maxi = gNumShadedVerts + 6;
-
     if (maxi >= MAX_SHADED_VERTS) {
         return;
     }
@@ -169,7 +166,6 @@ void iDrawShadedQuad(xColor color, RwMatrix* mat, xVec3* v1, xVec3* v2, xVec3* v
         eyedelta.y = cammat->pos.y - v1->y;
         eyedelta.z = cammat->pos.z - v1->z;
         eyedot = xVec3Dot(&eyedelta, &normal);
-
         if (cullmode == IDRAW_CULL_BACK && eyedot < 0.0f)
             return;
         if (cullmode == IDRAW_CULL_FRONT && eyedot > 0.0f) {
@@ -179,7 +175,6 @@ void iDrawShadedQuad(xColor color, RwMatrix* mat, xVec3* v1, xVec3* v2, xVec3* v
 
     if (mat) {
         xVec3 pos;
-
         xMat4x3ToWorld(&pos, (xMat4x3*)mat, v1);
         v3d[0].x = pos.x;
         v3d[0].y = pos.y;

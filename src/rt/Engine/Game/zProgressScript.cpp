@@ -30,9 +30,7 @@ void zProgressScript_Init(xBase* b, xProgressScriptAsset* sasset)
     } else {
         s->link = NULL;
     }
-
     s->events = (xProgressScriptEventAsset*)(s->sasset + 1);
-
     s->numFlagWords = (sasset->eventCount >> 5) + 1;
     s->flags = (U32*)xMEMALLOC_L(s->numFlagWords * sizeof(U32), 0, eMemMgrTag_Event, sasset->id, 73);
 
@@ -48,7 +46,6 @@ void zProgressScript_Reset(zProgressScript* s)
 
     s->percent = 0.0f;
     s->current = 0;
-
     for (S32 i = 0; i < s->numFlagWords; i++) {
         s->flags[i] = 0;
     }

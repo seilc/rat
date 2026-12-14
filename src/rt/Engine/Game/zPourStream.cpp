@@ -88,10 +88,8 @@ char* zPourStreamParticleSystemNames[MAX_POUR_TEXTURES] = {
     "zPourStreamParticleSystem:7",
     "zPourStreamParticleSystem:8"
 };
-
 } // namespace zFX
 #endif
-
 void zFX::zPourStreamParticleSystem::scene_setup()
 {
     for (U32 i = 0; i < numTextureSystems; i++) {
@@ -109,7 +107,6 @@ void zFX::zPourStreamParticleSystem::scene_setup()
         textureSystems[i].system_id = xPARTICLEBATCHADDSYSTEM_NAMED(batch_system, zPourStreamParticleSystemNames[i]);
     }
 }
-
 void zFX::zPourStreamParticleSystem::add_tweaks(const char* prefix, config* dust)
 {
     xAUTOTWEAK_VAR(prefix, dust->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -133,7 +130,6 @@ void zFX::zPourStreamParticleSystem::add_tweaks(const char* prefix, config* dust
     xAUTOTWEAK_VAR(prefix, dust->start_velocity, 0, 0, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, dust->velocity_dir_scale, 0, 0, NULL, NULL, 0, true);
 }
-
 void zFX::zPourStreamParticleSystem::emit(const xVec3& position, const xVec3& normal, F32& emit_remaining,
                                           const xVec3& velocity, F32 dt, config* cfg, F32 velocity_scale,
                                           F32 emit_scale, U32 systemIdx)
@@ -202,7 +198,6 @@ void zFX::zPourStreamParticleSystem::emit(const xVec3& position, const xVec3& no
             time_passed += 1.0f / (cfg->emit_rate * emit_scale);
             p++;
         }
-
         emit -= count;
     }
 }
@@ -256,13 +251,11 @@ S32 zFX::zPourStreamParticleSystem::update(U8* mem, S32 count, ptank_pool& pool_
             } else {
                 pool.uv->y = 0.0f;
             }
-
             if (p->texture_index % 2 == 1) {
                 pool.uv->x = 0.5f;
             } else {
                 pool.uv->x = 0.0f;
             }
-
             pool.uv[1].assign(pool.uv->x + 0.5f, pool.uv->y + 0.5f);
 
             pool.SetRot(p->rot);

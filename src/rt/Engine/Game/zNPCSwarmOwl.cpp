@@ -43,7 +43,6 @@ void zNPCSwarmOwl::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 

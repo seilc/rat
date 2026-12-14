@@ -17,7 +17,6 @@ zDebugTweakBranch* zDebugTweakBranch::Create(const char* name, zDebugTweakBranch
     if (gDebugTweakBranchMemUsed >= 10000) {
         return NULL;
     }
-
     return new (eMemStaticType_0, eMemMgrTag_Debug) zDebugTweakBranch(name, addTweaksFunction);
 }
 

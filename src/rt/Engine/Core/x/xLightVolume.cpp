@@ -37,12 +37,10 @@ void xLightVolume::scene_exit()
 void xLightVolume::reset_all()
 {
     activity_type* act = activities, *end_act = act + activities_used;
-
     for (; act != end_act; act++) {
         xASSERT_L(56, act->owner != 0);
         act->owner->activity = 0;
     }
-
     activities_used = 0;
 }
 
@@ -58,7 +56,6 @@ bool xLightVolume::activate()
 #if DEBUG || RELEASE
     activity_type* act = activities;
     activity_type* end_act = act + activities_used;
-
     for (; act != end_act; act++) {
         xASSERT_L(80, (act->owner != this) && "Added light volume more than once.");
     }
@@ -67,7 +64,6 @@ bool xLightVolume::activate()
     if (activities_used >= MAX_ACTIVE) {
         return false;
     }
-
     activity = &activities[activities_used];
     activities_used++;
     activity->owner = this;
@@ -80,11 +76,9 @@ void xLightVolume::deactivate()
     xASSERT_L(98, activity != 0);
     xASSERT_L(99, (activity >= activities) && (activity < (activities + activities_used)));
     xASSERT_L(100, activity->owner == this);
-
     activities_used--;
 
     activity_type* tail_activity = &activities[activities_used];
-
     if (activity != tail_activity) {
         *activity = *tail_activity;
         activity->owner->activity = activity;

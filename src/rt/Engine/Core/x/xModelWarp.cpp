@@ -76,9 +76,7 @@ namespace {
     {
         RpGeometry* geom = RpAtomicGetGeometry(atomic); xASSERT_L(170, geom != 0);
         xASSERT_L(171, RpGeometryGetNumMaterials(geom) == 1);
-
         RpMaterial* material = RpGeometryGetMaterial(geom, 0); xASSERT_L(172, material != 0);
-
         RpMaterialSetTexture(material, texture);
     }
 
@@ -102,7 +100,6 @@ void xModelWarpSceneEnter()
 {
     camtex.create(512, 256, false, 32, 32);
     camtex.set_background(g_CLEAR);
-
     render_contexts_size = 0;
 
     tweak::add_tweaks();
@@ -130,38 +127,31 @@ void xModelWarpSceneExit()
 void xModelWarpSetEffect(RpAtomic* atomic, const xBox* box, const xFColor* color)
 {
     xASSERT_L(624, render_contexts_size < MAX_ACTIVE);
-
     if (render_contexts_size >= MAX_ACTIVE)
         return;
-
     render_context* old_context = get_render_context(atomic);
     xASSERT_L(628, old_context == 0);
     if (old_context != 0) {
         return;
     }
-
     render_context& context = render_contexts[render_contexts_size];
     render_contexts_size++;
     context.flags = 0;
 
     RpGeometry* geom = RpAtomicGetGeometry(atomic);
     RpMaterial* material = RpGeometryGetMaterial(geom, 0);
-
     context.uvmat = g_I3;
     context.original_atomic = atomic;
     context.atomic = atomic;
-
     context.original_render_callback = RpAtomicGetRenderCallBack(atomic);
     xASSERT_L(651, context.original_render_callback != render_callback);
     RpAtomicSetRenderCallBack(atomic, render_callback);
-
     set_texture(context.atomic, camtex.texture);
 
     if (box) {
         context.flags |= 0x1;
         context.box = *box;
     }
-
     if (color)
         context.color = *color;
     else
@@ -186,7 +176,6 @@ void xModelWarpSphereMapUVsByOffsets(xVec2* uv, S32 verts_size, const xVec3* ver
         xVec3 offset = *vert;
         offset -= center;
         offset.up_normalize();
-
         uv->x = xasin(offset.x) * M_1_PI + 0.5f;
         uv->y = -(xasin(offset.y) * M_1_PI + 0.5f);
     }
@@ -197,9 +186,7 @@ void xModelWarpSphereMapUVs(RpAtomic* atomic, bool use_normals)
     RpGeometry* geom = RpAtomicGetGeometry(atomic);
     S32 verts_size = RpGeometryGetNumVertices(geom);
     RpMorphTarget* mt = RpGeometryGetMorphTarget(geom, 0);
-
     RpGeometryLock(geom, rpGEOMETRYLOCKTEXCOORDS);
-
     const xVec3* vert = (const xVec3*)RpMorphTargetGetVertices(mt);
     const xVec3* norm = (const xVec3*)RpMorphTargetGetVertexNormals(mt);
     xVec2* uv = (xVec2*)RpGeometryGetVertexTexCoords(geom, rwTEXTURECOORDINATEINDEX0);

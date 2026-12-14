@@ -8,14 +8,12 @@
 zCamPoolBase::zCamPoolBase() : mNumCameras(0), mNextCamera(0)
 {
 }
-
 void zCamPoolBase::SceneExit()
 {
     for (S32 i = 0; i < mNumCameras; i++)
         mCameras[i]->destroy();
     mNumCameras = 0;
 }
-
 void zCamPoolBase::AddCamera(xCam* newCam, const char* tweakPrefix)
 {
     if (mNumCameras < MAX_POOL_CAMERAS) {
@@ -30,7 +28,6 @@ void zCamPoolBase::AddCamera(xCam* newCam, const char* tweakPrefix)
         }
     }
 }
-
 xCam* zCamPoolBase::GetNextCamera()
 {
     static S32 depth = 0;

@@ -42,7 +42,6 @@ void zUIUserString::DoReset()
         xASSERT_L(58, length <= maxLength);
     }
 }
-
 void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                                   U32 toParamWidgetID)
 {

@@ -122,7 +122,6 @@ static void Decrypt(void* buffer_, U32 size, const void* key_, U32 keySize)
     const U8* key = (const U8*)key_;
     U8 last = 0;
     U32 keyCurrent = 0;
-
     while (size) {
         *buffer = *buffer ^ last ^ key[keyCurrent];
         last = *buffer;
@@ -138,18 +137,15 @@ static void xCMprep(xCreditsData* data)
     if (hdr->magic != 0xBEEEEEEF) {
         return;
     }
-
     xCMhunk* hp; // FAKEMATCH: declaration order
     char* dp;
     xCMcredits* cp;
     xCMpreset* pp;
-
     dp = (char*)(hdr + 1);
     while (dp - (char*)data < hdr->total_size) {
         cp = (xCMcredits*)dp;
         pp = (xCMpreset*)(cp + 1);
         hp = (xCMhunk*)(pp + cp->num_presets);
-
         while ((char*)hp - (char*)cp < cp->credits_size) {
             xASSERT_L(242, hp->preset >= 0 && hp->preset < cp->num_presets);
             xCMpreset* preset = &pp[hp->preset];
@@ -185,10 +181,8 @@ static void xCMprep(xCreditsData* data)
 
             hp = (xCMhunk*)((char*)hp + hp->hunk_size);
         }
-
         dp = (char*)hp;
     }
-
     U32 newState = ((hdr->state & 0x1) == 0) ? 1 : 0;
     hdr->state &= ~0x1;
     hdr->state |= newState;
@@ -225,7 +219,6 @@ static xColor xCMcolor_scale(xColor color, F32 scale)
     a *= scale;
 
     xColorInit(tmp, (U8)r, (U8)g, (U8)b, (U8)a);
-
     return tmp;
 }
 
@@ -312,61 +305,48 @@ static void xCMdump_hunk(xCMhunk* hunk)
 static U32 xCMrender(F32 time, xCreditsData* data)
 {
     xCMhunk* hp; // FAKEMATCH: declaration order
-
     xCMheader* hdr = (xCMheader*)data;
-
     if (!hdr || hdr->magic != 0xBEEEEEEF) {
         return FALSE;
     }
-
     char* dp;
     xCMcredits* cp;
     xCMpreset* pp;
-
     if ((hdr->state & 0x1) == 1) {
         xCMprep(data);
     }
-
     xprintf("credits time %6.2f\n", time);
-
 #if DEBUG || RELEASE
     if (dumpit)
         xCMdump_header(hdr);
 #endif
-
     dp = (char*)(hdr + 1);
     while (dp - (char*)data < hdr->total_size) {
         cp = (xCMcredits*)dp;
-
 #if DEBUG || RELEASE
         if (dumpit) {
             xCMdump_credits(cp);
         }
 #endif
-
         pp = (xCMpreset*)(cp + 1);
-
 #if DEBUG || RELEASE
         if (dumpit)
             for (U32 i = 0; i < cp->num_presets; i++) {
                 xCMdump_preset(&pp[i]);
             }
 #endif
-
         hp = (xCMhunk*)(pp + cp->num_presets);
         while ((char*)hp - (char*)cp < cp->credits_size) {
 #if DEBUG || RELEASE
             if (dumpit)
                 xCMdump_hunk(hp);
 #endif
-
             if (time >= hp->t0 && time <= hp->t1) {
                 xASSERT_L(1107, hp->t1 - hp->t0 > EPSILON);
                 F32 a = (time - hp->t0) / (hp->t1 - hp->t0);
 
                 xASSERT_L(1111, hp->preset < cp->num_presets);
                 xCMpreset* preset = &pp[hp->preset];
-
                 xASSERT_L(1113, preset->align < CM_ALIGN_MAX);
 
                 F32 nx, ny;
@@ -374,7 +354,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                 xASSERT_L(1124, cp->fin.end - cp->fin.start > EPSILON);
                 xASSERT_L(1125, cp->fout.end - cp->fout.start > EPSILON);
-
                 F32 x0, x1, y0, y1, ca;
                 if (a < cp->fin.start || a > cp->fout.end)
                     ca = 0.0f;
@@ -394,7 +373,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                         RwRaster* raster = RwTextureGetRaster(tex->texture);
                         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)raster);
                     }
-
                     nx = tex->x;
                     x0 = nx;
                     y0 = ny;
@@ -419,10 +397,8 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     y1 = (ny + preset->box[1].box.y) * FB_YRES;
 
                     xColor color = xCMcolor_scale(preset->box[1].color, ca);
-
                     basic_rect<F32> bounds = { nx, ny, preset->box[1].box.x, preset->box[1].box.y };
                     xCMScaleBounds(bounds);
-
                     xtextbox tb = xtextbox::create(
                         xfont::create(
                             preset->box[1].font,
@@ -431,7 +407,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                             0.0f,
                             color),
                         bounds);
-
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text2);
                     tb.render();
@@ -451,10 +426,8 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                     y1 = (ny + preset->box[0].box.y) * FB_YRES;
 
                     xColor color = xCMcolor_scale(preset->box[0].color, ca);
-
                     basic_rect<F32> bounds = { nx, ny, preset->box[0].box.x, preset->box[0].box.y };
                     xCMScaleBounds(bounds);
-
                     xtextbox tb = xtextbox::create(
                         xfont::create(
                             preset->box[0].font,
@@ -463,7 +436,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                             0.0f,
                             color),
                         bounds);
-
                     tb.font.shadowColor.a = color.a;
                     tb.set_text(hp->text1);
                     tb.render();
@@ -493,13 +465,10 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                         alignL = 0x1;
                         alignR = 0x0;
                     }
-
                     {
                         xColor colorL = xCMcolor_scale(preset->box[0].color, ca);
-
                         basic_rect<F32> bounds = { nx, ny, preset->box[0].box.x, preset->box[0].box.y };
                         xCMScaleBounds(bounds);
-
                         xtextbox tb = xtextbox::create(
                             xfont::create(
                                 preset->box[0].font,
@@ -509,7 +478,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                                 colorL),
                             bounds,
                             alignL);
-
                         tb.font.shadowColor.a = colorL.a;
                         tb.set_text(hp->text1);
                         tb.render();
@@ -517,10 +485,8 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                     {
                         xColor colorR = xCMcolor_scale(preset->box[1].color, ca);
-
                         basic_rect<F32> bounds = { nx, ny, preset->box[1].box.x, preset->box[1].box.y };
                         xCMScaleBounds(bounds);
-
                         xtextbox tb = xtextbox::create(
                             xfont::create(
                                 preset->box[0].font,
@@ -530,7 +496,6 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                                 colorR),
                             bounds,
                             alignR);
-
                         tb.font.shadowColor.a = colorR.a;
                         tb.set_text(hp->text2);
                         tb.render();
@@ -541,10 +506,8 @@ static U32 xCMrender(F32 time, xCreditsData* data)
                 }
                 }
             }
-
             hp = (xCMhunk*)((char*)hp + hp->hunk_size);
         }
-
         dp = (char*)hp;
     }
 
@@ -565,7 +528,6 @@ void xCMupdate(F32 dt)
     if (!credits_data) {
         return;
     }
-
     F32 scale = dtscale;
 
     for (S32 i = 0; i < k_XPAD_MAX; i++)
@@ -576,7 +538,6 @@ void xCMupdate(F32 dt)
     if (globals.sceneCur->sceneID != IDTAG('M','N','U','S')) {
         port = zUIGetPadPortInitiatedPause();
     }
-
     if (port == -1) {
         S32 startidx = 0;
         while (xTRCPadFindFirst(startidx, TRC_PadActive)) {
@@ -610,7 +571,6 @@ static U32 credits_parentID = 0;
 void xCMstart(xCreditsData* data, F32, xBase* parent)
 {
     credits_data = data;
-
     if (!credits_data) {
         return;
     }
@@ -622,7 +582,6 @@ void xCMstart(xCreditsData* data, F32, xBase* parent)
     }
 
     credits_time = 0.0f;
-
     if (parent)
         credits_parentID = parent->id;
 }
@@ -631,10 +590,8 @@ void xCMstop()
 {
     if (!credits_data)
         return;
-
     credits_time = 10000.0f;
     credits_data = NULL;
-
     if (credits_parentID) {
         if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
             zEntEvent(credits_parentID, eEventCreditsEndedBackToMainMenu);

@@ -79,7 +79,6 @@ bool zMeshPosition::IsMeshEnabled() const
     if (mesh != zNavigationMesh::GetActiveNavMeshAsset()) {
         return false;
     }
-
     return true;
 }
 
@@ -147,7 +146,6 @@ S32 zMeshPosition::GetPortal(const zMeshPosition& destination, xVec3* portal, F3
             portal[1].AddScale(direction, (1.0f + PORTAL_EDGE_EXTRA_AWAY) * (-radius * subMesh->edgeShift[i + next * 3]));
         }
     }
-
     xVec3 portalVec;
     portalVec.Sub(portal[1], portal[0]);
     if (portalVec.dot(direction) < 0.0f) {
@@ -211,7 +209,6 @@ void zMeshPosition::GetClosestPosition(zMeshPosition& result) const
                     const xVec3& vertex_b = sub_mesh->vertices[*b];
                     F32 portal_point_x, portal_point_y;
                     F32 line_t = xMath2NearestPointOnLine(portal_point_x, portal_point_y, Px, Pz, vertex_a.x, vertex_a.z, vertex_b.x, vertex_b.z);
-
                     F32 CPx = portal_point_x - Px;
                     F32 CPy = portal_point_y - Pz;
                     F32 line_dist2 = CPx * CPx + CPy * CPy;
@@ -274,7 +271,6 @@ bool zMeshPosition::UpdatePositionAutoY(const xVec3& newPos, const xEnt& ent)
     if (ent.baseType == eBaseTypePlayer) {
         return UpdatePositionAutoY(newPos, ePlayerJumpVolume);
     }
-
     return UpdatePositionAutoY(newPos);
 }
 
@@ -350,7 +346,6 @@ bool zMeshPosition::CheckInTriangle(const xVec3& position, S32 subMesh, S32 tria
 bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* yLow, const F32* yHigh, bool findClosestValid)
 {
     bool found = FindAnyValid(position, yLow, yHigh);
-
     if (!found) {
         if (findClosestValid) {
             mesh = zNavigationMesh::GetActiveNavMeshAsset();
@@ -360,7 +355,6 @@ bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* yLow, const F
             return true;
         }
     }
-
     return found;
 }
 
@@ -406,7 +400,6 @@ bool zMeshPosition::FindAnyValid(const xVec3& position, const F32* overrideYLow,
     mesh = NULL;
     return false;
 }
-
 bool zMeshPosition::CheckCrossEdge(const xVec3* v0, const xVec3* v1, const xVec3& startPos, const xVec3& endPos)
 {
     F32 Ex = v1->x - v0->x, Ez = v1->z - v0->z;

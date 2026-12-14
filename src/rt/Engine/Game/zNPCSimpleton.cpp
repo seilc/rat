@@ -16,7 +16,6 @@ bool zNPCSimpleton::Activate()
         Deactivate();
         return false;
     }
-
     return true;
 }
 
@@ -35,7 +34,6 @@ void zNPCSimpleton::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
@@ -45,6 +43,5 @@ void zNPCSimpleton::Render()
     if (compNPCEntity) {
         compNPCEntity->Render();
     }
-
     DebugRenderAllComponents();
 }

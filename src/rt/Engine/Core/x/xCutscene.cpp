@@ -101,11 +101,9 @@ void xCutscene_InitEnd()
             cnfo = (xCutsceneInfo*)((U8*)cnfo + cnfo->HeaderSize);
         }
     }
-
     if (maxModels) {
         sCutsceneModelHackBuf = (xCutsceneModelHack*)xMEMALLOC_L(maxModels * sizeof(xCutsceneModelHack), 0, eMemMgrTag_Model, 0, 189);
     }
-
     init_cutscene_cam();
 }
 
@@ -294,7 +292,8 @@ S32 xCutscene_Update(xCutscene* csn, F32 dt)
         csn->PlayIndex++;
 
         if (csn->PlayIndex + 1 < csn->Info->NumTime) {
-            iCSFileAsyncRead(csn, csn->Stream, csn->TimeChunkOffs[csn->PlayIndex + 2] - csn->TimeChunkOffs[csn->PlayIndex + 1]);
+            iCSFileAsyncRead(csn, csn->Stream,
+                             csn->TimeChunkOffs[csn->PlayIndex + 2] - csn->TimeChunkOffs[csn->PlayIndex + 1]);
         }
     }
 
@@ -474,7 +473,8 @@ static void JDeltaEval(RpAtomic* model, void* deltaModel, void* deltaAnim, F32 t
     S32 i;
 
     xASSERT_L(851, ((char*)deltaAnim)[0] =='J' && ((char*)deltaAnim)[1] =='D' && ((char*)deltaAnim)[2] =='T' && ((char*)deltaAnim)[3] =='A');
-    xASSERT_L(855, ((char*)deltaModel)[0] =='J' && ((char*)deltaModel)[1] =='D' && ((char*)deltaModel)[2] =='T' && ((char*)deltaModel)[3] =='M');
+    xASSERT_L(855,
+              ((char*)deltaModel)[0] =='J' && ((char*)deltaModel)[1] =='D' && ((char*)deltaModel)[2] =='T' && ((char*)deltaModel)[3] =='M');
 
     S32 numFrames = ((S32*)deltaAnim)[1];
     S32 numWeights = ((S32*)deltaAnim)[2];
@@ -584,7 +584,6 @@ static void CutsceneShadowRender(CutsceneShadowModel* smod)
 {
     RpAtomic* model = smod->model;
     U32 bits = smod->shadowBits;
-
     while (model) {
         if (bits & 1) {
             xShadowModelFileRender(model, smod->animMat);
@@ -612,7 +611,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
 
     visFlags = 0xFFFFFFFF; fakeCount = 0;
 
-    xVec3* camVec = (xVec3*)RwMatrixGetPos(RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera())));
+    xVec3* camVec = (xVec3*)RwMatrixGetPos(
+        RwFrameGetMatrix(RwCameraGetFrame(RwCameraGetCurrentCamera())));
 
     xModelPipe* pipeCurr;
     U32 idx = 0;
@@ -625,7 +625,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
     dataIndex = 0;
     while (dataIndex < csn->Play->NumData) {
         if (data->DataType == 2) {
-            F32 breakTime = xCutsceneConvertBreak(csn->CamTime, csn->BreakList, csn->Info->BreakCount, animIndex);
+            F32 breakTime = xCutsceneConvertBreak(csn->CamTime, csn->BreakList,
+                                                  csn->Info->BreakCount, animIndex);
 
             model = NULL; backface = FALSE;
             localModel = 0;
@@ -648,12 +649,10 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
             combinedAnimBound.upper.x = -HUGE;
             combinedAnimBound.upper.y = -HUGE;
             combinedAnimBound.upper.z = -HUGE;
-
             U32 tempSize;
             if (!model) {
                 model = (RpAtomic*)xSTFindAsset(data->AssetID, &tempSize);
             }
-
             if (model) {
                 shadowModel = model;
                 xVec3* scaleVec = NULL;
@@ -709,7 +708,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     }
                 }
 
-                xcsCalcAnimMatrices(animMat, model, (xCutsceneAnimHdr*)(data + 1), breakTime - csn->Play->StartTime, tworoot);
+                xcsCalcAnimMatrices(animMat, model, (xCutsceneAnimHdr*)(data + 1),
+                                    breakTime - csn->Play->StartTime, tworoot);
 
                 if (scaleVec) {
                     animMat[0].right.x *= scaleVec->x;
@@ -761,7 +761,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     xCutsceneMphRun* mphRun = (xCutsceneMphRun*)(mphFrame + numFrame);
                                     xMorphTargetFile* mphFile = (xMorphTargetFile*)((U32*)(mphdata + 1) + ((2 + numFrame * 2 + numRun * 2 + 3) & ~3));
 
-                                    xASSERT_L(1297, mphRun[numRun-1].VertIdx + mphRun[numRun-1].VertCt - 1 < (S32)iModelVertCount(model));
+                                    xASSERT_L(1297,
+                                              mphRun[numRun-1].VertIdx + mphRun[numRun-1].VertCt - 1 < (S32)iModelVertCount(model));
 
                                     S16* v_array[MAX_MORPH_TARGETS] = { 0 };
                                     S16 weight[MAX_MORPH_TARGETS] = { 0 };
@@ -774,7 +775,6 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     if (mphFile->Flags & 0x1) {
                                         skipsize *= 2;
                                     }
-
                                     v_array[0] = (S16*)(mphFile + 1) + skipsize * (i - 1);
                                     v_array[1] = (S16*)(mphFile + 1) + skipsize * i;
                                     weight[1] = 16384.0f * (breakTime - mphFrame[i - 1].Time) / (mphFrame[i].Time - mphFrame[i - 1].Time);
@@ -845,7 +845,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                         xModelBucket_Add(&sCutsceneFakeModel[fakeCount], false);
                                         fakeCount++;
                                     } else {
-                                        xASSERT_ONCE_L(1410, ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
+                                        xASSERT_ONCE_L(1410,
+                                                       ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
                                     }
                                 } else {
                                     S32 culled = FALSE;
@@ -895,7 +896,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     sCutsceneFakeModel[fakeCount].LightKit = gLastLightKit.lightKit;
                                 sCutsceneFakeModel[fakeCount].modelID = data->AssetID;
                                 if (sCutsceneFakeModel[fakeCount].BoneCount) {
-                                    iModelAnimBoundWorld(&sCutsceneFakeModel[fakeCount].animBound, &combinedAnimBound, model, animMat, &animMat[1]);
+                                    iModelAnimBoundWorld(&sCutsceneFakeModel[fakeCount].animBound,
+                                                         &combinedAnimBound, model, animMat, &animMat[1]);
                                 }
 
 #if DEBUG || RELEASE
@@ -909,11 +911,11 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     xDrawLine((xVec3*)&animMat[0].pos, &xVec3::m_Null);
                                 }
 #endif
-
                                 xModelBucket_Add(&sCutsceneFakeModel[fakeCount], false);
                                 fakeCount++;
                             } else {
-                                xASSERT_ONCE_L(1509, ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
+                                xASSERT_ONCE_L(1509,
+                                               ("More than %d models being render.  Increase FAKE_MAX if you need to render more.", FAKE_MAX ));
                             }
                         } else {
                             S32 culled = FALSE;
@@ -925,11 +927,9 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                             } else {
                                 iModelWorldBoundSphere(model, animMat);
                             }
-
                             if (!culled) {
                                 iModelRender(model, animMat);
                             }
-
 #if DEBUG || RELEASE
                             if (gCutsceneDrawBounds && iModelNumBones(model)) {
                                 xDrawSetColor(g_CYAN);
@@ -992,7 +992,8 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     xShadowSetLight(&center, &shadVec);
                     xShadowVertical_FillCache(&scache, &center, fillCacheRadius, 6.0f, 0.0871557f, true, true);
 
-                    xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center, &radius, 0);
+                    xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center,
+                                        &radius, 0);
 
                     xShadowVertical_DrawCache(&scache, 0.3f, 0.0f, 0, NULL, NULL);
 
@@ -1012,7 +1013,6 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
     if (nosey && (nosey->flg_nosey & 0x1)) {
         nosey->CanRenderNow();
     }
-
     xSubTitlesRender(csn->SubTitlesID, csn->Time);
 }
 
@@ -1089,7 +1089,6 @@ namespace {
                         keys = &keys[frame - keys[0].frame];
                     }
                     invlerp = 1.0f - lerp;
-
                     for (i = 0; i < 2; i++) {
                         tmpMat.right.x = -keys[i].matrix[0];
                         tmpMat.right.y = -keys[i].matrix[1];
@@ -1104,7 +1103,8 @@ namespace {
                     }
                     xQuatSlerp(&spatial.orient.quat, &quats[0], &quats[1], lerp);
                     xQuatToMat(&spatial.orient.quat, &mat);
-                    xVec3Lerp(&mat.pos, (xVec3*)&keys[0].matrix[9], (xVec3*)&keys[1].matrix[9], lerp);
+                    xVec3Lerp(&mat.pos, (xVec3*)&keys[0].matrix[9], (xVec3*)&keys[1].matrix[9],
+                              lerp);
 
                     tmpXap = keys[0].aperture[0] * invlerp + keys[1].aperture[0] * lerp;
                     tmpFoc = keys[0].focal * invlerp + keys[1].focal * lerp;

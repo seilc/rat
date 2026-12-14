@@ -47,7 +47,6 @@ void zNPCGateMgr::SceneExit()
     for (S32 i = 0; i < gNPCGateMgr.numberOfGates; i++) {
         gNPCGateMgr.npcGates[i]->Destroy();
     }
-
     gNPCGateMgr.numberOfGates = 0;
     gNPCGateMgr.npcGates = NULL;
     gNPCGateMgr.curGate = 0;
@@ -180,7 +179,6 @@ void zNPCGate::SetupPhysicalData()
         xFAIL_MSG_L(260, "There is a problem with the trigger of the NPC Gate!");
         return;
     }
-
     gateTrigger = (zEntTrigger*)b;
 
     xASSERT_L(265, gateTrigger->subType == eEntTriggerTypeBox);
@@ -247,7 +245,6 @@ void zNPCGate::Update()
                 zICompNPCEntity* npcEnt = npcPointers[i]->GetEntityComponent();
                 if (!npcEnt)
                     continue;
-
                 npcPos = npcEnt->GetPosition();
 
                 F32 npcGatePos = ConvertWorldToGateLocalZ(*npcPos);

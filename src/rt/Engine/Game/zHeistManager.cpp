@@ -79,13 +79,11 @@ void zHeistManager::HandleInput(zPad* currPad, F32 dt, zHeistLookoutPoint* looko
             inputTimer = 0.0f;
             heistNPCInterfaceManager->SelectPrevPath();
         }
-
         if (currPad->On(k_XPAD_A)) {
             inputTimer = 0.0f;
             heistNPCInterfaceManager->ExecuteCommand();
         }
     }
-
     heistNPCInterfaceManager->CheckSelected(lookoutPoint);
 }
 

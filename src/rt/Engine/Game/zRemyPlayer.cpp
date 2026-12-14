@@ -137,7 +137,6 @@ void RemyMeleeHit(xEnt* hitter, const zCombatAttack* runningAttack, xEnt* hittee
 {
     if (!hittee) {
         zRemyPlayer* player = (zRemyPlayer*)CURPLAYERS[0];
-
         U32 anim = player->model->Anim->Single->State->ID;
         HitFX* hfx = HitFXList;
         HitFX* end = HitFXList + ARRAY_LENGTH(HitFXList);
@@ -151,7 +150,6 @@ void RemyMeleeHit(xEnt* hitter, const zCombatAttack* runningAttack, xEnt* hittee
                     zIncrediSlamMgr::StartSlam(mat, info->damage_radius, info->damage, info->config, CURPLAYERS[0], true, zHS_INCREDISLAM_LEVEL1);
                 }
             }
-
             hfx++;
         }
         return;
@@ -224,7 +222,6 @@ void zRemyPlayer::Init(xEntAsset* asset)
     if (pad) {
         lastUsedPadMRI = pad->GetPadPort();
     }
-
     Set_refract(true);
     Set_reflect(false);
 
@@ -363,7 +360,6 @@ void zRemyPlayer::InitAtomicRenderOrder()
             xASSERT_L(553, idx >= 0 && idx < MAX_MULTIATOMICS_COUNT);
             atomics_order[atomics_count++] = idx;
         }
-
         param = zParamGetNext(param, &size);
     }
 }
@@ -398,7 +394,6 @@ void zRemyPlayer::DefaultBeginUpdate(F32 dt)
             m->Mat[i + 1].pos.y -= bone_adjust.y;
             m->Mat[i + 1].pos.z -= bone_adjust.z;
         }
-
         m = m->Next;
     }
 
@@ -497,7 +492,6 @@ void zRemyPlayer::BoundUpdate(xVec3* _pos)
         bound.sph.center.AddScale(*(xVec3*)&model->Mat->at, -PLSBOUND_SCOOT_BACK);
         xASSERT_FMT_L(851, numExtraSpheres == 0, "We shouldn't have extra spheres in this case");
     }
-
     zCommonPlayer::BoundUpdate(_pos);
 }
 
@@ -582,7 +576,6 @@ bool zRemyPlayer::AllowInteraction(zInteraction*)
     if (currAction) {
         return false;
     }
-
     if (currentHitType != eHitType_None) {
         return false;
     }
@@ -632,7 +625,6 @@ void fix_punch_streak_ribbon(xFXRibbon* effect, const xVec3* diff)
             dir.safe_normalize(xVec3::m_Null);
             it->norm.cross(dir, globals.cam->mat.at);
         }
-
         if (diff) {
             it->loc += *diff;
         }
@@ -659,7 +651,6 @@ void stop_punch_streak()
 void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, xEntFrame* frame)
 {
     xASSERT_FMT_L(1158, effect, "the up ribbon for a punch effect must be defined at least. ");
-
     xVec3 prevElement;
     if (effect->size()) {
         xVec3* cacheElement = &(mat - 1)->pos;
@@ -679,14 +670,12 @@ void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, 
             percent = (F32)i / (count - 1);
         }
         pos.Lerp(frame->oldmat.pos, frame->mat.pos, percent);
-
         xQuat orient;
         xMat3x3 orientMat;
         xQuatSlerp(&orient, &oldOrient, &newOrient, percent);
         xQuatToMat(&orient, &orientMat);
         xMat3x3RMulVec(&center, &orientMat, cacheElement);
         xVec3Add(&center, &center, &pos);
-
         if (effect->size() == 0) {
             effect->insert(center, xVec3::m_Null, 0.0f, 0.0f, 0);
             distance = 0.0f;
@@ -703,13 +692,11 @@ void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, 
             }
 
             dir.normalize();
-
             xVec3 widthDir, negWidthDir;
             widthDir.cross(dir, globals.cam->mat.at);
             if (xfeq0(widthDir.length2())) {
                 continue;
             }
-
             widthDir.normalize();
             averageWidth += widthDir;
             if (distance >= segmentLayDist) {
@@ -721,11 +708,9 @@ void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, 
                 } else {
                     norm = averageWidth;
                 }
-
                 for (S32 ct = 0; ct < (S32)up->size() && ct < averagePrevNormals; ct++) {
                     norm += (up->begin() + ct)->norm;
                 }
-
                 xASSERT_L(1223, norm.length() > .0001f);
                 norm.normalize();
                 up->insert(center, norm, 1.0f, 1.0f, 0);
@@ -733,7 +718,6 @@ void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, 
                 distance = 0.0f;
             }
         }
-
         prevElement = center;
     }
 }
@@ -756,7 +740,6 @@ void reset_punch_streak()
 }
 
 } // namespace
-
 void zRemyPlayer::UpdateAttackFX(F32 dt)
 {
     if (xEntGetAnimFlags(this) & 0x4000000) {
@@ -791,12 +774,10 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                         start = 0;
                     if (end >= (S32)atk->num)
                         end = atk->num - 1;
-
                     xMat4x3* atk_mat = &atk->mat[start];
                     for (S32 i = start; i < end; i++, atk_mat++) {
                         xMat4x3 mat;
                         xMat4x3Mul(&mat, atk_mat, (xMat4x3*)model->Mat);
-
                         xVec3 vel;
                         xVec3ScaleC(vel, mat.at, punch_stars_config.vel_at);
                         xVec3AddScaled(vel, mat.up, punch_stars_config.vel_up);
@@ -812,7 +793,6 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                         zFX::punch_stars::emit(pos, nrm, punch_stars_config.emit, vel, dt, &punch_stars_config);
                     }
                 }
-
                 if (atk->flags & 4) {
                     if (attackStart) {
                         start_punch_streak();
@@ -824,7 +804,6 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                         start = 0;
                     if (end >= (S32)atk->num)
                         end = atk->num - 1;
-
                     xMat4x3* atk_mat = &atk->mat[start];
                     U32 count = end - start;
                     update_punch_streak(atk_mat, count, frame, dt);
@@ -834,7 +813,6 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                     }
                 }
             }
-
             atk++;
         }
     }
@@ -854,7 +832,6 @@ void zRemyPlayer::BreakGrab()
     zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
     carry->BreakGrab();
 }
-
 xVec3 zRemyPlayer::get_target()
 {
     xVec3 centerPos = zCommonPlayer::get_target();
@@ -862,7 +839,6 @@ xVec3 zRemyPlayer::get_target()
     if (carry->Carrying()) {
         centerPos.y -= 0.5f;
     }
-
     return centerPos;
 }
 

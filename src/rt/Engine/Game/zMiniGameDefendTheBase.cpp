@@ -48,7 +48,6 @@ void zMiniGameDefendTheBaseEnemy::Spawn(pointer_asset* pointer, F32 speed, S32 p
     if (!data) {
         return;
     }
-
     model = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(48, model, ENEMY_MODEL_ID);
     this->speed = speed;
@@ -57,7 +56,6 @@ void zMiniGameDefendTheBaseEnemy::Spawn(pointer_asset* pointer, F32 speed, S32 p
     xMat4x3Identity(&mat);
     mat.pos = pointer->loc;
     mat.pos.y = CURPLAYERS[pIdx]->frame->mat.pos.y;
-
     xVec3 target, toTgt;
     target = CURPLAYERS[pIdx]->frame->mat.pos;
     toTgt.Sub(target, mat.pos);
@@ -125,7 +123,6 @@ F32 zMiniGameDefendTheBaseEnemy::GetRadius()
         return 0.0f;
     }
 }
-
 void zMiniGameDefendTheBaseEnemy::Kill()
 {
     active = false;
@@ -183,7 +180,6 @@ void zMiniGameDefendTheBase::Wave::Start()
     } else {
         numToSpawn = 0;
     }
-
     for (S32 k = 0; k < playerCount; k++) {
         plyrData[k].enemiesActive = numToSpawn;
         plyrData[k].enemiesToSpawn = asset->enemyCount - numToSpawn;
@@ -200,7 +196,6 @@ void zMiniGameDefendTheBase::Wave::Update(F32 dt)
             if (numToSpawn > plyrData[i].enemiesToSpawn) {
                 numToSpawn = plyrData[i].enemiesToSpawn;
             }
-
             for (S32 j = 0; j < numToSpawn; j++) {
                 zMiniGameDefendTheBaseEnemy* enm = (zMiniGameDefendTheBaseEnemy*)Spawn(plyrData[i].spawnPointers, plyrData[i].pointerCount, i);
                 if (enm) {
@@ -210,7 +205,6 @@ void zMiniGameDefendTheBase::Wave::Update(F32 dt)
                     plyrData[i].enemiesToSpawn--;
                 }
             }
-
             plyrData[i].spawnTimer = xrand_RandomFloatRange(asset->delayMin, asset->delayMax);
         }
     }
@@ -234,7 +228,6 @@ void zMiniGameDefendTheBase::Wave::Update(F32 dt)
             curr->next = sEnemyPool;
             sEnemyPool = curr;
         }
-
         prev = curr;
         curr = next;
     }
@@ -359,7 +352,6 @@ void zMiniGameDefendTheBase::InitWaves()
 void zMiniGameDefendTheBase::SceneSetup()
 {
     zMiniGameBase::SceneSetup();
-
     statsText[0] = (ztextbox*)zSceneFindObject(P1_STATS_BOX_ID);
     statsText[1] = (ztextbox*)zSceneFindObject(P2_STATS_BOX_ID);
     statsText[2] = NULL;
@@ -392,7 +384,6 @@ void zMiniGameDefendTheBase::Update(F32 dt)
     if (gameDone) {
         return;
     }
-
     if (!currentWave) {
         return;
     }
@@ -430,7 +421,6 @@ void zMiniGameDefendTheBase::Update(F32 dt)
             EndGame();
         }
     }
-
     currentWave->Update(dt);
     if (currentWave->WaveIsDone()) {
         if (currentWave->next) {
@@ -503,7 +493,6 @@ void zMiniGameDefendTheBase::Reset()
     if (currentWave) {
         currentWave->ForceDone();
     }
-
     currentWave = firstWave;
     winner = -1;
     waveNum = 1;

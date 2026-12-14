@@ -132,7 +132,6 @@ bool zNPCNavigate::findChangedNavMesh()
             meshPosition->GetMesh()->AddCircle(&my_circle);
         }
     }
-
     return navMeshFound;
 }
 
@@ -281,7 +280,8 @@ void zNPCNavigate::GetDirection(const xVec3& destination, F32, xVec3& direction)
         return;
     }
 
-    zMeshNavigationGetDirection(*meshPosition, destinationMeshPos, my_circle.GetRadius(), direction);
+    zMeshNavigationGetDirection(*meshPosition, destinationMeshPos, my_circle.GetRadius(),
+                                direction);
 
     if (npc->perception.GetPriorityTargetDistance() >= STEERING_MIN_DIST2 && USE_STEERING) {
         xVec2 dir2D;

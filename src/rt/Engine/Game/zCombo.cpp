@@ -38,9 +38,7 @@ void zCombo_Paused()
     if (sComboIsPaused) {
         return;
     }
-
     sComboIsPaused = true;
-
     if (comboHUD) {
         comboHUD->w.set_text("");
         comboHUD->w.clear_motives();

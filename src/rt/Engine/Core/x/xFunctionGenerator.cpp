@@ -19,27 +19,22 @@ void FunctionGeneratorEventWrapper(xBase* from, xBase* to, U32 toEvent, const F3
 void FunctionGeneratorExpandTweaks(const tweak_info& info)
 {
     xFunctionGenerator* fg = (xFunctionGenerator*)info.context;
-
     char name[128];
     sprintf(name, "Widgets|Function Generator|%s", xSceneID2Name((xScene*)xglobals->sceneCur, fg->GetAsset()->id));
-
     fg->AddTweaks(name);
 }
 
 void FunctionGeneratorStartTweak(const tweak_info& info)
 {
     xFunctionGenerator* fg = (xFunctionGenerator*)info.context;
-
     if (fg->IsStarted())
         fg->Stop();
-
     fg->Start();
 }
 
 void FunctionGeneratorStopTweak(const tweak_info& info)
 {
     xFunctionGenerator* fg = (xFunctionGenerator*)info.context;
-
     fg->Stop();
 }
 #endif
@@ -49,9 +44,7 @@ void FunctionGeneratorStopTweak(const tweak_info& info)
 xFunctionGenerator::xFunctionGenerator(const xFunctionGeneratorAsset* asset)
 {
     this->asset = asset;
-
     xBaseInit(this, asset);
-
     eventFunc = FunctionGeneratorEventWrapper;
     link = (xLinkAsset*)((U8*)asset + sizeof(xFunctionGeneratorAsset));
     started = false;
@@ -62,7 +55,6 @@ xFunctionGenerator::xFunctionGenerator(const xFunctionGeneratorAsset* asset)
 
     char name[128];
     sprintf(name, "Widgets|Function Generator|%s", xSceneID2Name((xScene*)xglobals->sceneCur, asset->id));
-
     static tweak_callback cb = tweak_callback::create_expand(FunctionGeneratorExpandTweaks);
     xTWEAK_BRANCH(name, &cb, this, 0x2);
 #endif
@@ -75,7 +67,6 @@ void xFunctionGenerator::Update(F32 dt)
     }
 
     currentTime += dt;
-
     if (!override) {
         if (asset->middleEnabled) {
             if (currentTime < asset->middleTime) {
@@ -112,7 +103,6 @@ void xFunctionGenerator::Update(F32 dt)
         if (!currentState) {
             F32 currentOffWidth = currentCycleWidth - currentPulseWidth;
             xASSERT_L(122, currentOffWidth > 0.0f);
-
             if (currentTime - lastDownTime > currentOffWidth) {
                 currentState = true;
                 firedAny = true;
@@ -209,49 +199,38 @@ void xFunctionGenerator::AddTweaks(const char* base)
 
     sprintf(buffer, "%s|Start Cycle Width", base);
     xTWEAK(buffer, &ncasset->startCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Middle Cycle Width", base);
     xTWEAK(buffer, &ncasset->middleCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|End Cycle Width", base);
     xTWEAK(buffer, &ncasset->endCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, 0x2);
 
     sprintf(buffer, "%s|Start Pulse Width", base);
     xTWEAK(buffer, &ncasset->startPulseWidth, 0.0f, 1000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Middle Pulse Width", base);
     xTWEAK(buffer, &ncasset->middlePulseWidth, 0.0f, 1000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|End Pulse Width", base);
     xTWEAK(buffer, &ncasset->endPulseWidth, 0.0f, 1000000.0f, NULL, NULL, 0x2);
 
     sprintf(buffer, "%s|Middle Time", base);
     xTWEAK(buffer, &ncasset->middleTime, 0.0f, 1000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|End Time", base);
     xTWEAK(buffer, &ncasset->endTime, 0.0f, 1000000.0f, NULL, NULL, 0x2);
 
     sprintf(buffer, "%s|Middle Enabled", base);
     xTWEAK_BOOL(buffer, &ncasset->middleEnabled, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|End Enabled", base);
     xTWEAK_BOOL(buffer, &ncasset->endEnabled, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Override", base);
     xTWEAK_BOOL(buffer, &override, NULL, NULL, 0x2);
 
     sprintf(buffer, "%s|Current Cycle Width", base);
     xTWEAK(buffer, &currentCycleWidth, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Current Pulse Width", base);
     xTWEAK(buffer, &currentPulseWidth, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
-
     sprintf(buffer, "%s|Current Time", base);
     xTWEAK(buffer, &currentTime, 0.0f, 1000000000.0f, NULL, NULL, 0x3);
-
     sprintf(buffer, "%s|Current State", base);
     xTWEAK_BOOL(buffer, &currentState, NULL, NULL, 0x3);
-
     sprintf(buffer, "%s|Current Started", base);
     xTWEAK_BOOL(buffer, &started, NULL, NULL, 0x3);
 

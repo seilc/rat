@@ -111,7 +111,6 @@ static xPkrSvcMemMgrTagLookup xPkrSvcMemMgrTagLookupTable[PKR_LTYPE_NOMORE] = {
 static U32 PKR_lookupMemtag(en_LAYER_TYPE laytyp)
 {
     S32 memtag = -1;
-
     for (U32 i = 0; i < PKR_LTYPE_NOMORE; i++) {
         if (laytyp == xPkrSvcMemMgrTagLookupTable[i].laytype) {
             memtag = xPkrSvcMemMgrTagLookupTable[i].memtag;
@@ -332,7 +331,8 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
 
     PKR_alloc_chkidx();
 
-    tocbuf_aligned = (char*)PKR_getmem('PTOC', 0x8000, 'PTOC', 64, eMemMgrTag_Packer, TRUE, &tocbuf_RAW);
+    tocbuf_aligned = (char*)PKR_getmem('PTOC', 0x8000, 'PTOC', 64, eMemMgrTag_Packer, TRUE,
+                                       &tocbuf_RAW);
     xASSERT_L(507, tocbuf_aligned);
     xASSERT_L(508, tocbuf_RAW);
 
@@ -368,7 +368,8 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
 
         if (pr->pkg) {
             xOutInfo("PACKER", "\nPKR: --------\nPKR: Opened %s\nPKR: --------\n", pr->packfile);
-            xOutInfo("PACKER", "PKR: TempBuffer: RAW 0x%08X :: Align(%d) 0x%08X\n", tocbuf_RAW, 64, tocbuf_aligned);
+            xOutInfo("PACKER", "PKR: TempBuffer: RAW 0x%08X :: Align(%d) 0x%08X\n", tocbuf_RAW, 64,
+                     tocbuf_aligned);
 
 #if DEBUG
             g_tym_traklast[2] = iTimeGet();
@@ -391,13 +392,11 @@ static st_PACKER_READ_DATA* PKR_ReadInit(void* userdata, const char* pkgfile, U3
             xOutWarn("PACKER", "PKR: HIP Open for Read Failed (%s)\n", pkgfile);
 
             PKR_ReadDone(pr);
-
             pr = NULL;
             *cltver = -1;
         }
     } else {
         xOutWarn("PACKER", "PKR: HIP ReadInit Failed (%s)\n", pkgfile);
-
         pr = NULL;
         *cltver = -1;
     }
@@ -486,7 +485,6 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
         if (!laynode->laymem) {
             continue;
         }
-
         xASSERT_L(791, (PKR_layerLoadDest(laynode->laytyp) == PKR_LDDEST_KEEPSTATIC) || (PKR_layerLoadDest(laynode->laytyp) == PKR_LDDEST_KEEPMALLOC));
         PKR_LayerMemRelease(pr, laynode);
         laynode->laymem = NULL;
@@ -540,7 +538,6 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
         if (layer > PKR_LTYPE_DEFAULT && laynode->laytyp != layer) {
             continue;
         }
-
         for (j = 0; j < laynode->assref.cnt; j++) {
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[j];
             xASSERT_L(883, assnode);
@@ -564,10 +561,12 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
             if (!assnode->typeref->assetLoaded) continue;
 
             xASSERT_L(912, assnode->memloc);
-            rc = assnode->typeref->assetLoaded(pr->userdata, assnode->aid, assnode->memloc, assnode->d_size);
+            rc = assnode->typeref->assetLoaded(pr->userdata, assnode->aid, assnode->memloc,
+                                               assnode->d_size);
             xASSERT_L(918, rc);
             if (!rc) {
-                xOutWarn("PACKER", "PKR: AssetLoad Client Failed LID: %d AID: 0x%08X\n", laynode->laytyp, assnode->aid);
+                xOutWarn("PACKER", "PKR: AssetLoad Client Failed LID: %d AID: 0x%08X\n",
+                         laynode->laytyp, assnode->aid);
                 result = FALSE;
             } else {
                 assnode->loadflag |= PKR_LDASS_ACTIVE;
@@ -776,7 +775,8 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
         xFAIL_MSG_L(1853, "Huh?");
         break;
     case PKR_LDDEST_KEEPSTATIC:
-        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64, PKR_lookupMemtag(layer->laytyp));
+        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64,
+                                PKR_lookupMemtag(layer->laytyp));
         break;
     case PKR_LDDEST_KEEPMALLOC:
         mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64, PKR_lookupMemtag(layer->laytyp), TRUE,
@@ -784,7 +784,8 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
         break;
     case PKR_LDDEST_RWHANDOFF:
         PKR_push_memmark();
-        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64, PKR_lookupMemtag(layer->laytyp));
+        mem = (char*)PKR_getmem('LYR\0', layer->laysize, 0x8000 + layer->laytyp, 64,
+                                PKR_lookupMemtag(layer->laytyp));
         break;
     default:
         xFAIL_MSG_L(1913, "Unknown layer allocate type");
@@ -800,7 +801,6 @@ static char* PKR_LayerMemReserve(st_PACKER_READ_DATA* pr, st_PACKER_LTOC_NODE* l
 static void PKR_LayerMemRelease(st_PACKER_READ_DATA*, st_PACKER_LTOC_NODE* layer)
 {
     en_PKR_LAYER_LOAD_DEST loaddest = PKR_layerLoadDest(layer->laytyp);
-
     switch (loaddest) {
     case PKR_LDDEST_SKIP:
         break;
@@ -913,7 +913,6 @@ static S32 PKR_findNextLayerToLoad(st_PACKER_READ_DATA** work_on_pkg, st_PACKER_
         for (i = 0; i < tmppr->laytoc.cnt; i++) {
             tmplay = (st_PACKER_LTOC_NODE*)tmppr->laytoc.list[i];
             if (tmplay->flg_ldstat & PKR_LDLAY_ISDONE) continue;
-
             *next_layer = tmplay;
             *work_on_pkg = tmppr;
             break;
@@ -930,7 +929,6 @@ static S32 PKR_findNextLayerToLoad(st_PACKER_READ_DATA** work_on_pkg, st_PACKER_
             for (i = 0; i < tmppr->laytoc.cnt; i++) {
                 tmplay = (st_PACKER_LTOC_NODE*)tmppr->laytoc.list[i];
                 if (tmplay->flg_ldstat & PKR_LDLAY_ISDONE) continue;
-
                 *next_layer = tmplay;
                 *work_on_pkg = tmppr;
                 break;
@@ -956,7 +954,6 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
     }
 
     xASSERT_L(2241, tmpass);
-
     xASSERT_FMT_L(2243, (i==0), "Layer begins with asset of no size\n'%s'\n(very bad)",
                   ((st_PACKER_ATOC_NODE*)laynode->assref.list[0])->name);
 
@@ -978,11 +975,11 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
         }
 
         if (tmpass->loadflag & PKR_LDASS_ISNIL) {
-            xOutWarn("PACKER", "PKR: .. Asset 0x%08X '%s' (size 0) skipped\n", tmpass->aid, tmpass->name);
+            xOutWarn("PACKER", "PKR: .. Asset 0x%08X '%s' (size 0) skipped\n", tmpass->aid,
+                     tmpass->name);
             tmpass->memloc = NULL;
             continue;
         }
-
         xVALIDATE_L(2281, tmpass->d_size > 0);
 
         xVALIDATE_L(2283, tmpass->d_off >= lay_hip_pos);
@@ -992,7 +989,8 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
         tmpass->memloc = laynode->laymem + reloff;
         tmpass->loadflag |= PKR_LDASS_READY;
 
-        xOutBabble("PACKER", "PKR: Placed AID 0x%08X at address 0x%08X (%s)\n", tmpass->aid, tmpass->memloc, tmpass->name);
+        xOutBabble("PACKER", "PKR: Placed AID 0x%08X at address 0x%08X (%s)\n", tmpass->aid,
+                   tmpass->memloc, tmpass->name);
 
         static xTWEAKABLE S32 doIntegrityChecks = FALSE;
         if (doIntegrityChecks) {
@@ -1007,7 +1005,8 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
                     xOutWarn("PACKER", "PKR: .. AID 0x%08X Integrity FAILURE (0x%08X/0x%08X)\n", tmpass->aid, tmpass->name,
                              tmpchk, tmpass->d_chksum);
                 } else {
-                    xOutBabble("PACKER", "PKR: .. AID 0x%08X Integrity OK (0x%08X)\n", tmpass->aid, tmpass->name, tmpchk);
+                    xOutBabble("PACKER", "PKR: .. AID 0x%08X Integrity OK (0x%08X)\n", tmpass->aid,
+                               tmpass->name, tmpchk);
                 }
             }
         }
@@ -1057,7 +1056,6 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
 {
     char* xformloc = NULL;
     const PKRAssetType* atype;
-
     xVALIDATE_L(2390, assnode);
 
     if (!(assnode->infoflag & PKR_INFO_READ_TRANSFORM)) {
@@ -1098,7 +1096,8 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
     if (assnode->aid != HASH_sound_info && assnode->d_size != 0) {
         xASSERT_FMT_L(2458, assnode->x_size, "AID: 0x%08X - bad transform size\n", assnode->aid);
         if (dumpable_layer) {
-            xASSERT_FMT_L(2462, (assnode->memloc != xformloc), "AID: 0x%08X - bad transform memory location\n", assnode->aid);
+            xASSERT_FMT_L(2462, (assnode->memloc != xformloc),
+                          "AID: 0x%08X - bad transform memory location\n", assnode->aid);
         }
     }
 
@@ -1112,7 +1111,6 @@ static void PKR_xform_asset(st_PACKER_ATOC_NODE* assnode, S32 dumpable_layer)
         assnode->loadflag |= PKR_LDASS_ISNIL;
     } else
         assnode->memloc = xformloc;
-
 #if DEBUG
     assnode->dbg_loadtime[1] += iTimeGet() - g_tym_traklast[1];
 #endif
@@ -1215,7 +1213,6 @@ static U32 PKR_GetAssetSize(st_PACKER_READ_DATA* pr, U32 aid)
         if (assnode->x_size > 0) return assnode->x_size;
         return assnode->d_size;
     }
-
     return 0;
 }
 
@@ -1244,11 +1241,9 @@ static void* PKR_AssetByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, U32* si
     S32 typidx = 0;
     st_XORDEREDARRAY* typlist = NULL;
     st_PACKER_ATOC_NODE* assnode = NULL;
-
 #if DEBUG
     g_tym_traklast[3] = iTimeGet();
 #endif
-
     if (size) *size = 0;
 
     if (idx < 0) idx = 0;
@@ -1268,11 +1263,9 @@ static void* PKR_AssetByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, U32* si
     if (size) *size = assnode->d_size;
 
     memloc = assnode->memloc;
-
 #if DEBUG
     pr->dbg_readtime[3] += iTimeGet() - g_tym_traklast[3];
 #endif
-
     return memloc;
 }
 
@@ -1283,7 +1276,6 @@ static S32 PKR_IsAssetReady(st_PACKER_READ_DATA* pr, U32 aid)
     S32 is_ok = FALSE;
     st_PACKER_ATOC_NODE* assnode;
     S32 idx = -1;
-
     xVALIDATE_L(2720, pr);
     xVALIDATE_L(2721, aid);
 
@@ -1374,7 +1366,6 @@ static S32 PKR_GetAssetInfo(st_PACKER_READ_DATA* pr, U32 aid, PKRAssetTOCInfo* t
 
     DBprintf(DBML_VDBG, "PKR: Asset '%s' SectorInfo: FileBase: %d Asset: %d Plus: %d\n", assnode->name, pr->base_sector,
              tocinfo->sector, tocinfo->plus_offset);
-
     return TRUE;
 }
 
@@ -1383,11 +1374,9 @@ static S32 PKR_GetAssetInfoByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, PK
     st_PACKER_ATOC_NODE* assnode = NULL;
     S32 typidx = 0;
     st_XORDEREDARRAY* typlist = NULL;
-
 #if DEBUG
     g_tym_traklast[3] = iTimeGet();
 #endif
-
     memset(tocinfo, 0, sizeof(PKRAssetTOCInfo));
 
     if (idx < 0) idx = 0;
@@ -1415,13 +1404,10 @@ static S32 PKR_GetAssetInfoByType(st_PACKER_READ_DATA* pr, U32 type, S32 idx, PK
     tocinfo->filename = assnode->fullname;
 #endif
 
-    DBprintf(DBML_VDBG, "PKR: Asset '%s' SectorInfo: FileBase: %d Asset: %d Plus: %d\n", assnode->name, pr->base_sector,
-             tocinfo->sector, tocinfo->plus_offset);
-
+    DBprintf(DBML_VDBG, "PKR: Asset '%s' SectorInfo: FileBase: %d Asset: %d Plus: %d\n", assnode->name, pr->base_sector, tocinfo->sector, tocinfo->plus_offset);
 #if DEBUG
     pr->dbg_readtime[3] += iTimeGet() - g_tym_traklast[3];
 #endif
-
     return TRUE;
 }
 
@@ -1519,7 +1505,6 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
         if (!(g_loadlock & (1 << i))) {
             continue;
         }
-
         tmp_pr = &g_readdatainst[i];
         if (tmp_pr == skippr) {
             continue;
@@ -1698,7 +1683,8 @@ static S32 OrdTest_R_AssetID(const void* vkey, void* vitem)
     U32 key = (U32)vkey;
     st_PACKER_ATOC_NODE* item = (st_PACKER_ATOC_NODE*)vitem;
 
-    xASSERT_FMT_L(3393, (key&&item), "Key == 0x%08X; item == 0x%08X; tested ID == 0x%08X", key, item, item ? item->aid : 0);
+    xASSERT_FMT_L(3393, (key&&item), "Key == 0x%08X; item == 0x%08X; tested ID == 0x%08X", key,
+                  item, item ? item->aid : 0);
 
     if (key < item->aid) rc = -1;
     else if (key > item->aid) rc = 1;
@@ -1792,8 +1778,8 @@ static S32 LOD_r_PVER(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
     } else {
         pr->compatver = ver;
     }
-
-    iprintf("--> '%s' internal version 0x%08X; client version 0x%08X\n", pr->packfile, pr->subver, pr->cltver);
+    iprintf("--> '%s' internal version 0x%08X; client version 0x%08X\n", pr->packfile, pr->subver,
+            pr->cltver);
 
     return result;
 }
@@ -2068,7 +2054,6 @@ static S32 LOD_r_AHDR(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
         }
     }
 #endif
-
     return result;
 }
 
@@ -2385,7 +2370,6 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
         if (typcnt[i] < 1) {
             continue;
         }
-
         DBprintf(DBML_VDBG, "PKR: Asset Type List %3d had %6d entries\n", i, typcnt[i]);
 
         tmplist = &pr->typelist[i];
@@ -2420,7 +2404,6 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
             XOrdAppend(tmplist, assnode);
         }
     }
-
 #if DEBUG
     DBprintf(DBML_VDBG, "PKR: TYPE preproc H:%d M:%d\n", hits, miss);
 #endif
@@ -2454,7 +2437,6 @@ static S32 PKR_typeHdlr_idx(st_PACKER_READ_DATA* pr, U32 type)
             da_idx = cnt;
             break;
         }
-
         cnt++;
         atype++;
         xVALIDATE_L(4969, cnt<65000);
@@ -2490,7 +2472,8 @@ void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp,
 
     xVALIDATE_L(5033, g_memalloc_pair>=0);
     if (g_memalloc_pair < 0) {
-        xOutWarn("PACKER", "PKR: Alloc Pair Failure (%d) when doing 0x%08X\n", g_memalloc_pair, aid);
+        xOutWarn("PACKER", "PKR: Alloc Pair Failure (%d) when doing 0x%08X\n", g_memalloc_pair,
+                 aid);
     }
 
     if (isTemp) {
@@ -2500,7 +2483,6 @@ void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp,
     } else {
         memptr = xMEMALLOC_L(amount, align, memtag, id, 5059);
     }
-
     xASSERT_L(5061, !(((S32)memptr) % align));
 
     xASSERT_L(5065, memptr);
@@ -2514,7 +2496,8 @@ void* PKR_getmem(U32 id, S32 amount, U32 aid, S32 align, U32 memtag, S32 isTemp,
         xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X grab at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id), aid,
                  memptr, amount, g_memalloc_pair);
     } else {
-        xOutWarn("PACKER", "PKR: Allocation for %s size %d failed\n", xUtil_idtag2string(id), amount);
+        xOutWarn("PACKER", "PKR: Allocation for %s size %d failed\n", xUtil_idtag2string(id),
+                 amount);
     }
 
     return memptr;
@@ -2530,7 +2513,6 @@ void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp)
     g_memalloc_pair--;
     g_memalloc_runfree += blksize;
     if (g_memalloc_runfree < 0) g_memalloc_runfree = blksize;
-
     xOutInfo("PACKER", "PKR: MID:%s AID:0x%08X free at 0x%08X size %8d (paired #%3d)\n", xUtil_idtag2string(id), aid,
              memptr, blksize, g_memalloc_pair);
 
@@ -2551,7 +2533,6 @@ void PKR_relmem(U32 id, S32 blksize, void* memptr, U32 aid, S32 isTemp)
 static S32 PKR_push_memmark()
 {
     S32 curlvl = 0;
-
     curlvl = xMemPushBase();
     xOutInfo("PACKER", "PKR: Watermark push (now at %d)\n", curlvl + 1);
     return curlvl;
@@ -2560,7 +2541,6 @@ static S32 PKR_push_memmark()
 static S32 PKR_pop_memmark()
 {
     S32 curlvl = 0;
-
     curlvl = xMemGetBase() - 1;
     curlvl = xMemPopBase(curlvl);
     xOutInfo("PACKER", "PKR: Watermark pop (now at %d)\n", curlvl);
@@ -2681,7 +2661,6 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
     st_PACKER_ATOC_NODE* curass = NULL;
     st_PACKER_LTOC_NODE* curlay = NULL;
     en_PKR_LAYER_LOAD_DEST loaddest;
-
     num_types = PKR_typeHdlr_cnt(pr);
 
     DBprintf(DBML_USER, "\nType Totals\n");
@@ -2696,11 +2675,14 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
     DBprintf(DBML_USER, "Following types are defined using indicated byte totals\n\n");
 
     alloc_size = (num_types + 1) * sizeof(S32);
-    cnt_tally = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE, &tru_tally);
+    cnt_tally = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE,
+                                 &tru_tally);
 
-    cnt_bytes = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE, &tru_bytes);
+    cnt_bytes = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE,
+                                 &tru_bytes);
 
-    cnt_padin = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE, &tru_padin);
+    cnt_padin = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE,
+                                 &tru_padin);
 
     cnt_load = (S32*)PKR_getmem('PRPT', alloc_size, 'PRPT', 64, eMemMgrTag_Packer, TRUE, &tru_load);
 
@@ -2796,8 +2778,7 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
     j = 0;
     DBprintf(DBML_USER, "  %4s: %6s %10s %10s %10s %10s %10s\n", "Type", "Count", "#DataBytes", "#Pad(Raw)", "#Loaded",
              "#Dumped", "#Ignored");
-    DBprintf(DBML_USER, "  %4s: %6s %10s %10s %10s %10s %10s\n", "----", "-----", "----------", "---------", "-------",
-             "-------", "--------");
+    DBprintf(DBML_USER, "  %4s: %6s %10s %10s %10s %10s %10s\n", "----", "-----", "----------", "---------", "-------", "-------", "--------");
     while (atype->typetag) {
         DBprintf(DBML_USER, "  %4s: %6d %10d %10d %10d %10d %10d\n", xUtil_idtag2string(atype->typetag), cnt_tally[j],
                  cnt_bytes[j], cnt_padin[j], cnt_load[j], cnt_dump[j], cnt_skip[j]);
@@ -2807,8 +2788,7 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
 
     j = num_types;
     if (cnt_tally[j] || cnt_bytes[j] || cnt_padin[j]) {
-        DBprintf(DBML_USER, "  %4s: %6d %10d %10d %10d %10d %10d\n", "?UNK", cnt_tally[j], cnt_bytes[j], cnt_padin[j],
-                 cnt_load[j], cnt_dump[j], cnt_skip[j]);
+        DBprintf(DBML_USER, "  %4s: %6d %10d %10d %10d %10d %10d\n", "?UNK", cnt_tally[j], cnt_bytes[j], cnt_padin[j], cnt_load[j], cnt_dump[j], cnt_skip[j]);
         DBprintf(DBML_USER, "\t(UNK - Unrecongnized Asset Types)\n");
     }
 
@@ -2918,19 +2898,15 @@ static void PKR_r_rpt_assets(st_PACKER_READ_DATA* pr)
             if (curass->infoflag & PKR_INFO_SOURCE_FILE) {
                 DBprintf(DBML_USER, "SOURCE_FILE; ");
             }
-
             if (curass->infoflag & PKR_INFO_SOURCE_VIRTUAL) {
                 DBprintf(DBML_USER, "SOURCE_VIRTUAL; ");
             }
-
             if (curass->infoflag & PKR_INFO_WRITE_TRANSFORM) {
                 DBprintf(DBML_USER, "WRITE_TRANSFORM; ");
             }
-
             if (curass->infoflag & PKR_INFO_READ_TRANSFORM) {
                 DBprintf(DBML_USER, "READ_TRANSFORM; ");
             }
-
             DBprintf(DBML_USER, "\n");
         }
 
@@ -2993,7 +2969,6 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
 
             DBprintf(DBML_USER, "Asset '%s' (AID:0x%08X Type:'%s') has size %d!\n", bogus->name, bogus->aid,
                      xUtil_idtag2string(bogus->asstype), bogus->d_size);
-
             DBprintf(DBML_USER, "\n\n\n\n\n");
             DBprintf(DBML_USER, "ERROR ERROR ERROR ERROR ERROR ERROR ERROR\n");
             DBprintf(DBML_USER, "ERROR ERROR ERROR ERROR ERROR ERROR ERROR\n");
@@ -3018,8 +2993,7 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
         }
 
         if (curlay->assref.cnt > 0) {
-            DBprintf(DBML_USER, "%-6d %5d %12d %10s %12d\n", i, curlay->laytyp, pkr_sector_size,
-                     (curass->d_off % pkr_sector_size == 0) ? "Yes" : "NO", curass->d_off);
+            DBprintf(DBML_USER, "%-6d %5d %12d %10s %12d\n", i, curlay->laytyp, pkr_sector_size, (curass->d_off % pkr_sector_size == 0) ? "Yes" : "NO", curass->d_off);
         } else {
             DBprintf(DBML_USER, "%-6d %5d %12d %10s %12s\n", i, curlay->laytyp, pkr_sector_size, "N/A", "N/A");
         }
@@ -3044,15 +3018,13 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
             }
         }
 
-        DBprintf(DBML_USER, "0x%08X %-32s %12d %10s\n", curass->aid, curass->name, reqalign,
-                 (curass->d_off % reqalign == 0) ? "Yes" : "NO");
+        DBprintf(DBML_USER, "0x%08X %-32s %12d %10s\n", curass->aid, curass->name, reqalign, (curass->d_off % reqalign == 0) ? "Yes" : "NO");
     }
 
     if (pr->subver < 2) {
         DBprintf(DBML_USER, "Checksum validation not available\n");
         return;
     }
-
     DBprintf(DBML_USER, "\nChecksum Validation\n");
     DBprintf(DBML_USER, "-------------------\n");
 
@@ -3067,8 +3039,8 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
         if (curass->d_size < 1) {
             continue;
         }
-
-        memptr = (char*)PKR_getmem('PRPT', curass->d_size, curass->aid, 64, eMemMgrTag_Packer, TRUE, &memtru);
+        memptr = (char*)PKR_getmem('PRPT', curass->d_size, curass->aid, 64, eMemMgrTag_Packer, TRUE,
+                                   &memtru);
 
         xVALIDATE_L(5987, memptr);
 
@@ -3107,8 +3079,7 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
 
         PKR_relmem('PRPT', curass->d_size, memtru, curass->aid, TRUE);
 
-        DBprintf(DBML_USER, "0x%08X  %-32s 0x%08X  0x%08X  %-8s\n", curass->aid, curass->name, curass->d_chksum, newchk,
-                 (curass->d_chksum == newchk) ? "ok" : "FAILED!");
+        DBprintf(DBML_USER, "0x%08X  %-32s 0x%08X  0x%08X  %-8s\n", curass->aid, curass->name, curass->d_chksum, newchk, (curass->d_chksum == newchk) ? "ok" : "FAILED!");
     }
 }
 
@@ -3145,7 +3116,6 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
             if (!curass->dbg_loadtime[0]) {
                 continue;
             }
-
             tym_xfm = iTimeDiffSec(curass->dbg_loadtime[1]);
             tym_tmp = iTimeDiffSec(curass->dbg_loadtime[0]);
 
@@ -3170,7 +3140,6 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
 
         pr->dbg_typlodtym_done = TRUE;
     }
-
     xVALIDATE_L(6136, pr->dbg_typlodtym_done);
 
     if (flg_opts & 0x1) {
@@ -3198,8 +3167,7 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
 
         DBprintf(mlvl, "AssetByType time: %.4f seconds\n", iTimeDiffSec(pr->dbg_readtime[3]));
 
-        DBprintf(mlvl, "Load time: %.4f seconds (includes %.4f in xform)\n", pr->dbg_typlodtym[PKR_MAX_TYPES+1],
-                 pr->dbg_typxformtym[PKR_MAX_TYPES+1]);
+        DBprintf(mlvl, "Load time: %.4f seconds (includes %.4f in xform)\n", pr->dbg_typlodtym[PKR_MAX_TYPES+1], pr->dbg_typxformtym[PKR_MAX_TYPES+1]);
     } else {
         DBprintf(mlvl, "Load time: %.4f seconds\n", pr->dbg_typlodtym[PKR_MAX_TYPES+1]);
     }
@@ -3234,10 +3202,10 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
                 if (!(cntout % 3)) DBprintf(mlvl, "%s", nice ? "\t" : "#####");
 
                 if (nice) {
-                    DBprintf(mlvl, "%4s %7.3f (%.3f)  || ", xUtil_idtag2string(pr->types[i].typetag),
-                             pr->dbg_typlodtym[i], pr->dbg_typxformtym[i]);
+                    DBprintf(mlvl, "%4s %7.3f (%.3f)  || ", xUtil_idtag2string(pr->types[i].typetag), pr->dbg_typlodtym[i], pr->dbg_typxformtym[i]);
                 } else {
-                    DBprintf(mlvl, "%4s %7.3f : ", xUtil_idtag2string(pr->types[i].typetag), pr->dbg_typlodtym[i]);
+                    DBprintf(mlvl, "%4s %7.3f : ", xUtil_idtag2string(pr->types[i].typetag),
+                             pr->dbg_typlodtym[i]);
                 }
 
                 cntout++;

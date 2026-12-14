@@ -153,12 +153,10 @@ F32 zCameraTweakGlobal_GetPitch()
 {
     return sCamTweakPitchCur;
 }
-
 F32 zCameraTweakGlobal_GetPivotHeight()
 {
     return sCamTweakPivotHeightCur;
 }
-
 F32 zCameraTweakGlobal_GetFOV()
 {
     return sCamTweakFOVCur;
@@ -192,7 +190,6 @@ void zCameraTweak_Save(zCameraTweak* tweak, xSerial* s)
 {
     xBaseSave(tweak, s);
 }
-
 void zCameraTweak_Load(zCameraTweak* tweak, xSerial* s)
 {
     xBaseLoad(tweak, s);
@@ -203,7 +200,6 @@ void zCameraTweak_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U3
     xASSERT_L(370, to);
 
     zCameraTweak* tweak = (zCameraTweak*)to;
-
     switch (toEvent) {
     case eEventEnable:
         xBaseEnable(tweak);

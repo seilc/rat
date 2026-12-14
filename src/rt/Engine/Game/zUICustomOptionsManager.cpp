@@ -68,7 +68,6 @@ void zUICustomOptionsManager::Init()
     xASSERT_FMT_L(62, (optionVibP1Box), "'UI Text' widget 'UI OPTIONS VIBRATION BOX' not found, ask a programmer.");
     xASSERT_FMT_L(63, (optionVibP2Box), "'UI Text' widget 'UI OPTIONS VIBRATION P2 BOX' not found, ask a programmer.");
 }
-
 bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                                           U32 toParamWidgetID)
 {
@@ -139,9 +138,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                     screenIsInSystemMessage = true;
                     pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
                     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
-                    ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                        NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                        xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM EO MSG")));
+                    ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM EO MSG")));
                     isBreak = true;
                 }
                 break;
@@ -266,9 +263,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                 screenIsInSystemMessage = true;
                 pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
-                ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                    NULL, eEventUISysMessageWaitConfirm, 0, NULL, from, NULL, 0,
-                    xTextFindString(xStrHash("UI TXT OPTIONS SCREEN ADJUST INFO TXT")));
+                ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL, eEventUISysMessageWaitConfirm, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UI TXT OPTIONS SCREEN ADJUST INFO TXT")));
                 break;
             }
 
@@ -285,9 +280,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                     screenIsInSystemMessage = true;
                     pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
                     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
-                    ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                        NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                        xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM CC MSG")));
+                    ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UI TXT OPTIONS CONFIRM CC MSG")));
                     break;
                 }
 
@@ -309,7 +302,6 @@ void zUICustomOptionsManager::PreUpdate(F32 dt)
         if (inOverlayScreenExitTimer < 0.0f)
             inOverlayScreenExitTimer = 0.0f;
     }
-
     if (xTRCPadCountWereActiveTotal() == 1) {
         optionVibP2Text->locked = true;
         zEntEvent(optionVibP2Text, eEventInvisible);

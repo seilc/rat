@@ -32,7 +32,6 @@ void zUIImage::SetTexture(U32 id, bool clearPrev)
         currentID = 0;
         return;
     }
-
     if (currentID != id) {
         PKRAssetTOCInfo info;
         bool isMovie = xSTGetAssetInfo(id, &info) && info.typeref->typetag == 'BINK';
@@ -41,7 +40,6 @@ void zUIImage::SetTexture(U32 id, bool clearPrev)
         } else {
             texture.Reference(id, clearPrev);
         }
-
         currentID = id;
     }
 }
@@ -112,7 +110,6 @@ void zUIImage::PlayMovie(U32 id, bool loop, bool stopFrame, U32 startFrame, U32 
 {
     if (currentID == id)
         return;
-
     currentID = id;
     texture.PlayMovie(id, loop, stopFrame, startFrame, endFrame);
 }
@@ -129,7 +126,6 @@ void zUIImage::DoRender() const
     if (!pTexture) {
         return;
     }
-
     xASSERT_L(193, ( pTexture != NULL ));
 
     RwRaster* raster = RwTextureGetRaster(pTexture);
@@ -231,7 +227,6 @@ void zUIImage::DoRender() const
     }
 
     F32 u1, v1, u2, v2, u3, v3, u4, v4;
-
     if ((asset->iflags & 0x1) && raster) {
         F32 texwidth = RwRasterGetWidth(raster);
         F32 texheight = RwRasterGetHeight(raster);
@@ -260,7 +255,6 @@ void zUIImage::DoRender() const
         u3 += currentImage.offsetU;
         u4 += currentImage.offsetU;
     }
-
     if (currentImage.offsetV != 0.0f) {
         v1 += currentImage.offsetV;
         v2 += currentImage.offsetV;
@@ -397,7 +391,6 @@ void zUIImage::DoApplyMotionFrame(const zUIMotionFrame* frame)
         else if (currentImage.offsetU < 0.0f)
             currentImage.offsetU += 1 - (S32)currentImage.offsetU;
     }
-
     currentImage.offsetV = startMovementImage.offsetV + frame->offsetV;
     if (GetAsset()->addressModeV != 1) {
         // BUG: truncates offsetU instead of offsetV
@@ -419,7 +412,6 @@ void zUIImage::Invisible()
         texture.Reference((RwTexture*)NULL);
         currentID = 0;
     }
-
     zUI::Invisible();
 }
 

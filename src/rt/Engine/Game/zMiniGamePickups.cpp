@@ -132,7 +132,6 @@ bool zMiniGamePickupController::Test(xVec3* pos, F32 radius, S32* availableIdx)
                     xSndMgrPlay(soundGroupHandle, 0, pos);
                 }
             }
-
             return true;
         }
     }

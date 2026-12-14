@@ -150,7 +150,6 @@ void zRatBallPlayerDrive::Move(xScene* s, F32 dt, xEntFrame* frame)
         physicsMat = player->frame->mat;
         initPending = false;
     }
-
     if (!player->HandleFlyCheat(s, dt, frame)) {
         if (((zRatBallPlayer*)player)->isOn) {
             Physics(dt, frame);
@@ -194,7 +193,6 @@ void zRatBallPlayerDrive::Physics(F32 dt, xEntFrame*)
 
         xMat3x3 drot;
         xMat3x3Rot(&drot, &xVec3::m_UnitAxisY, stickCameraAngle);
-
         xVec3 dir, zeroAngDir;
         zeroAngDir.x = playerAbsMat.at.x;
         zeroAngDir.z = playerAbsMat.at.z;
@@ -275,10 +273,8 @@ void zRatBallPlayerDrive::Physics(F32 dt, xEntFrame*)
             xMat3x3RMulVec(&tempUp, &rotMat, &tempUp);
         player->frame->mat.up = tempUp;
     }
-
     if (testVel.length2() > EPSILON)
         player->frame->mat.at = testVel;
-
     player->frame->mat.right.cross(player->frame->mat.up, player->frame->mat.at);
     player->frame->mat.at.cross(player->frame->mat.right, player->frame->mat.up);
 }
@@ -288,7 +284,6 @@ bool zRatBallPlayerDrive::operator()(xEnt& ent)
     if (numCollisions == MAX_COLLISIONS) {
         return false;
     }
-
     if (!(ent.chkby & k_XENT_COLLTYPE_PC)) {
         return true;
     }
@@ -434,7 +429,6 @@ void zRatBallPlayerDrive::SphereCollision(const xVec3* pNewPosition, const xVec3
         bool isSteepSurface = angleFromFlat > DEG2RAD(30.0f);
 
         bool drawLine = true;
-
         if (isSteepSurface && !isLowCollision) {
             collisionUserFlags[i] = zCOLLISION_NEEDS_DEPEN_OUTER_BOUND;
 
@@ -530,7 +524,6 @@ void zRatBallPlayerDrive::PreventPoppingThroughWorld(const xVec3* pStartPosition
     endPos = *pEndPosition;
     direction.Sub(endPos, startPos);
     F32 rayLength = xVec3Normalize(&direction, &direction);
-
     xRay3 ray;
     xCollis collision;
     xVec3Copy(&ray.origin, &startPos);
@@ -597,9 +590,12 @@ static RpCollisionTriangle* nearestTrackCB(RpIntersection*, RpCollisionTriangle*
 #if DEBUG || RELEASE
     if (sShowNearestTrack) {
         xDrawSetColor(g_WHITE);
-        xDrawLine(xformVert[0].x, xformVert[0].y + 0.25f, xformVert[0].z, xformVert[1].x, xformVert[1].y + 0.25f, xformVert[1].z);
-        xDrawLine(xformVert[1].x, xformVert[1].y + 0.25f, xformVert[1].z, xformVert[2].x, xformVert[2].y + 0.25f, xformVert[2].z);
-        xDrawLine(xformVert[2].x, xformVert[2].y + 0.25f, xformVert[2].z, xformVert[0].x, xformVert[0].y + 0.25f, xformVert[0].z);
+        xDrawLine(xformVert[0].x, xformVert[0].y + 0.25f, xformVert[0].z, xformVert[1].x,
+                  xformVert[1].y + 0.25f, xformVert[1].z);
+        xDrawLine(xformVert[1].x, xformVert[1].y + 0.25f, xformVert[1].z, xformVert[2].x,
+                  xformVert[2].y + 0.25f, xformVert[2].z);
+        xDrawLine(xformVert[2].x, xformVert[2].y + 0.25f, xformVert[2].z, xformVert[0].x,
+                  xformVert[0].y + 0.25f, xformVert[0].z);
     }
 #endif
 
@@ -708,7 +704,6 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
     xSphere collsph;
     xQCData qcd;
     RpIntersection isect;
-
     collsph.center = *(xVec3*)&player->model->Mat->pos;
     collsph.r = 2.0f * player->bound.sph.r;
     xQuickCullForSphere(&qcd, &collsph);
@@ -730,7 +725,6 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
         if (!curRaftTrack->trackCount) {
             continue;
         }
-
         tpoly.currMinSpeed = curRaftTrack->asset->minSpeed;
         tpoly.currNormSpeed = curRaftTrack->asset->normSpeed;
         tpoly.currMaxSpeed = curRaftTrack->asset->maxSpeed;
@@ -749,7 +743,8 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
                     tpoly.currMinSpeed = curRaftTrack->asset->minSpeed;
                     tpoly.currNormSpeed = curRaftTrack->asset->normSpeed;
                     tpoly.currMaxSpeed = curRaftTrack->asset->maxSpeed;
-                    RpAtomicForAllIntersections(trackEnt->model->Data, &isect, nearestTrackCB, &tpoly);
+                    RpAtomicForAllIntersections(trackEnt->model->Data, &isect, nearestTrackCB,
+                                                &tpoly);
                 }
             }
         }
@@ -769,9 +764,11 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
         xVec3 transformedVert0, transformedVert1, transformedVert2;
         xMat4x3ToWorld(&transformedVert0, (xMat4x3*)tpoly.foundEnt->model->Mat, (xVec3*)&vert[triidx[0]]);
         xMat4x3ToWorld(&transformedVert1, (xMat4x3*)tpoly.foundEnt->model->Mat, (xVec3*)&vert[triidx[1]]);
-        xMat4x3ToWorld(&transformedVert2, (xMat4x3*)tpoly.foundEnt->model->Mat, (xVec3*)&vert[triidx[2]]);
+        xMat4x3ToWorld(&transformedVert2, (xMat4x3*)tpoly.foundEnt->model->Mat,
+                       (xVec3*)&vert[triidx[2]]);
 
-        F32 denom = det3x3top1(transformedVert0.x, transformedVert1.x, transformedVert2.x, transformedVert0.z, transformedVert1.z, transformedVert2.z);
+        F32 denom = det3x3top1(transformedVert0.x, transformedVert1.x, transformedVert2.x,
+                               transformedVert0.z, transformedVert1.z, transformedVert2.z);
         if (xabs(denom) >= EPSILON) {
             F32 vcenter = (-tex[triidx[0]].v * det3x3top1(center->x, transformedVert1.x, transformedVert2.x, center->z, transformedVert1.z, transformedVert2.z)
                            + -tex[triidx[1]].v * det3x3top1(transformedVert0.x, center->x, transformedVert2.x, transformedVert0.z, center->z, transformedVert2.z)
@@ -820,12 +817,12 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
 
                     tpoly.mat = (xMat4x3*)trackEnt->model->Mat;
                     tpoly.testEnt = trackEnt;
-                    RpAtomicForAllIntersections(trackEnt->model->Data, &isect, nearestTrackCB, &tpoly);
+                    RpAtomicForAllIntersections(trackEnt->model->Data, &isect, nearestTrackCB,
+                                                &tpoly);
                 }
             }
         }
     }
-
     if (tpoly.neardist < 1.1f * player->bound.sph.r) {
         triIndex = tpoly.triIndex;
     }
@@ -834,6 +831,5 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
         slideFastTrack = true;
     else
         slideFastTrack = false;
-
     fastTrack = slideFastTrack;
 }

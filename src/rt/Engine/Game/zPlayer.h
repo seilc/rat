@@ -93,7 +93,6 @@ struct zPlayer : zEnt
     {
         return &drv;
     }
-
     virtual xEnt* GetCarriedEntity() { return NULL; }
     virtual S32* GetHeadBones() { return NULL; }
     virtual void PostRenderCleanup() {}
@@ -301,7 +300,6 @@ struct zPlayer : zEnt
     {
         controlOff &= ~owner;
     }
-
     void TurnControlOff(zControlOwner owner)
     {
         controlOff |= owner;
@@ -356,7 +354,6 @@ struct zPlayer : zEnt
         if (combat) {
             return combat->currentHitPoints;
         }
-
         return 0;
     }
 
@@ -366,7 +363,6 @@ struct zPlayer : zEnt
         if (combat) {
             return combat->maximumHitPoints;
         }
-
         return 0;
     }
 
@@ -376,7 +372,6 @@ struct zPlayer : zEnt
             currentIsNearLedgeValid = true;
             currentIsNearLedge = IsNearLedgeNow();
         }
-
         return currentIsNearLedge;
     }
 

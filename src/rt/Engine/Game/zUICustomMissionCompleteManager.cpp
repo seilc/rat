@@ -69,7 +69,6 @@ bool zUICustomMissionCompleteManager::HandleEvent(xBase* from, U32 toEvent, cons
     default:
         break;
     }
-
     return zUICustom::HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
 }
 

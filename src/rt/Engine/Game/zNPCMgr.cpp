@@ -440,7 +440,6 @@ void zNPCMgr::FindRumbleFx()
 {
     char txt[128];
     U32 rumbleEmitID;
-
     for (S32 i = 0; i < k_MAX_RUMBLE_PER_TYPE; i++) {
         sprintf(txt, "NME_RUMBLE_EMIT_TINY_0%d", i + 1);
         rumbleEmitID = xStrHash(txt);
@@ -620,11 +619,8 @@ void zNPCMgr::SceneReset()
         }
     }
 }
-
 namespace {
-
 xVec3 sNPCMgrSortCamPosition;
-
 bool instanceCloser(const zNPCInstance* elem1, const zNPCInstance* elem2, const xVec3& pos)
 {
     if (elem1->get_flags().living) {
@@ -689,7 +685,6 @@ static void _AnimViewerSelectedCB(const tweak_info& info)
     char* fullName = (char*)info.name.text;
     char* animName = std::strrchr(fullName, '|');
     animName++;
-
     curBehavior->setAnimState(animName, 0.3f, NULL);
 
     xAnimState* astate = npc->model->Anim->Single->State;
@@ -874,7 +869,6 @@ void zNPCMgr::ScenePostInit()
 }
 
 namespace {
-
 bool render_npc(zNPCBaseIN2* npc)
 {
     zNPCInstance* inst = npc->get_instance();
@@ -1042,7 +1036,6 @@ xBase* zNPCMgr::CreateDynNPC(const xEntAsset* ent_asset, const xDynAsset* dyn_as
     hackiness->modelInfoID = aid_minf;
 
     en_npctyp nt = (en_npctyp)GetBrainType(modelInfoAsset->BrainID, dyn_asset->id);
-
     S32 prevCount = instanceCount[nt];
     instanceCount[nt]++;
     zNPCInstance* npc = GetInstance(nt, prevCount);
@@ -1127,11 +1120,9 @@ bool zNPCMgr::GetFreePoolData(zNPCInstance* inst, S32 freeIndex)
                     return false;
                 }
             }
-
             zNPCBaseIN2* data = inst->get_data();
         }
     }
-
     if (freeArray) {
         xMEMPOPTEMP(freeArray);
     }
@@ -1186,7 +1177,8 @@ void zNPCMgr::SceneTimestep(xScene* xscn, F32 dt)
                         freeArray = pushTempArray<zNPCBaseIN2*>(instanceCount[type]);
                         freeCount = FindFreeData(freeArray, type, centerPos);
 
-                        xASSERT_DESIGN_L(1728, freeCount != 0, "There are no available NPCs. Consider increasing the pool size for type %i", type);
+                        xASSERT_DESIGN_L(1728, freeCount != 0,
+                                         "There are no available NPCs. Consider increasing the pool size for type %i", type);
 
                         qsort(freeArray, freeCount, sizeof(zNPCBaseIN2*), dataFurthestFirstSort);
                     }

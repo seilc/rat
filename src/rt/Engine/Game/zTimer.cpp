@@ -26,6 +26,5 @@ static xBase* zTimeDebugModeIteratorCB(xBase* b, zScene* s, void*)
             : t->state == 0 ? "Idle"
             : "???",
         t->secondsLeft);
-
     return b;
 }

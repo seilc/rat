@@ -119,7 +119,6 @@ U8 zCommonPlayerActionPushPull::GetDesiredState()
     if (!held || (xfeq0(controlStick.x) && xfeq0(controlStick.y))) {
         return 0;
     }
-
     xVec3 stickDir;
     stickDir.Scale(zCamGetMatrix().at, controlStick.y);
     stickDir.AddScale(zCamGetMatrix().right, controlStick.x);
@@ -205,7 +204,6 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
             } else {
                 pos = object->frame->mat.pos.x;
             }
-
             F32 cellPos = gridCellSize * (S32)((pos + translation) / gridCellSize);
             if (pos < 0.0f && translation > 0.0f) {
                 cellPos -= gridCellSize;
@@ -220,7 +218,6 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
                 translation = toCell;
             }
         }
-
         frame->dpos.Scale(frame->mat.at, translation);
     } else {
         speed = 0.0f;
@@ -230,7 +227,6 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
 
     GetCommonPlayer()->HandleMovement(s, dt, frame);
     GetCommonPlayer()->DoCollision(dt);
-
     if (moved) {
         F32 actualTranslation = frame->dpos.length();
         distance += speed > 0.0f ? actualTranslation : -actualTranslation;
@@ -244,7 +240,6 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
             objectPos.x = zPushableObject::RoundToGrid(objectPos.x);
             objectPos.z = zPushableObject::RoundToGrid(objectPos.z);
         }
-
         object->model->Mat->pos = objectPos.m_RwV3d;
         zGridUpdateEnt(object);
     }
@@ -293,7 +288,6 @@ void zCommonPlayerActionPushPull::Begin()
     }
 
     blendVel = bound.mat->pos;
-
     xVec3 norm;
     switch (side) {
     case 0:
@@ -315,7 +309,6 @@ void zCommonPlayerActionPushPull::Begin()
         norm = bound.mat->right;
         break;
     }
-
     blendVel.AddScale(norm, -PERP_DIST);
     blendVel.Sub(player->frame->mat.pos);
 

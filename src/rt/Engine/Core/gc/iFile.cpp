@@ -56,10 +56,8 @@ U32* iFileLoad(const char* name, U32* buffer, U32* size, S32 flags)
     if (failure)
         return NULL;
     U32 fsize = iFileGetSize(&file);
-
     if (*size) { // FAKEMATCH: invented condition
     }
-
     fsize += 31;
     fsize &= ~31;
     if (!buffer) {
@@ -178,7 +176,6 @@ S32 iFileSeek(xFile* file, S32 offset, S32 whence)
         real_offset = offset;
         break;
     }
-
     ps->real_pos = real_offset;
     return ps->real_pos;
 }
@@ -197,7 +194,6 @@ U32 iFileRead(xFile* file, void* buf, U32 size)
     xASSERT_L(407, file != NULL);
     xASSERT_L(408, buf != NULL);
     xASSERT_L(409, ps->flags & IFILE_OPENED);
-
 #if !MASTER
     if (ps->flags & IFILE_HOST_IO) {
         U32 numItemsRead = fread(buf, 1, size, (FILE*)ps->fd);
@@ -314,7 +310,6 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
             s32 read_size = 32;
             u32 key = fopcount++;
             key <<= 2;
-
             fq.finfo = file;
             fq.buf = buf;
             fq.read_size = asize;
@@ -327,7 +322,6 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
                 read_size += 3;
                 read_size &= ~3;
             }
-
             file->ps.file.cb.userData = (void*)i;
             DVDReadAsync(&file->ps.file, buf, read_size, file->ps.real_pos, async_cb);
             file->ps.akey = key + i;
@@ -340,7 +334,6 @@ S32 iFileReadAsync(xFile* file, void* buf, U32 asize, iFileReadAsyncCallback dcb
 IFILE_READSECTOR_STATUS iFileReadAsyncStatus(S32 key, S32* bytes_read)
 {
     u32 i = (u32)key & 3;
-
     if (key != file_queue[i].key) {
         return IFILE_RDSTAT_EXPIRED;
     }

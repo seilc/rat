@@ -25,7 +25,6 @@ U32 xStrHash(const char* str)
 U32 xStrHash(const char* s, size_t size)
 {
     xASSERT_L(83, (size == 0) || (s != 0));
-
     U32 value = 0;
     for (size_t i = 0; i < size && *s != '\0'; ++i, ++s) {
         char c = *s;
@@ -39,7 +38,6 @@ U32 xStrHashCat(U32 prefix, const char* str)
 {
     U32 i;
     xWARN_INVALID_L(105, "UTIL", str);
-
     for (i = prefix; *str != '\0'; ++str) {
         char c = *str;
         c = c - (c & (c >> 1) & 0x20);
@@ -82,7 +80,6 @@ char* xStrTok(char* string, const char* control, char** nextoken)
     if (string == (char*)str) {
         return NULL;
     }
-
     return string;
 }
 
@@ -118,12 +115,10 @@ U32 xStrTokCount(const char* string, const char* control, U32* maxsize)
 
         if (string == (const char*)str) {
             if (maxsize) *maxsize = max;
-
             return num;
         }
 
         if (test > max) max = test;
-
         ++num;
     }
 }
@@ -156,7 +151,6 @@ const char* xStrTokBuffer(const char* string, const char* control, void* buffer)
             ++str;
             break;
         }
-
         *dest = *str;
         ++dest;
     }
@@ -167,7 +161,6 @@ const char* xStrTokBuffer(const char* string, const char* control, void* buffer)
     if (string == (const char*)str) {
         return NULL;
     }
-
     return (const char*)(nextoken + 1);
 }
 
@@ -220,7 +213,6 @@ S32 xMemicmp(const void* string1, const void* string2, size_t chars)
 {
     const char* str1 = (const char*)string1;
     const char* str2 = (const char*)string2;
-
     while (chars--) {
         S32 ret = xToUpper(*str2) - xToUpper(*str1);
         if (ret != 0)
@@ -228,10 +220,8 @@ S32 xMemicmp(const void* string1, const void* string2, size_t chars)
         ++str1;
         ++str2;
     }
-
     return 0;
 }
-
 char* xStrupr(char* string)
 {
     char* p = string;
@@ -264,15 +254,12 @@ S32 xStrParseFloatList(F32* dest, const char* strbuf, S32 max)
                *str == ';') {
             ++str;
         }
-
         if (*str == '\0') {
             return index;
         }
-
         S32 digits, negate;
         char tmpc;
         char* numstart;
-
         if (*str == '-') {
             negate = TRUE;
             ++str;
@@ -284,7 +271,6 @@ S32 xStrParseFloatList(F32* dest, const char* strbuf, S32 max)
 
         numstart = str;
         digits = 0;
-
         while ((*str >= '0' && *str <= '9') ||
                *str == '.' ||
                *str == 'e' ||
@@ -301,9 +287,7 @@ S32 xStrParseFloatList(F32* dest, const char* strbuf, S32 max)
 
         tmpc = *str;
         *str = '\0';
-
         dest[index] = xStrParseFloat(numstart);
-
         if (negate) dest[index] = -dest[index];
 
         *str = tmpc; ++index;
@@ -335,12 +319,10 @@ namespace {
 S32 imemcmp(const void* d1, const void* d2, size_t size)
 {
     const char* s1 = (const char*)d1, *s2 = (const char*)d2;
-
     for (size_t i = 0; i < size; ++i, ++s1, ++s2) {
         S32 c1 = tolower(*s1), c2 = tolower(*s2);
         if (c1 != c2) return c1 - c2;
     }
-
     return 0;
 }
 
@@ -349,11 +331,8 @@ S32 icompare(const substr& s1, const substr& s2)
     size_t len = MIN(s1.size, s2.size);
     S32 c = imemcmp(s1.text, s2.text, len);
     if (c != 0) return c;
-
     if (s1.size == s2.size) return 0;
-
     if (s1.size < s2.size) return -1;
-
     return 1;
 }
 
@@ -361,13 +340,9 @@ U32 atox(const substr& s, size_t& read_size)
 {
     const char* p = s.text;
     size_t size = s.size;
-
     if (p == NULL) return 0;
-
     U32 total = 0;
-
     if (size > 8) size = 8;
-
     for (read_size = 0; read_size < size; ++read_size, ++p) {
         char c = *p;
         U32 v;
@@ -377,24 +352,20 @@ U32 atox(const substr& s, size_t& read_size)
         else break;
         total = (total << 4) + v;
     }
-
     return total;
 }
-
 // GUESSED NAME
 #define FIND_CHAR_LOOP(cond)                                                                      \
     for (S32 i = s.size; i > 0 && *p != '\0'; --i, ++p) {                                         \
         char c = *p;                                                                              \
         if (cond) return p;                                                                       \
     }
-
 const char* find_char(const substr& s, const substr& cs)
 {
     if (s.text == NULL || cs.text == NULL) return NULL;
 
     const char* p = s.text;
     const char* d = cs.text;
-
     switch (cs.size) {
     case 0: break;
     case 1: FIND_CHAR_LOOP(c == d[0]); break;
@@ -414,7 +385,6 @@ const char* find_char(const substr& s, const substr& cs)
                 if (*p == *s) return p;
         }
     }
-
     return NULL;
 }
 

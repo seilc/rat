@@ -28,9 +28,7 @@ inline F32 xCamPathBias::RawBias() { return mBias; }
 void xCamTransition::Init(const xCamTransitionAsset& asset)
 {
     asset.Validate();
-
     xBaseInit(this, &asset);
-
     mAsset = &asset;
     mType = asset.mType;
     eventFunc = zCamTransition_EventCB;
@@ -56,7 +54,6 @@ void xCamTransition::Init(zEntTrigger& theVolume)
     mType = 1;
     mCamBlendBias = new (eMemStaticType_0, eMemMgrTag_Camera) xCamPathBias(&theVolume);
     mTransitionVolume = &theVolume;
-
     xASSERT_L(98, this->mCamBlendBias);
 }
 
@@ -78,7 +75,6 @@ void xCamTransition::AddTriggerTransition(zEntTrigger& theVolume)
 {
     xCamTransition* trans = new (eMemStaticType_0, eMemMgrTag_Camera) xCamTransition();
     xASSERT_L(122, trans);
-
     if (trans) {
         trans->Init(theVolume);
         theVolume.camTransition = trans;
@@ -113,7 +109,6 @@ void xCamTransition::GetParams(xCamTransitionParams& params)
 void xCamTransition::Start()
 {
     xBase* destCamera = NULL;
-
     switch (mType) {
     case 0:
         destCamera = zSceneFindObject(mAsset->mDestCameraID);
@@ -130,19 +125,12 @@ void xCamTransition::Start()
         if (!mTransitionVolume->PointIntersects(zCamTransitionTarget())) {
             return;
         }
-
         bool forward = (((xCamPathBias*)mCamBlendBias)->GetInitialRawBias() < 0.5f);
         ((xCamPathBias*)mCamBlendBias)->SetDirection(forward);
-
         destCamera = forward ? cameraB : cameraA;
         xBase* srcCamera = forward ? cameraA : cameraB;
-
-        xASSERT_DESIGN_L(188,
-            !globals.cam->primary || !globals.cam->primary->find_camera(destCamera->id),
-            "WARNING: Designer Error? Destination Camera is already active");
-        xASSERT_DESIGN_L(189,
-            !globals.cam->primary || globals.cam->primary->find_camera(srcCamera->id),
-            "WARNING: Designer Error? Current camera is not transition source camera");
+        xASSERT_DESIGN_L(188, !globals.cam->primary || !globals.cam->primary->find_camera(destCamera->id), "WARNING: Designer Error? Destination Camera is already active");
+        xASSERT_DESIGN_L(189, !globals.cam->primary || globals.cam->primary->find_camera(srcCamera->id), "WARNING: Designer Error? Current camera is not transition source camera");
 
         if (globals.cam->primary && destCamera->id == globals.cam->primary->owner)
             return;
@@ -172,12 +160,10 @@ void xCamTransition::Start()
     } else {
         zCamPlayer* followCam = zCamGetDefault();
         xASSERT_FMT_L(231, followCam, "Trying to transition to the follow camera, but it is missing");
-
         if (mType == 0 && params.blend_time == 0.0f) {
             xMat4x3 frame = *xEntGetFrame(CURPLAYERS[0]);
             followCam->set_start_theta(xClampAngle0_2PI(M_PI + xatan2(frame.at.x, frame.at.z)));
         }
-
         globals.cam->transition_to(*followCam, &params, false, false);
 
         zHumanVehiclePlayerDrive::CameraRestartHack();
@@ -187,7 +173,6 @@ void xCamTransition::Start()
 void xCamTransition::Completed(bool sendCompletionEvents)
 {
     mActive = false;
-
     if (sendCompletionEvents)
         switch (mType) {
         case 0:
@@ -199,13 +184,11 @@ void xCamTransition::Completed(bool sendCompletionEvents)
             break;
         }
         }
-
 }
 
 void zCamTransition_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
 {
     xASSERT_L(264, to);
-
     switch (toEvent) {
     case eEventCameraTransitionBegin:
         ((xCamTransition*)to)->Start();
@@ -233,13 +216,11 @@ xCamPathBias::xCamPathBias(zEntTrigger* triggerEnt)
     mTrigger = triggerEnt;
     mIsActive = false;
     mIsBiDirectional = true;
-
 #if DEBUG || RELEASE
     mBias.SetTension(cBiasSpringTension);
 #else
     mBias.SetTension(15.0f);
 #endif
-
     ResetCurve();
 
 #if DEBUG || RELEASE
@@ -261,23 +242,16 @@ void xCamPathBias::ResetCurve()
         "Cannot Find Control Curve ID %x for Camera Transition Volume %s. This is BAD!",
         mTrigger->Asset().camTransition.curveID,
         xSTAssetName(mTrigger->id));
-
     if (!mCurve) {
         return;
     }
-
     mCurve->evaluate(0.0f, mCurveEnd0);
     mCurve->evaluate(1.0f, mCurveEnd1);
-
     xASSERT_FMT_L(334, mTrigger->PointIntersects(mCurveEnd0),
         "DESIGNER WARNING: 0.0 end of Curve %s is outside of owning Camera Transition Volume %s",
         xSTAssetName(mTrigger->Asset().camTransition.curveID),
         xSTAssetName(mTrigger->id));
-
-    xASSERT_FMT_L(335, mTrigger->PointIntersects(mCurveEnd1),
-        "DESIGNER WARNING: 1.0 end of Curve %s is outside of owning Camera Transition Volume %s",
-        xSTAssetName(mTrigger->Asset().camTransition.curveID),
-        xSTAssetName(mTrigger->id));
+    xASSERT_FMT_L(335, mTrigger->PointIntersects(mCurveEnd1), "DESIGNER WARNING: 1.0 end of Curve %s is outside of owning Camera Transition Volume %s", xSTAssetName(mTrigger->Asset().camTransition.curveID), xSTAssetName(mTrigger->id));
 
     xVec3 normal;
     normal.Sub(mCurveEnd1, mCurveEnd0);
@@ -305,11 +279,9 @@ void xCamPathBias::ResetCurve()
     mRenderIncU = 0.5f / curveLength;
 #endif
 }
-
 #if !DEBUG
 DECOMP_FORCEFLOAT(EPSILON)
 #endif
-
 void xCamPathBias::Start()
 {
     mReversed = 0;
@@ -376,7 +348,6 @@ bool xCamPathBias::DidComplete()
     if (!mIsActive && mBias.Goal() > 0.0f && mBias.Goal() < 1.0f) {
         xFAIL_MSG_L(475, "WARNING: Blend incomplete. Make sure curve is completely inside volume, and ends do not double back.");
     }
-
     return !mIsActive;
 }
 
@@ -409,7 +380,6 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
         mCurve->evaluate(hiU, hiPt);
         distLo = plane.Dist(loPt);
         distHi = plane.Dist(hiPt);
-
         if (xsamesign(distLo, distHi) && distLo != 0.0f && distHi != 0.0f) {
             loPt = mCurveEnd0;
             hiPt = mCurveEnd1;
@@ -420,14 +390,11 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
 
     xVec3 segmentV;
     segmentV.Sub(hiPt, loPt);
-
     F32 segmentLen2 = segmentV.length2();
     while (segmentLen2 > xsqr(0.25f)) {
         guess = 0.5f * (loU + hiU);
-
         xVec3 guessPt;
         mCurve->evaluate(guess, guessPt);
-
         F32 guessDist = plane.Dist(guessPt);
         if (guessDist < 0.0f) {
             loU = guess;
@@ -440,7 +407,6 @@ F32 xCamPathBias::CurveIntersectPlane(const xVec3& planePoint, F32& u, F32 guess
             u = guess;
             return u;
         }
-
         segmentV.Sub(hiPt, loPt);
         segmentLen2 = segmentV.length2();
     }
@@ -456,33 +422,25 @@ void xCamPathBias::DebugRender()
     zEntTriggerDebugDraw(mTrigger);
 
     const xNurbs* pCurve = mCurve;
-
     xDrawSetColor(255, 0, 255);
-
     F32 step = mRenderIncU;
     F32 end = pCurve->end();
     F32 u = pCurve->start();
 
     xVec3 p0, p1;
     pCurve->evaluate(u, p0);
-
     xVec3 end0 = p0;
     bool p0OutOfBounds = !mTrigger->PointIntersects(p0);
-
     while (u < end) {
         u += step;
         u = MIN(u, end);
-
         pCurve->evaluate(u, p1);
-
         bool p1OutOfBounds = !mTrigger->PointIntersects(p1);
         if (p0OutOfBounds || p1OutOfBounds)
             xDrawSetColor(255, 255, 0);
         else
             xDrawSetColor(255, 0, 255);
-
         xDrawLine(&p0, &p1);
-
         p0 = p1;
         p0OutOfBounds = p1OutOfBounds;
     }
@@ -505,7 +463,6 @@ void xCamPathBias::DebugRender()
     end1.AddScale(perp, 2.0f);
     xDrawSetColor(128, 128, 128);
     xDrawLine(&end0, &end1);
-
     xVec3 bead;
     bead.AddScale(end0, toEnd1, mBias);
     xDrawSetColor(255, 255, 255);

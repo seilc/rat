@@ -96,7 +96,6 @@ bool zCompLogicSpringBoard::InteractionCheck(const SphereCollisionResults& resul
         if (results.normal.dot(compNPCEntity->bound.mat->up) < 0.7f) {
             return false;
         }
-
         xVec3 cornerPos;
         xMat4x3ToWorld(&cornerPos, compNPCEntity->bound.mat, &compNPCEntity->bound.box.box.upper);
         F32 d = compNPCEntity->bound.mat->up.dot(cornerPos);
@@ -116,7 +115,6 @@ bool zCompLogicSpringBoard::IsPlayerInRange(zNPCBase* owner, zCompState*, zCompS
     if (NPCPos->Distance2(*playerPos) > xsqr(10.0f)) {
         return false;
     }
-
     return true;
 }
 
@@ -129,7 +127,6 @@ bool zCompLogicSpringBoard::IsPlayerOutRange(zNPCBase* owner, zCompState*, zComp
     if (NPCPos->Distance2(*playerPos) < xsqr(15.0f)) {
         return false;
     }
-
     return true;
 }
 
@@ -157,7 +154,6 @@ void zCompLogicSpringBoard::StopNPC(F32 StopForceMag, F32 dt)
     if (!compNPCEntity) {
         return;
     }
-
     xEntFrame* entFrame = compNPCEntity->GetFrame();
     xVec3* entVel = &entFrame->vel;
     xVec3* entOldVel = &entFrame->oldvel;

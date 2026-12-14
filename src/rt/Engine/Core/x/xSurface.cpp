@@ -9,7 +9,6 @@ static U16 nsurfs;
 void xSurfaceInit(U16 num_surfs)
 {
     nsurfs = num_surfs;
-
     if (nsurfs) {
         surfs = (xSurface*)xMEMALLOC_L(nsurfs * sizeof(xSurface), 0, eMemMgrTag_EnvAbstract, 0, 28);
         xASSERT_L(29, surfs);
@@ -58,7 +57,6 @@ xSurface* xSurfaceGetByIdx(U16 n)
     if (!surfs) {
         return NULL;
     }
-
     xASSERT_L(115, n < nsurfs);
 
     return &surfs[n];

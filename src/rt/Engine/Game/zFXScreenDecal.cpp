@@ -24,14 +24,12 @@ public:
     {
         U32 alpha = config->alpha;
         F32 fadeInTime = config->lifetime - config->fadeInTime;
-
         if (timer >= fadeInTime && !xfeq0(config->fadeInTime)) {
             alpha = alpha * (1.0f + (fadeInTime - timer) / config->fadeInTime);
         }
         else if (timer <= config->fadeOutTime && !xfeq0(config->fadeOutTime)) {
             alpha = alpha * timer / config->fadeOutTime;
         }
-
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, config->raster);
         xIM2DRenderQuad(config->screenSpace.x * FB_XRES, config->screenSpace.y * FB_YRES,
                         (config->screenSpace.x + config->screenSpace.w) * FB_XRES,

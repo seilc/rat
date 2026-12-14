@@ -102,7 +102,6 @@ void zCompLogicStirringPlayer::Update(xScene*, F32 dt)
             else if (whichPot == 3)
                 targetPot = 4;
         }
-
         if (pad->analog[1].dir.y > 0.0f) {
             if (whichPot == 1)
                 targetPot = 4;
@@ -115,7 +114,6 @@ void zCompLogicStirringPlayer::Update(xScene*, F32 dt)
                 targetPot = 2;
         }
     }
-
     if (whichPot == targetPot) {
         zMiniME& mgr = zMiniME::GetMgr();
         F32 frequency, duration;

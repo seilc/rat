@@ -336,7 +336,6 @@ inline void xModelTagEval(xModelInstance* model, const xModelTag* tag, xVec3* de
         iModelTagEval(model->Data, tag, model->Mat, dest);
     }
 }
-
 inline U32 xModelTagSetup(xModelTag* tag, const xModelInstance* model, const xVec3* pos)
 {
     return iModelTagSetup(tag, model->Data, pos->x, pos->y, pos->z);

@@ -168,9 +168,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
         if (xTRCPadCountWereActiveTotal() == 2) {
             sysMsgType = 1;
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                xTextFindString(xStrHash("UIS TXT RETURN TO MAIN MENU TXT")));
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UIS TXT RETURN TO MAIN MENU TXT")));
         } else {
             ResetMriOnLeft();
             zUIAutoScreenManagerFocusOnSelect();

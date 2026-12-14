@@ -53,7 +53,6 @@ U32 GetSceneNumber(const char* str, U32 size, bool* isBM01)
     if (isBM01) {
         *isBM01 = false;
     }
-
     U32 sceneCurrent = zUIIncrediblesGetSceneCurrent();
 
     if (size == 7 && imemcmp(str, "current", 7) == 0) {
@@ -79,7 +78,6 @@ U32 GetSceneNumber(const char* str, U32 size, bool* isBM01)
         if (!base) {
             return 0;
         }
-
         if (base->baseType == eBaseTypeUIController) {
             zUIController* controller = (zUIController*)base;
             if (!controller->custom) {
@@ -122,7 +120,6 @@ void ParseTagSceneName(xtextbox::jot& j, const xtextbox&, const xtextbox&, const
         j.context = (void*)sceneCur->levelName;
         j.context_size = sceneCur->levelNameLength;
     }
-
     j.flag.insert = true;
 }
 
@@ -164,7 +161,6 @@ void ParseTagSceneStatus(xtextbox::jot& j, const xtextbox&, const xtextbox&, con
         j.context = (void*)"";
         j.context_size = 0;
     }
-
     j.flag.insert = true;
 }
 
@@ -259,7 +255,6 @@ bool zUIIncrediblesAllGoalsCompleted(U32 i)
 {
     Scene* scene = zUIIncrediblesGetScene(i);
     S32 j;
-
     for (j = 0; j <= 2; j += 2) {
         if (!(scene->flags & (SCENEFLAGS_GOAL1 << j)))
             return false;
@@ -293,7 +288,6 @@ S32 zUIIncrediblesGoalsCompletedInPercent()
     for (S32 i = 1; i < FINAL_SCENES_COUNT; i++) {
         Scene* scene = zUIIncrediblesGetScene(i);
         S32 j;
-
         for (j = 0; j <= 2; j += 2) {
             totalGoals++;
             if (scene->flags & (SCENEFLAGS_GOAL1 << j)) {
@@ -450,7 +444,6 @@ void zUIIncrediblesWarpDirect(U32 sceneIndex)
         xASSERT_FMT_L(750, sceneIndex != 0, "Attempted warp to non-registered Scene. Please make sure the scene is listed in the ScenePlayerMapping section of the .ini file");
         return;
     }
-
     Scene* scene = zUIIncrediblesGetScene(sceneIndex);
     U32 sceneCode = IDTAG(scene->levelCode[0], scene->levelCode[1], scene->levelCode[2], scene->levelCode[3]);
     zUIIncrediblesWarp(sceneCode);

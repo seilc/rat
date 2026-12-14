@@ -37,7 +37,6 @@ void xEnvLoadJSPList(xEnv* env, S32 dataType)
         for (S32 i = 0; i < jsp_count; i++) {
             PKRAssetTOCInfo info;
             buf = xSTFindAssetByType('JSP ', i, &bufsize);
-
             xSTGetAssetInfoByType('JSP ', i, &info);
 
             S32 rc = iEnvLoadJSP(env->geom, info.aid, buf, bufsize, dataType, index);
@@ -58,7 +57,6 @@ void xEnvLoadJSPList(xEnv* env, S32 dataType)
 void xEnvSetup(xEnv* env)
 {
     xASSERT_L(106, env->geom);
-
     iEnvSetup(env->geom);
     iEnvDefaultLighting(env->geom);
 
@@ -87,12 +85,10 @@ void xEnvRender(xEnv* env, bool alpha)
 
     if (env->geom->jsp_count > 0) {
         U32 jspRenderCount = 0;
-
         for (S32 i = 0; i < env->geom->jsp_count; i++) {
             if (env->geom->jsp_visibilityCount[i] > 0) {
                 jspRenderCount++;
             }
-
 #if DEBUG || RELEASE
             char text[128];
             if (env->geom->jsp_visibilityCount[i] < 0) {

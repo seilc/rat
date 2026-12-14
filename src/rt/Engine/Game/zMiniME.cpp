@@ -1206,7 +1206,6 @@ static U32 get_U32(char* in, char** out)
     U32 val = 0;
     while (*in == '\t' || *in == ' ')
         in++;
-
     if (*in == '"') {
         in++;
         char* p = in;
@@ -1218,7 +1217,6 @@ static U32 get_U32(char* in, char** out)
     } else {
         val = strtoul(in, NULL, 16);
     }
-
     if (out)
         xStrTok(in, " \t", out);
     return val;
@@ -1351,7 +1349,6 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                     if (t != ini->Values[i].tok) {
                         time = get_F32((char*)ini->Values[i].tok, NULL);
                     }
-
                     if (j == 0) {
                         zMinigameEvent* event = &mgr.actions[numActions].event;
                         event->type = j;
@@ -1487,7 +1484,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                 break;
             case 2:
                 zMinigameText* text = &mg->actions[j].text;
-                iprintf("action %d:  %6.2f text  %08X %08X\n", j, text->time, text->hintTextID, text->textBoxID);
+                iprintf("action %d:  %6.2f text  %08X %08X\n", j, text->time, text->hintTextID,
+                        text->textBoxID);
                 break;
             default:
                 iprintf("ERROR unknown action type %d\n", mg->actions[j].event.type);
@@ -1521,7 +1519,6 @@ void PadHistory::Update(F32)
     if (!input) {
         Reset();
     }
-
     input->t = iTimeGetGame();
     input->on = pad->on;
     input->stick[0].offset = pad->analog[0].offset;
@@ -1639,19 +1636,16 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
             inc = 0;
             dinc = 0.0f;
         }
-
         if (delta < 0.0f) {
             ddec += delta; dec++;
         } else {
             dec = 0;
             ddec = 0.0f;
         }
-
         if (inc > maxInc) {
             maxInc = inc;
             incTime = val->t - inc_dur;
         }
-
         if (dec > maxDec) {
             maxDec = dec;
             decTime = val->t - dec_dur;
@@ -1661,7 +1655,6 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
             inc_dur = val->t;
         if (dec == 0)
             dec_dur = val->t;
-
         last = ang;
 
         F32 sum = 0.0f;
@@ -1669,7 +1662,6 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
             prev_delta[j] = prev_delta[j + 1];
             sum += prev_delta[j];
         }
-
         prev_delta[SMOOTHING_WINDOW - 1] = delta;
         smoothed_delta = sum / SMOOTHING_WINDOW;
 
@@ -1677,7 +1669,6 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
         if (val >= value + PAD_HISTORY_SIZE) {
             val -= PAD_HISTORY_SIZE;
         }
-
         if (dumpStirring) {
             iprintf("%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\n", val->t, ang, delta, smoothed_delta, val->t - inc_dur,
                     val->t - dec_dur);
@@ -1786,13 +1777,11 @@ void zMinigame::Update(F32 dt)
     if (!active) {
         return;
     }
-
     time += dt;
 
     xPad* pad = mPad;
 
     zMiniME& mgr = zMiniME::GetMgr();
-
     F32 frequency, duration;
     bool isStirring = mgr.history.IsStirring(frequency, duration);
 
@@ -1820,7 +1809,6 @@ void zMinigame::Update(F32 dt)
                         zMINIME_PRINT("group start (type %d)\n", groupType);
                     }
                 }
-
                 bool hit = (input->input == 1 && (pad->pressed & k_XPAD_A)) ||
                            (input->input == 2 && (pad->pressed & k_XPAD_B)) ||
                            (input->input == 3 && (pad->pressed & k_XPAD_C)) ||
@@ -1830,7 +1818,6 @@ void zMinigame::Update(F32 dt)
                            (input->input == 7 && (pad->pressed & k_XPAD_L2)) ||
                            (input->input == 8 && (pad->pressed & k_XPAD_R2)) ||
                            (input->input == 9 && isStirring);
-
                 static F32 last_hit[10];
                 F32 delta = xabs(t - input->time);
                 if (hit) {
@@ -1850,7 +1837,6 @@ void zMinigame::Update(F32 dt)
                             eEventPadPressR2,
                             eEventPadPressStart
                         };
-
                         zEntEvent(replyToID, eEventCMG_DDRSuccess, 0.0f);
                         zEntEvent(replyToID, eventMap[input->input], 0.0f);
                         zMiniME::NewGoodFX();
@@ -1864,14 +1850,12 @@ void zMinigame::Update(F32 dt)
                 } else {
                     if (t - 0.15f <= input->time && dt + (t - 0.15f) > input->time) {
                         if (t - last_hit[input->input] > 0.3f) {
-                            zMINIME_PRINT(
-                                "%6.2f bad input2 %d %6.3f delta %6.3f\n", t, input->input, input->time, delta);
+                            zMINIME_PRINT("%6.2f bad input2 %d %6.3f delta %6.3f\n", t, input->input, input->time, delta);
                             zEntEvent(replyToID, eEventCMG_DDRFailure, 0.0f);
                             groupAnd = false;
                         }
                     }
                 }
-
                 if (t - 0.15f <= input->time && t + dt - 0.15f > input->time) {
                     if (input->flags & 4) {
                         zMINIME_PRINT("group stop (type %d)\n", groupType);
@@ -1886,7 +1870,6 @@ void zMinigame::Update(F32 dt)
                     }
                 }
             }
-
             action++;
         }
 
@@ -1983,7 +1966,6 @@ void zMinigame::Render()
     if (!active) {
         return;
     }
-
     zMinigameActions* action = actions;
     zMinigameActions* end_action = action + action_count;
     if (type == 0) {
@@ -2010,7 +1992,6 @@ void zMinigame::Render()
                     }
                 }
             }
-
             action++;
         }
     } else {
@@ -2054,9 +2035,7 @@ void zMiniME::RenderGoodFX()
     if (!sGoodFXTex) {
         return;
     }
-
     F32 time = iTimeGetGame();
-
     for (S32 i = 0; i < sNumGoodFX; i++) {
         F32 frac = (time - sGoodFX[i].time) / 0.5f;
         if (frac > 1.0f) {
@@ -2092,13 +2071,11 @@ void zAnalogInput::Update(F32 dt)
         if (input->baseFlags & k_XBASE_IS_ENABLED)
             input->Update(dt);
     }
-
     for (S32 i = 0; i < numDirectors; i++) {
         zAnalogInputDirection* input = directors[i];
         if (input->baseFlags & k_XBASE_IS_ENABLED)
             input->Update(dt);
     }
-
     for (S32 i = 0; i < numTwiddlers; i++) {
         zAnalogInputTwiddler* twiddle = twiddlers[i];
         if (twiddle->baseFlags & k_XBASE_IS_ENABLED)
@@ -2264,7 +2241,6 @@ void zAnalogInputDirection::Update(F32)
     xPad* pad = mPad;
     F32 ang = pad->analog[asset->stick].ang;
     bool centered = pad->analog[asset->stick].mag < 0.1f;
-
     F32 direction = 0.0f;
     if (!centered)
         direction = M_1_PI * (0.5f * ang) + 0.25f;
@@ -2462,13 +2438,11 @@ void zCMGPourWidget::EventCB(xBase* from, U32 toEvent, const F32* toParam, xBase
 void zCMGPourWidget::Update(F32 dt)
 {
     if (!started) return;
-
     if (!pouring) {
         xprintf("Start pouring!\n");
         if (fillInput >= asset->fillInputMin)
             pouring = true;
     }
-
     if (pouring) {
         xprintf("fill  = %6.3f\n", fill);
         xprintf("spill = %6.3f\n", spill);
@@ -2487,7 +2461,6 @@ void zCMGPourWidget::Update(F32 dt)
                 rate = range_limit(fillInput, asset->fillInputMin, asset->fillInputMax);
                 rate = (rate - asset->fillInputMin) / (asset->fillInputMax - asset->fillInputMin);
             }
-
             fill += asset->fillFlowRate * (rate * dt);
 
             if (flowOutput) {
@@ -2522,8 +2495,7 @@ void zCMGPourWidget::Render()
 
     RwRaster* ras = tex->raster;
 
-    F32 val = fill / currentVolume, bar_x = 0.1f * FB_XRES, bar_dx = 0.05f * FB_XRES, bar_y = 0.75f * FB_YRES,
-        bar_w = 0.03f * FB_XRES, bar_h = -0.25f * FB_YRES;
+    F32 val = fill / currentVolume, bar_x = 0.1f * FB_XRES, bar_dx = 0.05f * FB_XRES, bar_y = 0.75f * FB_YRES, bar_w = 0.03f * FB_XRES, bar_h = -0.25f * FB_YRES;
     render_card(ras, bar_x, bar_y, bar_w, val * bar_h, 255);
 
     xDrawSetColor(g_WHITE);

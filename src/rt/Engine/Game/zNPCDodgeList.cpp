@@ -80,7 +80,6 @@ void zNPCDodgeListInit()
     sCos2Angle = 1.0f - xsqr(sSinAngle);
 
     zNPCDodgeListReset();
-
 #if DEBUG || RELEASE
     sNPCDodgeListAddTweaks();
 #endif
@@ -115,7 +114,8 @@ U32 zNPCDodgeListGetDodgeDirection(xEnt* ent, xVec3& poi)
             xVec3Add(sphereIsectConeOrigin, sNPCDodgeListObjectsLocation[iter]);
             xVec3Sub(projToNPC, ent->frame->mat.pos, sphereIsectConeOrigin);
 
-            cos2 = sNPCDodgeListGetCos2BetweenVectors(sNPCDodgeListObjectsVelocity[iter], projToNPC, a2b2);
+            cos2 = sNPCDodgeListGetCos2BetweenVectors(sNPCDodgeListObjectsVelocity[iter], projToNPC,
+                                                      a2b2);
             if (cos2 == 2.0f) {
                 return 0;
             }

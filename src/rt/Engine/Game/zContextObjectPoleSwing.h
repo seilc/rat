@@ -35,7 +35,6 @@ public:
         pole->chkby = 0;
         return check;
     }
-
     void RestoreChkby(U8 prevValue) const
     {
         pole->chkby = prevValue;

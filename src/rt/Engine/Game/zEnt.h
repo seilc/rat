@@ -35,12 +35,10 @@ struct zEntAnimData
     {
         anim = ptr;
     }
-
     void ClearAnim()
     {
         anim = NULL;
     }
-
     void ClearTime()
     {
         animTime = 0.0f;

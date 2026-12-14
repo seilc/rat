@@ -34,7 +34,6 @@ static U32 sCollisionGeomTableCount;
 U32 zCollGeom_EntSetup(xEnt* ent)
 {
     xASSERT_L(39, ent);
-
     U32 i, j;
     bool auto_cam_coll = (ent->baseType == eBaseTypeStatic);
 
@@ -116,7 +115,6 @@ void zCollGeom_Init()
             sCollisionGeomTable[k].sTableList = NULL;
             continue;
         }
-
         sCollisionGeomTable[k].sTableList = (zCollGeomTable*)((U32*)data + 1);
 
         for (i = 0; i < sCollisionGeomTable[k].sTableCount; i++) {
@@ -132,11 +130,9 @@ void zCollGeom_Init()
 
             for (j = 0; j < 1; j++) {
                 if (sCollisionGeomTable[k].sTableList[i].colModel[j]) {
-                    sCollisionGeomTable[k].sTableList[i].colModel[j] =
-                        (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].colModel[j]);
+                    sCollisionGeomTable[k].sTableList[i].colModel[j] = (RpAtomic*)xSTFindAsset((U32)sCollisionGeomTable[k].sTableList[i].colModel[j]);
                 }
             }
-
             if (!sCollisionGeomTable[k].sTableList[i].colModel[0]) {
                 if (sCollisionGeomTable[k].sTableList[i].camcolModel) {
                     U32 aid = (U32)sCollisionGeomTable[k].sTableList[i].camcolModel;

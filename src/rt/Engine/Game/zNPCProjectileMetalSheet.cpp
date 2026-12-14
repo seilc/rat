@@ -87,7 +87,6 @@ void zNPCProjectileMetalSheet::Update(F32 dt)
         if (!IsActive()) {
             return;
         }
-
         modelFrame->pos.Add(dpos);
         xBoundUpdate(&bound);
         break;
@@ -199,7 +198,6 @@ void zNPCProjectileMetalSheet::Collide(const xVec3& dpos, F32)
             if (CURPLAYERS[i]->Get_defeated()) {
                 continue;
             }
-
             const xSphere* extra_spheres[zPlayer::MAX_EXTRA_SPHERES];
             S32 num_spheres = CURPLAYERS[i]->GetCollisionSpheres(extra_spheres);
             for (S32 j = 0; j < num_spheres; j++) {

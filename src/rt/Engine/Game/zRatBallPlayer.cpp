@@ -88,7 +88,6 @@ void zRatBallPlayer::InitAtomicRenderOrder()
             xASSERT_L(243, idx >= 0 && idx < MAX_MULTIATOMICS_COUNT);
             atomics_order[atomics_count++] = idx;
         }
-
         param = zParamGetNext(param, &size);
     }
 }
@@ -121,7 +120,6 @@ void zRatBallPlayer::DefaultBeginUpdate(F32 dt)
             m->Mat[i + 1].pos.y -= bone_adjust.y;
             m->Mat[i + 1].pos.z -= bone_adjust.z;
         }
-
         m = m->Next;
     }
 
@@ -263,7 +261,6 @@ F32 zRatBallPlayer::InitialDepenetrationVelocity()
 
     return zPlayer::InitialDepenetrationVelocity();
 }
-
 S32* zRatBallPlayer::GetHeadBones()
 {
     return NULL;

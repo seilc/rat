@@ -115,7 +115,6 @@ void zCompStateMachine::Detached()
 #else
     if (currentState) {
         currentState->Exit(owner);
-
         currentState = NULL;
     }
 #endif
@@ -131,9 +130,7 @@ void zCompStateMachine::Reset()
     AllAttached();
 }
 #endif
-
 static S32 gStateMachineExtraMemUsed;
-
 S32 zCompStateMachine::Initialize()
 {
     gStateMachineExtraMemUsed = 0;
@@ -260,7 +257,6 @@ zCompStateTest* zCompStateMachine::NewTest(zCompState* toState, zCompStateTestFu
     newStateTest->transtitionType = type;
     newStateTest->period = testPeriod;
     newStateTest->remainingTime = testPeriod;
-
     return newStateTest;
 }
 
@@ -400,7 +396,6 @@ bool zCompStateTransEventFIFO::PushEvent(eStateTranstitionType transtitionType, 
     if (end > poolSize) {
         end = 0;
     }
-
     poolUsed++;
     return true;
 }
@@ -422,7 +417,6 @@ zCompStateTransEvent* zCompStateTransEventFIFO::PopEvent()
     if (front > poolSize) {
         front = 0;
     }
-
     poolUsed--;
 
     return &eventsPool[curEvent];
@@ -633,7 +627,6 @@ void zCompStateMachine::HandlePop(zCompState* fromState)
     if (currentState) {
         currentState->Resume(owner);
     }
-
 #if !RT_FIRST_PLAYABLE
     if (currentState)
         RunStateTests(currentState, 0.0f);
@@ -716,7 +709,6 @@ bool zCompStateMachine::AppendDebugString(char* string, S32 stringSize)
     if (!eventsBuffer.AppendDebugString(string, stringSize, false)) {
         return false;
     }
-
     return true;
 }
 

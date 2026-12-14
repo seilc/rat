@@ -10,9 +10,7 @@ namespace xhud {
 void font_meter_widget::load(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(14, asset, asset_size, font_meter_asset, font_meter_asset::type_name());
-
     init_base(data, asset, sizeof(widget_chunk));
-
     widget_chunk& wc = (widget_chunk&)data;
     new (&wc.w) font_meter_widget((font_meter_asset&)asset);
 }
@@ -52,15 +50,12 @@ bool font_meter_widget::is(U32 id) const
 void font_meter_widget::update(F32 dt)
 {
     updater(dt);
-
     xf.id = font.id;
     xf.space = font.space;
     xf.width = font.w = rc.size.x;
     xf.height = font.h = rc.size.y;
-
     F32 a = 0.5f + rc.a * start_font.c.a;
     font.c.a = ((a <= 0) ? 0 : ((a >= 255) ? 255 : (U8)a));
-
     a = 0.5f + rc.a * start_font.drop_c.a;
     font.drop_c.a = ((a <= 0) ? 0 : ((a >= 255) ? 255 : (U8)a));
 

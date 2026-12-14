@@ -111,7 +111,6 @@ enum zNPCProjectileType
     eProjectileMetalSheet,
     eProjectileExplodingGrub
 };
-
 class zNPCProjectile
 {
 public:
@@ -141,7 +140,6 @@ class zNPCProjectileBase : public zNPCProjectile
         }
         return system;
     }
-
 public:
     static zNPCProjectileSystem<T, maxProjectiles>* GetSystem()
     {

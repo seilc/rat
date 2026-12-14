@@ -73,7 +73,6 @@ void zPlayerLocationPlatformConnector::Update(F32)
     if (platform->frame) {
         platform->frame->mat = *xEntGetFrame(attachEnt);
     }
-
     if (platform->model) {
         *(xMat4x3*)platform->model->Mat = *xEntGetFrame(attachEnt);
     }

@@ -21,7 +21,6 @@ void zAnimPlayState::Setup(S32 nextStateEnum, const char* animationName)
     animStateID = xStrHash(animationName);
     stateEnumToGo = nextStateEnum;
 }
-
 #if RT_FIRST_PLAYABLE
 void zAnimPlayState::CheckTranstitions(zNPCBase* owner)
 #else
@@ -33,7 +32,6 @@ void zAnimPlayState::Update(zNPCBase* owner, F32)
         SwitchState(stateEnumToGo);
     }
 }
-
 #if RT_FIRST_PLAYABLE
 void zAnimPlayState::Activate(zNPCBase* owner)
 #else
@@ -53,7 +51,6 @@ void zAnimWTimerState::Setup(S32 nextStateEnum, const char* animationName, F32 t
     endTime = time;
     stateTime = 0.0f;
 }
-
 #if !RT_FIRST_PLAYABLE
 void zAnimWTimerState::Enter(zNPCBase* owner)
 {
@@ -61,7 +58,6 @@ void zAnimWTimerState::Enter(zNPCBase* owner)
     Resume(owner);
 }
 #endif
-
 #if RT_FIRST_PLAYABLE
 void zAnimWTimerState::Activate(zNPCBase* owner)
 #else

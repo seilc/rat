@@ -78,7 +78,6 @@ bool zContextObject::MoveTowardsMountPoint(xEntFrame* frame, const xVec3& mountP
     if (length2 < minDist2) {
         length2 = minDist2;
     }
-
     xVec3 diff;
     diff.Sub(mountPoint, frame->mat.pos);
     F32 diffLength2 = diff.length2();
@@ -106,7 +105,6 @@ bool zContextObject::MatchOrientation(xEntFrame* frame, const xVec3& orientation
     if (!forward) {
         targetAngle += M_PI;
     }
-
     return MatchOrientation(frame, targetAngle, dt);
 }
 
@@ -176,7 +174,6 @@ void zContextObjectManager::AddEntFX(xEnt* ent)
     if (contextObjCount[FX_ENTS] >= MAX_ENT_FX) {
         return;
     }
-
     entFXList[contextObjCount[FX_ENTS]] = ent;
     contextObjCount[FX_ENTS]++;
 }
@@ -196,7 +193,6 @@ void zContextObjectManager::Dismount(zCommonPlayer* player)
     if (currentObject) {
         currentObject->Dismount();
     }
-
     MountReset();
 }
 
@@ -237,7 +233,6 @@ void zContextObjectManager::EmitSparks(F32& emitCount, xVec3& refPos, xModelInst
         geom = model->Data->geometry;
         verts = (xVec3*)RpMorphTargetGetVertices(RpGeometryGetMorphTarget(geom, 0));
     }
-
     while (emitCount >= 1.0f) {
         xVec3 pos;
 
@@ -249,7 +244,6 @@ void zContextObjectManager::EmitSparks(F32& emitCount, xVec3& refPos, xModelInst
             pos.y = refPos.y + xrand_RandomFloatRange(-randR, randR);
             pos.z = refPos.z + xrand_RandomFloatRange(-randR, randR);
         }
-
         zFX::glint::emit(pos, emitCount, dt, &glint_config);
     }
 }
@@ -266,7 +260,6 @@ void zContextObjectManager::UpdateProximityFX(zPlayer* player, F32 dt)
         if (Mounted() && GetCurrentObject() == &tightRopes[i]) {
             continue;
         }
-
         const xNurbs* curve = tightRopes[i].GetCurve();
         xVec3 start, end;
         curve->evaluate(0.0f, start);
@@ -283,7 +276,6 @@ void zContextObjectManager::UpdateProximityFX(zPlayer* player, F32 dt)
         if (Mounted() && GetCurrentObject() == &poleSwings[i]) {
             continue;
         }
-
         xVec3 polePos = poleSwings[i].GetPole()->frame->mat.pos;
         if (playerPos.Distance2(polePos) <= xsqr(15.0f)) {
             EmitSparks(glintEmit[FX_POLE_SWINGS][i], polePos, NULL, GLINT_RANDOM_RADIUS, dt);
@@ -296,7 +288,6 @@ void zContextObjectManager::UpdateProximityFX(zPlayer* player, F32 dt)
         if (carryableObjs[i].CarriedBy() == player) {
             continue;
         }
-
         if (playerPos.Distance2(carryableObjs[i].frame->mat.pos) <= xsqr(15.0f)) {
             EmitSparks(glintEmit[FX_CARRYABLES][i], carryableObjs[i].frame->mat.pos, carryableObjs[i].model, 0.0f, dt);
         }
@@ -332,7 +323,6 @@ void zContextObjectManager::Update(zCommonPlayer* player, F32 dt)
         }
         return;
     }
-
     if (player->IsFloorColliding()) {
         attemptContextMove = false;
     }

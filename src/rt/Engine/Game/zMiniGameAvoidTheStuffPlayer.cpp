@@ -71,7 +71,6 @@ void zMiniGameAvoidTheStuffPlayer::BeginUpdate(F32 dt)
     if (dt < EPSILON) {
         return;
     }
-
     if (GetControlOff()) {
         playerInput.Clear();
     } else {

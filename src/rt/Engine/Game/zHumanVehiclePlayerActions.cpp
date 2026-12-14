@@ -322,7 +322,6 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
         }
         return;
     }
-
     F32 speedPercentage;
     if (xabs(steer) < 0.1f)
         speedPercentage = lastSpeed / MAX_NORMAL_SPEED;
@@ -355,7 +354,6 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
                 angle_difference += 2.0f * M_PI;
 
             steerAngle = CLAMP(angle_difference, -TURN_SPEED * dt, TURN_SPEED * dt);
-
             hvPlayer->modelYaw += steerAngle;
             CalculateIdealOrientation(hvPlayer->modelYaw, (xMat3x3*)frame);
 
@@ -367,7 +365,6 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
         steeringPosition += steer - steeringPosition;
 
         static F32 driveAngle = 0.0f;
-
         F32 steerFactor = steeringPosition / 128.0f;
         if (speedPercentage < 0.01f && !(accel > 0.0f))
             steerFactor = 0.0f;
@@ -557,7 +554,6 @@ void zHumanVehiclePlayerDrive::SphereCollision(const xVec3* pNewPosition, const 
     collisionSphere[3].r = PLSBOUND_RADIUS;
     xModelGetBoneLocationScaled(collisionSphere[4].center, *player->model, 36);
     collisionSphere[4].r = PLSBOUND_RADIUS;
-
 #if DEBUG || RELEASE
     if (((zHumanVehiclePlayer*)player)->debugDrawDebugLines) {
         xDrawSetColor(g_CYAN);
@@ -661,7 +657,6 @@ void zHumanVehiclePlayerDrive::SphereCollision(const xVec3* pNewPosition, const 
                 zICompNPCEntity* npcEnt = (zICompNPCEntity*)pEntity;
                 zNPCBase* npcOwn = npcEnt->GetOwner();
                 zICompLogic* logicComponent = npcOwn->GetLogicComponent();
-
                 zCompLogicWaiter* waiterLogicComponent = (zCompLogicWaiter*)logicComponent;
                 waiterLogicComponent->knockback(&knockback);
                 DECOMP_FORCEVREGS(i << 1 | i << 2 | i << 3 | i);
@@ -764,7 +759,6 @@ void zHumanVehiclePlayerDrive::CollisionFX(eCollisionType type, F32)
     default:
         xFAIL_L(1194);
     }
-
     xSndMgrPlay(hvPlayer->soundAsset[1], 0, NULL);
 }
 

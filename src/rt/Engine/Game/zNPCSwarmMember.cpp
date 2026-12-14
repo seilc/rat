@@ -57,7 +57,6 @@ void zNPCSwarmMember::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
@@ -67,7 +66,6 @@ void zNPCSwarmMember::Render()
     if (compNPCEntity) {
         compNPCEntity->Render();
     }
-
     DebugRenderAllComponents();
 }
 
@@ -76,9 +74,7 @@ void zNPCSwarmMember::Reset()
 #if RT_FIRST_PLAYABLE
     zNPCBase::Reset();
 #endif
-
     zNPCAssetSwarm* npcassSwarm = (zNPCAssetSwarm*)npcAsset;
-
     lastPos.x = xrand_RandomFloatRange(-1.0f, 1.0f);
     lastPos.y = 0.0f;
     lastPos.z = xrand_RandomFloatRange(-1.0f, 1.0f);

@@ -12,7 +12,6 @@ inline F32 xsqrt(register F32 x)
     register F32 rsqrt;
     register F32 nwork0;
     register F32 nwork1;
-
     if (x <= 0.0f || isinf(x)) {
         return x;
     }
@@ -28,7 +27,6 @@ inline F32 xsqrt(register F32 x)
     if (rsqrt > EPSILON) {
         return 1.0f / rsqrt;
     }
-
     return 100000.0f;
 }
 
@@ -74,7 +72,6 @@ inline F32 xasin(F32 x)
     if (x < -1.0f) {
         x = -1.0f;
     }
-
     return std::asinf(x);
 }
 
@@ -101,7 +98,6 @@ inline F32 xmax3(F32 a, F32 b, F32 c); // UNUSED
 inline void xsqrtfast(F32& o, register F32 fVal)
 {
     register F32 fRetVal;
-
     xASSERT_L(191, fVal >= 0.0f);
 
     if (fVal <= 0.0f)
@@ -111,7 +107,6 @@ inline void xsqrtfast(F32& o, register F32 fVal)
             frsqrte fRetVal, fVal
             fres fRetVal, fRetVal
         }
-
     o = fRetVal;
 }
 
@@ -173,7 +168,6 @@ inline F32 xinv(register F32 fVal)
 inline F32 xinvsqrt(register F32 fVal)
 {
     register F32 fRetVal;
-
     xASSERT_L(510, fVal > 0.0f);
 
     asm {

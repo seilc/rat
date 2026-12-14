@@ -43,17 +43,14 @@ bool zPlayerOneLinerData::Damage(S16 amount)
     if (amount <= 0) {
         return false;
     }
-
     F32 currentTime = iTimeGetGame();
     xASSERT_FMT_L(59, currentTime - damageRecord[ currentDamageIndex ].time > DAMAGE_TIME, "Damages over flowing circular buffer. Increase the size");
     damageRecord[currentDamageIndex].time = currentTime;
     damageRecord[currentDamageIndex].damageValue = amount;
-
     S32 totalDamage = amount;
     for (S32 i = PrevDamageIndex(currentDamageIndex); currentTime - damageRecord[i].time <= DAMAGE_TIME && i != currentDamageIndex; i = PrevDamageIndex(i)) {
         totalDamage += damageRecord[i].damageValue;
     }
-
     currentDamageIndex = (currentDamageIndex + 1) % DAMAGE_RECORD_MAX;
     if (totalDamage >= DAMAGE_AMOUNT) {
         zOneLinerSystemPlay(player, (zOneLinerTypes)0x11);
@@ -80,7 +77,6 @@ void zPlayerOneLinerData::Update(F32)
             surroundedCount++;
         }
     }
-
     if (surroundedCount >= SURROUND_COUNT) {
         zOneLinerSystemPlay(player, (zOneLinerTypes)0x13);
     }

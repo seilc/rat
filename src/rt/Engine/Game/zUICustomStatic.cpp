@@ -79,7 +79,6 @@ void zUICustomStatic::PreApplyMotionFrame(zUIMotionFrame* frame)
 void zUICustomStatic::AddTweaks(const char* baseName)
 {
     char buffer[128];
-
     sprintf(buffer, "%s|Min Off Timer", baseName);
     xTWEAK(buffer, &STATIC_MIN_OFF_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
     sprintf(buffer, "%s|Max Off Timer", baseName);

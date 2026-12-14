@@ -162,7 +162,6 @@ void zDispatcherParseINI(xIniFile* ini)
             worlds[i].prefix[1] = 'X';
         } else {
             strcpy(value, value_);
-
             char* ltok;
             char* tok = xStrTok(value, " ", &ltok);
             worlds[i].prefix[0] = tok[0];
@@ -175,7 +174,6 @@ void zDispatcherParseINI(xIniFile* ini)
                     worlds[i].tasks[j].id[1] = tok[1];
                     worlds[i].tasks[j].id[2] = tok[2];
                     worlds[i].tasks[j].id[3] = tok[3];
-
                     tok += 4;
                 } else {
                     worlds[i].tasks[j].id[0] = worlds[i].prefix[0];
@@ -316,7 +314,6 @@ static void ZDSP_instInit(st_ZDISPATCH_DATA* dspdata, xBaseAsset* bass)
     } else {
         dspdata->link = NULL;
     }
-
     ZDSP_readAsset(dspdata);
 }
 
@@ -588,7 +585,6 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
         DBprintf(DBML_WARN, "Unknown command %d\n", cmd);
         break;
     }
-
     return isok;
 }
 
@@ -741,7 +737,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         break;
     case eEventSetActiveNavigationMesh:
     {
-        xASSERT_FMT_L(1269, toParamWidget, "Dispatcher event SetActiveNavigationMesh expects a NavigationMesh type widget as a parameter");
+        xASSERT_FMT_L(1269, toParamWidget,
+                      "Dispatcher event SetActiveNavigationMesh expects a NavigationMesh type widget as a parameter");
         xASSERT_FMT_L(1270, toParamWidget->baseType == eBaseTypeNavigationMesh, "Dispatcher event SetActiveNavigationMesh expects a NavigationMesh type widget as a parameter");
         zNavigationMesh* navMesh = (zNavigationMesh*)toParamWidget;
         navMesh->SetNavigationMeshActive();
@@ -777,7 +774,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     {
         zPlayerCheckPoint checkPoints[4];
         if (CURPLAYERS.size() > 1) {
-            xASSERT_FMT_L(1321, toParamWidget->baseType == eBaseTypeGroup, "Sorry, there are multiple players, so you must send the event to a group of pointers. This is going to crash");
+            xASSERT_FMT_L(1321, toParamWidget->baseType == eBaseTypeGroup,
+                          "Sorry, there are multiple players, so you must send the event to a group of pointers. This is going to crash");
             xGroup* pointerGroup = (xGroup*)toParamWidget;
             xASSERT_FMT_L(1323, pointerGroup->asset->itemCount == CURPLAYERS.size(), "There are %i players in the scene, but %i pointers in your group. Please make those numbers equal. This will crash", CURPLAYERS.size(), pointerGroup->asset->itemCount);
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
@@ -904,7 +902,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         if (toParam[1] != 0.0f)
             zUIIncrediblesWarp(*(U32*)toParam);
         else if (toParam[2] == 1.0f && toParamWidget && toParamWidget->baseType == eBaseTypeCounter)
-            zUIIncrediblesWarpDirect(zUIGetSceneNumberByID(zMiniGameManagerGetSceneID((xCounter*)toParamWidget)));
+            zUIIncrediblesWarpDirect(
+                zUIGetSceneNumberByID(zMiniGameManagerGetSceneID((xCounter*)toParamWidget)));
         else if (toParamWidget && toParamWidget->baseType == eBaseTypeCounter)
             zUIIncrediblesWarp((xCounter*)toParamWidget);
         else if (toParam[0] != 0.0f)
@@ -956,7 +955,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
             zUIIncrediblesOpenBonus(toParam[0]);
         break;
     case UNUSED_eEventFlagLevel:
-        xFAIL_MSG_L(1636, "I was assured this event was not being used... It certainly doesn't do anything, so why send it this event?");
+        xFAIL_MSG_L(1636,
+                    "I was assured this event was not being used... It certainly doesn't do anything, so why send it this event?");
         break;
     case eEventUIResetUnlockables:
         zUIIncrediblesResetGame();

@@ -27,13 +27,11 @@ F32 xNurbs::approximate_length(S32 divisions) const
 
     return length;
 }
-
 S32 xNurbs::find_span(F32 u) const
 {
     if (u == knot[controlMaxIndex + 1]) {
         return controlMaxIndex;
     }
-
     S32 low = degree;
     S32 high = controlMaxIndex + 1;
     S32 mid = (low + high) / 2;
@@ -53,13 +51,10 @@ S32 xNurbs::find_span(F32 u) const
 
     return mid;
 }
-
 #if !DEBUG
 DECOMP_FORCEFLOAT(0.5f)
 #endif
-
 static const S32 MAX_DEGREE = 4;
-
 void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
 {
     N[0] = 1.0f;
@@ -79,7 +74,6 @@ void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
         N[j] = saved;
     }
 }
-
 void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5][5]) const
 {
     // My brain hurts.
@@ -153,12 +147,10 @@ void xNurbs::find_derivative_basis_functions(F32 u, S32 i, S32 order, F32 ders[5
         r *= degree - k;
     }
 }
-
 F32 xNurbs::start() const
 {
     return knot[degree];
 }
-
 F32 xNurbs::end() const
 {
     return knot[controlMaxIndex + 1];
@@ -248,7 +240,6 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
             curve_point.y - point.y,
             curve_point.z - point.z
         };
-
         xVec3 curve_tangent;
         evaluate(guess, 1, curve_tangent);
 
@@ -305,7 +296,6 @@ xVec3 xNurbs::project_point(const xVec3& point, F32* u, F32* distance, F32 guess
 void xNurbs::getBoundBox(xBox& box) const
 {
     box.upper = box.lower = control[0];
-
     for (S32 i = 1; i <= controlMaxIndex; i++) {
         iBoxBoundVec(&box, &box, &control[i]);
     }
@@ -320,7 +310,6 @@ void xNurbs::AddCrossSectionPos(xVec3& lastPos, xVec3& centerLinePos, F32 halfWi
 
     xVec3 dirVec;
     dirVec.Sub(centerLinePos, lastPos);
-
     F32 rx = dirVec.x, rz = dirVec.z;
     dirVec.x = rz;
     dirVec.z = -rx;
@@ -354,7 +343,6 @@ void xNurbs::DrawCrossSection(S32 segments, F32 width) const
     F32 increment;
     F32 fstart = start();
     F32 fend = end();
-
     if (segments < 0) {
         increment = 0.05f;
     } else {
@@ -365,10 +353,8 @@ void xNurbs::DrawCrossSection(S32 segments, F32 width) const
     xMat3x3Identity(&rotMat);
 
     F32 halfWidth = 0.5f * width;
-
     xVec3 centerLinePos;
     evaluate(fstart, centerLinePos);
-
     xVec3 lastPos = centerLinePos;
     AddCrossSectionPos(lastPos, centerLinePos, halfWidth);
 
@@ -380,7 +366,6 @@ void xNurbs::DrawCrossSection(S32 segments, F32 width) const
 
     RwBlendFunction srcBlend, destBlend;
     xRenderStateBlendModesGet(&srcBlend, &destBlend);
-
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)NULL);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)FALSE);
     xRenderStateBlendAndZModesSet(rwBLENDONE, rwBLENDZERO, TRUE, TRUE);

@@ -42,7 +42,6 @@ struct xSoundHistory
         mNumSounds = 0;
         mTotalRequests = 0;
     }
-
     void ScrollSounds()
     {
         if (mNumSounds > 0) {
@@ -60,7 +59,6 @@ struct xSoundHistory
         while (mNumSounds > 0 && now - mHistory[0].mRequestTime > 10.0f)
             ScrollSounds();
     }
-
     void Display()
     {
         for (S32 i = 0; i < mNumSounds; i++)
@@ -68,10 +66,8 @@ struct xSoundHistory
     }
 };
 #endif
-
 #if DEBUG || RELEASE
 static xSoundHistory sSndHistory;
-
 static void OneLinerDebugModeCB()
 {
     sSndHistory.Display();
@@ -131,11 +127,9 @@ inline bool xOneLiner::IsProbable() const
     if (sDebugIgnoreProb)
         return true;
 #endif
-
     U32 probBits = mFlags & 0x3F80;
     if (probBits == 0)
         return true;
-
     F32 prob = 0.01f * (probBits >> 7);
     return (prob > xrand_RandomFloat());
 }
@@ -144,13 +138,11 @@ bool xOneLiner::PlaySoundCore()
 {
     if (NoInhibitions()) {
         F32 timeNow = iTimeGetGame();
-
         F32 timeToPlay;
         if (mFlags & 0x40)
             timeToPlay = mSoonestTimeToPlay;
         else
             timeToPlay = mSoonestTimeToPlay + 45.0f * zUIIncrediblesGetGameProgress();
-
 #if DEBUG || RELEASE
         if (timeNow >= timeToPlay || sDebugIgnoreTime) {
 #else

@@ -141,11 +141,9 @@ bool zUICustomUpgrade::HandleEvent(xBase* from, U32 toEvent, const F32* toParam,
     zUIText* ui_text = (zUIText*)ui;
     S32 currentval = 0;
     U32 toUpgrade;
-
     switch (toEvent) {
     case eEventPadPressX:
         break;
-
     case eEventUpgradePowerUp:
         toUpgrade = *toParam;
         currentval = ((zCommonPlayer*)pPlayer)->GetUpgradeLevel((zCommonPlayerUpgradeType)toUpgrade);

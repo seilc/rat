@@ -46,7 +46,6 @@ void zFX::light_dust::setup()
     default_config.start_velocity.assign(0.0f, 0.0f, 0.0f);
     default_config.velocity_dir_scale.assign(1.0f, 1.0f, 1.0f);
 }
-
 void zFX::light_dust::scene_setup()
 {
     RwTexture* texture = (RwTexture*)xSTFindAsset(xStrHash("fx_bot_dust"));
@@ -63,7 +62,6 @@ void zFX::light_dust::scene_setup()
 
     system_id = xPARTICLEBATCHADDSYSTEM_NAMED(batch_system, "zNPCBotLeap:light_dust");
 }
-
 void zFX::light_dust::add_tweaks(const char* prefix, config* dust)
 {
     xAUTOTWEAK_VAR(prefix, dust->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);
@@ -155,7 +153,6 @@ void zFX::light_dust::emit(const xVec3& position, const xVec3& normal, F32& emit
             time_passed += 1.0f / (cfg->emit_rate * emit_scale);
             p++;
         }
-
         emit -= count;
     }
 }
@@ -209,13 +206,11 @@ S32 zFX::light_dust::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*
             } else {
                 pool.uv->y = 0.0f;
             }
-
             if (p->texture_index % 2 == 1) {
                 pool.uv->x = 0.5f;
             } else {
                 pool.uv->x = 0.0f;
             }
-
             pool.uv[1].assign(pool.uv->x + 0.5f, pool.uv->y + 0.5f);
 
             pool.SetRot(p->rot);

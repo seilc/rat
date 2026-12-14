@@ -365,7 +365,6 @@ read:
     mPad[pad->port].state = ePad_Enabled;
 
     xTRCPadInsert(pad->port);
-
 #if DEBUG || RELEASE
     if (pad && xDebugModeGet() == 15)
         xprintf("pad %d state %d:  %05X (% 4d,% 4d) (% 4d,% 4d)\n", pad->port, pad->state,
@@ -419,7 +418,6 @@ void iPadStartRumble(xPad* pad, F32 intensity)
             sPadDeltaLevel[pad->port] = 3600.0 * (0.05 + intensity);
             sPadMotor[pad->port] = PAD_MOTOR_RUMBLE;
         }
-
         iPadControlMotor(pad->port, sPadMotor[pad->port]);
     }
 }

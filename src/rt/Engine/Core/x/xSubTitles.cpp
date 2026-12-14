@@ -63,12 +63,10 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
     if (aid == 0 || !zVarEntryCB_SubtitlesOn(NULL)) {
         return false;
     }
-
     if (!m_pCurrentAsset || m_pCurrentAsset->id != aid) {
         m_pCurrentAsset = (xSubtitlesAsset*)xSTFindAsset(aid);
         m_uLastTimeKey = 0;
     }
-
     if (!m_pCurrentAsset) {
         static U32 last_failed_aid = 0;
         if (aid != last_failed_aid) {
@@ -77,7 +75,6 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
         }
         return false;
     }
-
     if (m_pCurrentAsset->m_uAssetNumLines == 0) {
         return false;
     }
@@ -91,9 +88,9 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
     if (fTime > m_pCurrentAsset->m_paSubtitleLines[m_uLastTimeKey].fStartTime) {
         uSearchIndex = m_uLastTimeKey;
     }
-
     for (; uSearchIndex < m_pCurrentAsset->m_uAssetNumLines; uSearchIndex++) {
-        xASSERT_L(135, fTime < m_pCurrentAsset->m_paSubtitleLines[m_pCurrentAsset->m_uAssetNumLines-1].fStopTime);
+        xASSERT_L(135,
+                  fTime < m_pCurrentAsset->m_paSubtitleLines[m_pCurrentAsset->m_uAssetNumLines-1].fStopTime);
 
         if (fTime >= m_pCurrentAsset->m_paSubtitleLines[uSearchIndex].fStartTime &&
             fTime < m_pCurrentAsset->m_paSubtitleLines[uSearchIndex].fStopTime) {
@@ -106,16 +103,13 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
     }
 
     char* pszDisplay = (char*)(m_pCurrentAsset->m_paSubtitleLines + m_pCurrentAsset->m_uAssetNumLines);
-
     if (m_uLastTimeKey >= m_pCurrentAsset->m_uAssetNumLines)
         return false;
-
     pszDisplay += m_pCurrentAsset->m_paSubtitleLines[m_uLastTimeKey].uStringOffset;
-
     xColor cText = { 184, 196, 200, 255 };
     xColor cBackGnd = { 16, 16, 16, 188 };
-
-    xtextbox tbSubtitles = xtextbox::create(xfont::create(0, NSCREENX(subtitleFontWidth), NSCREENY(subtitleFontHeight), 0.0f, cText));
+    xtextbox tbSubtitles = xtextbox::create(
+        xfont::create(0, NSCREENX(subtitleFontWidth), NSCREENY(subtitleFontHeight), 0.0f, cText));
     tbSubtitles.set_text(pszDisplay);
     tbSubtitles.bounds.x = 0.05f;
     tbSubtitles.bounds.w = 0.9f;
@@ -123,7 +117,6 @@ bool xSubTitlesRender(U32 aid, F32 fTime)
     tbSubtitles.bounds.y = 1.0f - tbSubtitles.bounds.h;
     tbSubtitles.font.clip = tbSubtitles.bounds;
     tbSubtitles.render();
-
     return true;
 }
 

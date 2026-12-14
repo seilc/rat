@@ -148,7 +148,6 @@ void zHeistDistractionObject::Update(F32 dt)
     if (!available) {
         logoAlpha *= 0.8f;
     }
-
     for (S32 i = 0; i < CURPLAYERS.size() && !interactingPlayer; i++) {
         StartInteracting((zCommonPlayer*)CURPLAYERS[i]);
     }
@@ -189,7 +188,6 @@ void zHeistDistractionObjectManager::RegisterObject(zHeistDistractionObject* reg
         if (!objectArray) {
             objectArray = (zHeistDistractionObject**)xMEMALLOC_L(objectCount * sizeof(zHeistDistractionObject*), 0, eMemMgrTag_Heists, 0, 229);
         }
-
         InsertObject(regObj, regObj->GetObjectArrayIdx());
     }
 }

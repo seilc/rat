@@ -25,6 +25,5 @@ void xRenderBufferInit()
     for (S32 i = 0; i < IRENDER_NUM_VERTEX_2D; i++) {
         gRenderBuffer.m_vertex_2d[i] = nullVert;
     }
-
     gQuadBuffer = new (eMemStaticType_0, eMemMgrTag_RenderBuffer, 0) i2dQuadBuffer(gRenderBuffer.m_vertex_2d, IRENDER_NUM_VERTEX_2D);
 }

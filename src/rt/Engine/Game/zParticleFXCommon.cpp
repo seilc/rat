@@ -13,9 +13,11 @@ class EnergyPulseSystem : public RegisterOnFirstEmitSystem<zParticleUVStaticTile
         XSTRHASH(texture_name_hash, "electricity", HASH_electricity);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(46, texture != NULL, "The texture asset for the EnergyPulseSystem is missing.  Include texture asset 'electricity' in the level.");
+        xASSERT_DESIGN_L(46, texture != NULL,
+                         "The texture asset for the EnergyPulseSystem is missing.  Include texture asset 'electricity' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, ptank_pool::FLAG_BRIGHT, NULL, texture, "zParticleFXCommon:EnergyPulse");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, ptank_pool::FLAG_BRIGHT,
+                                       NULL, texture, "zParticleFXCommon:EnergyPulse");
     }
 };
 
@@ -32,9 +34,11 @@ class RubbleSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeSurfac
         XSTRHASH(texture_name_hash, "Rubble_Sprite", HASH_Rubble_Sprite);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(116, texture != NULL, "The texture asset for the RubbleSystem is missing.  Include texture asset 'Rubble_Sprite' in the level.");
+        xASSERT_DESIGN_L(116, texture != NULL,
+                         "The texture asset for the RubbleSystem is missing.  Include texture asset 'Rubble_Sprite' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, 0, NULL, texture, "zParticleFxCommon:Rubble");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, 0, NULL, texture,
+                                       "zParticleFxCommon:Rubble");
     }
 };
 
@@ -49,9 +53,11 @@ class FlameConeSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVol
         XSTRHASH(texture_name_hash, "procedural_flame", HASH_procedural_flame);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(187, texture != NULL, "The texture asset for the FlameConeSystem is missing.  Include texture asset 'procedural_flame' in the level.");
+        xASSERT_DESIGN_L(187, texture != NULL,
+                         "The texture asset for the FlameConeSystem is missing.  Include texture asset 'procedural_flame' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL, texture, "zParticleFXCommon:FireCone");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL,
+                                       texture, "zParticleFXCommon:FireCone");
     }
 };
 
@@ -65,9 +71,11 @@ class SmokePuffSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVol
         XSTRHASH(texture_name_hash, "Particle_cloud", HASH_procedural_flame);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(260, texture != NULL, "The texture asset for the SmokePuffSystem is missing.  Include texture asset 'Particle_cloud' in the level.");
+        xASSERT_DESIGN_L(260, texture != NULL,
+                         "The texture asset for the SmokePuffSystem is missing.  Include texture asset 'Particle_cloud' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture, "zParticleFXCommon:SmokePuff");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture,
+                                       "zParticleFXCommon:SmokePuff");
     }
 };
 
@@ -80,9 +88,11 @@ class LavaDripSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolu
         XSTRHASH(texture_name_hash, "spark_single_muzzle", HASH_spark_single_muzzle);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(332, texture != NULL, "The texture asset for the LavaDripSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
+        xASSERT_DESIGN_L(332, texture != NULL,
+                         "The texture asset for the LavaDripSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL, texture, "zParticleFXCommon:LavaDrip");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, ptank_pool::FLAG_BRIGHT, NULL,
+                                       texture, "zParticleFXCommon:LavaDrip");
     }
 };
 
@@ -95,9 +105,11 @@ class SparkSystem : public RegisterOnFirstEmitSystem<zParticleEmitterConeVolume<
         XSTRHASH(texture_name_hash, "spark_single_muzzle", HASH_spark_single_muzzle);
         RwTexture* texture = (RwTexture*)xSTFindAsset(texture_name_hash);
 
-        xASSERT_DESIGN_L(400, texture != NULL, "The texture asset for the SparkSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
+        xASSERT_DESIGN_L(400, texture != NULL,
+                         "The texture asset for the SparkSystem is missing.  Include texture asset 'spark_single_muzzle' in the level.");
 
-        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture, "zParticleFXCommon:Spark");
+        zPARTICLESYSTEM_REGISTER_NAMED(rwBLENDSRCALPHA, rwBLENDONE, 0, NULL, texture,
+                                       "zParticleFXCommon:Spark");
     }
 };
 

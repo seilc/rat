@@ -104,7 +104,6 @@ S32 compare_generator_systems_function(const void* e1, const void* e2)
 void sort_generators()
 {
     qsort(generators, generators_used, sizeof(zParticleGenerator*), compare_generator_systems_function);
-
     zParticleSystem** sys = systems;
     zParticleSystem** end_sys = sys + zParticleAsset::MAX_SYSTEM;
     zParticleGenerator** first_gen = generators;
@@ -155,7 +154,6 @@ void create_generators()
                 gen++;
         }
     }
-
     generators_used = gen - generators;
     sort_generators();
 }
@@ -226,7 +224,8 @@ void zParticleSetup()
 
         zParticleGenerator** gen = (*sys)->generators, **end_gen = gen + (*sys)->generators_size;
         for (; gen != end_gen; gen++) {
-            sprintf(prefix, "FX|Particles|%s|%s", (*sys)->name, xSTAssetNameOrID((*gen)->asset->id));
+            sprintf(prefix, "FX|Particles|%s|%s", (*sys)->name,
+                    xSTAssetNameOrID((*gen)->asset->id));
             sprintf((*gen)->tweakPrefix, "%s|", prefix);
             static tweak_callback tweakCallback = tweak_callback::create_expand(zParticleGenerator::addTweaksCB);
             xTWEAK_BRANCH(prefix, &tweakCallback, *gen, 2);
@@ -339,7 +338,6 @@ void zParticleGenerator::event_handler(xBase*, xBase* to, U32 event, const F32* 
 {
     xASSERT_L(418, to != 0);
     xASSERT_L(419, to->baseType == eBaseTypeParticleGenerator);
-
     zParticleGenerator& gen = *(zParticleGenerator*)to;
     switch (event) {
     case eEventReset:
@@ -378,12 +376,10 @@ xEnt* zParticleGenerator::get_attach_entity(const zParticleAsset& asset)
     if (!ent || !xEntValidType(ent->baseType)) {
         return NULL;
     }
-
     xEnt* pEnt = (xEnt*)ent;
     if (pEnt->model == NULL) {
         return NULL;
     }
-
     return pEnt;
 }
 

@@ -109,7 +109,6 @@ void xSkyDome_Render()
 
             RwV3d oldpos;
             oldpos = ent->model->Mat->pos;
-
             if (sSkyList[i].lockXZ) {
                 ent->model->Mat->pos.x = cammat->pos.x;
                 ent->model->Mat->pos.z = cammat->pos.z;
@@ -117,13 +116,11 @@ void xSkyDome_Render()
             if (sSkyList[i].lockY) {
                 ent->model->Mat->pos.y = cammat->pos.y;
             }
-
             if (!xModelCullSingle(ent->model)) {
 #if DEBUG || RELEASE
                 if (xModelRenderLogEnabled())
                     xModelRenderLogSetEntity(ent);
 #endif
-
                 if (useZBuf != sSkyList[i].zReadWrite) {
                     xASSERT_DESIGN_L(202, i != 0 || !sSkyList[i].zReadWrite,
                                        "ART/DESIGN: Outermost SkyDome layer must have \"Set SkyDome\" parameter 4 set to 0!");
@@ -137,10 +134,8 @@ void xSkyDome_Render()
                 else if (i == 1 && !sSkyList[i].zReadWrite) {
                     zRenderState(eRenderStateSkyDomeFlat);
                 }
-
                 iModelRender(ent->model->Data, ent->model->Mat);
             }
-
             ent->model->Mat->pos = oldpos;
         }
 

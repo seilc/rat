@@ -25,7 +25,6 @@ zUICustomSceneImage::zUICustomSceneImage(zUI* ui) : zUICustom(ui), counter(NULL)
 void zUICustomSceneImage::Reset()
 {
     counter = NULL;
-
     xBase* b;
     if (ui->asset->customWidget)
         b = zSceneFindObject(ui->asset->customWidget);
@@ -56,7 +55,6 @@ void zUICustomSceneImage::UpdateTexture()
     if (scene > zUIIncrediblesGetNumScenes()) {
         scene = 0;
     }
-
     if (scene == 0) {
         char full[64], sceneStr[8];
         SCENEIDSTR(xglobals->sceneCur->sceneID, sceneStr);

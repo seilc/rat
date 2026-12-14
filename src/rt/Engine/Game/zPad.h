@@ -75,17 +75,14 @@ public:
     {
         return padPort;
     }
-
     xPad* GetXPad()
     {
         return &mPad[padPort];
     }
-
     zPadAnalogControl* GetAnalog1()
     {
         return &analog1;
     }
-
     zPadAnalogControl* GetAnalog2()
     {
         return &analog2;

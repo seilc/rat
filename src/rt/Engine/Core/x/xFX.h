@@ -229,7 +229,6 @@ private:
     debug_info* debug;
 #endif
 };
-
 inline bool xFXRibbon::need_update() const { return visible() || debug_need_update(); }
 
 #endif

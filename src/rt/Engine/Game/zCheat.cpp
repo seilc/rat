@@ -177,7 +177,6 @@ zCheatStatus Cheat_BigHeadMode()
 {
     return Cheat_HeadRescale(3.0f);
 }
-
 zCheatStatus Cheat_SmallHeadMode()
 {
     return Cheat_HeadRescale(0.5f);
@@ -200,7 +199,6 @@ zCheatStatus Cheat_HUD()
     if (!globals.bAllowMasterCheats) {
         return zCheatStatus_Bad;
     }
-
     globals.enableHUD = !globals.enableHUD;
     return zCheatStatus_Ok;
 }
@@ -232,7 +230,6 @@ zCheatStatus Cheat_Nukes()
     if (!globals.bAllowMasterCheats) {
         return zCheatStatus_Bad;
     }
-
     globals.UnlimitedNukes = !globals.UnlimitedNukes;
     return zCheatStatus_Ok;
 }
@@ -242,7 +239,6 @@ zCheatStatus Cheat_Invincible()
     if (!globals.bAllowMasterCheats) {
         return zCheatStatus_Bad;
     }
-
     globals.settings.TakeDamage = !globals.settings.TakeDamage;
     return zCheatStatus_Ok;
 }
@@ -319,10 +315,8 @@ void zCheatInit()
 
         cheats[UNLOCK_INDEX].name = unlock_clear;
     }
-
     zCheatRemoveAll();
 }
-
 void zCheatRemoveAll()
 {
     cheatTimer = 0.0f;
@@ -332,7 +326,6 @@ void zCheatRemoveAll()
     gCheatExtraShrapnel = false;
     gCheatBouncyHenchmen = false;
 }
-
 void zCheatReset()
 {
     if (globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
@@ -346,14 +339,12 @@ void zCheatReset()
         }
     }
 }
-
 void zCheatUpdate(F32 dt)
 {
     if (cheatTimer > 0.5f && cheatTimer - dt <= 0.5f) {
         xColor color = { 0xFF, 0xFF, 0xFF, 0x80 };
         xScrFxFade(&color, &color, 0.5f, 0);
     }
-
     if (gCheats.scaleHead && targetHead != headScale) {
         if (headScale > targetHead) {
             headScale -= dt;
@@ -366,25 +357,21 @@ void zCheatUpdate(F32 dt)
                 headScale = targetHead;
             }
         }
-
         if (headScale == 1.0f && targetHead == 1.0f) {
             gCheats.scaleHead = false;
         }
     }
-
     if (gCheats.discoMode) {
         discoTimer -= dt;
         if (discoTimer <= 0.0f) {
             newDiscoColor();
         }
     }
-
     cheatTimer -= dt;
     if (cheatTimer < 0.0f) {
         zCheatRemoveTimed();
     }
 }
-
 F32 zCheatGetHeadScale()
 {
     return headScale;
@@ -405,6 +392,5 @@ zCheatStatus zCheatProcess(const char* name)
         else
             low = mid + 1;
     }
-
     return zCheatStatus_Bad;
 }

@@ -27,7 +27,6 @@ F32 iTimeDiffSec(iTime time)
     F32 sec = time;
     return OSTicksToSeconds(sec);
 }
-
 F32 iTimeDiffSec(iTime t0, iTime t1)
 {
     return iTimeDiffSec(t1 - t0);

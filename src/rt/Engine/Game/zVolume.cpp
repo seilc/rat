@@ -122,7 +122,6 @@ void zVolume_OccludePrecalc(xVec3* camPos)
 
         if (xabs(camdot - depthdot) < 1.0f)
             continue;
-
         calc->DepthVec.w = depthdot;
 
         for (j = 0; j < 4; j++) {
@@ -185,12 +184,10 @@ void zVolumeEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
     case eEventOccludeOn:
         if (gOccludeCount == MAX_OCCLUDERS)
             break;
-
         for (i = 0; i < gOccludeCount; i++)
             if (gOccludeList[i] == vol) {
                 return;
             }
-
         gOccludeList[gOccludeCount] = vol;
         gOccludeCount++;
         break;

@@ -33,7 +33,6 @@ struct tweak_callback
                               convert_mem_to_tweak, convert_tweak_to_mem };
         return cb;
     }
-
     static tweak_callback create_change(event_callback on_change)
     { tweak_callback cb = { on_change, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL }; return cb; }
 

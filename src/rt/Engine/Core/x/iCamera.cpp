@@ -70,13 +70,10 @@ inline F32 iCameraFogFarClip()
 void iCameraSetOrthoProjection(RwCamera* cam, bool ortho)
 {
     RwCamera* camera = RwCameraGetCurrentCamera();
-
     if (cam == camera) {
         RwCameraEndUpdate(camera);
     }
-
     RwCameraSetProjection(cam, ortho ? rwPARALLEL : rwPERSPECTIVE);
-
     if (cam == camera) {
         RwCameraBeginUpdateWrapper(camera);
     }
@@ -190,7 +187,6 @@ void iCameraBegin(RwCamera* cam, S32 clear)
     }
 
     iTime timeB = iTimeGet();
-
     iCameraClearTimeLast = iCameraClearTime;
     iCameraClearTime = iTimeDiffSec(timeA, timeB);
 #else
@@ -202,7 +198,6 @@ void iCameraBegin(RwCamera* cam, S32 clear)
         }
     }
 #endif
-
     RwCameraSetNearClipPlane(cam, sCameraNearClip);
     RwCameraBeginUpdateWrapper(cam);
 }
@@ -226,12 +221,9 @@ void iCameraUpdatePos(RwCamera* cam, xMat4x3* pos)
 {
     xASSERT_L(383, cam);
     xASSERT_L(384, pos);
-
     RwFrame* f;
-
     f = RwCameraGetFrame(cam);
     xASSERT_L(387, f);
-
     RwMatrix* m = RwFrameGetMatrix(f);
     xASSERT_L(389, m);
     xMat4x3Copy((xMat4x3*)m, pos);
@@ -278,7 +270,6 @@ void iCameraAssignEnv(RwCamera* camera, iEnv* env_geom)
     iAsyncLockRWSentry rw_sentry;
 
     globalCamera = camera;
-
     RpWorldAddCamera(env_geom->world, camera);
     xShadowSetWorld(env_geom->world);
 }
@@ -288,7 +279,6 @@ void iCamGetViewMatrix(RwCamera* camera, xMat4x3* view_matrix)
     RwMatrix* rw_view = RwCameraGetViewMatrix(camera);
 
     memset(view_matrix, 0, sizeof(xMat4x3));
-
     view_matrix->right.x = rw_view->right.x;
     view_matrix->right.y = rw_view->right.y;
     view_matrix->right.z = rw_view->right.z;
@@ -353,7 +343,6 @@ void iCameraUpdateFog(RwCamera*, iTime t)
     }
 #endif
     t = iTimeGet();
-
     a = iTimeDiffSec(xglobals->fog_t0, t) / iTimeDiffSec(xglobals->fog_t0, xglobals->fog_t1);
     a = CLAMP(a, 0.0f, 1.0f);
 
@@ -370,7 +359,6 @@ void iCameraUpdateFog(RwCamera*, iTime t)
     color.blue = ca.blue + a * (cb.blue - ca.blue);
     color.alpha = ca.alpha + a * (cb.alpha - ca.alpha);
     fp->fogcolor = color;
-
     ca = fa->bgcolor;
     cb = fb->bgcolor;
     color.red = ca.red + a * (cb.red - ca.red);
@@ -393,11 +381,9 @@ static inline void iCameraFogOffWrapper()
 void iCameraSetFogRenderStates()
 {
     RwCamera* pCamera;
-
     pCamera = RwCameraGetCurrentCamera();
     if (!pCamera)
         return;
-
     iFogParams* pFogParams = &xglobals->fog;
     if (pFogParams->type == rwFOGTYPENAFOGTYPE || pFogParams->start >= pFogParams->stop) {
         if (pFogParams->type == rwFOGTYPENAFOGTYPE)
@@ -455,7 +441,6 @@ void iCameraPerformRenderWareHack(RwCamera* camera)
     newFrustumSectors = (RpWorldSector**)RwMallocL(memSize, rwMEMHINTDUR_NADURATION, 1663);
     cameraExtOffset = RwCameraGetPluginOffset(rwID_WORLDOBJMODULE);
     cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
-
     cameraExt->frustumSectors = newFrustumSectors;
     cameraExt->space = rwCAMERADISPLAYSECTORSINCREASE;
 }

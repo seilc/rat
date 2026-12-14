@@ -167,7 +167,6 @@ void zNPCManager::SetupTweaks()
 #else
         sprintf(buffer, "NEW NPC|TYPES|%s", npcTypesTableEntry->name);
 #endif
-
         if (npcTypesTableEntry->addDebugTweaksFunction) {
             zDebugTweakBranch::Create(buffer, npcTypesTableEntry->addDebugTweaksFunction);
         }
@@ -265,9 +264,9 @@ xAnimTable* zNPCManager::CreateAnimTable(eBrainType brainType)
 {
     eNPCType npcType = zNPCTypes_GetNPCType(brainType);
     if (npcType == eNPCType_None) {
-        xFAIL_ONCE_L(RT_FIRST_PLAYABLE ? 310 : 339, "%s", "Invalid brain type encountered trying to search for animation table.");
+        xFAIL_ONCE_L(RT_FIRST_PLAYABLE ? 310 : 339, "%s",
+                     "Invalid brain type encountered trying to search for animation table.");
     }
-
 #if DEBUG
     xAnimTable* table = xAnimTableNew(GetBrainName(brainType), 0x2b);
 #else
@@ -295,7 +294,8 @@ S32 zNPCManager::AllocateNPCs()
         xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 349 : 378, curNPCType>=eNPCType_First || curNPCType<eNPCTypeCount, "There is something wrong with NPC Types Table. This should never happen!");
 
         if (numberOfNPC[curNPCType] > 0) {
-            xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 355 : 384, npcTypesTableEntry->allocateNPCFunction!=0, "This NpcType has no allocateNPCFunction associated with it. Please add a allocateNPCFunction in the field of this NPCType");
+            xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 355 : 384, npcTypesTableEntry->allocateNPCFunction!=0,
+                          "This NpcType has no allocateNPCFunction associated with it. Please add a allocateNPCFunction in the field of this NPCType");
 
             NPCs[curNPCType] = npcTypesTableEntry->allocateNPCFunction(numberOfNPC[curNPCType]);
         }
@@ -329,7 +329,8 @@ S32 zNPCManager::FindNumberOfNPCs(S32* typeCount)
                 xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 397 : 426, curNPCType>=eNPCType_First || curNPCType<eNPCTypeCount, "There is something wrong with NPC Types Table. This should never happen!");
 
                 if (npcTypesTableEntry->validateAssetFunction) {
-                    npcTypesTableEntry->validateAssetFunction(dynAsset, dynAssetSize, npcTypesTableEntry->dynAssetTypeName);
+                    npcTypesTableEntry->validateAssetFunction(dynAsset, dynAssetSize,
+                                                              npcTypesTableEntry->dynAssetTypeName);
                 }
 
                 typeCount[curNPCType]++;
@@ -341,7 +342,8 @@ S32 zNPCManager::FindNumberOfNPCs(S32* typeCount)
 
                     S32 numChildren = 0;
                     if (npcTypesTableEntry->countChildrenInAsset) {
-                        numChildren = npcTypesTableEntry->countChildrenInAsset(dynAsset, dynAssetSize, npcTypesTableEntry->dynAssetTypeName);
+                        numChildren = npcTypesTableEntry->countChildrenInAsset(dynAsset,
+                                                                               dynAssetSize, npcTypesTableEntry->dynAssetTypeName);
                     }
 
                     typeCount[curNPCType] += numChildren;
@@ -350,7 +352,6 @@ S32 zNPCManager::FindNumberOfNPCs(S32* typeCount)
 
                 break;
             }
-
             npcTypesTableEntry++;
         }
     }
@@ -401,17 +402,14 @@ void zNPCManager::LoadNPCs()
 
                         curNPCNum[curNPCType]++;
                     }
-
                     curNPC->SetChildren(firstChildNPC, numChildren);
                 }
 
                 break;
             }
-
             npcTypesTableEntry++;
         }
     }
-
 #if !RT_FIRST_PLAYABLE
     for (U32 npcType = 0; npcType < eNPCTypeCount; npcType++) {
         for (S32 i = 0; i < numberOfNPC[npcType]; i++) {
@@ -433,7 +431,8 @@ void zNPCManager::LoadNPC(zNPCBase* npc, eNPCType type, const xDynAsset* dynAsse
     entass->linkCount = dynAsset->linkCount;
     entass->baseType = eBaseTypeNPC;
 
-    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 536 : 573, entass->modelInfoID, "'0x%08X' not assigned a model", entass->id);
+    xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 536 : 573, entass->modelInfoID,
+                  "'0x%08X' not assigned a model", entass->id);
 
     U32 size;
     xModelAssetInfo* modelInfoAssetMINF, *modelInfoAsset;
@@ -450,7 +449,8 @@ void zNPCManager::LoadNPC(zNPCBase* npc, eNPCType type, const xDynAsset* dynAsse
     else if (modelInfoAsset) {
         npc->Load(type, modelInfoAsset, (zNPCAssetRATS*)dynAsset, dynAssetSize);
     } else {
-        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 573 : 610, "NPC \"%s\" is missing model \"%s\"", xSTAssetName(entass->id), xSTAssetName(entass->modelInfoID));
+        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 573 : 610, "NPC \"%s\" is missing model \"%s\"",
+                    xSTAssetName(entass->id), xSTAssetName(entass->modelInfoID));
     }
 }
 
@@ -475,7 +475,6 @@ void zNPCManager::SceneRender()
         if (zNPCTypes_GetTableEntry((eNPCType)npcType)->isChildNPC) {
             continue;
         }
-
         for (S32 i = 0; i < numberOfNPC[npcType]; i++) {
             NPCs[npcType][i].BaseRender();
         }
@@ -503,7 +502,6 @@ void zNPCManager::SceneReset()
     }
 }
 #endif
-
 void zNPCManager::SceneTimestep(xScene* xscn, F32 dt)
 {
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
@@ -512,7 +510,6 @@ void zNPCManager::SceneTimestep(xScene* xscn, F32 dt)
         if (zNPCTypes_GetTableEntry((eNPCType)npcType)->isChildNPC) {
             continue;
         }
-
         for (S32 i = 0; i < numberOfNPC[npcType]; i++) {
 #if RT_FIRST_PLAYABLE
             NPCs[npcType][i].BaseTimeStep(playerPos, xscn, dt);

@@ -150,7 +150,6 @@ void zUIBox::DoRender() const
         yScale = 1.0f;
         xScale = 1.0f;
     }
-
     RenderPart(8, x1i, y1i, x2i, y2i, xScale, yScale, curRotation, xCenter, yCenter);
 }
 
@@ -258,7 +257,6 @@ void zUIBox::RenderPart(S32 p, F32 x1, F32 y1, F32 x2, F32 y2, F32 uScale, F32 v
         RwTexture* pTexture = textures[p].GetTexture();
         if (pTexture) {
             static RwIm2DVertex vertex[4];
-
             RwRaster* raster = RwTextureGetRaster(pTexture);
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void*)raster);
             RwRenderStateSet(rwRENDERSTATETEXTUREADDRESSU, (void*)(uScale == 1.0f ? rwTEXTUREADDRESSCLAMP : rwTEXTUREADDRESSWRAP));

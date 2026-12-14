@@ -60,24 +60,20 @@ namespace {
             this->value = start = end = value;
             t = trate = 0.0f;
         }
-
         void go(F32 value, F32 time)
         {
             if (time <= 0.0f || value == this->value) {
                 reset(value);
                 return;
             }
-
             start = this->value;
             end = value;
             t = 0.0f;
             trate = 1.0f / time;
         }
-
         void update(F32 dt)
         {
             if (trate == 0.0f) return;
-
             t += trate * dt;
             if (t >= 1.0f) {
                 value = start = end;
@@ -114,7 +110,6 @@ namespace {
             xModelRenderLogSetEntity((xEnt*)model->Object);
         }
 #endif
-
         if ((model->Flags & (ModelInstance_Render | ModelInstance_NoRender)) == ModelInstance_Render) {
             bool reset = false;
             xMat3x3 tmpmat;
@@ -188,21 +183,18 @@ struct xModelBlur::activity_data
 xModelBlur::activity_data* xModelBlur::activity_buffer;
 xModelBlur::activity_data* xModelBlur::activities[MAX_ACTIVE];
 S32 xModelBlur::activities_used;
-
 void xModelBlur::scene_enter()
 {
     camtex.create(128, 128, true, 32, 32);
     camtex.set_background(g_CLEAR);
 
     activity_buffer = new (eMemStaticType_0, eMemMgrTag_MotionBlur, 0) activity_data[MAX_ACTIVE];
-
     for (S32 i = 0; i < MAX_ACTIVE; i++) {
         activity_data* activity = activity_buffer + i;
         activities[i] = activity;
         activity->index = i;
         activity->owner = NULL;
     }
-
     activities_used = 0;
 
     tweak::add_tweaks();
@@ -226,7 +218,6 @@ void xModelBlur::reset_all()
         activity->index = i;
         activity->owner = NULL;
     }
-
     activities_used = 0;
 }
 
@@ -235,7 +226,6 @@ void xModelBlur::update_all(F32 dt)
     activity_data** activity = activities, **end_activity = activity + activities_used;
     while (activity != end_activity) {
         xASSERT_L(282, (*activity)->owner != 0);
-
         if ((*activity)->cfg->flags & 0x8) {
             activity++;
         }
@@ -251,13 +241,11 @@ void xModelBlur::render_all()
     if (!sModelBlurEnabled) {
         return;
     }
-
     activity_data** activity = activities, **end_activity = activity + activities_used;
     for (; activity != end_activity; activity++) {
         if ((*activity)->cfg->flags & 0x4) {
             continue;
         }
-
         xASSERT_L(306, (*activity)->owner != 0);
         (*activity)->owner->render();
     }
@@ -275,10 +263,8 @@ bool xModelBlur::activate(F32 lifetime, F32 alpha, const config_data& cfg, xMode
         activity->alpha.reset(alpha);
         return true;
     }
-
     if (activities_used >= MAX_ACTIVE)
         return false;
-
     activity = alloc_activity();
     activity->owner = this;
     activity->cfg = &cfg;
@@ -295,7 +281,6 @@ void xModelBlur::deactivate()
     if (!activity) {
         return;
     }
-
     activity->owner = NULL;
     free_activity(activity);
     activity = NULL;
@@ -323,7 +308,6 @@ void xModelBlur::move(const xVec3& center)
 
     activity->path_start = (activity->path_start - 1) & (MAX_PATH_NODES - 1);
     activity->path_size++;
-
     path_node& p = activity->path[activity->path_start];
     p.just_added = true;
     p.age = 0.0f;
@@ -403,7 +387,6 @@ bool xModelBlur::update(F32 dt)
     card_data* cards = activity->cards;
     S32 cards_size = 0;
     F32 path_dist = 0.0f;
-
     for (i = 1; i < activity->path_size; i++) {
         if (cards_size >= max_card_renders) break;
 
@@ -417,13 +400,11 @@ bool xModelBlur::update(F32 dt)
             path_dist += segment_dist;
             continue;
         }
-
         F32 idist = 1.0f / segment_dist;
         F32 age0 = p0.age;
         F32 dage = p1.age - p0.age;
         F32 dist = -path_dist;
         path_dist += segment_dist;
-
         for (; cards_size < max_card_renders; cards_size++) {
             if (path_dist < card_dist) break;
 
@@ -436,7 +417,6 @@ bool xModelBlur::update(F32 dt)
             card_data& card = cards[cards_size];
             card.alpha = alpha_scale * (lifetime - age);
             card.center.assign(A.x + ABx * t, A.y + ABy * t, A.z + ABz * t);
-
             if (tweak::render_card_spheres) {
                 U32 alpha = MIN((U32)(255.9f * card.alpha), 255);
                 xColor color = { 255, i * 5, alpha, 255 };
@@ -445,13 +425,11 @@ bool xModelBlur::update(F32 dt)
             }
         }
     }
-
     activity->cards_size = cards_size;
 
     if (activity->path_size > i + 1) {
         activity->path_size = i + 1;
     }
-
     return true;
 }
 
@@ -467,7 +445,6 @@ void xModelBlur::free_activity(activity_data* activity)
 {
     xASSERT_L(611, activity != 0);
     xASSERT_L(612, activities_used > 0);
-
     activities_used--;
     activity_data** tail_activity = activities + activities_used;
     if (tail_activity != &activity) {
@@ -492,7 +469,6 @@ void xModelBlur::render()
             return;
         }
     }
-
     U32 oldFBMSK = iDrawGetFBMSK();
 
     xLightKit_Enable(NULL, globals.currWorld);
@@ -575,7 +551,6 @@ void xModelBlur::render()
     MTXOrtho(mProjection, 0.0f, FB_YRES, 0.0f, FB_XRES, 0.0f, 1.0f);
     GXSetProjection(mProjection, GX_ORTHOGRAPHIC);
     GXSetCurrentMtx(GX_PNMTX0);
-
     Mtx44 mIdentity;
     MTXIdentity(mIdentity);
     GXLoadPosMtxImm(mIdentity, GX_PNMTX0);
@@ -685,13 +660,11 @@ void xModelBlur::render_cards(const xFRect& src_rect, F32 xoff0, F32 yoff0, F32 
         if (color.a < tweak::min_alpha / 255.0f) {
             break;
         }
-
         xVec3 sp;
         xMat4x3ToWorld(&sp, &view_mat, &card.center);
         if (sp.z < 0.01f) {
             continue;
         }
-
         F32 rz = 1.0f / sp.z;
         F32 blitz = rz * zscale + zbias;
         F32 cx = FB_XRES * sp.x;

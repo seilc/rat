@@ -35,7 +35,6 @@ void xDrawBegin()
             ctr = 0;
         }
     }
-
     if (++ctr2 % 2 == 0) {
         if (ctr2 == 2) {
             xColorCopy(&g_COLOR_TRYME3, g_NEON_GREEN);
@@ -54,7 +53,6 @@ void xDrawBegin()
 
     iDrawBegin();
 }
-
 void xDrawEnd()
 {
     iDrawEnd();
@@ -78,7 +76,6 @@ void xDrawLine(const xVec3* a, const xVec3* b)
     U32 indices[2];
     indices[0] = 0;
     indices[1] = 1;
-
     RwV3d verts[2];
     verts[0] = a->m_RwV3d;
     verts[1] = b->m_RwV3d;
@@ -99,7 +96,6 @@ void xDrawLine(F32 x1, F32 y1, F32 z1, F32 x2, F32 y2, F32 z2)
     verts[1].x = x2;
     verts[1].y = y2;
     verts[1].z = z2;
-
     iQueueLineList(sgDrawColor, verts, indices, NULL, 2, 2);
 }
 
@@ -324,7 +320,6 @@ void xDrawBox(const xBox* b)
     xDrawLine(&v[2], &v[6]);
     xDrawLine(&v[3], &v[7]);
 }
-
 void xDrawBox(const xBox* b, const xMat4x3* mat)
 {
     static xVec3 v[8];
@@ -536,7 +531,6 @@ void xDrawSphere2(const xSphere* sph, U32 lod)
 {
     xDrawSphere2(sph->center.x, sph->center.y, sph->center.z, sph->r, lod);
 }
-
 void xDrawSphere2(const xVec3* pos, F32 r, U32 lod)
 {
     xDrawSphere2(pos->x, pos->y, pos->z, r, lod);
@@ -662,7 +656,6 @@ void xDrawOBBShaded(const xBox* b, const xMat4x3* m)
     lverts[4].y = b->lower.y;
     lverts[5].y = b->lower.y;
     lverts[7].x = b->lower.x;
-
     xVec3 wverts[8];
     for (i = 0; i < 8; i++) {
         xMat4x3ToWorld(&wverts[i], m, &lverts[i]);
@@ -732,7 +725,6 @@ void xDrawCone(const xVec3& p1, F32 r1, const xVec3& p2, F32 r2, S32 sides, S32 
 {
     if (sides < 3) sides = 3;
     if (rings < 2) rings = 2;
-
     xMat3x3 mat;
     xVec3 at;
     at.Sub(p2, p1);
@@ -896,7 +888,6 @@ void xDrawCard(RwRaster* raster, const xFRect& src_rect, const xFRect& dst_rect,
 
     RwReal rcz = 1.0f / RwCameraGetNearClipPlane(RwCameraGetCurrentCamera());
     RwReal nsz = RwIm2DGetNearScreenZ();
-
     RwIm2DVertex vert[4];
     F32 x0 = dst_rect.x, x1 = x0 + dst_rect.w;
     F32 y0 = dst_rect.y, y1 = y0 + dst_rect.h;
@@ -904,7 +895,6 @@ void xDrawCard(RwRaster* raster, const xFRect& src_rect, const xFRect& dst_rect,
     F32 vscale = 1.0f / raster->originalHeight;
     F32 u0 = src_rect.x * uscale, u1 = u0 + src_rect.w * uscale;
     F32 v0 = src_rect.y * vscale, v1 = v0 + src_rect.h * vscale;
-
     set_vert(vert[0], x0, y0, u0, v0, rcz, nsz);
     set_vert(vert[1], x0, y1, u0, v1, rcz, nsz);
     set_vert(vert[2], x1, y0, u1, v0, rcz, nsz);

@@ -142,7 +142,6 @@ void zNPCThief::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 
@@ -232,7 +231,6 @@ void zCompLogicThief::StopNPC(F32 StopForceMag, F32 dt)
     if (!compNPCEntity) {
         return;
     }
-
     xEntFrame* entFrame = compNPCEntity->GetFrame();
     xVec3* entVel = &entFrame->vel;
     xVec3* entOldVel = &entFrame->oldvel;
@@ -310,7 +308,6 @@ void zThiefPatrol::CheckTranstitions(zNPCBase* owner)
     if (!compLogic->attractor) {
         return;
     }
-
     if (compLogic->objectUnderControl) {
         if (player->carry.grabbed == compLogic->attractor) {
             compLogic->objectUnderControl = false;
@@ -450,7 +447,6 @@ void zThiefChase::CheckTranstitions(zNPCBase* owner)
     if (NPCPos->Distance2(*carryPos) > xsqr(5.0f)) {
         return;
     }
-
     zCommonPlayer* player = (zCommonPlayer*)CURPLAYERS[0];
 
     if (player->carry.grabbed == compLogic->attractor) {
@@ -790,14 +786,16 @@ xGroup* zThiefRunAway::FindHideCirclesGroup(zNPCBase* owner)
     xGroup* hideCirclesGroup = NULL;
 
     if (!groupAssetId) {
-        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 1194 : 1221, "Thief NPC %s has no hideCirclesGroup attached to it. He will just run away from player.", xSceneID2Name(xglobals->sceneCur, npcThief->id));
+        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 1194 : 1221,
+                    "Thief NPC %s has no hideCirclesGroup attached to it. He will just run away from player.", xSceneID2Name(xglobals->sceneCur, npcThief->id));
         return NULL;
     }
 
     xBase* b = zSceneFindObject(groupAssetId);
 
     if (!b || b->baseType != eBaseTypeGroup) {
-        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 1204 : 1231, "The hide circles attached to the thief NPC %s is not valid! Ignoring it.", xSceneID2Name(xglobals->sceneCur, npcThief->id));
+        xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 1204 : 1231,
+                    "The hide circles attached to the thief NPC %s is not valid! Ignoring it.", xSceneID2Name(xglobals->sceneCur, npcThief->id));
         return NULL;
     }
 
@@ -809,7 +807,8 @@ xGroup* zThiefRunAway::FindHideCirclesGroup(zNPCBase* owner)
         xBase* b = xGroupGetItemPtr(hideCirclesGroup, i);
 
         if (!b || b->baseType != eBaseTypeMovePoint) {
-            xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 1222 : 1249, "The hiding circles group for this thief NPC %s contains a non move point.", xSceneID2Name(xglobals->sceneCur, npcThief->id));
+            xFAIL_FMT_L(RT_FIRST_PLAYABLE ? 1222 : 1249,
+                        "The hiding circles group for this thief NPC %s contains a non move point.", xSceneID2Name(xglobals->sceneCur, npcThief->id));
             validGroup = false;
         }
     }
@@ -971,7 +970,6 @@ void zThiefConfused::Update(zNPCBase* owner, F32 dt)
     if (compLogic) {
         compLogic->StopNPC(20.0f, dt);
     }
-
     stateTime += dt;
     if (stateTime > 5.0f) {
         SwitchState(eThiefState_Chase);

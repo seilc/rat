@@ -97,7 +97,6 @@ void zCamTargetSpline::debug_mode_draw()
 {
     if (!active())
         return;
-
     xprintf("Curve POI\n");
     xCam::debug_mode_draw();
     DM_Draw();

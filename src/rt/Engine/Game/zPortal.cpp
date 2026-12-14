@@ -55,7 +55,6 @@ void zPortalLoad(zPortal* ent, xSerial* s)
 void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32)
 {
     xASSERT_L(113, to);
-
     switch (toEvent) {
     case eEventReset:
     case eEventDebugReset:

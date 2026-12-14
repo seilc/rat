@@ -69,7 +69,6 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
     if (g.killParticles) {
         return 0;
     }
-
     asset_data& a = *(asset_data*)(g.asset + 1);
     xASSERT_FMT_L(65, a.gravity > 0.0f, "Snow gravity must be positive!!");
     F32 gravity = a.gravity;
@@ -102,7 +101,6 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
             (driftDistanceZ < -maxDriftDist && newDriftForceZ < 0.0f)) {
             newDriftForceZ = -newDriftForceZ;
         }
-
         p->driftSpeed.x = CLAMP(p->driftSpeed.x * (1.0f - DAMPENING) + newDriftForceX, -maxDriftSpeed, maxDriftSpeed);
         p->driftSpeed.y = CLAMP(p->driftSpeed.y * (1.0f - DAMPENING) + newDriftForceZ, -maxDriftSpeed, maxDriftSpeed);
 
@@ -128,7 +126,6 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
                     alpha = distTraveled / fadeDist;
                 else if (distTraveled > height - fadeDist)
                     alpha = (height - distTraveled) / fadeDist;
-
                 *pool_color = g_WHITE;
                 pool_color->a = 255.0f * alpha;
 
@@ -140,10 +137,8 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
                 pool_uv[1].assign(0.5f - u + uOffset, 0.5f - v + vOffset);
             }
         }
-
         p++;
     }
-
     FPTANK_END(pos_color_size_rot_uv2);
     return p - (particle_instance*)mem;
 }
@@ -168,7 +163,6 @@ void zParticleGeneratorSnow::updateSubBoxStatus(S32& activeBoxes, S32& newBoxes)
                 continue;
             }
         }
-
         boxPtr->active = false;
     }
 }
@@ -192,7 +186,6 @@ S32 zParticleGeneratorSnow::makeLocations(particleLocation* locList, F32 dt)
         S32 emit = boxPtr->emitted;
         if (emit <= 0)
             continue;
-
         boxPtr->emitted -= emit;
         particleCounter += emit;
 
@@ -210,7 +203,6 @@ S32 zParticleGeneratorSnow::makeLocations(particleLocation* locList, F32 dt)
             locList++;
         }
     }
-
     return particleCounter;
 }
 
@@ -218,7 +210,6 @@ void zParticleGeneratorSnow::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     const zParticleSystemSnow::asset_data& a = *(zParticleSystemSnow::asset_data*)(asset + 1);
@@ -231,13 +222,11 @@ void zParticleGeneratorSnow::update(F32 dt)
     if (!partAllocate) {
         return;
     }
-
     particleLocation* locList = (particleLocation*)xMEMPUSHTEMP_L(partAllocate * sizeof(particleLocation), 0, 253);
     if (!locList) {
         xFAIL_MSG_L(256, ("Out of Memory while allocating %d bytes for Snow particles.", partAllocate * sizeof(particleLocation)));
         return;
     }
-
     memset(locList, 0, partAllocate * sizeof(particleLocation));
 
     S32 emit = makeLocations(locList, dt);
@@ -274,7 +263,6 @@ void zParticleGeneratorSnow::update(F32 dt)
             if (firstEmit) {
                 p->loc.y -= subBoxHeight * xrand_GenRandFloat();
             }
-
             p->flags = xrand_RandomInt32() & 0xF;
         }
 
@@ -286,7 +274,6 @@ void zParticleGeneratorSnow::update(F32 dt)
     if (firstEmit) {
         firstEmit = false;
     }
-
 #if DEBUG || RELEASE
     debugInfo.failedEmit = emit;
 #endif
@@ -311,7 +298,6 @@ void zParticleGeneratorSnow::create(zParticleSystemSnow& system, zParticleAsset&
     batch.stride = sizeof(zParticleSystemSnow::particle_instance);
     batch.update = zParticleSystemSnow::update_particles;
     batch.context = this;
-
     batch_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(system.batch_group, batch, "Snow");
 
     reset();
@@ -355,7 +341,6 @@ void zParticleGeneratorSnow::reset()
     if (flags & FLAG_RUNNING) {
         pause();
     }
-
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();
@@ -404,7 +389,6 @@ bool zParticleGeneratorSnow::cullUpdate()
     } else {
         return false;
     }
-
     return true;
 }
 
@@ -418,7 +402,6 @@ void zParticleGeneratorSnow::add_tweaks(const char* prefix)
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
     prefix = buffer;
-
     zParticleSystemSnow::asset_data& a = *(zParticleSystemSnow::asset_data*)(asset + 1);
 
     xAUTOTWEAK_MEMBER(prefix, a., gravity, 0.001f, 1e9f, NULL, NULL, 0, true);
@@ -444,10 +427,8 @@ void zParticleGeneratorSnow::debug_render(bool all)
         if (locator.active()) {
             locator.debug_render();
         }
-
         xVec3 dimensions = { subBoxRowSize, subBoxHeight, subBoxColSize };
         dimensions.Scale(0.5f);
-
         xBox box;
         box.lower = box.upper = dimensions;
         box.lower.negate();

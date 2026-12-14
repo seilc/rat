@@ -87,7 +87,6 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     if (emitRate < 0.0f) {
         emitRate = FROST_EFFECT_EMIT_RATE;
     }
-
     if (sEmitTimer < emitRate) {
         return;
     }
@@ -96,7 +95,6 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     if (!emitDistance) {
         emitDistance = MAX_DECAL_CAST_DIST;
     }
-
     xASSERT_FMT_L(187, mDecalEmitContext.texture, "Could not find texture 0x%X for the frost decal.", HASH_frost_decal);
 
     F32 decalSize = xrand_RandomFloatRange(DECAL_MIN_SIZE, DECAL_MAX_SIZE);
@@ -111,7 +109,6 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
 
     xMat3x3 rotZ;
     xMat3x3RotZ(&rotZ, 2.0f * M_PI * xrand_RandomFloat());
-
     xMat4x3 rotMat;
     xMat4x3RMul3x3(&rotMat, &rotZ, &mat);
 

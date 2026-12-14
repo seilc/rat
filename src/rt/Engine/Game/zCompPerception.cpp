@@ -201,7 +201,6 @@ void zCompPerception::AllAttached()
             xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 314 : 258, "There is a problem with the perceived object!");
             return;
         }
-
         perceivedEntity = (xEnt*)b;
     }
 
@@ -237,7 +236,6 @@ void zCompPerception::Reset()
     perceptionType = eCompPerceptionType_None;
 }
 #endif
-
 void zCompPerception::Perceived(eCompPerceptionType perceptionType, xEnt* perceivedEnt, F32 dt)
 {
     perceivedLocation = *xEntGetPos(perceivedEnt);
@@ -272,7 +270,6 @@ void zCompPerception::PreUpdate(xScene*, F32 dt)
         if (updateTimer < params->lostUpdateFrequency)
             return;
     }
-
     updateTimer = 0.0f;
 
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();

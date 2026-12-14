@@ -58,7 +58,6 @@ void xNavigationMeshAsset::RegisterEntity(U32 id)
                      xSceneID2Name(xglobals->sceneCur, entity->id));
         return;
     }
-
     xCylinder cylinder;
     xBoundGetCylinder(cylinder, entity->bound);
 
@@ -172,7 +171,6 @@ bool xNavigationMeshAsset::RemoveCircle(zMeshCircle* circle)
 void xNavigationMeshAsset::SceneInit()
 {
     xASSERT_L(262, sFreeCirclePool == NULL);
-
     sFreeCirclePool = new (xMEMALLOC_L(sizeof(zMeshCircle) * MAX_CIRCLES, 0, eMemMgrTag_NavigationMesh, 0, 263)) zMeshCircle();
 
     for (U32 i = 0; i < MAX_CIRCLES-1; i++) {
@@ -188,15 +186,12 @@ void xNavigationMeshAsset::SceneExit()
 zMeshCircle* xNavigationMeshAsset::GetFreeCircle()
 {
     xASSERT_FMT_L(279, sFreeCirclePool, "Running out of free mesh circles.  Increase pool size?");
-
     if (sFreeCirclePool) {
         zMeshCircle* circle = sFreeCirclePool;
 
         sFreeCirclePool = sFreeCirclePool->masterListNext;
-
         circle->masterListNext = NULL;
         circle->radius = 0.0f;
-
         return circle;
     }
 
@@ -237,7 +232,6 @@ S32 xNavigationMeshAssetSubMesh::getTriangle(const xVec3& point, S32 current_tri
                 }
         }
     }
-
     xASSERT_FMT_L(510, numTriangles >= 0 && numTriangles < MAX_TRIANGLES_PER_SUB_MESH,
                  "Corrupted navigation mesh.  Invalid triangle count!");
 

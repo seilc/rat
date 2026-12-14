@@ -52,9 +52,7 @@ struct handle
     zFlame* operator->() const { return (zFlame*)node->value; }
     handle& invalidate() { node = NULL; return *this; }
 };
-
 extern bool _enabled;
-
 void scene_enter();
 void scene_exit();
 void setup();
@@ -67,7 +65,6 @@ void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius);
 void destroy(handle h);
 U32 find_in_sphere(zFlame** found, U32 max_found, const xVec3& loc, F32 r);
 U32 find_in_circle(zFlame** found, U32 max_found, F32 x, F32 z, F32 r);
-
 inline bool enabled() { return _enabled; }
 
 }

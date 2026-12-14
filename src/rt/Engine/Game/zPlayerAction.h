@@ -47,7 +47,6 @@ public:
     void NewStateMany(xAnimTable* table, const char* name, S32 howMany, U32 flags, U32 userFlags, F32 speed, F32* boneBlend, F32* timeSnap, F32 fadeRecip, U16* fadeOffset, xAnimBeforeEnterCallback beforeEnter, xAnimStateCallback stateCallback = NULL, xAnimBeforeAnimMatricesCallback beforeAnimMatrices = NULL);
     static U32 ActionChange(xAnimTransition* tran, xAnimSingle*, void*);
 };
-
 // GUESSED NAMES
 #define PLAYER_ACTION_CHECK_L(cls, name, line)                                                                                                      \
     U32 name(xAnimTransition*, xAnimSingle*);                                                                                                       \
@@ -58,7 +57,6 @@ public:
         return ((cls*)anim->State->CallbackData)->name(tran, anim);                                                                                 \
     }
 #define PLAYER_ACTION_CHECK(cls, name) PLAYER_ACTION_CHECK_L(cls, name, __LINE__)
-
 // GUESSED NAME
 #define PLAYER_ACTION_DEST_CHECK(cls, name)                                                       \
     U32 name(xAnimTransition*, xAnimSingle*);                                                     \
@@ -66,7 +64,6 @@ public:
     {                                                                                             \
         return ((cls*)tran->Dest->CallbackData)->name(tran, anim);                                \
     }
-
 // GUESSED NAME
 #define PLAYER_ACTION_STATE_CHECK(cls, name)                                                      \
     U32 name(xAnimTransition*, xAnimSingle*);                                                     \
@@ -74,7 +71,6 @@ public:
     {                                                                                             \
         return ((cls*)anim->State->CallbackData)->name(tran, anim);                               \
     }
-
 // GUESSED NAME
 #define PLAYER_ACTION_BEFORE(cls, name)                                                           \
     void name(xAnimPlay*, xAnimState*);                                                           \
@@ -82,7 +78,6 @@ public:
     {                                                                                             \
         ((cls*)state->CallbackData)->name(play, state);                                           \
     }
-
 // GUESSED NAME
 #define PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(cls, name)                                            \
     static U32 anPunchInterrupt##name(xAnimTransition* tran, xAnimSingle* anim, void*)            \
@@ -90,7 +85,6 @@ public:
         return ((zPlayerPunch*)anim->State->CallbackData)->PunchInterruptCheck(tran, anim) &&     \
                ((cls*)tran->Dest->CallbackData)->name(tran, anim);                                \
     }
-
 class zPlayerActionManager
 {
 public:

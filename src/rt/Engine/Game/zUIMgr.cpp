@@ -150,7 +150,6 @@ void zUIMgrInit(zScene* s)
             zUIMotionAsset* asset = (zUIMotionAsset*)xSTFindAssetByType('UIM ', i++, NULL);
             if (!asset)
                 break;
-
             zUIMotionCmdAsset* cmd = (zUIMotionCmdAsset*)(asset + 1);
             for (U32 j = 0; j < asset->cmdCount; j++) {
                 switch (cmd->type) {
@@ -317,7 +316,6 @@ public:
 };
 
 } // namespace
-
 void zUIMgrUpdateOrder()
 {
     quicksort(uiElements, uiElementCount, sizeof(zUI*), ElementCompare());
@@ -403,7 +401,6 @@ void zUIMgrRenderElementHDR(zUIMgrHDRContext& context, zUI* ui)
         if (!blends)
             return;
     }
-
     ui->Render();
 }
 

@@ -144,7 +144,6 @@ void zNPCInstaKill::Update(xScene* xscn, F32 dt)
     if (logicComponent) {
         logicComponent->Update(xscn, dt);
     }
-
     PostUpdateAllComponents(xscn, dt);
 }
 #endif
@@ -215,7 +214,8 @@ void zInstaKillPatrol::Enter(zNPCBase* owner)
     zNPCInstaKill* npcInstaKill = (zNPCInstaKill*)owner;
     zNPCAssetInstaKill* npcassInstaKill = (zNPCAssetInstaKill*)npcInstaKill->GetNPCAsset();
     if (npcassInstaKill->firstMovePoint == 0) {
-        xFAIL_FMT_L(229, "Thief NPC %s has no movepoints attached to it. He will just wander.", xSceneID2Name(xglobals->sceneCur, npcInstaKill->id));
+        xFAIL_FMT_L(229, "Thief NPC %s has no movepoints attached to it. He will just wander.",
+                    xSceneID2Name(xglobals->sceneCur, npcInstaKill->id));
         curPatrolPoint = NULL;
     } else {
         curPatrolPoint = (xMovePoint*)zSceneFindObject(npcassInstaKill->firstMovePoint);
@@ -262,7 +262,8 @@ void zInstaKillPatrol::Update(zNPCBase* owner, F32 dt)
             xMovePointGetNext(curPatrolPoint, NULL, &nextPatrolPoint, NULL);
 
             if (!nextPatrolPoint) {
-                xASSERT_DESIGN_L(294, nextPatrolPoint, "Thief NPC %s has arrived its last move point. He will just wander around it.", xSceneID2Name(xglobals->sceneCur, owner->id));
+                xASSERT_DESIGN_L(294, nextPatrolPoint,
+                                 "Thief NPC %s has arrived its last move point. He will just wander around it.", xSceneID2Name(xglobals->sceneCur, owner->id));
                 return;
             }
 

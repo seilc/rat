@@ -58,7 +58,6 @@ namespace
         static char buffer[64];
 
         S32 card = zMenuGetBadCard();
-
         if (card == 1) {
             sprintf(buffer, "{i:UI TXT MC1}");
         }
@@ -111,7 +110,6 @@ namespace
                 hour = 12;
             }
         }
-
         sprintf(time, "%d:%c%c %s", hour, zSaveLoadGameTable[i].date[14], zSaveLoadGameTable[i].date[15], ampm);
         sprintf(date, "%s %s", date, time);
         xASSERT_L(173, strlen(time)<32);
@@ -203,7 +201,6 @@ namespace
     {
         static char buffer[64];
         char spaceStr[32];
-
         S32 spaceAvailable = zSaveLoad_getMCavailable();
         memset(spaceStr, 0, sizeof(spaceStr));
         memset(buffer, 0, sizeof(buffer));
@@ -222,7 +219,6 @@ namespace
     const char* var_text_MCName()
     {
         static char buffer[32];
-
         switch (zSaveLoad_getcard()) {
         case 0:
             strcpy(buffer, "{i:LD MC1 TXT}");
@@ -243,7 +239,6 @@ namespace
         sprintf(buffer, "%d", 30);
         return buffer;
     }
-
     const char* var_text_MCMinSpace()
     {
         static char buffer[32];
@@ -266,7 +261,6 @@ namespace
         if (!xTRCPadFindFirstPadState(startidx, TRC_PadStateMissingDuringGameplay)) {
             xASSERT_FMT_L(397, (0), "if we are here we should have missing pad");
         }
-
         sprintf(buffer, "%d", xTRCPadGetPadPort(startidx) + 1);
         return buffer;
     }
@@ -313,7 +307,6 @@ namespace
     }
 
     U32 selSceneID;
-
     const char* var_text_SelectedArea()
     {
         return zSceneGetAreaName(selSceneID);
@@ -353,7 +346,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d", play->GetAvailableUpgradePoints());
-
         return buffer;
     }
 
@@ -368,14 +360,12 @@ namespace
 
         return buffer;
     }
-
     const char* var_text_Health0()
     {
         static char buffer[10];
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d/%d", play->GetCurrentHitPoints(), play->GetMaximumHitPoints());
-
         return buffer;
     }
 
@@ -385,7 +375,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[1];
         if (play)
             sprintf(buffer, "%d/%d", play->GetCurrentHitPoints(), play->GetMaximumHitPoints());
-
         return buffer;
     }
 
@@ -395,7 +384,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d", play->GetExperiencePoints());
-
         return buffer;
     }
 
@@ -407,7 +395,6 @@ namespace
             zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
             if (play)
                 sprintf(buffer, "%d", play->GetExperiencePoints());
-
             return buffer;
         } else {
             return "Single player";
@@ -420,7 +407,6 @@ namespace
         zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[0];
         if (play)
             sprintf(buffer, "%d", play->GetExperiencePointsToUpgrade());
-
         return buffer;
     }
 
@@ -431,7 +417,6 @@ namespace
             zCommonPlayer* play = (zCommonPlayer*)CURPLAYERS[1];
             if (play)
                 sprintf(buffer, "%d", play->GetExperiencePointsToUpgrade());
-
             return buffer;
         } else {
             return "Single player";
@@ -508,7 +493,6 @@ namespace
             else if (c > 0) start = i + 1;
             else return &t;
         }
-
         return NULL;
     }
 
@@ -516,7 +500,6 @@ namespace
     {
         if (ti.action.size != 1 || ti.action.text[0] != ':' || ti.value.size <= 1)
             return;
-
         j.context = (void*)var_text(ti.value);
         j.context_size = 0;
         if (!j.context) return;
@@ -535,7 +518,6 @@ const char* var_text(const substr& name)
 {
     const var_type* var = find_var(name);
     if (var == NULL) return NULL;
-
     xASSERT_L(709, var->get_text != 0);
     return var->get_text();
 }
@@ -763,7 +745,6 @@ U32 zVarEntryCB_UserSelectsYes(void*)
     U32 result = g_promptUserSelection == 0 ? 1U : 0U;
     if (result)
         g_promptUserSelection = -1;
-
     return result;
 }
 
@@ -772,7 +753,6 @@ U32 zVarEntryCB_UserSelectsNo(void*)
     U32 result = g_promptUserSelection == 1 ? 1U : 0U;
     if (result)
         g_promptUserSelection = -1;
-
     return result;
 }
 
@@ -781,7 +761,6 @@ U32 zVarEntryCB_UserSelectsBack(void*)
     U32 result = g_promptUserSelection == 2 ? 1U : 0U;
     if (result)
         g_promptUserSelection = -1;
-
     return result;
 }
 
@@ -806,7 +785,6 @@ U32 zVarEntryCB_StriaghtToMainMenuOnXbox(void*)
     if (globals.demoType) {
         return 0;
     }
-
     return !globals.sceneFirst;
 }
 

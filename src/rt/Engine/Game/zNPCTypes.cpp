@@ -452,9 +452,7 @@ static zNPCTypesTable gNPCTypesTable[] = {
         eNPCTypeCount
     }
 };
-
 static bool gNPCTypesTableInitialized;
-
 zNPCTypesTable* zNPCTypes_GetTable()
 {
     return gNPCTypesTable;
@@ -489,7 +487,6 @@ void zNPCTypes_Prepare()
     if (gNPCTypesTableInitialized) {
         return;
     }
-
     zNPCTypesTable* npcTypesTableEntry = gNPCTypesTable;
     S32 i = 0;
     while (npcTypesTableEntry->npcType != eNPCTypeCount) {

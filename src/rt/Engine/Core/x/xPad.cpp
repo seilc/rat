@@ -17,7 +17,6 @@ xPad mPad[k_XPAD_MAX];
 S32 xPadInit()
 {
     memset(mPad, 0, sizeof(mPad));
-
     for (S32 i = 0; i < k_XPAD_MAX; i++) {
         mPad[i].port = i;
         mPad[i].flags |= 0x3;
@@ -28,7 +27,6 @@ S32 xPadInit()
     if (!iPadInit()) {
         return 0;
     }
-
     return 1;
 }
 
@@ -55,7 +53,6 @@ void xPadRumbleEnable(S32 idx, S32 enable)
     if (p->state != ePad_Enabled) {
         enable = FALSE;
     }
-
     if (enable) {
         if (p->flags & 0x4)
             p->flags |= 0x8;
@@ -95,7 +92,6 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
     }
 
     xPad* p = &mPad[idx];
-
     if (!iPadUpdate(p, &new_on)) {
         p->pressed = 0;
         p->released = 0;
@@ -248,7 +244,6 @@ void xPadKill()
 void xPadAnalogIsDigital(S32 idx, S32 enable)
 {
     xPad* pad = &mPad[idx];
-
     if (enable)
         pad->flags |= 0x10;
     else
@@ -256,10 +251,8 @@ void xPadAnalogIsDigital(S32 idx, S32 enable)
 
     if (pad->al2d_timer >= 0.35f)
         pad->al2d_timer = 0.35f;
-
     if (pad->ar2d_timer >= 0.35f)
         pad->ar2d_timer = 0.35f;
-
     if (pad->d_timer >= 0.35f)
         pad->d_timer = 0.35f;
 }

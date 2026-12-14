@@ -21,7 +21,6 @@ void zHangable_Init(xBase& data, xDynAsset& asset, size_t asset_size)
 void zHangable_Init(zHangable* hangable, zHangableAsset* asset)
 {
     xBaseInit(hangable, asset);
-
     hangable->hangableAsset = asset;
     hangable->eventFunc = zHangable_EventCB;
 
@@ -126,7 +125,6 @@ void zHangable_SceneInit(zScene* zsc)
         if (disp.y > 0.0f) {
             ang = M_PI - ang;
         }
-
         xMat3x3Rot(&rotMat, &cross, ang);
 
         xMat3x3Mul(&hangObj->centerMat, (xMat3x3*)hangObj->object->model->Mat, &rotMat);
@@ -167,7 +165,6 @@ void zHangable_Update(F32 dt)
         if (hangObj == sPlayerHangObj) {
             xVec3Copy(&playerCenter, (xVec3*)&CURPLAYERS[0]->model->Mat->pos);
             playerCenter.y += CENTER_OF_MASS_HEIGHT;
-
             xVec3 centerDisp;
             xVec3Sub(&centerDisp, &playerCenter, (xVec3*)&hangObj->object->model->Mat->pos);
             localCenter.x = xVec3Dot(&centerDisp, (xVec3*)&hangObj->object->model->Mat->right);
@@ -182,7 +179,6 @@ void zHangable_Update(F32 dt)
         } else {
             hangObj->accel.y -= asset->offGravity;
         }
-
         xVec3 disp;
         F32 dist;
         xVec3 pivot;
@@ -216,7 +212,6 @@ void zHangable_Update(F32 dt)
                 F32 comp = xVec3Dot(&hangDisp, &newMat.right);
                 hangDisp.AddScale(newMat.right, -comp);
             }
-
             if (!(hangObj->hangable->flags & 0x4)) {
                 F32 comp = xVec3Dot(&hangDisp, &newMat.at);
                 hangDisp.AddScale(newMat.at, -comp);
@@ -238,7 +233,6 @@ void zHangable_Update(F32 dt)
                 } else {
                     ang = -maxAng;
                 }
-
                 xMat3x3 rotMat;
                 xMat3x3Rot(&rotMat, &cross, ang);
                 xMat3x3RMulVec(&hangDisp, &rotMat, &hangObj->lastDisp);
@@ -268,7 +262,6 @@ void zHangable_Update(F32 dt)
         if (xVec3Dot(&actualDisp, &hangDisp) < 0.0f) {
             ang = M_PI - ang;
         }
-
         xMat3x3Rot(&rotMat, &cross, ang);
 
         F32 minArcRadians = DEG2RAD(asset->minArcDegrees);

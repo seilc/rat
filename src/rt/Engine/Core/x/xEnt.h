@@ -334,12 +334,10 @@ inline void xEntEnable(xEnt* ent)
 {
     xBaseEnable(ent);
 }
-
 inline void xEntDisable(xEnt* ent)
 {
     xBaseDisable(ent);
 }
-
 inline U32 xEntIsEnabled(const xEnt* ent)
 {
     return xBaseIsEnabled(ent);
@@ -360,7 +358,6 @@ inline void xEntVisibilityCullOff(xEnt* ent)
         ent->visUpdate(ent);
     }
 }
-
 inline void xEntShow(xEnt* ent)
 {
     ent->flags |= k_XENT_IS_VISIBLE;
@@ -368,7 +365,6 @@ inline void xEntShow(xEnt* ent)
         ent->visUpdate(ent);
     }
 }
-
 inline void xEntHide(xEnt* ent)
 {
     ent->flags &= (U8)~k_XENT_IS_VISIBLE;
@@ -376,7 +372,6 @@ inline void xEntHide(xEnt* ent)
         ent->visUpdate(ent);
     }
 }
-
 inline void xEntSetMagnetic(xEnt* ent, bool bSet)
 {
     if (bSet)
@@ -384,7 +379,6 @@ inline void xEntSetMagnetic(xEnt* ent, bool bSet)
     else
         ent->moreFlags &= (U16)~k_MORE_FLAGS_MAGNETIC;
 }
-
 extern S32 xent_entent;
 #if DEBUG || RELEASE
 extern S32 xent_nqcrejects;
@@ -394,12 +388,10 @@ extern S32 gEnt_ShowVertex;
 extern S32 gEnt_ActiveModel;
 extern xVec3 gEnt_ShowBoneLoc;
 extern xVec3 gEnt_ShowVertexLoc;
-
 void on_select_debug_me(const tweak_info& info);
 void on_change_active_model(const tweak_info& info);
 void on_change_show_vertex(const tweak_info& info);
 #endif
-
 inline S32 xEntIsMagnetic(xEnt* ent)
 {
     return ent->moreFlags & k_MORE_FLAGS_MAGNETIC;
@@ -418,7 +410,6 @@ inline U32 xEntIsVisible(const xEnt* ent)
         return TRUE;
     }
 #endif
-
     return (ent->flags & (k_XENT_IS_VISIBLE | k_XENT_IS_VISIBILITY_CULLED | k_XENT_IS_HIDDEN)) == k_XENT_IS_VISIBLE;
 }
 

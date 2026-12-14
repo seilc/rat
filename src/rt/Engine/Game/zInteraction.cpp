@@ -68,7 +68,6 @@ void zInteraction_SceneInit(zScene* zsc)
 #if DEBUG || RELEASE
     zInteraction_AddTweaks();
 #endif
-
     zLaunch_SceneInit(zsc);
 }
 
@@ -236,7 +235,6 @@ void zTriggerInteraction::Render()
     } else {
         xFAIL_MSG_L(315, "Unsupported trigger type");
     }
-
     bool wasBright = xFXHighDynamicRangeIsBright();
     xFXHighDynamicRangeBrighten(true);
     xFXHighDynamicRangeSetGlowClamp(2);
@@ -446,7 +444,6 @@ zSwitchLever::zSwitchLever(zSwitchLeverAsset* theAsset) : zTriggerInteraction(th
         sparksOff = zSceneFindObject(GetAsset()->sparkOffID);
         xASSERT_FMT_L(552, sparksOff, "The switch lever interaction can't find its sparksOff (ID=0x%08x)", GetAsset()->sparkOffID);
     }
-
     if (GetAsset()->sparkOnID) {
         sparksOn = zSceneFindObject(GetAsset()->sparkOnID);
         xASSERT_FMT_L(557, sparksOn, "The switch lever interaction can't find its sparksOn (ID=0x%08x)", GetAsset()->sparkOnID);
@@ -668,18 +665,15 @@ void zSwitchLever::Stop()
             state = (state == eSwitchLeverSwitchingOn) ? eSwitchLeverSwitchingOff : eSwitchLeverSwitchingOn;
         }
     }
-
     zInteraction::Stop();
 }
 
 void zSwitchLever::Update(F32 dt)
 {
-    logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos,
-                                  activated && !Switching() && !interactingPlayer && !lockedEntity, 40.0f);
+    logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos, activated && !Switching() && !interactingPlayer && !lockedEntity, 40.0f);
     if (!available) {
         logoAlpha *= 0.8f;
     }
-
     if (Available()) {
         for (S32 i = 0; i < CURPLAYERS.size() && !interactingPlayer; i++) {
             StartInteracting((zCommonPlayer*)CURPLAYERS[i]);
@@ -786,13 +780,11 @@ zLaunch::zLaunch(zLaunchAsset* theAsset) : zInteraction(theAsset)
         if (assetInfo.typeref->typetag == 'MRKR') {
             target = (xVec3*)obj;
         }
-
         xDynAsset* da = (xDynAsset*)obj;
         if (da->type == xStrHash(location_asset::type_name())) {
             target = &((location_asset*)obj)->loc;
         }
     }
-
     xASSERT_FMT_L(972, target, "This launch object can't find the target");
     Reset();
 }
@@ -808,12 +800,10 @@ void zLaunch::StartBlur()
     if (sLaunchBlurLife <= 0.0f || sLaunchBlurAlpha <= 0.0f) {
         return;
     }
-
     if (!CURPLAYERS[0]->mblur_active()) {
         if (!CURPLAYERS[0]->mblur_activate(0.0f, 0.0f))
             return;
     }
-
     CURPLAYERS[0]->mblur_set_config(sLaunchBlurRadius, sLaunchBlurColorRed, sLaunchBlurColorGreen, sLaunchBlurColorBlue,
                                     sLaunchBlurColorAlpha, sLaunchBlurCardDist, sLaunchBlurZbias,
                                     sLaunchBlurMaxCardRenders);
@@ -825,12 +815,10 @@ void zLaunch::StopBlur()
 {
     if (sLaunchBlurLife <= 0.0f || sLaunchBlurAlpha <= 0.0f)
         return;
-
     if (CURPLAYERS[0]->mblur_active()) {
         CURPLAYERS[0]->mblur_set_lifetime(0.0f, sLaunchBlurFadeOutTime);
         CURPLAYERS[0]->mblur_set_alpha(0.0f, sLaunchBlurFadeOutTime);
     }
-
     CURPLAYERS[0]->mblur_set_default_config();
 }
 
@@ -848,7 +836,6 @@ bool zLaunch::CheckPlayer(zCommonPlayer* player, F32& maxAlpha, F32& yaw, F32& y
         yawDiff -= 2.0f * M_PI;
     else if (yawDiff < -M_PI)
         yawDiff += 2.0f * M_PI;
-
     bool inRange = false;
     if (len2 < sLaunchMaxDist2) {
         if (yawDiff > -sLaunchHalfYawRange && yawDiff < sLaunchHalfYawRange) {
@@ -977,7 +964,6 @@ void zLaunch::Update(F32 dt)
     } else if (alphaDiff < maxDown) {
         alphaDiff = maxDown;
     }
-
     currAlpha += alphaDiff;
     if (currAlpha < 0.0f)
         currAlpha = 0.0f;
@@ -998,10 +984,8 @@ void zLaunch::Render()
         xVec3Copy(&mat.up, (xVec3*)&object->model->Mat->at);
         xVec3Inv(&mat.at, (xVec3*)&object->model->Mat->up);
         mat.pos.y += 0.01f;
-
         xColor color;
         color.a = 255.0f * currAlpha;
-
         zReticle_GetSwirlColor(&color);
         zReticle_RenderSwirl(&mat, sLogoAngle, color, color);
         mat.pos.y += 0.01f;
@@ -1046,7 +1030,6 @@ void zLaunch::GotoLiftState()
     if (peak < target->y)
         peak = target->y;
     peak += asset->height;
-
     F32 peakTime = xsqrt(2.0f * (peak - path.initPos.y) / asset->gravity);
     F32 fallTime = xsqrt(2.0f * (peak - target->y) / asset->gravity);
 
@@ -1105,7 +1088,6 @@ namespace {
     {
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             zCommonPlayer* commonPlayer = (zCommonPlayer*)CURPLAYERS[i];
-
             xAnimSingle* single = commonPlayer->model->Anim->Single;
             if (strcmp(single->State->Name, "ActionLaunchGrab01") == 0 && commonPlayer->currAction &&
                 commonPlayer->currAction->GetObject() == object) {
@@ -1145,7 +1127,6 @@ namespace {
                 break;
             }
         }
-
         anim->CurrentSpeed = 1.0f;
     }
 
@@ -1175,7 +1156,6 @@ namespace {
                 return launch->GetState() == eLaunchStateReleased;
             }
         }
-
         return 1;
     }
 

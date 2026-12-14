@@ -84,7 +84,6 @@ namespace {
         {
             xFXHighDynamicRangeSetBackground(debug::test_fade_glow, debug::test_fade_darken, debug::test_fade_time);
         }
-
         void on_reset_background(const tweak_info&)
         {
             xFXHighDynamicRangeSetBackground(debug::test_fade_glow, debug::test_fade_darken, 1.0f);
@@ -93,7 +92,6 @@ namespace {
         const tweak_callback cb_test_fade = { on_test_fade };
         const tweak_callback cb_reset_background = { on_reset_background };
         const tweak_callback cb_refresh_blur = { on_refresh_blur };
-
         void add_tweaks()
         {
             const char* prefix = "FX|HDR|\1Globals|";
@@ -172,24 +170,20 @@ namespace {
             start = current = end = this->value = value;
             t = trate = 0.0f;
         }
-
         void go(S32 value, F32 time)
         {
             if (time <= 0.0f || value == this->value) {
                 reset(value);
                 return;
             }
-
             start = current;
             end = value;
             t = 0.0f;
             trate = 1.0f / time;
         }
-
         void update(F32 dt)
         {
             if (trate == 0.0f) return;
-
             t += trate * dt;
             if (t >= 1.0f) {
                 start = current = end;
@@ -199,7 +193,6 @@ namespace {
                 F32 s = t;
                 current = 0.5f + ((1.0f - s) * start + s * end);
             }
-
             value = (S32)(0.5f + current);
         }
     };
@@ -293,7 +286,6 @@ void xFXHighDynamicRangeStartRender()
 
     RwIm2DVertex verts[4];
     xColor clearcolor;
-
     background_glow.value = 0;
 
     clearcolor.r = 0;
@@ -387,7 +379,6 @@ void xFXHighDynamicRangeRender(RwCamera*)
 {
     S32 i;
     U16 sX, sY;
-
     if (!tweak::render || !enabled)
         return;
 
@@ -434,7 +425,6 @@ void xFXHighDynamicRangeRender(RwCamera*)
     GXSetProjection(mProjection, GX_ORTHOGRAPHIC);
 
     GXSetCurrentMtx(GX_PNMTX0);
-
     Mtx44 mIdentity;
     MTXIdentity(mIdentity);
     GXLoadPosMtxImm(mIdentity, GX_PNMTX0);
@@ -486,7 +476,6 @@ void xFXHighDynamicRangeRender(RwCamera*)
     GXSetTevOrder(GX_TEVSTAGE5, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_NULL);
 
     const S32 scale_back = 0.5f + 16384.0f / (128.0f - tweak::clamp_glow);
-
     GXColor colorize;
     colorize.r = tweak::colorize_red * scale_back;
     colorize.g = tweak::colorize_green * scale_back;
@@ -590,7 +579,6 @@ void xFXHighDynamicRangeRender(RwCamera*)
         for (i = tweak::downsamples - 1; i > hdr_use_raster; i--) {
             F32 recombine_alpha = recombine / (tweak::downsamples - i);
             recombine_alpha = CLAMP(recombine_alpha, 0.0f, 255.0f);
-
             GXColor rwalpha;
             rwalpha.r = recombine_alpha;
             rwalpha.g = recombine_alpha;
@@ -766,7 +754,6 @@ U32 xFXHighDynamicRangeBrightenPtank(RpAtomic*, bool bright, S32)
         _rwDlRenderStateSetZCompLoc(TRUE);
         GXSetZCompLoc(GX_TRUE);
     }
-
     return old_alpha_discard_value_gc;
 }
 
@@ -842,7 +829,6 @@ void xFXHighDynamicRangeSetBackground(S32 glow, S32 darken, F32 time)
     else if (glow > 255)
         glow = 255;
     background_glow.go(glow, time);
-
     if (darken < 0)
         darken = background_darken_normal;
     else if (darken > 255)
@@ -854,7 +840,6 @@ void xFXHighDynamicRangeSetBackgroundDefault(S32 glow, S32 darken, bool apply)
 {
     background_glow_normal = CLAMP(glow, 0, 255);
     background_darken_normal = CLAMP(darken, 0, 255);
-
     if (apply) {
         background_glow.reset(background_glow_normal);
         background_darken.reset(background_darken_normal);

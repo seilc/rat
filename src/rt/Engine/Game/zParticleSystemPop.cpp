@@ -104,7 +104,6 @@ S32 zParticleSystemPop::update_particles(U8* mem, S32 count, ptank_pool& apool, 
 
         p++;
     }
-
     FPTANK_END(pos_color_size_rot_uv2);
     return p - (particle_instance*)mem;
 }
@@ -114,12 +113,10 @@ void zParticleGeneratorPop::update(F32 dt)
     if (!numLocators) {
         return;
     }
-
     for (S32 i = 0; i < numLocators; i++) {
         if (i == 0 && !attach_to) {
             continue;
         }
-
         zParticleLocator* locator = locators[i];
         locator->update(dt);
 
@@ -132,18 +129,14 @@ void zParticleGeneratorPop::update(F32 dt)
         const zParticleSystemPop::asset_data& a = *(zParticleSystemPop::asset_data*)(asset + 1);
         emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
         S32 emit = emitted;
-
 #if DEBUG || RELEASE
         debugInfo.attemptedEmit = emit;
 #endif
-
         if (emit <= 0)
             continue;
-
         emitted -= emit;
 
         xASSERT_FMT_L(149, a.gravity > 0.0f, "Pop gravity must be positive!!");
-
         F32 lifetime = a.lifetime;
         F32 drift = a.drift;
         F32 rotSpeed = a.rotSpeed;
@@ -207,7 +200,6 @@ void zParticleGeneratorPop::create(zParticleSystemPop& system, zParticleAsset& a
     batch.stride = sizeof(zParticleSystemPop::particle_instance);
     batch.update = zParticleSystemPop::update_particles;
     batch.context = this;
-
     batch_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(system.batch_group, batch, "Pop");
 
     const zParticleSystemPop::asset_data& a = *(zParticleSystemPop::asset_data*)(&asset + 1);
@@ -298,11 +290,9 @@ void zParticleGeneratorPop::deactivateEnt(xEnt* ent)
         if (locators[i]->ent == ent)
             break;
     }
-
     if (i == numLocators) {
         return;
     }
-
     zParticleLocator* locator = locators[i];
     locator->deactivate();
     freeLocator(locator);
@@ -329,7 +319,6 @@ void zParticleGeneratorPop::add_tweaks(const char* prefix)
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
     prefix = buffer;
-
     zParticleSystemPop::asset_data& a = *(zParticleSystemPop::asset_data*)(asset + 1);
 
     xAUTOTWEAK_MEMBER(prefix, a., gravity, 0.0f, 1e9f, NULL, NULL, 0, true);

@@ -53,7 +53,6 @@ void zUICustomWireframe::Init()
     wireframeAsset = (zWireframeAsset*)zUIAllocStaticMemory(size);
     const char* hipFilename = xST_xAssetID_HIPFullPath(info.aid);
     xASSERT_L(66, hipFilename);
-
     bool error = false;
     if (hipFilename) {
         xFile hipFile;
@@ -148,7 +147,8 @@ bool zUICustomWireframe::PreRender()
         currVert.y = newY;
         currVert.z = newZ;
 
-        RwIm2DVertexSetScreenX(&vertices[i], (ui->current.x + currVert.x * scale + ui->current.width / 2.0f) * FB_XRES * (1.0f / SCREEN_WIDTH));
+        RwIm2DVertexSetScreenX(&vertices[i],
+                               (ui->current.x + currVert.x * scale + ui->current.width / 2.0f) * FB_XRES * (1.0f / SCREEN_WIDTH));
         RwIm2DVertexSetScreenY(&vertices[i], (ui->current.y + currVert.y * -scale + ui->current.height / 2.0f) * FB_YRES * (1.0f / SCREEN_HEIGHT));
         RwIm2DVertexSetScreenZ(&vertices[i], 1.0f);
         RwIm2DVertexSetRecipCameraZ(&vertices[i], zRecip);
@@ -169,7 +169,8 @@ bool zUICustomWireframe::PreRender()
 
     xRenderStateZModesSet(FALSE, FALSE);
 
-    RwIm2DRenderIndexedPrimitive(rwPRIMTYPELINELIST, vertices, wireframeAsset->vertexCount, indices, wireframeAsset->lineCount * 2);
+    RwIm2DRenderIndexedPrimitive(rwPRIMTYPELINELIST, vertices, wireframeAsset->vertexCount, indices,
+                                 wireframeAsset->lineCount * 2);
 
     RwRenderStateSet(rwRENDERSTATESHADEMODE, (void*)oldShadeMode);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void*)oldAlphaEnable);

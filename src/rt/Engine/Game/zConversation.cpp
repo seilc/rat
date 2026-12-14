@@ -141,10 +141,10 @@ bool zConversationManager::Play(xSndGroupHandle groupHandle, const xBase* otherS
                                 )
 {
     if (groupHandle == ISND_INVALID_SND_GROUP_HANDLE) {
-        xASSERT_FMT_L(189, false, "Something is trying to play a conversation with an invalid sound group");
+        xASSERT_FMT_L(189, false,
+                      "Something is trying to play a conversation with an invalid sound group");
         return false;
     }
-
     xASSERT_FMT_L(193, xSndMgr_GetGroup( groupHandle )->header.eSoundCategory == xSndCat_DIALOG_3D,
                   "All conversations should be in the DIALOG_3D sound catagory. Sound group %s is not",
                   xSceneID2Name(xglobals->sceneCur, xSndMgr_GetGroup(groupHandle)->header.id));
@@ -159,7 +159,6 @@ bool zConversationManager::Play(xSndGroupHandle groupHandle, const xBase* otherS
         asserted = false;
         badSoundID = soundID;
         otherSpeaker = otherSpeakerBase;
-
         xASSERT_FMT_L(217, currentJawData,
                       "SOUND DEPARTMENT BUG: Conversation %s should have jaw data. Sound file %s does not. This error MUST be fixed.",
                       conversation ? xSceneID2Name(xglobals->sceneCur, conversation->id) : "",
@@ -230,7 +229,6 @@ void zConversationManager::Update(F32 dt)
     if (soundHandle == XSNDMGR_INVALID_SND_HANDLE) {
         return;
     }
-
     switch (state) {
     case eConversationNone:
         break;

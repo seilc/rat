@@ -101,7 +101,6 @@ F32 effectAsset::GetIntensity(F32 currentTime, F32 totalTime) const
 void effect::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(150, asset, asset_size, xRumble::effectAsset, "effect:Rumble");
-
     new (&data) effect((effectAsset*)&asset);
 }
 
@@ -109,14 +108,12 @@ effect::effect(effectAsset* pAsset)
     : emitterBase()
 {
     xBaseInit(this, pAsset);
-
     pEffectAsset = pAsset;
     eventFunc = emitter_EventCB;
 
     if (linkCount) {
         link = (xLinkAsset*)((U8*)pAsset + sizeof(effectAsset));
     }
-
 #if DEBUG || RELEASE
     AddTweaks();
 #endif
@@ -127,7 +124,6 @@ void effect::AddTweaks()
 {
     char prefix[256];
     sprintf(prefix, "FX|Rumble|Effect|%s|", xSceneID2Name(xglobals->sceneCur, id));
-
     pEffectAsset->AddTweaks(prefix);
 }
 #endif
@@ -143,10 +139,8 @@ boxEmitter::boxEmitter(boxEmitterAsset* pAsset)
     : emitterBase()
 {
     xBaseInit(this, pAsset);
-
     U32 size;
     pEffectAsset = (effectAsset*)xSTFindAsset(pAsset->effectID, &size);
-
     this->pAsset = pAsset;
     eventFunc = emitter_EventCB;
 
@@ -160,19 +154,15 @@ inline bool inBox(const xVec3& v, const xVec3& min, const xVec3& max)
     return v.x >= min.x && v.y >= min.y && v.z >= min.z &&
            v.x <= max.x && v.y <= max.y && v.z <= max.z;
 }
-
 bool boxEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 {
     intensity = 0.0f;
-
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;
-
     if (pAsset->onlyOnFloor && !(CURPLAYERS[charIndex]->collis->colls[0].flags & k_HIT_IT)) {
         return false;
     }
-
     if (inBox(playerPos, pAsset->minCorner, pAsset->maxCorner)) {
         intensity = pEffectAsset->intensity;
         return true;
@@ -184,7 +174,6 @@ bool boxEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 void sphericalEmitter::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 {
     xDynAssetValidate_L(236, asset, asset_size, xRumble::sphericalEmitterAsset, "effect:Rumble Spherical Emitter");
-
     new (&data) sphericalEmitter((sphericalEmitterAsset*)&asset);
 }
 
@@ -192,13 +181,10 @@ sphericalEmitter::sphericalEmitter(sphericalEmitterAsset* pAsset)
     : emitterBase()
 {
     xBaseInit(this, pAsset);
-
     this->pAsset = pAsset;
     eventFunc = emitter_EventCB;
-
     U32 size;
     pEffectAsset = (effectAsset*)xSTFindAsset(pAsset->effectID, &size);
-
     radiusSqrd = xsqr(pAsset->radius);
     xASSERT_FMT_L(248, pAsset->radius, "The radius cannot be 0");
 
@@ -210,21 +196,16 @@ sphericalEmitter::sphericalEmitter(sphericalEmitterAsset* pAsset)
 bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) const
 {
     intensity = 0.0f;
-
     F32 distSqrd = xVec3Dist2(&playerPos, &pAsset->position);
-
     if (distSqrd > radiusSqrd) {
         return false;
     }
-
     if (pAsset->onlyRumbleOnY && !xeq(pAsset->position.y / playerPos.y, 1.0f, 0.1f)) {
         return false;
     }
-
     S32 charIndex = 0;
     if (CURPLAYERS[1]->Get_humanPlayer() && !CURPLAYERS[1]->IsDead())
         charIndex = 1;
-
     if (pAsset->onlyOnFloor && !CURPLAYERS[charIndex]->IsFloorColliding()) {
         return false;
     }
@@ -234,7 +215,6 @@ bool sphericalEmitter::GetIntensity(const xVec3& playerPos, F32& intensity) cons
     } else {
         intensity = pEffectAsset->intensity;
     }
-
     return true;
 }
 

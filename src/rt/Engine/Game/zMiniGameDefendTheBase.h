@@ -67,15 +67,12 @@ public:
             S32 enemiesToSpawn;
             F32 spawnTimer;
         };
-
         zMiniGameAssetDefendTheBaseWave* asset;
         zMiniGameDefendTheBaseEnemy* activeEnemyList;
         S32 playerCount;
         PlayerData plyrData[MAX_PLAYERS_PER_SCENE];
-
     public:
         Wave* next;
-
         void Init(zMiniGameAssetDefendTheBaseWave* a, S32 pc);
         zMiniGameObject* Spawn(pointer_asset** pointers, S32 count, S32 playerIdx);
         void Start();
@@ -84,7 +81,6 @@ public:
         bool WaveIsDone();
         void ForceDone();
         void Reset(); // UNUSED
-
         zMiniGameDefendTheBaseEnemy* GetActiveEnemyList() { return activeEnemyList; }
     };
 

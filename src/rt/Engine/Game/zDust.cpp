@@ -117,23 +117,19 @@ namespace
         void on_change_ring_fade(const tweak_info& info)
         {
             F32 total_fade_time = ring::fade_in_time + ring::fade_out_time;
-
             if (total_fade_time > 1.0f) {
                 if (info.value == &ring::fade_in_time)
                     ring::fade_in_time = 1.0f - ring::fade_out_time;
                 else
                     ring::fade_out_time = 1.0f - ring::fade_in_time;
             }
-
             compute_cubic_coeff(ring::alpha_coeff1, ring::alpha_coeff2, ring::alpha_coeff3, ring::fade_in_time,
                                 1.0f - ring::fade_out_time);
         }
-
         void on_refresh_dirt_system(const tweak_info&)
         {
             refresh_dirt_system();
         }
-
         void on_reset_ring_chains(const tweak_info&)
         {
             for (S32 i = 0; i < RING_CHAINS; i++) {
@@ -182,7 +178,6 @@ namespace
             for (S32 i = 0; i < RING_CHAINS; i++) {
                 char prefix[128];
                 sprintf(prefix, "FX|Dust|ring|chain%d|", i);
-
                 xAUTOTWEAK_MEMBER(prefix, ring::chain[i]., emit_rate, 0.0f, 100000.0f, NULL, NULL, 0, true);
                 xAUTOTWEAK_SELECT_MEMBER(prefix, ring::chain[i]., type, (const char**)ring_chain_labels, (S32*)NULL, RING_CHAIN_TYPES, &cb_reset_ring_chains, NULL, 0, true);
                 xAUTOTWEAK_MEMBER(prefix, ring::chain[i]., segments, 1, MAX_RING_SEGMENTS, &cb_reset_ring_chains, NULL, 0, true);
@@ -232,7 +227,6 @@ namespace
 
         for (S32 row = 0; row < rows; row++, v += dv) {
             F32 u = 0.0f;
-
             for (S32 col = 0; col < columns; col++, u += du) {
                 uv->assign(u, v);
                 uv++;
@@ -245,7 +239,6 @@ namespace
     void create_dirt_system()
     {
         S32 uvpairs = tweak::dirt::texture_rows * tweak::dirt::texture_columns;
-
         dirt_uvs = (xVec2*)xMEMALLOC_L(uvpairs * sizeof(xVec2) * 2, 0, eMemMgrTag_Particle, 0, 272);
 #if DEBUG || RELEASE
         dirt_uvs = (xVec2*)xDebugTweak_StaticAlloc(MAX_DIRT_ROWS * MAX_DIRT_COLUMNS * 2 * sizeof(xVec2));
@@ -419,7 +412,6 @@ namespace
         chain->x = x;
         chain->y = z;
         chain++;
-
         for (; chain != end_chain; chain++) {
             chain->x = dcos * x - dsin * z;
             z = dcos * z + dsin * x;
@@ -601,7 +593,6 @@ void zDustRingEmitter::kickup(const xVec3& center, F32 force, F32 dt)
         S32 emit = data->emitted[i];
         if (emit <= 0)
             continue;
-
         data->emitted[i] -= emit;
         xASSERT_L(735, data->emitted[i] >= 0.0f);
 
@@ -778,7 +769,6 @@ void zDustRingEmitter::add_tweaks(const char* tweak_prefix)
 
     static const tweak_callback cb_check_active = { check_active };
     static const tweak_callback cb_refresh_config = { on_refresh_config };
-
     add_config_tweaks(prefix, debug->cfg, &cb_refresh_config, this);
     xAUTOTWEAK_BOOL_VAR(prefix, debug->track_player, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, debug->center, 0, 0, NULL, NULL, 0, true);

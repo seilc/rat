@@ -86,7 +86,8 @@ bool zCompLogicWaiter::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to_p
         return true;
     }
     case eEventNPCMoveTo:
-        xASSERT_FMT_L(118, to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint, "%s is not a move point", xSceneID2Name(xglobals->sceneCur, to_param_widget_id));
+        xASSERT_FMT_L(118,
+                      to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint, "%s is not a move point", xSceneID2Name(xglobals->sceneCur, to_param_widget_id));
         if (to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint) {
             curPatrolPoint = (xMovePoint*)to_param_widget;
         }
@@ -141,7 +142,6 @@ void zCompLogicWaiter::Attached()
     } else {
         curPatrolPoint = (xMovePoint*)zSceneFindObject(npcassWaiter->firstMovePoint);
     }
-
     arrived = false;
     timer = 0.0f;
     hitReactPending = false;
@@ -190,7 +190,6 @@ void zCompLogicWaiter::Update(xScene*, F32 dt)
 
     if (compNPCEntity == NULL)
         return;
-
     if (isAnimStopped()) {
         if (playingSpecialAnim) {
             zEntEvent(owner, owner, eEventNPCAnimStopped);
@@ -218,7 +217,6 @@ void zCompLogicWaiter::Update(xScene*, F32 dt)
     }
 
     xVec3 newVelocity = vel;
-
     xVec3 newPos = newVelocity;
     newPos.Scale(dt);
     newPos.Add(frame->mat.pos);
@@ -299,7 +297,6 @@ bool zCompLogicWaiter::operator()(xEnt& ent)
     if (numCollisions == MAX_COLLISIONS) {
         return false;
     }
-
     if (!(ent.chkby & k_XENT_COLLTYPE_NPC)) {
         return true;
     }
@@ -367,7 +364,8 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
     }
 
     currBound = 0;
-    numCollisions = xSphereHitsEnv3(&collisionSphere[currBound], globals.sceneCur->env, collisions, MAX_JSP_COLLISIONS, 0.0f);
+    numCollisions = xSphereHitsEnv3(&collisionSphere[currBound], globals.sceneCur->env, collisions,
+                                    MAX_JSP_COLLISIONS, 0.0f);
 
     for (currBound = 0; currBound < NUM_BOUNDS; currBound++) {
         bound[currBound].type = k_XBOUNDTYPE_SPHERE;
@@ -382,7 +380,6 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
     const xSphere* extra_spheres[zPlayer::MAX_EXTRA_SPHERES];
     S32 num_spheres = CURPLAYERS[0]->GetCollisionSpheres(extra_spheres);
     xSweptSphere sws;
-
     xVec3 deltaPos;
     deltaPos.Sub(*pNewPosition, oldPos);
 
@@ -436,7 +433,6 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
                 if (npcEnt == compNPCEntity) {
                     break;
                 }
-
                 xVec3 myPos = oldPos;
                 xVec3 theirPos = *xEntGetPos(pEntity);
 
@@ -451,7 +447,6 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
 
                 zNPCBase* npcOwn = npcEnt->GetOwner();
                 zICompLogic* logicComponent = npcOwn->GetLogicComponent();
-
                 zCompLogicWaiter* waiterLogicComponent = (zCompLogicWaiter*)logicComponent;
                 waiterLogicComponent->knockback(&knockback);
 
@@ -524,7 +519,6 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
         }
     }
 }
-
 void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame)
 {
     F32 collisionReflectionHorizontal = WAITER_COLLISION_REFLECTION_HORIZONTAL;
@@ -534,7 +528,6 @@ void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame
             if (normDot >= 0.0f) {
                 continue;
             }
-
             xVec3 initialVel = *pVelocity;
 
             pVelocity->x = pVelocity->x - collisions[i].norm.x * (normDot * (1.0f + collisionReflectionHorizontal));
@@ -606,18 +599,15 @@ bool zCompLogicWaiterTurnToFace(xEntFrame* frame, const xVec3* target, F32 speed
         if (angle > maxAngle) {
             angle = maxAngle;
         }
-
         if (xVec3Dot(&frame->rot.axis, &axis) < 0.0f) {
             angle = -angle;
         }
-
         frame->drot.axis.assign(0.0f, 0.0f, 0.0f);
         frame->drot.angle = angle;
 
         frame->mode |= k_XENT_SET_DROT;
         return false;
     }
-
     return true;
 }
 
@@ -630,6 +620,5 @@ bool zCompLogicWaiter::isAnimStopped() const
     if (astate->Flags & AnimState_EndMask) {
         return false;
     }
-
     return compNPCEntity->model->Anim->Single->Time >= astate->Data->Duration;
 }

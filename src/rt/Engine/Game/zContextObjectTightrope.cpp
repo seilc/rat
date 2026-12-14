@@ -34,7 +34,6 @@ void zContextObjectTightrope::Draw() const
     if (asset->NoRender()) {
         return;
     }
-
     xASSERT_L(46, curve);
 
     xBox box;
@@ -54,7 +53,6 @@ void zContextObjectTightrope::Draw() const
     F32 lodDistance = xsqrt(lowest);
 
     RwReal farClip = RwCameraGetFarClipPlane(cam);
-
     F32 t = lodDistance / farClip;
     if (t > 1.0f)
         t = 1.0f;
@@ -88,11 +86,9 @@ zContextObjectTightrope::zContextObjectTightrope(zContextObjectTightropeAsset* t
     xBaseInit(this, asset);
     curve = (const xNurbs*)xSTFindAsset(asset->curveID);
     xASSERT_FMT_L(111, curve, "Tightrope object %s cannot find its curve %s (0x%08x)", xSceneID2Name(xglobals->sceneCur, id), xSceneID2Name(xglobals->sceneCur, asset->curveID), asset->curveID);
-
 #if DEBUG || RELEASE
     if (!curve) return;
 #endif
-
     curve->getBoundBox(bound);
 
     bound.lower.x -= MAGNETIZE_DIST;
@@ -131,18 +127,15 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
     if (dpos.y > 0.0f || player->Get_gravityDisabled()) {
         return false;
     }
-
     xIsect intersectData;
     iBoxIsectVec(&bound, &pos, &intersectData);
     if (intersectData.penned != -1.0f) {
         return false;
     }
-
     F32 dposLength2 = dpos.length2();
     if (xfeq0(dposLength2)) {
         return false;
     }
-
     F32 curvePosU;
     xVec3 curvePos = curve->project_point(pos, &curvePosU, NULL, HUGE);
     xDrawSetColor(g_RED);
@@ -188,7 +181,6 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
             mountData.tightrope.u = curvePosU;
             priority = currPriority;
         }
-
         if (predictPos.y > curvePos.y) {
             if (timeBelow < 0.0f) {
                 checkTime *= 2.0f;
@@ -215,7 +207,6 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
         }
 #endif
     }
-
     xASSERT_FMT_L(281, timeBelow > 0.0f, "Crap! we never guessed below the tightrope in our estimation");
 
     return validEstimate;

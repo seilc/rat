@@ -18,9 +18,7 @@ void* RyzMemData::operator new(size_t amt, S32 who, U32 memtag, RyzMemGrow* grow
     void* mem = NULL;
 
     xVALIDATE_L(87, who);
-
     if (!who) who = 'RMEM';
-
     xASSERT_MSG_L(89, (amt>1), "Don't be shy");
 
     S32 dogrow = TRUE;
@@ -30,7 +28,6 @@ void* RyzMemData::operator new(size_t amt, S32 who, U32 memtag, RyzMemGrow* grow
 
     if (dogrow) {
         xASSERT_MSG_L(99, growCtxt->ptr, "Missing base address");
-
         xOutInfo("RyzMemData",
                  "RMemGrow (0x%08X [0x%08X]) base 0x%08x add (0x%08X) %d\n",
                  growCtxt->user,
@@ -38,14 +35,12 @@ void* RyzMemData::operator new(size_t amt, S32 who, U32 memtag, RyzMemGrow* grow
                  growCtxt->ptr,
                  who,
                  amt);
-
         mem = xMEMGROWALLOC(amt, memtag);
     } else {
         xOutInfo("RyzMemData",
                  "RMemAlloc for [0x%08X] size %d\n",
                  who,
                  amt);
-
         mem = xMEMALLOC_L(amt, 0, memtag, who, 112);
     }
 

@@ -85,7 +85,6 @@ U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll)
 
     xIsect isx;
     iSphereIsectSphere(b, a, &isx);
-
     if (!(isx.penned <= 0.0f)) {
         coll->flags &= ~k_HIT_IT;
         return FALSE;
@@ -105,7 +104,6 @@ U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll)
             xVec3SMul(&coll->tohit, &isx.norm, scale);
         }
     }
-
     if (coll->flags & k_HIT_CALC_DEPEN) {
         if (isx.dist == 0.0f) {
             xVec3Copy(&coll->depen, &g_O3);
@@ -114,11 +112,9 @@ U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll)
             xVec3SMul(&coll->depen, &isx.norm, scale);
         }
     }
-
     if (coll->flags & (k_HIT_CALC_NORM | k_HIT_CALC_HDNG)) {
         xVec3Normalize(&coll->hdng, &coll->tohit);
     }
-
     if (coll->flags & k_HIT_CALC_NORM) {
         xVec3Inv(&coll->norm, &coll->hdng);
     }
@@ -150,7 +146,6 @@ U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll)
     if (coll->flags & k_HIT_CALC_TOHIT) {
         xVec3Copy(&coll->tohit, &isx.norm);
     }
-
     if (coll->flags & k_HIT_CALC_DEPEN) {
         if (isx.dist == 0.0f) {
             xVec3Copy(&coll->depen, &g_O3);
@@ -159,11 +154,9 @@ U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll)
             xVec3SMul(&coll->depen, &isx.norm, scale);
         }
     }
-
     if (coll->flags & (k_HIT_CALC_NORM | k_HIT_CALC_HDNG)) {
         xVec3Normalize(&coll->hdng, &isx.norm);
     }
-
     if (coll->flags & k_HIT_CALC_NORM) {
         xVec3Inv(&coll->norm, &coll->hdng);
     }
@@ -238,15 +231,12 @@ U32 xSphereHitsOBB_nu(const xSphere* s, const xBox* b, const xMat4x3* m, xCollis
     if (coll->flags & k_HIT_CALC_NORM) {
         xMat3x3RMulVec(&coll->norm, &mnormal, &coll->norm);
     }
-
     if (coll->flags & k_HIT_CALC_DEPEN) {
         xMat3x3RMulVec(&coll->depen, &mnormal, &coll->depen);
     }
-
     if (coll->flags & k_HIT_CALC_TOHIT) {
         xMat3x3RMulVec(&coll->tohit, &mnormal, &coll->tohit);
     }
-
     if (coll->flags & k_HIT_CALC_HDNG) {
         xMat3x3RMulVec(&coll->hdng, &mnormal, &coll->hdng);
     }
@@ -276,7 +266,6 @@ static S32 PointWithinTriangle(xVec3* _pt, xVec3** _tri, xVec3* _normal)
     F32 absZ = xabs(normal->z);
     S32 inside = 0;
     S32 i, j;
-
     dimension = (absZ > absY) ? ((absZ > absX) ? ZDIM : XDIM) : ((absY > absX) ? YDIM : XDIM);
 
     switch (dimension) {
@@ -371,10 +360,8 @@ static void properSphereIsectTri(const xVec3* center, F32 radius, xVec3* tohit, 
                 xVec3Copy(tohit, &temp);
             }
         }
-
         dist = xsqrt(dist2);
     }
-
     *dist_ptr = dist;
 }
 
@@ -431,11 +418,9 @@ static RpCollisionTriangle* sphereHitsEnvCB(RpIntersection* isx, RpWorldSector* 
     if (coll->flags & k_HIT_CALC_NORM) {
         xVec3Copy(&coll->norm, (xVec3*)&tri->normal);
     }
-
     if (coll->flags & k_HIT_CALC_TOHIT) {
         xVec3Copy(&coll->tohit, &tohit);
     }
-
     if (coll->flags & k_HIT_CALC_DEPEN) {
         F32 scale = 1.0f - radius / coll->dist;
         scale -= EPSILON;
@@ -443,7 +428,6 @@ static RpCollisionTriangle* sphereHitsEnvCB(RpIntersection* isx, RpWorldSector* 
         xVec3Copy(&coll->depen, &tohit);
         xVec3SMulBy(&coll->depen, scale);
     }
-
     if (coll->flags & k_HIT_CALC_HDNG) {
         xVec3Normalize(&coll->hdng, &tohit);
     }
@@ -497,7 +481,6 @@ U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll)
     if (coll->flags & k_HIT_CALC_TRI) {
         coll->flags |= k_HIT_CALC_TOHIT;
     }
-
     RpAtomicForAllIntersections(m->Data, &isx, sphereHitsModelCB, &context);
 
     if ((coll->flags & k_HIT_CALC_TRI) && (coll->flags & k_HIT_IT)) {
@@ -506,13 +489,10 @@ U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll)
 
     if (coll->flags & k_HIT_CALC_TOHIT)
         xMat3x3RMulVec(&coll->tohit, mat, &coll->tohit);
-
     if (coll->flags & k_HIT_CALC_DEPEN)
         xMat3x3RMulVec(&coll->depen, mat, &coll->depen);
-
     if (coll->flags & k_HIT_CALC_HDNG)
         xMat3x3RMulVec(&coll->hdng, mat, &coll->hdng);
-
     if (coll->flags & k_HIT_CALC_NORM) {
         xMat3x3RMulVec(&coll->norm, mat, &coll->norm);
 
@@ -522,7 +502,6 @@ U32 xSphereHitsModel(const xSphere* b, const xModelInstance* m, xCollis* coll)
             coll->norm *= 1.0f / xsqrt(mag2);
         }
     }
-
     coll->dist *= mscale;
 
     if (m->Flags & ModelInstance_AnimColl) xModelAnimCollRestore(*m);
@@ -561,7 +540,6 @@ struct ParabolaCBData
     F32 d;
     xCollis* colls;
 };
-
 static S32 xParabolaEnvCB(xClumpCollBSPTriangle* triangles, void* data)
 {
     xASSERT_L(935, triangles);
@@ -584,7 +562,6 @@ static S32 xParabolaEnvCB(xClumpCollBSPTriangle* triangles, void* data)
             F32 d11, d12, d22;
             F32 p1, p2;
             xVec3 pp;
-
             v0 = (xVec3*)&triangles->v.p[0];
             if (triangles->flags & 0x2) {
                 v1 = (xVec3*)&triangles->v.p[2];
@@ -629,7 +606,6 @@ static S32 xParabolaEnvCB(xClumpCollBSPTriangle* triangles, void* data)
                             t1 = -b / a;
                         }
                     }
-
                     d11 = xVec3Dot(&v1p, &v1p);
                     d12 = xVec3Dot(&v1p, &v2p);
                     d22 = xVec3Dot(&v2p, &v2p);
@@ -653,7 +629,6 @@ static S32 xParabolaEnvCB(xClumpCollBSPTriangle* triangles, void* data)
                             xVec3Copy(&pd->colls->norm, &N);
                         }
                     }
-
                     if (t2 >= p->minTime && t2 < p->maxTime && t2 < pd->colls->dist) {
                         xVec3Copy(&s2, &p->initPos);
                         s2.AddScale(p->initVel, t2);
@@ -685,7 +660,6 @@ S32 xParabolaHitsEnv(xParabola* p, const xEnv* env, xCollis* colls)
 {
     RwBBox xb;
     F32 tmp;
-
     if (p->minTime >= p->maxTime) return FALSE;
 
     colls->flags = 0;
@@ -706,7 +680,6 @@ S32 xParabolaHitsEnv(xParabola* p, const xEnv* env, xCollis* colls)
         xb.inf.z = xb.sup.z;
         xb.sup.z = tmp;
     }
-
     xb.inf.y = p->initPos.y + p->initVel.y * p->minTime;
     xb.inf.y -= 0.5f * p->gravity * p->minTime * p->minTime;
     xb.sup.y = p->initPos.y + p->initVel.y * p->maxTime;
@@ -736,7 +709,6 @@ S32 xParabolaHitsEnv(xParabola* p, const xEnv* env, xCollis* colls)
     data.N.x = -p->initVel.z;
     data.N.y = 0.0f;
     data.N.z = p->initVel.x;
-
     if (data.N.x < EPSILON && data.N.x > -EPSILON && data.N.z < EPSILON && data.N.z > -EPSILON) {
         data.N.x = 1.0f;
         data.N.z = 0.0f;
@@ -772,7 +744,6 @@ S32 CapsuleEnvClosestToLineCB_triindex;
 static RpCollisionTriangle* CapsuleEnvClosestToLineCB(RpIntersection*, RpWorldSector*, RpCollisionTriangle* tri, F32, void* data)
 {
     xCollis* colls = (xCollis*)data;
-
     xASSERT_L(1181, cb_capsule);
     xASSERT_L(1182, tri);
     xASSERT_L(1183, colls);
@@ -801,7 +772,6 @@ static RpCollisionTriangle* CapsuleEnvClosestToLineCB(RpIntersection*, RpWorldSe
         (v2->x == v1->x && v2->y == v1->y && v2->z == v1->z)) {
         return tri;
     }
-
     xLine3TriMinDist(p1, p2, v0, v1, v2, t, u, v);
 
     ln_ptx = p1->x * (1.0f - t) + p2->x * t, ln_pty = p1->y * (1.0f - t) + p2->y * t, ln_ptz = p1->z * (1.0f - t) + p2->z * t;
@@ -847,14 +817,12 @@ static S32 LeafNodeCapsuleIntersect(xClumpCollBSPTriangle* triangles, void* data
 {
     xASSERT_L(1351, triangles);
     xASSERT_L(1352, data);
-
     CallBackParam* cbParam = (CallBackParam*)data;
 
     do {
         if (xClumpColl_IsCollidableTriangle(triangles->flags)) {
             RwV3d *v0, *v1, *v2;
             RpCollisionTriangle collisionTri;
-
             v0 = &triangles->v.p[0];
             if (triangles->flags & 0x2) {
                 v1 = &triangles->v.p[2];
@@ -940,7 +908,6 @@ S32 xCapsuleIsectsModelClosestToLine(const xCapsule* c, const xModelInstance* mo
         if (xabs(colls->dist) <= EPSILON) {
             colls->dist = EPSILON;
         }
-
         F32 s = 1.0f / colls->dist;
         colls->hdng.x = colls->tohit.x * s, colls->hdng.y = colls->tohit.y * s, colls->hdng.z = colls->tohit.z * s;
         xASSERT_MSG_L(1461, colls->dist <= c->r, "oops, need to clip s at zero.");
@@ -960,7 +927,6 @@ S32 xCapsuleIsectsEnvClosestToLine(const xCapsule* c, const xEnv* env, xCollis* 
     xASSERT_L(1524, c);
     xASSERT_L(1525, env);
     xASSERT_L(1526, colls);
-
     cb_capsule = c;
     colls->dist = HUGE;
     colls->tuv.t = HUGE;
@@ -971,7 +937,6 @@ S32 xCapsuleIsectsEnvClosestToLine(const xCapsule* c, const xEnv* env, xCollis* 
         registered = true;
         xTWEAK("Temp|Capsule Tri Filter", &CapsuleEnvClosestToLineCB_trifilter, -1, 1000, NULL, NULL, 0);
     }
-
     CapsuleEnvClosestToLineCB_triindex = 0;
 #endif
 
@@ -1010,7 +975,6 @@ S32 xCapsuleIsectsEnvClosestToLine(const xCapsule* c, const xEnv* env, xCollis* 
             s *= MIN(colls->dist - c->r, 0.0f);
             colls->depen.x = colls->tohit.x * s, colls->depen.y = colls->tohit.y * s, colls->depen.z = colls->tohit.z * s;
         }
-
         return TRUE;
     }
 
@@ -1051,7 +1015,6 @@ U32 xBoxHitsSphere(const xBox* a, const xSphere* b, xCollis* coll)
     if (coll->flags & k_HIT_CALC_TOHIT) {
         xVec3Copy(&coll->tohit, &isx.norm);
     }
-
     if (coll->flags & k_HIT_CALC_DEPEN) {
         if (isx.dist == 0.0f) {
             xVec3Copy(&coll->depen, &g_O3);
@@ -1060,11 +1023,9 @@ U32 xBoxHitsSphere(const xBox* a, const xSphere* b, xCollis* coll)
             xVec3SMul(&coll->depen, &isx.norm, scale);
         }
     }
-
     if (coll->flags & (k_HIT_CALC_NORM | k_HIT_CALC_HDNG)) {
         xVec3Normalize(&coll->hdng, &isx.norm);
     }
-
     if (coll->flags & k_HIT_CALC_NORM) {
         xVec3Inv(&coll->norm, &coll->hdng);
     }
@@ -1086,7 +1047,6 @@ U32 xBoxHitsSphere(const xBox* a, const xSphere* b, xCollis* coll)
         (axis).z *= _mag;                                                                         \
     }                                                                                             \
 }
-
 static U32 Mgc_BoxBoxTest(const xBox* a, const xMat4x3* matA, const xBox* b, const xMat4x3* matB)
 {
     xVec3 akA[3], akB[3];
@@ -1368,7 +1328,6 @@ void xCollideCalcTri(xCollis::tri_data& tri, const xModelInstance& model, const 
     e[0].Sub(v[1], v[0]);
     e[1].Sub(v[2], v[1]);
     e[2].Sub(v[0], v[2]);
-
     struct
     {
         xVec3 norm;
@@ -1462,7 +1421,6 @@ xVec3 xCollisTriHit(const xCollis::tri_data& tri, const xModelInstance& model)
     AxB.cross(A, B);
     CxB.cross(C, B);
     F32 len2 = AxB.length2();
-
     xVec3 hit;
     if (xfeq0(len2)) {
         hit = v[0];
@@ -1661,7 +1619,6 @@ bool xOBBHitsOBB(const xBox& a, const xMat4x3& amat, const xBox& b, const xMat4x
 
     return true;
 }
-
 bool xSphereHitsVCylinder(const xVec3& sc, F32 sr, const xVec3& cc, F32 cr, F32 ch)
 {
     F32 ydist = sc.y - cc.y;
@@ -1677,7 +1634,6 @@ bool xSphereHitsVCylinder(const xVec3& sc, F32 sr, const xVec3& cc, F32 cr, F32 
 
     return true;
 }
-
 U32 xSphereHitsVCylinder(const xSphere* sph, const xCylinder* cyl, xCollis* coll)
 {
     F32 sr = sph->r;
@@ -1715,12 +1671,10 @@ U32 xSphereHitsVCylinder(const xSphere* sph, const xCylinder* cyl, xCollis* coll
     if (coll->flags & k_HIT_CALC_DEPEN) {
         coll->depen.Scale(coll->norm, -coll->dist);
     }
-
     xASSERT_FMT_L(2581, !(coll->flags & k_HIT_CALC_HDNG), "I have no idea what heading is supposed to represent, so I didn't calculate it");
     coll->flags |= k_HIT_IT;
     return TRUE;
 }
-
 U32 xCylinderHitsSphere(const xCylinder* cyl, const xSphere* sph, xCollis* coll)
 {
     F32 sr = sph->r;
@@ -1759,7 +1713,6 @@ U32 xCylinderHitsSphere(const xCylinder* cyl, const xSphere* sph, xCollis* coll)
     if (coll->flags & k_HIT_CALC_DEPEN) {
         coll->depen.Scale(coll->norm, -coll->dist);
     }
-
     xASSERT_FMT_L(2634, !(coll->flags & k_HIT_CALC_HDNG), "I have no idea what heading is supposed to represent, so I didn't calculate it");
     coll->flags |= k_HIT_IT;
     return TRUE;
@@ -1806,17 +1759,14 @@ bool xSphereHitsCone(const xVec3& center, F32 radius, const xVec3& kv0, F32 kr0,
     if (Cy < -R || Cy > By + R) {
         return false;
     }
-
     F32 Dx = Bx - Ax, Dy = By;
 
     F32 M = Ax + Dx * Cy / Dy;
     if (M >= Cx) {
         return true;
     }
-
     F32 Ex = Ax - Cx;
     F32 Ey = -Cy;
-
     F32 a = xsqr(Dx) + xsqr(Dy);
     F32 b = 2.0f * (Dx * Ex + Dy * Ey);
     F32 c = xsqr(Ex) + xsqr(Ey) - xsqr(R);
@@ -1824,7 +1774,6 @@ bool xSphereHitsCone(const xVec3& center, F32 radius, const xVec3& kv0, F32 kr0,
     if (det < 0.0f) {
         return false;
     }
-
     det = xsqrt(det);
     F32 i2a = 0.5f / a;
     F32 t0 = i2a * (-b + det);
@@ -1832,7 +1781,6 @@ bool xSphereHitsCone(const xVec3& center, F32 radius, const xVec3& kv0, F32 kr0,
     if ((t0 < 0.0f && t1 < 0.0f) || (t0 > 1.0f && t1 > 1.0f)) {
         return false;
     }
-
     return true;
 }
 
@@ -1845,7 +1793,6 @@ void xBoxForTriangle(xBox& box, const xVec3& p0, const xVec3& p1, const xVec3& p
         box.lower.x = p1.x;
         box.upper.x = p0.x;
     }
-
     if (p0.y < p1.y) {
         box.lower.y = p0.y;
         box.upper.y = p1.y;
@@ -1853,7 +1800,6 @@ void xBoxForTriangle(xBox& box, const xVec3& p0, const xVec3& p1, const xVec3& p
         box.lower.y = p1.y;
         box.upper.y = p0.y;
     }
-
     if (p0.z < p1.z) {
         box.lower.z = p0.z;
         box.upper.z = p1.z;
@@ -1918,7 +1864,6 @@ void xBoxForIModelLocal(xBox& o, const RpAtomic* imodel, bool initBox)
         } else {
             idx = 0;
         }
-
         for (; idx < geom->numVertices; idx++) {
             iBoxBoundVec(&o, &o, (xVec3*)&mtgt->verts[idx]);
         }
@@ -1928,7 +1873,6 @@ void xBoxForIModelLocal(xBox& o, const RpAtomic* imodel, bool initBox)
 void xBoxForModelLocal(xBox& o, const xModelInstance* m, bool childModels)
 {
     const xModelInstance* curModel = m;
-
     do {
         xASSERT_L(2834, curModel);
         xBoxForIModelLocal(o, curModel->Data, curModel == m);
@@ -1948,7 +1892,6 @@ void xSphereForModel(xSphere& o, const xModelInstance* model, bool childModels)
     U16 idx;
     const xModelInstance* cur_model;
     xSphere s;
-
     xASSERT_L(2849, model);
 
     cur_model = model;
@@ -1984,12 +1927,10 @@ void xSphereForModel(xSphere& o, const xModelInstance* model, bool childModels)
             } else {
                 idx = 0;
             }
-
             for (; idx < geom->numVertices; idx++) {
                 iSphereBoundVec(&o, &o, (xVec3*)&mtgt->verts[idx]);
             }
         }
-
         cur_model = cur_model->Next;
     } while (childModels == true && cur_model);
 }
@@ -2066,7 +2007,6 @@ static RpCollisionTriangle* rayHitsEnvCB(RpIntersection*, RpWorldSector* sector,
     if (coll->flags & k_HIT_CALC_NORM) {
         coll->norm = *(xVec3*)&tri->normal;
     }
-
     return tri;
 }
 
@@ -2149,7 +2089,6 @@ U32 xRayHitsModel(const xRay3* r, const xModelInstance* m, xCollis* coll)
                 memcpy(coll, &temp_coll, sizeof(xCollis));
         }
     }
-
     return coll->flags & k_HIT_IT;
 }
 
@@ -2188,7 +2127,6 @@ U32 xRayHitsJSP(const xRay3* r, const xJSPHeader* jsp, xCollis* coll)
     }
 
     sCollidingJSP = 1;
-
     xIsect iBoxIsect;
     iBoxIsectRay(&env->geom->jsp_bound[index], r, &iBoxIsect);
 
@@ -2339,7 +2277,6 @@ static RpCollisionTriangle* sphereHitsEnv3CB(RpIntersection* isx, RpWorldSector*
         if (dist > colls[NEXT2].dist) {
             return tri;
         }
-
         xVec3SMul(&hdng, &tohit, 1.0f / dist);
         F32 odot = xVec3Dot(&hdng, &colls[OTHER].hdng);
         if (dist < colls[OTHER].dist) {
@@ -2349,7 +2286,6 @@ static RpCollisionTriangle* sphereHitsEnv3CB(RpIntersection* isx, RpWorldSector*
                     if (NEXT2 < OTHER) {
                         OTHER = NEXT2;
                     }
-
                     idx = OTHER;
                     xASSERT_L(3423, idx == 0 || idx == 1);
 
@@ -2367,7 +2303,6 @@ static RpCollisionTriangle* sphereHitsEnv3CB(RpIntersection* isx, RpWorldSector*
             if (xabs(odot) > M_SQRT1_2) {
                 return tri;
             }
-
             idx = NEXT2;
         }
     }
@@ -2378,11 +2313,9 @@ static RpCollisionTriangle* sphereHitsEnv3CB(RpIntersection* isx, RpWorldSector*
     if (colls->flags & k_HIT_CALC_NORM) {
         xVec3Copy(&colls[idx].norm, (xVec3*)&tri->normal);
     }
-
     if (colls->flags & k_HIT_CALC_TOHIT) {
         xVec3Copy(&colls[idx].tohit, &tohit);
     }
-
     if (colls->flags & k_HIT_CALC_DEPEN) {
         F32 scale = dist - radius;
         xVec3Copy(&colls[idx].depen, &hdng);
@@ -2405,7 +2338,6 @@ static RpCollisionTriangle* sphereHitsEnv3CB(RpIntersection* isx, RpWorldSector*
         DBprintf(DBML_DBG, "sphereHitsEnv3: max number of collisions reached\n");
         return NULL;
     }
-
     xASSERT_L(3527, cbnumcs <= cbmaxcs);
 
     return tri;
@@ -2430,11 +2362,9 @@ S32 xSphereHitsModel3(const xSphere* b, const xModelInstance* m, xCollis* colls,
     if (xModelIsPreinstanced(m)) {
         return 0;
     }
-
     if (m->Flags & ModelInstance_AnimColl) {
         xModelAnimCollApply(*m);
     }
-
     for (i = 0; i < ncolls; i++)
         if (colls[i].flags & k_HIT_CALC_TRI)
             colls[i].flags |= k_HIT_CALC_TOHIT;
@@ -2522,9 +2452,7 @@ S32 xSphereHitsEnv3(const xSphere* b, const xEnv* env, xCollis* colls, U8 ncolls
                 for (idx = 0; idx < ncolls; idx++) {
                     colls[idx].test_dist = colls[idx].dist;
                 }
-
                 xClumpColl_ForAllIntersections(env->geom->jsp_list[i]->colltree, &isx, sphereHitsEnv3CB, colls);
-
                 for (idx = 0; idx < ncolls; idx++) {
                     if (colls[idx].dist < colls[idx].test_dist) {
                         colls[idx].oid = get_matid(env->geom->jsp_list[i], colls[idx].oid, 0);
@@ -2569,7 +2497,6 @@ U32 xSphereHitsEnv(const xSphere* b, const xEnv* env, xCollis* coll)
             }
         }
     }
-
     sCollidingJSP = 0;
 
     return coll->flags & k_HIT_IT;
@@ -2580,11 +2507,9 @@ bool xOBBHitsEnt(const xBox& box, const xMat4x3& mat, const xEnt* ent, const xQC
     if (quickCullData && !xQuickCullIsects(quickCullData, &ent->bound.qcd)) {
         return false;
     }
-
     if (!xOBBHitsBound(box, mat, ent->bound)) {
         return false;
     }
-
     if (ent->collLev == k_XENT_COLLLEV_MODEL) {
         if (ent->collModel) {
             return xOBBHitsModel(box, mat, ent->collModel);
@@ -2613,7 +2538,6 @@ namespace {
             *(xVec3*)tri->vertices[1],
             *(xVec3*)tri->vertices[2]
         };
-
         if (xOBBHitsTriangle(cbData->box, cbData->mat, verts)) {
             cbData->hit = true;
             return NULL;
@@ -2638,15 +2562,12 @@ namespace {
             if (&ent == object) {
                 return true;
             }
-
             if (!(ent.chkby & chkby)) {
                 return true;
             }
-
             if (!(ent.collType & collType)) {
                 return true;
             }
-
             if (xOBBHitsEnt(bound.box.box, *bound.mat, &ent, &bound.qcd)) {
                 hit = true;
                 return false;
@@ -2663,12 +2584,10 @@ namespace {
         U8 collType;
     };
 }
-
 bool xOBBHitsScene(const xBox& box, const xMat4x3& mat, xScene* sc, const xEnt* object, U8 collType, U8 chk)
 {
     xMat4x3 tempMat;
     xMat4x3Copy(&tempMat, &mat);
-
     xBound bound;
     xBoundFromOBB(bound, box, &tempMat);
     xQuickCullForBound(&bound.qcd, &bound);
@@ -2698,7 +2617,6 @@ bool xOBBHitsEnv(const xBox& box, const xMat4x3& mat, const xEnv* env)
     OBBCallbackData data = { box, mat, true, false };
     RpIntersection intersection;
     intersection.type = rpINTERSECTBOX;
-
     xBox outputBox;
     xBoxInitBoundOBB(&outputBox, &box, &mat);
     intersection.t.box.sup = *(RwV3d*)&outputBox.upper;
@@ -2713,7 +2631,6 @@ bool xOBBHitsEnv(const xBox& box, const xMat4x3& mat, const xEnv* env)
             }
         }
     }
-
     return false;
 }
 
@@ -2734,7 +2651,6 @@ bool xOBBHitsModel(const xBox& box, const xMat4x3& mat, const xModelInstance* mo
         RwFrameTransform(frame, model->Mat, rwCOMBINEREPLACE);
 
         RwMatrix* ltm = RwFrameGetLTM(frame);
-
         xMat4x3 modelInverseMat;
         RwMatrixInvert((RwMatrix*)&modelInverseMat, ltm);
 
@@ -2748,13 +2664,11 @@ bool xOBBHitsModel(const xBox& box, const xMat4x3& mat, const xModelInstance* mo
         if (model->Flags & ModelInstance_AnimColl) {
             xModelAnimCollRestore(*model);
         }
-
         if (data.hit) {
             return true;
         }
 
         model = model->Next;
     }
-
     return false;
 }

@@ -164,7 +164,6 @@ void zScreenWarp::Update(F32 dt)
     if (timer > 0.0f) {
         return;
     }
-
     timer = asset->repeatDelay;
     xScreenWarp::emit(asset->pos, asset->radius, asset->duration, (xScreenWarp::type_enum)asset->effectType, asset->intensity, asset->frequency, 0);
 }

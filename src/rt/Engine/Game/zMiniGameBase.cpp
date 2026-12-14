@@ -19,7 +19,6 @@ zMiniGameBase::zMiniGameBase(zMiniGameAsset* a)
 {
     xBaseInit(this, a);
     asset = a;
-
     currentMiniGame = this;
 }
 
@@ -169,7 +168,6 @@ F32 ApplyAngleDiff(xMat3x3* mat, F32 angle_difference, F32 dt, F32 turning_speed
         delta_angle = CLAMP(angle_difference, -turning_speed * dt, turning_speed * dt);
     else
         delta_angle = angle_difference;
-
     xMat3x3 drot;
     xMat3x3Rot(&drot, &xVec3::m_UnitAxisY, delta_angle);
     xMat3x3Mul(mat, mat, &drot);

@@ -202,7 +202,6 @@ xCam* zCamFlyThrough::get_next()
         return this;
     }
 }
-
 void zCamFlyThrough::SetFlyData(void* data, U32 size, zCameraFly* fly, xCam* previous)
 {
     xASSERT_L(314, previous);
@@ -221,7 +220,6 @@ void zCamFlyThrough::StartFly(zCameraFly* fly)
         xASSERT_FMT_L(328, !sFlyCam.started(), "Trying to start fly-through %s before previous fly-through finished shutting down", xSTAssetName(fly->id));
         return;
     }
-
     PKRAssetTOCInfo ainfo;
     if (xSTGetAssetInfo(fly->casset->flyID, &ainfo)) {
         sFlyCam.create();

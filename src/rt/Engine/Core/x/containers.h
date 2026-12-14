@@ -135,7 +135,6 @@ public:
     void erase(const iterator& first, const iterator& last)
     {
         xASSERT_L(220, (first == begin()) || (last == end()));
-
         if (first._it == _first) {
             size_t tail = _first + _size;
             _first = last._it;
@@ -202,10 +201,8 @@ public:
         tail.prev = (node_type*)&head;
         tail.next = 0;
         stack = buffer;
-
         for (node_type* it = buffer, *end = it + (SIZE-1); it != end; it++)
             it->next = it + 1;
-
         buffer[SIZE-1].next = 0;
     }
 
@@ -248,7 +245,6 @@ public:
         _size--;
         return create_iterator(next);
     }
-
     iterator erase(iterator first, iterator last)
     {
         node_type* n = first.n, *end = last.n;
@@ -263,7 +259,6 @@ public:
         }
         return last;
     }
-
     void clear()
     {
         erase(begin(), end());
@@ -293,7 +288,6 @@ private:
         stack = ret->next;
         return ret;
     }
-
     void free(node_type* n)
     {
         xASSERT_L(455, n != 0);
@@ -316,7 +310,6 @@ protected:
         node_base* prev;
         node_base* next;
     };
-
 public:
     S32 size() const { return _size; }
     S32 max_size() const { return _max_size; }
@@ -352,7 +345,6 @@ protected:
         n->next = stack;
         stack = n;
     }
-
     void link(node_base* it, node_base* at)
     {
         it->next = at;
@@ -445,7 +437,6 @@ public:
         _max_size = max_size;
         _buffer = buffer;
     }
-
     void create(S32 max_size, U32 memtag) { create(max_size, new (eMemStaticType_0, memtag, 0) T[max_size]); }
     S32 size() const { return _size; }
     S32 max_size() const { return _max_size; }
@@ -597,7 +588,6 @@ public:
         xASSERT_L(870, at < _max_blocks);
         return blocks[at].data;
     }
-
     size_t block_size() const { return _block_size; }
     size_t block_size_shift() const { return _block_size_shift; }
     size_t mod_block_size(size_t i) const { return i & (_block_size-1); }
@@ -680,16 +670,12 @@ public:
             alloc->free_block(blocks[i]);
         first = _size = 0;
     }
-
     void push_front(U32 memtag)
     {
         xASSERT_L(1002, !front_full());
-
         _size++;
-
         size_t oldfirst = first;
         first = wrap_index(first-1);
-
         if (!alloc->mod_block_size(oldfirst)) {
             size_t block_index = get_block(first);
             blocks[block_index] = alloc->alloc_block(memtag);
@@ -699,18 +685,14 @@ public:
     void pop_back()
     {
         xASSERT_L(1040, !empty());
-
         if (_size <= 1) { clear(); return; }
-
         _size--;
-
         size_t last = wrap_index(first + _size);
         if (alloc->mod_block_size(last) == 0) {
             size_t block_index = get_block(last);
             alloc->free_block(blocks[block_index]);
         }
     }
-
     iterator begin() const { return create_iterator(first); }
     iterator end() const { return create_iterator(wrap_index(first + _size)); }
     T& front() { xASSERT_L(1053, !empty()); return *begin(); }

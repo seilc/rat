@@ -48,7 +48,6 @@ void NCINBeNosey::CanRenderNow()
 
     if (!csnmgr)
         return;
-
     if (!fxtab)
         return;
 
@@ -58,7 +57,6 @@ void NCINBeNosey::CanRenderNow()
         nextrec++;
         if (!fxrec->cb.fxrend)
             continue;
-
         if (!(fxrec->flg_stat & NCIN_FXF_ACTIVE))
             continue;
 
@@ -76,7 +74,6 @@ void NCINBeNosey::UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIn
 
     if (!csnmgr)
         return;
-
     if (!fxtab)
         return;
 
@@ -86,10 +83,8 @@ void NCINBeNosey::UpdatedAnimated(RpAtomic* model, RwMatrix* animMat, U32 animIn
         nextrec++;
         if (fxrec->index.idx_anim != dataIndex)
             continue;
-
         if (!fxrec->cb.fxanim)
             continue;
-
         if (!(fxrec->flg_stat & NCIN_FXF_ACTIVE))
             continue;
 
@@ -158,11 +153,9 @@ static NCINEntry* zCineFXCutscenePickTable(const zCutsceneMgr* csnmgr)
         NCINMap* cutrec = g_cutmap[i];
         if (!cutrec)
             continue;
-
         xASSERT_L(273, cutrec->cinhash);
         if (cutrec->cinhash != csnmgr->csn->Info->AssetID)
             continue;
-
         da_fxtab = cutrec->cinfxtab;
         break;
     }
@@ -217,7 +210,6 @@ void zCineFXCutsceneDone(const xScene*, F32, const zCutsceneMgr* csnmgr)
         nextrec++;
         if (fxrec->flg_stat & NCIN_FXF_DONE)
             continue;
-
         if (!(fxrec->flg_stat & NCIN_FXF_ACTIVE))
             continue;
 
@@ -248,7 +240,6 @@ void zCineFXCutscene(const xScene*, F32, const zCutsceneMgr* csnmgr)
 
         if (csn->Time < fxrec->info.tym_beg)
             continue;
-
         if (fxrec->flg_stat & NCIN_FXF_DONE)
             continue;
 
@@ -333,7 +324,6 @@ static void zCineFXTweakThisTable(const char* prefix_root, NCINEntry* fxtab)
         nextrec++;
         if (!fxrec->info.twk_name)
             continue;
-
         if (!fxrec->info.twk_name[0])
             continue;
 

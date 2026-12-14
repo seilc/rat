@@ -162,7 +162,6 @@ void iDebugScreenDump(RwCamera* camera)
             bp = buf;
         }
     }
-
     xMEMPOPTEMP(buf);
     iFileClose(&file);
 

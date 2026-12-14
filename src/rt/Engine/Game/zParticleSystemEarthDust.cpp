@@ -93,7 +93,6 @@ S32 zParticleSystemEarthDust::update_particles(U8* mem, S32 count, ptank_pool& a
 
         p++;
     }
-
     FPTANK_END(pos_color_size_rot_uv2);
     return p - (particle_instance*)mem;
 }
@@ -102,18 +101,15 @@ void zParticleGeneratorEarthDust::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     const zParticleSystemEarthDust::asset_data& a = *(zParticleSystemEarthDust::asset_data*)(asset + 1);
 
     emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
     S32 emit = emitted;
-
 #if DEBUG || RELEASE
     debugInfo.attemptedEmit = emit;
 #endif
-
     if (emit > 0) {
         emitted -= emit;
 
@@ -187,7 +183,6 @@ void zParticleGeneratorEarthDust::create(zParticleSystemEarthDust& system, zPart
     batch.stride = sizeof(zParticleSystemEarthDust::particle_instance);
     batch.update = zParticleSystemEarthDust::update_particles;
     batch.context = this;
-
     batch_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(system.batch_group, batch, "EarthDust");
 
     const zParticleSystemEarthDust::asset_data& a = *(zParticleSystemEarthDust::asset_data*)(&asset + 1);
@@ -250,7 +245,6 @@ void zParticleGeneratorEarthDust::add_tweaks(const char* prefix)
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
     prefix = buffer;
-
     zParticleSystemEarthDust::asset_data& a = *(zParticleSystemEarthDust::asset_data*)(asset + 1);
 
     xAUTOTWEAK_MEMBER(prefix, a., gravity, 0.0f, 1e9f, NULL, NULL, 0, true);

@@ -290,7 +290,6 @@ void zMission::AddStaticTweaks()
     if (alreadyAdded) {
         return;
     }
-
     static const tweak_callback cb_dump_a_log = { zMissionDumpALog };
     const char* prefix = "Missions|";
     xAUTOTWEAK_MESSAGE(prefix, "Current Status", "Log!", &cb_dump_a_log, NULL, 0, false);

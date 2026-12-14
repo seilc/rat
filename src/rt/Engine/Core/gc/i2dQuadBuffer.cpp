@@ -37,7 +37,6 @@ bool i2dQuadBuffer::Flush()
         GXPosition3f32(verts[3].x, verts[3].y, verts[3].z);
         GXColor1u32(color);
         GXTexCoord2f32(verts[3].u, verts[3].v);
-
         verts += 4;
     }
     GXEnd();

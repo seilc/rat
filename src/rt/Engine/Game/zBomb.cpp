@@ -32,7 +32,6 @@ namespace
             hitPos.Add(coll.tohit, *xBoundCenter(&bound1));
             return true;
         }
-
         return false;
     }
 
@@ -66,13 +65,11 @@ namespace
             if (!ent.chkby) {
                 return true;
             }
-
             xVec3 hit_pos;
             if (from != &ent && boundHitsBound(*bound, ent.bound, hit_pos)) {
                 xVec3 hit = getKnockback(bound, *xEntGetPos(&ent), away_speed, up_speed);
                 zCombatDamage(&ent, zCombatDamageInfo(from, damage, hit_source, hit_target, hit, hit_pos, xVec3::m_Null));
             }
-
             return true;
         }
     };
@@ -89,12 +86,10 @@ void bound_damage(xBound& bound, xEnt* fromEnt, S32 player_damage, S32 obj_damag
         xGridCheckBound(colls_grid, bound, bound.qcd, cb);
         xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
     }
-
     if (npc_damage > 0) {
         damage_callback cb(fromEnt, &bound, npc_damage, awayKnockback, upKnockback, hitSource, hitTarget);
         xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
     }
-
     if (player_damage > 0) {
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             if (fromEnt == CURPLAYERS[i]) {
@@ -108,12 +103,10 @@ void bound_damage(xBound& bound, xEnt* fromEnt, S32 player_damage, S32 obj_damag
                 test_bound.type = k_XBOUNDTYPE_SPHERE;
                 test_bound.sph = *player_spheres[j];
                 xQuickCullForBound(&test_bound.qcd, &test_bound);
-
                 xVec3 hit_pos;
                 if (boundHitsBound(bound, test_bound, hit_pos)) {
                     xVec3 hit = getKnockback(&bound, *xEntGetPos(CURPLAYERS[i]), awayKnockback, upKnockback);
-                    zCombatDamage(CURPLAYERS[i], zCombatDamageInfo(fromEnt, player_damage, hitSource, hitTarget, hit,
-                                                                   hit_pos, xVec3::m_Null));
+                    zCombatDamage(CURPLAYERS[i], zCombatDamageInfo(fromEnt, player_damage, hitSource, hitTarget, hit, hit_pos, xVec3::m_Null));
                 }
             }
         }
@@ -127,6 +120,5 @@ void sphere_damage(xEnt* fromEnt, const xVec3& epicenter, F32 blastRadius, S32 p
     bound.type = k_XBOUNDTYPE_SPHERE;
     bound.sph.center = epicenter;
     bound.sph.r = blastRadius;
-    bound_damage(bound, fromEnt, player_damage, obj_damage, npc_damage, awayKnockback, upKnockback, hitSource,
-                 hitTarget);
+    bound_damage(bound, fromEnt, player_damage, obj_damage, npc_damage, awayKnockback, upKnockback, hitSource, hitTarget);
 }

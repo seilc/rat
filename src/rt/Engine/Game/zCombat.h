@@ -122,28 +122,23 @@ private:
     S32 DEBUG_boneCount;
 #endif
 };
-
 void zCombatInit();
 zCombatDamageInfo* zCombatGetActiveDamageInfo(); // UNUSED
 void zCombatDamage(xEnt* ent, const zCombatDamageInfo& damageInfo);
 U32 zCombatGetHitTarget(xEnt* attacker, xEnt* target);
 U32 zCombatGetHitTarget(xVec3* attackerPos, xEnt* target);
-
 inline zCombat* zCombatGetFrom(xEnt* ent)
 {
     if (xSkyDome_EntityIsSkyDome(ent)) {
         return NULL;
     }
-
     return (zCombat*)ent->user_data;
 }
-
 inline zCombat* zCombatGetFrom(const xEnt* ent)
 {
     if (xSkyDome_EntityIsSkyDome(ent)) {
         return NULL;
     }
-
     return (zCombat*)ent->user_data;
 }
 

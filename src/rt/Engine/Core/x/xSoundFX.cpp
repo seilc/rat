@@ -26,7 +26,6 @@ static bool xSoundFXWillSendDone(xSoundFX* pSoundFX)
                 return true;
         }
     }
-
     return false;
 }
 
@@ -51,7 +50,6 @@ void xSoundFXInit(xSoundFX* t, xSoundFXAsset* asset)
             xSoundFXSetHandleSet(asset, true);
         }
     }
-
     if (t->linkCount > 0)
         t->link = (xLinkAsset*)((U8*)t->asset + sizeof(xSoundFXAsset));
     else
@@ -60,15 +58,14 @@ void xSoundFXInit(xSoundFX* t, xSoundFXAsset* asset)
     if (xSoundFXWillSendDone(t)) {
         xSoundFXSetSendsDone(asset, true);
     }
-
 #if DEBUG || RELEASE
     if (xSndMgrIsLoopedStream(asset->soundAsset) && xSoundFXSendsDone(asset)) {
-        xFAIL_FMT_L(109, "SoundFX '%s' will never send DONE event because it loops", xSTAssetName(t->id));
+        xFAIL_FMT_L(109, "SoundFX '%s' will never send DONE event because it loops",
+                    xSTAssetName(t->id));
     }
 #endif
 
     t->sndHandle = XSNDMGR_INVALID_SND_HANDLE;
-
     xSoundFXSetSoundFXPlaying(t->asset, false);
 }
 
@@ -117,7 +114,8 @@ void xSoundFXEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
     {
         F32 destVolume = toParam[0];
         if (destVolume < 0.0f || destVolume > 1.0f) {
-            xFAIL_FMT_L(281, "SoundFX Change Volume event: Param1-destVolume needs to be between 0.0 and 1.0");
+            xFAIL_FMT_L(281,
+                        "SoundFX Change Volume event: Param1-destVolume needs to be between 0.0 and 1.0");
             if (destVolume < 0.0f) destVolume = 0.0f; else if (destVolume > 1.0f) destVolume = 1.0f;
         }
         xSndMgrFade(t->sndHandle, toParam[1], destVolume);
@@ -127,12 +125,14 @@ void xSoundFXEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*,
     {
         F32 startVolume = toParam[0];
         if (startVolume < 0.0f || startVolume > 1.0f) {
-            xFAIL_FMT_L(293, "SoundFX Change Volume event: Param1-startVolume needs to be between 0.0 and 1.0");
+            xFAIL_FMT_L(293,
+                        "SoundFX Change Volume event: Param1-startVolume needs to be between 0.0 and 1.0");
             if (startVolume < 0.0f) startVolume = 0.0f; else if (startVolume > 1.0f) startVolume = 1.0f;
         }
         F32 destVolume = toParam[1];
         if (destVolume < 0.0f || destVolume > 1.0f) {
-            xFAIL_FMT_L(300, "SoundFX Change Volume event: Param2-destVolume needs to be between 0.0 and 1.0");
+            xFAIL_FMT_L(300,
+                        "SoundFX Change Volume event: Param2-destVolume needs to be between 0.0 and 1.0");
             if (destVolume < 0.0f) destVolume = 0.0f; else if (destVolume > 1.0f) destVolume = 1.0f;
         }
         xSndMgrFade(t->sndHandle, toParam[2], startVolume, destVolume);
@@ -189,7 +189,8 @@ static void xSoundFXPlay(xSoundFX* t)
     if (xSoundFXIsAttached(t->asset)) {
         xEnt* ent = (xEnt*)zSceneFindObject(t->asset->attachID);
         if (!ent) {
-            xFAIL_FMT_L(394, "SoundFX '%s' can't find entity %X", xSTAssetName(t->id), t->asset->attachID);
+            xFAIL_FMT_L(394, "SoundFX '%s' can't find entity %X", xSTAssetName(t->id),
+                        t->asset->attachID);
         } else {
             sndFlags |= xSnd_FOLLOW;
             t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, xEntGetPos(ent), NULL, ent);

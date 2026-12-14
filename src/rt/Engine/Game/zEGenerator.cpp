@@ -123,7 +123,6 @@ void zEGenerator_Reset(zEGenerator* egen, xScene*)
     } else {
         egen->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
     }
-
     egen->bupdate(egen, &((xMat4x3*)egen->model->Mat)->pos);
 }
 
@@ -230,7 +229,6 @@ void zEGenerator_TurnOn(zEGenerator* egen)
             }
         }
     }
-
     DBprintf(DBML_DBG, "zEGenerator_TurnOn: no dest links available!\n");
 
     xDrawSphere(&egen->dst_pos, 2.0f);
@@ -378,7 +376,6 @@ void zEGeneratorEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBas
     case eEventCameraCollideOn:
         zCollGeom_CamEnable(egen);
         break;
-
     case eEventCameraCollideOff:
         zCollGeom_CamDisable(egen);
         break;

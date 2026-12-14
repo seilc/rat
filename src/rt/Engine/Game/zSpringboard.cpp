@@ -25,7 +25,6 @@ namespace
         if (!ent->model || !xEntIsVisible(ent)) {
             return;
         }
-
         xModelRender(ent->model);
     }
 } // namespace
@@ -111,7 +110,6 @@ void zSpringboard::EventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPar
     if (toEvent == eEventContextFX) {
         zContextObjectManager::AddEntFX((xEnt*)to);
     }
-
     ((zSpringboard*)to)->EventCB(from, toEvent, toParam, toParamWidget, toParamWidgetID);
 }
 
@@ -182,7 +180,6 @@ bool zSpringboard::Mount(const SphereCollisionResults& results)
     if (results.sphereIndex != 0) {
         return false;
     }
-
     if (!asset->top) {
         return true;
     }
@@ -191,7 +188,6 @@ bool zSpringboard::Mount(const SphereCollisionResults& results)
     if (results.normal.dot(bound.mat->up) < NORMAL_COS) {
         return false;
     }
-
     xVec3 cornerPos;
     xMat4x3ToWorld(&cornerPos, bound.mat, &bound.box.box.upper);
     F32 d = bound.mat->up.dot(cornerPos);

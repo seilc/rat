@@ -160,7 +160,6 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
     drv->dLoc = 0.0f;
 
     xVec3 newq;
-
     if (drv->influenceOfOldDriver && drv->oldDriver) {
         xMat4x3ToWorld(&newq, (xMat4x3*)drv->oldDriver->model->Mat, &drv->drivenPosInOldDriver);
         xVec3Sub(drv->driven->frame->setDpos(), newq, drv->lastDrivenPos);
@@ -168,7 +167,6 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
         xVec3AddTo(drv->driven->frame->mat.pos, drv->driven->frame->getDpos());
         drv->dLoc += drv->driven->frame->getDpos();
     }
-
     if (drv->influenceOfDriver) {
         if (drv->flags & 0x2) {
             xModelInstance& m = *drv->driver->model;
@@ -184,7 +182,6 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
                 || !xeq(drv->tri.d, drv->tri.coll->tri.d, 0.1f)) {
                 (xCollis::tri_data&)drv->tri = drv->tri.coll->tri;
             }
-
             xMat4x3 oldmat = *(xMat4x3*)m.Mat;
             *(xMat4x3*)m.Mat = *(xMat4x3*)drv->driver->model->Mat;
             drv->tri.loc = xCollisTriHit(drv->tri, m);
@@ -206,13 +203,12 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
     }
 
     xVec3Copy(&drv->lastDrivenPos, &drv->driven->frame->mat.pos);
-
     if (drv->influenceOfOldDriver) {
         xMat4x3ToLocal(&drv->drivenPosInOldDriver, (xMat4x3*)drv->oldDriver->model->Mat, &drv->lastDrivenPos);
     }
-
     if (drv->influenceOfDriver) {
-        xMat4x3ToLocal(&drv->drivenPosInDriver, (xMat4x3*)drv->driver->model->Mat, &drv->lastDrivenPos);
+        xMat4x3ToLocal(&drv->drivenPosInDriver, (xMat4x3*)drv->driver->model->Mat,
+                       &drv->lastDrivenPos);
         drv->tri.trioldmat = *(xMat4x3*)drv->driver->model->Mat;
     }
 }

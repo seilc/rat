@@ -171,7 +171,6 @@ void zCompSteeringBasic::Reset()
 {
 }
 #endif
-
 void zCompSteeringBasic::Update(xScene* xscn, F32 dt)
 {
 }
@@ -184,7 +183,6 @@ bool zCompSteeringBasic::SystemEvent(xBase* from, xBase* to, U32 to_event, const
             xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 182 : 175, "Switch NPC Walls event sent with a wrong to_param_widget parameter");
             return true;
         }
-
         npcWalls = (zNPCWalls*)to_param_widget;
         return true;
     }
@@ -220,9 +218,7 @@ void zCompSteeringBasic::DebugRenderForce(const xVec3* entPos, xVec3* Force, boo
     if (!render) {
         return;
     }
-
     static xVec3 ArrowDrawOffset = { 0.0f, 0.2f, 0.0f };
-
     xVec3 HeadingArrowStart;
     HeadingArrowStart.Add(*entPos, ArrowDrawOffset);
     xDrawSetColor(color);
@@ -465,13 +461,11 @@ void zCompSteeringBasic::GetWanderForce(xVec3& wanderForce, zSteeringBasicDynami
 void zCompSteeringBasic::GetWallAvoidenceForce(xVec3& avoidenceForce, zSteeringBasicDynamics& steeringDynamics, F32)
 {
     xVec3 curForce;
-
     avoidenceForce = xVec3::m_Null;
 
     if (!npcWalls) {
         return;
     }
-
     const zCompSteeringBasicParams* params = Params();
 
     xVec3 WorldFeeler[NUM_FEELERS];
@@ -623,7 +617,6 @@ void zCompSteeringBasic::GetSeekForce(xVec3& seekForce, zSteeringBasicDynamics& 
         if (desiredVelocity.length2() >= xsqr(params->seekRadius)) {
             return;
         }
-
         desiredVelocity.normalize();
         desiredVelocity.Scale(Params()->maxSpeed);
 
@@ -652,7 +645,6 @@ void zCompSteeringBasic::GetFleeForce(xVec3& fleeForce, zSteeringBasicDynamics& 
         if (desiredVelocity.length2() >= xsqr(params->fleeRadius)) {
             return;
         }
-
         desiredVelocity.normalize();
         desiredVelocity.Scale(Params()->maxSpeed);
 
@@ -682,7 +674,6 @@ void zCompSteeringBasic::GetArriveForce(xVec3& arriveForce, zSteeringBasicDynami
         if (desiredVelocity.length2() >= xsqr(params->arriveRadius)) {
             return;
         }
-
         if (desiredVelocity.length2() <= xsqr(steeringDynamics.boundRadius)) {
             Arriver = NULL;
             ArriverV = NULL;
@@ -701,20 +692,17 @@ void zCompSteeringBasic::GetSweptSphereCollDPos(xVec3& collDPos, zSteeringBasicD
     if (!npcWalls) {
         return;
     }
-
     const zCompSteeringBasicParams* params = Params();
 
     F32 boundR = steeringDynamics.boundRadius;
     if (boundR < EPSILON) {
         DECOMP_FORCEVREGS(0);
     }
-
     F32 ratioToThisWall = 0.0f;
     xVec3 collPoint, collNormal;
 
     xVec3 dPos;
     dPos.Sub(*steeringDynamics.pos, *steeringDynamics.oldPos);
-
 #if RT_FIRST_PLAYABLE
     if (npcWalls->IntersectsRayXZ(*steeringDynamics.oldPos, dPos, ratioToThisWall, collPoint, collNormal)) {
 #else

@@ -20,12 +20,10 @@ void zEditorLinkRefresh()
     xFile file;
     char asset_name[256];
     iFileOpen("UPDATED.TXT", IFILE_READ | IFILE_WRITE, &file);
-
     U32 asset_size = iFileGetSize(&file);
     if (asset_size != 0) {
         iFileRead(&file, asset_name, asset_size);
         iFileClose(&file);
-
         asset_name[asset_size] = '\0';
 
         U32 asset_id = xStrHash(asset_name);
@@ -53,7 +51,6 @@ void zEditorLinkUpdate()
 {
     S32 i = -1;
     xTRCPadGetPadPort(i, TRC_PadActive);
-
     if ((mPad[i].on & (k_XPAD_L1 | k_XPAD_L2 | k_XPAD_L3 | k_XPAD_R1 | k_XPAD_R2 | k_XPAD_R3)) ==
         (k_XPAD_L1 | k_XPAD_L2 | k_XPAD_L3 | k_XPAD_R1 | k_XPAD_R2 | k_XPAD_R3)) {
         zEditorLinkRefresh();

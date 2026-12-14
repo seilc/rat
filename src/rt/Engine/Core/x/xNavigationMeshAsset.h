@@ -109,7 +109,6 @@ inline F32 xNavigationMeshAssetSubMesh::getHeight(S32 triangle, F32 x, F32 z) co
     F32 ACx = c->x - Ax;
     F32 ACz = c->z - Az;
     F32 Ny = ABz * ACx - ACz * ABx;
-
     if (!Ny) {
         return 0.0f;
     }
@@ -120,7 +119,6 @@ inline F32 xNavigationMeshAssetSubMesh::getHeight(S32 triangle, F32 x, F32 z) co
     F32 ACy = c->y - Ay;
     F32 Nx = ABy * ACz - ACy * ABz;
     F32 Nz = ABx * ACy - ACx * ABy;
-
     return (Nx * (Ax - x) + Ay * Ny + Nz * (Az - z)) * iNy;
 }
 

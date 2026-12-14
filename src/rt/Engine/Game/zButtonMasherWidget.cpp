@@ -37,7 +37,6 @@ void zButtonMasherController::InsertInObjectArray(zButtonMasherMashChecker* inOb
     if (objectArray == NULL) {
         objectArray = (zButtonMasherMashChecker**)xMEMALLOC_L(objectCount * sizeof(zButtonMasherMashChecker*), 0, eMemMgrTag_UI, 0, 58);
     }
-
     xASSERT_L(60, idx < objectCount);
     objectArray[idx] = inObj;
 }

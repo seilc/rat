@@ -35,7 +35,6 @@ public:
         mBlending = false;
         mFirstTime = true;
     }
-
     void SetBlendTime(F32 time, bool lazy)
     {
         mBlendTime = time;
@@ -44,7 +43,6 @@ public:
         sBlendTime = time;
 #endif
     }
-
     F32 BlendTime()
     {
 #if DEBUG || RELEASE
@@ -53,7 +51,6 @@ public:
         return mBlendTime;
 #endif
     }
-
     bool IsBlending() { return mBlending; }
 
     void blend(F32& o, F32 a, F32 b, F32 s)
@@ -103,7 +100,6 @@ const xVec3& zTargetBlender::Update(F32 dt)
         mNumTargets = mNumTargetsIn;
         mFirstTime = false;
     }
-
     if (!mBlending && BlendTime() > 0.0f) {
         if (mNumTargetsIn != mNumTargets) {
             mNumTargets = mNumTargetsIn;
@@ -123,10 +119,8 @@ const xVec3& zTargetBlender::Update(F32 dt)
             mLastPos = mPositionIn;
             mTime = 0.0f;
         }
-
         if (!mLazy || !xVec3Eq(mPositionIn, mLastPos, 0.01f)) {
             F32 t;
-
             mLastPos = mPositionIn;
             mTime += dt;
 
@@ -136,15 +130,12 @@ const xVec3& zTargetBlender::Update(F32 dt)
                 mBlending = false;
                 t = 1.0f;
             }
-
             F32 s = t;
-
             blend(mResult.x, mStartPos.x, mPositionIn.x, s);
             blend(mResult.y, mStartPos.y, mPositionIn.y, s);
             blend(mResult.z, mStartPos.z, mPositionIn.z, s);
         }
     }
-
     return *this;
 }
 
@@ -217,7 +208,6 @@ bool update_debug_cam(F32 dt)
 
     if (zPad::GetDebugPad()->Pressed(0x200)) {
         debug_cam_active = !debug_cam_active;
-
         if (debug_cam_active) {
             debug_cam_group.mat = globals.cam->mat;
             debug_cam_group.add(*debug_cam, true);
@@ -233,10 +223,8 @@ bool update_debug_cam(F32 dt)
     debug_cam->refresh_input();
 
     debug_cam_group.update(*globals.sceneCur, dt);
-
     if (globals.screen->fov != debug_cam_group.fov)
         globals.screen->set_fov(debug_cam_group.fov);
-
     globals.screen->set_world_matrix(debug_cam_group.mat);
 
     return true;
@@ -305,7 +293,6 @@ static void zCamStartDefaultCamera()
     cam.set_start_theta(xClampAngle0_2PI(M_PI + xatan2(frame.at.x, frame.at.z)));
     globals.cam->transition_to(cam, NULL, true, true);
 }
-
 static inline void zCamRestartDefaultCamera()
 {
     zCamStartDefaultCamera();
@@ -326,7 +313,6 @@ void zCamReset(bool refreshCameraTarget)
     blendedFloorMount.SetBlendTime(1.0f, false);
     firstFrame = true;
     zCamSetYTracking(false);
-
     if (refreshCameraTarget) {
         zCamUpdateBlendedTargets(0.0f);
         lastCameraLookAt = globals.cameraLookAt;
@@ -348,14 +334,11 @@ void zCamSetCamera(U32 cameraID, bool forceRestart)
         zCamUpdateBlendedTargets(0.0f);
         lastCameraLookAt = globals.cameraLookAt;
     }
-
     if (cameraID) {
         zEntEvent(cameraID, eEventSwitch, forceRestart ? 1.0f : 0.0f);
-
         if (globals.cam->primary) {
             globals.cam->mat = globals.cam->primary->mat;
             globals.cam->coll_mat = globals.cam->primary->coll_mat;
-
             F32 len;
             xVec3NormalizeXZMacro(&globals.cam->coll_atXZ, &globals.cam->coll_mat.at, &len);
             globals.cam->coll_atXZ.y = 0.0f;
@@ -436,7 +419,6 @@ static F32 GetTargetFloorHeight(S32 whichTarget)
             }
         }
     }
-
     return mountY;
 }
 
@@ -459,18 +441,15 @@ static void zCamCollideTriggersCamera()
     {
         camSphere.center = globals.cam->mat.pos;
     }
-
     camSphere.r = 0.1f;
 
     dummyDir.assign(0.0f, 0.0f, 0.0f);
-
     zEntTrigger** it = (zEntTrigger**)s.trigs;
     zEntTrigger** end = it + s.numTrigs;
     for (; it != end; ++it) {
         zEntTrigger& trig = **it;
         if (!xBaseIsEnabled(&trig))
             continue;
-
         const xTriggerAsset& asset = zEntTriggerAsset(trig);
 
         if (asset.flags & (eSpecialVolumesMask | eDirectionalTrigger)) {
@@ -492,7 +471,6 @@ static void zCamCollideTriggersCamera()
         if (!want_enter && !want_exit) {
             continue;
         }
-
         bool inside = zEntTriggerHitsSphere(trig, camSphere, dummyDir);
         if (inside)
             trig.entered |= 0x4;
@@ -554,7 +532,8 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
             xSphere sphere;
             sphere.center = tasset->p[0];
             sphere.r = tasset->p[1].x;
-            collide = xRayHitsTrigger(start_pos, end_pos, frame_dir, frame_dist, sphere, end_inside);
+            collide = xRayHitsTrigger(start_pos, end_pos, frame_dir, frame_dist, sphere,
+                                      end_inside);
             break;
         }
 
@@ -607,12 +586,10 @@ static void zCamUpdateBlendedTargets(F32 dt)
     } else {
         theSingleFocusTarget = 0;
     }
-
     if (hasFocus) {
         if (theSingleFocusTarget >= 0) {
             xVec3 floorMount = { 0.0f, GetTargetFloorHeight(theSingleFocusTarget), 0.0f };
             blendedFloorMount.SetGoal(floorMount, theSingleFocusTarget + 1);
-
             xVec3 pos = CURPLAYERS[theSingleFocusTarget]->frame->mat.pos;
             pos.y = floorMount.y;
             blendedMidPoint.SetGoal(pos, theSingleFocusTarget + 1);
@@ -731,7 +708,6 @@ void zCamEndRender()
     globals.cam->debug_render(debug_cam_active, false);
     xDrawEnd();
 #endif
-
     globals.screen->end_render();
 }
 
@@ -755,7 +731,6 @@ void zCamRemove(xCam& cam, bool force_cut)
 void zCamSetStartOrientation(U32 pointer_id)
 {
     xASSERT_FMT_L(1020, pointer_id != 0, "SetCameraStartOrientation: You must specify a pointer widget.");
-
     U32 size;
     void* a = xSTFindAsset(pointer_id, &size);
     xASSERT_FMT_L(1023, a != 0, "SetCameraStartOrientation: Cannot find pointer widget 0x%x.", pointer_id);
@@ -797,7 +772,6 @@ bool zCamGetDebugMode(xMat4x3** ppDebugCamMtx)
     if (ppDebugCamMtx) {
         *ppDebugCamMtx = debug_cam_active ? &debug_cam->mat : NULL;
     }
-
     return debug_cam_active;
 #else
     if (ppDebugCamMtx) {

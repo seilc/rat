@@ -55,7 +55,6 @@ void zMiniGameManager::SceneInit()
         if (!a) {
             continue;
         }
-
         for (S32 j = 0; j < ARRAY_LENGTH(playerCreationTable); j++) {
             if (a->type == playerCreationTable[j].gameType) {
                 playerCreationTable[j].create(a);
@@ -70,18 +69,15 @@ static void SetCameraProj(const tweak_info& info)
     parallel = strstr(info.name.text, "Parallel") != NULL;
     iCameraSetOrthoProjection(xglobals->screen->icam, parallel);
 }
-
 #if DEBUG || RELEASE
 static const tweak_callback SetCamProjCB = { SetCameraProj };
 #endif
-
 void zMiniGameManager::SceneSetup()
 {
     if (IsMiniGameRunning()) {
         currentGame->SceneSetup();
 #if DEBUG || RELEASE
         currentGame->AddTweaks(TWEAK_PREFIX);
-
         const char* prefix = TWEAK_PREFIX;
         xAUTOTWEAK_MESSAGE(prefix, "|Camera Projection|Parallel", "Change", &SetCamProjCB, NULL, 0, false);
         xAUTOTWEAK_MESSAGE(prefix, "|Camera Projection|Perspective", "Change", &SetCamProjCB, NULL, 0, false);
@@ -126,7 +122,6 @@ void zMiniGameManager::Exit()
 {
     zMiniGameManager* mgr = globals.mgManager;
     mgr->UnregisterMiniGame();
-
 #if DEBUG || RELEASE
     xDebugRemoveTweaks(TWEAK_PREFIX);
 #endif

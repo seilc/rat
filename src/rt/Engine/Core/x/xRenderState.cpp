@@ -17,7 +17,6 @@ void xRenderSceneExit()
 void xRenderStateSetZBias(RwReal bias)
 {
     xASSERT_L(182, (old_near_plane == -HUGE) && (old_far_plane == -HUGE));
-
     RwCamera* cam = RwCameraGetCurrentCamera();
     xASSERT_L(184, cam != 0);
     if (!cam) {
@@ -29,7 +28,6 @@ void xRenderStateSetZBias(RwReal bias)
 
     old_near_plane = RwCameraGetNearClipPlane(cam);
     old_far_plane = RwCameraGetFarClipPlane(cam);
-
     RwCameraEndUpdate(cam);
     RwCameraSetNearClipPlane(cam, bias + old_near_plane);
     RwCameraSetFarClipPlane(cam, bias + old_far_plane);
@@ -39,17 +37,14 @@ void xRenderStateSetZBias(RwReal bias)
 void xRenderStateResetZBias()
 {
     xASSERT_L(202, (old_near_plane != -HUGE) && (old_far_plane != -HUGE));
-
     RwCamera* cam = RwCameraGetCurrentCamera();
     xASSERT_L(204, cam != 0);
     if (!cam)
         return;
-
     RwCameraEndUpdate(cam);
     RwCameraSetNearClipPlane(cam, old_near_plane);
     RwCameraSetFarClipPlane(cam, old_far_plane);
     RwCameraBeginUpdate(cam);
-
     old_near_plane = old_far_plane = -HUGE;
 }
 
@@ -61,7 +56,6 @@ void xRenderStateSetAlphaDiscard(RwInt32 value)
 
     RwGameCubeSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, value);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_GEQUAL, value);
-
     if (value > 0) {
         _rwDlRenderStateSetZCompLoc(FALSE);
         GXSetZCompLoc(GX_FALSE);
@@ -79,15 +73,12 @@ void xRenderStateResetAlphaDiscard()
 void xRenderFixUntexturedBegin(RpAtomic*)
 {
 }
-
 void xRenderFixUntexturedEnd(RpAtomic*)
 {
 }
-
 void xRenderFixIMBegin()
 {
 }
-
 void xRenderFixIMEnd()
 {
 }
@@ -97,7 +88,6 @@ RwBool xRenderStateCheckBlendModes(RwBlendFunction desiredSrcBlend, RwBlendFunct
 {
     RwBlendFunction currentSrcBlend, currentDestBlend;
     xRenderStateBlendModesGet(&currentSrcBlend, &currentDestBlend);
-
     if (currentSrcBlend != desiredSrcBlend) {
         return TRUE;
     }
@@ -107,7 +97,6 @@ RwBool xRenderStateCheckBlendModes(RwBlendFunction desiredSrcBlend, RwBlendFunct
                               "Expected: 0x%08X Actual: 0x%08X", desiredDestBlend, currentDestBlend);
         return TRUE;
     }
-
     return FALSE;
 }
 
@@ -118,10 +107,8 @@ RwBool xRenderStateCheckState(RwRenderState state, void* desiredValue)
                           "Use xRenderStateCheckBlendModes.");
         return TRUE;
     }
-
     RwUInt32 curValue;
     RwRenderStateGetMacro(state, (void*)&curValue);
-
     if (curValue != (RwUInt32)desiredValue) {
         static RwBool shhhh = FALSE;
         if (shhhh) {
@@ -143,8 +130,7 @@ void RwRenderStateSetWrapper(RwRenderState state, void* value)
         state == rwRENDERSTATEDESTBLEND ||
         state == rwRENDERSTATEZWRITEENABLE ||
         state == rwRENDERSTATEZTESTENABLE) {
-        xFAIL_MSG_L(1606, "Please do not use RwRenderStateSet for SRCBLEND, DESTBLEND, ZWRITE and ZTEST.\n"
-                          "Use xRenderStateBlendModesSet, xRenderStateZModesSet or xRenderStateBlendAndZModesSet.");
+        xFAIL_MSG_L(1606, "Please do not use RwRenderStateSet for SRCBLEND, DESTBLEND, ZWRITE and ZTEST.\n" "Use xRenderStateBlendModesSet, xRenderStateZModesSet or xRenderStateBlendAndZModesSet.");
         return;
     }
 
@@ -173,7 +159,6 @@ RwBool RwRenderStateGetWrapper(RwRenderState state, void* value)
 void xRenderStateBlendModesSet(RwBlendFunction srcBlend, RwBlendFunction destBlend)
 {
     RwBool ret;
-
     ret = RwRenderStateSetMacro(rwRENDERSTATESRCBLEND, (void*)srcBlend);
     if (!ret) {
         xFAIL_FMT_L(2160, "Unable to set rwRENDERSTATESRCBLEND with value %d", srcBlend);
@@ -188,7 +173,6 @@ void xRenderStateBlendModesSet(RwBlendFunction srcBlend, RwBlendFunction destBle
 void xRenderStateZModesSet(RwBool ZWrite, RwBool ZTest)
 {
     RwBool ret;
-
     ret = RwRenderStateSetMacro(rwRENDERSTATEZWRITEENABLE, (void*)ZWrite);
     if (!ret) {
         xFAIL_FMT_L(2176, "Unable to set rwRENDERSTATEZWRITEENABLE with value %d", ZWrite);
@@ -203,7 +187,6 @@ void xRenderStateZModesSet(RwBool ZWrite, RwBool ZTest)
 void xRenderStateBlendAndZModesSet(RwBlendFunction srcBlend, RwBlendFunction destBlend, RwBool ZWrite, RwBool ZTest)
 {
     RwBool ret;
-
     ret = RwRenderStateSetMacro(rwRENDERSTATESRCBLEND, (void*)srcBlend);
     if (!ret) {
         xFAIL_FMT_L(2193, "Unable to set rwRENDERSTATESRCBLEND with value %d", srcBlend);

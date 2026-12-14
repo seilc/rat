@@ -227,7 +227,8 @@ S32 xSerial::Read(char* buf, S32 elesize, S32 n)
         nbit = -n;
         numbytes = (nbit + 7) / 8;
         numbytes = (numbytes + 3) & ~3;
-        xVALIDATE_MSG_L(508, numbytes <= 4, "Properly supports >4byte read from _bn; just unexpected");
+        xVALIDATE_MSG_L(508, numbytes <= 4,
+                        "Properly supports >4byte read from _bn; just unexpected");
     }
     xVALIDATE_L(515, nbit>0);
 
@@ -325,7 +326,8 @@ void xSerial::wrbit(S32 is_on)
     xVALIDATE_L(767, clt->idtag == this->idtag);
 
     if (this->bittally + 1 > clt->actsize * 8) {
-        xASSERT_FMT_L(785, this->warned, "XSER: Client %s playing in someone else's sandbox\nPersistent data will be lost.", xUtil_idtag2string(this->idtag));
+        xASSERT_FMT_L(785, this->warned,
+                      "XSER: Client %s playing in someone else's sandbox\nPersistent data will be lost.", xUtil_idtag2string(this->idtag));
         this->warned = TRUE;
         return;
     }
@@ -353,7 +355,8 @@ S32 xSerial::rdbit()
 
     if (this->bittally + 1 > clt->actsize * 8) {
         if (!this->warned)
-            DBprintf(DBML_WARN, "XSER: Client %s playing in someone else's sandbox\n", xUtil_idtag2string(this->idtag));
+            DBprintf(DBML_WARN, "XSER: Client %s playing in someone else's sandbox\n",
+                     xUtil_idtag2string(this->idtag));
         this->warned = TRUE;
         return is_on;
     }
@@ -417,13 +420,13 @@ static void xSER_init_buffers(S32 count, st_SERIAL_PERCID_SIZE* sizeinfo)
     st_SERIAL_PERCID_SIZE* sitmp = NULL;
     st_SERIAL_CLIENTINFO* tmp_clt = NULL;
     size_t s;
-
     xVALIDATE_L(958, count>0);
 
     xVALIDATE_L(961, (s=sizeof(S32)) == XSER_BITOP_ELESIZE);
 
     XOrdInit(&g_xserdata.cltlist, count, eMemMgrTag_Serializer);
-    xsd->cltbuf = (st_SERIAL_CLIENTINFO*)xMEMALLOC_L((U32)count * sizeof(st_SERIAL_CLIENTINFO), 0, eMemMgrTag_Serializer, 'SERC', 967); // FAKEMATCH: cast
+    xsd->cltbuf = (st_SERIAL_CLIENTINFO*)xMEMALLOC_L((U32)count * sizeof(st_SERIAL_CLIENTINFO), 0, // FAKEMATCH: cast
+                                                     eMemMgrTag_Serializer, 'SERC', 967);
     memset(xsd->cltbuf, 0, count * sizeof(st_SERIAL_CLIENTINFO));
     xsd->cltnext = xsd->cltbuf;
 
@@ -560,14 +563,17 @@ S32 xSerial_svgame_register(st_XSAVEGAME_DATA* sgctxt, en_SAVEGAME_MODE mode)
     xsd->flg_info &= ~1;
 
     if (mode == XSG_MODE_SAVE) {
-        xSGAddSaveClient(sgctxt, 'SVID', &g_xserdata, xSER_xsgclt_svinfo_ver, xSER_xsgclt_svproc_ver);
+        xSGAddSaveClient(sgctxt, 'SVID', &g_xserdata, xSER_xsgclt_svinfo_ver,
+                         xSER_xsgclt_svproc_ver);
 
         for (i = 0; i < xsd->cltlist.cnt; i++) {
             clt = (st_SERIAL_CLIENTINFO*)xsd->cltlist.list[i];
-            xSGAddSaveClient(sgctxt, clt->idtag, clt, xSER_xsgclt_svinfo_clt, xSER_xsgclt_svproc_clt);
+            xSGAddSaveClient(sgctxt, clt->idtag, clt, xSER_xsgclt_svinfo_clt,
+                             xSER_xsgclt_svproc_clt);
         }
 
-        xSGAddSaveClient(sgctxt, 'SFIL', &g_xserdata, xSER_xsgclt_svinfo_fill, xSER_xsgclt_svproc_fill);
+        xSGAddSaveClient(sgctxt, 'SFIL', &g_xserdata, xSER_xsgclt_svinfo_fill,
+                         xSER_xsgclt_svproc_fill);
     }
     else if (mode == XSG_MODE_LOAD) {
         xSGAddLoadClient(sgctxt, 'SVID', &g_xserdata, xSER_xsgclt_ldproc_ver);
@@ -713,16 +719,17 @@ void xSerial::DBBitDump(S32 ashex) const
         S32 start_ele = this->ctxtdata->trueoff / 4;
         S32 stop_ele = start_ele + this->ctxtdata->actsize / 4;
 
-        DBprintf(DBML_DBG, "XSER: Client %s Sandbox (size %d bytes)\n", xUtil_idtag2string(this->idtag), (stop_ele - start_ele) * 4);
+        DBprintf(DBML_DBG, "XSER: Client %s Sandbox (size %d bytes)\n",
+                 xUtil_idtag2string(this->idtag), (stop_ele - start_ele) * 4);
 
         pct = (F32)this->bittally / (this->ctxtdata->actsize * 8);
         pct *= 100.0f;
-        DBprintf(DBML_DBG, "XSER: %0.3f Percent used (%d of %d)\n      (not persistant so prossibly invalid if 0)\n", pct, this->bittally, this->ctxtdata->actsize * 8);
+        DBprintf(DBML_DBG,
+                 "XSER: %0.3f Percent used (%d of %d)\n      (not persistant so prossibly invalid if 0)\n", pct, this->bittally, this->ctxtdata->actsize * 8);
 
 #if DEBUG
         xUtil_niceBufDump((char*)this->ctxtdata->membuf, (stop_ele - start_ele) * 4, ashex, start_ele * 4);
 #endif
-
         DBprintf(DBML_DBG, "\n");
         DBprintf(DBML_DBG, "---- XSerial SandBox Dumped ----\n");
     }

@@ -168,7 +168,6 @@ static void EffectClose()
     if (EMBM.material) {
         RpMaterialDestroy(EMBM.material);
         EMBM.material = NULL;
-
         if (EMBM.effect) {
             RpMTEffectDestroy(EMBM.effect);
             EMBM.effect = NULL;

@@ -53,14 +53,10 @@ protected:
     bool gameDone;
     xBase* dispatcher;
     eMiniGameState gameState;
-
 public:
     zMiniGameBase(zMiniGameAsset* a);
-
     static zMiniGameBase* GetGame();
-
     virtual void SwitchGameState(eMiniGameState newState);
-
     virtual void GameStartUpdate(F32) {}
     virtual void GameStartEnter() {}
     virtual void GameStartExit() {}

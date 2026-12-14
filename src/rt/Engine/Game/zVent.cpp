@@ -51,7 +51,6 @@ void zVent::load(const asset_type& a)
         xBase* obj = zSceneFindObject(asset->ventType);
         ventType = (zVentType*)obj;
     }
-
     xASSERT_L(99, ventType);
 
     state = eVentStateIdle;
@@ -136,7 +135,6 @@ struct cbVentHitsBoulder
             xMat3x3RMulVec(&force, &mat, &force);
             xVec3AddTo(&boulder->force, &force);
         }
-
         return true;
     }
 };
@@ -206,7 +204,6 @@ void zVent::update(F32 dt)
     if (asset->boulderInfluence > 0.0f) {
         xBound bnd;
         xBoundFromOBB(bnd, *(xVec3*)&asset->lowerLeftX, asset->upperRight, &mat);
-
         xBox box;
         box.upper = asset->upperRight;
         box.lower.x = asset->lowerLeftX;
@@ -423,7 +420,6 @@ void zVent::addTweaks()
     zAUTOTWEAK(prefix, "Timer|warning time", &a.warnTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
     zAUTOTWEAK(prefix, "Timer|damage time", &a.damageTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
     zAUTOTWEAK(prefix, "Damage Points", &a.damagePoints, 0, 100, NULL, NULL, 0x2);
-
     {
         char _buffer[128];
         strcpy(_buffer, prefix);

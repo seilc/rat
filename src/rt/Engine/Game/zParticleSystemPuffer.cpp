@@ -95,7 +95,6 @@ S32 zParticleSystemPuffer::update_particles(U8* mem, S32 count, ptank_pool& apoo
 
         p++;
     }
-
     FPTANK_END(pos_color_size_rot_uv2);
     return p - (particle_instance*)mem;
 }
@@ -104,7 +103,6 @@ void zParticleGeneratorPuffer::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     const zParticleSystemPuffer::asset_data& a = *(zParticleSystemPuffer::asset_data*)(asset + 1);
@@ -125,11 +123,9 @@ void zParticleGeneratorPuffer::update(F32 dt)
     if (isParticlesOn) {
         emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
         S32 emit = emitted;
-
 #if DEBUG || RELEASE
         debugInfo.attemptedEmit = emit;
 #endif
-
         if (emit > 0) {
             emitted -= emit;
 
@@ -156,7 +152,6 @@ void zParticleGeneratorPuffer::update(F32 dt)
 
                 emit -= have;
             }
-
 #if DEBUG || RELEASE
             debugInfo.failedEmit = emit;
 #endif
@@ -175,7 +170,6 @@ void zParticleGeneratorPuffer::update(F32 dt)
                 shrapAsset->initCB(shrapAsset, tempModel, NULL, &initVel, NULL);
             }
         }
-
         zEntEvent(this, eEventEmitted);
     }
 }
@@ -199,7 +193,6 @@ void zParticleGeneratorPuffer::create(zParticleSystemPuffer& system, zParticleAs
     batch.stride = sizeof(zParticleSystemPuffer::particle_instance);
     batch.update = zParticleSystemPuffer::update_particles;
     batch.context = this;
-
     batch_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(system.batch_group, batch, "Puffer");
 
     const zParticleSystemPuffer::asset_data& a = *(zParticleSystemPuffer::asset_data*)(&asset + 1);
@@ -269,7 +262,6 @@ void zParticleGeneratorPuffer::add_tweaks(const char* prefix)
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
     prefix = buffer;
-
     zParticleSystemPuffer::asset_data& a = *(zParticleSystemPuffer::asset_data*)(asset + 1);
 
     xAUTOTWEAK_MEMBER(prefix, a., minTimeOn, 0.0f, 1e9f, NULL, NULL, 0, true);

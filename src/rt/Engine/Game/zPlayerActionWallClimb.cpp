@@ -31,7 +31,6 @@ namespace
         if (surface == NULL) {
             return false;
         }
-
         zSurfaceProps* props = (zSurfaceProps*)surface->moprops;
         return props != NULL && (props->asset->phys_flags & k_ZSURFASSETBASE_CLIMBABLE);
     }
@@ -88,7 +87,6 @@ U32 zPlayerActionWallClimb::ValidDeltaPos(const xVec3& dpos, xVec3* points)
     if (!ValidLimbPos(limbWorldPos, points[2])) {
         return 2;
     }
-
     return 4;
 }
 
@@ -122,10 +120,8 @@ bool zPlayerActionWallClimb::ValidLimbPos(const xVec3& pos, xVec3& actualPos)
         if (!(collisionResults.flags & k_HIT_IT)) {
             return false;
         }
-
         hit = IsClimbableSurface(zSurfaceGetSurface(&collisionResults));
     }
-
     if (hit) {
         actualPos = ray.origin;
         actualPos.AddScale(ray.dir, collisionResults.dist);
@@ -221,7 +217,6 @@ void zPlayerActionWallClimb::Move(xScene* s, F32 dt, xEntFrame* frame)
         player->DefaultMove(s, dt, frame);
         return;
     }
-
     xDrawSphere(&player->frame->mat.pos, 0.5f);
 
     U32 animFlags = xEntGetAnimFlags(player);

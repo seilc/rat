@@ -41,12 +41,10 @@ void xParMgrUpdate(F32 elapsedTime)
 
     xASSERT_L(289, numFrames < 100);
     xASSERT_L(290, sFrameCount < 100);
-
     sFrameCount += numFrames;
 
     if (sFrameCount > 10)
         sFrameCount = 1;
-
     while (sFrameCount >= 1) {
         sFrameCount--;
     }

@@ -96,7 +96,6 @@ struct zCamWidget : xCam
         if (end_time <= 0.0f) {
             return;
         }
-
         time += dt;
 
         refresh_end_mat();
@@ -125,7 +124,6 @@ struct zCamWidget : xCam
         this->asset = asset;
         this->target_ent = target_ent;
         end_time = time > 0.0f ? time : asset->trans_time;
-
         this->time = 0.0f;
         last_s = 0.0f;
         refresh_end_mat();
@@ -150,7 +148,6 @@ struct zCamWidget : xCam
 
             xMat3x3LookVec(&end_mat, &at);
         }
-
         end_mat.pos = asset->pos;
         xQuatFromMat(&end_dir, &end_mat);
     }
@@ -161,7 +158,6 @@ struct zCamWidget : xCam
             finish_transition();
             return;
         }
-
         start_fov = fov;
         start_loc = spatial.coord.cart;
         start_dir = spatial.orient.quat;
@@ -187,13 +183,11 @@ void activate_camera(const xCamAsset& a, xEnt* ent)
         ((xCamAsset*)widget_cam->asset)->valid_flags &= ~0x1;
     }
 #endif
-
     if (!activated) {
         widget_cam->cfg_common.blend_time = 0.0f;
         zCamAdd(*widget_cam, true);
         activated = true;
     }
-
     widget_cam->transition(&a, 0.0f, ent);
     debug_update();
 }
@@ -206,7 +200,6 @@ void deactivate_camera(bool force_cut, bool restore_original)
             ((xCamAsset*)widget_cam->asset)->valid_flags &= ~0x1;
         }
 #endif
-
         widget_cam->cfg_common.blend_time = force_cut ? 0.0f : widget_cam->asset->trans_time;
         widget_cam->restore_original = restore_original;
         zCamRemove(*widget_cam, force_cut);
@@ -248,7 +241,6 @@ void on_change_direction(const tweak_info& info)
     dir.x = xrmod(dir.x); dir.z = xrmod(dir.z);
     if (dir.x != olddir.x) rdir.x = RAD2DEG(dir.x);
     if (dir.z != olddir.z) rdir.z = RAD2DEG(dir.z);
-
     xMat3x3 mat;
     xMat3x3Euler(&mat, &dir);
     a.right = mat.right;
@@ -384,7 +376,6 @@ void zCamMarkerLoad(zCamMarker* m, xSerial* s)
 void zCamMarkerEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase* toParamWidget, U32)
 {
     xASSERT_L(406, to);
-
     switch (toEvent) {
     case eEventOn:
     case eEventSwitch:
@@ -414,7 +405,6 @@ void zStaticCameraAsset_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBas
 {
     const zStaticCameraObject& cam = *(zStaticCameraObject*)to;
     const zStaticCameraAsset& asset = *cam.asset;
-
     switch (toEvent) {
     case eEventStaticCameraStart:
         static_cam_asset.pos.assign(asset.x, asset.y, asset.z);
@@ -450,7 +440,6 @@ struct zCamPlayerPOI : zCam2Player
         if (sTweakedAssetActive) {
             ApplyAssetSettings(sTweakedAsset);
         }
-
         if (mDebugDraw) {
             xDrawSetColor(g_GRAY50);
 
@@ -502,7 +491,6 @@ struct zCamPlayerPOI : zCam2Player
                 set_secondary_target(*NPCBase, entSphere.r * asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
             }
             break;
-
         default:
             xASSERT_DESIGN_L(550, 0, "Binary POI: Widget type '%s' unsupported as target(%x).", zBaseTypeName(mTarget->baseType), mAsset->mTargetID);
         }
@@ -547,7 +535,6 @@ void zCamBinaryPOI::Init(const xCamBinaryAsset& asset)
 void zCamBinaryPOI::Init(xBase& data, xDynAsset& asset, size_t)
 {
     ((zCamBinaryPOI&)data).Init((const xCamBinaryAsset&)asset);
-
     if (POICamPool.NumCameras() <= 0) {
         POICamPool.AddCamera("");
         POICamPool.AddCamera("");
@@ -580,17 +567,14 @@ bool zCamBinaryPOI::Activate(const xCamTransitionParams* transitionParams, bool 
         globals.cam->transition_to(*cam, transitionParams, forceRestart, false);
         return true;
     }
-
     return false;
 }
-
 void zCamBinaryPOI::EventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U32)
 {
     switch (toEvent) {
     case eEventSwitch:
         ((zCamBinaryPOI*)to)->Activate(NULL, toParam && toParam[0] != 0.0f);
         break;
-
     default:
         break;
     }
@@ -605,7 +589,6 @@ void zCamPlayerPOI::asset_tweak_open(const tweak_info&)
 {
     sTweakedAssetActive = true;
 }
-
 void zCamPlayerPOI::asset_tweak_close(const tweak_info&)
 {
     sTweakedAssetActive = false;
@@ -617,7 +600,6 @@ void zCamPlayerPOI::AddTweaks()
     if (tweaksAdded) {
         return;
     }
-
     tweaksAdded = true;
     static tweak_callback asset_tweak_cb = tweak_callback::create_expand(asset_tweak_open, asset_tweak_close);
     xTWEAK_BRANCH("Camera|BinaryPOI", &asset_tweak_cb, NULL, 4);

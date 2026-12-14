@@ -93,7 +93,6 @@ S32 zParticleSystemBurrowKickup::update_particles(U8* mem, S32 count, ptank_pool
 
         p++;
     }
-
     FPTANK_END(pos_color_size_rot_uv2);
     return p - (particle_instance*)mem;
 }
@@ -102,7 +101,6 @@ void zParticleGeneratorBurrowKickup::update(F32 dt)
 {
     if (!locator.active())
         return;
-
     locator.update(dt);
 
     const zParticleSystemBurrowKickup::asset_data& a = *(zParticleSystemBurrowKickup::asset_data*)(asset + 1);
@@ -117,11 +115,9 @@ void zParticleGeneratorBurrowKickup::update(F32 dt)
 
     emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
     S32 emit = emitted;
-
 #if DEBUG || RELEASE
     debugInfo.attemptedEmit = emit;
 #endif
-
     if (emit > 0) {
         emitted -= emit;
 
@@ -135,10 +131,10 @@ void zParticleGeneratorBurrowKickup::update(F32 dt)
             S32 have = xParticleBatchEmit(batch_id, emit, &mem);
             if (!have)
                 break;
-
             zParticleSystemBurrowKickup::particle_instance* p = (zParticleSystemBurrowKickup::particle_instance*)mem, *endp = p + have;
 
-            locator.make_locations(p, sizeof(zParticleSystemBurrowKickup::particle_instance), have, 0);
+            locator.make_locations(p, sizeof(zParticleSystemBurrowKickup::particle_instance), have,
+                                   0);
 
             for (; p != endp; p++) {
                 xVec3& vel = p->vel;
@@ -208,7 +204,6 @@ void zParticleGeneratorBurrowKickup::create(zParticleSystemBurrowKickup& system,
     batch.stride = sizeof(zParticleSystemBurrowKickup::particle_instance);
     batch.update = zParticleSystemBurrowKickup::update_particles;
     batch.context = this;
-
     batch_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(system.batch_group, batch, "BurrowKickup");
 
     const zParticleSystemBurrowKickup::asset_data& a = *(zParticleSystemBurrowKickup::asset_data*)(&asset + 1);
@@ -271,7 +266,6 @@ void zParticleGeneratorBurrowKickup::add_tweaks(const char* prefix)
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
     prefix = buffer;
-
     zParticleSystemBurrowKickup::asset_data& a = *(zParticleSystemBurrowKickup::asset_data*)(asset + 1);
 
     xAUTOTWEAK_MEMBER(prefix, a., gravity, -1e9f, 1e9f, NULL, NULL, 0, true);
@@ -285,7 +279,6 @@ void zParticleGeneratorBurrowKickup::add_tweaks(const char* prefix)
     xAUTOTWEAK_MEMBER(prefix, a., shrap.shrapEmitRate, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., shrap.initUpVel, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., shrap.initOutVel, 0.0f, 1e9f, NULL, NULL, 0, true);
-
     xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
     xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
 }

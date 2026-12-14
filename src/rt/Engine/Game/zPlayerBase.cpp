@@ -31,7 +31,6 @@ void zPlayerUpdate(xEnt* ent, xScene* sc, F32 dt)
         }
     xTEMPTWEAKS_END
 #endif
-
     if (time_scale != 1.0f) {
         dt *= time_scale;
     }
@@ -41,12 +40,10 @@ void zPlayerUpdate(xEnt* ent, xScene* sc, F32 dt)
         if (player->Get_cutsceneReady()) {
             return;
         }
-
         player->Set_cutsceneReady();
     } else {
         player->Clear_cutsceneReady();
     }
-
     player->sc = sc;
     player->BeginUpdate(dt);
     player->Update(dt);
@@ -153,7 +150,6 @@ void zPlayerSceneInit(U32 sceneID)
     else if (zConfig_getPlayerEnum(sceneID, 0) == HUMAN_VEHICLE) {
         globals.firstPlayerBrainID = eBrainType_Player_HumanVehicle;
     }
-
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         globals.playerTag[i] = zConfig_getPlayerTag(sceneID, i);
     }

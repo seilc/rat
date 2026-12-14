@@ -186,7 +186,6 @@ namespace
         if (gSnd.voiceRefs[iVoiceRef].GetID() != iHandle->GetID()) {
             return NULL;
         }
-
         S32 iVoiceIndex = gSnd.voiceRefs[iVoiceRef].GetVoiceIndex();
         xASSERT_L(285, (iVoiceIndex >= 0) && (iVoiceIndex < XSND_TOTAL_VOICES));
         xSndVoiceInfo* pVoice = &gSnd.voice[iVoiceIndex];
@@ -194,7 +193,6 @@ namespace
         if (!(pVoice->flags & xSnd_ACTIVE)) {
             return NULL;
         }
-
         return pVoice;
     }
 
@@ -219,7 +217,6 @@ S32 xSndMgrGetVoiceIndex(xSndHandle& xHandle)
     if (gSnd.voiceRefs[iVoiceRef].GetID() != iHandle->GetID()) {
         return 0xFF;
     }
-
     S32 iVoiceIndex = gSnd.voiceRefs[iVoiceRef].GetVoiceIndex();
     xASSERT_L(318, (iVoiceIndex >= 0) && (iVoiceIndex < XSND_TOTAL_VOICES));
     return iVoiceIndex;
@@ -242,7 +239,6 @@ xSndGroup* xSndMgr_AllocGroup(U8 nSoundAssets)
     pRetGroup->header.fOuterRadius = 100.0f;
     pRetGroup->header.pszGroupName = "";
     pRetGroup->header.uInfoCount = nSoundAssets;
-
     for (U32 i = 0; i < nSoundAssets; i++) {
         pRetGroup->aSndGroupInfo[i].fMaxPitchMult = 0.0f;
         pRetGroup->aSndGroupInfo[i].fMinPitchMult = 0.0f;
@@ -362,7 +358,6 @@ void xSndMgrProcessSoundPosition(const xVec3* pActual, xVec3* pProcessed)
         break;
     }
 }
-
 void xSndMgr_UpdateListenerPosition(F32 dt)
 {
     xMat4x3* pMat = &gSnd.listenerMat[gSnd.listenerMode];
@@ -434,7 +429,8 @@ bool xSndMgr_UpdateVoicePosition(xSndVoiceInfo* pVoice)
     xSndMgrProcessSoundPosition(&pVoice->actualPos, &pVoice->playPos);
 
     if (pVoice->flags & xSnd_DOPPLER) {
-        xASSERT_FMT_L(686, pVoice->pVelocity || pVoice->pParent || pVoice->pPosition, "This sound is supposed to have the doppler effect, but has no way of updating it's velocity");
+        xASSERT_FMT_L(686, pVoice->pVelocity || pVoice->pParent || pVoice->pPosition,
+                      "This sound is supposed to have the doppler effect, but has no way of updating it's velocity");
         xVec3 soundDir;
         soundDir.Sub(gSnd.pos, pVoice->actualPos);
         F32 length2 = soundDir.length2();
@@ -445,10 +441,12 @@ bool xSndMgr_UpdateVoicePosition(xSndVoiceInfo* pVoice)
             F32 velSource = pVoice->actualVelocity.dot(soundDir);
 #if DEBUG
             if (xabs(velListener) > xSndGlobals::speedOfSound) {
-                xFAIL_ONCE_L(702, "%s", "The listener has broken the sound barrier... Unfortunately, this isn't supported correctly");
+                xFAIL_ONCE_L(702, "%s",
+                             "The listener has broken the sound barrier... Unfortunately, this isn't supported correctly");
             }
             if (xabs(velSource) > xSndGlobals::speedOfSound) {
-                xFAIL_ONCE_L(706, "%s", "The source of the sound has broken the sound barrier... Unfortunately, this isn't supported correctly");
+                xFAIL_ONCE_L(706, "%s",
+                             "The source of the sound has broken the sound barrier... Unfortunately, this isn't supported correctly");
             }
 #endif
             F32 newDoppler = (xSndGlobals::speedOfSound - velListener) / (xSndGlobals::speedOfSound - velSource);
@@ -458,7 +456,6 @@ bool xSndMgr_UpdateVoicePosition(xSndVoiceInfo* pVoice)
                 pVoice->dopplerFreqCoef = 1000000.0f;
         }
     }
-
     xASSERT_L(716, pVoice->flags & xSnd_CALC3D);
     xVec3 soundDirectionXYZ;
     xVec3Sub(&soundDirectionXYZ, &pVoice->playPos, &gSnd.pos);
@@ -627,7 +624,6 @@ void xSndMgrSceneExit()
     xSndMgrUpdate(0.0f);
 
     iSndSceneExit();
-
 #if DEBUG
     for (U32 i = 0; i < XSND_TOTAL_VOICES; i++) {
         xSndVoiceInfo* pVoice = &gSnd.voice[i];
@@ -635,7 +631,6 @@ void xSndMgrSceneExit()
         xASSERT_L(984, (pVoice->flags & xSnd_INAUDIBLE) == NULL);
     }
 #endif
-
     xSndMgr_SetPaused(xSndCat_ALL, false);
     xSndMgr_SetInitFlag(false);
 }
@@ -834,7 +829,6 @@ U8 xSndMgrGetSoundCount(xSndGroupHandle hSound)
     xSndGroup* pSndGroup = xSndMgr_GetGroup(hSound);
     return pSndGroup->header.uInfoCount;
 }
-
 U32 xSndMgrGetSoundId(xSndGroupHandle hSound, U32 uIndexOfSound)
 {
     if (hSound == ISND_INVALID_SND_GROUP_HANDLE) {
@@ -973,7 +967,8 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
 
     S32 iFlags = uFlags & ~0x3FF;
     xSndGroupHeader* pSnd = &xSndMgr_GetGroup(hSoundToPlay)->header;
-    U32 uInfoIndex = xrand_RandomChoice(pSnd->uPlayedMask, pSnd->uSetBits, pSnd->uInfoCount, (xRandomChoiceRule)pSnd->ePlayRule);
+    U32 uInfoIndex = xrand_RandomChoice(pSnd->uPlayedMask, pSnd->uSetBits, pSnd->uInfoCount,
+                                        (xRandomChoiceRule)pSnd->ePlayRule);
     xSndGroupInfo* pSndInfo = &((xSndGroup*)pSnd)->aSndGroupInfo[uInfoIndex];
     pSnd->uLastSelected = uInfoIndex;
 
@@ -1003,7 +998,6 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
             iFlags |= xSnd_EFFECTS;
         }
     }
-
     if (iFlags & xSnd_STREAMED) {
         if ((pSnd->uFlags & 0x1) || (uFlags & xSnd_LOOP)) {
             iFlags |= xSnd_LOOP;
@@ -1060,7 +1054,6 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
             vp->xpitch += xrand_RandomFloatRange(pSndInfo->fMinPitchMult, pSndInfo->fMaxPitchMult);
         }
     }
-
     if (!pfOverrideVolume) {
         vp->vol = pSndInfo->fVolume;
     } else {
@@ -1127,7 +1120,6 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
             sprintf(buf, "Orphaned 3d sound '%s' needs a position!\n", pSnd->pszGroupName);
             if (gShowSoundMessages) iprintf(buf);
 #endif
-
             vp->pParent = NULL;
             vp->pPosition = NULL;
             vp->actualPos = gSnd.pos;
@@ -1148,7 +1140,8 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
         vp->outerRadius = pSnd->fOuterRadius;
     }
 
-    xASSERT_FMT_L(1818, !(vp->flags & xSnd_DOPPLER) || (vp->flags & xSnd_FOLLOW), "If you are using the doppler flag, you must use the follow flag (so the sound follows your entity).");
+    xASSERT_FMT_L(1818, !(vp->flags & xSnd_DOPPLER) || (vp->flags & xSnd_FOLLOW),
+                  "If you are using the doppler flag, you must use the follow flag (so the sound follows your entity).");
 
     bool bOKtoPlay = true;
     if (vp->flags & xSnd_CALC3D) {
@@ -1162,7 +1155,6 @@ xSndHandle xSndMgrPlay(xSndGroupHandle hSoundToPlay, S32 uFlags, const xVec3* pP
         if (xSndMgrIsPaused(vp->category))
             xSndMgrPause(vp->sndUniqueID, true);
     }
-
     if (bPlaying) {
         xASSERT_L(1842, vp->sndUniqueID);
     } else {
@@ -1272,7 +1264,6 @@ void xSndMgrSetVolume(xSndHandle& hSound, F32 fVolume, bool assetRelative)
         if (assetRelative) {
             vol *= voice->assetVol;
         }
-
         S32 voiceId = voice - gSnd.voice;
         xASSERT_L(1965, xSndMgrGetVoiceIndex( voice->sndUniqueID ) == voiceId);
         if (voiceId < XSND_MAX_VOICES) {
@@ -1350,7 +1341,6 @@ void xSndMgrFade(xSndHandle& hSound, F32 fadeTime, F32 startVolume, F32 destVolu
     if (hSound == XSNDMGR_INVALID_SND_HANDLE) {
         return;
     }
-
     if (fadeTime <= 0.0f) {
         xSndMgrSetVolume(hSound, destVolume, false);
         return;
@@ -1373,7 +1363,6 @@ void xSndMgrFade(xSndHandle& hSound, F32 fadeTime, F32 destVolume)
     if (hSound == XSNDMGR_INVALID_SND_HANDLE) {
         return;
     }
-
     if (fadeTime <= 0.0f) {
         xSndMgrSetVolume(hSound, destVolume, false);
         return;
@@ -1470,7 +1459,6 @@ void xSndMgrDebugRender()
         else
             channelStats[i] = '*';
     }
-
     for (S32 i = 0; i < 10; i++) {
         char buf[26] = { 0 };
         strncpy(buf, &channelStats[i * XSND_TOTAL_VOICES / 10], sizeof(buf) - 1);
@@ -1520,21 +1508,21 @@ void xSndMgrDebugRender()
             } else {
                 prefix = externalPrefix;
             }
-
             char pausedState = ' ';
             if (vp->flags & xSnd_PAUSED) {
                 pausedState = 'P';
             }
-
             const char* name = xSTAssetName(vp->assetID);
             if (!name)
                 xprintf("%s%2d %c:%08X\n", prefix, i, pausedState, vp->assetID);
             else if (vp->pParent)
                 xprintf("%s%2d %c:%s  %s %3.1f\n", prefix, i, pausedState, name, zSceneGetName(vp->pParent), vp->distToListener);
             else if ((vp->flags & xSnd_CALC3D) && !(vp->flags & 0x4))
-                xprintf("%s%2d %c:%s %3.1f:%3.0f\n", prefix, i, pausedState, name, vp->distToListener, vp->outerRadius);
+                xprintf("%s%2d %c:%s %3.1f:%3.0f\n", prefix, i, pausedState, name,
+                        vp->distToListener, vp->outerRadius);
             else
-                xprintf("%s%2d %c:%s %d %1.2f\n", prefix, i, pausedState, name, vp->ps.nChannel, vp->vol);
+                xprintf("%s%2d %c:%s %d %1.2f\n", prefix, i, pausedState, name, vp->ps.nChannel,
+                        vp->vol);
         }
     }
     xprintf("\n");

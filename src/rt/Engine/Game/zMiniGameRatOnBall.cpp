@@ -85,7 +85,6 @@ void zMiniGameRatOnBall::StageSetup(U32 stageID, bool resetTypes)
     zT = 0.0f;
     activeSlices = NUM_ONION_SLICES;
     dropTimer = 2.5f;
-
     for (S32 i = 0; i < NUM_ONION_SLICES; i++) {
         if (onionSlice[i].ent)
             xEntReset(onionSlice[i].ent);
@@ -233,7 +232,6 @@ void zMiniGameRatOnBall::PlayerCollisions(F32)
         if (soundGroupHandle) {
             xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(ball));
         }
-
         ball->Rumble(1);
         ball2->Rumble(1);
     }
@@ -274,7 +272,6 @@ void zMiniGameRatOnBall::GetOnionY(xVec3* inPos)
     bot += C * zd;
 
     F32 t = top / bot;
-
     if (t > 0.0f) {
         inPos->y -= t - 10.0f;
     }
@@ -317,7 +314,6 @@ void zMiniGameRatOnBall::OnionCollisions(F32)
         bot += C * zd;
 
         F32 t = top / bot;
-
         if (t > 0.0f) {
             ourPos->y -= t - 10.0f;
             CURPLAYERS[i]->frame->mat.pos.y = ourPos->y;
@@ -409,7 +405,6 @@ void zMiniGameRatOnBall::DropStageUpdate(F32 dt)
             }
             break;
         }
-
         case ezMGOS_Off:
             xEntHide(onionSlice[i].ent);
             break;
@@ -506,7 +501,6 @@ void zMiniGameRatOnBall::StageStartUpdate(F32 dt)
                     xSndMgrPlay(soundGroupHandle, 0, NULL);
                 }
             }
-
             msgImage->SetTexture(READY_TEX_IDS[prepScreenTexIdx]);
             prepScreenTimer = 1.5f;
         }
@@ -519,7 +513,6 @@ bool zMiniGameRatOnBall::TestStageWinConditions(F32)
 {
     S32 totalAlive = 0;
     bool humanAlive = false;
-
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         zMiniGameRatOnBallPlayer* player = (zMiniGameRatOnBallPlayer*)CURPLAYERS[i];
         if (player->IsStageDead()) continue;
@@ -537,7 +530,6 @@ bool zMiniGameRatOnBall::TestStageWinConditions(F32)
             return true;
         }
     }
-
     stageWinner = NULL;
     stageWinnerIdx = -1;
     return false;
@@ -550,7 +542,6 @@ bool zMiniGameRatOnBall::TestGameWinConditions(F32)
         if (player->IsAI()) {
             continue;
         }
-
         if (player->GetStagesWon() > 3) {
             gameWinner = player;
             gameWinnerIdx = i;
@@ -603,16 +594,13 @@ void zMiniGameRatOnBall::GamePlayUpdate(F32 dt)
     case 1:
         TiltStageUpdate(dt);
         break;
-
     case 2:
         DropStageUpdate(dt);
         break;
-
     case 3:
         TiltStageUpdate(dt);
         DropStageUpdate(dt);
         break;
-
     default:
         xASSERT_L(751, !"Unknown stage type");
     }
@@ -623,7 +611,6 @@ void zMiniGameRatOnBall::GamePlayUpdate(F32 dt)
     for (S32 i = 0; i < NUM_ONION_SLICES; i++) {
         xMat3x3Copy((xMat3x3*)onionSlice[i].ent->model->Mat, &rotMat);
     }
-
     xVec3 tilt = rotMat.up;
     tilt.y = 0.0f;
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {

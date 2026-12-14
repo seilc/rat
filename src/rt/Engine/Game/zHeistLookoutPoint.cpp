@@ -69,7 +69,6 @@ zHeistLookoutPoint::zHeistLookoutPoint(zHeistLookoutPointAsset* theAsset) : zTri
     } else {
         angleMaxX = DEG2RAD(theAsset->angleMaxX);
     }
-
     angleMaxY = DEG2RAD(theAsset->angleMaxY);
     fov = DEG2RAD(theAsset->fov);
     curYAngle = 0.0f;
@@ -139,7 +138,6 @@ void zHeistLookoutPoint::Update(F32 dt)
     if (!available) {
         logoAlpha *= 0.8f;
     }
-
     for (S32 i = 0; i < CURPLAYERS.size() && !interactingPlayer; i++) {
         StartInteracting((zCommonPlayer*)CURPLAYERS[i]);
     }
@@ -168,7 +166,6 @@ void zHeistLookoutPoint::HandleInput(zPad* currPad, F32 dt)
     if (!(curXAngle + rotAngle < angleMaxX) && angleMaxX < M_PI) {
         rotAngle = angleMaxX - curXAngle;
     }
-
     if (!(curXAngle + rotAngle > -angleMaxX) && angleMaxX < M_PI) {
         rotAngle = -angleMaxX - curXAngle;
     }
@@ -224,7 +221,6 @@ void zHeistLookoutPoint::HandleInput(zPad* currPad, F32 dt)
     if (!(curYAngle + rotAngle < angleMaxY)) {
         rotAngle = angleMaxY - curYAngle;
     }
-
     if (!(curYAngle + rotAngle > -angleMaxY)) {
         rotAngle = -angleMaxY - curYAngle;
     }

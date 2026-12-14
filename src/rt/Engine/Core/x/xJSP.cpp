@@ -68,7 +68,6 @@ static RpAtomic* CountAtomicCB(RpAtomic* atomic, void* data)
     *(U32*)data += atomic->geometry->mesh->totalIndicesInMesh;
     return atomic;
 }
-
 static RpMesh* AddMeshCB(RpMesh* mesh, RpMeshHeader*, void* pData)
 {
     RwV3d** stripVert = (RwV3d**)pData;
@@ -78,7 +77,6 @@ static RpMesh* AddMeshCB(RpMesh* mesh, RpMeshHeader*, void* pData)
     }
     return mesh;
 }
-
 static RpAtomic* AddAtomicCB(RpAtomic* atomic, void* data)
 {
     sAtomicStartVert[--sAtomicStartCount] = *(RwV3d**)data;
@@ -86,7 +84,6 @@ static RpAtomic* AddAtomicCB(RpAtomic* atomic, void* data)
     _rpMeshHeaderForAllMeshes(atomic->geometry->mesh, AddMeshCB, data);
     return atomic;
 }
-
 static RpAtomic* AddAtomicPrecalcedVertCB(RpAtomic* atomic, void* data)
 {
     sAtomicStartVert[--sAtomicStartCount] = *(RwV3d**)data;
@@ -165,13 +162,11 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
 
         data = mp + 1;
         colltree = xClumpColl_StaticBufferInit(data, mark.length);
-
         size -= mark.length + sizeof(__rwMark);
         mp = (__rwMark*)((U8*)data + mark.length);
         memmove(&mark, mp, sizeof(__rwMark));
         RwMemNative32(&mark, sizeof(__rwMark));
         xASSERT_L(409, mark.type == rwID_HI_JSPINFO);
-
         data = mp + 1;
         xJSPHeader* tmphdr = (xJSPHeader*)data;
         xASSERT_L(412, (tmphdr->idtag[3] == 0) && !strcmp(tmphdr->idtag,"JSP"));
@@ -201,7 +196,6 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
                     hdr->stripVecList = (RwV3d*)data;
                     sAtomicStartCount = RpClumpGetNumAtomics(hdr->clump);
                     sAtomicStartVert = (RwV3d**)RwMallocL(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION, 446);
-
                     RwV3d* currVec = hdr->stripVecList;
                     RpClumpForAllAtomics(hdr->clump, AddAtomicPrecalcedVertCB, &currVec);
                 }
@@ -214,7 +208,6 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
 
                 hdr->stripVecList = (RwV3d*)RwMallocL(hdr->stripVecCount * sizeof(RwV3d), rwMEMHINTDUR_NADURATION, 459);
                 sAtomicStartVert = (RwV3d**)RwMallocL(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION, 460);
-
                 RwV3d* currVec = hdr->stripVecList;
                 RpClumpForAllAtomics(hdr->clump, AddAtomicCB, &currVec);
             }
@@ -222,7 +215,6 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
             for (i = 0; i < colltree->numTriangles; i++) {
                 colltree->triangles[i].v.p = sAtomicStartVert[colltree->triangles[i].v.i.atomIndex] + colltree->triangles[i].v.i.meshVertIndex;
             }
-
             RwFree(sAtomicStartVert);
             hdr->nodetree = xJSPNodeTreeBuild(hdr);
 
@@ -266,7 +258,6 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
             size -= mark.length + sizeof(__rwMark);
             data = (U8*)data + mark.length;
         }
-
         xASSERT_FMT_L(527, hdr->jspNodeList[0].originalMatIndex != 0xBAADF00D, "JSP %s is bad! Please Reexport!", xSceneID2Name((xScene*)xglobals->sceneCur, assetID));
 
         for (i = 0; i < colltree->numTriangles; i++) {
@@ -282,7 +273,6 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
         RwMemory rwmem;
         rwmem.start = (RwUInt8*)data;
         rwmem.length = size;
-
         RwStream* stream = RwStreamOpen(rwSTREAMMEMORY, rwSTREAMREAD, &rwmem);
         rwresult = RwStreamFindChunk(stream, rwID_CLUMP, NULL, NULL);
         xASSERT_L(553, rwresult);
@@ -311,7 +301,6 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
             }
             RpClumpDestroy(clump);
         }
-
         iAsyncUnlockRW();
     }
 }
@@ -343,7 +332,6 @@ void xJSP_Destroy(xJSPHeader* jsp)
     RwFree(jsp->colltree);
     RwFree(jsp->nodelight);
     RwFree(jsp->nodetree);
-
     if (jsp->version < 5) {
         U32* tp = (U32*)jsp->stripVecList;
         U32 test = tp[-4];
@@ -360,12 +348,10 @@ static void xJSPNodeLightBuild(xJSPHeader* jsp)
 {
     jsp->nodelight = (xJSPNodeLight*)RwMallocL(jsp->jspNodeCount * sizeof(xJSPNodeLight), rwMEMHINTDUR_NADURATION, 651);
     memset(jsp->nodelight, 0, jsp->jspNodeCount * sizeof(xJSPNodeLight));
-
     xJSPNodeLight* nlight;
     RwLLLink* cur;
     RwLLLink* end;
     RpClump* clump;
-
     clump = jsp->clump; nlight = jsp->nodelight;
     cur = rwLinkListGetFirstLLLink(&clump->atomicList);
     end = rwLinkListGetTerminator(&clump->atomicList);
@@ -387,7 +373,6 @@ static F32 GetSplitVolumeSum(xJSPNodeTreeLeaf* tleaf, S32 count, S32 axis, F32 c
 {
     S32 i, numleft = 0, numright = 0;
     RwBBox leftbox, rightbox;
-
     for (i = 0; i < count; i++) {
         if (GETCOORD(tleaf[i].box.inf, axis) < coord) {
             if (numleft == 0) {
@@ -402,7 +387,6 @@ static F32 GetSplitVolumeSum(xJSPNodeTreeLeaf* tleaf, S32 count, S32 axis, F32 c
             }
             numleft++;
         }
-
         if (GETCOORD(tleaf[i].box.sup, axis) > coord || coord == GETCOORD(tleaf[i].box.inf, axis)) {
             if (numright == 0) {
                 rightbox = tleaf[i].box;
@@ -421,7 +405,6 @@ static F32 GetSplitVolumeSum(xJSPNodeTreeLeaf* tleaf, S32 count, S32 axis, F32 c
     if (numleft == count || numright == count) {
         return HUGE;
     }
-
     return (leftbox.sup.x - leftbox.inf.x) * (leftbox.sup.y - leftbox.inf.y) * (leftbox.sup.z - leftbox.inf.z) +
            (rightbox.sup.x - rightbox.inf.x) * (rightbox.sup.y - rightbox.inf.y) * (rightbox.sup.z - rightbox.inf.z);
 }
@@ -433,13 +416,11 @@ static S32 ChooseSplit_MeanMinSum(xJSPNodeTreeLeaf* tleaf, S32 count, S32& besta
     F32 bestvolume = HUGE;
     S32 i, axis;
     RwV3d mean = { 0.0f, 0.0f, 0.0f };
-
     for (i = 0; i < count; i++) {
         mean.x += tleaf[i].box.inf.x + tleaf[i].box.sup.x;
         mean.y += tleaf[i].box.inf.y + tleaf[i].box.sup.y;
         mean.z += tleaf[i].box.inf.z + tleaf[i].box.sup.z;
     }
-
     mean.x /= 2 * count;
     mean.y /= 2 * count;
     mean.z /= 2 * count;
@@ -450,7 +431,6 @@ static S32 ChooseSplit_MeanMinSum(xJSPNodeTreeLeaf* tleaf, S32 count, S32& besta
         testarray[1] = meancoord;
         testarray[0] = -HUGE;
         testarray[2] = HUGE;
-
         for (i = 0; i < count; i++) {
             coord = GETCOORD(tleaf[i].box.inf, axis);
             if (coord <= meancoord && coord > testarray[0]) {
@@ -472,15 +452,12 @@ static S32 ChooseSplit_MeanMinSum(xJSPNodeTreeLeaf* tleaf, S32 count, S32& besta
 
     return bestvolume != HUGE;
 }
-
 static TempSplit* sSplitList, *sSplitCurr;
 static xJSPNodeTreeLeaf* sSplitLeaf;
-
 static void RecurseSplitJSPNode(xJSPNodeTreeLeaf* tleaf, S32 count, TempSplitChild* childptr)
 {
     S32 i, bestaxis, lastright;
     F32 bestcoord;
-
     if (count >= 2 && ChooseSplit_MeanMinSum(tleaf, count, bestaxis, bestcoord)) {
         lastright = count;
         for (i = 0; i < lastright; i++) {
@@ -519,7 +496,6 @@ static void RecurseSplitJSPNode(xJSPNodeTreeLeaf* tleaf, S32 count, TempSplitChi
                 childptr->node = sSplitCurr - sSplitList;
                 childptr->type = 2;
             }
-
             TempSplit* thisSplit = sSplitCurr;
             sSplitCurr++;
             RecurseSplitJSPNode(tleaf, lastright, &thisSplit->leftChild);
@@ -541,7 +517,6 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
     if (!atomCount) {
         return NULL;
     }
-
     RpAtomic** atomList = (RpAtomic**)RwMallocL(atomCount * sizeof(RpAtomic*), rwMEMHINTDUR_NADURATION, 914);
     RpAtomic** atomCurr = atomList;
     xASSERT_L(916, atomList);
@@ -553,7 +528,6 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
         RpGeometry* geom = (*atomCurr)->geometry;
         S32 numVert = geom->numVertices;
         RwV3d* vert = geom->morphTarget->verts;
-
         tleaf[i].nodeIndex = i;
         tleaf[i].box.inf.x = HUGE;
         tleaf[i].box.inf.y = HUGE;
@@ -561,7 +535,6 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
         tleaf[i].box.sup.x = -HUGE;
         tleaf[i].box.sup.y = -HUGE;
         tleaf[i].box.sup.z = -HUGE;
-
         for (j = 0; j < numVert; j++) {
             tleaf[i].box.inf.x = MIN(tleaf[i].box.inf.x, vert[j].x);
             tleaf[i].box.inf.y = MIN(tleaf[i].box.inf.y, vert[j].y);
@@ -570,7 +543,6 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
             tleaf[i].box.sup.y = MAX(tleaf[i].box.sup.y, vert[j].y);
             tleaf[i].box.sup.z = MAX(tleaf[i].box.sup.z, vert[j].z);
         }
-
         atomCurr++;
     }
 
@@ -579,7 +551,8 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
     sSplitCurr = sSplitList;
     RecurseSplitJSPNode(tleaf, atomCount, NULL);
 
-    xJSPNodeTree* jntree = (xJSPNodeTree*)RwMallocL(sizeof(xJSPNodeTree) + atomCount * sizeof(xJSPNodeTreeLeaf) + (sSplitCurr - sSplitList) * sizeof(xJSPNodeTreeBranch), rwMEMHINTDUR_NADURATION, 959);
+    xJSPNodeTree* jntree = (xJSPNodeTree*)RwMallocL(
+        sizeof(xJSPNodeTree) + atomCount * sizeof(xJSPNodeTreeLeaf) + (sSplitCurr - sSplitList) * sizeof(xJSPNodeTreeBranch), rwMEMHINTDUR_NADURATION, 959);
     jntree->numBranchNodes = sSplitCurr - sSplitList;
     jntree->branchNodes = (xJSPNodeTreeBranch*)(jntree + 1);
     jntree->numLeafNodes = atomCount;
@@ -615,11 +588,9 @@ xJSPHeader* xJSP_ForAllBoxLeafNodeIntersections(xJSPHeader* hdr, RwBBox* box, xJ
     xASSERT_L(1005, callBack);
     xJSPNodeTreeLeaf* leafy;
     xJSPNodeTreeBranch* branch;
-
     node.type = tree->numBranchNodes ? 2 : 1;
     node.index = 0;
     nStack = 0;
-
     while (nStack >= 0) {
         if (node.type == 1) {
             leafy = &tree->leafNodes[node.index];
@@ -652,7 +623,6 @@ static S32 JSPApplyLightCB(xJSPHeader* jsp, xJSPNodeTreeLeaf* leaf, RwBBox* box,
 {
     S32 i;
     xJSPNodeLight* nlight;
-
     for (i = 0; i < leaf->leafCount; i++) {
         if (box->sup.x >= leaf[i].box.inf.x && box->sup.y >= leaf[i].box.inf.y && box->sup.z >= leaf[i].box.inf.z &&
             box->inf.x <= leaf[i].box.sup.x && box->inf.y <= leaf[i].box.sup.y && box->inf.z <= leaf[i].box.sup.z) {
@@ -675,7 +645,6 @@ void xJSP_ApplyLocalLight(xJSPHeader* jsp, RpLight* light)
     RwFrame* lframe = RpLightGetFrame(light);
     RwReal lradius = RpLightGetRadius(light);
     RwBBox lbox;
-
     lbox.sup.x = lframe->ltm.pos.x + lradius;
     lbox.sup.y = lframe->ltm.pos.y + lradius;
     lbox.sup.z = lframe->ltm.pos.z + lradius;

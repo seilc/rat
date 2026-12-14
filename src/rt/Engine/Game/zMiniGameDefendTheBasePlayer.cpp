@@ -31,7 +31,6 @@ void zMiniGameDefendTheBasePlayerShot::Init(void* data)
     if (!file) {
         return;
     }
-
     model = xModelInstanceAlloc(file, NULL, 0);
     xModelInstanceSetIDSafe_L(36, model, SHOT_MODEL_ID);
     active = false;
@@ -42,10 +41,8 @@ void zMiniGameDefendTheBasePlayerShot::Update(F32 dt)
     if (!active) {
         return;
     }
-
     xSweptSphere sws;
     xVec3 start = mat.pos;
-
     xVec3 end = start;
     end.AddScale(mat.at, SHOT_SPEED * dt);
     xSweptSpherePrepare(&sws, &start, &end, GetRadius(), 1);
@@ -76,7 +73,6 @@ void zMiniGameDefendTheBasePlayerShot::Render()
     if (!active) {
         return;
     }
-
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
     xModelRender(model);
     xDrawSetColor(g_RED);
@@ -118,7 +114,6 @@ void zMiniGameDefendTheBasePlayer::BeginUpdate(F32 dt)
     if (dt < EPSILON) {
         return;
     }
-
     if (GetControlOff()) {
         playerInput.Clear();
     } else {
@@ -183,7 +178,6 @@ void zMiniGameDefendTheBasePlayer::Render()
     if (globals.mgManager->GetCurrentGame()->IsGameDone()) {
         return;
     }
-
     xEntRender(this);
     for (S32 i = 0; i < MAX_PLAYER_SHOTS; i++) {
         if (shots[i].IsActive())
@@ -219,7 +213,6 @@ void zMiniGameDefendTheBasePlayer::SetupTweaks()
 {
     char* prefix = ZMINIGAME_TYPE_PREFIX;
     char buf[128];
-
     sprintf(buf, "%s|Defend the Base|Shot Speed", prefix);
     xTWEAK(buf, &SHOT_SPEED, 0.0f, 100.0f, NULL, NULL, 0x2);
     sprintf(buf, "%s|Defend the Base|Player Turn Speed", prefix);

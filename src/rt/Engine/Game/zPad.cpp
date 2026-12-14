@@ -20,7 +20,6 @@ void zPadsReleaseDebugAndDual()
         debugPad->ReleasePad();
         debugPad = NULL;
     }
-
     if (dualControlPad) {
         dualControlPad->ReleasePad();
         dualControlPad = NULL;
@@ -58,7 +57,6 @@ void zPad::Init()
     key1 = 0;
     key2 = 0;
 }
-
 bool zPad::IsPadAtPort(S32 port, S32& arrayIndex)
 {
     for (S32 j = 0; j < MAX_PADS; j++) {
@@ -67,7 +65,6 @@ bool zPad::IsPadAtPort(S32 port, S32& arrayIndex)
             return true;
         }
     }
-
     arrayIndex = -1;
     return false;
 }
@@ -101,7 +98,6 @@ zPad* zPad::CreatePadAtPort(S32 port, bool isAI)
                 xTRCPadSetStatePadPort(port, TRC_PadActive);
                 xTRCPadReOrder();
             }
-
             xPadUpdate(port, 0.0f);
             xPadEnable(port);
         }
@@ -121,7 +117,6 @@ zPad* zPad::GetUnusedPad(bool isAI)
     if (!globals.firstStartPressed) {
         return NULL;
     }
-
     S32 arrayIndex = -1;
 
     for (S32 i = 0; i < MAX_PORTS; i++) {
@@ -312,7 +307,6 @@ bool zPad::Enabled()
             if (padPort == xTRCPadGetPadPort(i) && !xTRCPadIsIdx(i, TRC_PadActive) && !xTRCPadIsIdx(i, TRC_PadInserted))
                 return false;
     }
-
     return enable && used;
 }
 
@@ -321,7 +315,6 @@ F32 zPadAnalogControl::GetX()
     if (!owner || owner->padPort == -1) {
         return 0.0f;
     }
-
     F32 v = 0.0f, y = 0.0f;
 
     if (owner->Active()) {
@@ -337,15 +330,12 @@ F32 zPadAnalogControl::GetX()
     if (v > -32.0f && v < 32.0f && y > -32.0f && y < 32.0f) {
         return 0.0f;
     }
-
     if (v > ANALOG_MAX) {
         return 1.0f;
     }
-
     if (v < ANALOG_MIN) {
         return -1.0f;
     }
-
     return v / ANALOG_MAX;
 }
 
@@ -354,7 +344,6 @@ F32 zPadAnalogControl::GetY()
     if (!owner || owner->padPort == -1) {
         return 0.0f;
     }
-
     F32 v = 0.0f, x = 0.0f;
 
     if (owner->Active()) {
@@ -370,15 +359,12 @@ F32 zPadAnalogControl::GetY()
     if (v > -32.0f && v < 32.0f && x > -32.0f && x < 32.0f) {
         return 0.0f;
     }
-
     if (v > ANALOG_MAX) {
         return 1.0f;
     }
-
     if (v < ANALOG_MIN) {
         return -1.0f;
     }
-
     return v / ANALOG_MAX;
 }
 

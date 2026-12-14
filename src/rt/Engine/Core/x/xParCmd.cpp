@@ -300,7 +300,6 @@ void xParCmdMoveRandomPar_Update(xParCmd* c, xParGroup* ps, F32 dt)
     xPar* p;
     xParCmdMoveRandomPar* cmd = (xParCmdMoveRandomPar*)c->tasset;
     xVec3 delta;
-
     xASSERT_L(527, cmd);
     xASSERT_L(528, ps);
 
@@ -452,7 +451,6 @@ void xParCmdRotateAround_Update(xParCmd* c, xParGroup* ps, F32 dt)
         xVec3 at;
         xVec3Sub(&at, &cmd->pos, &p->m_pos);
         at.y = 0.0f;
-
         xMat3x3 lookmat;
         F32 radius = xMat3x3LookVec(&lookmat, &at);
 
@@ -470,7 +468,6 @@ void xParCmdRotateAround_Update(xParCmd* c, xParGroup* ps, F32 dt)
         offset.x = 0.0f;
         offset.y = 0.0f;
         offset.z = radius;
-
         xMat3x3RMulVec(&out_offset, &rotmat, &offset);
 
         p->m_pos.x = out_offset.x + cmd->pos.x;
@@ -624,7 +621,6 @@ void xParCmdCollideFallSticky_Update(xParCmd* c, xParGroup* ps, F32)
 {
     xParCmdCollideFallSticky& cmd = *(xParCmdCollideFallSticky*)c->tasset;
     F32 xzdamp = 1.0f - cmd.sticky;
-
     for (xPar* p = ps->m_root; p; p = p->m_next) {
         F32& loc = p->m_pos.y;
         F32& vel = p->m_vel.y;
@@ -838,7 +834,6 @@ void on_change_tex_command(const tweak_info& info)
 {
     xASSERT_L(1718, info.context != 0);
     xParCmdTex& cmd = *(xParCmdTex*)info.context;
-
     cmd.unit_count = cmd.rows * cmd.cols;
     cmd.unit_width = (cmd.x2 - cmd.x1) / cmd.cols;
     cmd.unit_height = (cmd.y2 - cmd.y1) / cmd.rows;
@@ -1332,7 +1327,6 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
     }
 
     if (!emit.parSys) return;
-
     emit.parSys->group->m_cmdTex = NULL;
     for (xParCmd* it = emit.parSys->cmd, *end = it + emit.parSys->cmdCount; it != end; it++) {
         if (it->tasset->type == eParCmdTex) {
@@ -1387,7 +1381,6 @@ void on_change_type(const tweak_info& info)
 }
 
 }
-
 void xParCmdAddTweaks(const char* prefix, xParCmd& cmd)
 {
 #if DEBUG

@@ -51,8 +51,7 @@ U32 zFMVPlay(const char* name, U32 buttons, F32 time, U32 uSubtitlesAID, bool sk
             strcpy(localizedName, name);
             strcat(localizedName, "_");
             strcat(localizedName, xRegionCode(xSTGetLocalizationEnum()));
-            retval = iFMVPlay(localizedName, buttons, time, uSubtitlesAID, skippable, lockController,
-                              displayDemoBlink);
+            retval = iFMVPlay(localizedName, buttons, time, uSubtitlesAID, skippable, lockController, displayDemoBlink);
         } else {
             retval = iFMVPlay(name, buttons, time, uSubtitlesAID, skippable, lockController, displayDemoBlink);
         }

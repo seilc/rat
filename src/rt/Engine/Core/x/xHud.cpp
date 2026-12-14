@@ -101,14 +101,12 @@ void block_allocator::reset()
 {
     xASSERT_L(95, buffer != 0);
     U8* mem = (U8*)buffer, *end_mem = mem + (max_blocks - 1) * block_size;
-
     for (; mem != end_mem; mem += block_size) {
         ((holder*)mem)->h.next = (holder*)(mem + block_size);
 #if DEBUG
         ((holder*)mem)->h.magic = MAGIC_ID;
 #endif
     }
-
     ((holder*)mem)->h.next = NULL;
 #if DEBUG
     ((holder*)mem)->h.magic = MAGIC_ID;
@@ -139,7 +137,6 @@ void update(F32 dt)
 {
     widget::update_all(dt);
 }
-
 void render()
 {
     if (inited)
@@ -173,7 +170,6 @@ struct widget_chunk : xBase
 {
     widget w;
 };
-
 void widget::init_base(xBase& data, const xBaseAsset& asset, size_t chunk_size)
 {
     widget_chunk& wc = (widget_chunk&)data;
@@ -195,7 +191,6 @@ void widget::updater(F32 dt)
     if (flag.active) {
         set_timer(dt + get_timer());
     }
-
     _motive_temp_tail = &_motive_temp;
 
     for (motive_node** itp = &_motive_top, *it = *itp; it;) {
@@ -210,13 +205,11 @@ void widget::updater(F32 dt)
         }
         it = *itp;
     }
-
     if (_motive_temp) {
         *_motive_temp_tail = _motive_top;
         _motive_top = _motive_temp;
         _motive_temp = NULL;
     }
-
     _motive_temp_tail = NULL;
 
     if (!_motive_top) activity = ACT_NONE;
@@ -274,7 +267,6 @@ void widget::show(move_direction dir, bool clearmotives, bool bSkipShowMotive)
     if (clearmotives) {
         clear_motives();
     }
-
     activity = ACT_SHOW;
 
     F32 dx = start_rc.loc.x - rc.loc.x;
@@ -308,13 +300,11 @@ void widget::show(move_direction dir, bool clearmotives, bool bSkipShowMotive)
     F32 da = start_rc.a - rc.a;
     add_motive(motive(&rc.a, 3.0f * da, da, 0.0f, linear_motive_update, NULL, 1.0f, false, false));
 }
-
 void widget::hide(move_direction d, bool clearmotives, bool bSkipHideMotive)
 {
     if (clearmotives) {
         clear_motives();
     }
-
     activity = ACT_HIDE;
 
     F32 x = start_rc.loc.x - 0.5f;
@@ -326,12 +316,10 @@ void widget::hide(move_direction d, bool clearmotives, bool bSkipHideMotive)
     F32 tx, ty, tcx, tcy;
     F32 acx = xabs(cx), acy = xabs(cy);
     F32 dist, vx, vy, ex, ey;
-
     if (xabs(acx + acy) <= 0.0001f) {
         rc.a = 0.0f;
         return;
     }
-
     if (acx > acy) {
         tcx = cx >= 0.0f ? 0.5f + sx : -0.5f - sx;
         tcy = tcx * cy / cx;
@@ -413,7 +401,6 @@ void fp_setup(widget& w)
 {
     w.setup();
 }
-
 void fp_render(widget& w)
 {
     if (w.visible()) {
@@ -465,7 +452,6 @@ void widget::add_motive(const motive& m)
 {
     motive_node* n = (motive_node*)motive_allocator.alloc();
     new (&n->m) motive(m);
-
     if (!_motive_temp_tail) {
         n->next = _motive_top;
         _motive_top = n;
@@ -551,7 +537,6 @@ void add_rc_tweaks(const char* prefix, render_context& rc)
 }
 
 }
-
 void widget::add_common_tweaks(const char*, const char* object_prefix)
 {
     char name[128];
@@ -610,7 +595,6 @@ xModelInstance* load_model(U32 id)
         imodel = (RpAtomic*)xSTFindAsset(modelID, &bufsize);
     if (!imodel)
         return NULL;
-
     xModelInstance* loaded_model = NULL;
     loaded_model = xModelInstanceAlloc(imodel, NULL, 0);
     xModelInstanceSetID_L(850, loaded_model, modelID);
@@ -639,7 +623,6 @@ void render_one_model(xModelInstance& m, F32 alpha, const basic_rect<F32>& r, co
 }
 
 }
-
 void render_model(xModelInstance& m, const render_context& rc)
 {
     basic_rect<F32> r = { rc.loc.x, rc.loc.y, rc.size.x, rc.size.y };
@@ -663,11 +646,9 @@ bool linear_motive_update(widget& w, motive& m, F32 dt)
     if (!m.update_time(dt)) {
         return false;
     }
-
     xASSERT_L(932, m.value != 0);
     F32 diff = dt * m.delta;
     F32 remaining;
-
     if (!m.inverse) {
         remaining = m.max_offset - m.offset;
         if ((diff >= 0.0f && diff >= remaining) || (diff < 0.0f && diff <= remaining)) {
@@ -702,18 +683,15 @@ bool accelerate_motive_update(widget&, motive& m, F32 dt)
     if (!m.update_time(dt)) {
         return false;
     }
-
     xASSERT_L(978, m.value != 0);
     F32 diff = dt * (0.5f * m.accel * dt) + m.delta * dt;
     m.delta += dt * m.accel;
     F32 remaining = m.max_offset - m.offset;
-
     if ((diff >= 0.0f && diff >= remaining) || (diff < 0.0f && diff <= remaining)) {
         *m.value += remaining;
         m.offset = m.max_offset;
         return false;
     }
-
     *m.value += diff;
     m.offset += diff;
     return true;

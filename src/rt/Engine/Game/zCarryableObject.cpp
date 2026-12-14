@@ -15,7 +15,6 @@ void UpdateWrapper(xEnt* carryable, xScene*, F32 dt)
 {
     ((zCarryableObject*)carryable)->Update(dt);
 }
-
 void EventWrapper(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                   U32 toParamWidgetID)
 {
@@ -82,7 +81,6 @@ void zCarryableObject::Drop()
     carriedBy = NULL;
     xEntDrop(this);
 }
-
 void zCarryableObject::HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* toParamWidget,
                                    U32 toParamWidgetId)
 {

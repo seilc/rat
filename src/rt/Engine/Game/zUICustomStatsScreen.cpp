@@ -68,7 +68,6 @@ void zUICustomStatsScreen::Setup()
         sprintf(temp, "UI STATS RIGHT NUMBERS %d", i + 1);
         numbers2[i] = (zUIText*)zSceneFindObject(xStrHash(temp));
     }
-
     totalTime = 0.0f;
     doneUpdating = false;
     lastLine = -1;
@@ -101,7 +100,6 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
 
     if (!doneUpdating) {
         F32 fraction = totalTime - CurLine;
-
         FormatTextLines(stats1, 0, CurLine);
         FormatTextLines(stats2, 1, CurLine);
 
@@ -114,7 +112,6 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
         if (CurLine != lastLine) {
             xSndMgrPlay(xSndMgrGetSoundGroup("STATS_STOP_SGRP"), 0, NULL);
         }
-
         if (xSndMgrIsPlaying(statCycleSound)) {
             if (!MRICounting && !FROCounting)
                 xSndMgrStop(statCycleSound);
@@ -122,7 +119,6 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
         else if (MRICounting || FROCounting) {
             statCycleSound = xSndMgrPlay(xSndMgrGetSoundGroup("STATS_CYCLE_SGRP"), 0, NULL);
         }
-
         lastLine = CurLine;
     } else {
         xSndMgrStop(statCycleSound);
@@ -137,7 +133,6 @@ void zUICustomStatsScreen::FormatTextLines(zUIText** lines, S32 playerIndex, S32
     char temp[128];
     S32 i;
     const char* playerString = (playerIndex == 0) ? "MRI" : "FRO";
-
     for (i = 0; i <= curLine; i++) {
         if (i != 6)
             sprintf(temp, "%s STAT STRING %d", playerString, i);
@@ -149,7 +144,6 @@ void zUICustomStatsScreen::FormatTextLines(zUIText** lines, S32 playerIndex, S32
         if (!line) {
             break;
         }
-
         lines[i]->SetText(line);
         lines[i]->SetCached(false);
     }
@@ -161,7 +155,6 @@ void zUICustomStatsScreen::FormatPrevNumberLines(zUIText** lines, char (*buffers
         if (PlayerStats[i] == eStatCount) {
             break;
         }
-
         S32 stat = GetStat(PlayerStats[i], playerIndex);
 
         sprintf(buffers[i], "%d", stat);
@@ -178,7 +171,6 @@ bool zUICustomStatsScreen::FormatLastNumberLine(zUIText** lines, char (*buffers)
     if (PlayerStats[curLine] == eStatCount) {
         return false;
     }
-
     realStat = GetStat(PlayerStats[curLine], playerIndex);
 
     if (realStat < 2) {
@@ -253,7 +245,6 @@ bool zUICustomStatsScreen::HandleEvent(xBase* from, U32 toEvent, const F32* toPa
     default:
         break;
     }
-
     return zUICustom::HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
 }
 
@@ -380,7 +371,6 @@ bool zUICustomParrBestScreen::IsSignalAllowed(U32 toEvent)
         }
         break;
     }
-
     return true;
 }
 

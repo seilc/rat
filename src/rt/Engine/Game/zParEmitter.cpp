@@ -15,7 +15,6 @@ zParEmitter* zParEmitterFind(U32 asset_id)
     zScene* s = globals.sceneCur;
     if (!s)
         return NULL;
-
     S32 total;
     DECOMP_FORCEREGISTER(total);
     zParEmitter* pe;

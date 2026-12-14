@@ -149,7 +149,6 @@ void zMainSetPAL()
 {
     gVidMode = eGameVidModePAL;
 }
-
 void zMainSetNTSC()
 {
     gVidMode = eGameVidModeNTSC;
@@ -251,7 +250,6 @@ void zMainLanguageSelection()
             highlighted = i;
         }
     }
-
     RwTexture* texture;
     RwRaster* background = NULL;
     texture = (RwTexture*)xSTFindAsset(xStrHash("background"));
@@ -283,7 +281,6 @@ void zMainLanguageSelection()
         RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
 
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER, background);
-
         basic_rect<F32> bounds;
         bounds.x = 0.0f;
         bounds.y = 0.0f;
@@ -328,7 +325,6 @@ void zMainLanguageSelection()
         if (startidx == -1 && port == -1) {
             noPad = true;
         }
-
         if (!FMVinput) {
             exitingFMV = false;
         }
@@ -342,7 +338,6 @@ void zMainLanguageSelection()
                 highlighted ^= 2;
             }
         }
-
         for (S32 i = 0; i < gCountryCodeCount; i++) {
             RwRaster* raster = RwTextureGetRaster(textures[i][i == highlighted]);
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, raster);
@@ -355,7 +350,6 @@ void zMainLanguageSelection()
             bounds.y = flayY;
             bounds.w = flagWidth;
             bounds.h = flagHeight;
-
             render_rect(bounds);
         }
 
@@ -691,7 +685,6 @@ static void zMainParseINIGlobals(xIniFile* ini)
     xScrFxLetterBoxSetAlpha(xIniGetInt(ini, "ScrFxLetterBoxAlpha", 255));
 
     globals.settings.TakeDamage = xIniGetInt(ini, "g.TakeDamage", 1);
-
 #if DEBUG || RELEASE
     globals.settings.AccelScripts = xIniGetInt(ini, "g.AccelScripts", 0);
 #endif
@@ -855,7 +848,6 @@ static void zMainLoop()
 {
     xTRACE_FUNCTION_TIME_L(1755, __FILE__);
     S32 loopMemBaseIdx = 0, new_memBaseIdx = 0;
-
     zMainShowProgressBar(10);
 
     zVarInit(zVarEntryTable);
@@ -906,7 +898,6 @@ static void zMainLoop()
             if (showLoadingScreen) {
                 gzAsyncSceneID = menuModeID;
                 loadSceneID = menuModeID;
-
                 zLoadingScreen screen;
                 globals.InitializingLoadingScreen = true;
                 zAsync::Init(&screen);
@@ -915,7 +906,6 @@ static void zMainLoop()
 
                 iAsyncStart(zAsync::RenderThread);
             }
-
             zMainShowProgressBar(60);
 
             zMenuInitLoad(menuModeID);
@@ -1125,7 +1115,6 @@ static void zMainReadINI(const char* iniName)
         globals.enableDebugControls = xIniGetInt(ini, "EnableDebugControls", (DEBUG || RELEASE) ? 1 : 0) != 0;
 
         globals.enableFriendlyFly = xIniGetInt(ini, "EnableFriendlyFly", (DEBUG || RELEASE) ? 1 : 0) != 0;
-
 #if DEBUG || RELEASE
         globals.enableRealTimeUpdate = xIniGetInt(ini, "EnableRealTimeUpdate", 0) != 0;
 #endif
@@ -1338,11 +1327,9 @@ void zMainShowProgressBar(S32 percentage)
     if (spotToInsertColor > textstrlen(loadingText)) {
         spotToInsertColor = textstrlen(loadingText);
     }
-
     char textBuffer[128];
     char* working;
     const char* restOfString;
-
     strcpy(textBuffer, "{font=0}{h*2}{w*2}");
     working = textBuffer + strlen(textBuffer);
     textstrncpy(working, loadingText, spotToInsertColor, &working, &restOfString);

@@ -35,10 +35,8 @@ void effectInternal::updateCameraShake(F32 intensity)
 void effectInternal::EndCameraShake()
 {
     xASSERT_L(62, cameraEffect);
-
     xCameraFXShakeEnd(cameraEffect, 0.3f);
     cameraEffect = NULL;
-
     prevMagFraction = 0.0f;
 }
 
@@ -46,7 +44,6 @@ F32 effectInternal::GetIntensity(const xVec3& playerPos)
 {
     F32 intensity = 0.0f;
     const effectAsset* pAsset = pEmitter->pEffectAsset;
-
     if (pEmitter->GetIntensity(playerPos, intensity)) {
         intensity *= pAsset->GetIntensity(pEmitter->pEffectAsset->time - timeToLive, pEmitter->pEffectAsset->time);
 
@@ -54,27 +51,17 @@ F32 effectInternal::GetIntensity(const xVec3& playerPos)
         if (cameraEffect) {
             updateCameraShake(magFraction);
         } else if ((!xfeq0(pAsset->shakeMagnitude) || !xfeq0(pAsset->shakeRotationalMagnitude)) && !xfeq0(pAsset->shakeCycleMax)) {
-            cameraEffect = xCameraFXShakeForever(magFraction * pAsset->shakeMagnitude,
-                                                 pAsset->shakeCycleMax,
-                                                 magFraction * pAsset->shakeRotationalMagnitude,
-                                                 0.0f,
-                                                 NULL,
-                                                 NULL,
-                                                 pAsset->shakeY);
+            cameraEffect = xCameraFXShakeForever(magFraction * pAsset->shakeMagnitude, pAsset->shakeCycleMax, magFraction * pAsset->shakeRotationalMagnitude, 0.0f, NULL, NULL, pAsset->shakeY);
         }
-
         prevMagFraction = magFraction;
     } else if (cameraEffect) {
         EndCameraShake();
     }
-
     return intensity;
 }
-
 void padInfo::FindNewExclusive()
 {
     m_currentExclusive = NULL;
-
     U32 maxPriority = 0;
     for (U32 i = 0; i < k_XRUMBLE_MAX_EFFECTS; i++) {
         if (m_effects[i].pEmitter && (m_effects[i].rumbleForever || m_effects[i].timeToLive > 0.0f)) {
@@ -86,13 +73,11 @@ void padInfo::FindNewExclusive()
         }
     }
 }
-
 void Manager::store(padInfo* pInfo, const emitterBase* pEmitter, effectInternal* pEffectInternal, F32 timeToLive, bool rumbleForever)
 {
     pEffectInternal->pEmitter = pEmitter;
     pEffectInternal->timeToLive = timeToLive;
     pEffectInternal->rumbleForever = rumbleForever;
-
     if (!pInfo->m_currentExclusive && pEffectInternal->pEmitter->pEffectAsset->priority > 0) {
         pInfo->m_currentExclusive = pEffectInternal;
     }
@@ -107,7 +92,6 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
     if (!pad) {
         return false;
     }
-
     S32 counter = 0;
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         if (CURPLAYERS[i]->IsDead() && pEmitter->pEffectAsset->id != xStrHash("VibrationSet"))
@@ -116,13 +100,11 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
     if (counter == CURPLAYERS.size()) {
         return false;
     }
-
     xASSERT_FMT_L(137, pad->port != -1, "There is no controller inserted/initialized for this pad !");
     xASSERT_FMT_L(138, (pad->port > -1 && pad->port < kMaxRumblingPads), "Rumbling is not supported for this pad");
     if (pad->port == -1) {
         return false;
     }
-
     padInfo* pInfo = &m_padInfo[pad->port];
     F32 timeToLive = pEmitter->pEffectAsset->time;
     bool rumbleForever = (pEmitter->pEffectAsset->time == 0.0f);
@@ -130,7 +112,6 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
                  "Rumble effect was started with lifetime higher than %f", RUMBLELIVE_MAXTHRESHOLD);
 
     effectInternal* currentExclusive = pInfo->m_currentExclusive;
-
     const emitterBase* pCurrentEmitter = NULL;
     if (pInfo->m_currentExclusive) {
         pCurrentEmitter = pInfo->m_currentExclusive->pEmitter;
@@ -143,14 +124,12 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
         }
         return true;
     }
-
     U32 effectPriority = pEmitter->pEffectAsset->priority;
     if (currentExclusive &&
         ((effectPriority != 0 && currentExclusive->pEmitter->pEffectAsset->priority >= effectPriority) || effectPriority == 0) &&
         (currentExclusive->rumbleForever || currentExclusive->timeToLive >= timeToLive)) {
         return false;
     }
-
     effectInternal* freeEffect = NULL;
     for (U32 i = 0; i < k_XRUMBLE_MAX_EFFECTS; i++) {
         if (pEmitter->pEffectAsset->id != 0 &&
@@ -169,7 +148,6 @@ bool Manager::Add(xPad* pad, emitterBase* pEmitter)
     }
     return true;
 }
-
 bool Manager::Stop(xPad* pad, emitterBase* pEmitter)
 {
     padInfo* pInfo = &m_padInfo[pad->port];
@@ -182,13 +160,11 @@ bool Manager::Stop(xPad* pad, emitterBase* pEmitter)
     }
     return false;
 }
-
 void Manager::Update(xPad* pad, const xVec3& playerPos, F32 timeElapsed, bool bPauseState)
 {
     if (!pad || pad->port >= kMaxRumblingPads) {
         return;
     }
-
     padInfo* pInfo = &m_padInfo[pad->port];
     for (U32 i = 0; i < k_XRUMBLE_MAX_EFFECTS; i++) {
         if (pInfo->m_effects[i].pEmitter &&
@@ -202,14 +178,12 @@ void Manager::Update(xPad* pad, const xVec3& playerPos, F32 timeElapsed, bool bP
     if (pInfo->m_currentExclusive) {
         F32 timeToLive = pInfo->m_currentExclusive->timeToLive;
         if (pInfo->m_currentExclusive->rumbleForever) {
-            if (pInfo->m_currentExclusive &&
-                (!bPauseState || pInfo->m_currentExclusive->pEmitter->pEffectAsset->rumbleInPause)) {
+            if (pInfo->m_currentExclusive && (!bPauseState || pInfo->m_currentExclusive->pEmitter->pEffectAsset->rumbleInPause)) {
                 intensity = pInfo->m_currentExclusive->GetIntensity(playerPos);
             }
         } else {
             pInfo->FindNewExclusive();
-            if (pInfo->m_currentExclusive &&
-                (!bPauseState || pInfo->m_currentExclusive->pEmitter->pEffectAsset->rumbleInPause)) {
+            if (pInfo->m_currentExclusive && (!bPauseState || pInfo->m_currentExclusive->pEmitter->pEffectAsset->rumbleInPause)) {
                 intensity = pInfo->m_currentExclusive->GetIntensity(playerPos);
             }
         }
@@ -238,19 +212,16 @@ Manager& Manager::Get()
     static Manager rumbleManager;
     return rumbleManager;
 }
-
 void Manager::Reset()
 {
     StopRumbling();
     StopCameraShake();
     memset(this, 0, sizeof(Manager));
 }
-
 Manager::Manager()
 {
     memset(this, 0, sizeof(Manager));
 }
-
 void Manager::StopRumbling()
 {
     for (S32 i = 0; i < kMaxRumblingPads; i++) {

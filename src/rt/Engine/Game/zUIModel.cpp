@@ -29,7 +29,6 @@ void zUIModel::DoInit()
     if (linkCount) {
         link = (const xLinkAsset*)(GetAsset() + 1);
     }
-
     InitModel();
 }
 

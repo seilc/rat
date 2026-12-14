@@ -54,7 +54,6 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
     if (g.killParticles) {
         return 0;
     }
-
     asset_data& a = *(asset_data*)(g.asset + 1);
     xASSERT_FMT_L(56, a.gravity > 0.0f, "Rain gravity must be positive!!");
     F32 gravity = a.gravity;
@@ -62,7 +61,6 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
     F32 fadeDist = gravity * FADE_TIME;
     F32 dropLength = a.dropLength;
     F32 dropWidth = a.dropWidth;
-
     const xMat4x3& camMat = xglobals->cam->mat;
     const xVec3& camPos = camMat.pos;
 
@@ -101,16 +99,13 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
                     alpha = distTraveled / fadeDist;
                 else if (distTraveled > height - fadeDist)
                     alpha = (height - distTraveled) / fadeDist;
-
                 *pool_color = g_WHITE;
                 pool_color->a = 255.0f * alpha;
             }
         }
-
         p->loc.y -= gravity * dt;
         p++;
     }
-
     FPTANK_END(color_mat);
     return p - (particle_instance*)mem;
 }
@@ -129,7 +124,6 @@ void zParticleGeneratorRain::update(F32 dt)
     } else {
         emitted += xParticleBatchRequest(batch_id, dt * (asset->rate * locator.get_area() * 0.01f));
     }
-
     S32 emit = emitted;
     if (emit <= 0)
         return;
@@ -161,7 +155,6 @@ void zParticleGeneratorRain::update(F32 dt)
     if (firstEmit) {
         firstEmit = false;
     }
-
 #if DEBUG || RELEASE
     debugInfo.failedEmit = emit;
 #endif
@@ -186,7 +179,6 @@ void zParticleGeneratorRain::create(zParticleSystemRain& system, zParticleAsset&
     batch.stride = sizeof(zParticleSystemRain::particle_instance);
     batch.update = zParticleSystemRain::update_particles;
     batch.context = this;
-
     batch_id = xPARTICLEBATCHGROUP_CREATE_SYSTEM_NAMED(system.batch_group, batch, "Rain");
 
     reset();
@@ -197,7 +189,6 @@ void zParticleGeneratorRain::reset()
     if (flags & FLAG_RUNNING) {
         pause();
     }
-
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();
@@ -248,7 +239,6 @@ bool zParticleGeneratorRain::cullUpdate()
     } else {
         return false;
     }
-
     return true;
 }
 
@@ -262,7 +252,6 @@ void zParticleGeneratorRain::add_tweaks(const char* prefix)
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
     prefix = buffer;
-
     zParticleSystemRain::asset_data& a = *(zParticleSystemRain::asset_data*)(asset + 1);
 
     xAUTOTWEAK_MEMBER(prefix, a., gravity, 0.001f, 1e9f, NULL, NULL, 0, true);

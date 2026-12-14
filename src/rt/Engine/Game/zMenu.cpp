@@ -155,8 +155,7 @@ void zMenuSetup()
     zGameSetupPlayer();
 
     for (i = 0; i < CURPLAYERS.size(); i++) {
-        xAnimPlaySetState(CURPLAYERS[i]->model->Anim->Single,
-                          xAnimTableGetState(CURPLAYERS[i]->model->Anim->Table, "Menu01"));
+        xAnimPlaySetState(CURPLAYERS[i]->model->Anim->Single, xAnimTableGetState(CURPLAYERS[i]->model->Anim->Table, "Menu01"));
         zEntEvent(CURPLAYERS[i], eEventInvisible, 0.0f);
     }
 
@@ -278,10 +277,8 @@ U32 zMenuLoop(S32 force_draw_black)
                 zGameStateSwitch(eTitleState_Attract);
                 zMenuResetIdleTimer();
             }
-
             if (sOneLiner_timer < 0.0f) {
-                frozone_speaks = xSndMgrPlay(
-                    xSndMgrGetSoundGroup("FROZONE_START_MENU_IDLE_GRP"), 0, NULL);
+                frozone_speaks = xSndMgrPlay(xSndMgrGetSoundGroup("FROZONE_START_MENU_IDLE_GRP"), 0, NULL);
                 sOneLiner_timer = ONELINER_WAITTIME;
                 ONELINER_WAITTIME = xrand_RandomFloatRange(ATTRACTMODE_WAITTIME * 0.5f, ATTRACTMODE_WAITTIME - 12.0f);
                 ONELINER_WAITTIME = CLAMP(ONELINER_WAITTIME, 10.0f, ATTRACTMODE_WAITTIME);
@@ -320,7 +317,6 @@ U32 zMenuLoop(S32 force_draw_black)
                 startidx++;
             }
         }
-
         time_last = time_current;
 
         xSTATS_BEGIN_CPU();
@@ -362,7 +358,6 @@ U32 zMenuLoop(S32 force_draw_black)
             xDebugTweakRender();
         }
 #endif
-
         if (draw_black) {
             xRenderStateBlendAndZModesSet(rwBLENDZERO, rwBLENDZERO, FALSE, FALSE);
             xScrFxDrawScreenSizeRectangle();
@@ -403,7 +398,6 @@ U32 zMenuLoop(S32 force_draw_black)
             zGameStateSwitch(eGameState_FirstTime);
             nextSceneID = globals.sceneCur->pendingPortal->passet->sceneID;
         }
-
         gFrameCount++;
 
         if (ostrich_delay > 0)
@@ -459,7 +453,6 @@ static U32 zMenuUpdateMode()
                     globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2], globals.sceneStart[3]);
             }
         }
-
         time_last = elapsed1 + iTimeGet();
     }
     else if (gGameMode == eGameMode_Save) {
@@ -467,13 +460,11 @@ static U32 zMenuUpdateMode()
         retVal = zSaveLoad_SaveLoop();
         if (retVal) {
             globals.autoSaveFeature = true;
-            retVal = IDTAG(
-                globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2], globals.sceneStart[3]);
+            retVal = IDTAG(globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2], globals.sceneStart[3]);
         }
     } else {
         retVal = IDTAG(globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2], globals.sceneStart[3]);
     }
-
     return retVal;
 }
 
@@ -487,14 +478,12 @@ U32 zMenuGetBadCard()
 {
     return card + 1;
 }
-
 U32 zMenuFMVPlay(const char* filename, U32 buttons, F32 time, U32 uSubtitlesAID, bool skippable,
                  bool lockController, bool displayDemoBlink)
 {
     if (!filename) {
         return 1;
     }
-
     U32 rval = zFMVPlay(filename, buttons, time, uSubtitlesAID, skippable, lockController, displayDemoBlink);
     if (rval == 1) {
         iprintf("ERROR: zFMVPlay error playing %s\n", filename);
@@ -516,7 +505,6 @@ void zMenuFirstBootSet(S32 val)
 {
     sFirstBoot = val;
 }
-
 void zMenuPause(bool bPause)
 {
     if (!bPause) {

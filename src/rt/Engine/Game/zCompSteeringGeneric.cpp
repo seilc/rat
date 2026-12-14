@@ -134,7 +134,6 @@ void zCompSteeringGeneric::Attached()
     facing = NULL;
 }
 #endif
-
 void zCompSteeringGeneric::Detached()
 {
 }
@@ -144,7 +143,6 @@ void zCompSteeringGeneric::Reset()
 {
 }
 #endif
-
 void zCompSteeringGeneric::Update(xScene*, F32)
 {
 }
@@ -157,14 +155,12 @@ bool zCompSteeringGeneric::SystemEvent(xBase*, xBase*, U32 to_event, const F32*,
             xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 167 : 152, "Switch NPC Walls event sent with a wrong to_param_widget parameter");
             return true;
         }
-
         npcWalls = (zNPCWalls*)to_param_widget;
         return true;
     }
 
     return false;
 }
-
 #if DEBUG || RELEASE
 namespace
 {
@@ -182,7 +178,6 @@ bool renderDestForce;
 #endif
 bool renderTotalForce;
 } // namespace
-
 void zCompSteeringGeneric::AddStaticTweaks()
 {
     const char* prefix = "Components|Steering Generic|";
@@ -501,7 +496,6 @@ F32 zCompSteeringGeneric::GetWanderAcc(xVec3& wanderAcc, zSteeringGenericDynamic
     wanderForceLocal.Scale(prevWanderDir, magForward * params->wanderFOV);
 #else
     F32 magRandom = magForward * params->wanderFOV;
-
     xVec3 wanderForceLocal;
     wanderForceLocal.Scale(prevWanderDir, magRandom);
 #endif
@@ -612,7 +606,6 @@ F32 zCompSteeringGeneric::GetSeekAcc(xVec3& seekAcc, zSteeringGenericDynamics& s
         desiredVelocity.Sub(*destination, *steeringDynamics.pos);
         desiredVelocity.at_normalize();
         desiredVelocity.Scale(Params()->maxSpeed);
-
         xVec3 diffVelocity;
         diffVelocity.Sub(desiredVelocity, *steeringDynamics.vel);
         diffVelocity.y = 0.0f;
@@ -634,7 +627,6 @@ F32 zCompSteeringGeneric::GetSeekAcc(xVec3& seekAcc, zSteeringGenericDynamics& s
         seekAcc.Scale(diffVelocity, accMag);
         return diffVelocityMag;
     }
-
     return 0.0f;
 }
 #endif

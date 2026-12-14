@@ -60,7 +60,6 @@ public:
         if (cycleDone) {
             Reset();
         }
-
         if (playerInput->pressed.jump)
             pressed = true;
         if (playerInput->released.jump && pressed)
@@ -95,7 +94,6 @@ public:
         if (cycleDone) {
             Reset();
         }
-
         F32 x, y, angle, mag;
         playerInput->GetAnalog1(x, y, angle, mag);
 
@@ -122,7 +120,6 @@ public:
         if (hitLeft || hitRight) {
             timer = 0.0f;
         }
-
         if (hitLeft && hitRight)
             cycleDone = true;
     }
@@ -149,14 +146,11 @@ public:
         if (timer > 2.0f) {
             Reset();
         }
-
         if (cycleDone) {
             Reset();
         }
-
         F32 x, y, angle, mag;
         playerInput->GetAnalog1(x, y, angle, mag);
-
         S32 curDir = -1;
         if (xabs(1.0f - x) < 0.01f)
             curDir = 3;
@@ -210,14 +204,12 @@ void zMiniGameGrapeStomperPlayer::Init(xEntAsset* asset)
     if (inputChecker) {
         inputChecker->Init(&playerInput);
     }
-
     for (S32 i = 0; i < 3; i++) {
         RpAtomic* file = xModelFindAtomic(modelIDs[i]);
         xASSERT_FMT_L(281, file, "Can't find model for player.");
         if (!file) {
             return;
         }
-
         models[i] = xModelInstanceAlloc(file, NULL, 0);
         xModelInstanceSetIDSafe_L(286, models[i], modelIDs[i]);
         models[i]->Scale.assign(2.0f);
@@ -229,7 +221,6 @@ void zMiniGameGrapeStomperPlayer::BeginUpdate(F32 dt)
     if (dt < EPSILON) {
         return;
     }
-
     if (GetControlOff()) {
         playerInput.Clear();
     } else {
@@ -249,7 +240,6 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
     if (!globals.mgManager->GetCurrentGame()->ShouldUpdatePlayer()) {
         return;
     }
-
     Update_Control();
     inputChecker->Update(dt);
     curStomp = 0;
@@ -282,7 +272,6 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
             rightSplash[randomIndex]->initCB(rightSplash[randomIndex], model, NULL, &vel, NULL);
         }
     }
-
     frameCount--;
     if (frameCount <= 0)
         whichModel = curStomp;
@@ -298,7 +287,6 @@ void zMiniGameGrapeStomperPlayer::Render()
     if (!globals.mgManager->GetCurrentGame()->ShouldRenderPlayer()) {
         return;
     }
-
     xEntRender(this);
     xMat4x3Copy((xMat4x3*)models[whichModel]->Mat, &frame->mat);
     models[whichModel]->Mat->pos.y += 1.0f;

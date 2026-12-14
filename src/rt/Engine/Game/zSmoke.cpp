@@ -350,7 +350,6 @@ void zSmokeEmitSphere(S32 system_id, const zSmokeSphereVolume& volume, S32 amoun
         if (!have) {
             break;
         }
-
         smoke_particle* p = (smoke_particle*)mem, *endp = p + have;
         for (; p != endp; p++) {
             p->size = size_min + size_rand_scale * xrand_RandomInt32();
@@ -399,7 +398,6 @@ void zSmokeEmitter::load(const asset_type& a)
     reset();
 
     flags = asset->flags;
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &asset->vel_dir);
     vel_dir = dir_mat.at;
@@ -423,7 +421,6 @@ void zSmokeEmitter::debug_reset()
     reset();
 
     flags = asset->flags;
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &asset->vel_dir);
     vel_dir = dir_mat.at;
@@ -463,7 +460,6 @@ void zSmokeEmitter::update(F32 dt)
         if (!have) {
             break;
         }
-
         smoke_particle* p = (smoke_particle*)mem, *endp = p + have;
         for (; p != endp; p++) {
             p->size = asset->size_min + xurand() * (asset->size_max - asset->size_min);
@@ -687,7 +683,6 @@ void zSmokeEmitter::on_move(const tweak_info& info)
 void zSmokeEmitter::on_change_frame(const tweak_info& info)
 {
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
-
     e.max_frame = e.asset->texture_rows * e.asset->texture_columns;
     e.du = 1.0f / e.asset->texture_columns;
     e.dv = 1.0f / e.asset->texture_rows;
@@ -697,7 +692,6 @@ void zSmokeEmitter::on_change_life(const tweak_info& info)
 {
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
     asset_type& a = *e.asset;
-
     e.age_rate_min = 1.0f / a.life_max;
     F32 age_rate_max = 1.0f / a.life_min;
     e.age_rate_range = age_rate_max - e.age_rate_min;
@@ -710,7 +704,6 @@ void zSmokeEmitter::on_change_vel_dir(const tweak_info& info)
     a.vel_dir.x = xrmod(a.vel_dir.x);
     a.vel_dir.y = xrmod(a.vel_dir.y + M_PI) - M_PI;
     a.vel_dir.z = xrmod(a.vel_dir.z);
-
     xMat3x3 dir_mat;
     xMat3x3Euler(&dir_mat, &a.vel_dir);
     e.vel_dir = dir_mat.at;
@@ -720,7 +713,6 @@ void zSmokeEmitter::on_change_color(const tweak_info& info)
 {
     zSmokeEmitter& e = *(zSmokeEmitter*)info.context;
     asset_type& a = *e.asset;
-
     e.dr = (F32)a.color_death.r - (F32)a.color_birth.r;
     e.dg = (F32)a.color_death.g - (F32)a.color_birth.g;
     e.db = (F32)a.color_death.b - (F32)a.color_birth.b;

@@ -19,7 +19,6 @@ public:
         if (inst) {
             inst->surrender_data();
         }
-
         inst = new_inst;
         reset();
 

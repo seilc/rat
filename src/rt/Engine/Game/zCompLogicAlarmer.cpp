@@ -19,7 +19,6 @@ void zCompLogicAlarmer::Update(xScene*, F32)
     if (compNPCEntity == NULL) {
         return;
     }
-
     xVec3* playerPos = &CURPLAYERS[0]->frame->mat.pos;
     const xVec3* myPos = compNPCEntity->GetPosition();
     F32 playerDist2 = myPos->Distance2(*playerPos);
@@ -64,7 +63,6 @@ void zCompLogicAlarmer::ChangeState(eAlarmerStates nextState)
     if (curState == nextState) {
         return;
     }
-
     if (nextState == eAlarmerStates_None) {
         return;
     }

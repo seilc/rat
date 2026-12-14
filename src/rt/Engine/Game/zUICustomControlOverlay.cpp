@@ -292,6 +292,5 @@ bool zUICustomControlOverlay::HandleEvent(xBase* from, U32 toEvent, const F32* t
     default:
         break;
     }
-
     return zUICustom::HandleEvent(from, toEvent, toParam, toParamWidget, toParamWidgetID);
 }
