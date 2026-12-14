@@ -1020,26 +1020,9 @@ S32 xCapsuleIsectsEnvClosestToLine(const xCapsule* c, const xEnv* env, xCollis* 
 static const xCapsule* cb_cap;
 S32 xcollide_docam;
 
-// UNUSED: needed to match (speculative code)
-void xCapsuleHitsEnt(xScene*, xRay3*, xQCData*, xEnt* ent, void* data)
-{
-    xASSERT(ent);
-
-    xCollis* coll = (xCollis*)data;
-    xASSERT(coll);
-
-    xCollis c;
-    c.flags = 0;
-
-    if (!xCapsuleIsectsModelClosestToLine(cb_cap, xcollide_docam ? ent->camcollModel : ent->model, &c)) {
-        return;
-    }
-
-    if (c.dist < coll->dist) {
-        *coll = c;
-        coll->optr = ent;
-    }
-}
+#if DEBUG || RELEASE
+DECOMP_FORCEACTIVE("ent")
+#endif
 
 // UNUSED: needed to match (speculative code)
 S32 xCapsuleIsectsSceneClosestToLine(const xCapsule* c, xScene* sc, xCollis* colls)

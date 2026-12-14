@@ -22,6 +22,8 @@
 #include "zShrapnel.h"
 #include "zUIImage.h"
 
+#include "decomp.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -67,15 +69,11 @@ void zRatOnBallForces::Dead()
     Reset(ourPlayer);
 }
 
-// UNUSED: needed to match (speculative code)
-void zRatOnBallForces::RenderForce(xVec3 drawForce)
-{
-    xVec3 up;
-    F32 len = drawForce.safe_normalize(up);
-    xVec3* pos = xEntGetPos(ourPlayer);
-    up.assign(pos->x, pos->y + 2.0f, pos->z);
-    xDrawArrow(&up, &drawForce, true, len);
-}
+DECOMP_FORCEFLOAT(2.0f)
+DECOMP_FORCEBLOCK((xVec3* v, xEnt* ent) {
+    v->safe_normalize(*v);
+    xEntGetPos(ent);
+})
 
 void zRatOnBallForces::Reset(zMiniGameRatOnBallPlayer* inPlayer)
 {

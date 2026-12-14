@@ -121,12 +121,12 @@ U32 xMemoryManager::GetBlockSize(void* pointer) const
     return DoGetBlockSize(pointer) - debugDataSize;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xMemoryManager::InActiveList(const void* pointer, U32) const
 {
     DebugAllocationHeader* list = activeList;
     while (list) {
-        if (pointer >= list + 1 && pointer < xMEMADVANCE(list + 1, list->size))
+        if (pointer >= list && pointer < xMEMADVANCE(list + 1, list->size))
             return true;
         list = list->next;
     }

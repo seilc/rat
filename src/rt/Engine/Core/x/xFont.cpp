@@ -20,6 +20,8 @@
 #include "zScene.h"
 #include "iTime.h"
 
+#include "decomp.h"
+
 #include <rwcore.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1032,23 +1034,11 @@ void xfont::irender(const char* text, size_t text_size, F32 x, F32 y) const
 
 namespace {
 
-// UNUSED: needed to match (speculative code)
-xColor read_hex_color(const char* text, xColor c)
-{
-    size_t read_size;
-    U32 v = atox(substr::create(text, 8), read_size);
-    if (read_size == 6) {
-        c.r = (v >> 16) & 0xFF;
-        c.g = (v >> 8) & 0xFF;
-        c.b = v & 0xFF;
-    } else if (read_size == 8) {
-        c.a = v >> 24;
-        c.r = (v >> 16) & 0xFF;
-        c.g = (v >> 8) & 0xFF;
-        c.b = v & 0xFF;
-    }
-    return c;
-}
+xColor read_hex_color(const char* text, xColor c); // UNUSED
+
+DECOMP_FORCEBLOCK((const char* text) {
+    substr::create(text, 8);
+})
 
 void font_render(void*, const xtextbox& tb, const substr& s, F32 x, F32 y); // UNUSED
 

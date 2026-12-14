@@ -168,13 +168,7 @@ struct xParInterp
         }
     }
 
-    // UNUSED (code from BFBB GC)
-    void set(F32 val)
-    {
-        this->val[0] = this->val[1] = val;
-        interp = eParInterpConstA;
-        freq = oofreq = 1.0f;
-    }
+    void set(F32 val); // UNUSED
 };
 
 struct xParEmitterPropsAsset : xBaseAsset

@@ -15,6 +15,8 @@
 #include "zPad.h"
 #include "zScene.h"
 
+#include "decomp.h"
+
 #include <stdio.h>
 
 #if DEBUG || RELEASE
@@ -533,73 +535,15 @@ struct plane_type
     F32 dist;
 };
 
-// UNUSED: needed to match (speculative code)
-void xCamScreen::create_frustum_planes(xVec4* frust_planes, const xMat4x3& ltm, const xVec2& view_offset, const xVec2& view_window, F32 near_plane, F32 far_plane)
-{
-    plane_type* planes = (plane_type*)frust_planes;
-
-    xVec3 temp, temp2;
-    temp.Scale(ltm.right, view_offset.x);
-    temp2.Scale(ltm.up, view_offset.y);
-
-    xVec3 right, up, cop;
-    cop.Sub(temp2, temp);
-    F32 scale = 2.0f;
-
-    right.Scale(ltm.right, view_window.x);
-    up.Scale(ltm.up, view_window.y);
-
-    xVec3 corners[8];
-    S32 i;
-    corners[0].Add(ltm.at, right);
-    corners[0] += up;
-
-    right *= scale;
-    up *= scale;
-
-    corners[1].Sub(corners[0], right);
-    corners[2].Sub(corners[1], up);
-    corners[3] = corners[0];
-    corners[3] -= up;
-
-    for (i = 0; i < 4; i++) {
-        xVec3* target = &corners[i];
-        temp.Sub(*target, cop);
-        *target = cop;
-        *target += ltm.pos;
-        target->AddScale(temp, near_plane);
-        target[4] = cop;
-        target[4] += ltm.pos;
-        target[4].AddScale(temp, far_plane);
-    }
-
-    planes[0].norm = ltm.at;
-    planes[0].dist = planes[0].norm.dot(corners[4]);
-    planes[1].norm.Negate(planes[0].norm);
-    planes[1].dist = planes[1].norm.dot(corners[0]);
-
-    temp.Sub(corners[1], corners[5]);
-    temp2.Sub(corners[6], corners[5]);
-    planes[2].norm.cross(temp, temp2);
-    planes[2].norm.normalize();
-    planes[2].dist = planes[2].norm.dot(corners[1]);
-
-    temp2.Sub(corners[4], corners[5]);
-    planes[3].norm.cross(temp2, temp);
-    planes[3].norm.normalize();
-    planes[3].dist = planes[3].norm.dot(corners[1]);
-
-    temp.Sub(corners[3], corners[7]);
-    temp2.Sub(corners[4], corners[7]);
-    planes[4].norm.cross(temp, temp2);
-    planes[4].norm.normalize();
-    planes[4].dist = planes[4].norm.dot(corners[3]);
-
-    temp2.Sub(corners[6], corners[7]);
-    planes[5].norm.cross(temp2, temp);
-    planes[5].norm.normalize();
-    planes[5].dist = planes[5].norm.dot(corners[3]);
-}
+DECOMP_FORCEBLOCK((xVec3* v, const xVec3& a, F32 f) {
+    v->Scale(a, f);
+    v->Add(a, a);
+    *v += a;
+    *v *= f;
+    *v -= a;
+    v->Negate(a);
+    v->normalize();
+})
 
 void xCamTimeBias::Init(F32 blendTime)
 {

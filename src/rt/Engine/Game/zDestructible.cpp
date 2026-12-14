@@ -618,28 +618,14 @@ static void zDestructible_StartSounds(xEnt* ent, zDestructible* dest)
     }
 }
 
-// UNUSED: needed to match (speculative code)
-static void zDestructible_UpdateFX(xEnt* ent, zDestructible* dest, F32 dt)
-{
-    xASSERT(ent && dest && dest->dstates);
+static void zDestructible_UpdateFX(xEnt* ent, zDestructible* dest, F32 dt); // UNUSED
 
-    zDestructibleStateFXList* fx_List = &dest->dstates[dest->curstateidx].fxList;
-
-    for (U32 i = 0; i < fx_List->nfx; i++) {
-        xASSERT(fx_List->fxParams[i].emitter);
-
-        if (fx_List->fxParams[i].flags & 0x1) {
-            fx_List->fxParams[i].timer += dt;
-
-            xParEmitterCustomSettings info;
-            memset(&info, 0, sizeof(info));
-            info.custom_flags = 0x110;
-            info.pos = *xEntGetPos(ent);
-            info.rate.set(fx_List->fxParams[i].fn(fx_List->fxParams[i].timer));
-            xParEmitterEmitCustom(fx_List->fxParams[i].emitter, dt, &info);
-        }
-    }
-}
+#if DEBUG || RELEASE
+DECOMP_FORCEACTIVE("fx_List->fxParams[i].emitter")
+#endif
+DECOMP_FORCEBLOCK((U32 i) {
+    *(F32*)0 = i;
+})
 
 static void zDestructible_StateProcess(xEnt* ent, zDestructible* dest, U32 damage, U32 idx, const F32* toParam,
                                        xVec3& initial_velocity, S32 pad_port, bool state_change)
