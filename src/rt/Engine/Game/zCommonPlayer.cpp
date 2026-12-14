@@ -1105,13 +1105,13 @@ void zCommonPlayer::DoCollision(F32 dt)
     if (!Get_defeated()) {
         zHitSource source = zHS_SURFACE;
         if ((GetFloorEntity() && zGooIs(GetFloorEntity())) || GetSurfaceDamage(GetFloorSurface(), source) > 0) {
-            Damage(
-                zCombatDamageInfo(NULL, GetMaximumHitPoints(), source, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 14));
+            Damage(zCombatDamageInfo(NULL, GetMaximumHitPoints(), source, zHT_GENERAL,
+                                     xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 14));
 
             currentHitType = eHitType_FallInGoo;
         } else if (surfaceDamage > 0) {
-            Damage(
-                zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL, surfaceKnockback, xVec3::m_Null, xVec3::m_Null));
+            Damage(zCombatDamageInfo(NULL, surfaceDamage, surfaceSource, zHT_GENERAL,
+                                     surfaceKnockback, xVec3::m_Null, xVec3::m_Null));
         }
     }
 

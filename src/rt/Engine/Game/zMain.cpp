@@ -1168,8 +1168,8 @@ static void zMainReadMemReserveINI(const char* iniName)
                 xStrupr(disabledList);
 
                 for (S32 i = 0; i < numScenes; i++) {
-                    zConfigDisableSceneMemReserveMapEntry(
-                        IDTAG(disabledList[0], disabledList[1], disabledList[2], disabledList[3]));
+                    zConfigDisableSceneMemReserveMapEntry(IDTAG(disabledList[0], disabledList[1],
+                                                                disabledList[2], disabledList[3]));
                     disabledList += 5;
                 }
             } else {
