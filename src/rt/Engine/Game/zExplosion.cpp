@@ -167,7 +167,7 @@ namespace {
         MAX_DECAL_TYPE
     };
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     const char* decal_type_labels[MAX_DECAL_TYPE] = { "None", "Impact", "Burn", "Plasma" };
     const U32 decal_type_ids[MAX_DECAL_TYPE] = { HASH_None, HASH_Impact, HASH_Burn, HASH_Plasma };
     const S32 decal_blend_mode[MAX_DECAL_TYPE - 1] = {

@@ -35,9 +35,9 @@ void zUICustomMissionSelect::Exit()
     zUICustom::Exit();
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 const char* nameTextFormat = "WORLD UIF %02d";
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 const char* descTextFormat = "MISSION UIF %02d";
 const char* bubbleTextFormat = "WARP_BUBBLE UII %02d";
 const char* glowTextFormat = "WARP_BUBBLE GLOW UII %02d";

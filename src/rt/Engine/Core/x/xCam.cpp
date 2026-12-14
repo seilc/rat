@@ -528,7 +528,6 @@ F32 xCamScreen::world_to_screen(xVec3& screen_loc, const xVec3& world_loc) const
     return rz;
 }
 
-// UNUSED: needed to match (speculative code)
 struct plane_type
 {
     xVec3 norm;

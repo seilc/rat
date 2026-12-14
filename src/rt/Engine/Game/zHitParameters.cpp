@@ -84,7 +84,7 @@ S32 getSourceCCIdx(U32 value)
 }
 
 #if DEBUG || RELEASE
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 char* zHitSourceNames[zHS_COUNT] = {
     "zHS_EVENT",
     "zHS_GENERAL",

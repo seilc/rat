@@ -1,7 +1,7 @@
 #include "xCommon.h"
 #include "zMain.h"
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static char* ISG_GC_GAMENAME = "GICE";
 
 #include "iAsync.h"
