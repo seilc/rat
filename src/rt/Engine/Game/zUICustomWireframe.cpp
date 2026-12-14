@@ -127,8 +127,9 @@ bool zUICustomWireframe::PreRender()
     F32 sinPhi = isin(phi);
     F32 cosPhi = icos(phi);
 
-    F32 sinTheta = isin(DEG2RAD(20.0f));
-    F32 cosTheta = icos(DEG2RAD(20.0f));
+    const F32 theta = DEG2RAD(20.0f);
+    F32 sinTheta = isin(theta);
+    F32 cosTheta = icos(theta);
 
     for (U32 i = 0; i < wireframeAsset->vertexCount; i++) {
         xVec3 currVert;
