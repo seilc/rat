@@ -13,7 +13,7 @@ extern S32 xent_nqcrejects;
 
 #define NUM_SEPERATION_AXES 13 // GUESSED NAME
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xBoundMakeSphere(xBound& b, const xVec3& center, F32 radius)
 {
     b.type = k_XBOUNDTYPE_SPHERE;
@@ -123,7 +123,7 @@ void xBoundGetSphere(xSphere& o, const xBound& bound)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xBoundGetSphere2(xSphere& o, const xBound& bound)
 {
     switch (bound.type) {
@@ -309,7 +309,7 @@ void xSphereHitsBound(const xSphere* o, const xBound* b, xCollis* c)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xSphereHitsBound(const xSphere* o, const xQCData* q, const xBound* b, xCollis* c)
 {
     xASSERT(q != 0);
@@ -418,7 +418,7 @@ bool xSphereHitsBound(const xVec3& c, F32 r, const xBound& b)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xVecHitsBound(const xVec3& v, const xBound& b)
 {
     switch (b.type) {

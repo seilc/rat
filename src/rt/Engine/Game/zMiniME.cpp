@@ -1568,13 +1568,13 @@ void PadHistory::Render()
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static F32 calc_y(F32 val)
 {
     return FB_YRES * (0.75f - 0.2f * val);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static F32 calc_x(F32 val)
 {
     return FB_XRES * (0.25f + 0.15f * val);

@@ -74,7 +74,7 @@ public:
 
     zMeshCircle* get_circle() { return &my_circle; }
 
-    // UNUSED: needed to match (code from RotU GC)
+    // UNUSED (code from RotU GC)
     void dont_apply_dpos() { dpos_apply = false; }
 
     void reset_stuck()
@@ -88,7 +88,7 @@ public:
         last_destination = &destination;
     }
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     const xVec3& get_destination() { return *last_destination; }
 
     void set_move_away(bool should_move_away)

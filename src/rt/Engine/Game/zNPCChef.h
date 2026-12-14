@@ -23,7 +23,7 @@ class zNPCChefRun : public zNPCMove
 public:
     static void create_anim_table(xAnimTable* table);
 
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     virtual const char* getName() { return "zNPCChefRun"; }
     virtual void enterBehavior(const zNPCCommonBehavior* prev_behavior); // UNUSED
     virtual void updateBehavior(F32 dt); // UNUSED

@@ -28,7 +28,7 @@ F32 move::get_angle_difference(const xVec3* direction) const
     return xDangleClamp(angle_caller - angle_true);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 F32 move::get_angle_difference(const xVec3* startDir, const xVec3* endDir) const
 {
     xASSERT(startDir);
@@ -133,14 +133,14 @@ void move::add_tweaks(const char* prefix)
 }
 #endif
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void take_damage::create_anim_table(xAnimTable* table)
 {
     xAnimTableNewState(table, "TD_T_Hit01", AnimState_CopyOnWrite | AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, zCombatHitChooser);
     xAnimTableNewState(table, "TD_T_HitMelee01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void take_damage::enter_state(const zNPCCommonBehavior*)
 {
     setAnimState("TD_T_Hit01", 0.3f, NULL);
@@ -150,7 +150,7 @@ void take_damage::enter_state(const zNPCCommonBehavior*)
     direction.y = 0.0f;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 bool take_damage::damage(zCombatDamageInfo& damageInfo)
 {
     hasBeenDamaged = true;
@@ -164,7 +164,7 @@ bool take_damage::damage(zCombatDamageInfo& damageInfo)
     return false;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void idle::enter_state(const zNPCCommonBehavior*)
 {
     setAnimState("ID_L_Idle01", 0.3f, NULL);

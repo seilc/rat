@@ -241,7 +241,7 @@ static void xScrFxFadeRender()
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xScrFxShake(F32)
 {
     xFAIL();
@@ -721,7 +721,7 @@ void xCameraFXZoomUpdate(cameraFX* f, F32 dt, const xMat4x3*, xMat4x3* m)
 static const F32 SHAKE_FOREVER = FLT_MAX;
 
 #if DEBUG || RELEASE
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xCameraFXShakeParams::AddTweaks(const char* prefix)
 {
     xAUTOTWEAK_VAR(prefix, maxTime, 0.0f, 1000.0f, NULL, NULL, 0, true);

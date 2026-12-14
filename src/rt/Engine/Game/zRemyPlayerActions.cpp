@@ -1387,14 +1387,14 @@ void zRemyPlayerPunch::AddActionTransitions(xAnimTable* table)
     whif->AddPunchTransitionsFrom(table, GetTransitionString());
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zRemyPlayerDodge::AddActionTransitions(xAnimTable* table)
 {
     zPlayerDodge::AddActionTransitions(table);
     AddActionTransition(table, "Dodge*", "CarryPickup01", anDodgePickupCheck, 1000, 0.2f, 0, 0);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 U32 zRemyPlayerDodge::DodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
     if (anim->Time < zPlayerDodge_delay) {

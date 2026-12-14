@@ -65,7 +65,7 @@ S32 xTRCPadGetArrayIdx(S32 port)
     return -1;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 TRCPadInfo& xTRCPadGetPadFromID(S32 id)
 {
     for (S32 i = 0; i < k_MAX_TRC_PADS; i++) {
@@ -580,7 +580,7 @@ void xTRCDisk(TRCState state)
 }
 
 #if DEBUG
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xTRCStateToStr(TRCState state, char* txt)
 {
     switch (state) {
@@ -614,7 +614,7 @@ void xTRCStateToStr(TRCState state, char* txt)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xTRCDebugCB()
 {
     char txt[64];

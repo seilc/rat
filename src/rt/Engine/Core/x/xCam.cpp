@@ -115,7 +115,7 @@ bool xCam::active()
     return flags & 0x1;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 bool xCam::blendingTo() const
 {
     return blending() && blender->dst == this;

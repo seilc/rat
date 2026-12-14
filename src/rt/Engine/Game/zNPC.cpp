@@ -123,7 +123,7 @@ F32 zNPCInstance::get_surrender_dist2() const
     return xsqr(surrenderDist);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 bool zNPCInstance::StoreSpawnInfo(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase* toParamWidget, U32 toParamWidgetID)
 {
     xASSERT_FMT(npc_data, "an npc is spawning without having data.  This should never happen, contact programming.");

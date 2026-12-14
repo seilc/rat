@@ -261,7 +261,7 @@ xSurface* zSurfaceGetSurface(const xCollis* coll)
     return pDefaultSurface;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 U32 zSurfaceGetSlide(const xSurface* surf)
 {
     xASSERT(surf);
@@ -286,7 +286,7 @@ bool zSurfaceOutOfBounds(const xSurface& s)
     return false;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 F32 zSurfaceGetSlideStartAngle(const xSurface* surf)
 {
     xASSERT(surf);
@@ -551,7 +551,7 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
     }
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 void zSurfaceGetName(S32 type, char* buffer)
 {
     buffer[0] = '\0';

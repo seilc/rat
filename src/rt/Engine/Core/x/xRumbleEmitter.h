@@ -117,7 +117,7 @@ struct sphericalEmitter : emitterBase
     F32 GetTimeLeft(); // UNUSED
 };
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 struct FreezableObjectEffect : emitterBase
 {
     sphericalEmitterAsset mModifiableAsset;

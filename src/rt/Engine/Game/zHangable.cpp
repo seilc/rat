@@ -384,7 +384,7 @@ void zHangable_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
     }
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 zHangableObject* zHangable_GetHangableObject(S32 i)
 {
     xASSERT(i < sNumHangableObjects);

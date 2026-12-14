@@ -70,7 +70,7 @@ struct zNPCMgr : RyzMemData
     void PreCreate();
     void PostCreate(zNPC::zNPCInstance* npc);
     S32 PreCreateNPCs();
-    // UNUSED: needed to match (code from RotU GC)
+    // UNUSED (code from RotU GC)
     S32 GetInstanceCount(S32 type) { return instanceCount[type]; }
     zNPC::zNPCInstance* GetInstance(en_npctyp type, S32 index);
     zNPC::zNPCBaseIN2* GetData(en_npctyp type, S32 index);

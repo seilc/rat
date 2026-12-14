@@ -1163,7 +1163,7 @@ namespace {
             refresh_changed();
         }
 
-        // UNUSED: needed to match (speculative code)
+        // UNUSED (reconstruction)
         void render_backgrounds()
         {
             basic_rect<F32> r = help_box.bounds;

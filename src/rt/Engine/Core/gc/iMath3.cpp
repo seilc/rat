@@ -17,7 +17,7 @@ void iMath3Init()
 {
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 F32 iTri3GetArea(const xTri3* t)
 {
     xASSERT(t);
@@ -604,7 +604,7 @@ void iBoxBoundVec(xBox* o, const xBox* b, const xVec3* v)
     xVec3Init(&o->upper, MAX(v->x, b->upper.x), MAX(v->y, b->upper.y), MAX(v->z, b->upper.z));
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void iBoxBoundSphere(xBox* o, const xBox* b, const xSphere* s)
 {
     xASSERT(o);
@@ -616,7 +616,7 @@ void iBoxBoundSphere(xBox* o, const xBox* b, const xSphere* s)
     iBoxBoundBox(o, b, o);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void iBoxBoundBox(xBox* o, const xBox* a, const xBox* b)
 {
     xASSERT(o);

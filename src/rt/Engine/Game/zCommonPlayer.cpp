@@ -159,7 +159,7 @@ bool StillCarried(xEnt* ent)
     return true;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void SetUpGrabDust()
 {
     grab_dust_config = zFX::light_dust::default_config;
@@ -226,7 +226,7 @@ void zCommonPlayerDamageDebug()
 bool drawPlayerBounds;
 #endif
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void ApplyRotation(xEntFrame* frame)
 {
     xMat3x3 rot, temp;

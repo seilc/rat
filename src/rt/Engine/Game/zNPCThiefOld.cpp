@@ -40,7 +40,7 @@ void zNPCThiefRun::create_anim_table(xAnimTable* table)
     xAnimTableNewState(table, "THIEF_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zNPCThiefRun::enterBehavior(const zNPCCommonBehavior*)
 {
     setAnimState("THIEF_L_MOVE01", 0.3f, NULL);
@@ -49,7 +49,7 @@ void zNPCThiefRun::enterBehavior(const zNPCCommonBehavior*)
     arrived = false;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zNPCThiefRun::updateBehavior(F32 dt)
 {
     bool getNewDest = false;

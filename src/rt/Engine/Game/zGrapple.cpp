@@ -136,7 +136,7 @@ void zGrapple_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
     }
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 zGrapplePoint* zGrapple_GetGrapplePoint(S32 i)
 {
     xASSERT(i < sNumGrapplePoints);

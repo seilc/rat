@@ -21,7 +21,7 @@ void zNPCFootstepsManager::Init()
     memset(footstepTables, 0, sizeof(footstepTables));
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCFootstepsManager::RegisterTable(U32 npcType, zNPCFootstep* newTable)
 {
     xASSERT(npcType < eNPCTypeCount);

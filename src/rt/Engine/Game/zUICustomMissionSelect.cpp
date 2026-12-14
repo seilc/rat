@@ -380,7 +380,7 @@ S32 zUICustomMissionSelect::countFromSelectedStage(S32 stage)
     return stage <= numStoryScenes + 1 ? stage : numStoryScenes + 1 + (stage - numStoryScenes - 1) * 3;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zUICustomMissionSelect::FormatLevelGoals(char* buffer)
 {
     buffer[0] = '\0';

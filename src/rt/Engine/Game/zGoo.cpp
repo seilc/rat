@@ -104,7 +104,7 @@ S32 zGooIs(xEnt* obj, F32& depth, U32 playerCheck)
     return ret;
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 void zGooCollsBegin()
 {
     for (S32 i = 0; i < zgoo_nused; i++) {

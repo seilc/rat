@@ -162,14 +162,14 @@ static S32 EGG_check_Standard(EGGItem*); // UNUSED
 DECOMP_FORCEACTIVE("HB01")
 #endif
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static S32 EGG_check_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Check enable called (0x%08X)\n", egg);
     return TRUE;
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_update_TEST(F32 dt, EGGItem* egg)
 {
     static S32 doOnce = TRUE;
@@ -179,19 +179,19 @@ static void EGG_update_TEST(F32 dt, EGGItem* egg)
     }
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_init_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Init called (0x%08X)\n", egg);
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_reset_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Reset called (0x%08X)\n", egg);
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 static void EGG_done_TEST(EGGItem* egg)
 {
     iprintf("EGGTEST: Done called (0x%08X)\n", egg);

@@ -46,7 +46,7 @@ void zCameraFly_Update(xBase* to, xScene* sc, F32)
     xASSERT_L(68, sc);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCameraFly_Reset(zCameraFly* fly)
 {
     xASSERT(fly);

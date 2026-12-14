@@ -19,7 +19,7 @@ void zMeshPosition::Invalidate()
     currentTriangle = NO_TRIANGLE;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 const xVec3& zMeshPosition::GetVertex(S32 side) const
 {
     xFAIL_RETURN_VALUE_IF(Valid() == false, xVec3::m_Null);
@@ -157,7 +157,7 @@ S32 zMeshPosition::GetPortal(const zMeshPosition& destination, xVec3* portal, F3
     return portalIndex;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zMeshPosition::SetPoint(const xVec3& newPoint)
 {
     xASSERT_FMT(CheckInTriangle(newPoint, currentSubMesh, currentTriangle, NULL, NULL) == true, "The point you are setting is not on the mesh position's triangle");

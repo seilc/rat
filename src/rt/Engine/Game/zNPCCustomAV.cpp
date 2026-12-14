@@ -166,7 +166,7 @@ void zNPCCustomAV::GetMovePointTargetPos(xVec3* outPos)
     *outPos = movepointAsset->pos;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCCustomAV::SetSpawnCustomAV(U32 id)
 {
     if (asset->animBlendTime != 0.0f) {

@@ -214,7 +214,7 @@ void xAccelMove(F32& x, F32& v, F32 a, F32 dt, F32 endx, F32 maxv)
     x += dx;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 void xAccelMove2(F32& x, F32& v, F32 decel, F32 accel, F32 dt, F32 endx, F32 maxv)
 {
     xASSERT((decel < 0.0f) && (accel > 0.0f));
@@ -268,7 +268,7 @@ void xAccelMove2(F32& x, F32& v, F32 decel, F32 accel, F32 dt, F32 endx, F32 max
     x += dx;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 void xAccelMoveRange(F32& x, F32& v, F32 accel_min, F32 accel_max, F32 dt, F32 endx, F32 maxv)
 {
     xASSERT((accel_min < 0.0f) && (accel_max > 0.0f));
@@ -322,7 +322,7 @@ void xAccelMoveRange(F32& x, F32& v, F32 accel_min, F32 accel_max, F32 dt, F32 e
     x += dx;
 }
 
-// UNUSED: needed to match (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
 void xAccelStop(F32& x, F32& v, F32 a, F32 dt)
 {
     if (xfeq0(v)) {

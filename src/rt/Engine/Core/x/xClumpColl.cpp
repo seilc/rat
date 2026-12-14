@@ -195,7 +195,7 @@ void xClumpColl_InstancePointers(xClumpCollBSPTree*, RpClump*)
 {
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 xClumpCollBSPTree* xClumpColl_ForAllLeafNodes(xClumpCollBSPTree* tree, xClumpCollBSPLeafCB callBack, void* data)
 {
     S32 nStack;

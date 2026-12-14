@@ -105,7 +105,7 @@ xVec3* zMovePointGetPos(const zMovePoint* m)
     return xMovePointGetPos(m);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 zMovePoint* zMovePointGetPoint(const zMovePoint* m, U16 n)
 {
     return (zMovePoint*)xMovePointGetPoint(m, n);

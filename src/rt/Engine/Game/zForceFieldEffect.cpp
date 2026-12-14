@@ -258,7 +258,7 @@ S32 zForceFieldEffect::GetGlintSystemID()
     return glintSystemID;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zForceFieldEffect::nearest_point_on_shield(xVec3& dest, const xVec3& source)
 {
     F32 yOffset = midHeight / 2.0f;

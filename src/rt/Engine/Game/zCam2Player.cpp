@@ -85,7 +85,7 @@ void zCam2Player::set_secondary_target(const xEnt& ent, F32 radius, F32 marginAn
     mSecondary.marginAngle = marginAngle;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCam2Player::snap_springs()
 {
     mMountY.SnapGoal();

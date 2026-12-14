@@ -43,7 +43,7 @@ xTWEAKABLE F32 THROW_MAX_ANGLE = M_PI * 30.0f / 180.0f;
 xTWEAKABLE F32 SIN_THROW_MAX_ANGLE = 0.5f;
 xTWEAKABLE F32 COS_THROW_MAX_ANGLE = 0.8660254f;
 xTWEAKABLE F32 TAN_THROW_MAX_ANGLE = 0.57735026f;
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 xTWEAKABLE F32 TAN_THROW_MIN_ANGLE = -0.36397022f;
 xTWEAKABLE F32 DROP_ANGLE = M_PI * 150.0f / 180.0f;
 xTWEAKABLE F32 SIN_DROP_ANGLE = 0.5f;
@@ -65,13 +65,13 @@ const U32 throwEffectFlags[ezCommonPlayerUpgradeLevel_Count] = { 0, 4, 3 };
 zFXShockwaveConfig shockwaveConfig;
 xTWEAKABLE F32 SHOCKWAVE_TIME = 0.5f;
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 const xFXRibbon::curve_node ribbon_curve[2] = {
     { 0.0f, { 0xC8, 0xC8, 0xFF, 0x80 }, 1.0f },
     { 1.0f, { 0xFF, 0xFF, 0xFF, 0x00 }, 0.0f }
 };
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 xFXRibbon* initRibbon(xFXRibbon* ribbon)
 {
     if (!ribbon) {
@@ -314,7 +314,7 @@ void OnRotationRateChange(const tweak_info& info)
 }
 #endif
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 RunningThrow* AllocateThrow(xEnt* object, const zThrowableProperty* property)
 {
     if (!property) {
@@ -416,7 +416,7 @@ void ThrowDebugCallback()
 }
 #endif
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void CalcTrajectory(const xVec3* entCenter, const xVec3* point, const zThrowableProperty* property, const xVec3*,
                     RunningThrow* thr, F32* angle, F32* time)
 {
@@ -456,7 +456,7 @@ void CalcTrajectory(const xVec3* entCenter, const xVec3* point, const zThrowable
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 bool CanHit(const xVec3& pos, const xVec3& target, const xVec3& direction, F32 throwRange, F32 cosMaxAngle,
             F32* lengthReturn, F32* cosAngleReturn)
 {
@@ -694,7 +694,7 @@ void swap(T& data1, T& data2)
 
 } // namespace
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 void zThrowableSystemRemoveTarget(const xVec3* target)
 {
     for (S32 i = 0; i < addedTargetsCount; i++) {
@@ -953,7 +953,7 @@ bool zThrowableSystemModelAddedBeforeSort(U32 model)
     return false;
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 bool zThrowableSystemModelAdded(U32 model)
 {
     xASSERT_FMT(!throwModelMapUnsorted, "Only call this when the model map is sorted. The results to this call will most likely be wrong. You should be calling \"zThrowableSystemModelAddedBeforeSort\"");
@@ -1217,7 +1217,7 @@ bool zThrowableSystemHandleCollision(const zThrowableProperty* property, xEnt* t
 
 namespace {
 
-// UNUSED: needed to match (code from RotU GC, Incredibles GC)
+// UNUSED (code from RotU GC, Incredibles GC)
 class TargetFind
 {
 public:
@@ -1272,7 +1272,7 @@ private:
     const zThrowableProperty* property;
 };
 
-// UNUSED: needed to match (code from RotU GC, Incredibles GC)
+// UNUSED (code from RotU GC, Incredibles GC)
 class zThrowableSortFunctor
 {
 public:
@@ -1296,7 +1296,7 @@ public:
 
 } // namespace
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3* direction,
                                 zThrowableSystemTarget* targets, const xEnt* currentTarget, S32 targetSize)
 {
@@ -1369,7 +1369,7 @@ S32 zThrowableSystemFindTargets(zPlayer* player, const xEnt* thrown, const xVec3
 
 namespace {
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 bool TargetFind::AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priority, F32 cosMaxAngle) const
 {
     F32 lengthToTarget, cosAngle;
@@ -1393,7 +1393,7 @@ bool TargetFind::AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priorit
     return ++*numFound < targetSize;
 }
 
-// UNUSED: needed to match (code from RotU GC, Incredibles GC)
+// UNUSED (code from RotU GC, Incredibles GC)
 TargetFind::TargetFind(const xEnt* thrown, const xEnt* currentTarget, zThrowableSystemTarget* targets,
                        const xVec3* direction, S32 targetSize, S32* numFound, const zThrowableProperty* property)
     : thrown(thrown), currentTarget(currentTarget), targets(targets), direction(direction), targetSize(targetSize),

@@ -429,7 +429,7 @@ void zNPCCommon::debug_display()
 
 namespace {
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 void move_wrapper(xEnt* ent, xScene*, F32, xEntFrame*)
 {
     if (((zNPCCommon*)ent)->alive()) {

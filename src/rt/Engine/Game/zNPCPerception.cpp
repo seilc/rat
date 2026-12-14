@@ -406,7 +406,7 @@ F32 zNPCPerception::GetPriorityTargetDistance()
     return target[0].GetDistance();
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCPerception::SetWidgetTarget(xEnt* inWidget, bool attackForever)
 {
     xASSERT(inWidget);
@@ -416,7 +416,7 @@ void zNPCPerception::SetWidgetTarget(xEnt* inWidget, bool attackForever)
     UpdateComplete(0.016666668f, false);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCPerception::PlayerDefeated(zCommonPlayer* player)
 {
     xASSERT(player);

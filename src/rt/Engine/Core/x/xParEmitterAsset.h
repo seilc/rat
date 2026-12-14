@@ -168,7 +168,7 @@ struct xParInterp
         }
     }
 
-    // UNUSED: needed to match (code from BFBB GC)
+    // UNUSED (code from BFBB GC)
     void set(F32 val)
     {
         this->val[0] = this->val[1] = val;

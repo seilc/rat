@@ -54,7 +54,7 @@ void zFX::glint::scene_setup()
 
 S32 zFX::glint::system_id = -1;
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zFX::glint::add_tweaks(const char* prefix, config* glint)
 {
     xAUTOTWEAK_VAR(prefix, glint->min_life, 0.0f, 1000.0f, NULL, NULL, 0, true);

@@ -43,7 +43,7 @@ public:
         F32 PlayerU() const { return mInfo.mCurveU[eCamCurve_Player]; }
         const BeadInfo& InterpBeadInfo(bool wantPlayerPathPosition = false);
         void GetPathDirection(xVec3& direction, eCamCurve whichCurve); // UNUSED
-        // UNUSED: needed to match (speculative code)
+        // UNUSED (reconstruction)
         void GetPlayerPathDirection(xVec3& direction) { GetPathDirection(direction, eCamCurve_Player); }
         F32 CamPerpToPlayer(); // UNUSED
         void DebugRender();

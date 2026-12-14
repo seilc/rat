@@ -598,7 +598,7 @@ void xModelRender(xModelInstance* modelInst)
     xSTATS_END(t0, model_render);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void xModelRender2D(xModelInstance* modelInst, basic_rect<F32>* sr, xVec3* from, xVec3* to, F32)
 {
     RwCamera* camera;

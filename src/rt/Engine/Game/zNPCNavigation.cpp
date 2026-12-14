@@ -26,7 +26,7 @@ namespace
 #endif
 } // namespace
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCJump::Init(const xVec3& inSource, const xVec3& inTarget, F32 inGravity, F32 inHeight)
 {
     source = inSource;
@@ -50,7 +50,7 @@ void zNPCJump::Init(const xVec3& inSource, const xVec3& inTarget, F32 inGravity,
     time = 0.0f;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCJump::GetDirection(xVec3& direction) const
 {
     xVec3Sub(direction, target, source);
@@ -103,7 +103,7 @@ void zNPCNavigate::reset()
     last_destination = &g_O3;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 bool zNPCNavigate::PickRandomPos(const xVec3& centerPos, F32 innerRadius, F32 outerRadius, xVec3& pointOnMesh) const
 {
     pointOnMesh.assign(2000.0f);

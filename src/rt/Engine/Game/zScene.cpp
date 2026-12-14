@@ -868,7 +868,7 @@ static void PipeForAllSceneModels(void (*pipeCB)(RpAtomic*, xModelPipe&, U32))
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zScenePipeForAllNonSceneModels()
 {
     static bool ScenePipeForAllNonSceneModelsCalled = false;
@@ -3482,7 +3482,7 @@ U32 zbuffer_debug_lines = 1;
 static void (*zSceneSpecialRender_curFunc[NUM_CALLBACKS])() = { NULL, NULL };
 static S32 zSceneSpecialRender_numFuncs;
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 void zSceneSpecialRenderSet(void (*callback)())
 {
     xASSERT(callback != NULL);

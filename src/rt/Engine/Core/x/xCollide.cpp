@@ -172,7 +172,7 @@ U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll)
     return TRUE;
 }
 
-// UNUSED: needed to match (code from Scooby PS2)
+// UNUSED (code from Scooby PS2)
 U32 xSphereHitsOBB(const xSphere* a, const xBox* b, const xMat4x3* m, xCollis* coll)
 {
     xWARN_INVALID("COLLIS", xeq(xVec3Length2(&m->right),xVec3Length2(&m->up),1e-3f));

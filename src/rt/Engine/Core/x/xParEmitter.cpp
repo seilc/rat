@@ -783,7 +783,7 @@ void xParEmitterUpdate(xBase* to, xScene*, F32 dt)
     }
 }
 
-// UNUSED: needed to match (code from TSSM GC, BFBB GC)
+// UNUSED (code from TSSM GC, BFBB GC)
 void xParEmitterDestroy()
 {
     xTWEAK_REMOVE("Particle Emitters");

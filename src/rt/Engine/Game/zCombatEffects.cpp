@@ -920,7 +920,7 @@ struct spiral_data
     F32 time;
 };
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void add_spiral_ribbon_tweaks(spiral_config& cfg, const char* debug_name)
 {
 #if DEBUG || RELEASE
@@ -940,7 +940,7 @@ void add_spiral_ribbon_tweaks(spiral_config& cfg, const char* debug_name)
 #endif
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void init_spiral_ribbons()
 {
     xTWEAK_REMOVE("Combat|Effects|Spiral Ribbon");

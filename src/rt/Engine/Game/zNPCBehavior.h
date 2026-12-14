@@ -41,7 +41,7 @@ class take_damage : public zBehaviorImplementation<zNPCCommon>
 public:
     static void create_anim_table(xAnimTable* table); // UNUSED
 
-    // UNUSED: needed to match (code from Incredibles GC)
+    // UNUSED (code from Incredibles GC)
     virtual const char* getName() { return "take_damage"; }
     virtual void enter_state(const zNPCCommonBehavior*); // UNUSED
     virtual void setup(); // UNUSED
@@ -64,7 +64,7 @@ class idle : public zBehaviorImplementation<zNPCCommon>
 public:
     static void create_anim_table(xAnimTable* table); // UNUSED
 
-    // UNUSED: needed to match (code from RotU GC, Incredibles GC)
+    // UNUSED (code from RotU GC, Incredibles GC)
     virtual const char* getName() { return "idle"; }
     virtual void enter_state(const zNPCCommonBehavior*); // UNUSED
     inline virtual bool runnable(F32); // UNUSED

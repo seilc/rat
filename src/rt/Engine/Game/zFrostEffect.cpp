@@ -35,7 +35,7 @@ void zFrostEffect::ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     sFrostEmitter._ApplyFrost(ray, emitRate, emitDistance);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostEffect::_Init()
 {
     static const xDecal::curve_node decalCurve[5] = {
@@ -76,7 +76,7 @@ DECOMP_FORCEACTIVE(
     "%s|Emit Rate"
 )
 #else
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostEffect::InitDebugTweak()
 {
 }
@@ -120,7 +120,7 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     xDecal::emit(mDecalEmitContext, rotMat, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 namespace
 {
     xTWEAKABLE zFrostIcicle::config defaultIceSettings = { 5.0f, 5.0f, 0.5f, 0.25f, 0.5f, 2.0f };
@@ -160,7 +160,7 @@ namespace
 DECOMP_FORCEACTIVE("cfg")
 #endif
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostIcicle::Init()
 {
     RpAtomic* imodel = (RpAtomic*)xSTFindAsset(HASH_iced_foe_iceblooms);
@@ -174,7 +174,7 @@ void zFrostIcicle::Init()
     numIcicles = 0;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostIcicle::DecalCreateAtomicCB(RpAtomic* atomic, const xMat4x3* driver, const xEnt* driver_ent, void* context)
 {
     RpGeometry* geom = RpAtomicGetGeometry(atomic);
@@ -188,7 +188,7 @@ void zFrostIcicle::DecalCreateAtomicCB(RpAtomic* atomic, const xMat4x3* driver, 
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostIcicle::DecalCreateVertListCB(const xVec3* verts, const U16* vertIndexes, S32 vertIndexSize,
                                          const xMat4x3* driver, const xEnt* driver_ent, void* context)
 {
@@ -198,7 +198,7 @@ void zFrostIcicle::DecalCreateVertListCB(const xVec3* verts, const U16* vertInde
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostIcicle::ProcessTriangle(const xVec3* vert0, const xVec3* vert1, const xVec3* vert2, const xMat4x3* driver,
                                    const xEnt* driver_ent, void* context)
 {
@@ -245,7 +245,7 @@ void zFrostIcicle::ProcessTriangle(const xVec3* vert0, const xVec3* vert1, const
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostIcicle::AddIcicle(const xVec3* pos, const xVec3* norm, const config* iceConfig, const xMat4x3* driver,
                              const xEnt* driver_ent)
 {
@@ -274,7 +274,7 @@ void zFrostIcicle::AddIcicle(const xVec3* pos, const xVec3* norm, const config* 
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 inline bool ShouldKillIcicle(icicle& curIce)
 {
     if (curIce.lifetime <= 0.0f) {
@@ -294,7 +294,7 @@ inline bool ShouldKillIcicle(icicle& curIce)
     return false;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFrostIcicle::UpdateIcicles(F32 dt)
 {
     for (S32 i = 0; i < numIcicles;) {

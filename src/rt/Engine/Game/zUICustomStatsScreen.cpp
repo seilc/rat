@@ -21,7 +21,7 @@
 
 namespace {
 S32 cheapCreditsCheat;
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 S32 oldCurSceneFlags;
 }
 

@@ -6,7 +6,7 @@
 
 struct xLight;
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 class zFrozoneBlast
 {
 public:

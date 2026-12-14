@@ -31,7 +31,7 @@ void zCinFX_clamp_bone_index(S32* index, RpAtomic* model)
     *index = range_limit(*index, 0, bones);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCinFX_clamp_bone_index(F32* index, RpAtomic* model)
 {
     S32 bones = 0;
@@ -46,7 +46,7 @@ void zCinFX_clamp_bone_index(F32* index, RpAtomic* model)
 }
 #endif
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 void zCinFX_Generic_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
 {
     xASSERT(fxrec->flg_stat & NCIN_FXF_ACTIVE);
@@ -56,7 +56,7 @@ void zCinFX_Generic_Upd(const zCutsceneMgr*, NCINEntry* fxrec, S32 killit)
         fxrec->flg_stat |= NCIN_FXF_DONE;
 }
 
-// UNUSED: needed to match (code from TSSM GC)
+// UNUSED (code from TSSM GC)
 void zCinFX_GenNCINInput_Upd(const zCutsceneMgr* csnmgr, NCINEntry* fxrec, S32 killit)
 {
     xASSERT_FMT(fxrec->input.fxparm, "'%s' missing data pointer", fxrec->info.twk_name ? fxrec->info.twk_name : "?");

@@ -141,7 +141,7 @@ U32 zNPCDodgeListGetDodgeDirection(xEnt* ent, xVec3& poi)
     return 0;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 S32 zNPCDodgeListAdd(xEnt* inFlyingObject, xEnt* inTarget)
 {
     xASSERT(inFlyingObject);

@@ -472,7 +472,7 @@ void zNPCMgr::FindRumbleFx()
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 zNPCRumble* zNPCMgr::GetFreeRumble(ezNPCRumbleType type)
 {
     S32 lowestTimeLeftIdx = -1;
@@ -499,7 +499,7 @@ zNPCRumble* zNPCMgr::GetFreeRumble(ezNPCRumbleType type)
     return NULL;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCMgr::StartRumble(ezNPCRumbleType type, xVec3* pos)
 {
     zNPCRumble* rumble = GetFreeRumble(type);
@@ -1254,7 +1254,7 @@ void zNPCMgr::SceneTimestep(xScene* xscn, F32 dt)
     zNPCOneLinerSystemPostUpdate(dt);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCMgr::NPCProjectileCollisionOnAll()
 {
     for (en_npctyp type = NPC_TYPE_UNKNOWN; type < NPC_TYPE_COUNT; ((S32&)type)++) {
@@ -1268,7 +1268,7 @@ void zNPCMgr::NPCProjectileCollisionOnAll()
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCMgr::NPCProjectileCollisionOffAll()
 {
     for (en_npctyp type = NPC_TYPE_UNKNOWN; type < NPC_TYPE_COUNT; ((S32&)type)++) {
@@ -1287,7 +1287,7 @@ void zNPCMgr_SurroundedReset()
     gSurroundedByTotal = 0;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCMgr_SurroundedAdd(zNPCCommon* npc, xVec3* pos)
 {
     xASSERT(gSurroundedByTotal < k_MAX_SURROUNDED_BY);
@@ -1347,7 +1347,7 @@ void zNPCIncidentalReset()
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zNPCIncidentalAddPossibleFromType(en_npctyp npcType, zNPCCommon** possibleActor, S32* totalPossible)
 {
     S32 instanceCount = zNPCMgrSelf()->GetInstanceCount(npcType);

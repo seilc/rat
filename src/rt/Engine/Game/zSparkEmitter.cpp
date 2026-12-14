@@ -236,7 +236,7 @@ void zSparkEmitter::Update(F32 dt)
 #endif
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 bool zSparkEmitter::EmitSparksLine(const zSparkEmitterAsset& emitData, const xVec3& startpos, const xVec3& endpos,
                                    const xVec3& dir, F32 begindt, F32 enddt, S32 sparkSystemId, S32 glintSystemId,
                                    xSndGroupHandle sound)

@@ -671,7 +671,7 @@ inline void zShrapnel_SceneInit_Cinematic()
     sCinModel = (RpAtomic*)xSTFindAsset(xStrHash(dummyModel));
 }
 
-// UNUSED: needed to match (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
 static void CinFragCB(zFrag* frag, zFragAsset* asset)
 {
     F32 time = frag->delay + frag->lifetime + 1.0f;
@@ -684,7 +684,7 @@ static void CinFragCB(zFrag* frag, zFragAsset* asset)
     }
 }
 
-// UNUSED: needed to match (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
 void zShrapnel_CinematicInit(zShrapnelAsset* shrap, RpAtomic* cinModel, RwMatrix* animMat, xVec3* initVel,
                              zShrapnelFragCallback cb)
 {
@@ -874,7 +874,7 @@ struct ParabolaData
     F32 d;
 };
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
 {
     xASSERT(triangles);

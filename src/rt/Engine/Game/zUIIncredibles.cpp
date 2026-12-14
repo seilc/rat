@@ -337,7 +337,7 @@ bool zUIIncrediblesAllCompleted()
     return zUIIncrediblesAllScenesCompleted() && zUIIncrediblesAllGoalsCompleted();
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zUIIncrediblesUnlockStage(U32 sceneID)
 {
     for (S32 i = 1; i < numScenes; i++) {
@@ -356,7 +356,7 @@ void zUIIncrediblesUnlockStage(U32 sceneID)
     xFAIL_MSG(buffer);
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zUIIncrediblesUnlock(UnlockFeature feature)
 {
     switch (feature) {

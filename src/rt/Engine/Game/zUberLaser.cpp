@@ -252,7 +252,7 @@ uber_laser::uber_laser() : zLightweight<uber_laser, MAX_UBER_LASERS>(false), cfg
     xModelInstanceSetID_L(367, model, beam_model_id);
 }
 
-// UNUSED: needed to match (code from Incredibles GC)
+// UNUSED (code from Incredibles GC)
 void uber_laser::orient(const xVec3& start_pos, const xVec3& end_pos)
 {
     start = start_pos;

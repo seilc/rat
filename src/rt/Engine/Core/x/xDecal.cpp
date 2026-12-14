@@ -3533,7 +3533,7 @@ void xDecalSimple::Setup(U32 textureID)
     numFrameSkipCount = MAX_FRAMES_TO_SKIP;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void xDecalSimple::CastDecal(xMat4x3* Mat, F32 intensity, F32 size, bool castOnJSP, bool castOnEnts)
 {
     xVec3 center;

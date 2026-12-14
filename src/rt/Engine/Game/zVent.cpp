@@ -278,7 +278,7 @@ void zVent::load(xBase& data, xDynAsset& asset, size_t asset_size)
     ((zVent&)data).load((const asset_type&)asset);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zVent::sceneExit()
 {
     xTWEAK_REMOVE("Widgets|Vent");

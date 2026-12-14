@@ -43,7 +43,7 @@ void zNPCChefRun::create_anim_table(xAnimTable* table)
     xAnimTableNewState(table, "CHEF_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zNPCChefRun::enterBehavior(const zNPCCommonBehavior*)
 {
     setAnimState("CHEF_MOVE01", 0.3f, NULL);

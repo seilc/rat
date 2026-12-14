@@ -294,7 +294,7 @@ bool zTriggerInteraction::StartInteracting(zCommonPlayer* player)
     return false;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zTriggerInteraction::Update(F32 dt)
 {
     logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos, activated && !interactingPlayer, 40.0f);
@@ -716,7 +716,7 @@ bool zSwitchLever::Available()
     return activated && available && !Switching() && !interactingPlayer && !lockedEntity;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zSwitchLever::Unlock(xEnt* ent)
 {
     xASSERT_FMT(lockedEntity == ent, "The wrong entity is trying to unlock this switch");

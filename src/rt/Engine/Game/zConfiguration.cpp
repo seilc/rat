@@ -84,7 +84,7 @@ U32 zConfig_getPlayerEnumIdx(U32 _player_tag)
     return 0;
 }
 
-// UNUSED: needed to match (code from Incredibles GC, Incredibles PS2)
+// UNUSED (code from Incredibles GC, Incredibles PS2)
 void zConfig_setScenePlayer_MapEntry_Fixed(U32 sceneID, U32 _player_tag, U32 idx)
 {
     for (S32 i = 0; i < scene_player_map_max; i++) {
@@ -120,7 +120,7 @@ void zConfig_setScenePlayer_MapEntry(U32 sceneID, U32 _player_tag)
     scene_player_map_max++;
 }
 
-// UNUSED: needed to match (code from Incredibles GC, Incredibles PS2)
+// UNUSED (code from Incredibles GC, Incredibles PS2)
 U32 zConfig_findNextScene(U32 sceneID, U32 numChars, U32& startIdx)
 {
     xASSERT(numChars && numChars < 5);

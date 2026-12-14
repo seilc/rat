@@ -308,7 +308,7 @@ public:
     virtual void AddActionTransitions(xAnimTable* table); // UNUSED
 
     U32 DodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim); // UNUSED
-    // UNUSED: needed to match (speculative code)
+    // UNUSED (reconstruction)
     static U32 anDodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim, void*) { return ((zRemyPlayerDodge*)anim->State->CallbackData)->DodgePickupCheck(tran, anim); }
 };
 

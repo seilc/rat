@@ -336,7 +336,7 @@ AnimViewerStates::AnimViewerStates()
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 S32 AnimViewerStates::IndexOf(const char* stateName)
 {
     for (S32 i = 0; i < NumStates(); i++) {

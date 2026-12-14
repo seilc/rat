@@ -108,7 +108,7 @@ const zCameraCurve::BeadInfo& zCameraCurve::Follower::InterpBeadInfo(bool wantPl
     return mInfo;
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zCameraCurve::Follower::GetPathDirection(xVec3& direction, eCamCurve whichCurve)
 {
     mCurves->Curve(whichCurve)->evaluate(mInfo.mCurveU[whichCurve], 1, direction);

@@ -50,7 +50,7 @@ bool zNPCMove::has_mesh()
     return owner->navigation_behavior && owner->navigation_behavior->HasNavmesh();
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zNPCMove::check_movement(F32 dt)
 {
     if (!has_mesh()) {

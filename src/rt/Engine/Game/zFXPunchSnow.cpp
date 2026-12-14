@@ -12,7 +12,7 @@
 #include "zGlobals.h"
 #include "zHashes.h"
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFX::punch_snow::scene_setup()
 {
     RwTexture* texture = (RwTexture*)xSTFindAsset(HASH_snowflakes);
@@ -30,7 +30,7 @@ void zFX::punch_snow::scene_setup()
     system_id = xPARTICLEBATCHADDSYSTEM_NAMED(batch_system, "punch_snow");
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 void zFX::punch_snow::emit(const xVec3& position, const xVec3&, F32& emit_remaining, const xVec3& velocity, F32 dt,
                            config* cfg)
 {
@@ -81,7 +81,7 @@ void zFX::punch_snow::emit(const xVec3& position, const xVec3&, F32& emit_remain
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 S32 zFX::punch_snow::update(U8* mem, S32 count, ptank_pool& pool_, F32 dt, void*)
 {
     ptank_pool__pos_color_size_rot_uv2& pool = (ptank_pool__pos_color_size_rot_uv2&)pool_;

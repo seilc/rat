@@ -719,7 +719,7 @@ void zPlayer::CollideTrigger(xScene* sc)
     }
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 F32 zPlayer::GetEndFadeDistance()
 {
     return zPlayerConstrainer::GetFarWall() + EXTRA_END_FADE_DIST;
@@ -1774,7 +1774,7 @@ void zPlayer::Render_Reticle(xEnt*)
     }
 }
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 U32 zPlayer::DepenQuery(xEnt* p, xEnt*, xScene*, F32, xCollis* coll)
 {
     if (((zPlayer*)p)->CanTakeDamage()) {
@@ -2923,7 +2923,7 @@ void zPlayer::NPCAttackerAddPrvt(zNPC::zNPCCommon* addAttacker, S32 listIdx)
     npcAttacker[listIdx].npcAttacker[idx] = addAttacker;
 }
 
-// UNUSED: needed to match (code from RotU GC)
+// UNUSED (code from RotU GC)
 zNPC::zNPCCommon* zPlayer::NPCAttackerGet(ezNPCAttackerType inType, S32 idx)
 {
     xASSERT(idx >= 0 && idx < npcAttacker[ inType ].npcAttackerTotal);

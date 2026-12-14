@@ -8,7 +8,7 @@
 #include "zICompNPCEntity.h"
 #include "zPlayerContainer.h"
 
-// UNUSED: needed to match (speculative code)
+// UNUSED (reconstruction)
 void zTimerState::Setup(S32 nextStateEnum, F32 time)
 {
     stateEnumToGo = nextStateEnum;
