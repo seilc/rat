@@ -1384,7 +1384,7 @@ void xSndMgrFade(xSndHandle& hSound, F32 fadeTime, F32 destVolume)
         xSndMgrFade(hSound, fadeTime, vp->vol, destVolume);
 }
 
-// UNUSED (code from Incredibles GC)
+// UNUSED (reconstruction)
 void xSndMgrFadeOff(xSndHandle& hSound, F32 fadeTime)
 {
     if (hSound == XSNDMGR_INVALID_SND_HANDLE) {
