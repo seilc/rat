@@ -157,13 +157,38 @@ turns the player's controls off and on instead of showing the overlay.
 
 ## Code style
 
-The game code is formatted by hand, not with clang-format, and some of it looks inconsistent on purpose. The `DEBUG`
-build records which source line each piece of code came from, and the layout follows that where it can. For example,
-an `if` without braces on one line, or two statements on one line, usually means the original source had them that
-way. Assert conditions are spelled exactly as the original assert messages show them (`0==xSTFindAsset(...)`).
+The game code is formatted by hand, not with clang-format. The `DEBUG` build records which source line each piece of
+code came from, and the layout follows it wherever it can. Some code looks inconsistent because of that, on purpose:
 
-Please don't run an auto-formatter over the C/C++ source. New code uses 4-space indents, puts function braces on their
-own line, and keeps control-statement braces on the same line.
+- **Two statements on one line.** The original had them on one line.
+  ```cpp
+  if (m->asset->bezIndex != 1) return; if (m->spl) return;
+  ```
+- **No blank line where you'd expect one.** The original had none there, between statements or between functions.
+  ```cpp
+      xMovePoint* previousOption;
+      xASSERT_L(218, m);
+  ```
+  ```cpp
+  }
+  void xMat3x3RotY(xMat3x3* m, F32 t)
+  ```
+- **Very long lines.** A statement the original kept on one line stays on one line.
+  ```cpp
+  AramMgr[segIndex].pAramAddress = AramMgr[blockIndex].pAramAddress + AramMgr[blockIndex].uAllocByteCount;
+  ```
+- **Wrapped calls.** A call breaks across lines where the original's line numbers leave room for it.
+  ```cpp
+  pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT],
+                                            buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
+  ```
+- **Assert conditions** are spelled exactly as the original assert messages show them.
+  ```cpp
+  xASSERT_FMT_L(142, 0==xSTFindAsset(assetID, NULL), "movie assets should NOT be in memory %X", assetID);
+  ```
+
+Please don't run an auto-formatter over the C/C++ source. New code that has no line information to follow uses 4-space
+indents, puts function braces on their own line, and keeps control-statement braces on the same line.
 
 ## Source markers
 
