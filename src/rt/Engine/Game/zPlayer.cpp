@@ -1494,8 +1494,8 @@ void zPlayer::HandleEvent(xBase* from, U32 toEvent, const F32* toParam, xBase* t
     }
     case eEventKill:
         if (!IsDead()) {
-            Damage(zCombatDamageInfo(
-                from, GetMaximumHitPoints(), zHS_EXPLOSION, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
+            Damage(
+                zCombatDamageInfo(from, GetMaximumHitPoints(), zHS_EXPLOSION, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
         }
         break;
     case eEventHit:

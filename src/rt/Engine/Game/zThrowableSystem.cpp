@@ -579,11 +579,10 @@ void EmitSparks(const xVec3& start, const xVec3& dir, F32 distance, F32 dt)
                 lenPtr++;
             }
 
-            zParticleCustomEmitSpark(locList, dirList, numParticles, SPARK_LIFETIME_MIN, SPARK_LIFETIME_RAND, SPARK_SIZE_MIN,
-                                     SPARK_SIZE_RAND, dt, 20.0f, -1);
-            zParticleCustomEmitGlint(locList, dirList, lenVelList, numParticles, SPARK_LIFETIME_MIN, SPARK_LIFETIME_RAND,
-                                     SPARK_SIZE_MIN, SPARK_SIZE_RAND, GLINT_LENGTH_MIN, GLINT_LENGTH_RAND,
-                                     GLINT_LENGTH_CLAMP_MIN, GLINT_LENGTH_CLAMP_RAND, dt, 20.0f, -1);
+            zParticleCustomEmitSpark(locList, dirList, numParticles, SPARK_LIFETIME_MIN,
+                                     SPARK_LIFETIME_RAND, SPARK_SIZE_MIN, SPARK_SIZE_RAND, dt, 20.0f, -1);
+            zParticleCustomEmitGlint(locList, dirList, lenVelList, numParticles, SPARK_LIFETIME_MIN,
+                                     SPARK_LIFETIME_RAND, SPARK_SIZE_MIN, SPARK_SIZE_RAND, GLINT_LENGTH_MIN, GLINT_LENGTH_RAND, GLINT_LENGTH_CLAMP_MIN, GLINT_LENGTH_CLAMP_RAND, dt, 20.0f, -1);
         }
 
         xMEMPOPTEMP(lenVelList);
@@ -1123,8 +1122,8 @@ void zThrowableSystemUpdate(F32 dt)
                     }
                 }
             }
-            else if (zThrowableSystemHandleCollision(thr.property, thr.object, (xEnt*)sws.optr, &sws.worldPos,
-                                                     &sws.worldContact, &thr.velocity, thr.upgradeLevel)) {
+            else if (zThrowableSystemHandleCollision(thr.property, thr.object, (xEnt*)sws.optr,
+                                                     &sws.worldPos, &sws.worldContact, &thr.velocity, thr.upgradeLevel)) {
                 DestroyThrow(thr);
                 continue;
             }
@@ -1170,8 +1169,8 @@ bool zThrowableSystemHandleCollision(const zThrowableProperty* property, xEnt* t
     thrown->model->Mat->pos = *(const RwV3d*)objectPos;
 
     xEntEnable(thrown);
-    U32 result = property->collideCB(blastRadius, thrown, hit, point, velocity, carryDamageMultipliers[upgradeLevel],
-                                     carryRadiusMultipliers[upgradeLevel], property->collideCBData);
+    U32 result = property->collideCB(blastRadius, thrown, hit, point, velocity,
+                                     carryDamageMultipliers[upgradeLevel], carryRadiusMultipliers[upgradeLevel], property->collideCBData);
 
     if (result & 1) {
         U32 result = property->destroyCB(thrown, property->destroyCBData, true);
@@ -1311,8 +1310,8 @@ namespace {
 bool TargetFind::AddPossibleTarget(const xEnt* ent, const xVec3* pos, U8 priority, F32 cosMaxAngle) const
 {
     F32 lengthToTarget, cosAngle;
-    if (!CanHit(boundCenter, *pos, *direction, property->maxThrowSpeed * property->maxThrowTime, cosMaxAngle,
-                &lengthToTarget, &cosAngle)) {
+    if (!CanHit(boundCenter, *pos, *direction, property->maxThrowSpeed * property->maxThrowTime,
+                cosMaxAngle, &lengthToTarget, &cosAngle)) {
         return true;
     }
 

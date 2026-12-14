@@ -704,11 +704,11 @@ void iSGMakeTimeStamp(char* str)
     OSTicksToCalendarTime(OSGetTime(), &caltym);
 
     if (zMainIsPAL())
-        sprintf(str, "%02d.%02d.%04d %02d:%02d:%02d", caltym.mday, caltym.mon + 1, caltym.year, caltym.hour,
-                caltym.min, caltym.sec);
+        sprintf(str, "%02d.%02d.%04d %02d:%02d:%02d", caltym.mday, caltym.mon + 1, caltym.year,
+                caltym.hour, caltym.min, caltym.sec);
     else
-        sprintf(str, "%02d/%02d/%04d %02d:%02d:%02d", caltym.mon + 1, caltym.mday, caltym.year, caltym.hour,
-                caltym.min, caltym.sec);
+        sprintf(str, "%02d/%02d/%04d %02d:%02d:%02d", caltym.mon + 1, caltym.mday, caltym.year,
+                caltym.hour, caltym.min, caltym.sec);
 }
 
 #if DEBUG
@@ -2374,8 +2374,8 @@ static S32 iSG_mcqa_fwrite(st_ISG_MEMCARD_DATA* mcdata, char* data, S32 n)
             amt = CARDGetXferredBytes(mcdata->myphys);
             ISG_TRACE("CARDGetXferredBytes", amt - amt_start);
 
-            DBprintf(DBML_VDBG, "ISG: Saved %d of %d [system: %d] [prior: %d]\n", amt - amt_start, n + 8192, 8192,
-                     mcdata->off_nextwrite);
+            DBprintf(DBML_VDBG, "ISG: Saved %d of %d [system: %d] [prior: %d]\n", amt - amt_start,
+                     n + 8192, 8192, mcdata->off_nextwrite);
 
             updintv = 0;
         }
@@ -2763,8 +2763,8 @@ static void iSGDB_dump_curstat(CARDStat* stat, S32 doWarn)
     DBprintf(mlvl, "\tlength           %d\n", stat->length);
     DBprintf(mlvl, "\ttime             %d\n", stat->time);
 
-    DBprintf(mlvl, "\tgameName         %c%c%c%c\n", stat->gameName[0], stat->gameName[1], stat->gameName[2],
-             stat->gameName[3]);
+    DBprintf(mlvl, "\tgameName         %c%c%c%c\n", stat->gameName[0], stat->gameName[1],
+             stat->gameName[2], stat->gameName[3]);
     DBprintf(mlvl, "\tCompany          %c%c\n", stat->company[0], stat->company[1]);
     DBprintf(mlvl, "\tbannerFormat     %d\n", stat->bannerFormat);
     DBprintf(mlvl, "\ticonAddr         %d\n", stat->iconAddr);

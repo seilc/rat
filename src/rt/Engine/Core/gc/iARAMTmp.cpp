@@ -149,8 +149,8 @@ U32 iARAMTmpBegin(U32 type, U32 max, bool doTRCCheck)
 #endif
 
         U32 owner = (U32)bp;
-        ARQPostRequest(&bp->xfer, owner, ARQ_TYPE_MRAM_TO_ARAM, ARQ_PRIORITY_HIGH, bp->base, (U32)bp->aram, size,
-                       transferDoneCB);
+        ARQPostRequest(&bp->xfer, owner, ARQ_TYPE_MRAM_TO_ARAM, ARQ_PRIORITY_HIGH, bp->base,
+                       (U32)bp->aram, size, transferDoneCB);
 
         while (bp->addr == 0) {
             if (doTRCCheck) {
@@ -248,8 +248,8 @@ void iARAMTmpEnd(U32 type, bool doTRCCheck)
         DCInvalidateRange((void*)bp->base, bp->size);
 
         U32 owner = (U32)bp;
-        ARQPostRequest(&bp->xfer, owner, ARQ_TYPE_ARAM_TO_MRAM, ARQ_PRIORITY_HIGH, (U32)bp->aram, bp->base, bp->size,
-                       transferDoneCB);
+        ARQPostRequest(&bp->xfer, owner, ARQ_TYPE_ARAM_TO_MRAM, ARQ_PRIORITY_HIGH, (U32)bp->aram,
+                       bp->base, bp->size, transferDoneCB);
 
         total += bp->size;
 

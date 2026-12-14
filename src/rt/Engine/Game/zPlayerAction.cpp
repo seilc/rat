@@ -12,14 +12,14 @@ xAnimState* zPlayerAction::NewState(xAnimTable* table, const char* name, U32 fla
 
 void zPlayerAction::NewStateMany(xAnimTable* table, const char* name, S32 howMany, U32 flags, U32 userFlags, F32 speed, F32* boneBlend, F32* timeSnap, F32 fadeRecip, U16* fadeOffset, xAnimBeforeEnterCallback beforeEnter, xAnimStateCallback stateCallback, xAnimBeforeAnimMatricesCallback beforeAnimMatrices)
 {
-    xAnimTableNewStateMany(
-        table, name, howMany, flags, userFlags, speed, boneBlend, timeSnap, fadeRecip, fadeOffset, this, beforeEnter, stateCallback, beforeAnimMatrices);
+    xAnimTableNewStateMany(table, name, howMany, flags, userFlags, speed, boneBlend, timeSnap,
+                           fadeRecip, fadeOffset, this, beforeEnter, stateCallback, beforeAnimMatrices);
 }
 
 void zPlayerAction::AddActionTransition(xAnimTable* table, const char* source, const char* dest, xAnimTransitionCallback condition, U16 priority, F32 blend, U32 flags, U32 userFlags)
 {
-    xAnimTableNewTransition(
-        table, source, dest, condition, ActionChange, flags, userFlags, 0.0f, 0.0f, priority, 0, blend);
+    xAnimTableNewTransition(table, source, dest, condition, ActionChange, flags, userFlags, 0.0f,
+                            0.0f, priority, 0, blend);
 }
 
 U32 zPlayerAction::ActionChange(xAnimTransition* tran, xAnimSingle*, void*)

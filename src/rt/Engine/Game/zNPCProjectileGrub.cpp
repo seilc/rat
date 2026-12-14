@@ -294,8 +294,8 @@ void zNPCProjectileGrub::Collide(const xVec3& dpos, F32)
 void zNPCProjectileGrub::Explode(bool inflictDamage, const xEnt* ent)
 {
     if (inflictDamage)
-        sphere_damage(owner, position, GRUB_EXPLOSION_RADIUS, damage, damage, damage, GRUB_AWAY_KNOCKBACK,
-                      GRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE);
+        sphere_damage(owner, position, GRUB_EXPLOSION_RADIUS, damage, damage, damage,
+                      GRUB_AWAY_KNOCKBACK, GRUB_UP_KNOCKBACK, zHS_ENEMY_DAMAGE);
     if (ent && ent->baseType == eBaseTypePlayer)
         zNPCProjectileGrubArc::Emit(arc_emit_remaining, &zNPCProjectileGrubArcPlayerConfig, ent->model);
     else if (ent && ent->baseType == eBaseTypeNPC)

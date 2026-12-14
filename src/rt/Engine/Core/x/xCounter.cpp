@@ -39,10 +39,7 @@ void on_update_counter_tweak(const tweak_info& info)
     if (c.state == 0) msg_st = "Idle";
     else if (c.state == 1) msg_st = "{r=1}Expired{~:r}";
     else msg_st = "???";
-    sprintf(c.stats, "{f=2}{w*.5}{h*.5}%d/%d %s %s",
-            c.count,
-            c.asset->count,
-            msg_st,
+    sprintf(c.stats, "{f=2}{w*.5}{h*.5}%d/%d %s %s", c.count, c.asset->count, msg_st,
             xBaseIsEnabled(&c) ? "Enabled" : "{r=1}Disabled{~:r}");
 }
 

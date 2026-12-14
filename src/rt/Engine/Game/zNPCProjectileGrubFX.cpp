@@ -1045,9 +1045,8 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
                 scale = sBigHitExplosions[i].radius;
             }
             xVec3 position = sBigHitExplosions[i].ffeMat.pos;
-            sphere_damage(
-                sBigHitExplosions[i].owner, position, scale, sBigHitExplosions[i].damage, sBigHitExplosions[i].damage,
-                sBigHitExplosions[i].damage, BIG_HIT_AWAY_KNOCKBACK, BIG_HIT_UP_KNOCKBACK, zHS_ENEMY_FLYBACK);
+            sphere_damage(sBigHitExplosions[i].owner, position, scale, sBigHitExplosions[i].damage,
+                          sBigHitExplosions[i].damage, sBigHitExplosions[i].damage, BIG_HIT_AWAY_KNOCKBACK, BIG_HIT_UP_KNOCKBACK, zHS_ENEMY_FLYBACK);
             xMat4x3 model_mat = sBigHitExplosions[i].ffeMat;
             model_mat.right *= scale;
             model_mat.up *= scale;

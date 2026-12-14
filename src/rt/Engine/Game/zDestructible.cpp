@@ -293,8 +293,8 @@ void zDestructibleAsset_Reset(zDestructible*& dest, xEnt* ent)
 
     xDestructibleAssetState* d_states = (xDestructibleAssetState*)&dest->asset->states;
     for (U32 i = 0; i < dest->asset->nstates; i++) {
-        xASSERT_FMT_L(378, d_states->modelID, "Must have a model for state %i for destructable asset 0x%X tied to entity 0x%x",
-                      i, dest->asset->id, ent->asset->id);
+        xASSERT_FMT_L(378, d_states->modelID,
+                      "Must have a model for state %i for destructable asset 0x%X tied to entity 0x%x", i, dest->asset->id, ent->asset->id);
         RpAtomic* imodel = (RpAtomic*)xSTFindAsset(d_states->modelID);
         if (imodel) {
             xASSERT_L(383, dest->dstates[i].model);

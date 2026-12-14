@@ -246,8 +246,8 @@ bool zSparkEmitter::EmitSparksLine(const zSparkEmitterAsset& emitData, const xVe
         xVec3 emitPos, linevec;
         linevec.Sub(endpos, startpos);
         emitPos.AddScale(startpos, linevec, fraction);
-        retValue &= EmitSparks(emitOneData, emitPos, dir, begindt - fraction * (begindt - enddt), sparkSystemId,
-                               glintSystemId, sound);
+        retValue &= EmitSparks(emitOneData, emitPos, dir, begindt - fraction * (begindt - enddt),
+                               sparkSystemId, glintSystemId, sound);
     }
     return retValue;
 }
@@ -294,13 +294,11 @@ bool zSparkEmitter::EmitSparks(const zSparkEmitterAsset& emitData, const xVec3& 
         lenPtr++;
     }
 
-    zParticleCustomEmitSpark(locList, dirList, num_particles, emitData.lifetime_min, emitData.lifetime_rand,
-                             emitData.size_min, emitData.size_rand, dt, emitData.gravity, sparkSystemId);
+    zParticleCustomEmitSpark(locList, dirList, num_particles, emitData.lifetime_min,
+                             emitData.lifetime_rand, emitData.size_min, emitData.size_rand, dt, emitData.gravity, sparkSystemId);
 
     zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, emitData.lifetime_min,
-                             emitData.lifetime_rand, emitData.size_min, emitData.size_rand,
-                             emitData.glint.length_min, emitData.glint.length_rand, emitData.glint.length_max,
-                             emitData.glint.length_rand, dt, emitData.gravity, glintSystemId);
+                             emitData.lifetime_rand, emitData.size_min, emitData.size_rand, emitData.glint.length_min, emitData.glint.length_rand, emitData.glint.length_max, emitData.glint.length_rand, dt, emitData.gravity, glintSystemId);
 
     xMEMPOPTEMP(lenVelList);
     xMEMPOPTEMP(dirList);

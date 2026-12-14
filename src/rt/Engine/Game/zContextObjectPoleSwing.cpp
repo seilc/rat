@@ -56,8 +56,7 @@ void zContextObjectPoleSwing::Setup()
         length = asset->length;
     } else {
         xASSERT_FMT_L(75, pole->bound.type == k_XBOUNDTYPE_OBB,
-                      "Pole object %s should have an object oriented bounding box for its bound",
-                      xSceneID2Name(xglobals->sceneCur, pole->id));
+                      "Pole object %s should have an object oriented bounding box for its bound", xSceneID2Name(xglobals->sceneCur, pole->id));
 
         xBox& box = pole->bound.box.box;
         length = box.upper.z - box.lower.z;

@@ -596,8 +596,8 @@ bool iSndPlay(xSndVoiceInfo* vp)
 
                 vp->ps.pStream = FSOUND_Stream_Open(hipname, uOpenMode, nOffsetToStartStream, nStreamSize);
                 if (!vp->ps.pStream) {
-                    xASSERT_FMT_L(826, vp->ps.pStream, "iSndPlay: FSOUND_Stream_Open failed, name = %s\n",
-                                  xSTAssetName(vp->assetID));
+                    xASSERT_FMT_L(826, vp->ps.pStream,
+                                  "iSndPlay: FSOUND_Stream_Open failed, name = %s\n", xSTAssetName(vp->assetID));
                     goto failed;
                 }
 #if DEBUG

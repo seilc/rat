@@ -123,8 +123,8 @@ namespace
                 else
                     ring::fade_out_time = 1.0f - ring::fade_in_time;
             }
-            compute_cubic_coeff(ring::alpha_coeff1, ring::alpha_coeff2, ring::alpha_coeff3, ring::fade_in_time,
-                                1.0f - ring::fade_out_time);
+            compute_cubic_coeff(ring::alpha_coeff1, ring::alpha_coeff2, ring::alpha_coeff3,
+                                ring::fade_in_time, 1.0f - ring::fade_out_time);
         }
         void on_refresh_dirt_system(const tweak_info&)
         {

@@ -273,8 +273,7 @@ void xParEmitterEmitEntity(xPar* p, xParEmitterAsset* a, F32, xEnt* ent)
         if (model->Flags & ModelInstance_Unk0x8000) continue;
         RpGeometry* geom = RpAtomicGetGeometry(model->Data);
         xASSERT_FMT_L(404, RpMorphTargetGetVertices(RpGeometryGetMorphTarget(geom, 0)) != 0,
-                      "Can't volume emit from a pre-instanced model. Emitter: %s, Volume entity: %s",
-                      xSTAssetNameOrID(a), xSTAssetNameOrID(a->e_volume.emit_volumeID));
+                      "Can't volume emit from a pre-instanced model. Emitter: %s, Volume entity: %s", xSTAssetNameOrID(a), xSTAssetNameOrID(a->e_volume.emit_volumeID));
         size += RpGeometryGetNumVertices(geom);
     }
 

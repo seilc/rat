@@ -27,8 +27,8 @@ void xQuickCullInit(xQCControl* ctrl, F32 xmin, F32 ymin, F32 zmin, F32 xmax, F3
     ctrl->world_zsz = zmax - zmin;
 
     if (ctrl->world_xsz <= 0.0f || ctrl->world_ysz <= 0.0f || ctrl->world_zsz <= 0.0f) {
-        iprintf("xQuickCullInit: invalid box <%f %f %f><%f %f %f>\n",
-                xmin, ymin, zmin, xmax, ymax, zmax);
+        iprintf("xQuickCullInit: invalid box <%f %f %f><%f %f %f>\n", xmin, ymin, zmin, xmax, ymax,
+                zmax);
         ctrl->world_xsz = ctrl->world_ysz = ctrl->world_zsz = 1.0f;
     }
 
@@ -47,9 +47,8 @@ void xQuickCullInit(xQCControl* ctrl, F32 xmin, F32 ymin, F32 zmin, F32 xmax, F3
 void xQuickCullInit(xQCControl* ctrl, const xBox* box)
 {
     xASSERT_L(129, box);
-    xQuickCullInit(ctrl,
-                   box->lower.x, box->lower.y, box->lower.z,
-                   box->upper.x, box->upper.y, box->upper.z);
+    xQuickCullInit(ctrl, box->lower.x, box->lower.y, box->lower.z, box->upper.x, box->upper.y,
+                   box->upper.z);
 }
 
 S32 xQuickCullIsects(const xQCData* a, const xQCData* b)
@@ -191,16 +190,15 @@ void xQuickCullForEverything(xQCData* q)
 #if DEBUG
 void xQuickCullDebugCB()
 {
-    xprintf("world_min=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xmin, xqc_def_ctrl.world_ymin, xqc_def_ctrl.world_zmin);
-    xprintf("world_max=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xmax, xqc_def_ctrl.world_ymax, xqc_def_ctrl.world_zmax);
-    xprintf("world_sz=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xsz, xqc_def_ctrl.world_ysz, xqc_def_ctrl.world_zsz);
-    xprintf("block_sz=<%.3f %.3f %.3f>\n",
-            xqc_def_ctrl.world_xsz / 254.0f, xqc_def_ctrl.world_ysz / 254.0f, xqc_def_ctrl.world_zsz / 254.0f);
-    xprintf("cull ratio: %.4f%% (%d/%d)\n",
-            dbg_culls * 100.0f / dbg_comps, dbg_culls, dbg_comps);
+    xprintf("world_min=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xmin, xqc_def_ctrl.world_ymin,
+            xqc_def_ctrl.world_zmin);
+    xprintf("world_max=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xmax, xqc_def_ctrl.world_ymax,
+            xqc_def_ctrl.world_zmax);
+    xprintf("world_sz=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xsz, xqc_def_ctrl.world_ysz,
+            xqc_def_ctrl.world_zsz);
+    xprintf("block_sz=<%.3f %.3f %.3f>\n", xqc_def_ctrl.world_xsz / 254.0f,
+            xqc_def_ctrl.world_ysz / 254.0f, xqc_def_ctrl.world_zsz / 254.0f);
+    xprintf("cull ratio: %.4f%% (%d/%d)\n", dbg_culls * 100.0f / dbg_comps, dbg_culls, dbg_comps);
 }
 
 void xQuickCullDebugUpdate()

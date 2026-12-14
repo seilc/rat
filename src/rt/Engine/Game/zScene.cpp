@@ -1827,9 +1827,8 @@ namespace DBG_Persist
     {
         if (logSwitches) {
             if (bt != typ_lastBase) {
-                iprintf("Persist Type Switch: Tally Mark %d\n\tFrom %16s[%3d] (cnt: %d)\n\tTo   %16s[%3d] (cnt: %d)\n",
-                        xser->DBCurTally(), zBaseTypeName(typ_lastBase), typ_lastBase, cnt_saver[typ_lastBase],
-                        zBaseTypeName(bt), bt, cnt_saver[bt]);
+                iprintf(
+                    "Persist Type Switch: Tally Mark %d\n\tFrom %16s[%3d] (cnt: %d)\n\tTo   %16s[%3d] (cnt: %d)\n", xser->DBCurTally(), zBaseTypeName(typ_lastBase), typ_lastBase, cnt_saver[typ_lastBase], zBaseTypeName(bt), bt, cnt_saver[bt]);
                 typ_lastBase = bt;
             }
         }
@@ -1839,8 +1838,8 @@ namespace DBG_Persist
     {
         if (logEachItem) {
             S32 diff = xser->DBCurTally() - indyTallyLast;
-            iprintf("%-30s: Item Size %4d  Sum Total %4d\n", xSceneID2Name(xglobals->sceneCur, aid_item), diff,
-                    xser->DBCurTally());
+            iprintf("%-30s: Item Size %4d  Sum Total %4d\n",
+                    xSceneID2Name(xglobals->sceneCur, aid_item), diff, xser->DBCurTally());
             indyTallyLast = xser->DBCurTally();
         }
     }
@@ -4436,8 +4435,8 @@ static void add_texture_tweaks()
         if (texture) {
             char tweak_name[128];
             sprintf(tweak_name, "Assets|Textures|%s\002", label_buffer);
-            sprintf(tweak_buffer, "{f=2}{w*.5}{h*.5}%3dx%3dx%2d\t{c=ffffffff}{tex:0x%08X;scale=screen_height;dst=0,.01,.15,.15;off=.15,.16}",
-                    texture->raster->width, texture->raster->height, texture->raster->depth, info.aid);
+            sprintf(tweak_buffer,
+                    "{f=2}{w*.5}{h*.5}%3dx%3dx%2d\t{c=ffffffff}{tex:0x%08X;scale=screen_height;dst=0,.01,.15,.15;off=.15,.16}", texture->raster->width, texture->raster->height, texture->raster->depth, info.aid);
 
             xTWEAK_MESSAGE(tweak_name, tweak_buffer, NULL, NULL, 0x2);
             sprintf(tweak_name, "Assets|Texture Settings|%s\002", label_buffer);

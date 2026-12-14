@@ -574,12 +574,12 @@ void main(S32 argc, char** argv)
 #if DEBUG || RELEASE
     if (globals.PlaybackMode) {
         S32 secs = PLAYBACK_BUFFER_KB * 1024 / sizeof(PlaybackStruct) * 2 * SECS_PER_VBLANK;
-        iprintf("### Allocating %d KB playback buffers, you have %2d:%2d of playback time\n", PLAYBACK_BUFFER_KB,
-                secs / 60, secs % 60);
+        iprintf("### Allocating %d KB playback buffers, you have %2d:%2d of playback time\n",
+                PLAYBACK_BUFFER_KB, secs / 60, secs % 60);
 
         for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE; i++) {
-            globals.PlaybackFrames[i].PlaybackBuf = (PlaybackStruct*)RwMallocL(PLAYBACK_BUFFER_KB * 1024,
-                                                                               rwMEMHINTDUR_NADURATION, 1117);
+            globals.PlaybackFrames[i].PlaybackBuf = (PlaybackStruct*)RwMallocL(
+                PLAYBACK_BUFFER_KB * 1024, rwMEMHINTDUR_NADURATION, 1117);
             xASSERT_FMT_L(1121, ( globals.PlaybackFrames[i].PlaybackBuf != NULL ),
                           "Can't allocate %d KB for playback buffer", PLAYBACK_BUFFER_KB);
             memset(globals.PlaybackFrames[i].PlaybackBuf, 0, PLAYBACK_BUFFER_KB * 1024);
@@ -706,14 +706,14 @@ static void zMainParseINIGlobals(xIniFile* ini)
     GCN_DEMO_PARAM = xIniGetInt(ini, "GCNDemo", 0);
 
     if (GCN_DEMO_PARAM)
-        SCENE_ID_MNU_INGAME = IDTAG(xIniGetString(ini, "MNUD", "MNUD")[0], xIniGetString(ini, "MNUD", "MNUD")[1],
-                                    xIniGetString(ini, "MNUD", "MNUD")[2], xIniGetString(ini, "MNUD", "MNUD")[3]);
+        SCENE_ID_MNU_INGAME = IDTAG(xIniGetString(ini, "MNUD", "MNUD")[0],
+                                    xIniGetString(ini, "MNUD", "MNUD")[1], xIniGetString(ini, "MNUD", "MNUD")[2], xIniGetString(ini, "MNUD", "MNUD")[3]);
     else
-        SCENE_ID_MNU_INGAME = IDTAG(xIniGetString(ini, "MNUI", "MNUI")[0], xIniGetString(ini, "MNUI", "MNUI")[1],
-                                    xIniGetString(ini, "MNUI", "MNUI")[2], xIniGetString(ini, "MNUI", "MNUI")[3]);
+        SCENE_ID_MNU_INGAME = IDTAG(xIniGetString(ini, "MNUI", "MNUI")[0],
+                                    xIniGetString(ini, "MNUI", "MNUI")[1], xIniGetString(ini, "MNUI", "MNUI")[2], xIniGetString(ini, "MNUI", "MNUI")[3]);
     const char* SCENE_ID_MNU_START_TEXT = xIniGetString(ini, "MNUS", "MNUS");
-    SCENE_ID_MNU_START = IDTAG(SCENE_ID_MNU_START_TEXT[0], SCENE_ID_MNU_START_TEXT[1], SCENE_ID_MNU_START_TEXT[2],
-                               SCENE_ID_MNU_START_TEXT[3]);
+    SCENE_ID_MNU_START = IDTAG(SCENE_ID_MNU_START_TEXT[0], SCENE_ID_MNU_START_TEXT[1],
+                               SCENE_ID_MNU_START_TEXT[2], SCENE_ID_MNU_START_TEXT[3]);
 
     const char* videosys = "";
     videosys = xIniGetString(ini, "VideoSystem", "");
@@ -873,8 +873,8 @@ static void zMainLoop()
 
     zSceneLoadPackFile(SCENE_ID_MNU_INGAME, XST_OPTS_HIP, false);
 
-    static U32 gameSceneID = IDTAG(globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2],
-                                   globals.sceneStart[3]);
+    static U32 gameSceneID = IDTAG(globals.sceneStart[0], globals.sceneStart[1],
+                                   globals.sceneStart[2], globals.sceneStart[3]);
 
     xMemPushBase();
 
@@ -1174,9 +1174,7 @@ static void zMainReadMemReserveINI(const char* iniName)
                 }
             } else {
                 zConfigSetSceneMemReserveMapEntry(
-                    IDTAG(toupper(ini->Values[j].tok[0]), toupper(ini->Values[j].tok[1]),
-                          toupper(ini->Values[j].tok[2]), toupper(ini->Values[j].tok[3])),
-                    atoi(ini->Values[j].val));
+                    IDTAG(toupper(ini->Values[j].tok[0]), toupper(ini->Values[j].tok[1]), toupper(ini->Values[j].tok[2]), toupper(ini->Values[j].tok[3])), atoi(ini->Values[j].val));
             }
         }
     }
@@ -1269,8 +1267,8 @@ const char* zStealthDebugGetAssertionInfo()
 
     char playerstring[16];
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        sprintf(playerstring, "%c%c%c%c", globals.playerTag[i] >> 24, (globals.playerTag[i] >> 16) & 0xFF,
-                (globals.playerTag[i] >> 8) & 0xFF, globals.playerTag[i] & 0xFF);
+        sprintf(playerstring, "%c%c%c%c", globals.playerTag[i] >> 24,
+                (globals.playerTag[i] >> 16) & 0xFF, (globals.playerTag[i] >> 8) & 0xFF, globals.playerTag[i] & 0xFF);
     }
 
     static char buffer[128];
@@ -1281,8 +1279,8 @@ const char* zStealthDebugGetAssertionInfo()
 #else
     const char* config = "MASTER";
 #endif
-    sprintf(buffer, "%d %d\t%s\t%c%c%c%c\t%.4f %.4f %.4f\t%s", BUILDNUM, 0, config, sceneStr[3], sceneStr[2],
-            sceneStr[1], sceneStr[0], pos.x, pos.y, pos.z, playerstring);
+    sprintf(buffer, "%d %d\t%s\t%c%c%c%c\t%.4f %.4f %.4f\t%s", BUILDNUM, 0, config, sceneStr[3],
+            sceneStr[2], sceneStr[1], sceneStr[0], pos.x, pos.y, pos.z, playerstring);
     return buffer;
 }
 

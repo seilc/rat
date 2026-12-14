@@ -2022,8 +2022,8 @@ void zCommonPlayer::InitCombat(zCombatAttack* attackTableStates, U16 attackTable
     zCombat* combat = GetCombat();
 
     combat->Setup(GetHierarchyBoundInitData(), 0);
-    combat->Init(GetHierarchyBoundInitData(), GetHierarchyMasterRadius(), attackTableStates, attackTableStateCount,
-                 HIT_POINT_LEVEL[powerUpTbl[3]], 1.0f, "Player", GetBoneNames(), -1);
+    combat->Init(GetHierarchyBoundInitData(), GetHierarchyMasterRadius(), attackTableStates,
+                 attackTableStateCount, HIT_POINT_LEVEL[powerUpTbl[3]], 1.0f, "Player", GetBoneNames(), -1);
 
     combat->envCollisionCB = envCollisionCB;
 }
@@ -2807,10 +2807,10 @@ bool zCommonPlayer::AutoDampenControls(F32* angle, F32* mag, F32)
     xFuncPiece pathX, pathZ;
     pathX.next = NULL;
     pathZ.next = NULL;
-    xFuncPiece_EndPointsAllInitial(&pathX, 0.0f, maxParam, autoMovePointer->loc.x, model->Mat->pos.x, -finalAim.x,
-                                   0.0f);
-    xFuncPiece_EndPointsAllInitial(&pathZ, 0.0f, maxParam, autoMovePointer->loc.z, model->Mat->pos.z, -finalAim.z,
-                                   0.0f);
+    xFuncPiece_EndPointsAllInitial(&pathX, 0.0f, maxParam, autoMovePointer->loc.x,
+                                   model->Mat->pos.x, -finalAim.x, 0.0f);
+    xFuncPiece_EndPointsAllInitial(&pathZ, 0.0f, maxParam, autoMovePointer->loc.z,
+                                   model->Mat->pos.z, -finalAim.z, 0.0f);
 
     xFuncPiece_Derivative(&pathX, &pathX);
     xFuncPiece_Derivative(&pathZ, &pathZ);
@@ -3071,8 +3071,8 @@ void zCommonPlayer::Update_Ledge(F32 dt)
 #if DEBUG || RELEASE
     if (drawLedgeTests) {
         xDrawSetColor(g_RED);
-        xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x, nfpoly.box.upper.y,
-                 nfpoly.box.upper.z);
+        xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x,
+                 nfpoly.box.upper.y, nfpoly.box.upper.z);
     }
 #endif
 
@@ -3088,8 +3088,8 @@ void zCommonPlayer::Update_Ledge(F32 dt)
 #if DEBUG || RELEASE
             if (drawLedgeTests) {
                 xDrawSetColor(g_GREEN);
-                xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x,
-                         nfpoly.box.upper.y, nfpoly.box.upper.z);
+                xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z,
+                         nfpoly.box.upper.x, nfpoly.box.upper.y, nfpoly.box.upper.z);
             }
 #endif
 
@@ -3236,8 +3236,8 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
 #if DEBUG || RELEASE
     if (drawLedgeTests) {
         xDrawSetColor(g_BLUE);
-        xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x, nfpoly.box.upper.y,
-                 nfpoly.box.upper.z);
+        xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x,
+                 nfpoly.box.upper.y, nfpoly.box.upper.z);
     }
 #endif
 
@@ -3263,8 +3263,8 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
 #if DEBUG || RELEASE
     if (drawLedgeTests) {
         xDrawSetColor(g_PIMP_GOLD);
-        xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x, nfpoly.box.upper.y,
-                 nfpoly.box.upper.z);
+        xDrawBox(nfpoly.box.lower.x, nfpoly.box.lower.y, nfpoly.box.lower.z, nfpoly.box.upper.x,
+                 nfpoly.box.upper.y, nfpoly.box.upper.z);
     }
 #endif
 

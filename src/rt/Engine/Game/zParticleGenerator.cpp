@@ -35,12 +35,12 @@ void validate_asset(const zParticleAsset& asset, S32 asset_size)
 {
     xASSERT_L(55, asset.type == xStrHash(asset.type_name()));
 
-    xASSERT_FMT_L(58, asset.version == zParticleAsset::VERSION, "%s %s - Wrong version: %d (expected %d).  Get latest and repack.",
-                  asset.type_name(), xSTAssetName((void*)&asset), asset.version, zParticleAsset::VERSION);
+    xASSERT_FMT_L(58, asset.version == zParticleAsset::VERSION,
+                  "%s %s - Wrong version: %d (expected %d).  Get latest and repack.", asset.type_name(), xSTAssetName((void*)&asset), asset.version, zParticleAsset::VERSION);
     S32 expected_asset_size = sizeof(zParticleAsset) + max_system_asset_size + asset.linkCount * sizeof(xLinkAsset);
 
-    xASSERT_FMT_L(63, asset_size == expected_asset_size, "%s %s - Wrong asset size: %d (expected %d).  Get latest and repack.",
-                  asset.type_name(), xSTAssetName((void*)&asset), asset_size, expected_asset_size);
+    xASSERT_FMT_L(63, asset_size == expected_asset_size,
+                  "%s %s - Wrong asset size: %d (expected %d).  Get latest and repack.", asset.type_name(), xSTAssetName((void*)&asset), asset_size, expected_asset_size);
     xASSERT_L(64, asset.type == xStrHash(asset.type_name()));
     xASSERT_L(65, asset.attach_type < asset.MAX_ATTACH);
     xASSERT_L(66, asset.motion_type < asset.MAX_MOTION);
@@ -371,8 +371,8 @@ xEnt* zParticleGenerator::get_attach_entity(const zParticleAsset& asset)
 
     xBase* ent = zSceneFindObject(id);
 
-    xASSERT_FMT_L(457, (ent != 0) && xEntValidType(ent->baseType), "Particle Generator %s - attach entity is not a valid entity type: %s",
-                  xSTAssetNameOrID((void*)&asset), xSTAssetNameOrID(id));
+    xASSERT_FMT_L(457, (ent != 0) && xEntValidType(ent->baseType),
+                  "Particle Generator %s - attach entity is not a valid entity type: %s", xSTAssetNameOrID((void*)&asset), xSTAssetNameOrID(id));
     if (!ent || !xEntValidType(ent->baseType)) {
         return NULL;
     }

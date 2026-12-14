@@ -687,9 +687,8 @@ void zFrozoneBlast::emitSplashParticles(const xVec3* pos, const xVec3* normal, F
         lenPtr++;
     }
 
-    zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, glintLifetimeMin, glintLifetimeRange,
-                             glintWidth, glintWidthRand, glintLength, glintLegnthMax, glintLengthRand,
-                             glintLengthRand, dt, glintGravity, mGlintSystemID);
+    zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, glintLifetimeMin,
+                             glintLifetimeRange, glintWidth, glintWidthRand, glintLength, glintLegnthMax, glintLengthRand, glintLengthRand, dt, glintGravity, mGlintSystemID);
 
     xMEMPOPTEMP(lenVelList);
     xMEMPOPTEMP(dirList);

@@ -68,8 +68,8 @@ eError xDebugLink::UpdateSceneObject(char* receivedBuffer)
     asset = (char*)xSTFindAsset(mAssetToUpdate, &oldAssetSize);
     if (asset) {
         if (oldAssetSize != mAssetDataReceivedSize) {
-            xDebugLinkPrintf("Asset size mismatch! Data received was (%d) and scene reports asset size as (%d).\n",
-                             mAssetDataReceivedSize, oldAssetSize);
+            xDebugLinkPrintf(
+                "Asset size mismatch! Data received was (%d) and scene reports asset size as (%d).\n", mAssetDataReceivedSize, oldAssetSize);
 
             xDebugLinkPrintf("Getting asset node...\n");
             assetNode = xSTFindAssetNode(mAssetToUpdate, NULL);
@@ -314,8 +314,8 @@ void xDebugLink::Update(F32)
         if (mConnected) {
             if (strcmpi(command, "__CONNECT__") == 0 && strlen(mConnectedComputer) != 0 &&
                 strcmpi(argv[0], mConnectedComputer) != 0) {
-                sprintf(responseString, "Already connected to [%s]. Can not accept connection from [%s]!",
-                        mConnectedComputer, argv[0]);
+                sprintf(responseString,
+                        "Already connected to [%s]. Can not accept connection from [%s]!", mConnectedComputer, argv[0]);
                 continue;
             }
 

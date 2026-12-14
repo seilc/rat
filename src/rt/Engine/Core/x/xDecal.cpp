@@ -1629,8 +1629,8 @@ namespace
         if (immediate_indices_used > 0) {
             RwIm3DVertex* verts = gRenderBuffer.m_vertex;
             U16* indices = gRenderBuffer.m_index;
-            xIMRenderIndexedLegacy(verts, immediate_verts_used, (const RwMatrix*)mat, rwPRIMTYPETRILIST, indices,
-                                   immediate_indices_used);
+            xIMRenderIndexedLegacy(verts, immediate_verts_used, (const RwMatrix*)mat,
+                                   rwPRIMTYPETRILIST, indices, immediate_indices_used);
             immediate_verts_used = immediate_indices_used = 0;
         }
     }

@@ -180,8 +180,8 @@ void zFrostIcicle::DecalCreateAtomicCB(RpAtomic* atomic, const xMat4x3* driver, 
     S32 tri_size = RpGeometryGetNumTriangles(geom);
 
     for (S32 i = 0; i < tri_size; i++, tris++) {
-        ProcessTriangle(&verts[tris->vertIndex[0]], &verts[tris->vertIndex[1]], &verts[tris->vertIndex[2]], driver,
-                        driver_ent, context);
+        ProcessTriangle(&verts[tris->vertIndex[0]], &verts[tris->vertIndex[1]],
+                        &verts[tris->vertIndex[2]], driver, driver_ent, context);
     }
 }
 
@@ -190,8 +190,8 @@ void zFrostIcicle::DecalCreateVertListCB(const xVec3* verts, const U16* vertInde
                                          const xMat4x3* driver, const xEnt* driver_ent, void* context)
 {
     for (S32 i = 0; i < vertIndexSize; i += 3) {
-        ProcessTriangle(&verts[vertIndexes[i]], &verts[vertIndexes[i + 1]], &verts[vertIndexes[i + 2]], driver,
-                        driver_ent, context);
+        ProcessTriangle(&verts[vertIndexes[i]], &verts[vertIndexes[i + 1]],
+                        &verts[vertIndexes[i + 2]], driver, driver_ent, context);
     }
 }
 

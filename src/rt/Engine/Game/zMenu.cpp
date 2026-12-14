@@ -449,8 +449,8 @@ static U32 zMenuUpdateMode()
                 retVal = 0;
             }
             else if (retVal == SCENE_ID_MNU_START) {
-                retVal = IDTAG(
-                    globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2], globals.sceneStart[3]);
+                retVal = IDTAG(globals.sceneStart[0], globals.sceneStart[1], globals.sceneStart[2],
+                               globals.sceneStart[3]);
             }
         }
         time_last = elapsed1 + iTimeGet();

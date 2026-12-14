@@ -28,8 +28,8 @@ void iAsyncStart(void* (*func)(void*))
     OSInitSemaphore(&asyncSema, 1);
     needToLock = true;
 
-    OSCreateThread(&asyncThread, func, NULL, ThreadStack + sizeof(ThreadStack), sizeof(ThreadStack), 10,
-                   OS_THREAD_ATTR_DETACH);
+    OSCreateThread(&asyncThread, func, NULL, ThreadStack + sizeof(ThreadStack), sizeof(ThreadStack),
+                   10, OS_THREAD_ATTR_DETACH);
 
     OSReport("THREAD iAsyncStart: func=0x%x stack=0x%x to 0x%x\n", func, ThreadStack,
              ThreadStack + sizeof(ThreadStack));

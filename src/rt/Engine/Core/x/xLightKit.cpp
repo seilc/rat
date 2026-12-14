@@ -49,8 +49,8 @@ xLightKit* xLightKit_Prepare(void* data)
         xASSERT_L(259, currlight->color.green >= 0.0f);
         xASSERT_L(260, currlight->color.blue >= 0.0f);
         if (currlight->color.red > 1.0f || currlight->color.green > 1.0f || currlight->color.blue > 1.0f) {
-            iprintf("BOGUS LIGHT COLOR:  % 5.2f % 5.2f % 5.2f\n",
-                    currlight->color.red, currlight->color.green, currlight->color.blue);
+            iprintf("BOGUS LIGHT COLOR:  % 5.2f % 5.2f % 5.2f\n", currlight->color.red,
+                    currlight->color.green, currlight->color.blue);
 
             RwReal s = MAX3(currlight->color.red, currlight->color.green, currlight->color.blue);
             s = MAX(s, EPSILON);
@@ -58,8 +58,8 @@ xLightKit* xLightKit_Prepare(void* data)
             currlight->color.red *= s;
             currlight->color.green *= s;
             currlight->color.blue *= s;
-            iprintf("corrected to:       % 5.2f % 5.2f % 5.2f\n",
-                    currlight->color.red, currlight->color.green, currlight->color.blue);
+            iprintf("corrected to:       % 5.2f % 5.2f % 5.2f\n", currlight->color.red,
+                    currlight->color.green, currlight->color.blue);
         }
 
         switch (currlight->type) {

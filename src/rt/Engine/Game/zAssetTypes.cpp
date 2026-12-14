@@ -678,8 +678,8 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
     gxAnimUseGrowAlloc = 1;
     if (!constructor) {
         eBrainType brainType = GetBrainType(zaTbl->ConstructFunc, assetid);
-        xASSERT_DESIGN_L(RT_FIRST_PLAYABLE ? 1188 : 1187, brainType != NPC_TYPE_UNKNOWN, "ATBL %s has no associated brain!",
-                         xSceneID2Name(xglobals->sceneCur, assetid));
+        xASSERT_DESIGN_L(RT_FIRST_PLAYABLE ? 1188 : 1187, brainType != NPC_TYPE_UNKNOWN,
+                         "ATBL %s has no associated brain!", xSceneID2Name(xglobals->sceneCur, assetid));
 
         zBehaviorManager* npc_manager = NULL;
         static zPlayer* player = NULL;
@@ -756,23 +756,22 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
     }
 
     for (i = 0; table && i < zaTbl->NumStates; i++) {
-        astate = xAnimTableAddFileID(table, fList[zaState[i].FileIndex], zaState[i].StateID, zaState[i].SubStateID,
-                                     zaState[i].SubStateCount);
+        astate = xAnimTableAddFileID(table, fList[zaState[i].FileIndex], zaState[i].StateID,
+                                     zaState[i].SubStateID, zaState[i].SubStateCount);
         if (!astate) {
 #if DEBUG || RELEASE
             const char* assetName = xSTAssetName(assetid);
-            xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1343 : 1342, false, "The anim table '%s' has a state with ID 0x%08x (file index %i) that is unused. This is a waste in MASTER and can potentially cause problems in DEBUG and RELEASE. Please remove it. Thanks!",
-                          assetName ? assetName : "<unknown>", zaState[i].StateID, zaState[i].FileIndex);
+            xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1343 : 1342, false,
+                          "The anim table '%s' has a state with ID 0x%08x (file index %i) that is unused. This is a waste in MASTER and can potentially cause problems in DEBUG and RELEASE. Please remove it. Thanks!", assetName ? assetName : "<unknown>", zaState[i].StateID, zaState[i].FileIndex);
             xAnimTransition* atran;
             char* tmpstr = (char*)xMEMALLOC_L(8, 0, eMemMgrTag_Anim, 0, 1344);
             xOutWarn("ANIM", "Unknown anim state - AnimTable '%s' StateID: 0x%08X (Idx: %d)\n",
-                     (table && table->Name) ? table->Name : "<name not available>", zaState[i].StateID,
-                     zaState[i].FileIndex);
+                     (table && table->Name) ? table->Name : "<name not available>", zaState[i].StateID, zaState[i].FileIndex);
             xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1351 : 1350, debugNum < 100,
                           "Increase the size of the memory allocation for this string");
             sprintf(tmpstr, "Debug%02d", debugNum++);
-            astate = xAnimTableNewState(table, tmpstr, AnimState_EndTransition, 0x80000000, 1.0f, NULL, NULL, 0.0f, NULL,
-                                        NULL, xAnimDefaultBeforeEnter);
+            astate = xAnimTableNewState(table, tmpstr, AnimState_EndTransition, 0x80000000, 1.0f,
+                                        NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
             atran = xAnimTableNewTransition(table, tmpstr, NULL, NULL, NULL, AnimTransition_Default, 0, 0.0f, 0.0f, 0, 0, 0.2f);
             atran->Dest = table->StateList;
             xAnimTableAddFileID(table, fList[zaState[i].FileIndex], astate->ID, 0, 0);
@@ -851,10 +850,8 @@ static void* ATBL_Read(void*, U32 assetid, void* indata, U32, U32* outsize)
 
         if (state)
             for (j = 0; j < zaState[i].EffectCount; j++) {
-                xAnimEffect* effect = xAnimStateNewEffect(state, zaEffect->Flags, zaEffect->Probability,
-                                                          zaEffect->StartTime, zaEffect->EndTime,
-                                                          effectFuncList[zaEffect->EffectType],
-                                                          zaEffect->UserDataSize);
+                xAnimEffect* effect = xAnimStateNewEffect(state, zaEffect->Flags,
+                                                          zaEffect->Probability, zaEffect->StartTime, zaEffect->EndTime, effectFuncList[zaEffect->EffectType], zaEffect->UserDataSize);
                 memcpy(effect + 1, zaEffect + 1, zaEffect->UserDataSize);
                 zaEffect = (xAnimAssetEffect*)((U8*)zaEffect + zaEffect->UserDataSize + sizeof(xAnimAssetEffect));
             }

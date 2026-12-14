@@ -69,10 +69,10 @@ void xGridInit(xGrid* grid, const xBox* bounds, U16 nx, U16 nz, U8 ingrid_id)
              grid->minx, grid->maxx, grid->minz, grid->maxz);
     xOutInfo("GRID", "... grid size:             (x:%7.1f)            x (z:%7.1f)\n",
              grid->maxx - grid->minx, grid->maxz - grid->minz);
-    xOutInfo("GRID", "... cell size:             (x:%7.1f)            x (z:%7.1f)\n",
-             grid->csizex, grid->csizez);
-    xOutInfo("GRID", "... mem-used:              %d (grid) + %d (grid cells)\n",
-             sizeof(xGrid), nx * nz * sizeof(xGridBound*));
+    xOutInfo("GRID", "... cell size:             (x:%7.1f)            x (z:%7.1f)\n", grid->csizex,
+             grid->csizez);
+    xOutInfo("GRID", "... mem-used:              %d (grid) + %d (grid cells)\n", sizeof(xGrid),
+             nx * nz * sizeof(xGridBound*));
 }
 
 void xGridKill(xGrid* grid)
@@ -157,8 +157,8 @@ S32 xGridAdd(xGrid* grid, xEnt* ent)
         center = &sph->center;
         if (sph->r >= maxr) {
             xOutInfo("GRID", xFUNCTION_FMT("sphere too large (%f / %f)\n"), sph->r, maxr);
-            xOutInfo("GRID", xFUNCTION_FMT("... c=%6.1f %6.1f %6.1f, r=%6.1f\n"), center->x, center->y,
-                     center->z, sph->r);
+            xOutInfo("GRID", xFUNCTION_FMT("... c=%6.1f %6.1f %6.1f, r=%6.1f\n"), center->x,
+                     center->y, center->z, sph->r);
             S32 r = xGridAddToCell(&grid->other, &ent->gridb);
             if (r) {
                 ent->gridb.grid = grid;
@@ -176,8 +176,8 @@ S32 xGridAdd(xGrid* grid, xEnt* ent)
                    xsqr(rz) * (xsqr(bound->mat->at.x) + xsqr(bound->mat->at.y) + xsqr(bound->mat->at.z));
         if (len2 >= 4.0f * maxr * maxr) {
             xOutInfo("GRID", xFUNCTION_FMT("box too large (%f / %f)\n"), len2, xsqr(maxr));
-            xOutInfo("GRID", xFUNCTION_FMT("... %6.1f %6.1f %6.1f .. %6.1f %6.1f %6.1f\n"), bbox->box.lower.x,
-                     bbox->box.lower.y, bbox->box.lower.z, bbox->box.upper.x, bbox->box.upper.y, bbox->box.upper.z);
+            xOutInfo("GRID", xFUNCTION_FMT("... %6.1f %6.1f %6.1f .. %6.1f %6.1f %6.1f\n"),
+                     bbox->box.lower.x, bbox->box.lower.y, bbox->box.lower.z, bbox->box.upper.x, bbox->box.upper.y, bbox->box.upper.z);
 
             S32 r = xGridAddToCell(&grid->other, &ent->gridb);
             if (r) {
@@ -194,8 +194,8 @@ S32 xGridAdd(xGrid* grid, xEnt* ent)
         F32 len2 = xsqr(rx) + xsqr(rz);
         if (len2 >= 4.0f * maxr * maxr) {
             xOutInfo("GRID", xFUNCTION_FMT("box too large (%f / %f)\n"), len2, xsqr(maxr));
-            xOutInfo("GRID", xFUNCTION_FMT("... %6.1f %6.1f %6.1f .. %6.1f %6.1f %6.1f\n"), bbox->box.lower.x,
-                     bbox->box.lower.y, bbox->box.lower.z, bbox->box.upper.x, bbox->box.upper.y, bbox->box.upper.z);
+            xOutInfo("GRID", xFUNCTION_FMT("... %6.1f %6.1f %6.1f .. %6.1f %6.1f %6.1f\n"),
+                     bbox->box.lower.x, bbox->box.lower.y, bbox->box.lower.z, bbox->box.upper.x, bbox->box.upper.y, bbox->box.upper.z);
 
             S32 r = xGridAddToCell(&grid->other, &ent->gridb);
             if (r) {
@@ -263,8 +263,7 @@ void xGridUpdate(xGrid* grid, xEnt* ent)
     xGridBound* gridb = &ent->gridb;
     if (gridb->oversize != 2 && (dx != gridb->gx || dz != gridb->gz)) {
         xASSERT_FMT_L(341, !gridb->grid->iter_active,
-                      "Object %s is trying to move in the grid while a grid iteration is active. This will produce undesirable results (most likely a crash)",
-                      xSceneID2Name((xScene*)xglobals->sceneCur, ent->id));
+                      "Object %s is trying to move in the grid while a grid iteration is active. This will produce undesirable results (most likely a crash)", xSceneID2Name((xScene*)xglobals->sceneCur, ent->id));
 
         xGridBound* cur, **prev;
         prev = gridb->head;

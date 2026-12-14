@@ -616,8 +616,7 @@ void parse_tag_teleport(xtextbox::jot& j, const xtextbox&, const xtextbox&, cons
 
     xDynAsset* a = (xDynAsset*)xSTFindAsset(id);
     xASSERT_FMT_L(817, a != 0, "Talk Box %s - Cannot find teleport asset: %.*s",
-                  xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100,
-                  value_used ? ti.value.text : xSTAssetName(id));
+                  xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100, value_used ? ti.value.text : xSTAssetName(id));
     if (!a) {
         return;
     }
@@ -633,8 +632,7 @@ void parse_tag_teleport(xtextbox::jot& j, const xtextbox&, const xtextbox&, cons
         c.yaw = DEG2RAD(ta.yaw);
     } else {
         xFAIL_FMT_L(840, "Talk Box %s - Teleport asset is not a valid type: %.*s",
-                    xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100,
-                    value_used ? ti.value.text : xSTAssetName(id));
+                    xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100, value_used ? ti.value.text : xSTAssetName(id));
     }
 
     j.context_size = sizeof(teleport_context);
@@ -1197,25 +1195,23 @@ void ztalkbox::load(const asset_type& a)
     eventFunc = cb_dispatch;
     if (linkCount) link = (const xLinkAsset*)(&a + 1);
     dialog_box = (ztextbox*)zSceneFindObject(a.dialog_box);
-    xASSERT_FMT_L(1609, dialog_box != 0, "Talk Box %s - Cannot find dialog_box widget: %s", xSTAssetName((void*)&a),
-                  xSTAssetName(a.dialog_box));
-    xASSERT_FMT_L(1612, dialog_box->baseType == eBaseTypeTextBox, "Talk Box %s - dialog_box widget is not a text_box: %s",
+    xASSERT_FMT_L(1609, dialog_box != 0, "Talk Box %s - Cannot find dialog_box widget: %s",
                   xSTAssetName((void*)&a), xSTAssetName(a.dialog_box));
+    xASSERT_FMT_L(1612, dialog_box->baseType == eBaseTypeTextBox,
+                  "Talk Box %s - dialog_box widget is not a text_box: %s", xSTAssetName((void*)&a), xSTAssetName(a.dialog_box));
 
     if (!a.prompt_box) prompt_box = NULL;
     else {
         prompt_box = (ztextbox*)zSceneFindObject(a.prompt_box);
         xASSERT_FMT_L(1619, (prompt_box == 0) || (prompt_box->baseType == eBaseTypeTextBox),
-                      "Talk Box %s - prompt_box widget is not a text_box: %s", xSTAssetName((void*)&a),
-                      xSTAssetName(a.prompt_box));
+                      "Talk Box %s - prompt_box widget is not a text_box: %s", xSTAssetName((void*)&a), xSTAssetName(a.prompt_box));
     }
 
     if (!a.quit_box) quit_box = NULL;
     else {
         quit_box = (ztextbox*)zSceneFindObject(a.quit_box);
         xASSERT_FMT_L(1627, (quit_box == 0) || (quit_box->baseType == eBaseTypeTextBox),
-                      "Talk Box %s - quit_box widget is not a text_box: %s", xSTAssetName((void*)&a),
-                      xSTAssetName(a.quit_box));
+                      "Talk Box %s - quit_box widget is not a text_box: %s", xSTAssetName((void*)&a), xSTAssetName(a.quit_box));
     }
 
     prompt.skip = load_text(a.prompt.skip);

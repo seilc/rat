@@ -1955,8 +1955,8 @@ namespace {
         presence->damage_other = damage_other;
         presence->trail = trail;
         if (infinite) presence->flags |= presence_node::FLAG_INFINITE;
-        presence->space_entry = xTransient::space_tree.insert(presence, k_ZTRANSIENT_TYPE_EXPLOSION, center.x, center.z,
-                                                              MAX(radius_begin, radius_end));
+        presence->space_entry = xTransient::space_tree.insert(presence, k_ZTRANSIENT_TYPE_EXPLOSION,
+                                                              center.x, center.z, MAX(radius_begin, radius_end));
         return presence;
     }
 
@@ -2266,12 +2266,12 @@ namespace {
         for (U32 i = 1; i < labels_size; ++i)
             labels[i] = ini_configs[i - 1].name;
         xTWEAK_SELECT("FX|Explosion|\001Globals|test|type", &tweak::test::type, labels, NULL, labels_size, NULL, NULL, 0);
-        xTWEAK_SELECT("FX|Explosion|\001Globals|test_spiral|type", &tweak::test_spiral::type, labels, NULL, labels_size, NULL,
-                      NULL, 0);
-        xTWEAK_SELECT("FX|Explosion|\001Globals|test_streaks|type", &tweak::test_streaks::type, labels, NULL, labels_size,
-                      NULL, NULL, 0);
-        xTWEAK_SELECT("FX|Explosion|\001Globals|test_sparks|type", &tweak::test_sparks::type, labels, NULL, labels_size, NULL,
-                      NULL, 0);
+        xTWEAK_SELECT("FX|Explosion|\001Globals|test_spiral|type", &tweak::test_spiral::type,
+                      labels, NULL, labels_size, NULL, NULL, 0);
+        xTWEAK_SELECT("FX|Explosion|\001Globals|test_streaks|type", &tweak::test_streaks::type,
+                      labels, NULL, labels_size, NULL, NULL, 0);
+        xTWEAK_SELECT("FX|Explosion|\001Globals|test_sparks|type", &tweak::test_sparks::type,
+                      labels, NULL, labels_size, NULL, NULL, 0);
 
         repeat_time = 0.0f;
     }
@@ -2533,9 +2533,8 @@ void zExplosion::emit(S32 type, const xVec3& loc)
     if (cfg.motes_min > motes_available) {
         return;
     }
-    create_presence(loc, cfg.presence.delay, cfg.presence.life, cfg.presence.knockback, cfg.presence.radius_begin,
-                    cfg.presence.radius_end, cfg.presence.damage_player, cfg.presence.damage_npc,
-                    cfg.presence.damage_other, false, NULL);
+    create_presence(loc, cfg.presence.delay, cfg.presence.life, cfg.presence.knockback,
+                    cfg.presence.radius_begin, cfg.presence.radius_end, cfg.presence.damage_player, cfg.presence.damage_npc, cfg.presence.damage_other, false, NULL);
 
     U32 motes_required;
     if (cfg.motes_min >= cfg.motes_max)
@@ -2552,12 +2551,12 @@ void zExplosion::emit(S32 type, const xVec3& loc)
     spawn_spark_emitter(type, loc);
 
     if (cfg.warp.type != xScreenWarp::TYPE_INVALID)
-        xScreenWarp::emit(loc, cfg.warp.radius, cfg.warp.duration, (xScreenWarp::type_enum)cfg.warp.type,
-                          cfg.warp.intensity, cfg.warp.freq, 0);
+        xScreenWarp::emit(loc, cfg.warp.radius, cfg.warp.duration,
+                          (xScreenWarp::type_enum)cfg.warp.type, cfg.warp.intensity, cfg.warp.freq, 0);
 
     if (cfg.shake.time > 0.0f && cfg.shake.mag > 0.0f)
-        xCameraFXShake(cfg.shake.time, cfg.shake.mag, cfg.shake.cycle, cfg.shake.rot_mag, cfg.shake.radius, &loc,
-                       NULL, false);
+        xCameraFXShake(cfg.shake.time, cfg.shake.mag, cfg.shake.cycle, cfg.shake.rot_mag,
+                       cfg.shake.radius, &loc, NULL, false);
 
     if (cfg.sound != ISND_INVALID_SND_GROUP_HANDLE) {
         xSndMgrPlay(cfg.sound, 0, &loc);
@@ -2580,8 +2579,7 @@ void zExplosion::trail_emitter::start(S32 type, const xVec3& loc)
     spark_delay = cfg.spark.emit_delay;
     sparks_emitted = 0.0f;
     presence = create_presence(loc, cfg.presence.delay, cfg.presence.life, cfg.presence.knockback,
-                               cfg.presence.radius_begin, cfg.presence.radius_begin, cfg.presence.damage_player,
-                               cfg.presence.damage_npc, cfg.presence.damage_other, true, this);
+                               cfg.presence.radius_begin, cfg.presence.radius_begin, cfg.presence.damage_player, cfg.presence.damage_npc, cfg.presence.damage_other, true, this);
 
     if (cfg.sound != ISND_INVALID_SND_GROUP_HANDLE)
         tracking_sound = xSndMgrPlay(cfg.sound, xSnd_FOLLOW, &loc);
@@ -2658,8 +2656,8 @@ void zExplosion::trail_emitter::update(const xVec3& loc, F32 dt, F32 intensity)
     }
 
     if (cfg.warp.type != xScreenWarp::TYPE_INVALID)
-        xScreenWarp::emit(loc, cfg.warp.radius, cfg.warp.duration, (xScreenWarp::type_enum)cfg.warp.type,
-                          cfg.warp.intensity, cfg.warp.freq, 0);
+        xScreenWarp::emit(loc, cfg.warp.radius, cfg.warp.duration,
+                          (xScreenWarp::type_enum)cfg.warp.type, cfg.warp.intensity, cfg.warp.freq, 0);
 
     if (glare_id >= 0) {
         xScrFXGlareChange(glare_id, &loc, HUGE, intensity);

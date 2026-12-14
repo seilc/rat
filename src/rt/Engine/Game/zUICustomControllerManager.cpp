@@ -187,7 +187,6 @@ void zUICustomControllerManager::ShowSystemMessage(xBase* from, U32 strHash)
     pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
     F32 toParams[4] = { 0.0f, 1.0f, 0.0f, 0.0f };
     ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->SetPortInititatedSystemMessage(portPressedStart);
-    ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-        zSystemEventCB, eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0,
-        xTextFindString(strHash));
+    ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(zSystemEventCB,
+                                                                                eEventUISysMessageWaitResponse, eEventSys_Nope, toParams, from, NULL, 0, xTextFindString(strHash));
 }

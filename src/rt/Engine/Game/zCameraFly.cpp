@@ -215,8 +215,8 @@ void zCamFlyThrough::SetFlyData(void* data, U32 size, zCameraFly* fly, xCam* pre
 void zCamFlyThrough::StartFly(zCameraFly* fly)
 {
     if (sFlyCam.started() || sFlyCam.mCamFly) {
-        xASSERT_FMT_L(
-            327, sFlyCam.mCamFly == 0, "Trying to start fly-through %s when %s is already running", xSTAssetName(fly->id), xSTAssetName(sFlyCam.mCamFly->id));
+        xASSERT_FMT_L(327, sFlyCam.mCamFly == 0,
+                      "Trying to start fly-through %s when %s is already running", xSTAssetName(fly->id), xSTAssetName(sFlyCam.mCamFly->id));
         xASSERT_FMT_L(328, !sFlyCam.started(), "Trying to start fly-through %s before previous fly-through finished shutting down", xSTAssetName(fly->id));
         return;
     }

@@ -28,19 +28,11 @@ void* RyzMemData::operator new(size_t amt, S32 who, U32 memtag, RyzMemGrow* grow
 
     if (dogrow) {
         xASSERT_MSG_L(99, growCtxt->ptr, "Missing base address");
-        xOutInfo("RyzMemData",
-                 "RMemGrow (0x%08X [0x%08X]) base 0x%08x add (0x%08X) %d\n",
-                 growCtxt->user,
-                 growCtxt->user ? growCtxt->user->id : 0,
-                 growCtxt->ptr,
-                 who,
-                 amt);
+        xOutInfo("RyzMemData", "RMemGrow (0x%08X [0x%08X]) base 0x%08x add (0x%08X) %d\n",
+                 growCtxt->user, growCtxt->user ? growCtxt->user->id : 0, growCtxt->ptr, who, amt);
         mem = xMEMGROWALLOC(amt, memtag);
     } else {
-        xOutInfo("RyzMemData",
-                 "RMemAlloc for [0x%08X] size %d\n",
-                 who,
-                 amt);
+        xOutInfo("RyzMemData", "RMemAlloc for [0x%08X] size %d\n", who, amt);
         mem = xMEMALLOC_L(amt, 0, memtag, who, 112);
     }
 
@@ -81,11 +73,8 @@ RyzMemGrow* RyzMemGrow::Resume(xBase* growuser)
     this->user = this->user_last;
     this->flg_grow = 0x3;
 
-    xOutInfo("RyzMemData",
-             "RMemGrow (0x%08X [0x%08X]) base 0x%08X resume\n",
-             this->user,
-             this->user ? this->user->id : 0,
-             this->ptr);
+    xOutInfo("RyzMemData", "RMemGrow (0x%08X [0x%08X]) base 0x%08X resume\n", this->user,
+             this->user ? this->user->id : 0, this->ptr);
 
     return this;
 }
@@ -93,11 +82,8 @@ RyzMemGrow* RyzMemGrow::Resume(xBase* growuser)
 // UNUSED (code from TSSM GC, BFBB GC)
 void RyzMemGrow::Done()
 {
-    xOutInfo("RyzMemData",
-             "RMemGrow (0x%08X [0x%08X]) base 0x%08X end\n",
-             this->user,
-             this->user ? this->user->id : 0,
-             this->ptr);
+    xOutInfo("RyzMemData", "RMemGrow (0x%08X [0x%08X]) base 0x%08X end\n", this->user,
+             this->user ? this->user->id : 0, this->ptr);
 
     xASSERT(this->flg_grow & RMEM_GROW_ENABLED);
     xASSERT(this->amt==RMEM_GROWSTUB_SIZE);

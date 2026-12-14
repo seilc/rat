@@ -392,10 +392,8 @@ void iCameraSetFogRenderStates()
             RwCameraSetFarClipPlane(pCamera, pFogParams->stop);
         iCameraFogOffWrapper();
     } else {
-        RwUInt32 bite_me = RWRGBALONG(pFogParams->fogcolor.red,
-                                      pFogParams->fogcolor.green,
-                                      pFogParams->fogcolor.blue,
-                                      pFogParams->fogcolor.alpha);
+        RwUInt32 bite_me = RWRGBALONG(pFogParams->fogcolor.red, pFogParams->fogcolor.green,
+                                      pFogParams->fogcolor.blue, pFogParams->fogcolor.alpha);
 
         RwCameraSetFarClipPlane(pCamera, iCameraFogFarClip());
         RwCameraSetFogDistance(pCamera, pFogParams->start);

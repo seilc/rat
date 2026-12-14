@@ -806,11 +806,10 @@ void zForceFieldEffect::DestroyShield(F32 dt, xModelInstance* model)
         locPtr++, dirPtr++;
         lenPtr++; vertPtr += spark::fraction;
     }
-    zParticleCustomEmitSpark(locList, dirList, num_particles, spark::lifetime, spark::life_rand, spark::size_min,
-                             spark::size_rand, dt, spark::gravity, sparkSystemID);
-    zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, spark::lifetime, spark::life_rand,
-                             spark::size_min, spark::size_rand, spark::glint_length_min, spark::glint_length_rand,
-                             spark::glint_length_min, spark::glint_length_rand, dt, spark::gravity, glintSystemID);
+    zParticleCustomEmitSpark(locList, dirList, num_particles, spark::lifetime, spark::life_rand,
+                             spark::size_min, spark::size_rand, dt, spark::gravity, sparkSystemID);
+    zParticleCustomEmitGlint(locList, dirList, lenVelList, num_particles, spark::lifetime,
+                             spark::life_rand, spark::size_min, spark::size_rand, spark::glint_length_min, spark::glint_length_rand, spark::glint_length_min, spark::glint_length_rand, dt, spark::gravity, glintSystemID);
 
     xMEMPOPTEMP(lenVelList);
     xMEMPOPTEMP(dirList);

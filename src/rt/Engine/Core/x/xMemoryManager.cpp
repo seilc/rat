@@ -144,13 +144,8 @@ void xMemoryManager::DumpActiveList() const
     DebugAllocationHeader* list = activeList;
     S32 count = 0;
     while (list) {
-        printf("%4d: %6d bytes at %08X %s#%d (%s)\n",
-               count,
-               list->size,
-               (U32)(list+1),
-               list->file,
-               list->line,
-               list->function);
+        printf("%4d: %6d bytes at %08X %s#%d (%s)\n", count, list->size, (U32)(list+1), list->file,
+               list->line, list->function);
         list = list->next; count++;
     }
     printf("total: %d\n", count);

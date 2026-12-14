@@ -546,9 +546,8 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
             if (!globals.PlaybackMode) {
                 U32 frames = 30.0f * t->csn->Time;
                 // BUG: hours are frames / 108000, not 72000
-                xprintf(
-                    "CSN = %.1f (%02d:%02d:%02d:%02d)\n", 0.5f * VBLANKS_PER_SEC * t->csn->Time, frames / 72000,
-                    (frames / 1800) % 60, (frames / 30) % 60, frames % 30);
+                xprintf("CSN = %.1f (%02d:%02d:%02d:%02d)\n", 0.5f * VBLANKS_PER_SEC * t->csn->Time,
+                        frames / 72000, (frames / 1800) % 60, (frames / 30) % 60, frames % 30);
             }
 #endif
         }

@@ -71,13 +71,7 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
         S32 frameSkipped;
         DECOMP_FORCEREGISTER(frameSkipped);
         xprintf("Time Code:       %02d:%02d:%02d:%02d\nFrame %d/%d\nSkipped %d\n",
-                pMovie->hBink->FrameNum / (30 * 60 * 40),
-                pMovie->hBink->FrameNum / (30 * 60) % 60,
-                pMovie->hBink->FrameNum / 30 % 60,
-                pMovie->hBink->FrameNum % 30,
-                pMovie->hBink->FrameNum,
-                pMovie->hBink->Frames,
-                pMovie->hBink->skippedblits);
+                pMovie->hBink->FrameNum / (30 * 60 * 40), pMovie->hBink->FrameNum / (30 * 60) % 60, pMovie->hBink->FrameNum / 30 % 60, pMovie->hBink->FrameNum % 30, pMovie->hBink->FrameNum, pMovie->hBink->Frames, pMovie->hBink->skippedblits);
     }
 #endif
     RwRaster* pBinkRaster = RwTextureGetRaster(pMovie->pBinkTexture);

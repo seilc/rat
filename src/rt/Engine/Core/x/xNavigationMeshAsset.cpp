@@ -54,8 +54,7 @@ void xNavigationMeshAsset::RegisterEntity(U32 id)
 
     if (entity->frame == 0) {
         xASSERT_FMT_L(82, entity->frame != 0,
-                      "Entity %s added to navigation mesh but it doesn't have a frame.  Maybe a bad Maya reference.",
-                      xSceneID2Name(xglobals->sceneCur, entity->id));
+                      "Entity %s added to navigation mesh but it doesn't have a frame.  Maybe a bad Maya reference.", xSceneID2Name(xglobals->sceneCur, entity->id));
         return;
     }
     xCylinder cylinder;

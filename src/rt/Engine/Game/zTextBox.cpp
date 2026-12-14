@@ -236,8 +236,8 @@ void ztextbox::load(const asset_type& a)
     bgtex = NULL;
     if (a.backdrop.texture) {
         RwTexture* tex = (RwTexture*)xSTFindAsset(a.backdrop.texture);
-        xASSERT_FMT_L(302, tex != 0, "Text Box %s: Cannot find texture %08X (%s)", xSTAssetName((void*)&a),
-                      a.backdrop.texture, xSTAssetName(a.backdrop.texture));
+        xASSERT_FMT_L(302, tex != 0, "Text Box %s: Cannot find texture %08X (%s)",
+                      xSTAssetName((void*)&a), a.backdrop.texture, xSTAssetName(a.backdrop.texture));
         if (tex)
             bgtex = RwTextureGetRaster(tex);
         xASSERT_L(305, bgtex != 0);

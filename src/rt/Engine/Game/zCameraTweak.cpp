@@ -209,9 +209,8 @@ void zCameraTweak_EventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U3
         break;
     case eEventRun:
         if (xBaseIsEnabled(tweak)) {
-            zCameraTweakGlobal_Add(
-                tweak->id, tweak->casset->priority, tweak->casset->time, tweak->casset->pitch_adjust,
-                tweak->casset->dist_adjust, tweak->casset->pivot_height_adjust, tweak->casset->fov_adjust);
+            zCameraTweakGlobal_Add(tweak->id, tweak->casset->priority, tweak->casset->time,
+                                   tweak->casset->pitch_adjust, tweak->casset->dist_adjust, tweak->casset->pivot_height_adjust, tweak->casset->fov_adjust);
         }
         break;
     case eEventStop:

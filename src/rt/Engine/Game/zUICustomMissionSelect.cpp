@@ -344,8 +344,7 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
 
                 pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                    ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0,
-                    xTextFindString(missionTextHash));
+                    ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0, xTextFindString(missionTextHash));
                 ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
             }
         } else
@@ -384,8 +383,6 @@ void zUICustomMissionSelect::FormatLevelGoals(char* buffer)
     Scene* sceneCur = zUIIncrediblesGetScene(count);
     const char* checkBox = xTextFindString(xStrHash("UI CHECKBOX ICON"));
     const char* uncheckBox = xTextFindString(xStrHash("UI UNCHECKBOX ICON"));
-    sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s", sceneCur->flags & SCENEFLAGS_GOAL1 ? checkBox : uncheckBox,
-            sceneCur->flags & SCENEFLAGS_GOAL2 ? checkBox : uncheckBox,
-            sceneCur->flags & SCENEFLAGS_GOAL3 ? checkBox : uncheckBox,
-            sceneCur->flags & SCENEFLAGS_GOAL4 ? checkBox : uncheckBox);
+    sprintf(buffer, "{n}%s{n}%s{n} {n}%s{n}%s",
+            sceneCur->flags & SCENEFLAGS_GOAL1 ? checkBox : uncheckBox, sceneCur->flags & SCENEFLAGS_GOAL2 ? checkBox : uncheckBox, sceneCur->flags & SCENEFLAGS_GOAL3 ? checkBox : uncheckBox, sceneCur->flags & SCENEFLAGS_GOAL4 ? checkBox : uncheckBox);
 }

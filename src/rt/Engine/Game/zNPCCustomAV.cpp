@@ -168,8 +168,8 @@ void zNPCCustomAV::GetMovePointTargetPos(xVec3* outPos)
 void zNPCCustomAV::SetSpawnCustomAV(U32 id)
 {
     if (asset->animBlendTime != 0.0f) {
-        DBprintf(DBML_WARN, "SetSpawnCustomAV, blend time for %s was %f, forcing to 0.0f\n", xSTAssetName(id),
-                 asset->animBlendTime);
+        DBprintf(DBML_WARN, "SetSpawnCustomAV, blend time for %s was %f, forcing to 0.0f\n",
+                 xSTAssetName(id), asset->animBlendTime);
     }
     asset->animBlendTime = 0.0f;
 }

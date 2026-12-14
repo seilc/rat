@@ -112,9 +112,7 @@ void zDestructibleValidate(T& ent)
         for (i = 0; i < ent.destructible->asset->nstates; i++) {
             S32 numAtomicsInDestructibleModel = xModelGetNumAtomics(*ent.destructible->dstates[i].model->Data);
             xASSERT_FMT_L(217, numAtomicsInDestructibleModel <= numAtomicsInBaseModel,
-                          "The destructible model %s has more atomics (%d) than base model %s (%d) for %s (0x%X)",
-                          xSTAssetName(ent.destructible->dstates[i].model->modelID), numAtomicsInDestructibleModel,
-                          xSTAssetName(ent.model->modelID), numAtomicsInBaseModel, xSTAssetName(ent.id), ent.id);
+                          "The destructible model %s has more atomics (%d) than base model %s (%d) for %s (0x%X)", xSTAssetName(ent.destructible->dstates[i].model->modelID), numAtomicsInDestructibleModel, xSTAssetName(ent.model->modelID), numAtomicsInBaseModel, xSTAssetName(ent.id), ent.id);
         }
     }
 }

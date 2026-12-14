@@ -2577,8 +2577,8 @@ static void xModCollCB()
         xprintf("model-addr  no  ctime  ltime   frac   xent-name\n");
 
         for (i = 0, mc = smcrecs; i < MIN(10, num_mcrecs); i++, mc++) {
-            xprintf("0x%08x %3d %6dK %7d %6.4f %s\n", mc->owner->model->Data, mc->nusing, mc->ctime >> 10, mc->ltime, mc->frac,
-                    xSceneID2Name(globals.sceneCur, mc->owner->id));
+            xprintf("0x%08x %3d %6dK %7d %6.4f %s\n", mc->owner->model->Data, mc->nusing,
+                    mc->ctime >> 10, mc->ltime, mc->frac, xSceneID2Name(globals.sceneCur, mc->owner->id));
         }
         if (zPad::GetDebugPad()->Pressed(k_XPAD_C))
             mcmode = eModCollMode_LTime;
@@ -2589,8 +2589,8 @@ static void xModCollCB()
         xprintf("model-addr  no  ctime  ltime   frac   xent-name\n");
 
         for (i = 0, mc = smcrecs; i < MIN(10, num_mcrecs); i++, mc++) {
-            xprintf("0x%08x %3d %6dK %7d %6f %s\n", mc->owner->model->Data, mc->nusing, (S32)(mc->ctime >> 10), (S32)mc->ltime, mc->frac,
-                    xSceneID2Name(globals.sceneCur, mc->owner->id));
+            xprintf("0x%08x %3d %6dK %7d %6f %s\n", mc->owner->model->Data, mc->nusing,
+                    (S32)(mc->ctime >> 10), (S32)mc->ltime, mc->frac, xSceneID2Name(globals.sceneCur, mc->owner->id));
         }
         if (zPad::GetDebugPad()->Pressed(k_XPAD_C))
             mcmode = eModCollMode_None;

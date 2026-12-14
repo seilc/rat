@@ -643,8 +643,8 @@ void zGameLoop()
                 DBprintf(DBML_DISP, "FPS=%2.2f  RS: %6d  MEM: UNAVAIL\n", s_dbloop_fps, (S32)diff);
 
                 if (globals.enableRealTimeUpdate) {
-                    DBprintf(DBML_DISP, "Devkit: %s Connected: %s\n", globals.debugLink->GetDevkitName(),
-                             globals.debugLink->GetConnectedComputerName());
+                    DBprintf(DBML_DISP, "Devkit: %s Connected: %s\n",
+                             globals.debugLink->GetDevkitName(), globals.debugLink->GetConnectedComputerName());
                 }
             }
         }
@@ -1087,8 +1087,7 @@ void zGameLoop()
                 zPlayer* human = CURPLAYERS[0]->Get_humanPlayer() ? CURPLAYERS[0] : CURPLAYERS[1];
 
                 sprintf(tmpStr, "NNNN   %.1f %.1f %.1f\n          FPS=%5.2f MEM FREE = %d K\n",
-                        human->model->Mat->pos.x, human->model->Mat->pos.y, human->model->Mat->pos.z,
-                        s_dbloop_fps, iMemMgrGetMinFreeSpace() / 1024);
+                        human->model->Mat->pos.x, human->model->Mat->pos.y, human->model->Mat->pos.z, s_dbloop_fps, iMemMgrGetMinFreeSpace() / 1024);
 
                 tmpStr[0] = (globals.sceneCur->sceneID >> 24) & 0xFF;
                 tmpStr[1] = (globals.sceneCur->sceneID >> 16) & 0xFF;

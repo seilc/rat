@@ -187,8 +187,8 @@ inline F32 xEntSplineGetSpeed(const xEntMotion* motion)
 
 inline F32 xEntMotionGetSpeed(const xEntMotion* motion)
 {
-    xASSERT_FMT_L(298, motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE,
-                  "Getting the speed is not supported for this type of motion");
+    xASSERT_FMT_L(298,
+                  motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE, "Getting the speed is not supported for this type of motion");
     if (motion->type == k_XENTMOTIONTYPE_MP)
         return xEntMPGetSpeed(motion);
     else
@@ -216,8 +216,8 @@ inline void xEntMPAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
 
 inline void xEntMotionAccelerate(xEntMotion* motion, F32 new_speed, F32 time)
 {
-    xASSERT_FMT_L(333, motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE,
-                  "Setting the acceleration is not supported for this type of motion");
+    xASSERT_FMT_L(333,
+                  motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE, "Setting the acceleration is not supported for this type of motion");
     if (motion->type == k_XENTMOTIONTYPE_MP) {
         xEntMPAccelerate(motion, new_speed, time);
     } else {
@@ -248,8 +248,8 @@ inline void xEntSplineSetSpeed(xEntMotion* motion, F32 speed)
 
 inline void xEntMotionSetSpeed(xEntMotion* motion, F32 speed)
 {
-    xASSERT_FMT_L(409, motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE,
-                  "Setting the speed is not supported for this type of motion");
+    xASSERT_FMT_L(409,
+                  motion->type == k_XENTMOTIONTYPE_MP || motion->type == k_XENTMOTIONTYPE_SPLINE, "Setting the speed is not supported for this type of motion");
     if (motion->type == k_XENTMOTIONTYPE_MP) {
         xEntMPSetSpeed(motion, speed);
     } else {
@@ -259,8 +259,8 @@ inline void xEntMotionSetSpeed(xEntMotion* motion, F32 speed)
 
 inline void xEntMotionReverse(xEntMotion* motion)
 {
-    xASSERT_FMT_L(425, motion->type == k_XENTMOTIONTYPE_MECH || motion->type == k_XENTMOTIONTYPE_SPLINE,
-                  "Setting the speed is not supported for this type of motion");
+    xASSERT_FMT_L(425,
+                  motion->type == k_XENTMOTIONTYPE_MECH || motion->type == k_XENTMOTIONTYPE_SPLINE, "Setting the speed is not supported for this type of motion");
     if (motion->type == k_XENTMOTIONTYPE_MECH) {
         xEntMechReverse(motion);
     } else {

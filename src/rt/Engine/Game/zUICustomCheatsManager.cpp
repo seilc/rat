@@ -32,8 +32,8 @@ bool zUICustomCheatsManager::HandleEvent(xBase* from, U32 toEvent, const F32*, x
 
     case eEventUICheatOK:
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
-        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL, eEventUISysMessageWaitConfirm, 0, NULL, from,
-                                                                                    NULL, 0, xTextFindString(xStrHash("UI TXT CHEAT GOOD")));
+        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL,
+                                                                                    eEventUISysMessageWaitConfirm, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UI TXT CHEAT GOOD")));
 
     case eEventUISignalHILogo:
         gClearUserString = true;

@@ -142,9 +142,8 @@ void xUtil_niceBufDump(char* membuf, S32 bytcnt, S32 ashex, S32 rptoff)
             cidx++;
             if (ashex) DBprintf(DBML_DBG, sfmt, ch);
             else
-                DBprintf(DBML_DBG, sfmt,
-                         (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0, (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0,
-                         (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
+                DBprintf(DBML_DBG, sfmt, (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0,
+                         (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0, (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
 
             if (cidx % spbk == 0) DBprintf(DBML_DBG, " ");
 
@@ -180,9 +179,8 @@ void xUtil_niceBufDump(char* membuf, S32 bytcnt, S32 ashex, S32 rptoff)
 
             if (ashex) DBprintf(DBML_DBG, sfmt, ch);
             else
-                DBprintf(DBML_DBG, sfmt,
-                         (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0, (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0,
-                         (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
+                DBprintf(DBML_DBG, sfmt, (ch & 0x01) ? 1 : 0, (ch & 0x02) ? 1 : 0,
+                         (ch & 0x04) ? 1 : 0, (ch & 0x08) ? 1 : 0, (ch & 0x10) ? 1 : 0, (ch & 0x20) ? 1 : 0, (ch & 0x40) ? 1 : 0, (ch & 0x80) ? 1 : 0);
 
             if (cidx && cidx % spbk == 0) DBprintf(DBML_DBG, " ");
 

@@ -1241,8 +1241,8 @@ S32 xSG_smem_cltclose(st_XSAVEGAME_DATA* xsgdata, st_XSAVEGAME_CLIENT* clt)
 
     xASSERT_L(2071, clt->realamt <= clt->needamt);
     if (clt->needamt < clt->realamt) {
-        XSG_PRINT(DBML_WARN, "SaveGame: Client (%s) requested %d bytes but used %d bytes!\n", xUtil_idtag2string(clt->idtag),
-                  clt->needamt, clt->realamt);
+        XSG_PRINT(DBML_WARN, "SaveGame: Client (%s) requested %d bytes but used %d bytes!\n",
+                  xUtil_idtag2string(clt->idtag), clt->needamt, clt->realamt);
     }
 
     last_bufpos = xsgdata->buf_curpos;
@@ -1454,8 +1454,8 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
         xSGReadData(xsgdata, NULL, &maxamt);
         xSGReadData(xsgdata, NULL, &actamt);
 
-        XSG_PRINT(DBML_VDBG, "xSG_ld_findcltblk: Clt %s; amount: %d of %d @%08X\n", xUtil_idtag2string(tag), actamt, maxamt,
-                  xsgdata->walkpos);
+        XSG_PRINT(DBML_VDBG, "xSG_ld_findcltblk: Clt %s; amount: %d of %d @%08X\n",
+                  xUtil_idtag2string(tag), actamt, maxamt, xsgdata->walkpos);
 
         for (i = 0; i < xsgdata->stkcnt; i++) {
             clt = &xsgdata->cltstk[i];
@@ -1498,8 +1498,8 @@ S32 xSG_ld_findcltblk(st_XSAVEGAME_DATA* xsgdata)
                     xsgdata->walkremain -= dfltclt->readremain + (maxamt - actamt);
                 }
             } else {
-                XSG_PRINT(DBML_WARN, "xSG: SaveGame data block '%s' has no owner (and no default loader client exists\n",
-                          xUtil_idtag2string(tag));
+                XSG_PRINT(DBML_WARN,
+                          "xSG: SaveGame data block '%s' has no owner (and no default loader client exists\n", xUtil_idtag2string(tag));
                 xsgdata->walkpos += maxamt;
                 xsgdata->walkremain -= maxamt;
             }

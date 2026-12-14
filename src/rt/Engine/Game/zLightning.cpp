@@ -628,9 +628,7 @@ static void zLightningFunc_Render(zLightning* l)
 #if DEBUG || RELEASE
             char tempString[128];
             sprintf(tempString,
-                    "A lightning effect is too long to render.\nThe ID isn't stored with the lightning but the end points are:\n(%7.2f,%7.2f,%7.2f) and (%7.2f, %7.2f, %7.2f)",
-                    l->func.endPoint[0].x, l->func.endPoint[0].y, l->func.endPoint[0].z,
-                    l->func.endPoint[1].x, l->func.endPoint[1].y, l->func.endPoint[1].z);
+                    "A lightning effect is too long to render.\nThe ID isn't stored with the lightning but the end points are:\n(%7.2f,%7.2f,%7.2f) and (%7.2f, %7.2f, %7.2f)", l->func.endPoint[0].x, l->func.endPoint[0].y, l->func.endPoint[0].z, l->func.endPoint[1].x, l->func.endPoint[1].y, l->func.endPoint[1].z);
             xFAIL_ONCE_L(975, "%s", tempString);
 #endif
             return;

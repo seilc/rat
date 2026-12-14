@@ -804,9 +804,8 @@ void zLaunch::StartBlur()
         if (!CURPLAYERS[0]->mblur_activate(0.0f, 0.0f))
             return;
     }
-    CURPLAYERS[0]->mblur_set_config(sLaunchBlurRadius, sLaunchBlurColorRed, sLaunchBlurColorGreen, sLaunchBlurColorBlue,
-                                    sLaunchBlurColorAlpha, sLaunchBlurCardDist, sLaunchBlurZbias,
-                                    sLaunchBlurMaxCardRenders);
+    CURPLAYERS[0]->mblur_set_config(sLaunchBlurRadius, sLaunchBlurColorRed, sLaunchBlurColorGreen,
+                                    sLaunchBlurColorBlue, sLaunchBlurColorAlpha, sLaunchBlurCardDist, sLaunchBlurZbias, sLaunchBlurMaxCardRenders);
     CURPLAYERS[0]->mblur_set_lifetime(sLaunchBlurLife, sLaunchBlurFadeInTime);
     CURPLAYERS[0]->mblur_set_alpha(sLaunchBlurAlpha, sLaunchBlurFadeInTime);
 }

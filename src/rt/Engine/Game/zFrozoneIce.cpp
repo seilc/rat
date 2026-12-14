@@ -362,9 +362,8 @@ void load_assets()
 {
     frodata->spike_raster = load_raster(tweak::spike::texture);
     frodata->spike_raster_cap = load_raster(tweak::spike::cap_texture);
-    frodata->decay_system_id = create_particle_system(frodata->decay_system_id, tweak::decay::texture,
-                                                      rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, sizeof(decay_particle),
-                                                      update_decay_particles);
+    frodata->decay_system_id = create_particle_system(frodata->decay_system_id,
+                                                      tweak::decay::texture, rwBLENDSRCALPHA, rwBLENDINVSRCALPHA, sizeof(decay_particle), update_decay_particles);
 }
 
 frobridge_spike* alloc_spike()
@@ -1080,8 +1079,7 @@ void record_dump()
             sprintf(ds, "%.2f", d);
             sprintf(vs, "%.2f", v);
             sprintf(buffer,
-                    "\t{ % 9sf, { % 9sf, % 9sf, % 9sf } }, // %04d, dd = % 5s, dt = % 7s, d = % 6s, v = % 6s\r\n",
-                    ts, xs, ys, zs, i, dds, dts, ds, vs);
+                    "\t{ % 9sf, { % 9sf, % 9sf, % 9sf } }, // %04d, dd = % 5s, dt = % 7s, d = % 6s, v = % 6s\r\n", ts, xs, ys, zs, i, dds, dts, ds, vs);
         }
         os.write(buffer);
     }

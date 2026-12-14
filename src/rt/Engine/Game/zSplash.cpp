@@ -106,8 +106,8 @@ namespace
                 else
                     plume::fade_out_time = 1.0f - plume::fade_in_time;
             }
-            compute_cubic_coeff(plume::alpha_coeff1, plume::alpha_coeff2, plume::alpha_coeff3, plume::fade_in_time,
-                                1.0f - plume::fade_out_time);
+            compute_cubic_coeff(plume::alpha_coeff1, plume::alpha_coeff2, plume::alpha_coeff3,
+                                plume::fade_in_time, 1.0f - plume::fade_out_time);
         }
 #endif
     } // namespace tweak

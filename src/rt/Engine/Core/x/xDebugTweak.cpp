@@ -98,9 +98,8 @@ namespace {
         {
             this->cb1 = &cb1;
             this->cb2 = &cb2;
-            create(wrap_on_change, wrap_on_select, wrap_on_unselect, wrap_on_start_edit, wrap_on_stop_edit,
-                   wrap_on_expand, wrap_on_collapse, wrap_on_update,
-                   wrap_convert_mem_to_tweak, wrap_convert_tweak_to_mem);
+            create(wrap_on_change, wrap_on_select, wrap_on_unselect, wrap_on_start_edit,
+                   wrap_on_stop_edit, wrap_on_expand, wrap_on_collapse, wrap_on_update, wrap_convert_mem_to_tweak, wrap_convert_tweak_to_mem);
         }
 
         const tweak_callback* cb1;
@@ -447,8 +446,8 @@ namespace {
             refresh_dump_file();
 
             static const tweak_callback file_index_cb = { on_change_file_index };
-            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|Save/Load File", &dump_file_index, tweak_dump_files, NULL,
-                                 ARRAY_LENGTH(tweak_dump_files) - 1, &file_index_cb, NULL, 0);
+            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|Save/Load File", &dump_file_index,
+                                 tweak_dump_files, NULL, ARRAY_LENGTH(tweak_dump_files) - 1, &file_index_cb, NULL, 0);
 
             static const tweak_callback save_cb = { on_change_save };
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|Save To", dump_file, &save_cb, NULL, 0);
@@ -2688,10 +2687,10 @@ namespace {
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test i8", &test_i8, -100, 100, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test group|test f32", &test_f32, -1.0f, -1.0f, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test bool", &test_bool, NULL, NULL, 0);
-            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test select", &test_select, test_select_labels, NULL,
-                                 MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
-            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test map", &test_select_float, test_select_labels,
-                                 test_select_values, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
+            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test select", &test_select,
+                                 test_select_labels, NULL, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
+            xDebugAddSelectTweak("\001{c=ffffff00}Tweak Box|tester|test map", &test_select_float,
+                                 test_select_labels, test_select_values, MAX_TEST_SELECT_VALUES, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test map value", &test_select_float, 0.0f, 0.0f, NULL, NULL, 0);
             xDebugAddTweak("\001{c=ffffff00}Tweak Box|tester|test read-only", "splat", NULL, NULL, 0);
 

@@ -694,8 +694,7 @@ void zEntSimpleObj_Reset(zEntSimpleObj* ent, xScene*)
                 for (model = ent->model; model && i < MAX_ENT_SURFS; model = model->Next, i++) {
                     surfaces[i] = model->Surf;
                     xASSERT_FMT_L(1170, i < MAX_ENT_SURFS,
-                                  "The max number of surface that %s can have is %d.\nOnly the first %d will be saved and restored!",
-                                  xSTAssetName(ent->id), MAX_ENT_SURFS, MAX_ENT_SURFS);
+                                  "The max number of surface that %s can have is %d.\nOnly the first %d will be saved and restored!", xSTAssetName(ent->id), MAX_ENT_SURFS, MAX_ENT_SURFS);
                 }
             }
 
@@ -712,8 +711,8 @@ void zEntSimpleObj_Reset(zEntSimpleObj* ent, xScene*)
                 S32 k = i - 1;
 
                 if (j > k) {
-                    iprintf("Number of surfaces found for Model 0x%08x \nis less than found in the base model( destructible stuff )!\n This will not crash the game but ask for programmer's help ",
-                            ent->id);
+                    iprintf(
+                        "Number of surfaces found for Model 0x%08x \nis less than found in the base model( destructible stuff )!\n This will not crash the game but ask for programmer's help ", ent->id);
                 }
                 if (j <= k)
                     model->Surf = surfaces[j];

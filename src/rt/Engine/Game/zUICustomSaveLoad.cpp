@@ -37,9 +37,8 @@ bool zUICustomNewGameManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             zEntEvent(backText, eEventVisible);
         }
         pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
-        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-            NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-            xTextFindString(xStrHash("UI TXT CREATESAVE")));
+        ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL,
+                                                                                    eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UI TXT CREATESAVE")));
         break;
     case eEventUISysMessageActionCanceled:
         if (xTRCPadCountWereActiveTotal() == 1) {
@@ -134,9 +133,8 @@ bool zUICustomSaveLoadManager::HandleEvent(xBase* from, U32 toEvent, const F32* 
         default:
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
-            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(
-                NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0,
-                xTextFindString(*(const U32*)&toParam[0]));
+            ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL,
+                                                                                        eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0, xTextFindString(*(const U32*)&toParam[0]));
             break;
         }
         break;

@@ -581,8 +581,7 @@ void zLaserBeam::load_attach_to(U32 id)
 
     xBase* ent = zSceneFindObject(id);
     xASSERT_FMT_L(762, (ent != 0) && xEntValidType(ent->baseType),
-                  "Laser Beam %s - attach_to is not a valid entity type: %s", xSTAssetNameOrID(asset),
-                  xSTAssetNameOrID(id));
+                  "Laser Beam %s - attach_to is not a valid entity type: %s", xSTAssetNameOrID(asset), xSTAssetNameOrID(id));
     if (!ent || !xEntValidType(ent->baseType)) return;
     attach_ent = (xEnt*)ent;
 }
@@ -1309,14 +1308,14 @@ const tweak_callback cb_tweak_color_anim = { zLaserBeam::on_change_color_anim };
 void copy_color_anim(zLaserBeam::debug_info& debug, const zLaserBeamAsset& asset, S32 type)
 {
     xASSERT_L(1825, (type >= 0) && (type < asset.MAX_CA));
-    memcpy((U8*)&debug + color_anim_range[type].debug_offset, (const U8*)&asset + color_anim_range[type].asset_offset,
-           color_anim_range[type].size);
+    memcpy((U8*)&debug + color_anim_range[type].debug_offset,
+           (const U8*)&asset + color_anim_range[type].asset_offset, color_anim_range[type].size);
 }
 void copy_color_anim(zLaserBeamAsset& asset, const zLaserBeam::debug_info& debug, S32 type)
 {
     xASSERT_L(1832, (type >= 0) && (type < asset.MAX_CA));
-    memcpy((U8*)&asset + color_anim_range[type].asset_offset, (const U8*)&debug + color_anim_range[type].debug_offset,
-           color_anim_range[type].size);
+    memcpy((U8*)&asset + color_anim_range[type].asset_offset,
+           (const U8*)&debug + color_anim_range[type].debug_offset, color_anim_range[type].size);
 }
 
 } // namespace

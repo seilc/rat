@@ -119,8 +119,8 @@ void xModelPoolInit(U32 count, U32 numMatrices)
         numMatrices = 1;
     }
 
-    buffer = (U8*)xMEMALLOC_L(sizeof(xModelPool) + count * numMatrices * sizeof(RwMatrix) + count * sizeof(xModelInstance),
-                              16, eMemMgrTag_Model, 'XMDL', 359);
+    buffer = (U8*)xMEMALLOC_L(
+        sizeof(xModelPool) + count * numMatrices * sizeof(RwMatrix) + count * sizeof(xModelInstance), 16, eMemMgrTag_Model, 'XMDL', 359);
 
     mat = (RwMatrix*)buffer; buffer += count * numMatrices * sizeof(RwMatrix);
     pool = (xModelPool*)buffer;

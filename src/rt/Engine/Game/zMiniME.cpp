@@ -1359,9 +1359,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                         event->params[1] = get_F32(s, &s);
                         event->params[2] = get_F32(s, &s);
                         event->params[3] = get_F32(s, NULL);
-                        zMINIME_PRINT(
-                            "event = %d %08X %6.4f %6.4f %6.4f %6.4f\n", event->event, event->toWidgetID,
-                            event->params[0], event->params[1], event->params[2], event->params[3]);
+                        zMINIME_PRINT("event = %d %08X %6.4f %6.4f %6.4f %6.4f\n", event->event,
+                                      event->toWidgetID, event->params[0], event->params[1], event->params[2], event->params[3]);
                     } else if (j == 1) {
                         zMinigameInput* input = &mgr.actions[numActions].input;
                         input->type = j;
@@ -1370,9 +1369,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                         input->frequency = get_F32(s, &s);
                         input->duration = get_F32(s, &s);
                         input->curveID = get_U32(s, NULL);
-                        zMINIME_PRINT(
-                            "input = %d, %6.4f %6.4f %08X\n", input->input, input->frequency, input->duration,
-                            input->curveID);
+                        zMINIME_PRINT("input = %d, %6.4f %6.4f %08X\n", input->input,
+                                      input->frequency, input->duration, input->curveID);
                         if (groupStart) {
                             input->flags |= groupType;
                             groupStart = false;
@@ -1431,8 +1429,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                     actionIdx[numMinigames] = numActions - (isAction ? 1 : 0);
                 }
             }
-            xASSERT_FMT_L(1529, cmd_ok, "ERROR:  unknown command '%s = %s' in mgd file\n", ini->Values[i].tok,
-                          ini->Values[i].val);
+            xASSERT_FMT_L(1529, cmd_ok, "ERROR:  unknown command '%s = %s' in mgd file\n",
+                          ini->Values[i].tok, ini->Values[i].val);
         }
         if (isCurve) {
             S32 num = numCurvepoints - curveIdx[numCurves];
@@ -1468,8 +1466,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
             switch (mg->actions[j].event.type) {
             case 0:
                 zMinigameEvent* event = &mg->actions[j].event;
-                iprintf("action %d:  %6.2f event %08X %08X %6.2f %6.2f %6.2f %6.2f\n", j, event->time, event->event,
-                        event->toWidgetID, event->params[0], event->params[1], event->params[2], event->params[3]);
+                iprintf("action %d:  %6.2f event %08X %08X %6.2f %6.2f %6.2f %6.2f\n", j,
+                        event->time, event->event, event->toWidgetID, event->params[0], event->params[1], event->params[2], event->params[3]);
                 break;
             case 1:
                 zMinigameInput* input = &mg->actions[j].input;
@@ -1479,8 +1477,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                     strcat(flags, "GroupStart ");
                 if (input->flags & 4)
                     strcat(flags, "GroupStop ");
-                iprintf("action %d:  %6.2f input %08X %6.2f %6.2f %08X  %s\n", j, input->time, input->input,
-                        input->frequency, input->duration, input->curveID, flags);
+                iprintf("action %d:  %6.2f input %08X %6.2f %6.2f %08X  %s\n", j, input->time,
+                        input->input, input->frequency, input->duration, input->curveID, flags);
                 break;
             case 2:
                 zMinigameText* text = &mg->actions[j].text;
@@ -1670,8 +1668,8 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
             val -= PAD_HISTORY_SIZE;
         }
         if (dumpStirring) {
-            iprintf("%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\n", val->t, ang, delta, smoothed_delta, val->t - inc_dur,
-                    val->t - dec_dur);
+            iprintf("%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\n", val->t, ang, delta,
+                    smoothed_delta, val->t - inc_dur, val->t - dec_dur);
         }
 
         n++;
@@ -1750,8 +1748,8 @@ void zMiniME::StartMinigame(U32 replyWidgetID, U32 minigameID, const F32* params
     zMinigame* mgend = mg + mgr.minigame_count;
     while (mg != mgend) {
         if (!mg->active && mg->minigameID == minigameID) {
-            iprintf("Start Minigame %08X %6.2f %6.2f %6.2f %6.2f\n", minigameID, params[0], params[1], params[2],
-                    params[3]);
+            iprintf("Start Minigame %08X %6.2f %6.2f %6.2f %6.2f\n", minigameID, params[0],
+                    params[1], params[2], params[3]);
             mg->Start(replyWidgetID);
         }
         mg++;
@@ -1794,8 +1792,8 @@ void zMinigame::Update(F32 dt)
             if (action->event.type == 0) {
                 zMinigameEvent* event = &action->event;
                 if (t >= event->time && t - event->time < dt) {
-                    zEntEvent(event->toWidgetID, event->event, event->params[0], event->params[1], event->params[2],
-                              event->params[3]);
+                    zEntEvent(event->toWidgetID, event->event, event->params[0], event->params[1],
+                              event->params[2], event->params[3]);
                 }
             }
 
@@ -1882,8 +1880,8 @@ void zMinigame::Update(F32 dt)
             switch (current_action->event.type) {
             case 0:
                 zMinigameEvent* event = &current_action->event;
-                zEntEvent(event->toWidgetID, event->event, event->params[0], event->params[1], event->params[2],
-                          event->params[3]);
+                zEntEvent(event->toWidgetID, event->event, event->params[0], event->params[1],
+                          event->params[2], event->params[3]);
                 current_action++;
                 break;
             case 1:
@@ -2096,13 +2094,11 @@ void zAnalogInput::SceneEnter(zScene*)
         xDynAsset* dyn = (xDynAsset*)xSTFindAssetByType('DYNA', i, NULL);
         if (dyn->type == HASH_Analog_Deflection) {
             xASSERT_FMT_L(2470, dyn->version == zAnalogInputDeflectionAsset::VERSION,
-                          "WARNING:  skipping incompatible analog input widget %s\n(version %d, current is %d)\n",
-                          xSTAssetName(dyn->id), dyn->version, zAnalogInputDeflectionAsset::VERSION);
+                          "WARNING:  skipping incompatible analog input widget %s\n(version %d, current is %d)\n", xSTAssetName(dyn->id), dyn->version, zAnalogInputDeflectionAsset::VERSION);
         }
         if (dyn->type == HASH_Analog_Direction) {
             xASSERT_FMT_L(2475, dyn->version == zAnalogInputDirectionAsset::VERSION,
-                          "WARNING:  skipping incompatible analog input widget %s\n(version %d, current is %d)\n",
-                          xSTAssetName(dyn->id), dyn->version, zAnalogInputDirectionAsset::VERSION);
+                          "WARNING:  skipping incompatible analog input widget %s\n(version %d, current is %d)\n", xSTAssetName(dyn->id), dyn->version, zAnalogInputDirectionAsset::VERSION);
         }
     }
 }

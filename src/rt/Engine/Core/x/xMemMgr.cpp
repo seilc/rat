@@ -919,8 +919,8 @@ void* xMemAlloc(U32 heapID, U32 size, S32 align)
     if (globals.sceneCur && globals.sceneCur->parameters) {
         reservedMem = (zConfigGetSceneMemReserve(globals.sceneCur->sceneID) + globals.sceneCur->parameters->piggybank) * 1024;
         availMem = iMemMgrGetMinFreeSpace();
-        xASSERT_DESIGN_L(1555, (availMem + (xMemMgrGetTotalMemUsageByTag( eMemMgrTag_DecalRWMalloc )/1024) - reservedMem) > (S32) size,
-                         "Ran out of reserved memory!\nTrying to allocate %d bytes, but only %d available", size, availMem + xMemMgrGetTotalMemUsageByTag(eMemMgrTag_DecalRWMalloc) / 1024 - reservedMem);
+        xASSERT_DESIGN_L(1555,
+                         (availMem + (xMemMgrGetTotalMemUsageByTag( eMemMgrTag_DecalRWMalloc )/1024) - reservedMem) > (S32) size, "Ran out of reserved memory!\nTrying to allocate %d bytes, but only %d available", size, availMem + xMemMgrGetTotalMemUsageByTag(eMemMgrTag_DecalRWMalloc) / 1024 - reservedMem);
     }
 #endif
 

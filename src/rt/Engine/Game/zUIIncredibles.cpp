@@ -344,9 +344,8 @@ void zUIIncrediblesUnlockStage(U32 sceneID)
     }
 
     char buffer[64];
-    sprintf(
-        buffer, "Tried to unlock scene %c%c%c%c, but scene doesn't exist", sceneID >> 24, (sceneID >> 16) & 0xFF,
-        (sceneID >> 8) & 0xFF, sceneID & 0xFF);
+    sprintf(buffer, "Tried to unlock scene %c%c%c%c, but scene doesn't exist", sceneID >> 24,
+            (sceneID >> 16) & 0xFF, (sceneID >> 8) & 0xFF, sceneID & 0xFF);
     xFAIL_MSG(buffer);
 }
 
