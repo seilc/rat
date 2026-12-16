@@ -64,6 +64,7 @@ public:
             npc_data->reset();
         }
     };
+
     virtual void BuildStateMachine();
     virtual void init(zNPC::zNPCInstance* init_inst);
     virtual void SetDefaultAndEventStates();

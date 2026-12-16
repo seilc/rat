@@ -67,6 +67,7 @@ struct xVec3
 
         return len;
     }
+
     xVec3& set_abs() { x = xabs(x); y = xabs(y); z = xabs(z); return *this; }
 
     F32 safe_normalize(const xVec3& safety)

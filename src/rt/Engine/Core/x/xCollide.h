@@ -195,6 +195,7 @@ inline bool xVecHitsOBB(const xVec3& v, const xBox& b, const xMat4x3& mat)
     xMat4x3ToLocal(&loc, &mat, &v);
     return xVecHitsBox(loc, b);
 }
+
 inline bool xBoxHitsBox(const xBox& a, const xBox& b)
 {
     return a.upper.x >= b.lower.x && a.upper.y >= b.lower.y && a.upper.z >= b.lower.z &&

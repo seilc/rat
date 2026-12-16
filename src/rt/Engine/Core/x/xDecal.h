@@ -158,9 +158,11 @@ struct xDecalEmitter
         F32 cull_size;
         xMat4x3 mat;
     };
+
 #if DEBUG || RELEASE
     struct debug_info;
 #endif
+
     void init(S32 max_size, const char* debug_name);
 #if DEBUG || RELEASE
     void tweak_init(S32 max_size, const char* debug_name);

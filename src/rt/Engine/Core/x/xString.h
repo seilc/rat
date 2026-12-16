@@ -50,12 +50,14 @@ inline U32 xStrHashVerify(const char* str, U32 hash)
     xASSERT_MSG_L(78, correct_hash == hash, "XSTRHASH macro has incorrect hard-coded hash value, please fix this code.");
     return correct_hash;
 }
+
 #define XSTRHASH(var, str, hash)                                                                  \
     static U32 value = xStrHashVerify((str), (hash));                                             \
     U32 var = value
 #else
 #define XSTRHASH(var, str, hash) U32 var = (hash)
 #endif
+
 inline U32 atox(const substr& s) { size_t read_size; return atox(s, read_size); }
 inline U32 atox(const char* s) { return atox(substr::create(s, 8)); }
 

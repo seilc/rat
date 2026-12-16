@@ -194,6 +194,7 @@ inline F32 xEntMotionGetSpeed(const xEntMotion* motion)
     else
         return xEntSplineGetSpeed(motion);
 }
+
 inline void xEntMPSetSpeed(xEntMotion* motion, F32 speed)
 {
     motion->mp.speed_data.speed = MAX(0.0f, speed);

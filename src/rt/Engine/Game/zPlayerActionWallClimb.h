@@ -42,6 +42,7 @@ protected:
         xJSPHeader* jsp;
     };
 };
+
 class zPlayerActionWallClimbJump : public zPlayerAction
 {
 public:

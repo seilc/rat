@@ -49,6 +49,7 @@ public:
         useShadowRadiusRatio = true;
     }
 };
+
 class zICompNPCEntity : public zIComponent<zNPCBase>, public xEnt
 {
     xEntDrive* npcDrive;
@@ -60,11 +61,13 @@ class zICompNPCEntity : public zIComponent<zNPCBase>, public xEnt
     xVec3 oldAcc;
     U8 old_chkby;
     bool accUpdated;
+
 public:
     static void BupdateWrapper(xEnt* ent, xVec3*);
     static void NPCBeforeAnimMatrices(xAnimPlay* play, xQuat* quat, xVec3* tran, S32 boneCount);
     static void EventWrapper(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id);
     static void MoveWrapper(xEnt*, xScene*, F32, xEntFrame*); // UNUSED
+
     virtual void Attached();
     virtual void Detached();
     virtual S32 Initialize();
@@ -111,6 +114,7 @@ public:
     void SetFrameFromHeading(xVec3& heading);
     void SetFrameFromYaw(F32 yaw);
     bool IsCollidingPlayer(); // UNUSED
+
     eNPCType GetNPCType() { return type; }
     xVec3* GetPosition() { return &frame->mat.pos; }
     xVec3* GetOldPosition() { return &frame->oldmat.pos; }
