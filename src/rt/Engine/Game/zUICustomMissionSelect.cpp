@@ -34,12 +34,14 @@ void zUICustomMissionSelect::Exit()
 {
     zUICustom::Exit();
 }
+
 // UNUSED (reconstruction)
 const char* nameTextFormat = "WORLD UIF %02d";
 // UNUSED (reconstruction)
 const char* descTextFormat = "MISSION UIF %02d";
 const char* bubbleTextFormat = "WARP_BUBBLE UII %02d";
 const char* glowTextFormat = "WARP_BUBBLE GLOW UII %02d";
+
 void zUICustomMissionSelect::Setup()
 {
     zUICustom::Setup();

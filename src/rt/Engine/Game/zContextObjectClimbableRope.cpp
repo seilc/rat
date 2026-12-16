@@ -361,6 +361,7 @@ void zContextObjectClimbableRope::Setup()
         attachEnt = true;
         ent = (xEnt*)zSceneFindObject(asset->mountObjectID);
     }
+
     RwTexture* texture = NULL;
     // BUG: shadows the outer texture
     if (asset->textureID)

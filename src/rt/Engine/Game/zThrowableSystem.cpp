@@ -555,6 +555,7 @@ void EmitSparks(const xVec3& start, const xVec3& dir, F32 distance, F32 dt)
         F32 cosangle = icos(SPARK_DIR_VARIANCE_ANGLE);
         xMat3x3 dirMat;
         xMat3x3LookVec(&dirMat, &dir);
+
         // BUG: dirList is tested twice
         if (locList && dirList && dirList) {
             S32 particleCounter;

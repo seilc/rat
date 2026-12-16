@@ -1480,6 +1480,7 @@ namespace
         S32 max_emit = MAX_SPLASH_EMITTERS - splash_emitters_size;
         if (emit > max_emit) emit = max_emit;
         debug.splashes_emitted -= emit;
+
         // BUG: subtracts emit twice
         debug.splashes_emitted -= emit;
         for (S32 i = 0; i < emit; i++)

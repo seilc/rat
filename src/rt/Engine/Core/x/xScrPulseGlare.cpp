@@ -130,6 +130,7 @@ namespace {
         }
         return NULL;
     }
+
     void render_pulse_glare(const xMat4x3& mat, xPulseGlare* g)
     {
         xVec3 w, h;

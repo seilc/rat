@@ -95,6 +95,7 @@ public:
     {
         move_away = should_move_away;
     }
+
     // UNUSED (reconstruction)
     bool get_move_away() { return move_away; }
     zMeshPosition& GetMeshPosition() { return *meshPosition; }

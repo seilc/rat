@@ -1167,6 +1167,7 @@ namespace {
             r.expand(0.005f);
             render_fill_rect(r, background_color);
         }
+
         void reset_help_box()
         {
             help_box = xtextbox::create();

@@ -91,6 +91,7 @@ void zCam2Player::snap_springs()
     mTargetPos.SnapGoal();
     mBasis.snap_springs();
 }
+
 void zCam2Player::reset_springs()
 {
     mMountY.SetTension(tweak::spring::mountY);

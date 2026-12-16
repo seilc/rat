@@ -169,6 +169,7 @@ namespace {
     zParticleLocator::activity_data* activities;
     S32 activities_used;
     popper_data* poppers;
+
     zParticleLocator::activity_data* alloc_activity()
     {
         xASSERT_L(181, activities_used < MAX_ACTIVE);
