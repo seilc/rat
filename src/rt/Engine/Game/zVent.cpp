@@ -112,7 +112,6 @@ struct cbVentHitsBoulder
     bool fDestroyBoulders;
 
     cbVentHitsBoulder(xBase* owner, const xBox& box, const xMat4x3& mat, F32 boulderInfluence, bool fDestroyBoulders) : owner(owner), box(box), mat(mat), boulderInfluence(boulderInfluence), fDestroyBoulders(fDestroyBoulders) {}
-
     bool operator()(xEnt& ent)
     {
         if (ent.baseType != eBaseTypeBoulder)

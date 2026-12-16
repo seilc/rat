@@ -190,7 +190,6 @@ namespace {
 struct cb_fp_wrapper
 {
     cb_fp_wrapper(xSpacePartitionTree2D::intersect_callback cb, void* context) : cb(cb), context(context) {}
-
     bool operator()(xSpacePartitionTree2D::entry_data* e) const
     {
         return cb(e, context);
@@ -542,7 +541,6 @@ struct cb_test_intersect
     S32& count;
 
     cb_test_intersect(S32& count) : count(count) {}
-
     bool operator()(xSpacePartitionTree2D::entry_data*) const
     {
         ++count;

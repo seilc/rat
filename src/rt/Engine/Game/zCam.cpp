@@ -777,7 +777,6 @@ bool zCamGetDebugMode(xMat4x3** ppDebugCamMtx)
     if (ppDebugCamMtx) {
         *ppDebugCamMtx = NULL;
     }
-
     return false;
 #endif
 }

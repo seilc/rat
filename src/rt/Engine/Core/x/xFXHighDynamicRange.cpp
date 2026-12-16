@@ -341,7 +341,6 @@ static void set_sample_offsets(U16 curSizeX, U16 curSizeY)
 
     F32 matrix[2][4] = { { 1.0f, 0.0f, 0.0f, 0.0f },
                          { 0.0f, 1.0f, 0.0f, 0.0f } };
-
     matrix[0][3] = offsets[0][0] * isizex; matrix[1][3] = offsets[0][1] * isizey;
     GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
 
@@ -525,7 +524,6 @@ void xFXHighDynamicRangeRender(RwCamera*)
 
         alpha = 0.2f * (255.0f * alpha) + 0.5f;
         alpha = CLAMP(alpha, 0.0f, 255.0f);
-
         U8 ualpha = alpha;
         scaleColor.r = ualpha;
         scaleColor.g = ualpha;

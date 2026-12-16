@@ -1087,7 +1087,6 @@ namespace
             for (; p != endp; p++) {
                 F32 ang = 2.0f * M_PI * xurand(), ca = icos(ang), sa = isin(ang);
                 F32 r = dr * xurand() + r0;
-
                 p->loc.x = r * ca + cx;
                 p->loc.y = cy;
                 p->loc.z = r * sa + cz;

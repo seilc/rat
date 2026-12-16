@@ -28,7 +28,6 @@ void zUICustomWireframe::Init()
 {
     char wireframeName[1024], sceneName[5];
     strcpy(wireframeName, "UI WIREFRAME ");
-
     char* ID = (char*)&loadSceneID;
     sceneName[0] = ID[0];
     sceneName[1] = ID[1];

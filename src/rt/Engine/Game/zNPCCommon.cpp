@@ -2211,7 +2211,6 @@ void zNPCCommon::render_npc_freezing()
         return;
     }
     xModelInstance* m = model;
-
     RwTexture* texture = m->Data->geometry->matList.materials[0]->texture;
     m->Data->geometry->matList.materials[0]->texture = whiteTex;
 

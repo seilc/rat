@@ -46,7 +46,6 @@ public:
 #endif
 
     const char* GetTransitionString() { return "WallRunJump*"; }
-
     PLAYER_ACTION_DEST_CHECK(zPlayerActionWallRunJump, StartLeftCheck)
     PLAYER_ACTION_DEST_CHECK(zPlayerActionWallRunJump, StartRightCheck)
 };

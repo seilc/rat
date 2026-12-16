@@ -285,7 +285,6 @@ void zForceFieldEffect::unit_sphere_calc_vertices(xVec3* verts, S32 rows, S32 co
 
     if (midHeight && ((rows - midRows) & 1)) midRows++;
     sphereRows = (rows - midRows) / 2;
-
     F32 heightStep = midHeight / midRows;
     F32 yoffset = 0.5f * midHeight;
     F32 drow = M_PI / (sphereRows * 2);
@@ -418,6 +417,7 @@ void zForceFieldEffect::create_sphere_mesh()
         mesh.refract_color = (xColor*)xMEMALLOC_L(mesh.strip_indices_size * sizeof(xColor), 0, eMemMgrTag_ForceFieldEffect, 0, 673);
         mesh.cell_width_scale = (F32*)xMEMALLOC_L((mesh_rows - 1) * sizeof(F32), 0, eMemMgrTag_ForceFieldEffect, 0, 674);
     }
+
     unit_sphere_calc_vertices(mesh.verts, mesh_rows, mesh_columns);
     unit_sphere_calc_indices(mesh.strip_indices, mesh_rows, mesh_columns);
     memset(mesh.full_heightmap[0], 0, (heightmap_size + 2) * sizeof(F32));
@@ -468,7 +468,6 @@ void zForceFieldEffect::animate_heightmap(F32 dt)
     if (A > 0.5f)
         A = 0.5f;
     Aold = A;
-
     F32 B = 2.0f - 4.0f * A;
     const F32* M0 = mesh.heightmap[mesh.active_heightmap];
     F32* M1 = mesh.heightmap[mesh.active_heightmap ^ 1];
@@ -618,7 +617,6 @@ void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3
         F32 EdotN = Ex * Nx + Ey * Ny + Ez * Nz;
         F32 s = height_offset * energy::height_glow + (1.0f - xabs(EdotN));
         s = CLAMP(s, 0.0f, 1.0f);
-
         F32 s2 = s * s, s3 = s2 * s, colorStr = 255.9f * (s3 * shieldColor->a);
         S32 red = (S32)(shieldColor->r * colorStr);
         S32 green = (S32)(shieldColor->g * colorStr);

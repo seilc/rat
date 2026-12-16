@@ -164,6 +164,7 @@ namespace
         sphere_emitters_max = DEFAULT_SPHERE_EMITTERS_MAX;
         frag_asset_max = DEFAULT_FRAG_ASSET_MAX;
     }
+
     module_type::module_type(S32 sphere_emitters_max, S32 frag_asset_max, bool tweak_alloc)
         : sphere_emitters_max(sphere_emitters_max), frag_asset_max(frag_asset_max)
     {

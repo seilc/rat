@@ -3944,6 +3944,7 @@ void zSceneRender()
 #else
     zSceneRenderPostFX();
 #endif
+
     xSTATS_END(tsr, scene_render);
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {

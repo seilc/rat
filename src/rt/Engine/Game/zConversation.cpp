@@ -158,6 +158,7 @@ bool zConversationManager::Play(xSndGroupHandle groupHandle, const xBase* otherS
         asserted = false;
         badSoundID = soundID;
         otherSpeaker = otherSpeakerBase;
+
         xASSERT_FMT_L(217, currentJawData,
                       "SOUND DEPARTMENT BUG: Conversation %s should have jaw data. Sound file %s does not. This error MUST be fixed.", conversation ? xSceneID2Name(xglobals->sceneCur, conversation->id) : "", xSceneID2Name(xglobals->sceneCur, soundID));
 

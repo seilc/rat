@@ -74,7 +74,6 @@ namespace
         }
     };
 } // namespace
-
 void bound_damage(xBound& bound, xEnt* fromEnt, S32 player_damage, S32 obj_damage, S32 npc_damage, F32 awayKnockback,
                   F32 upKnockback, zHitSource hitSource, zHitTarget hitTarget)
 {

@@ -149,6 +149,7 @@ public:
 #else
         Init(particles);
 #endif
+
         xMemAllocFreeable(xMEMALLOC_L(4 + sizeof(xMemFreeLink), 0, eMemMgrTag_Particle, 0, 412), 4, (xMemFreeFunc)UnRegister, this);
     }
 

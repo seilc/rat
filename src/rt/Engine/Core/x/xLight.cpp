@@ -498,7 +498,6 @@ void xLightUpdateAll(F32 dt)
     for (i = 0; i < k_MAX_LIGHT_FLASHES; i++) {
         if (sLightFlashes[i].light) {
             lightFlash& flash = sLightFlashes[i];
-
             flash.lifetime -= dt;
             if (flash.lifetime < 0.0f) {
                 xLightDestroyTemp_L(flash.light, 618);

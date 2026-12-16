@@ -160,7 +160,6 @@ void zSimpletonMoveTo::Update(zNPCBase* owner, F32 dt)
     xVec3* NPCPos = &compNPCEntity->frame->mat.pos;
 
     zCompSteeringBasic* steering = (zCompSteeringBasic*)owner->GetSteeringComponent();
-
     F32 boundRadius = compNPCEntity->bound.sph.r;
     xVec3 distanceVec;
     distanceVec.Sub(*NPCPos, *movePointPos);

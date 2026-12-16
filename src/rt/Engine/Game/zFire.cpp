@@ -295,7 +295,6 @@ namespace {
         U32 total;
 
         cb_flame_sphere_check(zFlame** found, U32 max_found, const xVec3& loc, F32 r) : found(found), max_found(max_found), loc(&loc), r(r), total(0) {}
-
         bool operator()(xSpacePartitionTree2D::entry_data* entry)
         {
             if (entry->type != k_ZTRANSIENT_TYPE_FLAME) {
@@ -323,7 +322,6 @@ namespace {
         F32 r;
         U32 total;
         cb_flame_circle_check(zFlame** found, U32 max_found, F32 x, F32 z, F32 r) : found(found), max_found(max_found), x(x), z(z), r(r), total(0) {}
-
         bool operator()(xSpacePartitionTree2D::entry_data* entry)
         {
             if (entry->type != k_ZTRANSIENT_TYPE_FLAME) {
@@ -1045,7 +1043,6 @@ namespace zFire {
             xRay3& ray;
 
             cb_sss(xSweptSphere& sws, xRay3& ray) : sws(sws), ray(ray) {}
-
             bool operator()(xEnt& ent)
             {
                 if (!xEntIsVisible(&ent)) {
@@ -1076,7 +1073,6 @@ namespace zFire {
             xSweptSphere& sws;
             xRay3& ray;
             cb_ss(xSweptSphere& sws, xRay3& ray) : sws(sws), ray(ray) {}
-
             bool operator()(xEnt& ent)
             {
                 if (!xEntIsVisible(&ent)) {

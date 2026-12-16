@@ -23,7 +23,6 @@ void zNPCInstance::set_data(zNPCBaseIN2* data)
     data->change_instance(this);
     npc_data = data;
 }
-
 zNPCInstance::zNPCInstance(const xModelAssetInfo* model_asset, U32 type, zNPCAssetIN2* npc_asset, S32 npc_asset_size)
     : type(type), npc_asset(npc_asset), npc_asset_size(npc_asset_size), model_asset(model_asset)
 {

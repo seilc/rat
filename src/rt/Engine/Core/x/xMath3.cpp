@@ -1763,7 +1763,6 @@ void xQuatMul(xQuat* o, const xQuat* a, const xQuat* b)
     o->v.y = _y;
     o->v.z = _z;
     o->s = _s;
-
     xQuatNormalize(o, o);
 
     if (xMATH3_CHECKS && !xeq(xQuatLength2(o), 1.0f, 0.0001f)) {

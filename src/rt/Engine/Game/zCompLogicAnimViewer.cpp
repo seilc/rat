@@ -387,7 +387,6 @@ public:
     bool Init(const char* seqString, AnimViewerStates& animStates);
     Step& CurrentStep() { return mSteps[mCurStep]; }
     Step& NextStep() { return mSteps[NextIndex()]; }
-
     void Update(F32)
     {
 #if DEBUG || RELEASE

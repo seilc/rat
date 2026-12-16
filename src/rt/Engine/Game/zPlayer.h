@@ -88,7 +88,6 @@ struct zPlayer : zEnt
     virtual bool Damage(const zCombatDamageInfo& damageInfo);
 
     void SetLorezModelID(U32 id) { lorezModelID = id; }
-
     xEntDrive* GetDrive()
     {
         return &drv;

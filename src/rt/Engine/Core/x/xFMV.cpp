@@ -74,6 +74,7 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
                 pMovie->hBink->FrameNum / (30 * 60 * 40), pMovie->hBink->FrameNum / (30 * 60) % 60, pMovie->hBink->FrameNum / 30 % 60, pMovie->hBink->FrameNum % 30, pMovie->hBink->FrameNum, pMovie->hBink->Frames, pMovie->hBink->skippedblits);
     }
 #endif
+
     RwRaster* pBinkRaster = RwTextureGetRaster(pMovie->pBinkTexture);
 
     if (!BinkWait(pMovie->hBink)) {

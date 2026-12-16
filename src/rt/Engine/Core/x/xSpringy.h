@@ -25,7 +25,6 @@ public:
     }
     void SetGoal(const xVec3& pos) { mGoal = pos; }
     void SetGoal(F32 x, F32 y, F32 z) { mGoal.x = x; mGoal.y = y; mGoal.z = z; }
-
     void Reset()
     {
         mCurrent = mGoal;
@@ -45,7 +44,6 @@ public:
     const xVec3& Goal() const { return mGoal; }
 
     void operator=(const xVec3& v) { SetGoal(v); }
-
     void operator=(const xSpringyVec3& sp)
     {
         mResponse = sp.mResponse;
@@ -74,15 +72,12 @@ public:
         Reset();
     }
     void SetGoal(F32 target) { mGoal = target; }
-
     F32 Goal() const
     {
         return mGoal;
     }
     void SetMaxVelocity(F32 maxVelocity) { mVelocityMax = maxVelocity; }
-
     void Reset() { mCurrent = mGoal; mVelocity = 0.0f; }
-
     void SnapGoal()
     {
         Reset();
@@ -112,7 +107,6 @@ public:
         return mCurrent;
     }
     void operator=(F32 value) { SetGoal(value); }
-
     void operator=(const xSpringyF32& sv)
     {
         mResponse = sv.mResponse;
@@ -152,7 +146,6 @@ public:
     }
 
     void operator=(F32 angle) { SetGoal(angle); }
-
     void operator=(const xSpringyAngle& sa)
     {
         xSpringyF32::operator=(sa);

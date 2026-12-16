@@ -486,9 +486,7 @@ public:
         _block_size = 1 << _block_size_shift;
         _max_blocks_shift = log2_ceil(max_blocks);
         _max_blocks = 1 << _max_blocks_shift;
-
         blocks = (block_data*)xMEMALLOC_L(_max_blocks * sizeof(block_data), 0, memtag, 0, 784);
-
         for (size_t i = 0, end = _max_blocks; i < end; i++)
             blocks[i].data = 0;
         clear();
@@ -539,12 +537,9 @@ public:
 
         U8 index = head;
         block_data& block = blocks[index];
-
         head = block.next;
-
         blocks[block.prev].next = block.next;
         blocks[block.next].prev = block.prev;
-
         if (!block.data) block.data = alloc_block_data(memtag);
 
 #if DEBUG
@@ -569,7 +564,6 @@ public:
 
         block.next = head;
         block.prev = blocks[head].prev;
-
         blocks[block.prev].next = index;
         blocks[block.next].prev = index;
 
@@ -713,7 +707,6 @@ private:
     T& get_at(size_t i) const
     {
         size_t block_index = blocks[get_block(i)];
-
         T* data = (T*)alloc->get_block(block_index);
         xASSERT_L(1110, data != 0);
 

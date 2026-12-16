@@ -785,7 +785,6 @@ void zEntGetShadowParams(xEnt* ent, xVec3* center, xVec3* radius, F32* strength,
 
     if (ent->model->BoneCount) {
         xBox* bbox = &ent->model->combinedAnimBound;
-
         radius->x = 0.5f * (bbox->upper.x - bbox->lower.x);
         radius->y = 0.5f * (bbox->upper.y - bbox->lower.y);
         radius->z = 0.5f * (bbox->upper.z - bbox->lower.z);

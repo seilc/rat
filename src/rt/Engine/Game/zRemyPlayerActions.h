@@ -259,7 +259,6 @@ public:
     void AddPunchTransitionsFrom(xAnimTable* table, const char* fromStates);
 
     PLAYER_ACTION_DEST_CHECK(zRemyPlayerGrabWhif, StartCheck)
-
     PLAYER_ACTION_PUNCH_INTERRUPT_CHECK(zRemyPlayerGrabWhif, StartCheck)
 };
 

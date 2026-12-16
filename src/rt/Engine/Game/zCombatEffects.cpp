@@ -173,7 +173,6 @@ class RockParticleSystem : public zCombatEffects::ParticleSystem
     xParticleBatchSystem batch_system;
 
     virtual const char* tweak_name() { return "rocks"; }
-
     virtual void setup()
     {
         texture = (RwTexture*)xSTFindAsset(xStrHash("combat_hit_rocks"));
@@ -511,7 +510,6 @@ class BitsParticleSystem : public zCombatEffects::ParticleSystem
     xParticleBatchSystem batch_system;
 
     virtual const char* tweak_name() { return "bits"; }
-
     virtual void setup()
     {
         texture = (RwTexture*)xSTFindAsset(xStrHash("combat_hit_bits"));

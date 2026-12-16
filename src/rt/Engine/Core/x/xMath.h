@@ -191,7 +191,6 @@ struct xResponseCurve
     }
 
     bool valid() const { return curve && _nodes >= 2 && _values; }
-
     U32 values() const
     {
         return _values;

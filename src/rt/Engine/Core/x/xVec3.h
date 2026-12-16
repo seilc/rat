@@ -56,7 +56,6 @@ struct xVec3
     F32 length() const { return xsqrt(length2()); }
     F32 length2() const { return x * x + y * y + z * z; }
     xVec3& negate() { x = -x; y = -y; z = -z; return *this; }
-
     F32 normalize()
     {
         F32 len2 = length2();
@@ -64,7 +63,6 @@ struct xVec3
 
         F32 len = xsqrt(len2);
         *this *= 1.0f / len;
-
         return len;
     }
 

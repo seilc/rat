@@ -282,9 +282,9 @@ void zCinFX_EntityBonePar_AR(const zCutsceneMgr*, NCINEntry* fxrec, RpAtomic* mo
 
         p->m_lifetime = life;
         p->totalLifespan = life;
-
         p->m_size = size_birth;
         p->m_sizeVel = (size_death - size_birth) / life;
+
         p->m_flag = 0;
 
         p->m_rotdeg[0] = pe->rot[0];

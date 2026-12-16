@@ -1115,6 +1115,7 @@ static void zMainReadINI(const char* iniName)
         globals.enableDebugControls = xIniGetInt(ini, "EnableDebugControls", (DEBUG || RELEASE) ? 1 : 0) != 0;
 
         globals.enableFriendlyFly = xIniGetInt(ini, "EnableFriendlyFly", (DEBUG || RELEASE) ? 1 : 0) != 0;
+
 #if DEBUG || RELEASE
         globals.enableRealTimeUpdate = xIniGetInt(ini, "EnableRealTimeUpdate", 0) != 0;
 #endif

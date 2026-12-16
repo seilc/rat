@@ -101,7 +101,6 @@ namespace {
             create(wrap_on_change, wrap_on_select, wrap_on_unselect, wrap_on_start_edit,
                    wrap_on_stop_edit, wrap_on_expand, wrap_on_collapse, wrap_on_update, wrap_convert_mem_to_tweak, wrap_convert_tweak_to_mem);
         }
-
         const tweak_callback* cb1;
         const tweak_callback* cb2;
     };
@@ -1980,7 +1979,6 @@ namespace {
         void on_collapse(const value_type& v) { if (v.cb && v.cb->on_collapse) v.cb->on_collapse(v); }
 
         void on_update(const value_type& v) { if (v.cb && v.cb->on_update) v.cb->on_update(v); }
-
         void convert_mem_to_tweak(const value_type& v, void* value)
         {
             if (v.cb && v.cb->convert_mem_to_tweak)

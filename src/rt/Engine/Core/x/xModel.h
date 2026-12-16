@@ -255,14 +255,12 @@ inline xMat4x3* xModelGetFrame(xModelInstance* model)
     xASSERT_L(856, model->Mat);
     return (xMat4x3*)model->Mat;
 }
-
 inline void xModelSetFrame(xModelInstance* model, const xMat4x3* frame)
 {
     xASSERT_L(861, model);
     xASSERT_L(862, model->Mat);
     xMat4x3Copy((xMat4x3*)model->Mat, frame);
 }
-
 inline xSphere* xModelGetLocalSBound(xModelInstance* model)
 {
     xASSERT_L(867, model);

@@ -79,7 +79,6 @@ public:
     }
 
     zNPCBaseIN2* get_data() { return npc_data; }
-
     zNPCBaseIN2* surrender_data()
     {
         zNPCBaseIN2* old_data = npc_data;
@@ -96,7 +95,6 @@ public:
     void squelch_spawning(bool toSquelch) { noMoreSpawning = toSquelch; }
     void set_visibility_cull(bool vbcull) { flags.visibilityCull = vbcull; }
     U32 get_type() const { return type; }
-
     zNPCAssetIN2* get_npc_asset() const
     {
         return npc_asset;

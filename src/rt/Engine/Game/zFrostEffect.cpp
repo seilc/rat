@@ -90,7 +90,6 @@ void zFrostEffect::_ApplyFrost(xRay3& ray, F32 emitRate, F32 emitDistance)
     if (sEmitTimer < emitRate) {
         return;
     }
-
     sEmitTimer = 0.0f;
     if (!emitDistance) {
         emitDistance = MAX_DECAL_CAST_DIST;

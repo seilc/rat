@@ -58,7 +58,6 @@ void iParMgrRenderParSys_Sprite(void* data, xParGroup* ps)
 
         F32 size = 0.5f * p->m_size;
         xVec3 h, v;
-
         h.x = size * gRenderBuffer.m_camViewR.x;
         h.y = size * gRenderBuffer.m_camViewR.y;
         h.z = size * gRenderBuffer.m_camViewR.z;

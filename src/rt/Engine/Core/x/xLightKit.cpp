@@ -37,7 +37,6 @@ xLightKit* xLightKit_Prepare(void* data)
     xLightKit* lkit = (xLightKit*)data;
     xLightKitLight* currlight;
     RwUInt32 i, numdir = 0, numamb = 0;
-
     currlight = lkit->lightList = (xLightKitLight*)(lkit+1);
     for (i = 0; i < lkit->lightCount; i++) {
         if (currlight->platLight) {

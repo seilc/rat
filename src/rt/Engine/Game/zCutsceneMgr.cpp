@@ -225,7 +225,6 @@ void zCutsceneMgrEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBa
 {
     zCutsceneMgr* t = (zCutsceneMgr*)to;
     bool disableCutscene = globals.NoCutscenes;
-
     if (globals.demoType == zDT_PUBLICITY || (globals.demoType == zDT_E3 && !disableCutscene)) {
         disableCutscene = true;
         for (U32 i = 0; i < ARRAY_LENGTH(demoDisableHackTable); i++)
@@ -314,7 +313,6 @@ void zCutsceneMgrFinishLoad(xBase* to)
 {
     xASSERT_L(590, to);
     xASSERT_L(591, to->baseType == eBaseTypeCutsceneMgr);
-
     zCutsceneMgr* t = (zCutsceneMgr*)to;
     if (thisShouldAlwaysBeFalseItsJustToFoolTheStupidCompiler) {
         zCutsceneMgrFinishLoad(to);

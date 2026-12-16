@@ -49,7 +49,6 @@ public:
     F32 GetAngle() const { return angle; }
     State GetState() const { return state; }
     U8 GetType() { return asset->type; }
-
     ANIM_CALLBACK(zSpringboard, ChargeboardCheck)
     ANIM_CALLBACK(zSpringboard, CompressCheck)
     ANIM_CALLBACK(zSpringboard, LaunchCheck)

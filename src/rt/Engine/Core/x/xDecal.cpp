@@ -1926,7 +1926,6 @@ namespace
 
         cb_decal_sphere_hits_ent(xMat4x3& mat, const xSphere& o, const emit_context& ec, S32 check, bool skip_destructible)
             : mat(mat), o(o), ec(ec), check(check), skip_destructible(skip_destructible) {}
-
         bool operator()(xEnt& ent)
         {
             if (!(ent.collType & check)) {
@@ -2886,7 +2885,6 @@ void xDecalEmitter::set_default_config()
 }
 
 void xDecalEmitter::set_texture(const char* name) { set_texture(xStrHash(name)); }
-
 void xDecalEmitter::set_texture(U32 id)
 {
 #if DEBUG || RELEASE

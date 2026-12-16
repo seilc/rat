@@ -26,7 +26,6 @@ zUICustomSysMessageManager::zUICustomSysMessageManager(zUI* ui) : zUICustom(ui)
 {
     pSysMessageManager = ui;
     pSysMessageManager_Custom = this;
-
     enablePrevScreenHandler = true;
     infoNoPressTriangle = true;
     cb_function = NULL;

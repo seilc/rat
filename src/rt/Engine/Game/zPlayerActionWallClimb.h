@@ -56,7 +56,6 @@ public:
 #endif
 
     const char* GetTransitionString() { return "WallClimbJump*"; }
-
     PLAYER_ACTION_DEST_CHECK(zPlayerActionWallClimbJump, StartCheck)
 };
 

@@ -305,13 +305,11 @@ inline xVec3* xEntGetPos(const xEnt* ent)
     xASSERT_L(1078, ent->model);
     return &xModelGetFrame(ent->model)->pos;
 }
-
 inline xVec3* xEntGetFacingDirection(const xEnt* ent)
 {
     xASSERT_L(1083, ent->model);
     return &xModelGetFrame(ent->model)->at;
 }
-
 inline xVec3* xEntGetUpDirection(const xEnt* ent)
 {
     xASSERT_L(1088, ent->model);
@@ -329,7 +327,6 @@ inline U32 xEntGetAnimFlags(const xEnt* ent)
     xASSERT_L(1103, ent->model != NULL && ent->model->Anim != NULL);
     return ent->model->Anim->Single->State->UserFlags;
 }
-
 inline void xEntEnable(xEnt* ent)
 {
     xBaseEnable(ent);

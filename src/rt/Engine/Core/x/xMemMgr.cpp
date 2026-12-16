@@ -812,7 +812,9 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
         total = post;
 #endif
     }
+
     total = (total + 3) & ~3;
+
     xASSERT_L(RT_FIRST_PLAYABLE ? 1382 : 1376, ((sp->curr + block) & (align-1)) == 0);
     xASSERT_L(RT_FIRST_PLAYABLE ? 1383 : 1377, total >= 0);
 

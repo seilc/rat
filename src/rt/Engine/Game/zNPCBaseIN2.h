@@ -77,7 +77,6 @@ public:
 
     U32 get_type() const { return inst->get_type(); }
     zNPCInstance* get_instance() const { return inst; }
-
     virtual void set_instance(zNPCInstance* inPtr) { inst = inPtr; }
     virtual bool CanBeTargeted() { return true; }
     virtual void ExitingSpawnState() {}

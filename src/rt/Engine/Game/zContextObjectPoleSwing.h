@@ -28,7 +28,6 @@ public:
     bool Mount(zCommonPlayer* player, MountData& mountData, F32 dt);
     zContextObjectType GetType() const { return ezContextObjectType_PoleSwing; }
     xEnt* GetPole() { return pole; }
-
     U8 ClearChkby() const
     {
         U8 check = pole->chkby;

@@ -795,7 +795,6 @@ S32 update_decay_particles(U8* mem, S32 count, ptank_pool& apool, F32 dt, void*)
     decay_particle *p = (decay_particle*)mem, *end = p + count;
     while (p != end) {
         p->age += dt;
-
         F32 t1 = p->age * p->age_rate;
         if (t1 >= 1.0f) {
             end--;
@@ -1034,7 +1033,6 @@ public:
     xFile& file;
 
     file_log_stream(xFile& file) : file(file) {}
-
     virtual void write(const char* text)
     {
         iFileWrite(&file, (void*)text, strlen(text));

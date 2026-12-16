@@ -62,7 +62,6 @@ public:
         T::Exit();
         *system = NULL;
     }
-
     void Reset()
     {
         for (S32 i = 0; i < size; i++) {
@@ -70,16 +69,13 @@ public:
             object[i].SetUsed(false);
         }
     }
-
     U32 Add(const T& new_object)
     {
         for (S32 i = 0; i < size; i++) {
             if (!object[i].IsUsed()) {
                 object[i] = new_object;
-
                 U32 id = current_id + i;
                 object[i].id = id;
-
                 U32 old_id = current_id;
                 current_id += size;
                 if (current_id < old_id) {
@@ -91,7 +87,6 @@ public:
         }
         return 0;
     }
-
     T* Get(U32 handle)
     {
         U32 i = handle % size;
@@ -106,7 +101,6 @@ public:
         xASSERT_L(138, index<size);
         return &object[index];
     }
-
     void Update(F32 dt)
     {
         T::StaticUpdate(dt);
@@ -116,7 +110,6 @@ public:
             }
         }
     }
-
     void Render()
     {
         T::RenderStart();
@@ -127,7 +120,6 @@ public:
         }
         T::RenderEnd();
     }
-
     void PostRender2d() const
     {
         T::PostRenderStart();
@@ -138,7 +130,6 @@ public:
         }
         T::PostRenderEnd();
     }
-
     void PostRender3d() const
     {
         T::PostRenderStart();
@@ -149,7 +140,6 @@ public:
         }
         T::PostRenderEnd();
     }
-
     void SceneSetup()
     {
         T::SceneSetup();
@@ -212,7 +202,6 @@ public:
     {
         return used && handle == id;
     }
-
     void SetUsed(bool value)
     {
         used = value;

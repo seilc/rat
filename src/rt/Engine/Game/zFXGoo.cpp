@@ -241,7 +241,6 @@ void zFXGooUpdateInstance(zFXGooInstance* goo, F32 dt)
     if (xabs(goo->state_time[goo->state] < EPSILON)) {
         goo->state_time[goo->state] = EPSILON;
     }
-
     goo->alpha = 1.0f - (goo->timer - goo->time) / goo->state_time[goo->state];
     goo->alpha = CLAMP(goo->alpha, 0.0f, 1.0f);
 
