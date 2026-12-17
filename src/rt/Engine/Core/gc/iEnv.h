@@ -87,4 +87,6 @@ inline bool iEnvIsJSPVisible(const iEnv* env, S32 which)
 #endif
 }
 
+inline const RwBBox* const iEnvGetBBox(const iEnv* env); // UNUSED
+
 #endif
