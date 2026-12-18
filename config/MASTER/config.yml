@@ -415,6 +415,3 @@ add_relocations:
 - source: .text:0x800808A0
   type: l
   target: _stack_addr
-
-block_relocations:
-- target: 0x803C3E1C
