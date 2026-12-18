@@ -419,7 +419,7 @@ public:
     {
         xASSERT_L(624, (void*)value >= (void*)buffer);
         xASSERT_L(625, (void*)value < (void*)((U8*)buffer + _max_size*NODE_SIZE));
-        U8* p = ((U8*)value - sizeof(node_base));
+        U8* p = ((U8*)value - offsetof(node_type, value));
         xASSERT_L(627, ((p - (U8*)buffer) % NODE_SIZE) == 0);
         return (node_type*)p;
     }
