@@ -974,10 +974,6 @@ inline RwTexture* LocateSurfTexture_TexAnim(zSurfaceProps* surfProp, S32 idx_pas
     U32 idx_grpItem = surfProp->texanim[idx_pass].group_idx;
 #if DEBUG || RELEASE
     static S32 useGroups = FALSE;
-#else
-    static S32 useGroups;
-#endif
-#if DEBUG || RELEASE
     if (useGroups) {
         xGroup* grp = (xGroup*)surfProp->texanim[idx_pass].group_ptr;
         xASSERT_L(1806, grp);
@@ -987,6 +983,8 @@ inline RwTexture* LocateSurfTexture_TexAnim(zSurfaceProps* surfProp, S32 idx_pas
 
         txtr = (RwTexture*)xGroupGetItemPtr(grp, idx_grpItem);
     } else
+#else
+    static S32 useGroups;
 #endif
     {
         if (surfProp->texanim[idx_pass].txtr_animList) {

@@ -796,16 +796,14 @@ static U32 xMemGetBlockInfo(xMemHeap* heap, U32 size, S32 align, xMemBlkInfo* in
         hdr = 0;
 #if DEBUG
         S32 remainder = (sp->curr + header_size + guard_size) & (align - 1);
-#else
-        S32 remainder = (sp->curr + header_size) & (align - 1);
-#endif
         if (remainder == 0) remainder = align;
-#if DEBUG
         block = header_size + guard_size + align - remainder;
         pre = block - guard_size;
         post = block + size;
         total = post + guard_size;
 #else
+        S32 remainder = (sp->curr + header_size) & (align - 1);
+        if (remainder == 0) remainder = align;
         block = align + header_size - remainder;
         pre = block;
         post = block + size;
