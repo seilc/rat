@@ -16,8 +16,6 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
-#include "decomp.h"
-
 static S32 sMemDepthJustHIPStartPlayer = -1;
 
 void zPlayerUpdate(xEnt* ent, xScene* sc, F32 dt)
@@ -132,15 +130,20 @@ void zPlayer_StoreCheckPoint(const zPlayerCheckPoint* checkPoints, U32 initialCa
     }
 }
 
-#if DEBUG || RELEASE
-DECOMP_FORCEACTIVE(
-    "xEnt.h",
-    "ent->model",
-    "xModel.h",
-    "model",
-    "model->Mat"
-)
-#endif
+// UNUSED (reconstruction)
+void zPlayer_LoadCheckPoint()
+{
+    const zCheckPoint& checkpoint = globals.checkPoint;
+
+    if (globals.checkPoint.currentEffect != xSndMgrGetEffect()) {
+        xSndMgrSetEffect(globals.checkPoint.currentEffect);
+    }
+
+    for (S32 i = 0; i < CURPLAYERS.size(); i++) {
+        CURPLAYERS[i]->LoadCheckPoint();
+        CURPLAYERS[i]->BoundUpdate(&xEntGetFrame(CURPLAYERS[i])->pos);
+    }
+}
 
 void zPlayerSceneInit(U32 sceneID)
 {
