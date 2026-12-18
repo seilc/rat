@@ -21,11 +21,12 @@ See https://decomp.dev/api for an API overview.
 
 A decompilation of a [Ratatouille prototype](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype))
 for the GameCube, from January 18, 2006. All of Heavy Iron's code is decompiled, the engine included, and each build
-matches its original executable byte for byte.
+matches its original executable.
 
 The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
-game engine for the PlayStation 2, GameCube, and Xbox. The engine's own decompilation,
-[evilengine](https://github.com/seilc/evilengine), started from this one.
+game engine for the PlayStation 2, GameCube, and Xbox. The game can also be built from
+[evilengine](https://github.com/seilc/evilengine), which merges the decompilations of the EvilEngine games into one
+source tree.
 
 This prototype is the only known build of Ratatouille that runs on EvilEngine. Its disc holds 4 builds of the game, each
 with its debug info, and the `DEBUG` build keeps it in full. That info names the functions, types, and variables, and
@@ -36,10 +37,9 @@ this prototype is the best starting point for decompiling EvilEngine and its gam
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Code matched before October 21, 2026 was decompiled by hand. Since then, new code has been decompiled with the help
-of an LLM, then reviewed and checked against the original binaries. Matching code is byte-for-byte identical to the
-original. Names, types, and the layout of the source may still be guesses where the binaries and their debug info
-don't show them.
+Code matched before October 21, 2026 was decompiled by hand. Since then, new code has been decompiled with the help of
+an LLM, then reviewed and checked against the original binaries. Names, types, and the layout of the source may still be
+guesses where the binaries and their debug info don't show them.
 
 ## Builds
 
