@@ -654,7 +654,7 @@ void EmitRibbon(RunningThrow& thr, xVec3& currentPosition, xVec3& lastPosition)
     }
 }
 template <class T>
-void swap(T& data1, T& data2)
+inline void swap(T& data1, T& data2)
 {
     T temp = data1;
     data1 = data2;
