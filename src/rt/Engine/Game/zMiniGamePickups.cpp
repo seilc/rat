@@ -2,6 +2,7 @@
 #include "zMiniGamePickups.h"
 
 #include "xGroup.h"
+#include "xLightKit.h"
 #include "xModel.h"
 #include "xModelBucket.h"
 #include "xRand.h"

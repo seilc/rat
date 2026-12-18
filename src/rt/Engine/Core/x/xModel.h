@@ -4,13 +4,13 @@
 #include "iModel.h"
 #include "xAnim.h"
 #include "xModelBucket.h"
-#include "xLightKit.h"
 
 #include <rpworld.h>
 
 struct xSphere;
 struct xSurface;
 struct xLight;
+struct xLightKit;
 template <class T> struct basic_rect;
 
 struct xModelInstance;

@@ -3,6 +3,7 @@
 
 #include "xCollide.h"
 #include "xDraw.h"
+#include "xLightKit.h"
 #include "xModel.h"
 #include "xQuickCull.h"
 
