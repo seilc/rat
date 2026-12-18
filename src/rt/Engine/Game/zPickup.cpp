@@ -593,13 +593,84 @@ zPickup::TableEntry* zPickup::FindTableEntry(U32 typeHash)
     return NULL;
 }
 
+// UNUSED (reconstruction)
+bool zPickup::GenerateExtra(U32 typeHash, eType etype, const xVec3& loc, U32 points, zPlayer* toPlayer)
+{
+    CheckIntegrity();
+
+    F32 delay = 0.0f;
+    S32 pointsMultiplier = 2;
+    U32 oddPoints = points & 1;
+    points = (points + 1) / 2;
+    U32 lastPoint = points - 1;
+
+    for (U32 i = 0; i < points; i++) {
+        if (oddPoints && i == lastPoint) {
+            pointsMultiplier = 1;
+        }
+
+        zPickup& pickup = extras[extras_used];
+        InstanceAsset& asset = extra_assets[extras_used];
+        bool noPickupAvailable = false;
+        if (extras_used >= extras_max) {
+            noPickupAvailable = true;
+        } else {
+            pickup.pointsMultiplier = pointsMultiplier;
+            memset(&asset, 0, sizeof(InstanceAsset));
+            asset.baseType = eBaseTypeInPickup;
+            asset.baseFlags = k_XBASE_IS_ENABLED | k_XBASE_IS_VALID | k_XBASE_IS_VISIBLE_IN_CUTSCENES | k_XBASE_NO_UPDATE_CULL;
+            asset.type = xStrHash(InstanceAsset::type_name());
+            asset.version = InstanceAsset::VERSION;
+            asset.typeHash = typeHash;
+            asset.pos.x = loc.x + 0.5f * xrand_RandomFloat();
+            asset.pos.y = loc.y + 0.1f * xrand_RandomFloat();
+            asset.pos.z = loc.z + 0.5f * xrand_RandomFloat();
+            if (!pickup.Init(asset)) {
+                noPickupAvailable = true;
+            }
+        }
+
+        extras_used++;
+
+        if (noPickupAvailable) {
+            extras_used--;
+            TableEntry* tableEntry = FindTableEntry(typeHash);
+            if (etype == eHealth) {
+                toPlayer->GiveHealth(tableEntry->healthGain * pointsMultiplier, true);
+            } else {
+                ((zCommonPlayer*)toPlayer)->GiveExperiencePoints(
+                    tableEntry->powerGain * pointsMultiplier);
+            }
+            continue;
+        }
+
+        if (toPlayer) {
+            if (pickup.CanBeUsed(toPlayer)) {
+                pickup.BeGrabbed(toPlayer);
+                pickup.player = toPlayer;
+                pickup.state = eFlyingToInterface;
+                pickup.timer = 0.0f;
+                pickup.delay = delay;
+                pickup.flyToRight = false;
+                pickup.etype = etype;
+            } else {
+                pickup.state = eOff;
+                break;
+            }
+        }
+
+        delay += 0.1f;
+    }
+
+    CheckIntegrity();
+    return true;
+}
+
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE(
     "(U32)zEconomics::lastUpgradeValue >= currentExp",
     "zPlayerContainer.h",
     "index >= 0 && index < numPlayers")
-#else
-DECOMP_FORCEACTIVE(zPickup::InstanceAsset::type_name())
 #endif
 
 void zPickup::DestroyExtra()
