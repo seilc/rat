@@ -3459,7 +3459,8 @@ void zSceneSpecialRenderSet(void (*callback)())
         return;
     }
 
-    zSceneSpecialRender_curFunc[zSceneSpecialRender_numFuncs++] = callback;
+    zSceneSpecialRender_curFunc[zSceneSpecialRender_numFuncs] = callback;
+    zSceneSpecialRender_numFuncs++;
 }
 
 static void zSceneSpecialRenderGo()
