@@ -28,11 +28,7 @@ public:
     struct ConfigType
     {
         zFXShockwaveConfig* shockwaveConfig;
-#if DEBUG || RELEASE
-        xCameraFXShakeParams* cameraShakeParams;
-#else
-        const xCameraFXShakeParams* cameraShakeParams;
-#endif
+        xTWEAKABLE xCameraFXShakeParams* cameraShakeParams;
         U32 modelID;
         U32 shrapnelID;
         F32 shrapnelSpeedY;
@@ -84,11 +80,7 @@ public:
         F32 stormDamageRadius;
     };
 
-#if DEBUG || RELEASE
-    void Setup(xEnt* moveOwner, ConfigType* cfg);
-#else
-    void Setup(xEnt* moveOwner, const ConfigType* cfg);
-#endif
+    void Setup(xEnt* moveOwner, xTWEAKABLE ConfigType* cfg);
     void Reset();
     void Start(const xVec3& pos, zShowerCBInterface* collideCB);
     void ResetSpawnTimer();
@@ -102,11 +94,7 @@ public:
     void Exit();
 
 protected:
-#if DEBUG || RELEASE
-    ConfigType* config;
-#else
-    const ConfigType* config;
-#endif
+    xTWEAKABLE ConfigType* config;
     pool_list<zShowerParticle> particleList;
     xVec3 center;
     F32 effectTimer;

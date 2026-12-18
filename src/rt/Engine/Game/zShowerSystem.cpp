@@ -172,11 +172,7 @@ void zShowerParticle::Start(const xVec3& pos, F32 fallSpeed)
 }
 
 // UNUSED (code from RotU GC)
-#if DEBUG || RELEASE
-void zShowerSystem::Setup(xEnt* moveOwner, ConfigType* cfg)
-#else
-void zShowerSystem::Setup(xEnt* moveOwner, const ConfigType* cfg)
-#endif
+void zShowerSystem::Setup(xEnt* moveOwner, xTWEAKABLE ConfigType* cfg)
 {
     owner = moveOwner;
     config = cfg;

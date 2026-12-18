@@ -22,11 +22,7 @@ DECOMP_FORCEACTIVE(
     "FX|Fog|Density",
     "FX|Fog|Far Clip"
 )
-#if DEBUG || RELEASE
-DECOMP_FORCEACTIVE((void(*)(const char*, U32*, U32, U32, const tweak_callback*, void*, U32))xDebugAddTweak)
-#else
-DECOMP_FORCEACTIVE((void(*)(const char*, const U32*, U32, U32, const tweak_callback*, void*, U32))xDebugAddTweak)
-#endif
+DECOMP_FORCEACTIVE((void(*)(const char*, xTWEAKABLE U32*, U32, U32, const tweak_callback*, void*, U32))xDebugAddTweak)
 DECOMP_FORCEFLOAT(0.0f)
 
 // Taken from baworobj.c

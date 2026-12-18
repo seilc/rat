@@ -91,13 +91,8 @@ class zFlameThrower
 public:
     void* operator new(size_t size); // UNUSED
     void operator delete(void* mem);
-#if DEBUG || RELEASE
-    zFlameThrower(xVec3& startPos, xVec3& endPos, zFlameThrowerCfg& cfg); // UNUSED
-    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, zFlameThrowerCfg& cfg); // UNUSED
-#else
-    zFlameThrower(xVec3& startPos, xVec3& endPos, const zFlameThrowerCfg& cfg); // UNUSED
-    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, const zFlameThrowerCfg& cfg); // UNUSED
-#endif
+    zFlameThrower(xVec3& startPos, xVec3& endPos, xTWEAKABLE zFlameThrowerCfg& cfg); // UNUSED
+    zFlameThrower(bool _doMgrUpdate, bool _doMgrRender, xTWEAKABLE zFlameThrowerCfg& cfg); // UNUSED
     ~zFlameThrower();
     void Init(); // UNUSED
     void DoMgrUpdate(bool _doMgrUpdate); // UNUSED
@@ -127,11 +122,7 @@ public:
     zFlameThrower* next;
 
 private:
-#if DEBUG || RELEASE
-    zFlameThrowerCfg& cfg;
-#else
-    const zFlameThrowerCfg& cfg;
-#endif
+    xTWEAKABLE zFlameThrowerCfg& cfg;
     FTParticle* particles;
     U8 particleMem[FLAMETHROWER_MAX_PARTICLES * sizeof(FTParticle) + 15];
     S32 counter;

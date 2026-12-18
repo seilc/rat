@@ -126,11 +126,7 @@ creationData g_creationData[NPC_TYPE_COUNT] = {
 S32 g_poolSize[NPC_TYPE_COUNT] = { 0, 10, 10 };
 S32 g_modinit;
 zNPCMgr* g_npcmgr;
-#if DEBUG || RELEASE
-F32 ONE_LINER_NO_ENEMIES_TIME = 10.0f;
-#else
-const F32 ONE_LINER_NO_ENEMIES_TIME = 10.0f;
-#endif
+xTWEAKABLE F32 ONE_LINER_NO_ENEMIES_TIME = 10.0f;
 
 } // namespace
 
