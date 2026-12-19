@@ -2436,8 +2436,9 @@ void xDecal::emit(const emit_context& ec, const xMat4x3& mat, RpAtomic* model, c
             transform_combo_vertices(im->vert, arg->out.vert, arg->out.vert_size, decal_vert);
             transform_points(im->vert, im->vert, arg->out.vert_size, mat);
         }
-        if (im->vert_size != arg->out.vert_size)
+        if (im->vert_size != arg->out.vert_size) {
             S32 asdf = 1234;
+        }
 
         if (ec.emitVertListCB)
             ec.emitVertListCB(im->vert, im->index, im->index_size, decal->driver, decal->driver_ent, ec.context);
