@@ -138,8 +138,8 @@ U32 iARAMTmpBegin(U32 type, U32 max, bool doTRCCheck)
     memBlock* bp = blockList;
     for (i = 0; i < numBlocks; i++, bp++) {
         total += bp->size;
-        S32 size = OSRoundUp32B(bp->size);
 
+        S32 size = OSRoundUp32B(bp->size);
         bp->aram = iSystemARAMAlloc(size);
 
         DCFlushRange((void*)bp->base, size);

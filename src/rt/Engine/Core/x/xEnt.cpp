@@ -983,8 +983,8 @@ void xEntSetupPipeline(xSurface* surf, RpAtomic* model)
         return;
     if (!surf->moprops)
         return;
-    zSurfaceProps* pp = (zSurfaceProps*)surf->moprops;
 
+    zSurfaceProps* pp = (zSurfaceProps*)surf->moprops;
     if (pp->texanim_flags & SURF_TEXANIM_ON) {
         S32 tdx = 0;
         RwTexture* texptr = LocateSurfTexture_TexAnim(pp, tdx);
@@ -1850,8 +1850,8 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
 
         if (!(mf->flags & k_HIT_IT))
             continue;
-        xEnt* fent = (xEnt*)mf->optr;
 
+        xEnt* fent = (xEnt*)mf->optr;
         if (fent) {
             if (!(fent->collType == k_XENT_COLLTYPE_DYN || fent->collType == k_XENT_COLLTYPE_STAT || ((fent->pflags & 0x20) && 0.0f == mf->hdng.x && 0.0f == mf->hdng.z)))
                 continue;
@@ -2187,8 +2187,8 @@ static void xEntDebugWrite(const xEnt* xent)
         xprintf("has gravity:  %s\n", xbtoa(xent->pflags & k_XENT_HAS_GRAVITY));
         xprintf("has drag:     %s\n", xbtoa(xent->pflags & k_XENT_HAS_DRAG));
         const xMat3x3* mat = xent->model ? (xMat3x3*)xent->model->Mat : (xent->frame ? &xent->frame->mat : NULL);
-
         const xVec3* pos = xent->model ? &((xMat4x3*)xent->model->Mat)->pos : (xent->frame ? &xent->frame->mat.pos : NULL);
+
 
         if (pos) {
             xprintf("pos:   <%8.3f %8.3f %8.3f>\n", pos->x, pos->y, pos->z);

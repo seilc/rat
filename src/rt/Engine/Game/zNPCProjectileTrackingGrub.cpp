@@ -231,9 +231,9 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
         xASSERT_FMT_L(263, bugModel || xModelPoolStressTesting(), "Can't allocate model for tracking grub. Will fail gracefully.");
         if (!bugModel)
             return false;
+
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
-
         xASSERT_L(270, easset->objectLightKit);
         xModelSetLightKit(bugModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }
@@ -248,9 +248,9 @@ bool zNPCProjectileTrackingGrub::Setup(void* configData)
         xASSERT_FMT_L(283, wingModel || xModelPoolStressTesting(), "Can't allocate model for tracking grub. Will fail gracefully Wilma!");
         if (!wingModel)
             return false;
+
         zEnv* zen = globals.sceneCur->zen;
         xEnvAsset* easset = zen->easset;
-
         xASSERT_L(290, easset->objectLightKit);
         xModelSetLightKit(wingModel, (xLightKit*)xSTFindAsset(easset->objectLightKit), 0.0f);
     }

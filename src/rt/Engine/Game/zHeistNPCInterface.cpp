@@ -247,8 +247,8 @@ void zHeistNPCDetectorViewBlocker::SetViewedFrom(xVec3* viewedFrom, xColor* draw
     xVec3 leftVec = viewVec;
     rightVec.rotateY(viewAngle);
     leftVec.rotateY(0.75f * viewAngle);
-    xVec3 rightBottomFront, rightBottomBack, rightTopFront, rightTopBack, leftBottomFront, leftBottomBack, leftTopFront, leftTopBack;
 
+    xVec3 rightBottomFront, rightBottomBack, rightTopFront, rightTopBack, leftBottomFront, leftBottomBack, leftTopFront, leftTopBack;
     rightBottomFront = rightVec;
     rightBottomFront.Scale(xsqrt(xsqr(distance) - xsqr(blockerAsset->blockerRadius)));
 

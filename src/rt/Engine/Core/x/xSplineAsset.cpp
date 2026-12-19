@@ -31,10 +31,10 @@ S32 xNurbs::find_span(F32 u) const
 {
     if (u == knot[controlMaxIndex + 1])
         return controlMaxIndex;
+
     S32 low = degree;
     S32 high = controlMaxIndex + 1;
     S32 mid = (low + high) / 2;
-
     while (u < knot[mid] || u >= knot[mid + 1]) {
         if (u < knot[mid]) {
             if (high <= mid)

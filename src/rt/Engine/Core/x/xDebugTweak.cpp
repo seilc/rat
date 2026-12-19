@@ -509,8 +509,8 @@ namespace {
             bool exists;
 
             if (!check_insert(t.name)) return;
-            tweak_info& nt = get(t.name, exists, t.flags & 0xFF);
 
+            tweak_info& nt = get(t.name, exists, t.flags & 0xFF);
             nt.value = t.value;
             nt.cb = t.cb;
             nt.context = t.context;
@@ -2361,11 +2361,11 @@ namespace {
         void automenu_save()
         {
             if (!automenu_enable.any) return;
+
             char fname[] = "automenu.ini";
             xFile file;
             S32 flags = IFILE_WRITE | IFILE_HOST_IO | 0xC;
             char buffer[256], write_buffer[512];
-
             if (iFileOpen(fname, flags, &file)) return;
 
             sprintf(buffer, "# automenu.ini\r\n# Tweak menu context.\r\n");

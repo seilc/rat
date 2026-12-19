@@ -45,8 +45,8 @@ S32 zParticleSystemEarthDust::update_particles(U8* mem, S32 count, ptank_pool& a
     particle_instance* p = (particle_instance*)mem, *end = p + count;
 
     xASSERT_L(45, context);
-    zParticleGeneratorEarthDust& g = *(zParticleGeneratorEarthDust*)context;
 
+    zParticleGeneratorEarthDust& g = *(zParticleGeneratorEarthDust*)context;
     asset_data& a = *(asset_data*)(g.asset + 1);
     F32 size = a.size;
     F32 lifetime = a.lifetime;

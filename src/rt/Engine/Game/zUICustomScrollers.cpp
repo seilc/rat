@@ -150,8 +150,8 @@ bool zUICustomDescriptionScroller::HandleEvent(xBase*, U32 toEvent, const F32*, 
         currentTime = 0.0f;
         buffer[0] = '\0';
         U32 sceneCurrent = zUIIncrediblesGetSceneCurrent();
-
         S32 scene = counter == NULL ? sceneCurrent : counter->count;
+
         if (scene < 0 || scene >= (S32)zUIIncrediblesGetNumScenes())
             scene = 0;
 

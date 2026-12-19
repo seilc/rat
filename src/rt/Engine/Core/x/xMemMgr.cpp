@@ -478,9 +478,9 @@ void xMemMgrUsageTrackerDumpLog(char* fmt, ...)
                   &sMemMgrTrckLog);
         sMemMgrTrckLogIsOpen = true;
     }
+
     char logfilebuf[2048];
     va_list marker;
-
     va_start(marker, fmt);
     vsprintf(logfilebuf, fmt, marker);
     va_end(marker);

@@ -1330,8 +1330,8 @@ bool zCommonPlayer::Damage(const zCombatDamageInfo& damageInfo)
     combat->lastHitDamage = damage;
     combat->lastHitSource = damageInfo.source;
     combat->lastHitTarget = damageInfo.target;
-    S16 newHitPoints = combat->currentHitPoints - (S16)damage;
 
+    S16 newHitPoints = combat->currentHitPoints - (S16)damage;
     if (newHitPoints > 0 && !oneLinerData.Damage(damage)) {
         if (combat->currentHitPoints > LOW_HEALTH_THRESHOLD && newHitPoints <= LOW_HEALTH_THRESHOLD) {
             zOneLinerSystemPlay(this, (zOneLinerTypes)0x12);

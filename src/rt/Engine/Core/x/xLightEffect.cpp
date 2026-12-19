@@ -44,8 +44,8 @@ void xLightEffectFlicker::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 void xLightEffectFlicker::InitDebugTweak()
 {
     strcpy(effectName, xSceneID2Name((xScene*)xglobals->sceneCur, tasset->id));
-    char name[128], buffer[128];
 
+    char name[128], buffer[128];
     sprintf(name, "Widgets|Light Effects|%s", effectName);
     xTWEAK_BRANCH(name, NULL, NULL, 0x2);
 
@@ -129,8 +129,8 @@ void xLightEffectStrobe::Init(xBase& data, xDynAsset& asset, size_t asset_size)
 void xLightEffectStrobe::InitDebugTweak()
 {
     strcpy(effectName, xSceneID2Name((xScene*)xglobals->sceneCur, tasset->id));
-    char name[128], buffer[128];
 
+    char name[128], buffer[128];
     sprintf(name, "Widgets|Light Effects|%s", effectName);
     xTWEAK_BRANCH(name, NULL, NULL, 0x2);
 

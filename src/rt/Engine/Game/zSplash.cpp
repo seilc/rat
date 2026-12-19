@@ -651,8 +651,8 @@ namespace
                 break;
         }
         if (iv == end_iv) return;
-        const char* type = iv->val;
 
+        const char* type = iv->val;
         if (stricmp(type, "chain") == 0) {
             plan.type = TYPE_CHAIN;
             load_chain(plan.chain, values, values_size);
@@ -1670,8 +1670,8 @@ namespace
                 break;
             }
         }
-        const char* prefix = "FX|Splash|";
 
+        const char* prefix = "FX|Splash|";
         xAUTOTWEAK(prefix, "\001Stats|Active Splashes", &splash_emitters_size, 0, 0, NULL, NULL, 0, false);
     }
 

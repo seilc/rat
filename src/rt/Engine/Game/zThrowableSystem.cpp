@@ -423,8 +423,8 @@ void CalcTrajectory(const xVec3* entCenter, const xVec3* point, const zThrowable
 
     xVec3 direction;
     xVec3Sub(&direction, point, entCenter);
-    F32 throwDistance = direction.normalize();
 
+    F32 throwDistance = direction.normalize();
     F32 launchSpeed = throwDistance / property->maxThrowTime;
     if (launchSpeed < property->minThrowSpeed) {
         launchSpeed = property->minThrowSpeed;

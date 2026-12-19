@@ -549,18 +549,18 @@ F32 arc_sphere_to_plane(const xMat4x3& circle_mat, F32 Rc, F32 Rs, const xVec3& 
     xMat3x3LMulVec(&N, &circle_mat, &Nplane);
     xMat4x3ToLocal(&point_on_plane, &circle_mat, &point_on_plane);
     F32 D = Rs + N.dot(point_on_plane);
-
     F32 D_Rc = D / Rc;
     F32 Nx2_Ny2 = N.x * N.x + N.y * N.y;
     F32 det = Nx2_Ny2 - D_Rc * D_Rc;
+
     if (det < 0.0f)
         return 0.0f;
     det = xsqrt(det);
     F32 cost = (N.x * D_Rc + N.y * det) / Nx2_Ny2;
     xASSERT_L(832, (cost >= -1.00001f) && (cost <= 1.00001f));
     F32 t = xacos(cost);
-
     return t;
+
 }
 
 F32 yaxis_sphere_to_plane(const xVec3& v, F32 R, const xVec3& N, F32 D); // UNUSED

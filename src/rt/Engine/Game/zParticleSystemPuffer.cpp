@@ -47,8 +47,8 @@ S32 zParticleSystemPuffer::update_particles(U8* mem, S32 count, ptank_pool& apoo
     particle_instance* p = (particle_instance*)mem, *end = p + count;
 
     xASSERT_L(46, context);
-    zParticleGeneratorPuffer& g = *(zParticleGeneratorPuffer*)context;
 
+    zParticleGeneratorPuffer& g = *(zParticleGeneratorPuffer*)context;
     asset_data& a = *(asset_data*)(g.asset + 1);
     F32 size = a.size;
     F32 lifetime = a.lifetime;

@@ -1285,9 +1285,9 @@ void xAnimPhysicsEval(xAnimPhysicsData* phys, F32 time, xVec3* disp, F32* yaw)
     if (phys) {
         if (time < 0.0f)
             time = 0.0f;
+
         F32 interp = 30.0f * time;
         S32 index = interp;
-
         if (index >= phys->tranCount - 1) {
             index = phys->tranCount - 1;
             xVec3Copy(disp, &phys->tranTable[index]);
@@ -1918,8 +1918,8 @@ void xAnimPoolInit(xMemPool* pool, U32 count, U32 singles, U32 blendFlags, U32 e
     effectMax += effectMax & 1;
     size = sizeof(xAnimPlay) + (singles + XBITCOUNT16(blendFlags & 0xFFFF & ((1 << singles) - 1))) * (sizeof(xAnimSingle) + effectMax * sizeof(xAnimActiveEffect));
     void* buffer = xMEMALLOC_L(count * size, 0, eMemMgrTag_Anim, 0, 2843);
-
     xAnimPlay* play = (xAnimPlay*)buffer;
+
     play->NumSingle = singles;
     xAnimSingle* currsingle = (xAnimSingle*)(play + 1);
     play->Single = currsingle;

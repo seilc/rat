@@ -73,8 +73,8 @@ eError iDebugLink::ReadyForAssetData(char**, S32, void*)
 
             if (assetSize > 0x20000 - 0x508)
                 return eGenericError;
-            S32 roundedAssetSize = OSRoundUp32B(assetSize);
 
+            S32 roundedAssetSize = OSRoundUp32B(assetSize);
             U8* buffer = new U8[roundedAssetSize];
             if (!HIORead(0x508, buffer, roundedAssetSize)) {
                 OSHalt_L("HIORead failed.\n", 112);

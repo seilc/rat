@@ -585,8 +585,8 @@ void zForceFieldEffect::shade_sphere(xVec3* verts, xColor* colors, const xMat4x3
     xVec3 cam_loc;
     xMat4x3ToLocal(&cam_loc, &ball_mat, &cam_mat.pos);
     F32 Cx = cam_loc.x, Cy = cam_loc.y, Cz = cam_loc.z;
-
     F32 iEmag = xinvsqrt(Cx * Cx + Cy * Cy + Cz * Cz);
+
 
     const F32* hmap = mesh.full_heightmap[mesh.active_heightmap];
     F32 halfHeight = 0.5f * midHeight;

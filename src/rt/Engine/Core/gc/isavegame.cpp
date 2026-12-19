@@ -2500,9 +2500,9 @@ static char* iSGDB_tlate_cardres(S32 errid)
         { CARD_RESULT_FATAL_ERROR, "Error due to program design (e.g., parameter range error, etc.)." },
         { 0, NULL }
     };
+
     char* da_errmsg = NULL;
     st_ERROR_LOOKUP* tmprec = NULL;
-
     tmprec = errlook;
     while (tmprec->errmsg) {
         if (tmprec->errid == errid) {

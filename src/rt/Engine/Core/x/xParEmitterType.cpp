@@ -165,8 +165,8 @@ void xParEmitterEmitLine(xPar* p, xParEmitterAsset* a, F32)
     xVec3 vec;
     xVec3Sub(&vec, &a->e_line.pos2, &a->e_line.pos1);
     F32 len = xVec3Normalize(&vec, &vec);
-
     F32 rand_len = len * xurand();
+
     p->m_pos.x = vec.x * rand_len + a->e_line.pos1.x;
     p->m_pos.y = vec.y * rand_len + a->e_line.pos1.y;
     p->m_pos.z = vec.z * rand_len + a->e_line.pos1.z;

@@ -151,8 +151,8 @@ void zUICustomStatsScreen::FormatPrevNumberLines(zUIText** lines, char (*buffers
     for (S32 i = 0; i < curLine; i++) {
         if (PlayerStats[i] == eStatCount)
             break;
-        S32 stat = GetStat(PlayerStats[i], playerIndex);
 
+        S32 stat = GetStat(PlayerStats[i], playerIndex);
         sprintf(buffers[i], "%d", stat);
         lines[i]->SetText(buffers[i]);
         lines[i]->SetCached(false);

@@ -138,8 +138,8 @@ zFrag* zFrag_Alloc(zFragType type, bool useThrottling)
     xASSERT_L(296, sFirstFreeFrag.next != NULL);
     if (useThrottling && !zFrag_Throttler_Permission(type))
         return NULL;
-    zFrag* result = sFirstFreeFrag.next;
 
+    zFrag* result = sFirstFreeFrag.next;
     if (result->prev) result->prev->next = result->next;
     if (result->next) result->next->prev = result->prev;
 
@@ -413,9 +413,9 @@ void zShrapnel_Update(F32 dt)
 
     if (!sNumActiveFrags)
         return;
+
     zFrag* curr = sFirstActiveFrag.next;
     zFrag* next;
-
     while (curr) {
         next = curr->next;
         if (curr->delay > 0.0f) {

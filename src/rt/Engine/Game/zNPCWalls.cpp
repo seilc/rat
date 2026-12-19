@@ -196,8 +196,8 @@ bool zNPCWalls::zWall::IntersectsRay(const xVec2& iRayStart, const xVec2& iRayDe
         oDistRatio = 0.0f;
         return false;
     }
-    F32 s = (dyStart * dx2 - dxStart * dy2) / Bot;
 
+    F32 s = (dyStart * dx2 - dxStart * dy2) / Bot;
     if (s >= 0.0f && s < 1.0f) {
         F32 r = (dyStart * dx - dxStart * dy) / Bot;
 
