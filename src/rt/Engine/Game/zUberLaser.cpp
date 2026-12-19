@@ -58,9 +58,8 @@ void zUberLaser::handle_event(xBase*, xBase* to, U32 event, const F32*, xBase* w
     case eEventOff:
         z::uber_laser* laser = z::uber_laser::Get(ulaser->id);
         if (laser) {
-            if (laser->get_state() != z::EXPLODE && laser->get_state() != z::FADE) {
+            if (laser->get_state() != z::EXPLODE && laser->get_state() != z::FADE)
                 laser->stop_firing();
-            }
         }
         break;
     }
@@ -74,21 +73,18 @@ inline F32 distance(const xVec3& P, const xVec3& A, const xVec3& B)
     D.Sub(B, A);
 
     F32 D_length = D.length();
-    if (D_length < 0.001f) {
+    if (D_length < 0.001f)
         return 0.0f;
-    }
     D /= D_length;
     xVec3 PD;
     PD.Sub(P, A);
 
     F32 dot = D.dot(PD);
-    if (dot < 0.0f) {
+    if (dot < 0.0f)
         return P.Distance(A);
-    }
 
-    if (dot > D_length) {
+    if (dot > D_length)
         return P.Distance(B);
-    }
 
     PD.AddScale(D, -dot);
 
@@ -207,12 +203,10 @@ void uber_laser::Setup()
 }
 void uber_laser::Destroy()
 {
-    if (model) {
+    if (model)
         xModelInstanceFree_L(model, true, 331);
-    }
-    if (state == FADE) {
+    if (state == FADE)
         stop_ring();
-    }
     charge.end();
     fire.end();
 }
@@ -281,9 +275,8 @@ uber_laser::uber_laser(xEnt* owner, const xVec3& start, const xVec3& end, F32, x
 
     F32 distance_to_laser = distance(globals.cam->mat.pos, start, end);
     laser_render_type = CARD;
-    if (distance_to_laser < cfg->switch_to_cylinder_distance) {
+    if (distance_to_laser < cfg->switch_to_cylinder_distance)
         laser_render_type = CYLINDER;
-    }
     charge.setup(&cfg->charge_config, false);
     fire.setup(&cfg->fire_config, false);
 }
@@ -303,16 +296,14 @@ void uber_laser::start_ring()
 void uber_laser::stop_ring()
 {
     for (S32 i = 0; i < cfg->use_num_trails; i++) {
-        if (trail[i].type != -1) {
+        if (trail[i].type != -1)
             trail[i].stop();
-        }
     }
 }
 void uber_laser::update_ring(F32 dt)
 {
-    if (ring_delta < cfg->ring_speed_min) {
+    if (ring_delta < cfg->ring_speed_min)
         return;
-    }
     ring_size += ring_delta * dt;
     ring_delta = MAX(0.0f, ring_delta + dt * (cfg->ring_accel * ring_delta));
 
@@ -349,9 +340,8 @@ void uber_laser::Update(F32 dt)
         width += cfg->fire_grow * dt;
     case TARGET:
         fire.emit(start, mat, dt, &end);
-        if (time < cfg->target_time_grow) {
+        if (time < cfg->target_time_grow)
             explosion_size = CLAMP(explosion_size + cfg->target_grow * dt, 0.0f, cfg->target_max_size);
-        }
         alpha = 0.6f; damage = true;
         break;
     case FADE:
@@ -359,18 +349,16 @@ void uber_laser::Update(F32 dt)
         explosion_alpha = CLAMP(explosion_alpha + cfg->explode_alpha_delta * dt, 0.0f, 0.999f);
         fire.set_master_alpha(explosion_alpha);
     case EXPLODE:
-        if (explosion_alpha >= cfg->min_alpha) {
+        if (explosion_alpha >= cfg->min_alpha)
             damage = true;
-        }
         explosion_size = CLAMP(explosion_size + explosion_grow * dt, 0.0f, cfg->explode_grow_max_size);
         explosion_grow += cfg->explode_accel * dt;
         fire.set_master_size(cfg->explosion_size_multiplier * explosion_size);
         break;
     }
-    if (damage) {
+    if (damage)
         sphere_damage(owner, end, cfg->explosion_size_multiplier * (explosion_size * cfg->damage_sphere_multiplier), cfg->target_damage, 20.0f, 10.0f, zHS_EXPLOSION, zHT_GENERAL);
-    }
-    if (state_change(time)) {
+    if (state_change(time))
         switch (state) {
         case CHARGE_START:
             state = CHARGE_EMIT;
@@ -419,20 +407,17 @@ void uber_laser::Update(F32 dt)
             SetUsed(false);
             break;
         }
-    }
     xVec3 B;
     B.AddScale(start, direction, length);
     F32 distance_to_laser = distance(globals.cam->mat.pos, start, B);
     if (laser_render_type == CARD) {
-        if (distance_to_laser < cfg->switch_to_cylinder_distance) {
+        if (distance_to_laser < cfg->switch_to_cylinder_distance)
             laser_render_type = CYLINDER;
-        }
     }
 
     if (laser_render_type == CYLINDER) {
-        if (distance_to_laser > cfg->switch_to_card_distance) {
+        if (distance_to_laser > cfg->switch_to_card_distance)
             laser_render_type = CARD;
-        }
     }
 
     if (time < 0.0f) {
@@ -604,8 +589,8 @@ void uber_laser::PostRender2d() const
         const xVec3& dir = direction;
         xVec3 right;
         right.cross(dir, cam_mat.at);
-        F32 right_mag2 = right.length2();
 
+        F32 right_mag2 = right.length2();
         if (right_mag2 < 0.01f)
             right.assign(1.0f, 0.0f, 0.0f);
         else

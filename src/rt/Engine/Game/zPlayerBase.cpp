@@ -29,15 +29,13 @@ void zPlayerUpdate(xEnt* ent, xScene* sc, F32 dt)
         }
     xTEMPTWEAKS_END
 #endif
-    if (time_scale != 1.0f) {
+    if (time_scale != 1.0f)
         dt *= time_scale;
-    }
 
     zPlayer* player = (zPlayer*)ent;
     if (globals.cmgr && globals.cmgr->csn->Ready) {
-        if (player->Get_cutsceneReady()) {
+        if (player->Get_cutsceneReady())
             return;
-        }
         player->Set_cutsceneReady();
     } else {
         player->Clear_cutsceneReady();
@@ -89,9 +87,8 @@ void zPlayerLoadHIP(U32 gameSceneID)
         if (!playerHipLoaded[zConfig_getPlayerEnumIdx(tagPlayer)]) {
             bool result = false;
             result = zSceneLoadPackFile(tagPlayer, XST_OPTS_HIP, false);
-            if (result) {
+            if (result)
                 playerHipLoaded[zConfig_getPlayerEnumIdx(tagPlayer)] = true;
-            }
         }
     }
     globals.playerLoaded = true;
@@ -119,9 +116,8 @@ void zPlayerUnloadHIP()
 void zPlayer_StoreCheckPoint(const zPlayerCheckPoint* checkPoints, U32 initialCameraID)
 {
     globals.checkPoint.initCamID = initialCameraID;
-    if (!globals.checkPoint.jsp_active) {
+    if (!globals.checkPoint.jsp_active)
         globals.checkPoint.jsp_active = (bool*)xMEMALLOC_L(globals.sceneCur->env->geom->jsp_count, 0, eMemMgrTag_Player, 0, 195);
-    }
 
     globals.checkPoint.currentEffect = xSndMgrGetEffect();
 
@@ -135,9 +131,8 @@ void zPlayer_LoadCheckPoint()
 {
     const zCheckPoint& checkpoint = globals.checkPoint;
 
-    if (globals.checkPoint.currentEffect != xSndMgrGetEffect()) {
+    if (globals.checkPoint.currentEffect != xSndMgrGetEffect())
         xSndMgrSetEffect(globals.checkPoint.currentEffect);
-    }
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         CURPLAYERS[i]->LoadCheckPoint();

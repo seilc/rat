@@ -124,9 +124,8 @@ void zCam2Player::reset_basis()
     if (mHaveSecondary) {
         xVec3* center = &mSecondary.position;
 
-        if (mSecondary.ent) {
+        if (mSecondary.ent)
             *center = *xEntGetCenter(mSecondary.ent);
-        }
         yaw = xClampAngle0_2PI(xatan2(center->x - mBasis.origin.Goal().x, center->z - mBasis.origin.Goal().z));
     } else {
         yaw = xClampAngle0_2PI(xatan2(mat.at.x, mat.at.z));
@@ -166,25 +165,22 @@ void zCam2Player::inherit_basis()
 
 void zCam2Player::clamp_secondary(F32)
 {
-    if (!mHaveSecondary) {
+    if (!mHaveSecondary)
         return;
-    }
     const xEnt* ent = mSecondary.ent;
     xVec3* center = &mSecondary.position;
     F32 radius = mSecondary.radius;
     F32 margin_angle = mSecondary.marginAngle;
-    if (mHaveSecondary && ent) {
+    if (mHaveSecondary && ent)
         *center = *xEntGetCenter(ent);
-    }
 
     xVec3 camToTarget = { center->x - mBasis.origin.Goal().x, 0.0f, center->z - mBasis.origin.Goal().z };
     F32 xzDistanceCam = xsqrt(xsqr(camToTarget.x) + xsqr(camToTarget.z)) +
                         mBasis.dist.Goal() * xabs(icos(mBasis.phi.Goal()));
 
     F32 arc = xatan2(radius, xzDistanceCam) - mSecondary.marginAngle;
-    if (arc < 0.0f) {
+    if (arc < 0.0f)
         arc = 0.0f;
-    }
     F32 dist2;
     F32 dx__ = center->x - mBasis.origin.Goal().x; F32 dz__ = center->z - mBasis.origin.Goal().z;
     dist2 = xsqr(dx__) + xsqr(dz__);
@@ -241,13 +237,11 @@ void zCam2Player::reset_target_info()
 
 static inline zPlayer* GetPlayer(S32 player)
 {
-    if (CURPLAYERS.size() < 2) {
+    if (CURPLAYERS.size() < 2)
         return CURPLAYERS[0];
-    }
 
-    if (CURPLAYERS[player]->GetCameraFocus()) {
+    if (CURPLAYERS[player]->GetCameraFocus())
         return CURPLAYERS[player];
-    }
     return CURPLAYERS[1 - player];
 }
 
@@ -450,9 +444,8 @@ void zCam2Player::update_pivot(F32)
 {
     calc_goal_position(mBasis.location, mBasis);
     mLOSBar.stern_loc = mBasis.location;
-    if (!mLOSBar.collide_pivot()) {
+    if (!mLOSBar.collide_pivot())
         return;
-    }
     mBasis.location = mLOSBar.stern_loc;
     mBasis.sync_polar_goals();
     post_collide_adjust_yaw();
@@ -462,9 +455,8 @@ void zCam2Player::update_compress(F32)
 {
     calc_goal_position(mBasis.location, mBasis);
     mLOSBar.stern_loc = mBasis.location;
-    if (!mLOSBar.collide_compress()) {
+    if (!mLOSBar.collide_compress())
         return;
-    }
     mBasis.location = mLOSBar.stern_loc;
     mBasis.sync_polar_goals();
     post_collide_adjust_yaw();

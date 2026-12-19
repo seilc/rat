@@ -459,26 +459,22 @@ static U32 init_dynamic_type(zScene& s, U32 index, const dynamic_type_data& d)
     xASSERT_L(694, (d.type >= 0) && (d.type < eBaseTypeCount));
     s.baseList[d.type] = NULL;
     S32 count = s.baseCount[d.type];
-    if (count == 0)
-        return index;
+    if (count == 0) return index;
     if (d.size) {
         s.baseList[d.type] = (xBase*)xMEMALLOC_L(count * d.size, 0, eMemMgrTag_Scene, 0, 701);
         xASSERT_L(702, s.baseList[d.type]);
     }
 
     U32 type = xStrHash(d.name);
-    S32 dyn_size = xSTAssetCountByType('DYNA'), i = 0, cnt = 0;
-
-    for (; i < dyn_size; i++) {
+    S32 dyn_size = xSTAssetCountByType('DYNA');
+    for (S32 i = 0, cnt = 0; i < dyn_size; i++) {
         U32 asset_size;
         xDynAsset* a = (xDynAsset*)xSTFindAssetByType('DYNA', i, &asset_size);
         if (!a) {
             iprintf("...WARNING Unable to find dynamic asset at object index %d\n", i);
             continue;
         }
-        if (a->type != type) {
-            continue;
-        }
+        if (a->type != type) continue;
         a->baseType = d.type;
 
         xBase* b = NULL;
@@ -806,12 +802,11 @@ static void PipeForAllSceneModels(void (*pipeCB)(RpAtomic*, xModelPipe&, U32))
         if (model) {
             PKRAssetTOCInfo ainfo;
             U32 numSubObjects, remainSubObjBits, currSubObjBits;
-            RpAtomic* tempmodel;
             xSTGetAssetInfoByType('MODL', i, &ainfo);
             sPipeSceneAssetID = ainfo.aid;
 
             numSubObjects = 0;
-            tempmodel = model;
+            RpAtomic* tempmodel = model;
             do {
                 numSubObjects++;
                 tempmodel = iModelFile_RWMultiAtomic(tempmodel);
@@ -1183,8 +1178,7 @@ void zSceneInit(U32 theSceneID, S32 reloadInProgress)
 
     xModelInstStaticAlloc = TRUE;
 
-    s->num_base = 0;
-    i = 0;
+    s->num_base = 0; i = 0;
     while (sInitTable[i].name) {
         xASSERT_L(1892, sInitTable[i].baseType >= 0);
         xASSERT_L(1893, sInitTable[i].baseType < eBaseTypeCount);
@@ -1444,8 +1438,7 @@ void zSceneInit(U32 theSceneID, S32 reloadInProgress)
     S32 navMeshCount = xSTAssetCountByType('NGMS');
     for (i = 0; i < navMeshCount; i++) {
         xNavigationMeshAsset* navMesh = (xNavigationMeshAsset*)xSTFindAssetByType('NGMS', i, NULL);
-        if (!navMesh)
-            xFAIL_MSG_L(2278, "navMesh == NULL");
+        if (!navMesh) xFAIL_MSG_L(2278, "navMesh == NULL");
         else
             navMesh->RegisterAllEntities();
     }
@@ -1825,13 +1818,12 @@ namespace DBG_Persist
 
     inline void LogChkTypeSwitch(const xSerial* xser, en_ZBASETYPE bt)
     {
-        if (logSwitches) {
+        if (logSwitches)
             if (bt != typ_lastBase) {
                 iprintf(
                     "Persist Type Switch: Tally Mark %d\n\tFrom %16s[%3d] (cnt: %d)\n\tTo   %16s[%3d] (cnt: %d)\n", xser->DBCurTally(), zBaseTypeName(typ_lastBase), typ_lastBase, cnt_saver[typ_lastBase], zBaseTypeName(bt), bt, cnt_saver[bt]);
                 typ_lastBase = bt;
             }
-        }
     }
 
     inline void LogEachItem(const xSerial* xser, U32 aid_item)
@@ -1859,9 +1851,7 @@ namespace DBG_Persist
             iprintf("%s persistence contains following breakdown:\n", nam_scn);
             static S32 skipEmpties = 1;
             for (S32 i = 0; i < eBaseTypeCount; i++) {
-                if (skipEmpties && !cnt_saver[i]) {
-                    continue;
-                }
+                if (skipEmpties && !cnt_saver[i]) continue;
 
                 iprintf("\t%4d persistent '%-24s' items\n", cnt_saver[i], zBaseTypeName(i));
             }
@@ -2414,7 +2404,7 @@ void zSceneReset()
 
     zCamReset();
 
-    for (S32 i = 0; i < s->num_base; i++)
+    for (S32 i = 0; i < s->num_base; i++) {
         if (s->base[i]) {
             switch (s->base[i]->baseType) {
             default:
@@ -2445,6 +2435,7 @@ void zSceneReset()
             }
             }
         }
+    }
 
     zSceneResetLightKits();
 
@@ -2766,9 +2757,7 @@ void zSceneSetup()
 
         max_drivensort_iters--;
         xASSERT_MSG_L(4303, (max_drivensort_iters != 0), "ERROR:  Circular driven object chain???\n");
-        if (!max_drivensort_iters) {
-            break;
-        }
+        if (!max_drivensort_iters) break;
     } while (driven_swapped);
 
     zSceneResetLightKits();
@@ -3057,9 +3046,7 @@ static U32 sSuddenMove;
 
 void zSceneUpdate(F32 elapsedSec)
 {
-    if (0.0f == elapsedSec) {
-        return;
-    }
+    if (0.0f == elapsedSec) return;
     xSTATS_BEGIN(tsu);
     S32 i;
 
@@ -3216,13 +3203,9 @@ void zSceneUpdate(F32 elapsedSec)
         xBase* bob = ppBaseObjs[i];
         xASSERT_L(5009, bob);
 
-        if (!(bob->baseFlags & k_XBASE_IS_ENABLED)) {
-            continue;
-        }
+        if (!(bob->baseFlags & k_XBASE_IS_ENABLED)) continue;
 
-        if (bob->baseFlags & k_XBASE_IS_UPDATE_CULLED) {
-            continue;
-        }
+        if (bob->baseFlags & k_XBASE_IS_UPDATE_CULLED) continue;
 
         switch (bob->baseType) {
         case eBaseTypeUIFont:
@@ -3450,14 +3433,10 @@ static S32 zSceneSpecialRender_numFuncs;
 void zSceneSpecialRenderSet(void (*callback)())
 {
     xASSERT(callback != NULL);
-    if (!callback) {
-        return;
-    }
+    if (!callback) return;
 
     xASSERT(zSceneSpecialRender_numFuncs < NUM_CALLBACKS);
-    if (zSceneSpecialRender_numFuncs >= NUM_CALLBACKS) {
-        return;
-    }
+    if (zSceneSpecialRender_numFuncs >= NUM_CALLBACKS) return;
 
     zSceneSpecialRender_curFunc[zSceneSpecialRender_numFuncs] = callback;
     zSceneSpecialRender_numFuncs++;
@@ -3480,9 +3459,7 @@ void zSceneRenderPreFX()
     globals.currWorld = s->env->geom->world;
     xASSERT_L(5644, s);
 
-    if (!s->enableDrawing) {
-        return;
-    }
+    if (!s->enableDrawing) return;
 
     xLightKit_Enable(NULL, globals.currWorld);
 
@@ -4086,9 +4063,7 @@ void zSceneForAllBase(zSceneCallback func, void* data)
     if (s) {
         for (U16 i = 0; i < s->num_base; i++) {
             xASSERT_L(6685, s->base[i]);
-            if (!func(s->base[i], s, data)) {
-                break;
-            }
+            if (!func(s->base[i], s, data)) break;
         }
     }
 }
@@ -4102,9 +4077,7 @@ void zSceneForAllBase(zSceneCallback func, S32 baseType, void* data)
         for (U16 i = 0; i < s->num_base; i++) {
             xASSERT_L(6712, s->base[i]);
             if (baseType == s->base[i]->baseType) {
-                if (!func(s->base[i], s, data)) {
-                    break;
-                }
+                if (!func(s->base[i], s, data)) break;
             }
         }
     }
@@ -4118,8 +4091,7 @@ void zSceneDebugModeCB()
 
     if (globals.sceneCur) {
         U32 scnid;
-        char* sceneStr;
-        sceneStr = (char*)&globals.sceneCur->sceneID;
+        char* sceneStr = (char*)&globals.sceneCur->sceneID;
         scnid = globals.sceneCur->sceneID;
         DECOMP_FORCEVREGS(scnid);
         xprintf("SCENE %c%c%c%c\n", sceneStr[3], sceneStr[2], sceneStr[1], sceneStr[0]);
@@ -4244,23 +4216,23 @@ void zScene_UpdateFlyToInterface(F32 dt)
 
 void zSceneEnableVisited(zScene* s)
 {
+    xASSERT_L(7038, s);
     U32 uiNameID;
     char uiName[64];
-    const char* sceneName;
-    xASSERT_L(7038, s);
 
-    sceneName = xUtil_idtag2string(s->sceneID);
+    const char* sceneName = xUtil_idtag2string(s->sceneID);
     xASSERT_L(7043, sceneName);
     strcpy(uiName, sceneName);
 
     uiName[1] = ' ';
     strcat(uiName, " VISITED");
     uiNameID = xStrHash(uiName);
-    for (S32 i = 0; i < s->num_base; i++)
+    for (S32 i = 0; i < s->num_base; i++) {
         if (s->base[i] && s->base[i]->baseType == eBaseTypeUI) {
             if (uiNameID == s->base[i]->id)
                 s->base[i]->baseFlags |= k_XBASE_IS_ENABLED;
         }
+    }
 }
 
 void zSceneEnableScreenAdj(U32 enable)
@@ -4478,12 +4450,14 @@ static void add_entity_tweaks()
 {
     all_entity_count = 1;
 
-    for (zSceneObjectInstanceDesc* it = sInitTable; it->name; it++)
+    for (zSceneObjectInstanceDesc* it = sInitTable; it->name; it++) {
         if (xEntValidType(it->baseType))
             all_entity_count += xSTAssetCountByType(it->assetType);
-    for (const dynamic_type_data* it = dynamic_types, *end = it + ARRAY_LENGTH(dynamic_types); it != end; it++)
+    }
+    for (const dynamic_type_data* it = dynamic_types, *end = it + ARRAY_LENGTH(dynamic_types); it != end; it++) {
         if (it->is_ent)
             all_entity_count += count_dynamic_types(it->name);
+    }
 
     char* label_buffer = (char*)xDebugTweak_StaticAlloc(all_entity_count * 64);
     all_entity_labels = (const char**)xDebugTweak_StaticAlloc(all_entity_count * sizeof(char*));
@@ -4571,34 +4545,36 @@ static void convert_visibility_to_model(const tweak_info& info, void* value)
 
 static void disable_all_models(const tweak_info&)
 {
-
-
-    for (S32 i = 0; i < all_models_count; i++) {
-        RpAtomic* model = all_models_pointers[i];
+    S32 i;
+    RpAtomic* model;
+    for (i = 0; i < all_models_count; i++) {
+        model = all_models_pointers[i];
         if (model) {
             U32 flags = RpAtomicGetFlags(model);
             flags &= ~rpATOMICRENDER; RpAtomicSetFlags(model, flags);
         }
     }
 }
+
 static void enable_all_models(const tweak_info&)
 {
-
-
-    for (S32 i = 0; i < all_models_count; i++) {
-        RpAtomic* model = all_models_pointers[i];
+    S32 i;
+    RpAtomic* model;
+    for (i = 0; i < all_models_count; i++) {
+        model = all_models_pointers[i];
         if (model) {
             U32 flags = RpAtomicGetFlags(model);
             flags |= rpATOMICRENDER; RpAtomicSetFlags(model, flags);
         }
     }
 }
+
 static void toggle_all_models(const tweak_info&)
 {
-
-
-    for (S32 i = 0; i < all_models_count; i++) {
-        RpAtomic* model = all_models_pointers[i];
+    S32 i;
+    RpAtomic* model;
+    for (i = 0; i < all_models_count; i++) {
+        model = all_models_pointers[i];
         if (model) {
             U32 flags = RpAtomicGetFlags(model);
             flags ^= rpATOMICRENDER; RpAtomicSetFlags(model, flags);
@@ -4975,9 +4951,9 @@ U32 zSceneGetAssetTweakMap(const char**& labels, const U32*& ids, U32 asset_type
     asset_type_tweak_map key;
     key.type = asset_type;
     key.dyn_type = dyn_type;
+
     asset_type_tweak_map* end = asset_type_maps + asset_type_maps_size;
     asset_type_tweak_map* found = binary_find(asset_type_maps, end, key, compare_asset_type_tweak_map());
-
     if (found == end) {
         static const char* empty_label = "<None>";
         static const U32 empty_id = 0;

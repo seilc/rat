@@ -88,21 +88,18 @@ public:
 
     bool operator()(xEnt& ent)
     {
-        if (index >= k_XENT_MAX_COLL) {
+        if (index >= k_XENT_MAX_COLL)
             return false;
-        }
 
         if (ent.baseType == eBaseTypeStatic) {
-            if (zGooIs(&ent) && globals.sceneCur->sceneID == IDTAG('M','T','0','1')) {
+            if (zGooIs(&ent) && globals.sceneCur->sceneID == IDTAG('M','T','0','1'))
                 return false;
-            }
         }
 
         if (!(ent.baseType == eBaseTypePlatform && (ent.chkby & ent.penby & k_XENT_COLLTYPE_NPC))) {
             if (ent.baseType == eBaseTypeStatic) {
-                if (!ent.driver) {
+                if (!ent.driver)
                     return true;
-                }
             } else {
                 return true;
             }
@@ -110,23 +107,22 @@ public:
 
         coll[index].flags = k_HIT_CALC_ALL;
         xSphereHitsBound(sphere, &ent.bound, &coll[index]);
-        if (!(coll[index].flags & k_HIT_IT)) {
+        if (!(coll[index].flags & k_HIT_IT))
             return true;
-        }
 
         if (ent.collLev == k_XENT_COLLLEV_MODEL) {
             coll[index].flags = k_HIT_CALC_ALL;
             xModelInstance* collmod = ent.collModel ? ent.collModel : ent.model;
             xSphereHitsModel(sphere, collmod, &coll[index]);
-            if (!(coll[index].flags & k_HIT_IT)) {
+            if (!(coll[index].flags & k_HIT_IT))
                 return true;
-            }
         }
 
         if (startIndex == endIndex) {
             startIndex = index;
             endIndex = index + 1;
-        } else if (endIndex == index) {
+        }
+        else if (endIndex == index) {
             endIndex++;
         }
 
@@ -154,36 +150,32 @@ DECOMP_FORCEACTIVE("zNPCCommon.cpp", "start_color != 0", "%s", "xMemMgr.h", "ptr
 ezHitReaction zNPCCommon::GetDamageHitReaction(const zCombatDamageInfo& damageInfo, ezHitReactionState inState)
 {
     if (damageInfo.source == zHS_LASERBEAM) {
-        if (inState == zHRS_Frozen) {
+        if (inState == zHRS_Frozen)
             return zHR_Smash;
-        } else {
+        else
             return zHR_FlyBack;
-        }
     }
 
     if (get_current_behavior() == manager.getProjectileBehavior()) {
         xASSERT_L(332, inState == zHRS_Normal);
         ezHitReaction react = hitReactionTable[GetNPCType()][inState][damageInfo.source];
-        if (react == zHR_None || react == zHR_Damage) {
+        if (react == zHR_None || react == zHR_Damage)
             return zHR_FlyBack;
-        }
 
         return react;
     }
 
-    if (!get_current_behavior()->DamageTransitionAllowable()) {
+    if (!get_current_behavior()->DamageTransitionAllowable())
         return zHR_None;
-    }
 
     zCombat* combat = get_combat();
     if (combat->currentHitPoints - damageInfo.damage <= 0 &&
         (inState == zHRS_Frozen || hitReactionTable[GetNPCType()][inState][damageInfo.source] == zHR_Damage ||
          hitReactionTable[GetNPCType()][inState][damageInfo.source] == zHR_None)) {
-        if (inState == zHRS_Frozen) {
+        if (inState == zHRS_Frozen)
             return zHR_Smash;
-        } else {
+        else
             return zHR_FlyBack;
-        }
     }
 
     return hitReactionTable[GetNPCType()][inState][damageInfo.source];
@@ -269,9 +261,8 @@ void zNPCCommon::debug_display()
 
         xDrawSetColor(g_GREEN);
         char messageTxt[2048];
-        if (m_bShowName) {
+        if (m_bShowName)
             xDrawText(txtPos, xSTAssetName(id));
-        }
 
         if (m_bShowAnimation) {
             zCombat* combat = get_combat();
@@ -294,11 +285,10 @@ void zNPCCommon::debug_display()
         if (m_bShowTarget) {
             txtPos.AddScale(frame->mat.up, 0.35f);
             xEnt* target = perception.GetPriorityTarget();
-            if (!target) {
+            if (!target)
                 strcpy(messageTxt, "Target <none>\n");
-            } else {
+            else
                 sprintf(messageTxt, "Target %s\n", xSTAssetName(target->id));
-            }
             xDrawText(txtPos, messageTxt);
         }
 
@@ -343,17 +333,15 @@ void zNPCCommon::debug_display()
                 if (se->from) {
                     strcat(messageTxt, "From ");
                     const char* fromName = xSTAssetName(se->from);
-                    if (fromName) {
+                    if (fromName)
                         strcat(messageTxt, fromName);
-                    }
                 }
 
                 if (se->to_param_widget) {
                     strcat(messageTxt, "Param ");
                     const char* widgetName = xSTAssetName(se->to_param_widget);
-                    if (widgetName) {
+                    if (widgetName)
                         strcat(messageTxt, widgetName);
-                    }
                 }
                 xDrawText(txtPos, messageTxt);
             }
@@ -362,26 +350,22 @@ void zNPCCommon::debug_display()
         if (m_bShowDetection) {
             txtPos.AddScale(frame->mat.up, 0.35f);
 
-            if (CanDetect()) {
+            if (CanDetect())
                 strcpy(messageTxt, "Detect On, ");
-            } else {
+            else
                 strcpy(messageTxt, "Detect Off, ");
-            }
-            if (CanChase()) {
+            if (CanChase())
                 strcat(messageTxt, "Chase On, ");
-            } else {
+            else
                 strcat(messageTxt, "Chase Off, ");
-            }
-            if (CanAttack()) {
+            if (CanAttack())
                 strcat(messageTxt, "Attack On\n");
-            } else {
+            else
                 strcat(messageTxt, "Attack Off\n");
-            }
-            if (inst->ShouldIgnoreAllDamage()) {
+            if (inst->ShouldIgnoreAllDamage())
                 strcat(messageTxt, "Ignore All Damage On\n");
-            } else {
+            else
                 strcat(messageTxt, "Ignore All Damage Off\n");
-            }
             xDrawText(txtPos, messageTxt);
         }
 
@@ -426,23 +410,20 @@ namespace {
 // UNUSED (code from Incredibles GC)
 void move_wrapper(xEnt* ent, xScene*, F32, xEntFrame*)
 {
-    if (((zNPCCommon*)ent)->alive()) {
+    if (((zNPCCommon*)ent)->alive())
         ((zNPCCommon*)ent)->move();
-    }
 }
 
 void bupdate_wrapper(xEnt* ent, xVec3*)
 {
-    if (((zNPCCommon*)ent)->alive()) {
+    if (((zNPCCommon*)ent)->alive())
         ((zNPCCommon*)ent)->update_bounds();
-    }
 }
 
 void event_wrapper(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id)
 {
-    if (((zNPCCommon*)to)->alive()) {
+    if (((zNPCCommon*)to)->alive())
         ((zNPCCommon*)to)->systemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id);
-    }
 }
 
 } // namespace
@@ -467,9 +448,8 @@ void zNPCCommon::StoreEvent(xBase* from, xBase* to, U32 to_event, F32* to_param,
     zDebugStoredEvents* se = &storedEvents[NPC_DEBUG_HISTORY_SIZE - 1];
     if (se->from != from || se->to != to || se->to_event != to_event || se->to_param != to_param ||
         se->to_param_widget != to_param_widget) {
-        for (S32 i = 1; i < NPC_DEBUG_HISTORY_SIZE; i++) {
+        for (S32 i = 1; i < NPC_DEBUG_HISTORY_SIZE; i++)
             storedEvents[i - 1] = storedEvents[i];
-        }
         se = &storedEvents[NPC_DEBUG_HISTORY_SIZE - 1];
         se->storedTime = iTimeGet();
         se->from = from;
@@ -482,9 +462,8 @@ void zNPCCommon::StoreEvent(xBase* from, xBase* to, U32 to_event, F32* to_param,
 
 void zNPCCommon::StoreAnimChange()
 {
-    for (S32 i = 1; i < NPC_DEBUG_HISTORY_SIZE; i++) {
+    for (S32 i = 1; i < NPC_DEBUG_HISTORY_SIZE; i++)
         storedAnimChanges[i - 1] = storedAnimChanges[i];
-    }
 
     S32 idx = NPC_DEBUG_HISTORY_SIZE - 1;
     storedAnimChanges[idx].storedTime = iTimeGet();
@@ -542,9 +521,8 @@ void zNPCCommon::create_anim_table(xAnimTable* table)
 void zNPCCommon::apply_anim_physics()
 {
     if (model->Anim && (model->Anim->Single->SingleFlags & AnimSingle_PhysDisp)) {
-        if (model->Anim->Single->State->Data->FileFlags & AnimFile_PhysicsKillVelY) {
+        if (model->Anim->Single->State->Data->FileFlags & AnimFile_PhysicsKillVelY)
             frame->vel.y = 0.0f;
-        }
 
         F32 yawDisp = model->Anim->Single->YawDisp;
         if (yawDisp != 0.0f) {
@@ -608,27 +586,22 @@ bool zNPCCommon::CanHelperAITarget()
 {
     zCombat* combat = get_combat();
     xASSERT_L(1036, combat);
-    if (!combat) {
+    if (!combat)
         return false;
-    }
-    if (combat->currentHitPoints <= 0) {
+    if (combat->currentHitPoints <= 0)
         return false;
-    }
-    if (inst && (!inst->ShouldHaveData() || !inst->get_flags().activated)) {
+    if (inst && (!inst->ShouldHaveData() || !inst->get_flags().activated))
         return false;
-    }
 
-    if (manager.IsInDamageBehavior()) {
+    if (manager.IsInDamageBehavior())
         return false;
-    }
     return true;
 }
 
 xEnt* zNPCCommon::GetAttackingPlayerEnt()
 {
-    if (attackingPlayerTimer > 0.0f) {
+    if (attackingPlayerTimer > 0.0f)
         return attackingPlayerEnt;
-    }
 
     return NULL;
 }
@@ -661,9 +634,8 @@ void zNPCCommon::check_transient_damage()
             }
 
             zCombatDamageInfo info;
-            if (hit->source == zHS_FIRE) {
+            if (hit->source == zHS_FIRE)
                 info.flags |= 0x1;
-            }
             info.from = NULL;
             info.damage = hit->damage;
             info.source = hit->source;
@@ -695,12 +667,11 @@ void zNPCCommon::timestep(xScene* xscn, F32 dt)
 
             if (commonFlags.cast_shadow && !commonFlags.complex_shadow && simpShadow->alpha) {
                 U32 boneIndex = GetShadowBoneIndex();
-                if (boneIndex > model->BoneCount) {
+                if (boneIndex > model->BoneCount)
                     boneIndex = 0;
-                }
-                if (boneIndex == 0) {
+                if (boneIndex == 0)
                     xShadowSimple_Add(simpShadow, this, shadow_radius);
-                } else {
+                else {
                     xMat4x3 boneMat;
                     xModelGetBoneMat(boneMat, *model, boneIndex);
                     xShadowSimple_Add(simpShadow, &boneMat, shadow_radius);
@@ -732,9 +703,8 @@ void zNPCCommon::timestep(xScene* xscn, F32 dt)
 
             if (draw_npc_combat_bounds) {
                 zCombat* combat = get_combat();
-                if (combat) {
+                if (combat)
                     xHierarchyBoundDraw(&combat->bounds, 55, 55, 255, 100, 255, 255, 0, 255, -1, 255, 255, 255, 255);
-                }
             }
 #endif
 
@@ -750,14 +720,12 @@ void zNPCCommon::timestep(xScene* xscn, F32 dt)
 
                 xModelUpdate(model, dt);
 
-                if (!IsFrozen() && model->Anim->Single->CurrentSpeed == frozenSpeed) {
+                if (!IsFrozen() && model->Anim->Single->CurrentSpeed == frozenSpeed)
                     model->Anim->Single->CurrentSpeed = originalSpeed;
-                }
             }
 
-            if (zCombatGetFrom(this)) {
+            if (zCombatGetFrom(this))
                 zCombatSystemUpdateEntity(this, dt);
-            }
         }
         xEntEndUpdate(this, xscn, dt);
         inst->update_matrix(frame->mat);
@@ -783,9 +751,8 @@ void zNPCCommon::ExitingSpawnState()
 
 bool zNPCCommon::IsGrabbable()
 {
-    if (((zCommonPlayer*)CURPLAYERS[0])->GetUpgradeLevel(ezCommonPlayerUpgradeType_Distance) > ezCommonPlayerUpgradeLevel_Normal) {
+    if (((zCommonPlayer*)CURPLAYERS[0])->GetUpgradeLevel(ezCommonPlayerUpgradeType_Distance) > ezCommonPlayerUpgradeLevel_Normal)
         return manager.getCurrentBehavior() == manager.getDamageBehavior();
-    }
 
     return false;
 }
@@ -826,9 +793,8 @@ void zNPCCommon::CheckForDrivable(F32)
                     floorEntity = (xEnt*)collisionRec->optr;
                     if ((floorEntity->baseType == eBaseTypePlatform && npc.npcDrive.driver != floorEntity) ||
                         (floorEntity->baseType == eBaseTypeStatic && floorEntity->driver != floorEntity)) {
-                        if (npc.npcDrive.driver == floorEntity) {
+                        if (npc.npcDrive.driver == floorEntity)
                             break;
-                        }
                     }
                 }
             }
@@ -838,7 +804,8 @@ void zNPCCommon::CheckForDrivable(F32)
             xEnt* driver = NULL;
             if (floorEntity->baseType == eBaseTypePlatform) {
                 driver = floorEntity;
-            } else if (floorEntity->baseType == eBaseTypeStatic && floorEntity->driver) {
+            }
+            else if (floorEntity->baseType == eBaseTypeStatic && floorEntity->driver) {
                 driver = floorEntity->driver;
             } else {
                 char tempString[256];
@@ -855,14 +822,14 @@ void zNPCCommon::CheckForDrivable(F32)
                     npc.npcDrive.driver = NULL;
                 }
             }
-        } else if (npc.npcDrive.driver) {
+        }
+        else if (npc.npcDrive.driver) {
             xEntDriveDismount(&npc.npcDrive, 0.0f);
             npc.npcDrive.driver = NULL;
         }
     } else {
-        if (npc.npcDrive.driver) {
+        if (npc.npcDrive.driver)
             xEntDriveDismount(&npc.npcDrive, 0.0f);
-        }
         npc.npcDrive.driver = NULL;
     }
 }
@@ -874,7 +841,8 @@ void zNPCCommon::CheckForSlowCollisionVolume()
                                                                     eSlowEnemyCollisionVolume, 0);
     if (!inSlowEnemyCollisionVolume && trigger) {
         inSlowEnemyCollisionVolume = true;
-    } else if (inSlowEnemyCollisionVolume && !trigger) {
+    }
+    else if (inSlowEnemyCollisionVolume && !trigger) {
         inSlowEnemyCollisionVolume = false;
         xEntDriveDismount(&npcDrive, 0.0f);
         npcDrive.oldDriver = NULL;
@@ -935,14 +903,12 @@ void zNPCCommon::update_npc(F32 dt)
     if (alive()) {
         CheckForSlowCollisionVolume();
 
-        if (commonFlags.noDamageSmoke) {
+        if (commonFlags.noDamageSmoke)
             commonFlags.noDamageSmoke = false;
-        }
 
         manager.update(dt);
-        if (delayedFinishedSpawningEvent) {
+        if (delayedFinishedSpawningEvent)
             zEntEvent(this, this, eEventNPCFinishedSpawning);
-        }
         delayedFinishedSpawningEvent = false;
 
         if (pflags & k_XENT_HAS_VELOCITY) {
@@ -973,24 +939,20 @@ void zNPCCommon::update_npc(F32 dt)
             navigation_behavior->update_stuck(dt);
         }
 
-        if (aboutToBeHitBy && !xEntIsEnabled(aboutToBeHitBy)) {
+        if (aboutToBeHitBy && !xEntIsEnabled(aboutToBeHitBy))
             ResetHitBy();
-        }
 
-        if (pflags & k_XENT_IS_MOVING) {
+        if (pflags & k_XENT_IS_MOVING)
             xEntMove(this, globals.sceneCur, dt);
-        }
 
-        if (inSlowEnemyCollisionVolume) {
+        if (inSlowEnemyCollisionVolume)
             CheckForDrivable(dt);
-        }
 
         if (perception.GetPriorityTargetDistance() != -1.0f &&
             perception.GetPriorityTargetDistance() <= near_target_radius &&
             (!get_combat() || get_combat()->currentHitPoints > 0)) {
-            if (perception.IsPriorityTargetAPlayer()) {
+            if (perception.IsPriorityTargetAPlayer())
                 ((zPlayer*)perception.GetPriorityTarget())->SetEnemyIsNear(true);
-            }
         }
 
         NPCFXUpdate(dt);
@@ -1007,7 +969,8 @@ void zNPCCommon::update_npc(F32 dt)
                         m = m->Next;
                     }
                 }
-            } else if (model->Scale.x > originalScale) {
+            }
+            else if (model->Scale.x > originalScale) {
                 F32 maxChange = dt * (-(GetFunkyCheatScale() - originalScale) / 2.0f);
 
                 xModelInstance* m = model;
@@ -1022,12 +985,10 @@ void zNPCCommon::update_npc(F32 dt)
         npcDrive.driver = NULL;
     }
 
-    if (skipThaw) {
+    if (skipThaw)
         skipThaw = false;
-    }
-    if (commonFlags.firstUpdate) {
+    if (commonFlags.firstUpdate)
         commonFlags.firstUpdate = false;
-    }
 }
 
 void zNPCCommon::NPCFXUpdate(F32)
@@ -1051,13 +1012,11 @@ zCombat* zNPCCommon::get_combat()
 
 void zNPCCommon::deliver_damage(const zCombatDamageInfo& damageInfo)
 {
-    if (damageInfo.source != zHS_LASERBEAM && !manager.getCurrentBehavior()->DamageCanBeDealt()) {
+    if (damageInfo.source != zHS_LASERBEAM && !manager.getCurrentBehavior()->DamageCanBeDealt())
         return;
-    }
 
-    if (inst->ShouldIgnoreAllDamage()) {
+    if (inst->ShouldIgnoreAllDamage())
         return;
-    }
 
     bool npcHit = false;
     if (damageInfo.from && damageInfo.from->baseType == eBaseTypeNPC) {
@@ -1074,14 +1033,12 @@ void zNPCCommon::deliver_damage(const zCombatDamageInfo& damageInfo)
         }
     }
 
-    if (damageInfo.from == this) {
+    if (damageInfo.from == this)
         return;
-    }
 
     zCombat* combat = get_combat();
-    if (!combat || combat->currentHitPoints <= 0) {
+    if (!combat || combat->currentHitPoints <= 0)
         return;
-    }
     if (!npcHit) {
         S16 beforeHitPoints = combat->currentHitPoints;
         combat->currentHitPoints -= damageInfo.damage;
@@ -1093,27 +1050,22 @@ void zNPCCommon::deliver_damage(const zCombatDamageInfo& damageInfo)
 
         if (combat->currentHitPoints <= 0) {
             combat->currentHitPoints = 0;
-            if (damageInfo.source != zHS_NUKE_MRI) {
+            if (damageInfo.source != zHS_NUKE_MRI)
                 DECOMP_FORCEVREGS(0);
-            }
         } else {
-            if (beforeHitPoints == combat->maximumHitPoints) {
+            if (beforeHitPoints == combat->maximumHitPoints)
                 zEntEvent(this, eEventNPCHasTakenDamage);
-            }
 
             S32 quarterHealth = combat->maximumHitPoints / 4;
 
-            if (combat->currentHitPoints <= quarterHealth * 3 && beforeHitPoints > quarterHealth * 3) {
+            if (combat->currentHitPoints <= quarterHealth * 3 && beforeHitPoints > quarterHealth * 3)
                 zEntEvent(this, eEventNPCThreeQuarterHealth);
-            }
 
-            if (combat->currentHitPoints <= quarterHealth * 2 && beforeHitPoints > quarterHealth * 2) {
+            if (combat->currentHitPoints <= quarterHealth * 2 && beforeHitPoints > quarterHealth * 2)
                 zEntEvent(this, eEventNPCHalfHealth);
-            }
 
-            if (combat->currentHitPoints <= quarterHealth && beforeHitPoints > quarterHealth) {
+            if (combat->currentHitPoints <= quarterHealth && beforeHitPoints > quarterHealth)
                 zEntEvent(this, eEventNPCQuarterHealth);
-            }
         }
     }
 
@@ -1131,20 +1083,17 @@ bool zNPCCommon::valid_damage(const zCombatDamageInfo& damageInfo)
     if (hitByThrowable) {
         hitByThrowable = false;
         if (aboutToBeHitBy) {
-            if (aboutToBeHitBy == lastHitBy) {
+            if (aboutToBeHitBy == lastHitBy)
                 return false;
-            }
 
             lastHitBy = aboutToBeHitBy;
         }
     }
 
-    if (commonFlags.invincible) {
+    if (commonFlags.invincible)
         return false;
-    }
-    if (!damageInfo.from) {
+    if (!damageInfo.from)
         return true;
-    }
     if (damageInfo.from->baseType == eBaseTypeNPC) {
         switch (damageInfo.source) {
         case zHS_PROJECTILE:
@@ -1166,19 +1115,18 @@ void zNPCCommon::AdjustDamage(zCombatDamageInfo& newInfo)
     if (newInfo.from && newInfo.from->baseType == eBaseTypePlayer) {
         const zPlayer& player = *(zPlayer*)newInfo.from;
 
-        if (!player.Get_humanPlayer()) {
+        if (!player.Get_humanPlayer())
             newInfo.damage = newInfo.damage * 0.75f + 0.5f;
-        }
         if (gCheats.makeEasier) {
             newInfo.damage *= 2;
-        } else if (gCheats.makeHarder) {
+        }
+        else if (gCheats.makeHarder) {
             newInfo.damage = newInfo.damage * 0.5f + 0.5f;
         }
     }
 
-    if (newInfo.source != zHS_NUKE_MRI && newInfo.source != zHS_NUKE_FRO) {
+    if (newInfo.source != zHS_NUKE_MRI && newInfo.source != zHS_NUKE_FRO)
         perception.DamagedBy((xEnt*)newInfo.from);
-    }
     SetKiller((xEnt*)newInfo.from);
 }
 
@@ -1188,21 +1136,18 @@ void zNPCCommon::PlayDamageSound()
 
     if (sndID) {
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(sndID);
-        if (soundGroupHandle) {
+        if (soundGroupHandle)
             xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(this));
-        }
     }
     if (sndID2) {
         xSndGroupHandle soundGroupHandle2 = xSndMgrGetSoundGroup(sndID2);
-        if (soundGroupHandle2) {
+        if (soundGroupHandle2)
             xSndMgrPlay(soundGroupHandle2, 0, xEntGetPos(this));
-        }
     }
     if (loopSndID && hackE3LoopingSoundHandle == 0) {
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(loopSndID);
-        if (soundGroupHandle) {
+        if (soundGroupHandle)
             hackE3LoopingSoundHandle = xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(this));
-        }
     }
 }
 
@@ -1264,13 +1209,11 @@ void zNPCCommon::init(zNPCInstance* init_inst)
     const zNPCAssetIN2* npcAsset = inst->get_npc_asset();
 
 #if DEBUG || RELEASE
-    if (!debug_name) {
+    if (!debug_name)
         debug_name = xSceneID2Name(xglobals->sceneCur, npcAsset->ent_asset.id);
-    }
     static bool __bSetStatics = false;
-    if (!__bSetStatics) {
+    if (!__bSetStatics)
         __bSetStatics = static_setup();
-    }
 #endif
 
     xEntInit(this, (xEntAsset*)&npcAsset->ent_asset);
@@ -1296,11 +1239,10 @@ void zNPCCommon::init(zNPCInstance* init_inst)
     frame = (xEntFrame*)xMEMALLOC_L(sizeof(xEntFrame), 0, eMemMgrTag_EntityMisc, IDTAG('N','B','A','S'), 2087);
     memset(frame, 0, sizeof(xEntFrame));
 
-    if (linkCount) {
+    if (linkCount)
         link = (xLinkAsset*)(npcAsset + 1);
-    } else {
+    else
         link = NULL;
-    }
 
     globalParameters = zEntGetModelParams(npcAsset->ent_asset.modelInfoID, &globalParametersSize);
 
@@ -1395,9 +1337,8 @@ void zNPCCommon::init(zNPCInstance* init_inst)
     inJumpVolume = false;
     inSlowEnemyCollisionVolume = false;
 
-    if (npcAsset->interestPointerGroupID) {
+    if (npcAsset->interestPointerGroupID)
         interestPointerGroup = (xGroup*)zSceneFindObject(npcAsset->interestPointerGroupID);
-    }
 }
 
 void zNPCCommon::SetDefaultLightKit()
@@ -1409,15 +1350,12 @@ void zNPCCommon::SetDefaultLightKit()
     zEnv* zen = globals.sceneCur->zen;
     xEnvAsset* easset = zen->easset;
 
-    if (easset->objectLightKit) {
+    if (easset->objectLightKit)
         lightKit = (xLightKit*)xSTFindAsset(easset->objectLightKit);
-    }
-    if (!lightKit && easset->bspLightKit) {
+    if (!lightKit && easset->bspLightKit)
         lightKit = (xLightKit*)xSTFindAsset(easset->bspLightKit);
-    }
-    if (npcAsset->lightKitID) {
+    if (npcAsset->lightKitID)
         lightKit = (xLightKit*)xSTFindAsset(npcAsset->lightKitID);
-    }
     xASSERT_DESIGN_L(2259, lightKit && model, "Bad initialization... Cannot set the default enemy light kit!");
     xModelSetLightKit(model, lightKit, 0.0f);
 }
@@ -1451,9 +1389,8 @@ void zNPCCommon::activate()
         shieldGenerator = NULL;
     }
 
-    if (HasDodgeAbility()) {
+    if (HasDodgeAbility())
         shieldGenerator = zNPCCommonFindFXModel(xStrHash("bot_shield_gen.dff"));
-    }
 
     destroyShieldGeneratorTimer = 0.0f;
     destroyShieldSparkTimer = 0.0f;
@@ -1496,9 +1433,8 @@ void zNPCCommon::deactivate()
     freezeValue = 0.0f;
     freezeColorValue = 0.0f;
 
-    if (model->Anim) {
+    if (model->Anim)
         xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "ERROR"));
-    }
     inst->set_activated(false);
     chkby = k_XENT_COLLTYPE_NONE;
     penby = k_XENT_COLLTYPE_NONE;
@@ -1508,9 +1444,8 @@ void zNPCCommon::deactivate()
 
     manager.exit();
 
-    if (navigation_behavior) {
+    if (navigation_behavior)
         navigation_behavior->remove();
-    }
 }
 
 void zNPCCommon::activate_visible()
@@ -1522,9 +1457,8 @@ void zNPCCommon::activate_visible()
 
 void zNPCCommon::deactivate_visible()
 {
-    if (model->Anim) {
+    if (model->Anim)
         xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "ERROR"));
-    }
     chkby = k_XENT_COLLTYPE_NONE;
     penby = k_XENT_COLLTYPE_NONE;
     xGridRemove(&gridb);
@@ -1532,12 +1466,10 @@ void zNPCCommon::deactivate_visible()
 
 void zNPCCommon::imminent_death()
 {
-    if (commonFlags.dying) {
+    if (commonFlags.dying)
         return;
-    }
-    if (incredi_power_points > 0) {
+    if (incredi_power_points > 0)
         DECOMP_FORCEVREGS(0);
-    }
 
     commonFlags.dying = true;
 }
@@ -1575,17 +1507,15 @@ bool zNPCCommon::alive()
 
 bool zNPCCommon::grabbable(GrabType grabType)
 {
-    if (manager.getCurrentBehavior()) {
+    if (manager.getCurrentBehavior())
         return manager.getCurrentBehavior()->grabbable(grabType);
-    }
     return false;
 }
 
 bool zNPCCommon::punchable()
 {
-    if (manager.getCurrentBehavior()) {
+    if (manager.getCurrentBehavior())
         return manager.getCurrentBehavior()->punchable();
-    }
     return false;
 }
 
@@ -1690,9 +1620,8 @@ void zNPCCommon::render_npc_nuke()
     xMat3x3RotZ(&orientMat, M_PI_2);
 
     nukeShockScaleRatio += gSceneUpdateTime / 3.0f;
-    if (nukeShockScaleRatio > 1.0f) {
+    if (nukeShockScaleRatio > 1.0f)
         nukeShockScaleRatio -= 1.0f;
-    }
 
     render_npc_nuke_ring_prepare(nukeRings[0], 0, 0.16667f, nukeShockScaleRatio, 6.0f, &orientMat, &rotMat);
     render_npc_nuke_ring_prepare(nukeRings[1], 1, 0.16667f, nukeShockScaleRatio, 6.0f, &orientMat, &rotMat);
@@ -1714,9 +1643,8 @@ void zNPCCommon::render_npc_stun()
 {
     if (IsGrabbable() && !stunIcon) {
         stunIcon = zNPCCommonFindFXModel(xStrHash("fx_bot_stun"));
-        if (!stunIcon) {
+        if (!stunIcon)
             return;
-        }
     }
 
     xASSERT_L(2642, stunIcon);
@@ -1801,20 +1729,16 @@ void zNPCCommon::render_npc_shield_generator()
 
 void zNPCCommon::render_extra()
 {
-    if (xEntIsVisible(this)) {
-        if (!(model->Flags & ModelInstance_NoRender)) {
-            if (!alive()) {
+    if (xEntIsVisible(this))
+        if (!(model->Flags & ModelInstance_NoRender))
+            if (!alive())
                 return;
-            }
-        }
-    }
 }
 
 void zNPCCommon::post_render_cleanup()
 {
-    if (shakeModelDisp.x != 0.0f || shakeModelDisp.y != 0.0f || shakeModelDisp.z != 0.0f) {
+    if (shakeModelDisp.x != 0.0f || shakeModelDisp.y != 0.0f || shakeModelDisp.z != 0.0f)
         xVec3Copy((xVec3*)&model->Mat->pos, &frame->mat.pos);
-    }
 }
 
 void zNPCCommon::debug_render()
@@ -1846,11 +1770,10 @@ bool zNPCCommon::systemEvent(xBase* from, xBase* to, U32 to_event, const F32* to
 
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(to_param_widget_id);
         if (soundGroupHandle) {
-            if (to_param[0] <= 0.0f) {
+            if (to_param[0] <= 0.0f)
                 zNPCOneLinerPlayExternal(this, soundGroupHandle, to_param[0]);
-            } else {
+            else
                 zNPCOneLinerPlayExternal(this, soundGroupHandle, 10.0f);
-            }
         }
         return true;
     }
@@ -1978,9 +1901,8 @@ void zNPCCommon::GetPosFromBase(xBase* inBase, xVec3* outPos)
 #if DEBUG || RELEASE
 void zNPCCommon::ForceEnterDeathState()
 {
-    if (manager.getDeathBehavior()) {
+    if (manager.getDeathBehavior())
         manager.setBehavior(manager.getDeathBehavior());
-    }
 }
 
 static void on_reset(const tweak_info& info)
@@ -2045,9 +1967,8 @@ void zNPCCommon::add_tweaks(const char* prefix)
     xAUTOTWEAK(prefix, "bound|bound_offset", &bound_offset, 0, 0, NULL, NULL, 0, false);
     xAUTOTWEAK(prefix, "bound|sphere_radius", &bound.sph.r, 0, 1000, NULL, NULL, 0, false);
     xAUTOTWEAK_VAR(prefix, mass, 0, 1000, NULL, NULL, 0, false);
-    if (get_combat()) {
+    if (get_combat())
         xAUTOTWEAK(prefix, "combat|current hit points", &get_combat()->currentHitPoints, 0, 1000, NULL, NULL, 0, false);
-    }
 
     U32 index = 0;
     xModelInstance* curr_model = model;
@@ -2056,8 +1977,7 @@ void zNPCCommon::add_tweaks(const char* prefix)
         sprintf(buffer, "debug|atomic visibility|Atomic %i", index);
         xAUTOTWEAK_MESSAGE(prefix, buffer, "Toggle!", &cb_atomic_toggle, this, 0, false);
 
-        curr_model = curr_model->Next;
-        index++;
+        curr_model = curr_model->Next; index++;
     }
 
     manager.addTweaks(prefix);
@@ -2134,9 +2054,8 @@ void zNPCCommon::reset()
         }
     }
 
-    if (get_combat()) {
+    if (get_combat())
         get_combat()->currentHitPoints = get_combat()->maximumHitPoints;
-    }
 
     perception.Reset(this);
 
@@ -2177,9 +2096,8 @@ void zNPCCommon::render_npc()
 
     zCombat* combat = get_combat();
 
-    if (combat) {
+    if (combat)
         combat->RenderEffectModel(this);
-    }
 
     manager.render();
 
@@ -2189,27 +2107,23 @@ void zNPCCommon::render_npc()
         SDRenderState oldRenderState = zRenderStateCurrent();
         zRenderState(eRenderStateAlphaModels);
 
-        if (HasNuke()) {
+        if (HasNuke())
             render_npc_nuke();
-        }
 
-        if (IsGrabbable()) {
+        if (IsGrabbable())
             render_npc_stun();
-        }
 
         zRenderState(oldRenderState);
     }
 
-    if (HasDodgeAbility()) {
+    if (HasDodgeAbility())
         render_npc_shield_generator();
-    }
 }
 
 void zNPCCommon::render_npc_freezing()
 {
-    if (freezeColorValue == 0.0f || !whiteTex) {
+    if (freezeColorValue == 0.0f || !whiteTex)
         return;
-    }
     xModelInstance* m = model;
     RwTexture* texture = m->Data->geometry->matList.materials[0]->texture;
     m->Data->geometry->matList.materials[0]->texture = whiteTex;
@@ -2233,15 +2147,13 @@ xSndHandle zNPCCommon::play_sound(zAnimFxSoundGroup* sound)
 {
     U32 soundID = sound->ID;
     if (sound->count > 1) {
-        if (sound_id_offset == 0xFFFF) {
+        if (sound_id_offset == 0xFFFF)
             sound_id_offset = xrand_RandomChoice(sound->count);
-        }
         soundID += sound_id_offset;
     }
     xSndGroupHandle GroupToPlay = xSndMgrGetSoundGroup(soundID);
-    if (GroupToPlay == ISND_INVALID_SND_GROUP_HANDLE) {
+    if (GroupToPlay == ISND_INVALID_SND_GROUP_HANDLE)
         if (xglobals->fromLauncher) xASSERT_DESIGN_L(3497, false, "NPC %s couldn't locate sound id 0x%x (id offset #%d)\n", xSTAssetNameOrID(asset->id), soundID, sound_id_offset);
-    }
 
     return xSndMgrPlay(GroupToPlay, xSnd_FOLLOW, NULL, NULL, this);
 }
@@ -2346,9 +2258,8 @@ void zNPCCommon::update_bounds()
         break;
     }
 
-    if (bound.type != k_XBOUNDTYPE_NONE) {
+    if (bound.type != k_XBOUNDTYPE_NONE)
         xQuickCullForBound(&bound.qcd, &bound);
-    }
 #if DEBUG
     xQuickCullDebugRegister(&bound.qcd);
 #endif
@@ -2359,9 +2270,8 @@ void zNPCCommon::update_bounds()
 xVec3 zNPCCommon::get_bone_world_position(S32 bone)
 {
     xASSERT_L(3669, bone<model->BoneCount);
-    if (bone == -1) {
+    if (bone == -1)
         return *(xVec3*)&model->Mat->pos;
-    }
     xVec3 position;
     xMat4x3ToWorld(&position, (xMat4x3*)model->Mat, (xVec3*)&model->Mat[bone + 1].pos);
     return position;
@@ -2448,13 +2358,11 @@ bool zNPCCommon::GetParameter(const char* name, const char** value, const char* 
 {
     const char* text = NULL;
 
-    if (overrideParameters) {
+    if (overrideParameters)
         text = zParamGetString(overrideParameters, overrideParametersSize, name);
-    }
 
-    if (!text) {
+    if (!text)
         text = zParamGetString(globalParameters, globalParametersSize, name);
-    }
 
     if (!text) {
         *value = defaultValue;
@@ -2505,30 +2413,25 @@ void zNPCCommon::TellTargetAboutUs()
 
 bool zNPCCommon::Freeze(F32 intensity)
 {
-    if (!xEntIsEnabled(this)) {
+    if (!xEntIsEnabled(this))
         return false;
-    }
-    if (freezeMultiplier == 0.0f) {
+    if (freezeMultiplier == 0.0f)
         return false;
-    }
 
     behavior* cur = manager.getCurrentBehavior();
     xASSERT_L(3895, cur);
 
-    if (!cur->CanBeFrozen()) {
+    if (!cur->CanBeFrozen())
         return false;
-    }
     zNPCOneLinerPlayInternal(this, ezOLT_Frozen);
 
     skipThaw = true;
 
     freezeValue += intensity / freezeMultiplier;
-    if (freezeValue > 1.0f) {
+    if (freezeValue > 1.0f)
         freezeValue = 1.0f;
-    }
-    if (freezeColorValue < freezeValue) {
+    if (freezeColorValue < freezeValue)
         freezeColorValue = freezeValue;
-    }
     if (freezeValue == 1.0f) {
         xASSERT_L(3924, manager.getFrozenBehavior());
         manager.setBehavior(manager.getFrozenBehavior());
@@ -2540,9 +2443,8 @@ bool zNPCCommon::Freeze(F32 intensity)
 
 void zNPCCommon::UpdateFrozen(F32 dt)
 {
-    if (skipThaw || freezeMultiplier == 0.0f) {
+    if (skipThaw || freezeMultiplier == 0.0f)
         return;
-    }
 
     xASSERT_L(3945, manager.getCurrentBehavior());
 
@@ -2553,14 +2455,12 @@ void zNPCCommon::UpdateFrozen(F32 dt)
     }
 
     freezeValue -= dt / freezeMultiplier;
-    if (freezeValue < 0.0f) {
+    if (freezeValue < 0.0f)
         freezeValue = 0.0f;
-    }
 
     freezeColorValue -= MAX(1.5f * dt, dt / freezeMultiplier);
-    if (freezeColorValue < 0.0f) {
+    if (freezeColorValue < 0.0f)
         freezeColorValue = 0.0f;
-    }
 }
 
 void zNPCCommon::PastUpdateDistCleanup()
@@ -2606,11 +2506,10 @@ void zNPCCommon::SetRandomAnimTime(F32 inMin, F32 inMax)
 
     F32 newTime = xrand_RandomFloatRange(inMin, inMax);
 
-    if (newTime < 0.0f) {
+    if (newTime < 0.0f)
         newTime = 0.0f;
-    } else if (newTime > model->Anim->Single->State->Data->Duration) {
+    else if (newTime > model->Anim->Single->State->Data->Duration)
         newTime = model->Anim->Single->State->Data->Duration;
-    }
 
     model->Anim->Single->Time = newTime;
 }
@@ -2645,11 +2544,10 @@ F32 zNPCCommon::DistanceToPriorityTarget()
         F32 bound_r = perception.GetPriorityTarget()->bound.sph.r;
 
         F32 dist2;
-        if (bound_r < dist) {
+        if (bound_r < dist)
             dist2 = xsqr(dist - bound_r);
-        } else {
+        else
             dist2 = xsqr(bound_r);
-        }
         return dist2;
     }
 
@@ -2663,9 +2561,8 @@ F32 zNPCCommon::CalcTranslucency()
     xVec3 delta;
     delta.Sub(bound.sph.center, camMat->pos);
     F32 distanceFromPlane = delta.dot(camMat->at);
-    if (std::fabsf(distanceFromPlane) <= EPSILON) {
+    if (std::fabsf(distanceFromPlane) <= EPSILON)
         return prevAlpha;
-    }
 
     xVec3 screenCenter;
     globals.screen->world_to_screen(screenCenter, bound.sph.center);
@@ -2691,13 +2588,11 @@ F32 zNPCCommon::CalcTranslucency()
     F32 squareMaxX = screenCenter.x + circleRadius;
     F32 squareMinY = screenCenter.y - circleRadius;
     F32 squareMaxY = screenCenter.y + circleRadius;
-    if (squareMinX >= screenMaxX || squareMaxX <= screenMinX || squareMinY >= screenMaxY || squareMaxY <= screenMinY) {
+    if (squareMinX >= screenMaxX || squareMaxX <= screenMinX || squareMinY >= screenMaxY || squareMaxY <= screenMinY)
         return 1.0f;
-    }
     F32 overlapArea = (MIN(squareMaxX, screenMaxX) - MAX(squareMinX, screenMinX)) * (MIN(squareMaxY, screenMaxY) - MAX(squareMinY, screenMinY));
-    if (overlapArea / screenArea <= GetScreenBlockTolerance()) {
+    if (overlapArea / screenArea <= GetScreenBlockTolerance())
         return 1.0f;
-    }
 
     F32 nearP, farP;
     iCameraGetNearFarClip(nearP, farP);
@@ -2710,13 +2605,12 @@ F32 zNPCCommon::CalcTranslucency()
     F32 r = 5.0f * bound.sph.r;
 
     F32 distance = nearPlane.Dist(bound.sph.center);
-    if (distance <= -r) {
+    if (distance <= -r)
         return 1.0f;
-    } else if (distance <= 0.0f) {
+    else if (distance <= 0.0f)
         return 0.1f * ((distance + r) / r);
-    } else if (distance <= r && distance >= 0.0f) {
+    else if (distance <= r && distance >= 0.0f)
         return 0.8f * (1.0f - (r - distance) / r) + 0.1f;
-    }
     return 1.0f;
 }
 

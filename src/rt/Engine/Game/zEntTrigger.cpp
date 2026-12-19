@@ -484,7 +484,7 @@ void zEntTriggerDMDrawthem()
 
     for (i = 0; i < globals.sceneCur->numTrigs; i++) {
         trig = (zEnt*)globals.sceneCur->trigs[i];
-        if (trig) {
+        if (trig)
             if (sDebugTriggerIdx == -1 || sDebugTriggerIdx == i) {
                 if (xEntIsEnabled(trig)) {
                     xDrawSetColor(g_NEON_RED);
@@ -493,12 +493,11 @@ void zEntTriggerDMDrawthem()
                 }
                 zEntTriggerDebugDraw(trig);
             }
-        }
     }
 
     for (i = 0; i < globals.sceneCur->numSpecialTriggers; i++) {
         trig = (zEnt*)globals.sceneCur->specialTriggers[i];
-        if (trig) {
+        if (trig)
             if (sDebugTriggerIdx == -1 || sDebugTriggerIdx == i) {
                 if (xEntIsEnabled(trig)) {
                     xDrawSetColor(g_BLUE);
@@ -507,7 +506,6 @@ void zEntTriggerDMDrawthem()
                 }
                 zEntTriggerDebugDraw(trig);
             }
-        }
     }
 }
 
@@ -879,14 +877,14 @@ void zSpecialTriggersTree::SceneEnter()
 
 S32 zSpecialTriggersTree::IntersectingSphere(const xVec3& pos, F32 radius, U16 triggerFilter, U16 entFilter, S32 maxTriggers, zEntTrigger** triggerList)
 {
-    S32 i;
-    xSpacePartitionTree2D::entry_data* nearByTriggers[MAX_NEARBY_TRIGGERS];
-    S32 numNearByTriggers, numFoundTriggers;
     xASSERT_ONCE_L(1391, maxTriggers <= MAX_NEARBY_TRIGGERS);
     maxTriggers = MIN(maxTriggers, MAX_NEARBY_TRIGGERS);
 
     xFAIL_RETURN_VALUE_IF_L(1395, !(triggerFilter & eSpecialVolumesMask), 0);
 
+    S32 i;
+    xSpacePartitionTree2D::entry_data* nearByTriggers[MAX_NEARBY_TRIGGERS];
+    S32 numNearByTriggers, numFoundTriggers;
     numNearByTriggers = SpecialTriggersTree.intersect_circle(nearByTriggers, MAX_NEARBY_TRIGGERS,
                                                              pos.x, pos.z, radius);
     numNearByTriggers = MIN(MAX_NEARBY_TRIGGERS, numNearByTriggers);

@@ -218,9 +218,8 @@ void zDispatcher_Startup()
         if (i > ZDSP_LOOP_SAFETY) break;
     }
     xVALIDATE_L(258, i==ZDSP_CMD_NOMORE);
-    if (i != ZDSP_CMD_NOMORE) {
+    if (i != ZDSP_CMD_NOMORE)
         DBprintf(DBML_WARN, "ZDSP: ERROR - Command ID/strings out of sync\n");
-    }
 #endif
 }
 
@@ -245,9 +244,8 @@ void zDispatcher_sceneFinish()
 {
     st_ZDISPATCH_DEPOT* depot = &g_zdsp_depot;
 
-    if (--g_zdsp_init == 0) {
+    if (--g_zdsp_init == 0)
         memset(depot, 0, sizeof(st_ZDISPATCH_DEPOT));
-    }
 }
 
 st_ZDISPATCH_DATA* zDispatcher_memPool(S32 cnt)
@@ -360,9 +358,8 @@ void ZDSP_injectCmd(st_ZDISPATCH_DATA* dspdata, en_DISPATCH_COMMAND cmd, void* i
     cmdctxt.result = result;
 
     rc = ZDSP_doCommand(dspdata, &cmdctxt);
-    if (!rc) {
+    if (!rc)
         DBprintf(DBML_WARN, "ZDSP: command ERROR: '%s' 0x%08X 0x%08X 0x%08X\n", ZDSP_db_cmdStr(cmd), indata, inxtra, result);
-    }
 }
 
 static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
@@ -486,9 +483,8 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
         iv = *(S32*)indata;
         if (iv == 0) xSndSetMode(xSndMode_Mono);
         else if (iv == 1) xSndSetMode(xSndMode_Dolby);
-        else {
+        else
             DBprintf(DBML_WARN, "Unsupported sound mode: %d\n", iv);
-        }
 
         if (result) *(S32*)result = zVarEntryCB_SndMode();
         break;
@@ -726,9 +722,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventDispatcher_SetGameState_Play:
     {
         ePauseType pauseType = zUIIncrediblesGetPauseType();
-        if (pauseType == PAUSE_NORMAL || pauseType == PAUSE_UPGRADE || pauseType == PAUSE_JOIN) {
+        if (pauseType == PAUSE_NORMAL || pauseType == PAUSE_UPGRADE || pauseType == PAUSE_JOIN)
             DECOMP_FORCEVREGS(globals.sceneCur);
-        }
         zGameStateSwitchEvent(toEvent);
         break;
     }
@@ -841,8 +836,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
     case eEventPlayMovie:
     {
         xTextureManager::Get().FreeMemory();
-        eFMVFile fmv = (eFMVFile)(U32)toParam[0];
 
+        eFMVFile fmv = (eFMVFile)(U32)toParam[0];
         zUIIncrediblesPlayedMovie(fmv);
         const zFMVFile* file = zFMVFileGetFile(fmv);
         if (file) {
@@ -914,9 +909,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
         }
         break;
     case eEventSceneEnableDraw:
-        if (!globals.sceneCur->pendingPortal || globals.sceneCur->pendingPortal->passet->sceneID == globals.sceneCur->sceneID) {
+        if (!globals.sceneCur->pendingPortal || globals.sceneCur->pendingPortal->passet->sceneID == globals.sceneCur->sceneID)
             zSceneEnableDrawing(globals.sceneCur, true);
-        }
         break;
     case eEventSceneDisableDraw:
         zSceneEnableDrawing(globals.sceneCur, false);
@@ -944,9 +938,8 @@ void ZDSP_elcb_event(xBase* from, xBase* xb, U32 toEvent, const F32* toParam, xB
             zSaveLoad_TriggerAutoSave();
         break;
     case eEventUIXboxDemoExitToLauncher:
-        if (GCN_DEMO_PARAM) {
+        if (GCN_DEMO_PARAM)
             ResetButton::ResetSystem();
-        }
         break;
     case eEventOpenBonus:
         if (toParam[0] < 0.0f)

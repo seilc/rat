@@ -139,9 +139,9 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
         plat->collis->pen = 0;
         plat->collis->post = NULL;
 
+        plat->am = plat->model;
         void* buf = NULL;
         U32 size = 0;
-        plat->am = plat->model;
         plat->bm = NULL;
         plat->model = plat->am;
         plat->collModel = NULL;
@@ -482,8 +482,7 @@ static F32 SolvePaddleMotion(zPlatform* plat, F32* time, F32 tmr)
         return destOrient;
     }
 
-    F32 A = 0.0f, D = 0.0f;
-    F32 distA, distC, distD;
+    F32 A = 0.0f, D = 0.0f, distA, distC, distD;
     if (paddle->accelTime && paddle->decelTime) {
         A = paddle->rotateSpeed / paddle->accelTime;
         D = paddle->rotateSpeed / paddle->decelTime;
@@ -822,8 +821,7 @@ static void zPlatFM_Update(zPlatform* plat, xScene*, F32 dt)
         if (tm > 0.0f) {
             fmrt->tmrs[i] -= dt;
             if (fmrt->tmrs[i] < 0.0f) {
-                fmrt->tmrs[i] = 0.0f;
-                finishedEvent = true;
+                fmrt->tmrs[i] = 0.0f; finishedEvent = true;
 
                 if (xabs(fmrt->dss[i]) > 0.001f) {
                     xOutWarn("PLAT", "%s: actual - called-for = %f\n", __FUNCTION__, fmrt->dss[i]);

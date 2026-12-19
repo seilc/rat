@@ -209,9 +209,7 @@ inline U32& pad_pressed()
     if ((shared.permit & 0x2) && shared.active && shared.active->flag.visible) {
         S32 j;
         for (j = 0; j < k_XPAD_MAX; j++) {
-            if (xTRCPadIsPort(j, TRC_PadActive)) {
-                break;
-            }
+            if (xTRCPadIsPort(j, TRC_PadActive)) break;
         }
         return mPad[j].pressed;
     }
@@ -227,9 +225,8 @@ void speak_stop()
         zEntEvent(shared.speak_npc, eEventNPCSpeakStop);
         shared.speak_npc = NULL;
     }
-    if (shared.speak_player) {
+    if (shared.speak_player)
         shared.speak_player = 0;
-    }
 }
 
 void trigger(U32 event)
@@ -307,9 +304,8 @@ void load_wait_context(wait_context& c, const xtextbox::tag_entry_list& el)
     c.delay = 0.0f;
 
     const xtextbox::tag_entry* e = xtextbox::find_entry(el, substr::create("wait", 4));
-    if (e && xtextbox::read_list(*e, &c.delay, 1) == 1) {
+    if (e && xtextbox::read_list(*e, &c.delay, 1) == 1)
         c.type.time = true;
-    }
 
     const xtextbox::tag_entry* prompt = xtextbox::find_entry(el, substr::create("prompt", 6));
     if (prompt) {
@@ -377,8 +373,7 @@ bool trigger_auto_wait(const xtextbox::jot& j)
 void parse_tag_signal(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, const xtextbox::split_tag& ti)
 {
     if (!shared.active) return;
-    if (&shared.active->dialog_box->tb != &ctb)
-        return;
+    if (&shared.active->dialog_box->tb != &ctb) return;
     xASSERT_LE_L(513, sizeof(signal_context), sizeof(j.context));
     signal_context& c = *(signal_context*)&j.context;
     c.flags = 0;
@@ -388,8 +383,7 @@ void parse_tag_signal(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, co
     xASSERT_L(519, el.size > 0);
     xASSERT_L(520, icompare(el.entries[0].name, substr::create("signal", 6)) == 0);
     e = &el.entries[0];
-    if (e->op != ':')
-        return;
+    if (e->op != ':') return;
     S32 v[20];
     size_t r = xtextbox::read_list(*e, v, 20);
     if (!r) c.flags = 0x7fffffff;
@@ -481,9 +475,8 @@ void parse_tag_sound(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, con
         c.soundgroup = xSndMgrGetSoundGroup(xStrHash(e->args->text, e->args->size));
     else c.soundgroup = (xSndGroupHandle)-1;
 
-    if (c.soundgroup != (xSndGroupHandle)-1 && c.action != sound_context::ACTION_POP) {
+    if (c.soundgroup != (xSndGroupHandle)-1 && c.action != sound_context::ACTION_POP)
         load_sound_type(c, el);
-    }
 
     c.speaker = 2;
     e = xtextbox::find_entry(el, substr::create("speaker", 7));
@@ -525,8 +518,8 @@ bool trigger_sound(const xtextbox::jot& j)
     }
 
     xASSERT_L(691, j.context_size == sizeof(sound_context));
-    const sound_context& c = *(const sound_context*)j.context;
 
+    const sound_context& c = *(const sound_context*)j.context;
     switch (c.action) {
     case sound_context::ACTION_POP:
         if (shared.sounds.size() > 0) shared.sounds.pop();
@@ -617,9 +610,7 @@ void parse_tag_teleport(xtextbox::jot& j, const xtextbox&, const xtextbox&, cons
     xDynAsset* a = (xDynAsset*)xSTFindAsset(id);
     xASSERT_FMT_L(817, a != 0, "Talk Box %s - Cannot find teleport asset: %.*s",
                   xSTAssetName((void*)shared.active->asset), value_used ? ti.value.size : 100, value_used ? ti.value.text : xSTAssetName(id));
-    if (!a) {
-        return;
-    }
+    if (!a) return;
     if (a->type == xStrHash(location_asset::type_name())) {
         location_asset& ta = *(location_asset*)a;
         c.use_loc = true;
@@ -704,21 +695,17 @@ bool triggerTagShow(const xtextbox::jot& j)
 {
     U32* id = (U32*)j.context;
     ztalkbox* talkBoxToShow = (ztalkbox*)zSceneFindObject(*id);
-    if (talkBoxToShow) {
+    if (talkBoxToShow)
         talkBoxToShow->show();
-    }
     return true;
 }
 
 void parseTagShow(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xtextbox::split_tag& splitTag)
 {
-    if (!shared.active) {
-        return;
-    }
+    if (!shared.active) return;
 
-    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0) {
+    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0)
         return;
-    }
     U32* id = (U32*)j.context;
     *id = xStrHash(splitTag.value.text, splitTag.value.size);
     j.context_size = sizeof(U32);
@@ -728,9 +715,8 @@ bool triggerTagTriggerPads(const xtextbox::jot& j)
 {
     TriggerPadsContext* context = (TriggerPadsContext*)j.context;
     ztalkbox* talkBoxTriggerPads = (ztalkbox*)zSceneFindObject(context->triggerPadTalkBoxID);
-    if (talkBoxTriggerPads) {
+    if (talkBoxTriggerPads)
         talkBoxTriggerPads->triggerPads = TP_FORCED_ACTIVE;
-    }
     return true;
 }
 
@@ -748,13 +734,10 @@ bool triggerTagResetHide(const xtextbox::jot& j)
 
 void parseTagTriggerPads(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xtextbox::split_tag& splitTag)
 {
-    if (!shared.active) {
-        return;
-    }
+    if (!shared.active) return;
 
-    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0) {
+    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0)
         return;
-    }
 
     char* c;
     bool forceActiveTag = false;
@@ -779,13 +762,10 @@ void parseTagTriggerPads(xtextbox::jot& j, const xtextbox&, const xtextbox&, con
 
 void parseTagResetHide(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xtextbox::split_tag& splitTag)
 {
-    if (!shared.active) {
-        return;
-    }
+    if (!shared.active) return;
 
-    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0) {
+    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || splitTag.value.size == 0)
         return;
-    }
     U32* id = (U32*)j.context;
     *id = xStrHash(splitTag.value.text, splitTag.value.size);
     j.context_size = sizeof(U32);
@@ -882,8 +862,8 @@ DECOMP_FORCEBLOCK((S32 index) {
 void update_prompts()
 {
     xASSERT_L(1169, shared.active != 0);
-    ztalkbox& active = *shared.active;
 
+    ztalkbox& active = *shared.active;
     if (active.prompt_box) {
         const char* message;
         if (shared.wait.type.prompt) {
@@ -981,9 +961,8 @@ public:
 
         if (shared.end_jot == shared.page_end_jot) {
             const xtextbox::jot* prev = &shared.lt.get_jot(shared.end_jot - 1);
-            if (prev->flag.page_break && shared.end_jot - 1 > shared.begin_jot) {
+            if (prev->flag.page_break && shared.end_jot - 1 > shared.begin_jot)
                 prev = &shared.lt.get_jot(shared.end_jot - 2);
-            }
             if (!is_wait_jot(*prev)) shared.wait = shared.auto_wait;
         }
     }
@@ -1009,9 +988,8 @@ public:
     }
     virtual void stop()
     {
-        if (shared.wait.type.prompt && shared.wait.query == Q_YESNO) {
+        if (shared.wait.type.prompt && shared.wait.query == Q_YESNO)
             trigger(answer_yes ? eEventTalkBox_OnYes : eEventTalkBox_OnNo);
-        }
         shared.wait.reset_type();
         shared.wait.type.time = true;
         shared.wait.delay = 0.0f;
@@ -1059,9 +1037,8 @@ public:
             return STATE_NEXT;
         }
 
-        if (shared.wait.type.sound && !shared.sounds.playing(-1, true)) {
+        if (shared.wait.type.sound && !shared.sounds.playing(-1, true))
             return STATE_NEXT;
-        }
 
         if (shared.wait.type.event && (shared.wait_event_mask & shared.wait.event_mask)) {
             shared.wait_event_mask &= ~shared.wait.event_mask;
@@ -1358,9 +1335,8 @@ void ztalkbox::MasterTellSlaves(S32 isBeginning)
         xBase* mychild = zSceneFindObject(link->dstAssetID);
         xASSERT_FMT_L(1841, mychild, "'%s' unable to locate linked child (ID: 0x%08X)",
                       xSceneID2Name(xglobals->sceneCur, id), link->dstAssetID);
-        if (mychild) {
+        if (mychild)
             MasterLoveSlave(mychild, isBeginning);
-        }
     }
 }
 

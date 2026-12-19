@@ -83,9 +83,8 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
     t->eventFunc = xParEmitterEventCB;
     t->tasset = pea;
     t->prop = (xParEmitterPropsAsset*)xSTFindAsset(pea->propID);
-    if (!t->prop) {
+    if (!t->prop)
         t->prop = &sDummyProp;
-    }
 
     if (t->linkCount)
         t->link = (xLinkAsset*)(t->tasset + 1);
@@ -112,14 +111,12 @@ void xParEmitterInit(xBase* b, xParEmitterAsset* pea)
     t->rate_mode = prop->rate.interp;
 
     if (t->rate_mode == eParInterpRandom) {
-        if (prop->rate.val[0] == prop->rate.val[1]) {
+        if (prop->rate.val[0] == prop->rate.val[1])
             t->rate_mode = eParInterpConstA;
-        }
     }
 
-    if (t->rate_mode == eParInterpRandom) {
+    if (t->rate_mode == eParInterpRandom)
         prop->rate.order();
-    }
 
     t->rate = t->rate_mode == eParInterpRandom ? (prop->rate.val[1] - prop->rate.val[0]) * xurand() + prop->rate.val[0] : prop->rate.val[0];
     t->rate_time = 0.0f;
@@ -148,9 +145,8 @@ void xParEmitterSetup(xParEmitter* t)
 {
     xASSERT_L(252, t);
 
-    if (t->parSys) {
+    if (t->parSys)
         t->group = t->parSys->group;
-    }
 
     if (t->tasset->attachToID && t->tasset->emit_type == eParRegionOffsetPoint) {
         xEnt* ent = (xEnt*)zSceneFindObject(t->tasset->attachToID);
@@ -221,9 +217,8 @@ xPar* xParEmitterEmitCustom(xParEmitter* p, F32 dt, xParEmitterCustomSettings* i
 
     U32 flags = info->custom_flags;
     xParEmitterAsset* pe = p->tasset;
-    if (!pe) {
+    if (!pe)
         return NULL;
-    }
 
     if (flags & 0x1) {
         memcpy(&sSaveEmmiterSettings, pe, sizeof(xParEmitterAsset));
@@ -234,30 +229,24 @@ xPar* xParEmitterEmitCustom(xParEmitter* p, F32 dt, xParEmitterCustomSettings* i
         pe->pos = info->pos;
         p->last_emit_position = info->last_emit_position;
     }
-    if (flags & 0x10) {
+    if (flags & 0x10)
         p->prop->rate = info->rate;
-    }
-    if (flags & 0x2) {
+    if (flags & 0x2)
         p->prop->life = info->life;
-    }
-    if (flags & 0x2000) {
+    if (flags & 0x2000)
         p->emit_volume = info->emit_volume;
-    }
-    if (flags & 0x4) {
+    if (flags & 0x4)
         p->prop->size_birth = info->size_birth;
-    }
-    if (flags & 0x8) {
+    if (flags & 0x8)
         p->prop->size_death = info->size_death;
-    }
 
     if (flags & 0x200) {
         pe->vel = info->vel;
         p->last_emit_velocity = info->last_emit_velocity;
         p->prop->vel = info->vel;
     }
-    if (flags & 0x40) {
+    if (flags & 0x40)
         pe->vel_angle_variation = info->vel_angle_variation;
-    }
 
     if (flags & 0x400) {
         p->prop->color_birth[0] = info->color_birth[0];
@@ -374,9 +363,8 @@ xPar* xParEmitterEmitSetTexIdxs(xPar* p, const xParSys* ps)
     xASSERT_L(637, ps->group);
 
     xParCmdTex* tex = ps->group->m_cmdTex;
-    if (!tex) {
+    if (!tex)
         return NULL;
-    }
     switch (tex->birthMode) {
     case 1:
         p->m_texIdx[0] = (xrand_RandomInt32() >> 17) % tex->cols;
@@ -401,9 +389,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     static xTWEAKABLE S32 doDebugDraw = FALSE;
     static xTWEAKABLE F32 rad_cullDebugDraw = 30.0f;
 
-    if (!pe->parSys) {
+    if (!pe->parSys)
         return NULL;
-    }
     xPar* last_p = NULL;
 
     xASSERT_L(680, pe);
@@ -415,9 +402,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     pe->rate_time += emit_dt;
     S32 rate_has_elapsed = pe->rate_time > prop->rate.freq;
 
-    if (prop->rate.freq == 0.0f) {
+    if (prop->rate.freq == 0.0f)
         pe->rate_time = 0.0f;
-    }
     xASSERT_L(694, prop->rate.freq>=0.0f);
     while (pe->rate_time > prop->rate.freq)
         pe->rate_time -= prop->rate.freq;
@@ -434,12 +420,10 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
 
     S32 count = std::floorf(pe->rate_fraction);
 
-    if (count > 0) {
+    if (count > 0)
         pe->rate_fraction -= count;
-    }
-    if (count == 0) {
+    if (count == 0)
         return NULL;
-    }
     xASSERT_FMT_L(719, (count<0xFFFF), "Somewhat large particle emit count: %d\n", count);
 
     xParSys* ps = pe->parSys;
@@ -449,26 +433,22 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
     }
 
     xParGroup* g = ps->group;
-    if (!g) {
+    if (!g)
         return NULL;
-    }
 
-    if (ps->tasset->maxPar && g->m_num_of_particles >= ps->tasset->maxPar) {
+    if (ps->tasset->maxPar && g->m_num_of_particles >= ps->tasset->maxPar)
         return NULL;
-    }
 
-    if (ps->tasset->maxPar && ps->group->m_num_of_particles >= ps->tasset->maxPar) {
+    if (ps->tasset->maxPar && ps->group->m_num_of_particles >= ps->tasset->maxPar)
         return NULL;
-    }
 
     xPar* p;
     F32 life = prop->life.val[0];
     F32 size_birth = prop->size_birth.val[0];
     F32 size_death = prop->size_death.val[0];
     xVec3 emitPosition = a->pos;
-    if (ps->tasset->maxPar && ps->group->m_num_of_particles + count >= ps->tasset->maxPar) {
+    if (ps->tasset->maxPar && ps->group->m_num_of_particles + count >= ps->tasset->maxPar)
         count = ps->tasset->maxPar - ps->group->m_num_of_particles;
-    }
     xBase* attachObject = (xBase*)pe->attachTo;
     U32 attachGroupIndex = 0xFFFFFFFF, attachGroupTotal = 0xFFFFFFFF;
     S32 emitAgain, emitterIsAttachedToObject = FALSE;
@@ -503,9 +483,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                     emitObj = xGroupGetItemPtr(g, attachGroupIndex);
                     if (!emitObj) {
                         emitObj = (xBase*)xSTFindAsset(xGroupGetItem(g, attachGroupIndex));
-                        if (emitObj) {
+                        if (emitObj)
                             marker = TRUE;
-                        }
                     }
                     attachGroupIndex++;
                     emitAgain = attachGroupIndex < attachGroupTotal ? TRUE : FALSE;
@@ -540,9 +519,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
             emitPosition = a->pos;
         }
 
-        if ((pe->emit_flags & k_XPAREMITTER_ATTACH_VISIBILITY) && attach_ent && !xEntIsVisible(attach_ent)) {
+        if ((pe->emit_flags & k_XPAREMITTER_ATTACH_VISIBILITY) && attach_ent && !xEntIsVisible(attach_ent))
             continue;
-        }
 
         const xMat4x3* bone_mat = NULL;
         xVec3 bone_vel;
@@ -677,9 +655,8 @@ xPar* xParEmitterEmit(xParEmitter* pe, F32 emit_dt, F32 par_dt)
                     }
                     break;
                 case eParRegionEntBound:
-                    if (attach_ent) {
+                    if (attach_ent)
                         xParEmitterEmitEntBound(p, a, par_dt, attach_ent);
-                    }
                     break;
                 default:
                     break;
@@ -857,11 +834,13 @@ void on_change_volume_entity(const tweak_info& info)
     xEnt* ent = (xEnt*)zSceneFindObject(id);
     if (!ent) return;
     xASSERT_L(1407, xEntValidType(ent->baseType));
-    if (!ent->model) return;
+    if (!ent->model)
+        return;
 
     for (xModelInstance* model = ent->model; model; model = model->Next) {
         RpGeometry* geom = RpAtomicGetGeometry(model->Data);
-        if (!RpMorphTargetGetVertices(RpGeometryGetMorphTarget(geom, 0))) return;
+        if (!RpMorphTargetGetVertices(RpGeometryGetMorphTarget(geom, 0)))
+            return;
     }
     emit.emit_volume = ent;
 }
@@ -919,24 +898,21 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
     case eParRegionVolume:
         static tweak_callback cb_volume_entity = tweak_callback::create(on_change_volume_entity);
         zAUTOTWEAK_SELECT(prefix, "Entity", &asset.e_volume.emit_volumeID, all_entity_labels, all_entity_ids, all_entity_count, &cb_volume_entity, &emit, 2);
-        if (reset) {
+        if (reset)
             asset.e_volume.emit_volumeID = 0;
-        }
         break;
     case eParRegionSphereEdge:
     case eParRegionSphere:
     case eParRegionSphereEdgeUpper:
     case eParRegionSphereEdgeLower:
         zAUTOTWEAK(prefix, "Radius", &asset.e_sphere.radius, 0.0f, 1e9f, NULL, NULL, 2);
-        if (reset) {
+        if (reset)
             asset.e_sphere.radius = 1.0f;
-        }
         break;
     case eParRegionOffsetPoint:
         zAUTOTWEAK(prefix, "Location", &asset.e_offsetp.offset, 0, 0, NULL, NULL, 2);
-        if (reset) {
+        if (reset)
             asset.e_offsetp.offset.assign(0.0f);
-        }
         break;
     case eParRegionVCylEdge:
         zAUTOTWEAK(prefix, "Height", &asset.e_vcyl.height, -1e9f, 1e9f, NULL, NULL, 2);
@@ -1034,8 +1010,8 @@ void on_change_cmd_count(const tweak_info& info)
 
     const tweak_info* parent = xDebugGetTweak(prefix);
     if (!parent) return;
-    U32 size = xDebugCountChildTweaks(*parent);
 
+    U32 size = xDebugCountChildTweaks(*parent);
     if (sys.cmdCount > size) {
         for (U32 i = size; i < sys.cmdCount; i++) {
             xParCmd& cmd = sys.cmd[i];
@@ -1070,15 +1046,12 @@ void verify_tables()
         if (!verified) {
             verified = true;
 
-            for (S32 i = 0; i < ARRAY_LENGTH(region_type_names); i++) {
+            for (S32 i = 0; i < ARRAY_LENGTH(region_type_names); i++)
                 xASSERT(region_type_names[i]);
-            }
-            for (S32 i = 0; i < ARRAY_LENGTH(interp_type_names); i++) {
+            for (S32 i = 0; i < ARRAY_LENGTH(interp_type_names); i++)
                 xASSERT(interp_type_names[i]);
-            }
-            for (S32 i = 0; i < eParSysRenderFuncCount; i++) {
+            for (S32 i = 0; i < eParSysRenderFuncCount; i++)
                 xASSERT(render_type_names[i]);
-            }
         }
     }
 #endif
@@ -1196,8 +1169,8 @@ static void explode_tweaks(xParEmitter& emit)
         zAUTOTWEAK_SELECT(prefix, "Blend: Source", &asys.renderSrcBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, 2);
 
         zAUTOTWEAK_SELECT(prefix, "Blend: Destination", &asys.renderDstBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, 2);
-        static tweak_callback cb_render_type = tweak_callback::create_change(on_change_render_type);
 
+        static tweak_callback cb_render_type = tweak_callback::create_change(on_change_render_type);
         zAUTOTWEAK_SELECT(prefix, "Render Type", &asys.renderFunc, render_type_names, NULL, eParSysRenderFuncCount, &cb_render_type, &sys, 2);
         zAUTOTWEAK_FLAG(prefix, "Pivot \001Left", &asys.parFlags, 0x8, NULL, NULL, 2);
         zAUTOTWEAK_FLAG(prefix, "Pivot \002Top", &asys.parFlags, 0x10, NULL, NULL, 2);

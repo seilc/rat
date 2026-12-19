@@ -32,27 +32,24 @@ void zCompStateMachine::Update(xScene*, F32 dt)
 #endif
     }
 
-    if (globalState) {
+    if (globalState)
         globalState->Update(owner, dt);
-    }
 
     HandleStateTranstitions();
 }
 
 bool zCompStateMachine::SystemEvent(xBase* from, xBase* to, U32 to_event, const F32* to_param, xBase* to_param_widget, U32 to_param_widget_id)
 {
-    if (currentState) {
+    if (currentState)
         return currentState->SystemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id);
-    } else {
+    else
         return false;
-    }
 }
 
 void zCompStateMachine::DebugRender()
 {
-    if (currentState) {
+    if (currentState)
         currentState->DebugRender(owner);
-    }
 }
 
 void zCompStateMachine::Attached()
@@ -92,13 +89,11 @@ void zCompStateMachine::AllAttached()
         HandleStateTranstitions();
     }
 
-    if (currentState == savedState) {
+    if (currentState == savedState)
         currentState->Activate(owner);
-    }
 #else
-    if (currentState) {
+    if (currentState)
         currentState->Enter(owner);
-    }
 #endif
 }
 
@@ -182,9 +177,8 @@ bool zCompStateMachine::RunStateTests(zCompState* ownerState, F32 dt)
 
 bool zCompStateMachine::RunTests(zCompStateTest* tests, F32 dt, zCompState* ownerState)
 {
-    if (!tests) {
+    if (!tests)
         return false;
-    }
 
     bool CurStateChanging = false;
     zCompStateTest* curTest = tests;
@@ -237,7 +231,8 @@ void zCompStateMachine::AppendTest(zCompStateTest* testToAppend, zCompStateTest*
         return;
     }
 
-    while (curTest->next) curTest = curTest->next;
+    while (curTest->next)
+        curTest = curTest->next;
 
     curTest->next = testToAppend;
 }
@@ -384,18 +379,16 @@ zCompStateTransEventFIFO::zCompStateTransEventFIFO(zCompStateTransEvent* eventsP
 
 bool zCompStateTransEventFIFO::PushEvent(eStateTranstitionType transtitionType, zCompState* fromState, zCompState* toState)
 {
-    if (poolUsed >= poolSize) {
+    if (poolUsed >= poolSize)
         return false;
-    }
 
     eventsPool[end].transtitionType = transtitionType;
     eventsPool[end].fromState = fromState;
     eventsPool[end].toState = toState;
 
     end++;
-    if (end > poolSize) {
+    if (end > poolSize)
         end = 0;
-    }
     poolUsed++;
     return true;
 }
@@ -408,15 +401,13 @@ bool zCompStateTransEventFIFO::PushEvent(zCompStateTransEvent* event)
 
 zCompStateTransEvent* zCompStateTransEventFIFO::PopEvent()
 {
-    if (poolUsed == 0) {
+    if (poolUsed == 0)
         return NULL;
-    }
 
     S32 curEvent = front;
     front++;
-    if (front > poolSize) {
+    if (front > poolSize)
         front = 0;
-    }
     poolUsed--;
 
     return &eventsPool[curEvent];
@@ -442,9 +433,8 @@ bool zCompStateTransEventFIFO::AppendDebugString(char* string, S32 stringSize, b
         zCompStateTransEvent* curEvent = &eventsPool[curEventNum];
 
         if (markLast && curEventNum == end - 1) {
-            if ((S32)(strlen(string) + 1) >= stringSize) {
+            if ((S32)(strlen(string) + 1) >= stringSize)
                 return false;
-            }
             strcat(string, ">");
         }
 
@@ -466,9 +456,8 @@ bool zCompStateTransEventFIFO::AppendDebugString(char* string, S32 stringSize, b
             break;
         }
 
-        if ((S32)(strlen(string) + strlen(buffer)) >= stringSize) {
+        if ((S32)(strlen(string) + strlen(buffer)) >= stringSize)
             return false;
-        }
         strcat(string, buffer);
 
         if (++curEventNum > poolSize)
@@ -491,9 +480,8 @@ void zCompStateMachine::HandleStateTranstitions()
 {
     zCompStateTransEvent* curEvent = eventsBuffer.PopEvent();
 
-    if (!curEvent) {
+    if (!curEvent)
         return;
-    }
 
 #if DEBUG || RELEASE
     debugEventsFifo.Clear();
@@ -501,9 +489,8 @@ void zCompStateMachine::HandleStateTranstitions()
     S32 stateTranstitionsNumber = 0;
 #endif
 
-    if (currentState) {
+    if (currentState)
         currentState->Deactivate(owner);
-    }
 
     while (curEvent) {
 #if DEBUG || RELEASE
@@ -576,9 +563,8 @@ void zCompStateMachine::HandleSwitch(zCompState* fromState, zCompState* toState)
         return;
     }
 
-    if (currentState) {
+    if (currentState)
         currentState->Exit(owner);
-    }
 
     zCompState* oldCurStatePrev;
     if (currentState) {
@@ -624,9 +610,8 @@ void zCompStateMachine::HandlePop(zCompState* fromState)
 
     currentState = prevState;
 
-    if (currentState) {
+    if (currentState)
         currentState->Resume(owner);
-    }
 #if !RT_FIRST_PLAYABLE
     if (currentState)
         RunStateTests(currentState, 0.0f);
@@ -658,9 +643,8 @@ void zCompStateMachine::HandlePush(zCompState* fromState, zCompState* toState)
         return;
     }
 
-    if (currentState) {
+    if (currentState)
         currentState->Pause(owner);
-    }
 
     currentState = toState;
 
@@ -681,9 +665,8 @@ bool zCompStateMachine::AppendDebugString(char* string, S32 stringSize)
     zNPCBase* npcBase = owner;
     sprintf(buffer1, "NPC:%s\n", xSceneID2Name((xScene*)xglobals->sceneCur, npcBase->id));
 
-    if ((S32)(strlen(string) + strlen(buffer1)) >= stringSize) {
+    if ((S32)(strlen(string) + strlen(buffer1)) >= stringSize)
         return false;
-    }
     strcat(string, buffer1);
 
     sprintf(buffer1, "Stack:");
@@ -695,20 +678,17 @@ bool zCompStateMachine::AppendDebugString(char* string, S32 stringSize)
     }
     strcat(buffer1, "\n");
 
-    if ((S32)(strlen(string) + strlen(buffer1)) >= stringSize) {
+    if ((S32)(strlen(string) + strlen(buffer1)) >= stringSize)
         return false;
-    }
     strcat(string, buffer1);
 
 #if DEBUG || RELEASE
-    if (!debugEventsFifo.AppendDebugString(string, stringSize, true)) {
+    if (!debugEventsFifo.AppendDebugString(string, stringSize, true))
         return false;
-    }
 #endif
 
-    if (!eventsBuffer.AppendDebugString(string, stringSize, false)) {
+    if (!eventsBuffer.AppendDebugString(string, stringSize, false))
         return false;
-    }
     return true;
 }
 

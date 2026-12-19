@@ -113,9 +113,8 @@ void zCutsceneMgrReset(zCutsceneMgr* t)
 
     xBaseReset(t, t->tasset);
 
-    if (t->csn) {
+    if (t->csn)
         xCutscene_Destroy(t->csn);
-    }
     t->csn = NULL;
 
     ents_hidden = false;
@@ -146,13 +145,6 @@ static RpAtomic* NextAtomicCallback(RpAtomic* atomic, void* data)
 static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
 {
     U32 i, j, hackTableElements, cinid, hackid;
-    bool hacked;
-    U32 counter;
-    RpAtomic* tmpModel;
-    xCutsceneData* mphdata;
-    U32 mphIndex;
-    RpClump* clump;
-    RpAtomic* nextModel;
     gCutsceneSkipOK = TRUE;
 
     xScrFxStopFade();
@@ -163,23 +155,22 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
         cutsceneHackTable[i].modelnameID = xStrHash(cutsceneHackTable[i].modelname);
 
         cinid = cutsceneHackTable[i].cinnameID;
-        if (t->tasset->cutsceneAssetID != cinid) {
+        if (t->tasset->cutsceneAssetID != cinid)
             continue;
-        }
 
         hackid = cutsceneHackTable[i].modelnameID;
-        hacked = false;
+        bool hacked = false;
         for (j = 0; j < t->csn->Info->NumData; j++) {
             if (hackid == t->csn->Data[j].AssetID) {
                 if ((cutsceneHackTable[i].flags & k_ZCUTSCENEHACK_ATOMICS) && cutsceneHackTable[i].numAtomics && t->csn->Data[j].DataPtr && !hacked) {
                     cutsceneHackTable[i].dataPtr = t->csn->Data[j].DataPtr;
-                    counter = 0;
-                    tmpModel = (RpAtomic*)t->csn->Data[j].DataPtr;
+                    U32 counter = 0;
+                    RpAtomic* tmpModel = (RpAtomic*)t->csn->Data[j].DataPtr;
                     while (tmpModel) {
                         cutsceneHackTable[i].atomic_dataPtr[counter++] = tmpModel;
 
-                        mphIndex = 0;
-                        mphdata = (xCutsceneData*)(t->csn->Play + 1);
+                        xCutsceneData* mphdata = (xCutsceneData*)(t->csn->Play + 1);
+                        U32 mphIndex = 0;
                         if (mphIndex < t->csn->Play->NumData)
                             cutsceneHackTable[i].morph_dataPtr[counter - 1] = mphdata;
                         else
@@ -190,8 +181,8 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
                             mphIndex++;
                         }
 
-                        clump = RpAtomicGetClump(tmpModel);
-                        nextModel = tmpModel;
+                        RpClump* clump = RpAtomicGetClump(tmpModel);
+                        RpAtomic* nextModel = tmpModel;
                         RpClumpForAllAtomics(clump, NextAtomicCallback, &nextModel);
                         tmpModel = nextModel;
                     }
@@ -203,18 +194,16 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
 
             if (hackid == t->csn->Data[j].AssetID && (t->csn->Data[j].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 1) {
                 if (t->csn->Data[j].DataPtr) {
-                    if (cutsceneHackTable[i].flags & k_ZCUTSCENEHACK_NOSHADOW) {
+                    if (cutsceneHackTable[i].flags & k_ZCUTSCENEHACK_NOSHADOW)
                         t->csn->Data[j].DataType |= k_XCUTSCENEDATA_NOSHADOW;
-                    }
 
                     if (cutsceneHackTable[i].renderCB) {
                         RpAtomicSetRenderCallBack((RpAtomic*)t->csn->Data[j].DataPtr,
                                                   cutsceneHackTable[i].renderCB);
                     }
 
-                    if (cutsceneHackTable[i].numPipes) {
+                    if (cutsceneHackTable[i].numPipes)
                         t->csn->ModelHack[j].pipe = cutsceneHackTable[i].pipe;
-                    }
                 }
             }
         }
@@ -314,9 +303,8 @@ void zCutsceneMgrFinishLoad(xBase* to)
     xASSERT_L(590, to);
     xASSERT_L(591, to->baseType == eBaseTypeCutsceneMgr);
     zCutsceneMgr* t = (zCutsceneMgr*)to;
-    if (thisShouldAlwaysBeFalseItsJustToFoolTheStupidCompiler) {
+    if (thisShouldAlwaysBeFalseItsJustToFoolTheStupidCompiler)
         zCutsceneMgrFinishLoad(to);
-    }
     for (;;) {
         iFileAsyncService();
         xSndMgrUpdate(0.0f);
@@ -369,9 +357,8 @@ static void zCutsceneMgrKillFX(zCutsceneMgr* t)
     for (S32 i = 0; i < XCUTSCENEMGR_MAX_EMITTERS; i++) {
         if (a->emitID[i]) {
             zParEmitter* e = zParEmitterFind(a->emitID[i]);
-            if (e) {
+            if (e)
                 e->emit_flags &= ~k_XPAREMITTER_ACTIVE;
-            }
         }
     }
 }
@@ -389,13 +376,11 @@ static void zCutsceneMgrUpdateFX(zCutsceneMgr* t, F32)
             zParEmitter* e = zParEmitterFind(a->emitID[i]);
             if (e) {
                 if (e->emit_flags & k_XPAREMITTER_ACTIVE) {
-                    if (csn->Time > a->endTime[i]) {
+                    if (csn->Time > a->endTime[i])
                         e->emit_flags &= ~k_XPAREMITTER_ACTIVE;
-                    }
                 } else {
-                    if (csn->Time >= a->startTime[i] && csn->Time <= a->endTime[i]) {
+                    if (csn->Time >= a->startTime[i] && csn->Time <= a->endTime[i])
                         e->emit_flags |= k_XPAREMITTER_ACTIVE;
-                    }
                 }
             }
         }
@@ -410,9 +395,8 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
     xASSERT_L(766, to->baseType == eBaseTypeCutsceneMgr);
     xASSERT_L(767, sc);
 
-    if (zGameIsPaused()) {
+    if (zGameIsPaused())
         return;
-    }
 
     if (t->sendDoneForDisabledCutscene) {
         zEntEvent(to, to, eEventDone);
@@ -439,9 +423,8 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
     } else if (t->csn->Ready) {
         if (!doCineFX)
             doCineFX = zCineFXCutscenePrep(sc, dt, t);
-        if (doCineFX) {
+        if (doCineFX)
             zCineFXCutscene(sc, dt, t);
-        }
 
         zCutsceneMgrUpdateFX(t, dt);
 
@@ -469,9 +452,8 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
         {
             S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
 
-            if (mPad[i].pressed & k_XPAD_D) {
+            if (mPad[i].pressed & k_XPAD_D)
                 csDebug_KeepSpeed = !csDebug_KeepSpeed;
-            }
             if (!csDebug_KeepSpeed) {
                 F32 y = 0.0f;
                 if (mPad[i].analog1.y > 50 || mPad[i].analog1.y < -50) {
@@ -522,9 +504,8 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
 
                 globals.screen->set_fov(t->oldfov);
             }
-            if (t->pausedMusic) {
+            if (t->pausedMusic)
                 zMusicUnpause();
-            }
 
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 zEntEvent(CURPLAYERS[i], eEventControlOn);
@@ -537,9 +518,8 @@ void zCutsceneMgrUpdate(xBase* to, xScene* sc, F32 dt)
         } else {
             S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
 #if DEBUG || RELEASE
-            if (t->csn->Time > 0.1f && (mPad[i].pressed & (k_XPAD_A | k_XPAD_C))) {
+            if (t->csn->Time > 0.1f && (mPad[i].pressed & (k_XPAD_A | k_XPAD_C)))
                 t->stop = TRUE;
-            }
 
             if (!globals.PlaybackMode) {
                 U32 frames = 30.0f * t->csn->Time;

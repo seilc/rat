@@ -219,9 +219,8 @@ void zRemyPlayer::Init(xEntAsset* asset)
 {
     zCommonPlayer::Init(asset);
 
-    if (pad) {
+    if (pad)
         lastUsedPadMRI = pad->GetPadPort();
-    }
     Set_refract(true);
     Set_reflect(false);
 
@@ -447,9 +446,8 @@ static bool SphereCollideCheck(const xSphere* sphere)
     xCollis collis;
     collis.flags = 0;
     xSphereHitsEnv(sphere, globals.sceneCur->env, &collis);
-    if (collis.flags & k_HIT_IT) {
+    if (collis.flags & k_HIT_IT)
         return true;
-    }
 
     xBound tempBound;
     tempBound.type = k_XBOUNDTYPE_SPHERE;
@@ -459,12 +457,10 @@ static bool SphereCollideCheck(const xSphere* sphere)
     bool hitIt = false;
     BoundHitsObject callback(sphere, &hitIt);
     xGridCheckBound(npcs_grid, tempBound, tempBound.qcd, callback);
-    if (!hitIt) {
+    if (!hitIt)
         xGridCheckBound(colls_grid, tempBound, tempBound.qcd, callback);
-    }
-    if (!hitIt) {
+    if (!hitIt)
         xGridCheckBound(colls_oso_grid, tempBound, tempBound.qcd, callback);
-    }
 
     return hitIt;
 }
@@ -477,9 +473,8 @@ void zRemyPlayer::BoundUpdate(xVec3* _pos)
 
     U32 animFlags = xEntGetAnimFlags(this);
     U32 playerMove = animFlags & 0xF;
-    if (playerMove != 6 && numExtraSpheres + 1 <= MAX_EXTRA_SPHERES && !OnLedge()) {
+    if (playerMove != 6 && numExtraSpheres + 1 <= MAX_EXTRA_SPHERES && !OnLedge())
         BoundUpdateMidSphere(6, PLSBOUND_MIDRADIUS);
-    }
 
     zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
     if (carry->ExtraCarrySphere() && numExtraSpheres + 1 <= MAX_EXTRA_SPHERES) {
@@ -573,21 +568,17 @@ void zRemyPlayer::Update_FX(F32 dt)
 
 bool zRemyPlayer::AllowInteraction(zInteraction*)
 {
-    if (currAction) {
+    if (currAction)
         return false;
-    }
-    if (currentHitType != eHitType_None) {
+    if (currentHitType != eHitType_None)
         return false;
-    }
 
     zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
-    if (carry->Carrying()) {
+    if (carry->Carrying())
         return false;
-    }
 
-    if (GetCombat()->runningAttack) {
+    if (GetCombat()->runningAttack)
         return false;
-    }
 
     U32 id = model->Anim->Single->State->ID;
     if (id == xStrHash("CrouchDodgeFront01") || id == xStrHash("CrouchDodgeBack01") || id == xStrHash("CrouchDodgeLeft01") ||
@@ -625,9 +616,8 @@ void fix_punch_streak_ribbon(xFXRibbon* effect, const xVec3* diff)
             dir.safe_normalize(xVec3::m_Null);
             it->norm.cross(dir, globals.cam->mat.at);
         }
-        if (diff) {
+        if (diff)
             it->loc += *diff;
-        }
     }
 }
 
@@ -638,9 +628,8 @@ void start_punch_streak()
     if (up && up->visible())
         zFXRibbonPoolDelete(up);
     up = zFXRibbonPoolNew();
-    if (up) {
+    if (up)
         up->set_config(&punch_streak_cfg);
-    }
 }
 
 void stop_punch_streak()
@@ -665,10 +654,9 @@ void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, 
         xVec3* cacheElement = &mat[i].pos;
         xVec3 center;
         F32 percent = 1.0f;
-        xVec3 pos;
-        if (count > 1) {
+        if (count > 1)
             percent = (F32)i / (count - 1);
-        }
+        xVec3 pos;
         pos.Lerp(frame->oldmat.pos, frame->mat.pos, percent);
         xQuat orient;
         xMat3x3 orientMat;
@@ -687,16 +675,14 @@ void update_and_add_to_punch_streak(xFXRibbon* effect, xMat4x3* mat, U32 count, 
 
             xVec3* prevWidth = &up->begin()->norm;
 
-            if (xfeq0(dir.length2())) {
+            if (xfeq0(dir.length2()))
                 continue;
-            }
 
             dir.normalize();
             xVec3 widthDir, negWidthDir;
             widthDir.cross(dir, globals.cam->mat.at);
-            if (xfeq0(widthDir.length2())) {
+            if (xfeq0(widthDir.length2()))
                 continue;
-            }
             widthDir.normalize();
             averageWidth += widthDir;
             if (distance >= segmentLayDist) {
@@ -794,9 +780,8 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                     }
                 }
                 if (atk->flags & 4) {
-                    if (attackStart) {
+                    if (attackStart)
                         start_punch_streak();
-                    }
 
                     S32 start = (time - atk->start - dt) / atk->dt;
                     S32 end = (time - atk->start) / atk->dt;
@@ -808,9 +793,8 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                     U32 count = end - start;
                     update_punch_streak(atk_mat, count, frame, dt);
 
-                    if (attackStop) {
+                    if (attackStop)
                         stop_punch_streak();
-                    }
                 }
             }
             atk++;
@@ -820,9 +804,8 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
 
 F32 zRemyPlayer::InitialDepenetrationVelocity()
 {
-    if (((xEntGetAnimFlags(this) & 0x4000000) != 0) == true) {
+    if (((xEntGetAnimFlags(this) & 0x4000000) != 0) == true)
         return 20.0f;
-    }
 
     return zPlayer::InitialDepenetrationVelocity();
 }
@@ -836,9 +819,8 @@ xVec3 zRemyPlayer::get_target()
 {
     xVec3 centerPos = zCommonPlayer::get_target();
     zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
-    if (carry->Carrying()) {
+    if (carry->Carrying())
         centerPos.y -= 0.5f;
-    }
     return centerPos;
 }
 

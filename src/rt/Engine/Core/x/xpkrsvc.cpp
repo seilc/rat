@@ -117,9 +117,8 @@ static U32 PKR_lookupMemtag(en_LAYER_TYPE laytyp)
             break;
         }
     }
-    if (memtag == -1) {
+    if (memtag == -1)
         memtag = eMemMgrTag_PackerUnknown;
-    }
     return memtag;
 }
 #else
@@ -294,9 +293,8 @@ S32 PKRStartup()
 
 S32 PKRShutdown()
 {
-    if (!--g_packinit) {
+    if (!--g_packinit)
         xOutInfo("PACKER", "PKR: Shutting down Packer Services\n");
-    }
     return g_packinit;
 }
 
@@ -307,9 +305,8 @@ S32 PKRLoadStep(S32 block)
 {
     S32 more_todo = TRUE;
 
-    if (block) {
+    if (block)
         xOutInfo("PACKER", "PKR: 'Block' mode loading\n");
-    }
 
     more_todo = PKR_LoadStep_Async();
 
@@ -448,9 +445,7 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
     st_XORDEREDARRAY* tmplist = NULL;
 
     xASSERT_L(690, pr);
-    if (!pr) {
-        return;
-    }
+    if (!pr) return;
 
     for (j = pr->laytoc.cnt - 1; j >= 0; j--) {
         laynode = (st_PACKER_LTOC_NODE*)pr->laytoc.list[j];
@@ -482,9 +477,7 @@ static void PKR_ReadDone(st_PACKER_READ_DATA* pr)
 
     for (i = 0; i < pr->laytoc.cnt; i++) {
         laynode = (st_PACKER_LTOC_NODE*)pr->laytoc.list[i];
-        if (!laynode->laymem) {
-            continue;
-        }
+        if (!laynode->laymem) continue;
         xASSERT_L(791, (PKR_layerLoadDest(laynode->laytyp) == PKR_LDDEST_KEEPSTATIC) || (PKR_layerLoadDest(laynode->laytyp) == PKR_LDDEST_KEEPMALLOC));
         PKR_LayerMemRelease(pr, laynode);
         laynode->laymem = NULL;
@@ -535,9 +528,7 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
         laynode = (st_PACKER_LTOC_NODE*)pr->laytoc.list[i];
         xASSERT_L(875, laynode);
 
-        if (layer > PKR_LTYPE_DEFAULT && laynode->laytyp != layer) {
-            continue;
-        }
+        if (layer > PKR_LTYPE_DEFAULT && laynode->laytyp != layer) continue;
         for (j = 0; j < laynode->assref.cnt; j++) {
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[j];
             xASSERT_L(883, assnode);
@@ -546,9 +537,7 @@ static S32 PKR_SetActive(st_PACKER_READ_DATA* pr, en_LAYER_TYPE layer)
                        laynode->laytyp, g_strz_layername[laynode->laytyp], assnode->aid, (assnode->loadflag & PKR_LDASS_READY) ? "Ready" : "Not Ready! - Skipping");
 
             if (assnode->loadflag & PKR_LDASS_ACTIVE) continue;
-            if (!(assnode->loadflag & PKR_LDASS_READY)) {
-                continue;
-            }
+            if (!(assnode->loadflag & PKR_LDASS_READY)) continue;
 
             xASSERT_L(902, assnode->typeref);
             if (!assnode->typeref) {
@@ -958,9 +947,8 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
 
     S32 lay_hip_pos = tmpass->d_off;
 
-    if (lay_hip_pos % pkr_sector_size) {
+    if (lay_hip_pos % pkr_sector_size)
         xASSERT_L(2251, 0&&"Detected layer out of alignment");
-    }
 
     xOutInfo("PACKER", "PKR: Layer (type %d: %s); Pos - file: 0x%08X mem: 0x%08X\n",
              laynode->laytyp, g_strz_layername[laynode->laytyp], lay_hip_pos, laynode->laymem);
@@ -969,9 +957,7 @@ static void PKR_updateLayerAssets(st_PACKER_LTOC_NODE* laynode)
         tmpass = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
         xVALIDATE_L(2264, tmpass);
 
-        if (tmpass->loadflag & PKR_LDASS_ISDUP) {
-            continue;
-        }
+        if (tmpass->loadflag & PKR_LDASS_ISDUP) continue;
 
         if (tmpass->loadflag & PKR_LDASS_ISNIL) {
             xOutWarn("PACKER", "PKR: .. Asset 0x%08X '%s' (size 0) skipped\n", tmpass->aid,
@@ -1037,9 +1023,7 @@ static void PKR_xformLayerAssets(st_PACKER_LTOC_NODE* laynode)
 
     for (i = 0; i < laynode->assref.cnt; i++) {
         tmpass = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
-        if (tmpass->loadflag & PKR_LDASS_ISDUP) {
-            continue;
-        }
+        if (tmpass->loadflag & PKR_LDASS_ISDUP) continue;
 
         PKR_xform_asset(tmpass, will_be_dumped);
 
@@ -1121,9 +1105,8 @@ static void* PKR_FindAsset(st_PACKER_READ_DATA* pr, U32 aid, S32* assetsize)
     st_PACKER_ATOC_NODE* assnode = NULL;
 
     idx = XOrdLookup(&pr->asstoc, (void*)aid, OrdTest_R_AssetID);
-    if (idx >= 0) {
+    if (idx >= 0)
         assnode = (st_PACKER_ATOC_NODE*)pr->asstoc.list[idx];
-    }
 
     if (assetsize) {
         if (!assnode) {
@@ -1154,9 +1137,8 @@ st_PACKER_ATOC_NODE* PKR_FindAssetNode(st_PACKER_READ_DATA* pr, U32 aid, S32* as
     st_PACKER_ATOC_NODE* assnode = NULL;
 
     idx = XOrdLookup(&pr->asstoc, (void*)aid, OrdTest_R_AssetID);
-    if (idx >= 0) {
+    if (idx >= 0)
         assnode = (st_PACKER_ATOC_NODE*)pr->asstoc.list[idx];
-    }
 
     if (assetsize) {
         if (!assnode) {
@@ -1447,30 +1429,25 @@ en_pkrfindmyass PKRFindMyAsset(st_PACKER_READ_DATA* pr, PKRAssetTOCInfo* tocinfo
 
         if (assnode->loadflag & PKR_LDASS_ISNIL) continue;
 
-        if (!assnode->memloc) {
-            continue;
-        }
+        if (!assnode->memloc) continue;
 
         S32 isXForm = FALSE;
-        if (assnode->x_size > 0) {
+        if (assnode->x_size > 0)
             isXForm = TRUE;
-        }
 
         if (ptr_raw == assnode->memloc) {
             PKR_GetAssetInfo(pr, assnode->aid, tocinfo);
 
-            if (isXForm) {
+            if (isXForm)
                 return PKR_FIND_EXACT_XFORM;
-            }
             return PKR_FIND_EXACT;
         }
 
         S32 addr_beg = (S32)assnode->memloc;
         S32 addr_end = addr_beg + (isXForm ? assnode->x_size : assnode->d_size);
         if (i_rawaddr >= addr_beg && i_rawaddr < addr_end) {
-            if (isXForm) {
+            if (isXForm)
                 return PKR_FIND_RANGE_XFORM;
-            }
             return PKR_FIND_RANGE;
         }
     }
@@ -1493,26 +1470,19 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
 
 #if DEBUG
     static U32 stopOnAsset = 0;
-    if (stopOnAsset && aid == stopOnAsset) {
+    if (stopOnAsset && aid == stopOnAsset)
         iDebugBreak();
-    }
 #endif
 
     if (aid == HASH_simple_shadow_table) return is_dup;
 
     for (i = 0; i < PKR_MAX_INSTANCES; i++) {
-        if (!(g_loadlock & (1 << i))) {
-            continue;
-        }
+        if (!(g_loadlock & (1 << i))) continue;
         tmp_pr = &g_readdatainst[i];
-        if (tmp_pr == skippr) {
-            continue;
-        }
+        if (tmp_pr == skippr) continue;
 
         idx = XOrdLookup(&tmp_pr->asstoc, (void*)aid, OrdTest_R_AssetID);
-        if (idx < 0) {
-            continue;
-        }
+        if (idx < 0) continue;
 
         tmp_ass = (st_PACKER_ATOC_NODE*)tmp_pr->asstoc.list[idx];
         xVALIDATE_L(3090, tmp_ass);
@@ -1520,9 +1490,7 @@ static S32 PKR_FRIEND_assetIsGameDup(U32 aid, const st_PACKER_READ_DATA* skippr,
         is_a_sound = FALSE;
         if (!(tmp_ass->loadflag & PKR_LDASS_READY)) {
             xVALIDATE_MSG_L(3110, tmp_ass->asstype == ourtype, "NonReady asset of diff type");
-            if (tmp_ass->asstype != 'SND ' && tmp_ass->asstype != 'SNDS') {
-                continue;
-            }
+            if (tmp_ass->asstype != 'SND ' && tmp_ass->asstype != 'SNDS') continue;
 
             is_a_sound = TRUE;
         }
@@ -1760,9 +1728,8 @@ static S32 LOD_r_PVER(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
 
     ver = -1;
     amt = g_hiprf->readLongs(pkg, &ver, 1);
-    if (amt != 1) {
+    if (amt != 1)
         DBprintf(DBML_VDBG, "PKR: Legacy HIP: PVER no client version\n");
-    }
     pr->cltver = ver;
 
     ver = -1;
@@ -1820,9 +1787,8 @@ static S32 LOD_r_PCRT(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
     g_hiprf->readLongs(pkg, &ival, 1);
     pr->time_made = ival;
 
-    if (pr->subver > 1) {
+    if (pr->subver > 1)
         g_hiprf->readString(pkg, tymbuf);
-    }
 
     return result;
 }
@@ -2144,9 +2110,8 @@ static S32 LOD_r_LHDR(st_HIPLOADDATA* pkg, st_PACKER_READ_DATA* pr)
 
         idx = XOrdLookup(&pr->asstoc, (void*)ival, OrdTest_R_AssetID);
         xVALIDATE_L(4475, idx>-1);
-        if (idx < 0) {
+        if (idx < 0)
             xOutWarn("PACKER", "PKR: Yikes! Layer %d had bad AID 0x%08X\n", laynode->laytyp);
-        }
 
         assnode = (st_PACKER_ATOC_NODE*)pr->asstoc.list[idx];
         xVALIDATE_L(4481, assnode);
@@ -2360,9 +2325,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
     }
 
     for (i = 0; i < PKR_MAX_TYPES+1; i++) {
-        if (typcnt[i] < 1) {
-            continue;
-        }
+        if (typcnt[i] < 1) continue;
         DBprintf(DBML_VDBG, "PKR: Asset Type List %3d had %6d entries\n", i, typcnt[i]);
 
         tmplist = &pr->typelist[i];
@@ -2376,9 +2339,7 @@ static void PKR_bld_typecnt(st_PACKER_READ_DATA* pr)
             assnode = (st_PACKER_ATOC_NODE*)laynode->assref.list[i];
 
             if (assnode->loadflag & PKR_LDASS_ISDUP) continue;
-            if (assnode->loadflag & PKR_LDASS_ISNIL) {
-                continue;
-            }
+            if (assnode->loadflag & PKR_LDASS_ISNIL) continue;
 
             if (lasttype && assnode->asstype == lasttype) {
                 idx = lasttidx;
@@ -2713,9 +2674,7 @@ static void PKR_r_rpt_typeTally(st_PACKER_READ_DATA* pr)
 
         DBprintf(DBML_USER, "+");
 
-        if (curlay->assref.cnt < 1) {
-            continue;
-        }
+        if (curlay->assref.cnt < 1) continue;
 
         for (i = 0; i < curlay->assref.cnt; i++) {
             curass = (st_PACKER_ATOC_NODE*)curlay->assref.list[i];
@@ -2888,18 +2847,14 @@ static void PKR_r_rpt_assets(st_PACKER_READ_DATA* pr)
         if (curass->infoflag == 0) {
             DBprintf(DBML_USER, "(none)\n");
         } else {
-            if (curass->infoflag & PKR_INFO_SOURCE_FILE) {
+            if (curass->infoflag & PKR_INFO_SOURCE_FILE)
                 DBprintf(DBML_USER, "SOURCE_FILE; ");
-            }
-            if (curass->infoflag & PKR_INFO_SOURCE_VIRTUAL) {
+            if (curass->infoflag & PKR_INFO_SOURCE_VIRTUAL)
                 DBprintf(DBML_USER, "SOURCE_VIRTUAL; ");
-            }
-            if (curass->infoflag & PKR_INFO_WRITE_TRANSFORM) {
+            if (curass->infoflag & PKR_INFO_WRITE_TRANSFORM)
                 DBprintf(DBML_USER, "WRITE_TRANSFORM; ");
-            }
-            if (curass->infoflag & PKR_INFO_READ_TRANSFORM) {
+            if (curass->infoflag & PKR_INFO_READ_TRANSFORM)
                 DBprintf(DBML_USER, "READ_TRANSFORM; ");
-            }
             DBprintf(DBML_USER, "\n");
         }
 
@@ -2981,9 +2936,7 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
             iDebugBreak();
         }
 
-        if (j) {
-            return;
-        }
+        if (j) return;
 
         if (curlay->assref.cnt > 0) {
             DBprintf(DBML_USER, "%-6d %5d %12d %10s %12d\n", i, curlay->laytyp, pkr_sector_size, (curass->d_off % pkr_sector_size == 0) ? "Yes" : "NO", curass->d_off);
@@ -3006,9 +2959,8 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
         reqalign = 2048;
         if (curass->assalign > 0) reqalign = curass->assalign;
         else if (curass->typeref) {
-            if (curass->typeref->typalign > 0) {
+            if (curass->typeref->typalign > 0)
                 reqalign = curass->typeref->typalign;
-            }
         }
 
         DBprintf(DBML_USER, "0x%08X %-32s %12d %10s\n", curass->aid, curass->name, reqalign, (curass->d_off % reqalign == 0) ? "Yes" : "NO");
@@ -3029,9 +2981,7 @@ static void PKR_r_rpt_kosher(st_PACKER_READ_DATA* pr)
         curass = (st_PACKER_ATOC_NODE*)pr->asstoc.list[i];
         xVALIDATE_L(5979, curass);
 
-        if (curass->d_size < 1) {
-            continue;
-        }
+        if (curass->d_size < 1) continue;
         memptr = (char*)PKR_getmem('PRPT', curass->d_size, curass->aid, 64, eMemMgrTag_Packer, TRUE,
                                    &memtru);
 
@@ -3106,9 +3056,7 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
             curass = (st_PACKER_ATOC_NODE*)pr->asstoc.list[i];
             xVALIDATE_L(6096, curass);
 
-            if (!curass->dbg_loadtime[0]) {
-                continue;
-            }
+            if (!curass->dbg_loadtime[0]) continue;
             tym_xfm = iTimeDiffSec(curass->dbg_loadtime[1]);
             tym_tmp = iTimeDiffSec(curass->dbg_loadtime[0]);
 
@@ -3138,9 +3086,8 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
     if (flg_opts & 0x1) {
         mlvl = DBML_DISP;
         nice = FALSE;
-        if (flg_opts & 0x2) {
+        if (flg_opts & 0x2)
             xOutWarn("PACKER", "PKR: LoadTime - show asset == LOTS!\n");
-        }
     }
 
     if (nice) {

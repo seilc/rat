@@ -174,40 +174,30 @@ void zReticle_RenderSwirl(xMat4x3* mat, F32 angle, xColor color1, xColor color2)
         x = aspect * icos(ang);
         y = isin(ang);
 
-        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-        RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        ang += M_PI_2;
-        RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU);
-        RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
+        // yeah this is gross but the line table says this is how HI wrote it...
+        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+        ang += M_PI_2; RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU); RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
         currVert++;
         x = aspect * icos(ang);
         y = isin(ang);
 
-        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-        RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        ang += M_PI_2;
-        RwIm3DVertexSetU(&vert[currVert], sSwirlMinU);
-        RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
+        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+        ang += M_PI_2; RwIm3DVertexSetU(&vert[currVert], sSwirlMinU); RwIm3DVertexSetV(&vert[currVert], sSwirlMinV);
         currVert++;
         x = aspect * icos(ang);
         y = isin(ang);
 
-        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-        RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        ang += M_PI_2;
-        RwIm3DVertexSetU(&vert[currVert], sSwirlMinU);
-        RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
+        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+        ang += M_PI_2; RwIm3DVertexSetU(&vert[currVert], sSwirlMinU); RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
         currVert++;
         x = aspect * icos(ang);
         y = isin(ang);
 
-        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-        RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-        RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU);
-        RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
+        RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+        RwIm3DVertexSetU(&vert[currVert], sSwirlMaxU); RwIm3DVertexSetV(&vert[currVert], sSwirlMaxV);
         currVert++;
+
         U16* indx = gRenderArr.m_index;
-
         indx[currIndx + 0] = 0;
         indx[currIndx + 1] = 1;
         indx[currIndx + 2] = 3;
@@ -237,41 +227,30 @@ void zReticle_RenderLetter(xMat4x3* mat, xColor color)
     x = aspect * icos(ang);
     y = isin(ang);
 
-    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-    RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    ang += M_PI_2;
-    RwIm3DVertexSetU(&vert[currVert], sLetterMinU);
-    RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
+    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+    ang += M_PI_2; RwIm3DVertexSetU(&vert[currVert], sLetterMinU); RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
     currVert++;
     x = aspect * icos(ang);
     y = isin(ang);
 
-    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-    RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    ang += M_PI_2;
-    RwIm3DVertexSetU(&vert[currVert], sLetterMinU);
-    RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
+    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+    ang += M_PI_2; RwIm3DVertexSetU(&vert[currVert], sLetterMinU); RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
     currVert++;
     x = aspect * icos(ang);
     y = isin(ang);
 
-    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-    RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    ang += M_PI_2;
-    RwIm3DVertexSetU(&vert[currVert], sLetterMaxU);
-    RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
+    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+    ang += M_PI_2; RwIm3DVertexSetU(&vert[currVert], sLetterMaxU); RwIm3DVertexSetV(&vert[currVert], sLetterMaxV);
     currVert++;
     x = aspect * icos(ang);
     y = isin(ang);
 
-    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f);
-    RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
-    RwIm3DVertexSetU(&vert[currVert], sLetterMaxU);
-    RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
+    RwIm3DVertexSetPos(&vert[currVert], x, y, 0.0f); RwIm3DVertexSetRGBA(&vert[currVert], color.r, color.g, color.b, color.a);
+    RwIm3DVertexSetU(&vert[currVert], sLetterMaxU); RwIm3DVertexSetV(&vert[currVert], sLetterMinV);
     currVert++;
+
     U16* indx = gRenderArr.m_index;
     S32 currIndx = 0;
-
     indx[currIndx + 0] = 0;
     indx[currIndx + 1] = 1;
     indx[currIndx + 2] = 3;

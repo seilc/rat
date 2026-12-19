@@ -92,9 +92,8 @@ public:
     }
     bool operator()(xEnt& ent)
     {
-        if (!(ent.chkby & k_XENT_COLLTYPE_PC)) {
+        if (!(ent.chkby & k_XENT_COLLTYPE_PC))
             return true;
-        }
         if (zCarryableObject::IsCarryable(ent)) {
             if (objectCount < MAX_CARRY_OBJECTS - 1) {
                 objects[objectCount] = (zCarryableObject*)&ent;
@@ -244,9 +243,8 @@ U32 zRemyPlayerCarry::AnyStopCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zRemyPlayerCarry::GrabCheck(xAnimTransition*, xAnimSingle*)
 {
-    if (!GetCommonPlayer()->carry.grabbed && !tossObject && player->GetPlayerInput().pressed.contextMove) {
+    if (!GetCommonPlayer()->carry.grabbed && !tossObject && player->GetPlayerInput().pressed.contextMove)
         TryGrab();
-    }
     return grabFound != NULL;
 }
 
@@ -262,9 +260,8 @@ U32 zRemyPlayerCarry::NotUsingCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zRemyPlayerCarry::WhifCheck(xAnimTransition*, xAnimSingle*)
 {
-    if (!GetCommonPlayer()->carry.grabbed && !tossObject) {
+    if (!GetCommonPlayer()->carry.grabbed && !tossObject)
         TryGrab();
-    }
     return grabFound != NULL;
 }
 
@@ -287,9 +284,8 @@ void zRemyPlayerCarry::GetCarryBound(xSphere* sphere)
     sphere->r = CARRY_BOUND_RADIUS;
 
     F32 minY = playerPos->y + sphere->r;
-    if (sphere->center.y < minY) {
+    if (sphere->center.y < minY)
         sphere->center.y = minY;
-    }
 }
 
 U32 zRemyPlayerCarry::GrabKillIdleNormalCheck(xAnimTransition* tran, xAnimSingle* anim)
@@ -324,9 +320,8 @@ bool zRemyPlayerCarry::GrabbedObjectKilled()
 void zRemyPlayerCarry::End()
 {
     if (prevAnimFlags & 0x4000) {
-        if (GetCommonPlayer()->carry.grabbed) {
+        if (GetCommonPlayer()->carry.grabbed)
             GetCommonPlayer()->carry.grabbed->Drop();
-        }
         GetCommonPlayer()->RemoveCarriedObject();
     }
 }
@@ -381,9 +376,8 @@ void zRemyPlayerCarry::Move(xScene* s, F32 dt, xEntFrame* frame)
         }
     }
 
-    if (!skipAbsControl) {
+    if (!skipAbsControl)
         GetCommonPlayer()->AbsControl(player->GetPlayerInput().stick1.x, player->GetPlayerInput().stick1.y, dt);
-    }
 
     GetCommonPlayer()->HandleMovement(s, dt, frame);
     GetCommonPlayer()->DoCollision(dt);
@@ -409,9 +403,8 @@ void zRemyPlayerCarry::Reset()
 
 void zRemyPlayerCarry::Begin()
 {
-    if (!grabFound) {
+    if (!grabFound)
         return;
-    }
 
     GetCommonPlayer()->carry.grabbed = grabFound;
     GetCommonPlayer()->carry.grabbed->Picked(GetCommonPlayer());
@@ -465,9 +458,8 @@ void zRemyPlayerCarry::Begin()
         break;
     case HASH_Medium:
     default:
-        if (pickupMed != ISND_INVALID_SND_GROUP_HANDLE) {
+        if (pickupMed != ISND_INVALID_SND_GROUP_HANDLE)
             xSndMgrPlay(pickupMed, 0, NULL);
-        }
     }
 
     if (grabFound->baseType == eBaseTypeBoulder) {
@@ -503,9 +495,8 @@ void zRemyPlayerCarry::Begin()
             GetCommonPlayer()->carry.orientToPlayer = npc->player_orient_carry();
             xVec3Init(&GetCommonPlayer()->carry.objScale, 1.0f, 1.0f, 1.0f);
         } else {
-            if (stat->BeforeEnter) {
+            if (stat->BeforeEnter)
                 stat->BeforeEnter(player->model->Anim, stat, player);
-            }
             xVec3 tmptran;
             xQuat tmpquat;
             xMat4x3 objMat, targetMat;
@@ -596,39 +587,32 @@ void zRemyPlayerCarry::TryGrab()
     for (U32 i = 0; i < objectCount; i++) {
         zCarryableObject* carryableObject = objects[i];
 
-        if (!xBoundHitsBound(normBound, carryableObject->bound)) {
+        if (!xBoundHitsBound(normBound, carryableObject->bound))
             continue;
-        }
 
-        if (carryableObject->CarriedBy()) {
+        if (carryableObject->CarriedBy())
             continue;
-        }
 
         xVec3 center;
         xBoundGetCenter(&carryableObject->bound, &center);
 
-        if (carryableObject->baseType != eBaseTypeNPC && center.y < player->frame->mat.pos.y - 0.2f) {
+        if (carryableObject->baseType != eBaseTypeNPC && center.y < player->frame->mat.pos.y - 0.2f)
             continue;
-        }
 
-        if (!carryableObject->model || !xEntIsVisible(carryableObject) || carryableObject->driving_count) {
+        if (!carryableObject->model || !xEntIsVisible(carryableObject) || carryableObject->driving_count)
             continue;
-        }
 
-        if (!carryableObject->model) {
+        if (!carryableObject->model)
             continue;
-        }
 
-        if (carryableObject->driving_count) {
+        if (carryableObject->driving_count)
             continue;
-        }
 
         xVec3 disp;
         xVec3Sub(&disp, xBoundCenter(&carryableObject->bound), xBoundCenter(&player->bound));
         F32 dist = xVec3Length(&disp);
-        if (dist > MAX_GRAB_DIST) {
+        if (dist > MAX_GRAB_DIST)
             continue;
-        }
         if (dist > EPSILON) {
             xVec3SMulBy(&disp, 1.0f / dist);
 
@@ -644,9 +628,8 @@ void zRemyPlayerCarry::TryGrab()
                                k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV);
 
             if (rayCollis.flags & k_HIT_IT) {
-                if (rayCollis.optr != carryableObject) {
+                if (rayCollis.optr != carryableObject)
                     continue;
-                }
             }
         }
 #if DEBUG || RELEASE
@@ -658,9 +641,8 @@ void zRemyPlayerCarry::TryGrab()
 
         F32 newDot = xVec3Dot(&disp, (xVec3*)&player->model->Mat->at);
         // BUG: bestDot is never updated
-        if (bestDot < newDot) {
+        if (bestDot < newDot)
             bestObject = carryableObject;
-        }
     }
 
     grabFound = bestObject;
@@ -717,9 +699,8 @@ void zRemyPlayerUseGeneric::BeginHide()
 void zRemyPlayerUseGeneric::Begin()
 {
     zCarryableGenericUseProperty* useProperty = (zCarryableGenericUseProperty*)GetCommonPlayer()->carry.grabbed->GetProperty();
-    if (useProperty->useAnimCode == HASH_Hide) {
+    if (useProperty->useAnimCode == HASH_Hide)
         BeginHide();
-    }
     zEntEvent(GetCommonPlayer()->carry.grabbed, eEventPickupUseStartAction);
 }
 
@@ -897,9 +878,8 @@ void zRemyPlayerUseAttract::Update(F32 dt)
         xDrawSetColor(0, 255, 255);
         xDrawCircle(xEntGetPos(GetCommonPlayer()->carry.grabbed), sREMYUSEATTRACT_RADIUS, 16);
         sREMYUSEATTRACT_RADIUS -= 15.0f * dt;
-        if (sREMYUSEATTRACT_RADIUS < 0.0f) {
+        if (sREMYUSEATTRACT_RADIUS < 0.0f)
             sREMYUSEATTRACT_RADIUS = 10.0f;
-        }
     }
 }
 
@@ -957,9 +937,8 @@ void zRemyPlayerUseRepel::Update(F32 dt)
         xDrawSetColor(255, 0, 0);
         xDrawCircle(xEntGetPos(GetCommonPlayer()->carry.grabbed), sREMYUSEATTRACT_RADIUS, 16);
         sREMYUSEATTRACT_RADIUS += 15.0f * dt;
-        if (sREMYUSEATTRACT_RADIUS > 10.0f) {
+        if (sREMYUSEATTRACT_RADIUS > 10.0f)
             sREMYUSEATTRACT_RADIUS = 0.0f;
-        }
     }
 }
 
@@ -1048,9 +1027,8 @@ void zRemyPlayerUseGlide::Update(F32 dt)
     F32 theTime = GetCommonPlayer()->carry.grabbed->GetTime();
     if (theTime > 0.0f) {
         GetCommonPlayer()->carry.grabbed->SetTime(theTime - dt);
-        if (GetCommonPlayer()->carry.grabbed->GetTime() < 0.0f) {
+        if (GetCommonPlayer()->carry.grabbed->GetTime() < 0.0f)
             GetCommonPlayer()->carry.grabbed->SetTime(0.0f);
-        }
     }
 }
 
@@ -1058,9 +1036,8 @@ void zRemyPlayerUseGlide::Timestep(F32)
 {
     if (GetCommonPlayer()->carry.grabbed && zCarryableGlideUseProperty::Is(GetCommonPlayer()->carry.grabbed->GetProperty())) {
         zCarryableGlideUseProperty* useProperty = (zCarryableGlideUseProperty*)GetCommonPlayer()->carry.grabbed->GetProperty();
-        if (player->Get_floor_collision()) {
+        if (player->Get_floor_collision())
             GetCommonPlayer()->carry.grabbed->SetTime(useProperty->timer);
-        }
 
         char timerText[32];
         sprintf(timerText, "Time %.1f", GetCommonPlayer()->carry.grabbed->GetTime());
@@ -1073,12 +1050,10 @@ void zRemyPlayerUseGlide::Timestep(F32)
 void zRemyPlayerUseGlide::Begin()
 {
     zCarryableGlideUseProperty* useProperty = (zCarryableGlideUseProperty*)GetCommonPlayer()->carry.grabbed->GetProperty();
-    if (player->frame->vel.y < REMYGLIDE_JUMPVEL && player->Get_floor_collision() && useProperty->DirectionOfFlight == HASH_Down) {
+    if (player->frame->vel.y < REMYGLIDE_JUMPVEL && player->Get_floor_collision() && useProperty->DirectionOfFlight == HASH_Down)
         player->frame->vel.y = REMYGLIDE_JUMPVEL;
-    }
-    if (player->Get_floor_collision()) {
+    if (player->Get_floor_collision())
         GetCommonPlayer()->carry.grabbed->SetTime(useProperty->timer);
-    }
     player->Clear_floor_collision();
     zEntEvent(GetCommonPlayer()->carry.grabbed, eEventPickupUseStartAction);
 
@@ -1101,9 +1076,8 @@ void zRemyPlayerUseGlide::Move(xScene* s, F32 dt, xEntFrame* frame)
     if (player->frame->vel.y < glideVel) {
         player->frame->vel.y = MAX(player->frame->vel.y, REMYGLIDE_INITVEL);
         player->frame->vel.y += (-globals.sceneCur->gravity + REMYGLIDE_ACCEL) * dt;
-        if (player->frame->vel.y > glideVel) {
+        if (player->frame->vel.y > glideVel)
             player->frame->vel.y = glideVel;
-        }
     }
 
     GetCommonPlayer()->HandleMovement(s, dt, frame);
@@ -1214,8 +1188,7 @@ void zRemyPlayerUseRoll::Move(xScene* s, F32 dt, xEntFrame* frame)
 
 static inline void ReflectVector(xVec3& o, const xVec3& v, const xVec3& unitAxis)
 {
-    xVec3 v_1 = v;
-    xVec3SMul(o, unitAxis, 2.0f * xVec3Dot(&unitAxis, &v));
+    xVec3 v_1 = v; xVec3SMul(o, unitAxis, 2.0f * xVec3Dot(&unitAxis, &v));
     xVec3SubFrom(o, v_1);
 }
 
@@ -1393,9 +1366,8 @@ void zRemyPlayerDodge::AddActionTransitions(xAnimTable* table)
 // UNUSED (reconstruction)
 U32 zRemyPlayerDodge::DodgePickupCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    if (anim->Time < zPlayerDodge_delay) {
+    if (anim->Time < zPlayerDodge_delay)
         return 0;
-    }
 
     zRemyPlayerCarry* action = (zRemyPlayerCarry*)manager->GetAction(ezRemyPlayerActions_Carry);
     xASSERT_FMT(action, "In order for this transition to exist, there should be a GetCommonPlayer()->carry action");
@@ -1428,9 +1400,8 @@ void zBallForces::Update(xMat4x3* directionMat, F32 xInput, F32 zInput, F32 dt)
     collisionVec.z += -(decel * collisionVec.z);
 
     F32 vMag = velocity.length();
-    if (vMag > PLAYER_MAX_VEL) {
+    if (vMag > PLAYER_MAX_VEL)
         velocity.Scale(PLAYER_MAX_VEL / vMag);
-    }
 }
 
 void zBallForces::Apply(xEntFrame* frame, F32 dt)
