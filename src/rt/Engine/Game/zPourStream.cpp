@@ -88,8 +88,10 @@ char* zPourStreamParticleSystemNames[MAX_POUR_TEXTURES] = {
     "zPourStreamParticleSystem:7",
     "zPourStreamParticleSystem:8"
 };
+
 } // namespace zFX
 #endif
+
 void zFX::zPourStreamParticleSystem::scene_setup()
 {
     for (U32 i = 0; i < numTextureSystems; i++) {

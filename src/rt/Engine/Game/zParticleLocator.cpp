@@ -166,6 +166,7 @@ S32 count_faces(xModelInstance* model);
 F32 get_triangle_area(const xVec3& a, const xVec3& b, const xVec3& c);
 
 namespace {
+
     zParticleLocator::activity_data* activities;
     S32 activities_used;
     popper_data* poppers;

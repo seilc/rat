@@ -246,13 +246,16 @@ struct PointTarget
     const xVec3* target;
     U8 priority;
 };
+
 RunningThrow* runningThrows;
 PointTarget* addedTargets;
 U32 addedTargetsCount;
+
 #if DEBUG || RELEASE
 bool sDrawThrowCollision;
 bool sDrawThrowTargeting;
 #endif
+
 #if DEBUG || RELEASE
 void RadiansToDegrees(const tweak_info&, void* value)
 {

@@ -161,6 +161,7 @@ bool zCompSteeringGeneric::SystemEvent(xBase*, xBase*, U32 to_event, const F32*,
 
     return false;
 }
+
 #if DEBUG || RELEASE
 namespace
 {
@@ -178,6 +179,7 @@ bool renderDestForce;
 #endif
 bool renderTotalForce;
 } // namespace
+
 void zCompSteeringGeneric::AddStaticTweaks()
 {
     const char* prefix = "Components|Steering Generic|";

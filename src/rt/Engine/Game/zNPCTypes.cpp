@@ -452,7 +452,9 @@ static zNPCTypesTable gNPCTypesTable[] = {
         eNPCTypeCount
     }
 };
+
 static bool gNPCTypesTableInitialized;
+
 zNPCTypesTable* zNPCTypes_GetTable()
 {
     return gNPCTypesTable;

@@ -4588,6 +4588,7 @@ struct ModelTweakInit
     U32 id;
     RpAtomic* pointer;
 };
+
 static void prepare_model_list()
 {
     xTWEAK_REMOVE("Debugging Options|Performance|Model Poly Counts");

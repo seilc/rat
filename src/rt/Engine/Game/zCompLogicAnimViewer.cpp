@@ -586,6 +586,7 @@ private:
     F32 distance;
     xVec3 target;
 };
+
 const F32 zAnimViewerCamera::MAX_DISTANCE = 30.0f;
 const F32 zAnimViewerCamera::MIN_DISTANCE = 1.0f;
 const F32 zAnimViewerCamera::START_DISTANCE = 9.0f;
@@ -593,7 +594,9 @@ const F32 zAnimViewerCamera::START_PITCH = 15.0f;
 const F32 zAnimViewerCamera::SPEED_PITCH = 1.0f;
 const F32 zAnimViewerCamera::SPEED_YAW = 2.0f;
 const F32 zAnimViewerCamera::SPEED_DISTANCE = 5.0f;
+
 static zAnimViewerCamera sAnimViewerCamera;
+
 zCompLogicAnimViewer::zCompLogicAnimViewer()
 {
 }

@@ -69,6 +69,7 @@ void zFX::glint::add_tweaks(const char* prefix, config* glint)
     xAUTOTWEAK_VAR(prefix, glint->fade_out, 0.0f, 1.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, glint->size_delta, -10000.0f, 1000.0f, NULL, NULL, 0, true);
 }
+
 void zFX::glint::emit(const xVec3& position, F32& emit_remaining, F32 dt, config* cfg)
 {
     if (need_setup) {

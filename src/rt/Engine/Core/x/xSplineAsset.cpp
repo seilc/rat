@@ -51,10 +51,13 @@ S32 xNurbs::find_span(F32 u) const
 
     return mid;
 }
+
 #if !DEBUG
 DECOMP_FORCEFLOAT(0.5f)
 #endif
+
 static const S32 MAX_DEGREE = 4;
+
 void xNurbs::find_basis_functions(F32 u, S32 i, F32* N) const
 {
     N[0] = 1.0f;

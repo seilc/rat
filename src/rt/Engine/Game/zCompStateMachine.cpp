@@ -125,6 +125,7 @@ void zCompStateMachine::Reset()
     AllAttached();
 }
 #endif
+
 static S32 gStateMachineExtraMemUsed;
 S32 zCompStateMachine::Initialize()
 {

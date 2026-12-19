@@ -662,8 +662,10 @@ struct model_pool
     RwMatrix mat[MAX_CACHED_MODELS];
     xModelInstance model[MAX_CACHED_MODELS];
 };
+
 model_cache_entry model_cache[MAX_CACHED_MODELS];
 bool model_cache_inited;
+
 void init_model_cache()
 {
     xASSERT_L(1010, !model_cache_inited);
@@ -1134,7 +1136,9 @@ struct tex_args
         SCALE_SCREEN_HEIGHT
     } scale;
 };
+
 tex_args def_tex_args;
+
 void reset_tex_args(tex_args& ta)
 {
     ta.raster = NULL;
@@ -1225,7 +1229,9 @@ struct model_args
         SCALE_SIZE
     } scale;
 };
+
 model_args def_model_args;
+
 void reset_model_args(model_args& ma)
 {
     ma.model = NULL;
@@ -2484,6 +2490,7 @@ struct tex_tag_context
     basic_rect<F32> src;
     basic_rect<F32> dst;
 };
+
 void render_tag_tex(const xtextbox::jot& j, const xtextbox& tb, F32 x, F32 y)
 {
     xASSERT_L(3216, j.context_size == sizeof(tex_tag_context));
