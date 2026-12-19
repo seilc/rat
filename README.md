@@ -182,6 +182,18 @@ code came from, and the layout follows it wherever it can. Some code looks incon
   pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT],
                                             buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
   ```
+- **Braces on some one-statement bodies but not others.** Where the original's line numbers show whether a body had
+  braces, the code follows them, so one file can have both forms.
+  ```cpp
+  if (coll->flags & k_HIT_CALC_TOHIT)
+      xMat3x3RMulVec(&coll->tohit, mat, &coll->tohit);
+  ```
+- **Two ways to write `else if`.** Some code puts `} else if (...) {` on one line, and some breaks the line after the
+  `}`. The original's line numbers decide it where they can.
+  ```cpp
+  }
+  else if (ctilt > itilt) {
+  ```
 - **Assert conditions** are spelled exactly as the original assert messages show them.
   ```cpp
   xASSERT_FMT_L(142, 0==xSTFindAsset(assetID, NULL), "movie assets should NOT be in memory %X", assetID);
