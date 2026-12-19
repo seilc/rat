@@ -57,9 +57,8 @@ protected:
 public:
     virtual void Update(F32)
     {
-        if (cycleDone) {
+        if (cycleDone)
             Reset();
-        }
         if (playerInput->pressed.jump)
             pressed = true;
         if (playerInput->released.jump && pressed)
@@ -91,18 +90,16 @@ public:
             timer = 0.0f;
         }
 
-        if (cycleDone) {
+        if (cycleDone)
             Reset();
-        }
         F32 x, y, angle, mag;
         playerInput->GetAnalog1(x, y, angle, mag);
 
         if (xabs(1.0f - x) < 0.01f) {
             if (!prevStartRight || hitRight) {
                 hitLeft = true;
-                if (!prevStartRight) {
+                if (!prevStartRight)
                     prevStartLeft = true;
-                }
             }
             timer = 0.0f;
         }
@@ -110,16 +107,14 @@ public:
         if (xabs(-1.0f - x) < 0.01f) {
             if (!prevStartLeft || hitLeft) {
                 hitRight = true;
-                if (!prevStartLeft) {
+                if (!prevStartLeft)
                     prevStartRight = true;
-                }
             }
             timer = 0.0f;
         }
 
-        if (hitLeft || hitRight) {
+        if (hitLeft || hitRight)
             timer = 0.0f;
-        }
         if (hitLeft && hitRight)
             cycleDone = true;
     }
@@ -143,12 +138,10 @@ public:
     virtual void Update(F32 dt)
     {
         timer += dt;
-        if (timer > 2.0f) {
+        if (timer > 2.0f)
             Reset();
-        }
-        if (cycleDone) {
+        if (cycleDone)
             Reset();
-        }
         F32 x, y, angle, mag;
         playerInput->GetAnalog1(x, y, angle, mag);
         S32 curDir = -1;
@@ -161,9 +154,8 @@ public:
         else if (xabs(1.0f - y) < 0.01f)
             curDir = 0;
 
-        if (curDir == -1 || curDir == prevDir) {
+        if (curDir == -1 || curDir == prevDir)
             return;
-        }
 
         if ((prevDir == -1 && hitCount == 0) || curDir == (prevDir + 1) % 4)
             hitCount++;
@@ -201,15 +193,13 @@ void zMiniGameGrapeStomperPlayer::Init(xEntAsset* asset)
         break;
     }
 
-    if (inputChecker) {
+    if (inputChecker)
         inputChecker->Init(&playerInput);
-    }
     for (S32 i = 0; i < 3; i++) {
         RpAtomic* file = xModelFindAtomic(modelIDs[i]);
         xASSERT_FMT_L(281, file, "Can't find model for player.");
-        if (!file) {
+        if (!file)
             return;
-        }
         models[i] = xModelInstanceAlloc(file, NULL, 0);
         xModelInstanceSetIDSafe_L(286, models[i], modelIDs[i]);
         models[i]->Scale.assign(2.0f);
@@ -218,9 +208,8 @@ void zMiniGameGrapeStomperPlayer::Init(xEntAsset* asset)
 
 void zMiniGameGrapeStomperPlayer::BeginUpdate(F32 dt)
 {
-    if (dt < EPSILON) {
+    if (dt < EPSILON)
         return;
-    }
     if (GetControlOff()) {
         playerInput.Clear();
     } else {
@@ -237,9 +226,8 @@ void zMiniGameGrapeStomperPlayer::BeginUpdate(F32 dt)
 
 void zMiniGameGrapeStomperPlayer::Update(F32 dt)
 {
-    if (!globals.mgManager->GetCurrentGame()->ShouldUpdatePlayer()) {
+    if (!globals.mgManager->GetCurrentGame()->ShouldUpdatePlayer())
         return;
-    }
     Update_Control();
     inputChecker->Update(dt);
     curStomp = 0;
@@ -268,9 +256,8 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
         xVec3 vel = { 0.0f, 0.0f, 0.0f };
         // BUG: 0..3 inclusive, reads past the 3 splashes
         S32 randomIndex = xrand_RandomRange(0, 3);
-        if (rightSplash[randomIndex]) {
+        if (rightSplash[randomIndex])
             rightSplash[randomIndex]->initCB(rightSplash[randomIndex], model, NULL, &vel, NULL);
-        }
     }
     frameCount--;
     if (frameCount <= 0)
@@ -284,9 +271,8 @@ void zMiniGameGrapeStomperPlayer::EndUpdate(F32 dt)
 
 void zMiniGameGrapeStomperPlayer::Render()
 {
-    if (!globals.mgManager->GetCurrentGame()->ShouldRenderPlayer()) {
+    if (!globals.mgManager->GetCurrentGame()->ShouldRenderPlayer())
         return;
-    }
     xEntRender(this);
     xMat4x3Copy((xMat4x3*)models[whichModel]->Mat, &frame->mat);
     models[whichModel]->Mat->pos.y += 1.0f;

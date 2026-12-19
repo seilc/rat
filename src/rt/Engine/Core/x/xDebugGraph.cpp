@@ -324,8 +324,7 @@ void xDebugGraphUpdate(F32 dt)
 
 void xDebugGraphRender()
 {
-    if (tweak::render_none)
-        return;
+    if (tweak::render_none) return;
 
     xVec2* point = point_buffer;
     F32 sx = 0.05f * FB_XRES, sy = 0.05f * FB_YRES;

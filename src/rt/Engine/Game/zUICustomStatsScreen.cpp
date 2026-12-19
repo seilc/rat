@@ -92,9 +92,8 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
     zUICustom::PreUpdate(dt);
     S32 CurLine = totalTime;
     totalTime += 1.5f * dt;
-    if (PlayerStats[CurLine] == eStatCount) {
+    if (PlayerStats[CurLine] == eStatCount)
         doneUpdating = true;
-    }
 
     doneUpdating = true;
 
@@ -109,9 +108,8 @@ void zUICustomStatsScreen::PreUpdate(F32 dt)
         bool MRICounting = FormatLastNumberLine(numbers1, numBuff1, 0, CurLine, fraction);
         bool FROCounting = FormatLastNumberLine(numbers2, numBuff2, 1, CurLine, fraction);
 
-        if (CurLine != lastLine) {
+        if (CurLine != lastLine)
             xSndMgrPlay(xSndMgrGetSoundGroup("STATS_STOP_SGRP"), 0, NULL);
-        }
         if (xSndMgrIsPlaying(statCycleSound)) {
             if (!MRICounting && !FROCounting)
                 xSndMgrStop(statCycleSound);
@@ -141,9 +139,8 @@ void zUICustomStatsScreen::FormatTextLines(zUIText** lines, S32 playerIndex, S32
 
         const char* line = xTextFindString(xStrHash(temp));
 
-        if (!line) {
+        if (!line)
             break;
-        }
         lines[i]->SetText(line);
         lines[i]->SetCached(false);
     }
@@ -152,9 +149,8 @@ void zUICustomStatsScreen::FormatTextLines(zUIText** lines, S32 playerIndex, S32
 void zUICustomStatsScreen::FormatPrevNumberLines(zUIText** lines, char (*buffers)[10], S32 playerIndex, S32 curLine)
 {
     for (S32 i = 0; i < curLine; i++) {
-        if (PlayerStats[i] == eStatCount) {
+        if (PlayerStats[i] == eStatCount)
             break;
-        }
         S32 stat = GetStat(PlayerStats[i], playerIndex);
 
         sprintf(buffers[i], "%d", stat);
@@ -168,9 +164,8 @@ bool zUICustomStatsScreen::FormatLastNumberLine(zUIText** lines, char (*buffers)
     S32 realStat, dispStat;
     bool stillCounting = true;
 
-    if (PlayerStats[curLine] == eStatCount) {
+    if (PlayerStats[curLine] == eStatCount)
         return false;
-    }
     realStat = GetStat(PlayerStats[curLine], playerIndex);
 
     if (realStat < 2) {
@@ -224,9 +219,8 @@ bool zUICustomStatsScreen::HandleEvent(xBase* from, U32 toEvent, const F32* toPa
 {
     switch (toEvent) {
     case eEventPadPressX:
-        if (!doneUpdating) {
+        if (!doneUpdating)
             return false;
-        }
         break;
     case eEventVisible:
     {
@@ -238,9 +232,8 @@ bool zUICustomStatsScreen::HandleEvent(xBase* from, U32 toEvent, const F32* toPa
         break;
     }
     case eEventInvisible:
-        if (ui->visible) {
+        if (ui->visible)
             DeAllocateBuffers();
-        }
         break;
     default:
         break;
@@ -319,9 +312,8 @@ bool zUICustomParrBestScreen::HandleEvent(xBase* from, U32 toEvent, const F32* t
     switch (toEvent) {
     case eEventPadPressX:
         if (globals.sceneCur->sceneID != IDTAG('B','3','0','1')) {
-            if (!doneUpdating) {
+            if (!doneUpdating)
                 return false;
-            }
         } else {
             zUIController* ref = (zUIController*)zSceneFindObject(xStrHash("UI CREDITS FINAL HELPER"));
             xASSERT_L(413, ref);
@@ -353,9 +345,8 @@ bool zUICustomParrBestScreen::HandleEvent(xBase* from, U32 toEvent, const F32* t
         doneUpdating = true;
         break;
     case eEventInvisible:
-        if (ui->visible) {
+        if (ui->visible)
             DeAllocateBuffers();
-        }
         break;
     }
 
@@ -366,9 +357,8 @@ bool zUICustomParrBestScreen::IsSignalAllowed(U32 toEvent)
 {
     switch (toEvent) {
     case eEventPadPressX:
-        if (!doneUpdating) {
+        if (!doneUpdating)
             return false;
-        }
         break;
     }
     return true;
@@ -392,9 +382,8 @@ void zUICustomParrBestScreen::SetCompletedGoalsFlags()
         goal = i == 0 ? sceneCur->goalOffenseMrI : sceneCur->goalOffenseFrozone;
         passed = points >= goal;
         if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
-            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i))
                 passed = true;
-            }
         }
         if (passed) {
             targetFlag = SCENEFLAGS_GOAL1 << i;
@@ -407,9 +396,8 @@ void zUICustomParrBestScreen::SetCompletedGoalsFlags()
         goal = 0;
         passed = points <= goal;
         if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
-            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i))
                 passed = true;
-            }
         }
         if (passed) {
             targetFlag = SCENEFLAGS_GOAL1 << i;
@@ -458,9 +446,8 @@ void zUICustomParrBestScreen::SetupText()
         goal = 0;
         passed = points <= goal;
         if (sceneFlags & SCENEFLAGS_WAS_COMPLETED) {
-            if (sceneFlags & (SCENEFLAGS_GOAL1 << i)) {
+            if (sceneFlags & (SCENEFLAGS_GOAL1 << i))
                 passed = true;
-            }
         }
         zEntEvent(statusText[i], passed ? eEventSuccess : eEventFailure);
         zEntEvent(goalNum[i], passed ? eEventSuccess : eEventFailure);

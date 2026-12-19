@@ -8,9 +8,8 @@
 void XOrdInit(st_XORDEREDARRAY* array, S32 size, U32 memtag, S32 tempAlloc)
 {
     xVALIDATE_L(63, size>0);
-    if (size<2) {
+    if (size<2)
         DBprintf(DBML_WARN, "XOrdArray: TINY list size! (%d)\n", size);
-    }
     size = (size<1) ? 1 : size;
 
     if (tempAlloc) {
@@ -22,9 +21,8 @@ void XOrdInit(st_XORDEREDARRAY* array, S32 size, U32 memtag, S32 tempAlloc)
     array->cnt = 0;
     array->max = size;
     array->warnlvl = 0.95f * size;
-    if (array->warnlvl == array->max) {
+    if (array->warnlvl == array->max)
         array->warnlvl = (array->max-1 < 0) ? 0 : array->max-1;
-    }
 }
 
 void XOrdDone(st_XORDEREDARRAY* array, S32 wasTempAlloc)
@@ -48,9 +46,8 @@ void XOrdAppend(st_XORDEREDARRAY* array, void* elt)
         return;
     }
 
-    if (array->cnt >= array->warnlvl) {
+    if (array->cnt >= array->warnlvl)
         DBprintf(DBML_VDBG, "XOrdArray: Nearly Full! (%d/%d)\n", array->cnt, array->max);
-    }
 
     array->list[array->cnt++] = elt;
 }

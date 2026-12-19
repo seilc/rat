@@ -125,9 +125,10 @@ void zUICustomMissionSelect::PreUpdate(F32 dt)
         arrows[0]->HandleEvent(NULL, eEventInvisible);
         arrows[1]->HandleEvent(NULL, eEventInvisible);
     } else if (selectedStage >= numStoryScenes + 1) {
-        if (ui->focus)
+        if (ui->focus) {
             for (S32 j = 0; j < 3; j++)
                 bubblesExtra[j]->visible = true;
+        }
 
         arrows[0]->HandleEvent(NULL, eEventVisible);
         arrows[1]->HandleEvent(NULL, eEventVisible);
@@ -349,8 +350,9 @@ bool zUICustomMissionSelect::HandleEvent(xBase* from, U32 toEvent, const F32* to
                     ZDSP_elcb_event, eEventUISysMessageWaitResponse, eEventWarpGo, toParams, from, NULL, 0, xTextFindString(missionTextHash));
                 ((zUI*)from)->Signal(ui, eEventUIFocusOff_Unselect);
             }
-        } else
+        } else {
             zEntEvent(soundFXDeny, eEventPlay);
+        }
         break;
     }
 

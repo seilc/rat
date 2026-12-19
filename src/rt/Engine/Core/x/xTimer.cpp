@@ -24,9 +24,8 @@ static U32 sPauseTimerHash[] = {
 static F32 GetRandomizedTime(xTimerAsset* tasset)
 {
     U32 halfRangeMilli = 1000.0f * tasset->randomRange;
-    if (halfRangeMilli == 0) {
+    if (halfRangeMilli == 0)
         return tasset->seconds;
-    }
     S32 offset = xrand_RandomInt32() % (halfRangeMilli * 2) - halfRangeMilli;
     F32 time = tasset->seconds + offset / 1000.0f;
     return time;
@@ -124,9 +123,8 @@ void xTimerEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U
         t->state = 1;
         break;
     case eEventStop:
-        if (t->state == 1) {
+        if (t->state == 1)
             t->state = 0;
-        }
         break;
     case eEventReset:
     case eEventDebugReset:
@@ -155,8 +153,7 @@ void xTimerUpdate(xBase* to, xScene* sc, F32 dt)
 
     if (t->state == 1) {
         t->secondsLeft -= dt;
-        if (t->secondsLeft <= 0.0f) {
+        if (t->secondsLeft <= 0.0f)
             zEntEvent(t, t, eEventExpired);
-        }
     }
 }

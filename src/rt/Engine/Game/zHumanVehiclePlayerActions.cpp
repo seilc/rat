@@ -397,8 +397,9 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
         else
             accelerationFactor = (1.0f - surfaceSpeedPercentage) * ENGINE_BRAKING_DECELERATION;
     }
-    else if (oldVelMag <= MIN_SPEED && started)
+    else if (oldVelMag <= MIN_SPEED && started) {
         accelerationFactor = (1.0f - surfaceSpeedPercentage) * MAX_ACCELERATION;
+    }
 
     xVec3 newVelocity;
     xVec3 acceleration = frame->mat.at;
@@ -516,15 +517,17 @@ bool zHumanVehiclePlayerDrive::operator()(xEnt& ent)
         xASSERT_L(773, maxCollisions<255);
         xBoundHitsModel(&bound[currBound], ent.collModel, pCollis, maxCollisions, DEG2RAD(22.5f));
 
-        for (S32 f = 0; f < maxCollisions; f++)
+        for (S32 f = 0; f < maxCollisions; f++) {
             if (pCollis[f].flags & k_HIT_IT)
                 collisionsDetected++;
             else
                 break;
+        }
         if (collisionsDetected == 0)
             return true;
-    } else
+    } else {
         collisionsDetected = 1;
+    }
 
     for (S32 f = 0; f < collisionsDetected; f++) {
         pCollis[f].oid = ent.id;
@@ -605,8 +608,9 @@ void zHumanVehiclePlayerDrive::SphereCollision(const xVec3* pNewPosition, const 
             if (collisions[i].optr) {
                 if (collisions[i].mptr)
                     pSurface = ((xModelInstance*)collisions[i].mptr)->Surf;
-            } else
+            } else {
                 pSurface = zSurfaceGetSurface(collisions[i].oid);
+            }
         }
 
         bool isWallSurfaceType = false;
@@ -723,8 +727,9 @@ void zHumanVehiclePlayerDrive::SphereCollision(const xVec3* pNewPosition, const 
                 collisionUserFlags[i] |= zCOLLISION_NEEDS_DEPEN_INNER_BOUND;
             }
         }
-        else if (!isSteepSurface && !isLowCollision)
+        else if (!isSteepSurface && !isLowCollision) {
             collisionUserFlags[i] |= zCOLLISION_NEEDS_REFLECTION | zCOLLISION_NEEDS_DEPEN_INNER_BOUND;
+        }
 
         if (drawLine)
             DECOMP_FORCEVREGS(i << 2);
@@ -828,7 +833,7 @@ void zHumanVehiclePlayerDrive::ApplyCollisionRebounds(xVec3* pVelocity, xEntFram
 
 void zHumanVehiclePlayerDrive::DepenetrateCollisionList(xVec3* pPosition, F32)
 {
-    for (S32 i = 0; i < numCollisions; i++)
+    for (S32 i = 0; i < numCollisions; i++) {
         if (collisionUserFlags[i] & (zCOLLISION_NEEDS_DEPEN_OUTER_BOUND | zCOLLISION_NEEDS_DEPEN_INNER_BOUND)) {
             if (collisionUserFlags[i] & zCOLLISION_NEEDS_DEPEN_INNER_BOUND) {
                 F32 innerBound = boundYShift;
@@ -840,9 +845,11 @@ void zHumanVehiclePlayerDrive::DepenetrateCollisionList(xVec3* pPosition, F32)
                     depen *= depenScale;
                     *pPosition += depen;
                 }
-            } else
+            } else {
                 *pPosition += collisions[i].depen;
+            }
         }
+    }
 }
 
 void zHumanVehiclePlayerDrive::PreventPoppingThroughWorld(const xVec3* pStartPosition, xVec3* pEndPosition, xVec3* pVelocity)

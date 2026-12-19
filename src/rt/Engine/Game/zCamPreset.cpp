@@ -89,16 +89,15 @@ zCamPreset* zCamPreset::find_preset(bool scene_prepare)
     zCamPreset* preset = (zCamPreset*)s.baseList[eBaseTypeCamPreset], * const end_preset = preset + s.baseCount[eBaseTypeCamPreset];
 
     for (; preset != end_preset; preset++) {
-        if (scene_prepare && !(preset->flags & asset_type::FLAG_APPLY_ON_SCENE_PREPARE)) continue;
-
-        if (!scene_prepare && !(preset->flags & asset_type::FLAG_APPLY_ON_RESET)) continue;
-
-        bool has_checkpoint = preset->asset->checkpoint != 0;
-        if (best_has_checkpoint && !has_checkpoint) continue;
-
-        if (has_checkpoint && !preset->at_checkpoint()) {
+        if (scene_prepare && !(preset->flags & asset_type::FLAG_APPLY_ON_SCENE_PREPARE))
             continue;
-        }
+        if (!scene_prepare && !(preset->flags & asset_type::FLAG_APPLY_ON_RESET))
+            continue;
+        bool has_checkpoint = preset->asset->checkpoint != 0;
+        if (best_has_checkpoint && !has_checkpoint)
+            continue;
+        if (has_checkpoint && !preset->at_checkpoint())
+            continue;
         F32 dist2 = preset->distance2(to);
         if (dist2 < best_dist2) {
             best_dist2 = dist2; best_preset = preset;
@@ -133,7 +132,8 @@ bool zCamPreset::get_checkpoint(xVec3& loc, F32& yaw) const
         yaw = player->ang.x;
         loc = player->pos;
         return true;
-    } else if (type == 'DYNA' && ((xDynAsset*)checkpoint)->type == xStrHash("pointer")) {
+    }
+    else if (type == 'DYNA' && ((xDynAsset*)checkpoint)->type == xStrHash("pointer")) {
         pointer_asset* pointer = (pointer_asset*)checkpoint;
         yaw = DEG2RAD(pointer->yaw);
         loc = pointer->loc;

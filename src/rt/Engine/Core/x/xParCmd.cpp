@@ -106,16 +106,14 @@ void xParCmdKillSlow_Update(xParCmd* c, xParGroup* ps, F32 dt)
 
     if (cmd->kill_less_than) {
         while (p) {
-            if (xVec3Length2(&p->m_vel) < speedLimit) {
+            if (xVec3Length2(&p->m_vel) < speedLimit)
                 p->m_lifetime = -1.0f;
-            }
             p = p->m_next;
         }
     } else {
         while (p) {
-            if (xVec3Length2(&p->m_vel) > speedLimit) {
+            if (xVec3Length2(&p->m_vel) > speedLimit)
                 p->m_lifetime = -1.0f;
-            }
             p = p->m_next;
         }
     }
@@ -500,15 +498,11 @@ void xParCmdTexAnim_Update(xParCmd* c, xParGroup* ps, F32 dt)
     xASSERT_L(1135, ps);
 
     xParCmdTex* tex = ps->m_cmdTex;
-    if (!tex) {
-        return;
-    }
+    if (!tex) return;
 
     if (cmd->throttle_time > 0.0f) {
         cmd->throttle_time_elapsed -= dt;
-        if (cmd->throttle_time_elapsed > 0.0f) {
-            return;
-        }
+        if (cmd->throttle_time_elapsed > 0.0f) return;
         cmd->throttle_time_elapsed = cmd->throttle_time;
     }
 
@@ -774,9 +768,8 @@ void xParCmd_Shaper_Update(xParCmd* c, xParGroup* ps, F32 dt)
             i = seg;
             while (i-- > 0) frac -= 1.0f / 3.0f;
 
-            if (dosize) {
+            if (dosize)
                 p->m_size = frac * slope_size[seg] + cmd->custSize[seg];
-            }
 
             if (doalpha) {
                 F32 alfa = frac * slope_alfa[seg] + cmd->custAlpha[seg];

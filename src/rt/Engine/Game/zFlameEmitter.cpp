@@ -350,8 +350,8 @@ done:
 
 void zFlameEmitter::destroy_flames()
 {
-    if (!zFire::enabled()) return;
-
+    if (!zFire::enabled())
+        return;
     if (flames) {
         zFire::handle* flame = flames;
         zFire::handle* end_flame = flame + flames_size;
@@ -376,17 +376,20 @@ void zFlameEmitter::dump_flames()
 
 void zFlameEmitter::start_flames_sound()
 {
-    if (!(flags & FLAG_ON))
+    if (!(flags & FLAG_ON)) {
         if (sound_group != ISND_INVALID_SND_GROUP_HANDLE)
             sound_playing = xSndMgrPlay(sound_group, 0, &mat.pos);
+    }
 }
 
 void zFlameEmitter::end_flames_sound()
 {
-    if (flags & FLAG_ON)
-        if (sound_group != ISND_INVALID_SND_GROUP_HANDLE)
+    if (flags & FLAG_ON) {
+        if (sound_group != ISND_INVALID_SND_GROUP_HANDLE) {
             if (xSndMgrIsPlaying(sound_playing))
                 xSndMgrStop(sound_playing);
+        }
+    }
 }
 
 void zFlameEmitter::cb_dispatch(xBase*, xBase* to, U32 event, const F32* argf, xBase*, U32)

@@ -216,9 +216,8 @@ static U32 PickNextSoak()
         while (soaklevels[soakcnt])
             soakcnt++;
     }
-    if (soakcnt == 0) {
+    if (soakcnt == 0)
         return nextsoak;
-    }
 
     switch (soakdir) {
     case SOAK_FOR:
@@ -458,13 +457,11 @@ void zGameSetup()
 
     zEntEventAll(NULL, 0, eEventSceneEnter);
 
-    if (gLevelChanged) {
+    if (gLevelChanged)
         zEntEventAll(NULL, 0, eEventLevelBegin);
-    }
 
-    if (globals.updateMgr) {
+    if (globals.updateMgr)
         xUpdateCull_Update(globals.updateMgr);
-    }
 
     zLOD_Update(100);
 
@@ -1262,40 +1259,31 @@ void zGameLoop()
 
 S32 zGameIsPaused()
 {
-    if (gGameMode == eGameMode_Pause) {
+    if (gGameMode == eGameMode_Pause)
         return TRUE;
-    }
-    if (gGameMode == eGameMode_Save) {
+    if (gGameMode == eGameMode_Save)
         return TRUE;
-    }
-    if (gGameMode == eGameMode_Title) {
+    if (gGameMode == eGameMode_Title)
         return TRUE;
-    }
-    if (gGameMode == eGameMode_Load) {
+    if (gGameMode == eGameMode_Load)
         return TRUE;
-    }
-    if (gGameMode == eGameMode_Save) {
+    if (gGameMode == eGameMode_Save)
         return TRUE;
-    }
 
-    if (gGameMode == eGameMode_Intro) {
+    if (gGameMode == eGameMode_Intro)
         return FALSE;
-    }
-    if (gGameMode == eGameMode_Boot) {
+    if (gGameMode == eGameMode_Boot)
         return TRUE;
-    }
     return FALSE;
 }
 
 static S32 zGameLoopContinue()
 {
-    if (IsPS2Demo() && xglobals->PS2demo->quit) {
+    if (IsPS2Demo() && xglobals->PS2demo->quit)
         return FALSE;
-    }
 
-    if (gGameMode == eGameMode_Game) {
+    if (gGameMode == eGameMode_Game)
         return gGameState == eGameState_Play || gGameState == eGameState_GameOver || gGameState == eGameState_GameStats;
-    }
 
     if (gGameMode == eGameMode_Save) {
         zSaveLoad_SaveLoop();
@@ -1309,13 +1297,11 @@ static S32 zGameLoopContinue()
 pause_ability zGameOkToPause()
 {
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 2) {
+    if (xDebugModeGet() == 2)
         return PA_NONE;
-    }
 #endif
-    if (globals.cmgr || xCMisRunning() || zGameIsPaused() || zPlayer::AllControlOff()) {
+    if (globals.cmgr || xCMisRunning() || zGameIsPaused() || zPlayer::AllControlOff())
         return PA_NONE;
-    }
 
     S32 startidx = 0;
 
@@ -1389,9 +1375,8 @@ void scene_switch_mem_check()
     omem_free_size = mem_free_size;
     mem_free_size = OSCheckHeap(the_heap);
 
-    if (mem_free_size != omem_free_size) {
+    if (mem_free_size != omem_free_size)
         iprintf("MEMORY LEAK????? Old size %ld, new size %ld.  (%ld, %6.2fKB)\n", omem_free_size, mem_free_size, mem_free_size - omem_free_size, (mem_free_size - omem_free_size) / 1024.0f);
-    }
 
     bvisited = 0;
     OSVisitAllocated(visit_heap);
@@ -1420,9 +1405,8 @@ static void zGameUpdateMode()
                     soaktime = SOAK_DELAYRAND * xurand() + SOAK_DELAY;
                 }
 
-                if (enableSuperSoaker) {
+                if (enableSuperSoaker)
                     MoveThePlayerAround();
-                }
             }
         }
         if (gGameState == eGameState_Play) {
@@ -1448,9 +1432,8 @@ static void zGameUpdateMode()
                             switch (state) {
                             case TRC_PadInserted:
                                 padcount = xTRCPadCountWereActiveTotal();
-                                if (padcount == 1) {
+                                if (padcount == 1)
                                     zGamePause();
-                                }
                                 break;
                             case TRC_PadActive:
                                 padcount = xTRCPadCountWereActiveTotal();
@@ -1485,7 +1468,8 @@ static void zGameUpdateMode()
 #endif
         }
         else if (gGameState == eGameState_GameStats) {
-        } else if (gGameState == eGameState_SceneSwitch) {
+        }
+        else if (gGameState == eGameState_SceneSwitch) {
             xASSERT_L(3026, globals.sceneCur->pendingPortal);
             xASSERT_L(3027, globals.sceneCur->pendingPortal->passet);
 
@@ -1577,9 +1561,8 @@ static RpLight* DirectionalLight;
 
 void zGameScreenTransitionBegin()
 {
-    if (globals.asyncLoadingScreen) {
+    if (globals.asyncLoadingScreen)
         return;
-    }
     xTRACE_FUNCTION_TIME_L(3254, __FILE__);
 
     RwFrame* frame;
@@ -1587,15 +1570,13 @@ void zGameScreenTransitionBegin()
     zGameSetOstrich(eGameOstrich_Loading);
 
     sGameScreenTransCam = iCameraCreate(FB_XRES, FB_YRES);
-    if (!sGameScreenTransCam) {
+    if (!sGameScreenTransCam)
         return;
-    }
 
     DirectionalLight = RpLightCreate(rpLIGHTDIRECTIONAL);
     xASSERT_L(3276, DirectionalLight);
-    if (!DirectionalLight) {
+    if (!DirectionalLight)
         return;
-    }
 
     RwRGBAReal col;
     col.red = col.green = col.blue = 1.0f;
@@ -1623,12 +1604,10 @@ void zGameScreenTransitionBegin()
 
 void zGameScreenTransitionUpdate(F32 percentComplete, char* msg)
 {
-    if (globals.asyncLoadingScreen) {
+    if (globals.asyncLoadingScreen)
         return;
-    }
-    if (zMenuIsFirstBoot()) {
+    if (zMenuIsFirstBoot())
         return;
-    }
     zGameScreenTransitionUpdate(percentComplete, msg, NULL);
 }
 
@@ -1644,13 +1623,11 @@ U8 bga = 128;
 
 void zGameScreenTransitionUpdate(F32 percentComplete, char* msg, U8* rgba)
 {
-    if (globals.asyncLoadingScreen) {
+    if (globals.asyncLoadingScreen)
         return;
-    }
 
-    if (zMenuIsFirstBoot()) {
+    if (zMenuIsFirstBoot())
         return;
-    }
 
     RwRGBA back_col = { 0, 0, 0, 255 };
 
@@ -1726,9 +1703,8 @@ void zGameScreenTransitionUpdate(F32 percentComplete, char* msg, U8* rgba)
     }
 
     xprintf("Loading... %3.2f\n", percentComplete);
-    if (msg) {
+    if (msg)
         xprintf(msg);
-    }
 
     char meter[256] = "...";
     switch ((loadMeter / 25) % 5) {
@@ -1769,9 +1745,8 @@ static void zGameScreenTransition_UIRender(F32 x1, F32 y1, F32 x2, F32 y2, S32 t
 
 void zGameScreenTransitionEnd()
 {
-    if (globals.asyncLoadingScreen) {
+    if (globals.asyncLoadingScreen)
         return;
-    }
     xTRACE_FUNCTION_TIME_L(3663, __FILE__);
 
     _rwFrameSyncDirty();
@@ -1838,9 +1813,8 @@ static void zGameResetPlayerToSceneStart()
     } else {
         xMarkerAsset* marker = (xMarkerAsset*)xSTFindAsset(sPlayerMarkerStartID);
 
-        if (marker) {
+        if (marker)
             xVec3Copy(&CURPLAYERS[0]->frame->mat.pos, &marker->pos);
-        }
     }
 
     sPlayerMarkerStartID = 0;
@@ -1906,7 +1880,8 @@ static void zGame_DM_reloadCB()
         DBprintf(DBML_DBG, "zGame: HIP-HOP partial reload triggered\n");
     }
     else if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
-    } else if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
+    }
+    else if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
         g_hiphopResetOnly = TRUE;
         DBprintf(DBML_DBG, "zGame: HIP-HOP scene reset triggered\n");
     }
@@ -1931,9 +1906,8 @@ void zGameDemoText(F32 fTime)
     xASSERT_L(3979, elapsedTime >= 0.0f);
     lastTime = fTime;
     presentTime += elapsedTime;
-    if (presentTime > 1.0f) {
+    if (presentTime > 1.0f)
         presentTime = 0.0f;
-    }
 
     F32 fAlpha;
     if (presentTime < 0.5f) {
@@ -2134,21 +2108,18 @@ static void SpamTheFaceButtons()
 #define MASHER_ACTION_COUNT 18 // GUESSED NAME
 static void DoTheMenuMasher()
 {
-    if (!enableMenuMasher) {
+    if (!enableMenuMasher)
         return;
-    }
     if (SOAK_DELAY < 10.0f)
         SOAK_DELAY = 120.0f;
     if (SOAK_DELAYRAND > 1.0f)
         SOAK_DELAYRAND = 0.0f;
 
-    if (gGameMode == eGameMode_Game) {
+    if (gGameMode == eGameMode_Game)
         DECOMP_FORCEVREGS(0);
-    }
 
-    if (gGameState == 8) {
+    if (gGameState == 8)
         DECOMP_FORCEVREGS(0);
-    }
 
     static xTWEAKABLE S32 num_nextKeyPress = 12;
     static xTWEAKABLE S32 num_nextAnalogMovement = 10;
@@ -2166,9 +2137,8 @@ static void DoTheMenuMasher()
         savedAnalog1.y = xrand_RandomRange(-127, 127);
     }
 
-    if (cnt_nextKeyPress > 0) {
+    if (cnt_nextKeyPress > 0)
         return;
-    }
     cnt_nextKeyPress = num_nextKeyPress;
 
     S32 actionTable[MASHER_ACTION_COUNT] = {
@@ -2284,9 +2254,8 @@ static void DoTheMenuMasher()
 static void DoTheAudioAnnihilator(F32 dt)
 {
     static S32 numLooped = 0;
-    if (!enableAudioAnnihilator && !numLooped) {
+    if (!enableAudioAnnihilator && !numLooped)
         return;
-    }
     struct loopedSound
     {
         xSndHandle sndHandle;
@@ -2294,24 +2263,21 @@ static void DoTheAudioAnnihilator(F32 dt)
         bool streamed;
     };
     static loopedSound looped[MAX_LOOPED_SOUNDS];
-    if (!gSceneFrameCount) {
+    if (!gSceneFrameCount)
         numLooped = 0;
-    }
 
     for (S32 i = 0; i < numLooped; i++) {
         if (looped[i].stopTime <= iTimeGetGame() || !enableAudioAnnihilator) {
-            if (looped[i].streamed) {
+            if (looped[i].streamed)
                 iprintf("Stopping streamed sound\n");
-            }
             xSndMgrStop(looped[i].sndHandle);
             looped[i] = looped[--numLooped];
             i--;
         }
     }
 
-    if (!enableAudioAnnihilator) {
+    if (!enableAudioAnnihilator)
         return;
-    }
 
     if (SOAK_DELAY < 10.0f)
         SOAK_DELAY = 30.0f;
@@ -2348,9 +2314,8 @@ static void DoTheAudioAnnihilator(F32 dt)
 
         U32 size;
         void* asset = xSTFindAssetByType('SGRP', idx_toPlay, &size);
-        if (!asset) {
+        if (!asset)
             return;
-        }
 
         xSndGroupHandle groupHandle = (xSndGroupHandle)asset;
         static xVec3 pos_sound = g_O3;
@@ -2514,9 +2479,8 @@ static void zGameSndListenerUpdate(F32 dt)
         xVec3 playerLisPos = xVec3::m_Null;
         playerLisPos.Lerp(camLookAt, camPos, cameraPlayerBias);
 
-        if (playerLisPos != xVec3::m_Null) {
+        if (playerLisPos != xVec3::m_Null)
             playerMat.pos = playerLisPos;
-        }
 
         if (!xfeq0(dt)) {
             xVec3 player0Vel, player1Vel;

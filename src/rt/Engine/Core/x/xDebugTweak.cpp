@@ -508,9 +508,7 @@ namespace {
         {
             bool exists;
 
-            if (!check_insert(t.name)) {
-                return;
-            }
+            if (!check_insert(t.name)) return;
             tweak_info& nt = get(t.name, exists, t.flags & 0xFF);
 
             nt.value = t.value;
@@ -578,20 +576,15 @@ namespace {
             bool found = find(name, at);
             if (!found) {
                 if (at >= values_size) return;
-                if (simemcmp(name.text, values[at].name.text, name.size) != 0) {
-                    return;
-                }
+                if (simemcmp(name.text, values[at].name.text, name.size) != 0) return;
             }
             for (size_t i = at; i < values_size; i++) {
-                if (simemcmp(name.text, values[i].name.text, name.size) != 0) {
-                    break;
-                }
+                if (simemcmp(name.text, values[i].name.text, name.size) != 0) break;
                 if (values[i].parent != INVALID_INDEX && !(values[values[i].parent].flags & DTF_ERASED) && cb &&
                     !cb(values[i], context)) continue;
 
-                if (i == selected && !move_down() && !move_up()) {
+                if (i == selected && !move_down() && !move_up())
                     selected = INVALID_INDEX;
-                }
                 values[i].flags |= DTF_ERASED;
                 erase_size++;
             }
@@ -614,9 +607,8 @@ namespace {
             bool edit_pad = zPad::GetDebugPad()->Pressed(k_XPAD_A);
             value_type& sv = values[selected];
 
-            if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) {
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_D))
                 expand_help = !expand_help;
-            }
 
             if (!editting) {
                 if (edit_pad) {
@@ -1315,9 +1307,8 @@ namespace {
                 i = get_next_visible(i);
             }
 
-            if (prev <= first_visible) {
+            if (prev <= first_visible)
                 first_visible = prev;
-            }
         }
 
         size_t depth(const value_type& v)
@@ -1823,9 +1814,8 @@ namespace {
                         index = v.select_context.labels_size - 1;
                     else if (scale < 0 && index < 0)
                         index = 0;
-                    if (index >= 0 && index < (S32)v.select_context.labels_size) {
+                    if (index >= 0 && index < (S32)v.select_context.labels_size)
                         set_value(v, get_select_value(v, index));
-                    }
                 }
                 break;
             }
@@ -2148,9 +2138,8 @@ namespace {
                     if (min_key_len < v.name.size) min_key_len = v.name.size;
                 }
             min_key_len++;
-            if (min_key_len > sizeof(whitespace_buffer) - 1) {
+            if (min_key_len > sizeof(whitespace_buffer) - 1)
                 min_key_len = sizeof(whitespace_buffer) - 1;
-            }
 
             U16 parent = INVALID_INDEX;
             for (size_t i = 0; i < values_size; i++)
@@ -2174,9 +2163,8 @@ namespace {
                 if (min_key_len < v.name.size) min_key_len = v.name.size;
             }
             min_key_len++;
-            if (min_key_len > sizeof(whitespace_buffer) - 1) {
+            if (min_key_len > sizeof(whitespace_buffer) - 1)
                 min_key_len = sizeof(whitespace_buffer) - 1;
-            }
 
             U16 parent = INVALID_INDEX;
             for (cv = changed_values; cv != end_cv; cv++) {
@@ -2272,19 +2260,17 @@ namespace {
             U32 fsize;
             opened = iFileOpen(dump_file, IFILE_READ | IFILE_HOST_IO, &file) == 0;
             refresh_dump_file();
-            if (!opened) {
+            if (!opened)
                 goto done;
-            }
             fsize = iFileGetSize(&file);
             if (!fsize) goto done;
             buffer = (char*)xMEMPUSHTEMP_L(fsize, 0, 2886);
             if (!buffer) goto done;
-            if (fsize != iFileRead(&file, buffer, fsize)) {
+            if (fsize != iFileRead(&file, buffer, fsize))
                 goto done;
-            }
             ini = xIniParse(buffer, fsize);
-            if (!ini) goto done;
-
+            if (!ini)
+                goto done;
             flush_and_relink();
             sort_stripped_values();
 
@@ -2374,17 +2360,13 @@ namespace {
 
         void automenu_save()
         {
-            if (!automenu_enable.any) {
-                return;
-            }
+            if (!automenu_enable.any) return;
             char fname[] = "automenu.ini";
             xFile file;
             S32 flags = IFILE_WRITE | IFILE_HOST_IO | 0xC;
             char buffer[256], write_buffer[512];
 
-            if (iFileOpen(fname, flags, &file)) {
-                return;
-            }
+            if (iFileOpen(fname, flags, &file)) return;
 
             sprintf(buffer, "# automenu.ini\r\n# Tweak menu context.\r\n");
             iFileWrite(&file, buffer, strlen(buffer));
@@ -2425,20 +2407,18 @@ namespace {
             bool opened; U32 fsize;
             char name[256];
             opened = iFileOpen(fname, IFILE_READ | IFILE_HOST_IO, &file) == 0;
-            if (!opened) {
+            if (!opened)
                 goto done;
-            }
             fsize = iFileGetSize(&file);
             if (!fsize) goto done;
             buffer = (char*)xMEMPUSHTEMP_L(fsize, 0, 3062);
             if (!buffer) goto done;
-            if (fsize != iFileRead(&file, buffer, fsize)) {
+            if (fsize != iFileRead(&file, buffer, fsize))
                 goto done;
-            }
 
             ini = xIniParse(buffer, fsize);
-            if (!ini) goto done;
-
+            if (!ini)
+                goto done;
             flush_and_relink();
 
             if (automenu_enable.opened) {
@@ -2546,9 +2526,7 @@ namespace {
 
         void expand_all(size_t at)
         {
-            if (at == INVALID_INDEX) {
-                return;
-            }
+            if (at == INVALID_INDEX) return;
             char name_buffer[128];
             substr name = { name_buffer, values[at].name.size };
             memcpy(name_buffer, values[at].name.text, name.size);
@@ -2561,16 +2539,13 @@ namespace {
             do {
                 last_size = values_size;
 
-                if (!find(name, at)) {
-                    return;
-                }
+                if (!find(name, at)) return;
                 U16 ci = begin_child(at);
                 if (ci == INVALID_INDEX) return;
 
                 U16 end_ci = end_child(at);
-                if (end_ci == INVALID_INDEX) {
+                if (end_ci == INVALID_INDEX)
                     end_ci = values_size;
-                }
                 value_type* v = values + ci, *endv = values + end_ci;
                 for (; v != endv; v++) {
                     if (v->type == DT_BRANCH && !(v->flags & DTF_EXPANDED)) {
@@ -2586,9 +2561,7 @@ namespace {
 
         void collapse_all(size_t at)
         {
-            if (at == INVALID_INDEX) {
-                return;
-            }
+            if (at == INVALID_INDEX) return;
 
             collapse(at);
 
@@ -2596,9 +2569,8 @@ namespace {
             if (ci == INVALID_INDEX) return;
 
             U16 end_ci = end_child(at);
-            if (end_ci == INVALID_INDEX) {
+            if (end_ci == INVALID_INDEX)
                 end_ci = values_size;
-            }
             value_type* v = values + ci, *endv = values + end_ci;
             for (; v != endv; v++) {
                 if (v->type == DT_BRANCH && (v->flags & DTF_EXPANDED)) {
@@ -2759,9 +2731,8 @@ namespace {
     {
         char buffer[16];
 
-        if ((void*)ti.name.text >= buffer && (void*)ti.name.text <= buffer + 4096 && !(ti.flags & DTF_BUFFER)) {
+        if ((void*)ti.name.text >= buffer && (void*)ti.name.text <= buffer + 4096 && !(ti.flags & DTF_BUFFER))
             xFAIL_MSG_L(3451, "tweak most likely on stack");
-        }
         if (!debug_tweak_inited) debug_tweak::reset();
         debug_tweak::insert(ti);
     }
@@ -2821,9 +2792,8 @@ void xDebugTweakUpdate(F32 dt)
 
 void xDebugTweakRender()
 {
-    if (gScreenDump == exSD_MASSIVE || gScreenDump == exSD_MASSIVE_RESET) {
+    if (gScreenDump == exSD_MASSIVE || gScreenDump == exSD_MASSIVE_RESET)
         return;
-    }
 
     zRenderStateBegin();
     iCameraSetFog(false);

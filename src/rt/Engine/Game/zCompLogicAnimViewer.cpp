@@ -141,9 +141,8 @@ public:
                 timer -= dt;
                 if (timer <= 0.0f) {
                     timeToAdvance = 1.0f / 30.0f;
-                    if (needsAligning) {
+                    if (needsAligning)
                         timeToAdvance -= xfmod(model->Anim->Single->Time, 1.0f / 30.0f);
-                    }
                     F32 timeInc = MAX(dt, MAX(1.0f / stepFPS, 1.0f / 30.0f));
                     timer += timeInc;
                 } else {
@@ -159,9 +158,8 @@ public:
     }
     F32 Update()
     {
-        if (timeToAdvance > 0.0f) {
+        if (timeToAdvance > 0.0f)
             AdvanceByTime(timeToAdvance);
-        }
         frame = CalcFrame(model->Anim->Single);
         return timeToAdvance;
     }
@@ -192,9 +190,8 @@ public:
 
     void AdvanceByTime(F32 dt)
     {
-        if (model->Anim) {
+        if (model->Anim)
             xAnimPlayUpdate(model->Anim, dt);
-        }
     }
 
     static void TweakCB_SingleStep(const tweak_info& info);
@@ -326,9 +323,8 @@ AnimViewerStates::AnimViewerStates()
 S32 AnimViewerStates::IndexOf(const char* stateName)
 {
     for (S32 i = 0; i < NumStates(); i++) {
-        if (xStricmp(stateName, (*this)[i].mName) == 0) {
+        if (xStricmp(stateName, (*this)[i].mName) == 0)
             return i;
-        }
     }
     return -1;
 }
@@ -428,9 +424,8 @@ void AnimSequence::Step::UpdateTweaks(const xModelInstance* model)
     char frameBuf[16];
     frameBuf[0] = 0;
     const xAnimSingle* single = stateCfg->FindSingle(model);
-    if (single) {
+    if (single)
         sprintf(frameBuf, "[%2d]", AnimFrameStepper::CalcFrame(single));
-    }
     if (numRepeats > 1)
         sprintf(tweakName, "%s%s[%d]", frameBuf, stateCfg->mFileName, numRepeats);
     else
@@ -505,9 +500,8 @@ bool AnimSequence::Init(const char* seqString, AnimViewerStates& animStates)
             i--;
         }
     }
-    if (inTime) {
+    if (inTime)
         mSteps[0].blendFrames = frames;
-    }
     mLoopsLeft = mSteps[0].numRepeats;
     return true;
 }
@@ -695,9 +689,8 @@ void zCompLogicAnimViewer::AddAllTweaks()
         }
     }
 
-    if (xDebugModeGet() != 2) {
+    if (xDebugModeGet() != 2)
         xDebugModeSet(2);
-    }
 #endif
 }
 
@@ -713,9 +706,8 @@ void zCompLogicAnimViewer::TweakCB_Action(const tweak_info&)
 void zCompLogicAnimViewer::TweakCB_AutoAction(const tweak_info&)
 {
     mAutoAction = !mAutoAction;
-    if (mAutoAction && sAnimSequence.CurrentStep().EndlessLooping()) {
+    if (mAutoAction && sAnimSequence.CurrentStep().EndlessLooping())
         viewer->SetAutoActionIteration(0);
-    }
 
     xDebugSelectTweak("AnimViewer|Reload");
     xDebugSelectTweak("AnimViewer|Auto");
@@ -723,9 +715,8 @@ void zCompLogicAnimViewer::TweakCB_AutoAction(const tweak_info&)
 
 void zCompLogicAnimViewer::SetAutoActionIteration(S32 iteration)
 {
-    if (iteration >= 5) {
+    if (iteration >= 5)
         iteration = 0;
-    }
     mAutoActionTimer = 2.0f * mCurAnimCycleDuration + 0.2f * (iteration * mCurAnimCycleDuration);
     mAutoActionCount = iteration;
 }
@@ -769,12 +760,10 @@ void zCompLogicAnimViewer::Update(xScene*, F32 dt)
 {
     mIsActive = true;
 
-    if (!sAnimViewerCamera.started()) {
+    if (!sAnimViewerCamera.started())
         zCamAdd(sAnimViewerCamera, true);
-    }
-    if (mNeedTweaks && --mNeedTweaks == 0) {
+    if (mNeedTweaks && --mNeedTweaks == 0)
         AddAllTweaks();
-    }
 
     bool transition = false;
     F32 stepped_dt = sAnimFrameStepper.PreUpdate(dt);
@@ -794,9 +783,8 @@ void zCompLogicAnimViewer::Update(xScene*, F32 dt)
     } else {
         mActionPressed = false;
         mTimer -= stepped_dt;
-        if (mTimer <= 0.0f) {
+        if (mTimer <= 0.0f)
             transition = true;
-        }
     }
     if (transition) {
         zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
@@ -807,9 +795,8 @@ void zCompLogicAnimViewer::Update(xScene*, F32 dt)
             if (!step.EndlessLooping()) {
                 mTimer += mCurAnimCycleDuration;
                 mTimer -= (1.0f / 30.0f) * sAnimSequence.NextStep().blendFrames;
-                if (mTimer < 0.0f) {
+                if (mTimer < 0.0f)
                     mTimer = 0.0f;
-                }
             }
         }
     }

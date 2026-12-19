@@ -112,10 +112,11 @@ void zLoadingScreen::Update(F32 dt)
 
 void zLoadingScreen::Render()
 {
-    for (S32 i = controlCount - 1; i >= 0; i--)
+    for (S32 i = controlCount - 1; i >= 0; i--) {
         if (controls[i]->visible) {
             controls[i]->Render();
         }
+    }
 
     xFontPrintTopText();
 }

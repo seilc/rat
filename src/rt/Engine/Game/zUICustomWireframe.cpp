@@ -70,9 +70,9 @@ void zUICustomWireframe::Init()
                 error = true;
         } else
             error = true;
-    } else
+    } else {
         error = true;
-
+    }
     if (error) {
         wireframeAsset = NULL;
         vertices = NULL;

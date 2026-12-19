@@ -39,9 +39,8 @@ S32 xUtilStartup()
 
 S32 xUtilShutdown()
 {
-    if (--g_xutilinit == 0) {
+    if (--g_xutilinit == 0)
         DBprintf(DBML_VDBG, "xUtil: Shutdown\n");
-    }
 
     xVALIDATE_L(195, g_xutilinit>=0);
     return g_xutilinit;
@@ -147,9 +146,8 @@ void xUtil_niceBufDump(char* membuf, S32 bytcnt, S32 ashex, S32 rptoff)
 
             if (cidx % spbk == 0) DBprintf(DBML_DBG, " ");
 
-            if (off < 31) {
+            if (off < 31)
                 textbuf[off++] = isprint(ch) ? ch : '?';
-            }
         }
 
         if (cidx % lnbk == 0) {
@@ -328,9 +326,7 @@ void xUtil_spit_flagbits(S32 flag, S32 toScreen, S32 numbytes)
         DBprintf(dbml, "\n");
     }
 
-    if (numbytes == 1) {
-        return;
-    }
+    if (numbytes == 1) return;
 
     for (i = 8; i < 16; i++) DBprintf(dbml, " %02d", i);
     DBprintf(dbml, "\n");
@@ -339,9 +335,7 @@ void xUtil_spit_flagbits(S32 flag, S32 toScreen, S32 numbytes)
     for (i = 0; i < 16; i++) DBprintf(dbml, " %2d", (flag & (1 << i)) ? 1 : 0);
     DBprintf(dbml, "\n");
 
-    if (numbytes == 2) {
-        return;
-    }
+    if (numbytes == 2) return;
 
     DBprintf(dbml, "b:");
     for (i = 16; i < 24; i++) DBprintf(dbml, " %02d", i);
@@ -351,9 +345,7 @@ void xUtil_spit_flagbits(S32 flag, S32 toScreen, S32 numbytes)
         for (i = 16; i < 24; i++) DBprintf(dbml, " %2d", (flag & (1 << i)) ? 1 : 0);
         DBprintf(dbml, "\n");
     }
-    if (numbytes == 3) {
-        return;
-    }
+    if (numbytes == 3) return;
 
     for (i = 24; i < 32; i++) DBprintf(dbml, " %02d", i);
     DBprintf(dbml, "\n");

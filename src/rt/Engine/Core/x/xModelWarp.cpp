@@ -131,9 +131,8 @@ void xModelWarpSetEffect(RpAtomic* atomic, const xBox* box, const xFColor* color
         return;
     render_context* old_context = get_render_context(atomic);
     xASSERT_L(628, old_context == 0);
-    if (old_context != 0) {
+    if (old_context != 0)
         return;
-    }
     render_context& context = render_contexts[render_contexts_size];
     render_contexts_size++;
     context.flags = 0;

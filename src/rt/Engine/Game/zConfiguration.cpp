@@ -174,9 +174,8 @@ U32 zConfig_getPlayerTag(U32 sceneID, S32 playerIdx)
         if ((sceneID & mask) == (mask & scene_player_map[i].scene_tag)) {
             xASSERT_L(204, playerIdx >= 0 && playerIdx < scene_player_map[i].playerCount);
             // BUG: always false, && instead of ||
-            if (playerIdx < 0 && playerIdx >= scene_player_map[i].playerCount) {
+            if (playerIdx < 0 && playerIdx >= scene_player_map[i].playerCount)
                 break;
-            }
 
             return player_tag[scene_player_map[i].player_enum[playerIdx]];
         }
@@ -227,9 +226,8 @@ PLAYER_ENUM zConfig_getPlayerEnum(U32 sceneID, S32 playerIdx)
         if (sceneID == scene_player_map[i].scene_tag) {
             xASSERT_L(266, playerIdx >= 0 && playerIdx < scene_player_map[i].playerCount);
             // BUG: always false, && instead of ||
-            if (playerIdx < 0 && playerIdx >= scene_player_map[i].playerCount) {
+            if (playerIdx < 0 && playerIdx >= scene_player_map[i].playerCount)
                 break;
-            }
 
             return scene_player_map[i].player_enum[playerIdx];
         }

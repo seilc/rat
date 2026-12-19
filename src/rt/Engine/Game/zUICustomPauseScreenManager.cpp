@@ -84,8 +84,9 @@ bool zUICustomPauseScreenManager::HandleEvent(xBase* from, U32 toEvent, const F3
             if (globals.demoType == zDT_PUBLICITY) {
                 xTextureManager::Get().FreeMemory();
                 globals.firstStartPressed = false;
-            } else
+            } else {
                 xTRCPadSetStatePadPort(portInitiatedSysMsg, TRC_PadActive);
+            }
             xTRCPadReOrder();
         }
     case eEventUISysMessageActionDeclined:

@@ -111,9 +111,8 @@ void ResultScreen::Init(zMiniGameAssetGrapeStomper* a)
 void ResultScreen::Prepare()
 {
     for (S32 i = 0; i < playerCount; i++) {
-        if (scoresText[i]) {
+        if (scoresText[i])
             zEntEvent(scoresText[i], eEventVisible, 0.0f);
-        }
         increment[i] = 0.0f;
     }
     endTimer = 0.0f;
@@ -367,9 +366,8 @@ void zMiniGameGrapeStomper::GamePlayUpdate(F32 dt)
 {
     if (prepStageTimer > 0.0f) {
         prepStageTimer -= dt;
-        if (prepStageTimer <= 0.0f) {
+        if (prepStageTimer <= 0.0f)
             zEntEvent(resultImage, eEventInvisible, 0.0f);
-        }
     }
 
     if (resultScreenDelayTimer > 0.0f) {

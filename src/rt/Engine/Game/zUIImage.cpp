@@ -123,9 +123,8 @@ void zUIImage::StopMovie()
 void zUIImage::DoRender() const
 {
     RwTexture* pTexture = texture.GetTexture();
-    if (!pTexture) {
+    if (!pTexture)
         return;
-    }
     xASSERT_L(193, ( pTexture != NULL ));
 
     RwRaster* raster = RwTextureGetRaster(pTexture);
@@ -222,9 +221,8 @@ void zUIImage::DoRender() const
     const xColor* color = &current.color;
 
     RwReal z = RwIm2DGetNearScreenZ();
-    if (xabs(z) <= EPSILON) {
+    if (xabs(z) <= EPSILON)
         z = (z >= 0.0f) ? EPSILON : -EPSILON;
-    }
 
     F32 u1, v1, u2, v2, u3, v3, u4, v4;
     if ((asset->iflags & 0x1) && raster) {

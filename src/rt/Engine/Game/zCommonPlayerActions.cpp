@@ -870,9 +870,8 @@ U32 zPlayerLand::LandRunCheck(xAnimTransition* tran, xAnimSingle* anim)
 void zPlayerLand::LandBeforeEnter(xAnimPlay*, xAnimState* state)
 {
     if (state->MultiFile) {
-        if (!landHint) {
+        if (!landHint)
             landHint = IDTAG('D','F','L','T');
-        }
 
         for (U32 i = 0; i < state->MultiFile->Count; i++) {
             if (state->MultiFile->Files[i].ID == landHint)
@@ -1083,9 +1082,8 @@ void zPlayerDodge::StopDodgeBlur()
 
 U32 zPlayerDodge::DodgeJumpCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    if (anim->Time < CROUCHCOMBODELAY) {
+    if (anim->Time < CROUCHCOMBODELAY)
         return 0;
-    }
 
     zPlayerJump* jump = (zPlayerJump*)manager->GetAction(ezCommonPlayerActions_Jump);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1424 : 1418, jump, "In order for this transition to exist, there should be a jump");
@@ -1094,9 +1092,8 @@ U32 zPlayerDodge::DodgeJumpCheck(xAnimTransition* tran, xAnimSingle* anim)
 
 U32 zPlayerDodge::DodgeWalkCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    if (anim->Time < zPlayerDodge_delay) {
+    if (anim->Time < zPlayerDodge_delay)
         return 0;
-    }
 
     zPlayerWalk* action = (zPlayerWalk*)manager->GetAction(ezCommonPlayerActions_Walk);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1438 : 1432, action, "In order for this transition to exist, there should be a walk");
@@ -1105,9 +1102,8 @@ U32 zPlayerDodge::DodgeWalkCheck(xAnimTransition* tran, xAnimSingle* anim)
 
 U32 zPlayerDodge::DodgeRunCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    if (anim->Time < zPlayerDodge_delay) {
+    if (anim->Time < zPlayerDodge_delay)
         return 0;
-    }
 
     zPlayerRun* action = (zPlayerRun*)manager->GetAction(ezCommonPlayerActions_Run);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1452 : 1446, action, "In order for this transition to exist, there should be a run");
@@ -1116,9 +1112,8 @@ U32 zPlayerDodge::DodgeRunCheck(xAnimTransition* tran, xAnimSingle* anim)
 
 U32 zPlayerDodge::DodgePunchCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    if (anim->Time < zPlayerDodge_delay) {
+    if (anim->Time < zPlayerDodge_delay)
         return 0;
-    }
 
     zPlayerPunch* action = (zPlayerPunch*)manager->GetAction(ezCommonPlayerActions_Punch);
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1466 : 1460, action, "In order for this transition to exist, there should be a punch");
@@ -1200,9 +1195,8 @@ void zPlayerLedge::Begin()
     player->Set_gravityDisabled();
     player->frame->vel.assign(0.0f);
 
-    if (!GetCommonPlayer()->ledge.flags.hasGrabbedLedge) {
+    if (!GetCommonPlayer()->ledge.flags.hasGrabbedLedge)
         zEntEvent(player, eEventFirstLedgeGrab);
-    }
 }
 
 void zPlayerLedge::End()
@@ -1368,9 +1362,8 @@ void zPlayerDefeated::Update(F32 dt)
     player->DefaultUpdate(dt);
 
     xAnimSingle* single = player->model->Anim->Single;
-    if (single->Time >= single->State->Data->Duration) {
+    if (single->Time >= single->State->Data->Duration)
         zSceneBlastDoorReset();
-    }
 }
 
 void zPlayerDefeated::AddInternalTransitions(xAnimTable*)
@@ -1455,9 +1448,8 @@ U32 zPlayerFallToDeath::StartCheck(xAnimTransition*, xAnimSingle*)
 void zPlayerFallToDeath::Update(F32 dt)
 {
     timer += dt;
-    if (timer >= FALL_TIMER) {
+    if (timer >= FALL_TIMER)
         zSceneBlastDoorReset();
-    }
     player->DefaultUpdate(dt);
 }
 
@@ -1554,12 +1546,10 @@ U32 zPlayerPunch::PunchButtonCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zPlayerPunch::PunchNoFinishCheck(xAnimTransition*, xAnimSingle* anim)
 {
-    if (anim->Time < zPlayerPunchInterruptTime) {
+    if (anim->Time < zPlayerPunchInterruptTime)
         return 0;
-    }
-    if (GetCommonPlayer()->finishingMove) {
+    if (GetCommonPlayer()->finishingMove)
         return 0;
-    }
     return player->GetPlayerInput().pressed.actionMove;
 }
 
@@ -1570,9 +1560,8 @@ U32 zPlayerPunch::PunchInterruptCheck(xAnimTransition*, xAnimSingle* anim)
 
 U32 zPlayerPunch::PunchFinishCheck(xAnimTransition*, xAnimSingle* anim)
 {
-    if (anim->Time < zPlayerPunchInterruptTime) {
+    if (anim->Time < zPlayerPunchInterruptTime)
         return 0;
-    }
 
     return player->GetPlayerInput().pressed.actionMove && (GetCommonPlayer()->finishingMove || zPlayerPunchForceFinishingMoves);
 }

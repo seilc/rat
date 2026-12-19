@@ -117,13 +117,12 @@ U32 get_matid(const xJSPHeader* jsp, U32 old_mat_id, U32 jspAssetID)
     } else {
         S32 count = ((xScene*)xglobals->sceneCur)->env->geom->jsp_count;
         const xJSPHeader** jsplist = (const xJSPHeader**)((xScene*)xglobals->sceneCur)->env->geom->jsp_list;
-        for (S32 i = 0; i < count; i++) {
+        for (S32 i = 0; i < count; i++)
             if (jsp == jsplist[i]) {
                 const U32* aidlist = ((xScene*)xglobals->sceneCur)->env->geom->jsp_aid;
                 xASSERT_L(327, aidlist[i]);
                 matid = xStrHashCat(aidlist[i], num);
             }
-        }
     }
 
     xASSERT_FMT_L(334, matid, "Material lookup failure: old mat ID: 0x%08X JSP: 0x%08X", old_mat_id, jsp);

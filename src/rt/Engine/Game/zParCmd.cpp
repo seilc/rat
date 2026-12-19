@@ -55,9 +55,8 @@ void zParCmdFindClipVolumes()
         sprintf(findname, "PARTICLE_CLIP_%d", sClipVolumeTotal + 1);
 
         zVolume* vol = (zVolume*)zSceneFindObject(xStrHash(findname));
-        if (!vol) {
+        if (!vol)
             break;
-        }
         sClipVolume[sClipVolumeTotal] = vol;
     }
 }
@@ -79,18 +78,16 @@ void xParCmdKillDistance_Update(xParCmd* c, xParGroup* ps, F32)
         while (p) {
             xVec3Sub(&d, &p->m_pos, camera_pos);
 
-            if (xVec3Length2(&d) > cmd->dSqr) {
+            if (xVec3Length2(&d) > cmd->dSqr)
                 p->m_lifetime = -1.0f;
-            }
             p = p->m_next;
         }
     } else {
         while (p) {
             xVec3Sub(&d, &p->m_pos, camera_pos);
 
-            if (xVec3Length2(&d) < cmd->dSqr) {
+            if (xVec3Length2(&d) < cmd->dSqr)
                 p->m_lifetime = -1.0f;
-            }
             p = p->m_next;
         }
     }
@@ -113,9 +110,8 @@ void xParCmdClipVolumes_Update(xParCmd* c, xParGroup* ps, F32)
 
             xCollis collis;
             xVecHitsBound(&p->m_pos, &vol->asset->bound, &collis);
-            if (collis.flags & k_HIT_IT) {
+            if (collis.flags & k_HIT_IT)
                 p->m_lifetime = -1.0f;
-            }
         }
 
         p = p->m_next;
@@ -202,9 +198,8 @@ void xParCmdDamagePlayer_Update(xParCmd* c, xParGroup* ps, F32)
                 xVecHitsBound(&p->m_pos, pbound, &collis);
             }
 
-            if (collis.flags & k_HIT_IT) {
+            if (collis.flags & k_HIT_IT)
                 CURPLAYERS[0]->Damage(zCombatDamageInfo(NULL, 1, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
-            }
         }
 
         for (S32 i = 0; i < cmd->granular; i++) {
@@ -277,9 +272,8 @@ void xParCmdCustom_Grass_Update(xParCmd*, xParGroup* ps, F32 dt)
                 p->m_size = 0.1f;
         } else {
             p->m_size += 0.01f * dt;
-            if (p->m_size > 1.0f) {
+            if (p->m_size > 1.0f)
                 p->m_size = 1.0f;
-            }
         }
         p = p->m_next;
     }

@@ -286,9 +286,8 @@ void zPlayerTightrope::UpdateLean(F32 magnitude, F32 cosDiff, F32 dt)
         gravityAdj = CLAMP(gravityAdj, -LEAN_GRAVITY_FORCE_MAX, LEAN_GRAVITY_FORCE_MAX);
         if (gravityAdj > 0.0f && gravityAdj < LEAN_GRAVITY_FORCE_MIN)
             gravityAdj = LEAN_GRAVITY_FORCE_MIN;
-        if (gravityAdj < 0.0f && gravityAdj > -LEAN_GRAVITY_FORCE_MIN) {
+        if (gravityAdj < 0.0f && gravityAdj > -LEAN_GRAVITY_FORCE_MIN)
             gravityAdj = -LEAN_GRAVITY_FORCE_MIN;
-        }
     }
 
     leanSpeed += gravityAdj * dt;
@@ -300,9 +299,8 @@ void zPlayerTightrope::UpdatePos(const zContextObjectTightrope* tightrope, F32 d
 {
     if (speed > 0.0f) {
         player->model->Anim->Single->CurrentSpeed = speed / WALK_SPEED;
-        if (tightrope->Advance(speed * dt, u, forward)) {
+        if (tightrope->Advance(speed * dt, u, forward))
             hitEnd = true;
-        }
         xVec3 newPos;
         tightrope->GetCurve()->evaluate(u, newPos);
         player->frame->dpos.Sub(newPos, player->frame->mat.pos);
@@ -322,20 +320,17 @@ void zPlayerTightrope::TightropeMove(F32 dt, xEntFrame* frame, const zContextObj
     tightrope->Advance(lookAheadDist, orientationLookAheadU, forward);
     xVec3 lookAheadSplineDir = tightrope->GetCurve()->evaluate(orientationLookAheadU, 1);
     F32 lookAheadSplineAngle = xatan2(lookAheadSplineDir.x, lookAheadSplineDir.z);
-    if (!forward) {
+    if (!forward)
         lookAheadSplineAngle -= M_PI;
-    }
 
     angleDiff = xDangleClamp(stickAngle - lookAheadSplineAngle);
     F32 cosDiff = icos(angleDiff);
     speed = WALK_SPEED * (magnitude * cosDiff);
 
-    if (xEntGetAnimFlags(player) & 0x4000) {
+    if (xEntGetAnimFlags(player) & 0x4000)
         UpdatePos(tightrope, dt);
-    }
-    if (xEntGetAnimFlags(player) & 0x8000) {
+    if (xEntGetAnimFlags(player) & 0x8000)
         UpdateLean(magnitude, cosDiff, dt);
-    }
     if (!(xEntGetAnimFlags(player) & 0x10000)) {
         xVec3 splineDir = tightrope->GetCurve()->evaluate(u, 1);
         zContextObject::MatchOrientation(frame, splineDir, dt, forward);
@@ -361,9 +356,8 @@ void zPlayerTightrope::TightropeMove(F32 dt, xEntFrame* frame, const zContextObj
         xVec3 drawDir = lookAheadSplineDir;
         drawDir.y = 0.0f;
         drawDir.normalize();
-        if (!forward) {
+        if (!forward)
             drawDir.negate();
-        }
         xDrawArrow(&drawPos, &drawDir, false, 10.0f);
 
         xVec3 leanDir = { 0.0f, icos(leanAngle), 0.0f };
@@ -408,9 +402,8 @@ void zPlayerTightrope::Move(xScene* s, F32 dt, xEntFrame* frame)
 {
     const zContextObjectTightrope* tightrope = (const zContextObjectTightrope*)GetCommonPlayer()->contextManager.GetCurrentObject();
     if (camBlendTimer <= START_BLEND_TIME) {
-        if (camBlendTimer + dt > START_BLEND_TIME) {
+        if (camBlendTimer + dt > START_BLEND_TIME)
             zCamGetDefault()->set_speed_input_theta(SPEED_INPUT_THETA);
-        }
         camBlendTimer += dt;
     }
 
@@ -431,9 +424,8 @@ void zPlayerTightrope::Move(xScene* s, F32 dt, xEntFrame* frame)
 void zPlayerTightrope::Timestep(F32 dt)
 {
     if (leanAngle != 0.0f) {
-        if (player->Get_floor_collision()) {
+        if (player->Get_floor_collision())
             leanAngle = 0.0f;
-        }
     }
 
     xAnimSingle* playerSingle = CURPLAYERS[0]->model->Anim->Single;
@@ -570,9 +562,8 @@ bool zPlayerPoleSwing::StickBackwards()
     F32 x = player->GetPlayerInput().stick1.x;
     F32 z = player->GetPlayerInput().stick1.y;
     F32 magnitude = xsqr(x) + xsqr(z);
-    if (magnitude < xsqr(REVERSE_STICK_MAG_MIN)) {
+    if (magnitude < xsqr(REVERSE_STICK_MAG_MIN))
         return false;
-    }
     magnitude = xsqrt(magnitude);
 
     F32 stickAngle = xatan2(x, z);
@@ -617,13 +608,11 @@ void zPlayerPoleSwing::Move(xScene* s, F32 dt, xEntFrame* frame)
 
     const zContextObjectPoleSwing* poleSwing = (const zContextObjectPoleSwing*)GetCommonPlayer()->contextManager.GetCurrentObject();
     U8 prevChkby;
-    if (poleSwing) {
+    if (poleSwing)
         prevChkby = poleSwing->ClearChkby();
-    }
     GetCommonPlayer()->DoCollision(dt);
-    if (poleSwing) {
+    if (poleSwing)
         poleSwing->RestoreChkby(prevChkby);
-    }
 }
 
 void zPlayerPoleSwing::Update(F32 dt)
@@ -737,9 +726,8 @@ U32 zPlayerTrampoline::StartCheck(xAnimTransition*, xAnimSingle*)
 U32 zPlayerTrampoline::LaunchEarlyCheck(xAnimTransition*, xAnimSingle* anim)
 {
     if (player->GetPlayerInput().pressed.jump) {
-        if (state == NO_INPUT) {
+        if (state == NO_INPUT)
             state = ((anim->State->Data->Duration - anim->Time) / anim->CurrentSpeed < TIME_COMPRESS_SUCCEEDED) ? SUCCESS : FAILURE;
-        }
         return 1;
     }
 
@@ -777,9 +765,8 @@ void zPlayerTrampoline::Move(xScene* s, F32 dt, xEntFrame* frame)
     xAnimSingle* single = player->model->Anim->Single;
     U32 animFlags = single->State->UserFlags;
     if (animFlags & PLAYERANIM_SPRINGBOARD_LAUNCH) {
-        if (state == NO_INPUT && player->GetPlayerInput().pressed.jump) {
+        if (state == NO_INPUT && player->GetPlayerInput().pressed.jump)
             state = (single->Time / single->CurrentSpeed < TIME_LAUNCH_SUCCEEDED) ? SUCCESS : FAILURE;
-        }
     }
     if (animFlags & 0x4) {
         player->DefaultMove(s, dt, frame);
@@ -869,9 +856,8 @@ void zPlayerBoardLaunch::Begin()
 {
     faceVel = false;
     if (GetCommonPlayer()->springboard) {
-        if (GetCommonPlayer()->springboard->GetType() != 2) {
+        if (GetCommonPlayer()->springboard->GetType() != 2)
             GetCommonPlayer()->springboard->GetLaunchVelocity(player->frame->vel);
-        }
         if (GetCommonPlayer()->springboard->GetType() == 0) {
             // BUG: tests vel.x twice, not vel.x and vel.z
             faceVel = !xfeq0(player->frame->vel.x) || !xfeq0(player->frame->vel.x);
@@ -925,9 +911,8 @@ void zPlayerChargeboard::AddInternalTransitions(xAnimTable* table)
 
 U32 zPlayerChargeboard::StartCheck(xAnimTransition*, xAnimSingle*)
 {
-    if (!player->GetPlayerInput().pressed.jump || !player->GetFloorEntity() || player->GetFloorEntity()->baseType != eBaseTypeSpringboard) {
+    if (!player->GetPlayerInput().pressed.jump || !player->GetFloorEntity() || player->GetFloorEntity()->baseType != eBaseTypeSpringboard)
         return 0;
-    }
     zSpringboard* groundBoard = (zSpringboard*)player->GetFloorEntity();
     if (groundBoard->GetType() == 2) {
         springboard = groundBoard;
@@ -944,9 +929,8 @@ U32 zPlayerChargeboard::LaunchCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zPlayerChargeboard::LaunchCB(xAnimTransition*, xAnimSingle*)
 {
-    if (springboard->GetState() == zSpringboard::Compressing) {
+    if (springboard->GetState() == zSpringboard::Compressing)
         scale = springboard->model->Anim->Single->Time / springboard->model->Anim->Single->State->Data->Duration;
-    }
     springboard->Launch();
     return 0;
 }
@@ -1044,9 +1028,8 @@ void zPlayerActionLaunch::LaunchBeforeEnter(xAnimPlay*, xAnimState* state)
     xASSERT_L(1306, state->MultiFile != NULL && state->MultiFile->Count > 0);
 
     zLaunch* launch = (zLaunch*)GetCommonPlayer()->currAction;
-    if (!launch) {
+    if (!launch)
         return;
-    }
 
     U32 animCode = launch->GetAsset()->launchType;
     xASSERT_L(1315, animCode != 0);
@@ -1063,15 +1046,13 @@ U32 zPlayerActionLaunch::StartCheck(xAnimTransition*, xAnimSingle*)
 {
     if (!GetCommonPlayer()->currAction)
         return 0;
-    if (GetCommonPlayer()->currAction->GetType() != eInteractionTypeLaunch) {
+    if (GetCommonPlayer()->currAction->GetType() != eInteractionTypeLaunch)
         return 0;
-    }
     zLaunch* launch = (zLaunch*)GetCommonPlayer()->currAction;
     if (!launch)
         return 0;
-    if (launch->GetState() == eLaunchStateIntro) {
+    if (launch->GetState() == eLaunchStateIntro)
         return 1;
-    }
     return 0;
 }
 
@@ -1171,13 +1152,11 @@ U32 zPlayerActionUseLookoutPoint::StartCheck(xAnimTransition*, xAnimSingle*)
     inStateTimer = 0.0f;
     if (!GetCommonPlayer()->currAction)
         return 0;
-    if (GetCommonPlayer()->currAction->GetType() != eInteractionTypeLookoutPoint) {
+    if (GetCommonPlayer()->currAction->GetType() != eInteractionTypeLookoutPoint)
         return 0;
-    }
     zHeistLookoutPoint* lookoutPoint = (zHeistLookoutPoint*)GetCommonPlayer()->currAction;
-    if (!lookoutPoint) {
+    if (!lookoutPoint)
         return 0;
-    }
     return 1;
 }
 

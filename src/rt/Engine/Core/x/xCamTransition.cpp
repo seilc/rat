@@ -37,9 +37,8 @@ void xCamTransition::Init(const xCamTransitionAsset& asset)
     mCamBlendBias = NULL;
     mTransitionVolume = NULL;
 
-    if (baseType == eBaseTypeCamTransitionPath) {
+    if (baseType == eBaseTypeCamTransitionPath)
         xFAIL_MSG_L(81, "Got curve based transition in non-curve init function!");
-    }
 }
 
 void xCamTransition::Init(zEntTrigger& theVolume)
@@ -60,9 +59,8 @@ void xCamTransition::Init(zEntTrigger& theVolume)
 #if DEBUG || RELEASE
 void xCamTransition::Reset()
 {
-    if (mType == 1 && mCamBlendBias) {
+    if (mType == 1 && mCamBlendBias)
         ((xCamPathBias*)mCamBlendBias)->ResetCurve();
-    }
 }
 #endif
 
@@ -118,13 +116,11 @@ void xCamTransition::Start()
         xBase* cameraB = zSceneFindObject(mTransitionVolume->Asset().camTransition.cameraBID);
         xASSERT_L(173, cameraA);
         xASSERT_L(174, cameraB);
-        if (!cameraA || !cameraB) {
+        if (!cameraA || !cameraB)
             return;
-        }
 
-        if (!mTransitionVolume->PointIntersects(zCamTransitionTarget())) {
+        if (!mTransitionVolume->PointIntersects(zCamTransitionTarget()))
             return;
-        }
         bool forward = (((xCamPathBias*)mCamBlendBias)->GetInitialRawBias() < 0.5f);
         ((xCamPathBias*)mCamBlendBias)->SetDirection(forward);
         destCamera = forward ? cameraB : cameraA;
@@ -240,9 +236,8 @@ void xCamPathBias::ResetCurve()
     mCurve = (const xNurbs*)xSTFindAsset(mTrigger->Asset().camTransition.curveID);
     xASSERT_FMT_L(327, mCurve,
                   "Cannot Find Control Curve ID %x for Camera Transition Volume %s. This is BAD!", mTrigger->Asset().camTransition.curveID, xSTAssetName(mTrigger->id));
-    if (!mCurve) {
+    if (!mCurve)
         return;
-    }
     mCurve->evaluate(0.0f, mCurveEnd0);
     mCurve->evaluate(1.0f, mCurveEnd1);
     xASSERT_FMT_L(334, mTrigger->PointIntersects(mCurveEnd0),
@@ -262,9 +257,8 @@ void xCamPathBias::ResetCurve()
             mMappingPlaneNormal.negate();
     } else {
         mMappingPlaneNormal = mTrigger->frame->mat.right;
-        if (dotRight < 0.0f) {
+        if (dotRight < 0.0f)
             mMappingPlaneNormal.negate();
-        }
     }
 
     F32 curveLength = mCurve->approximate_length(mCurve->numKnots() * 4);
@@ -341,9 +335,8 @@ bool xCamPathBias::IsActive()
 
 bool xCamPathBias::DidComplete()
 {
-    if (!mIsActive && mBias.Goal() > 0.0f && mBias.Goal() < 1.0f) {
+    if (!mIsActive && mBias.Goal() > 0.0f && mBias.Goal() < 1.0f)
         xFAIL_MSG_L(475, "WARNING: Blend incomplete. Make sure curve is completely inside volume, and ends do not double back.");
-    }
     return !mIsActive;
 }
 

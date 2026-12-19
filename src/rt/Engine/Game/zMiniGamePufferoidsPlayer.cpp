@@ -58,17 +58,15 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
     this->owner = owner;
     RpAtomic* data = xModelFindAtomic(SHOT_MODEL_ID);
     xASSERT_FMT_L(62, data, "Can't find model for shot!  Will crash later!");
-    if (!data) {
+    if (!data)
         return;
-    }
     shortModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(67, shortModel, SHOT_MODEL_ID);
 
     data = xModelFindAtomic(SHOT_LONG_MODEL_ID);
     xASSERT_FMT_L(70, data, "Can't find model for shot!  Will crash later!");
-    if (!data) {
+    if (!data)
         return;
-    }
     longModel = xModelInstanceAlloc(data, NULL, 0);
     xModelInstanceSetIDSafe_L(75, longModel, SHOT_LONG_MODEL_ID);
 
@@ -77,9 +75,8 @@ void zMiniGamePufferoidsShot::Init(zMiniGamePufferoidsPlayer* owner)
 
 void zMiniGamePufferoidsShot::Update(F32 dt)
 {
-    if (!active) {
+    if (!active)
         return;
-    }
     F32 disp = 14.0f * dt;
     currRange += disp;
     if (currRange >= range) {
@@ -100,9 +97,8 @@ void zMiniGamePufferoidsShot::Update(F32 dt)
     }
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        if (CURPLAYERS[i] == owner) {
+        if (CURPLAYERS[i] == owner)
             continue;
-        }
         if (xSweptSphereToSphere(&sws, &CURPLAYERS[i]->bound.sph)) {
             Kill();
             return;
@@ -127,9 +123,8 @@ void zMiniGamePufferoidsShot::Update(F32 dt)
 
 void zMiniGamePufferoidsShot::Render()
 {
-    if (!active) {
+    if (!active)
         return;
-    }
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
     xMat3x3LMulRotY((xMat3x3*)model->Mat, (xMat3x3*)model->Mat, M_PI_2);
 
@@ -144,9 +139,8 @@ void zMiniGamePufferoidsShot::Render()
 
 void zMiniGamePufferoidsShot::Fire(bool longRange, S32 power, F32 yRot)
 {
-    if (active) {
+    if (active)
         return;
-    }
     if (longRange) {
         model = longModel;
         range = 20.0f;
@@ -193,9 +187,8 @@ void zMiniGamePufferoidsPlayer::Init(xEntAsset* asset)
 
 void zMiniGamePufferoidsPlayer::BeginUpdate(F32 dt)
 {
-    if (dt < EPSILON) {
+    if (dt < EPSILON)
         return;
-    }
     if (GetControlOff()) {
         playerInput.Clear();
     } else {
@@ -261,9 +254,8 @@ void zMiniGamePufferoidsPlayer::UpdatePosition(F32 dt)
 
 void zMiniGamePufferoidsPlayer::ApplyPickup(S32 applyPickup, F32 activeTime)
 {
-    if (activePickupType != -1) {
+    if (activePickupType != -1)
         return;
-    }
 
     switch (applyPickup) {
     case 0:
@@ -285,12 +277,10 @@ void zMiniGamePufferoidsPlayer::ApplyPickup(S32 applyPickup, F32 activeTime)
 
 void zMiniGamePufferoidsPlayer::HitByPuff()
 {
-    if (GetActivePickup() == 4) {
+    if (GetActivePickup() == 4)
         return;
-    }
-    if (state != 0) {
+    if (state != 0)
         return;
-    }
     lives--;
     if (lives > 0) {
         fellTimer = 3.0f;
@@ -313,17 +303,15 @@ zMiniGamePufferoidsShot* zMiniGamePufferoidsPlayer::GetFreeShot()
 
 void zMiniGamePufferoidsPlayer::Update(F32 dt)
 {
-    if (globals.mgManager->GetCurrentGame()->IsGameDone()) {
+    if (globals.mgManager->GetCurrentGame()->IsGameDone())
         return;
-    }
     zMiniGamePlayer::Update(dt);
 
     switch (state) {
     case 2:
         invincibleTimer -= dt;
-        if (invincibleTimer <= 0.0f) {
+        if (invincibleTimer <= 0.0f)
             state = 0;
-        }
     case 0:
         Update_Control();
         UpdateOrientation(dt);
@@ -335,9 +323,8 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
 
             for (S32 j = 0; j < numShots; j++) {
                 zMiniGamePufferoidsShot* freeShot = GetFreeShot();
-                if (freeShot) {
+                if (freeShot)
                     freeShot->Fire(longRange, power, M_PI_4 * ((j + 1) / 2) * (j % 2 == 0 ? 1.0f : -1.0f));
-                }
             }
         }
 
@@ -374,9 +361,8 @@ void zMiniGamePufferoidsPlayer::EndUpdate(F32 dt)
 
 void zMiniGamePufferoidsPlayer::Render()
 {
-    if (globals.mgManager->GetCurrentGame()->IsGameDone()) {
+    if (globals.mgManager->GetCurrentGame()->IsGameDone())
         return;
-    }
 
     switch (state) {
     case 2:
@@ -386,9 +372,8 @@ void zMiniGamePufferoidsPlayer::Render()
             skipRender = !skipRender;
         }
 
-        if (skipRender) {
+        if (skipRender)
             break;
-        }
     case 0:
     case 1:
         xEntRender(this);

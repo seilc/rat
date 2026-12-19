@@ -1253,9 +1253,8 @@ static S32 get_group_type(char* in, char** out)
         xStrTok(in, " \t", out);
     if (strnicmp(in, "and", 3) == 0)
         return 1;
-    if (strnicmp(in, "or", 2) == 0) {
+    if (strnicmp(in, "or", 2) == 0)
         return 2;
-    }
     return 1;
 }
 
@@ -1281,15 +1280,13 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                 numActions++;
                 isCurve = false;
             }
-            if (xStristr(ini->Values[i].tok, "type") || xStristr(ini->Values[i].tok, "camera")) {
+            if (xStristr(ini->Values[i].tok, "type") || xStristr(ini->Values[i].tok, "camera"))
                 isCurve = false;
-            }
         }
         if (isCurve)
             numCurves++;
-        if (isMinigame) {
+        if (isMinigame)
             numMinigames++;
-        }
         isec++;
     }
     iprintf("%d curves\n", numCurves);
@@ -1346,9 +1343,8 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                 char* t = xStristr(ini->Values[i].tok, actionCmds[j]);
                 if (t) {
                     F32 time = 0.0f;
-                    if (t != ini->Values[i].tok) {
+                    if (t != ini->Values[i].tok)
                         time = get_F32((char*)ini->Values[i].tok, NULL);
-                    }
                     if (j == 0) {
                         zMinigameEvent* event = &mgr.actions[numActions].event;
                         event->type = j;
@@ -1422,12 +1418,10 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                 }
             }
             if (i == isec->first) {
-                if (isCurve) {
+                if (isCurve)
                     curveIdx[numCurves] = numCurvepoints - 1;
-                }
-                if (isMinigame) {
+                if (isMinigame)
                     actionIdx[numMinigames] = numActions - (isAction ? 1 : 0);
-                }
             }
             xASSERT_FMT_L(1529, cmd_ok, "ERROR:  unknown command '%s = %s' in mgd file\n",
                           ini->Values[i].tok, ini->Values[i].val);
@@ -1514,9 +1508,8 @@ void PadHistory::Update(F32)
 {
     xPad* pad = mPad;
 
-    if (!input) {
+    if (!input)
         Reset();
-    }
     input->t = iTimeGetGame();
     input->on = pad->on;
     input->stick[0].offset = pad->analog[0].offset;
@@ -1600,9 +1593,8 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
     PadValue* start = val;
     bool dumpStirring = false;
 
-    if (dumpStirring) {
+    if (dumpStirring)
         iprintf("time\tangle\tdelta\tsmooth\tincst\tdecst\n");
-    }
 
     S32 maxInc = 0, inc = 0;
     F32 inc_dur;
@@ -1664,18 +1656,16 @@ void PadHistory::DetectStirring(F32, xPad*, S32 stick)
         smoothed_delta = sum / SMOOTHING_WINDOW;
 
         val++;
-        if (val >= value + PAD_HISTORY_SIZE) {
+        if (val >= value + PAD_HISTORY_SIZE)
             val -= PAD_HISTORY_SIZE;
-        }
         if (dumpStirring) {
             iprintf("%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\t%6.4f\n", val->t, ang, delta,
                     smoothed_delta, val->t - inc_dur, val->t - dec_dur);
         }
 
         n++;
-        if (n >= PAD_HISTORY_SIZE) {
+        if (n >= PAD_HISTORY_SIZE)
             break;
-        }
     }
 
     F32 smoothed_freq = xabs(VBLANKS_PER_SEC * smoothed_delta / (2 * M_PI));
@@ -1733,9 +1723,8 @@ void zMiniME::Render()
             mg->Render();
         mg++;
     }
-    if (mgr.minigame_count > 0) {
+    if (mgr.minigame_count > 0)
         mgr.history.Render();
-    }
 
     zCMGPourWidget::RenderAll();
     RenderGoodFX();
@@ -1772,9 +1761,8 @@ void zMinigame::Stop()
 
 void zMinigame::Update(F32 dt)
 {
-    if (!active) {
+    if (!active)
         return;
-    }
     time += dt;
 
     xPad* pad = mPad;
@@ -1871,9 +1859,8 @@ void zMinigame::Update(F32 dt)
             action++;
         }
 
-        if (t >= actions[action_count - 1].input.time + 4.0f) {
+        if (t >= actions[action_count - 1].input.time + 4.0f)
             Stop();
-        }
     } else {
         bool done = false;
         while (!done && current_action != end_action) {
@@ -1905,9 +1892,8 @@ void zMinigame::Update(F32 dt)
             }
         }
 
-        if (current_action == end_action) {
+        if (current_action == end_action)
             Stop();
-        }
     }
 }
 
@@ -1961,9 +1947,8 @@ void zMinigame::Render()
         }
     }
 
-    if (!active) {
+    if (!active)
         return;
-    }
     zMinigameActions* action = actions;
     zMinigameActions* end_action = action + action_count;
     if (type == 0) {
@@ -2018,9 +2003,8 @@ namespace {
 
 void zMiniME::NewGoodFX()
 {
-    if (!sGoodFXTex) {
+    if (!sGoodFXTex)
         sGoodFXTex = (RwTexture*)xSTFindAsset(HASH_ui_cake_reticle);
-    }
 
     if (sNumGoodFX < MAX_GOOD_FX) {
         sGoodFX[sNumGoodFX].time = iTimeGetGame();
@@ -2030,9 +2014,8 @@ void zMiniME::NewGoodFX()
 
 void zMiniME::RenderGoodFX()
 {
-    if (!sGoodFXTex) {
+    if (!sGoodFXTex)
         return;
-    }
     F32 time = iTimeGetGame();
     for (S32 i = 0; i < sNumGoodFX; i++) {
         F32 frac = (time - sGoodFX[i].time) / 0.5f;
@@ -2244,9 +2227,8 @@ void zAnalogInputDirection::Update(F32)
         direction -= 1.0f;
     direction = range_limit(direction, 0.0f, 0.999f);
 
-    if (direction > 0.8f) {
+    if (direction > 0.8f)
         direction = 0.0f;
-    }
 
     for (S32 i = 0; i < MAX_DIRECTION_OUTPUTS; i++) {
         if (output[i]) {
@@ -2485,9 +2467,8 @@ U32 pourBarTexID = 0xD0E52711;
 void zCMGPourWidget::Render()
 {
     RwTexture* tex = (RwTexture*)xSTFindAsset(pourBarTexID);
-    if (!tex) {
+    if (!tex)
         return;
-    }
 
     RwRaster* ras = tex->raster;
 

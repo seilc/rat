@@ -165,9 +165,8 @@ namespace {
         U32 plat_flags = 0;
 
         RpAtomic* ptank = RpPTankAtomicCreate(BLOCK_SIZE, flags, plat_flags);
-        if (!ptank) {
+        if (!ptank)
             return NULL;
-        }
         RwFrame* frame = RwFrameCreate();
         if (!frame) {
             RpPTankAtomicDestroy(ptank);
@@ -191,9 +190,8 @@ namespace {
             RwFrame* frame = RpAtomicGetFrame(ptank);
             RpAtomicSetFrame(ptank, NULL);
             _rwFrameSyncDirty();
-            if (frame) {
+            if (frame)
                 RwFrameDestroy(frame);
-            }
             RpPTankAtomicDestroy(ptank);
         }
     }
@@ -204,17 +202,14 @@ namespace {
         S32 noztest = context.flags & ptank_pool::FLAG_NOZTEST;
         S32 zwrite = context.flags & ptank_pool::FLAG_ZWRITE;
 
-        if (xor_flags & ptank_pool::FLAG_NOZTEST) {
+        if (xor_flags & ptank_pool::FLAG_NOZTEST)
             render_flags = (render_flags & ~ptank_pool::FLAG_NOZTEST) | noztest;
-        }
 
-        if (xor_flags & ptank_pool::FLAG_ZWRITE) {
+        if (xor_flags & ptank_pool::FLAG_ZWRITE)
             render_flags = (render_flags & ~ptank_pool::FLAG_ZWRITE) | zwrite;
-        }
 
-        if ((xor_flags & ptank_pool::FLAG_NOZTEST) || (xor_flags & ptank_pool::FLAG_ZWRITE)) {
+        if ((xor_flags & ptank_pool::FLAG_NOZTEST) || (xor_flags & ptank_pool::FLAG_ZWRITE))
             xRenderStateZModesSet(zwrite, !noztest);
-        }
 
         U32 oldtest = xFXHighDynamicRangeBrightenPtank(context.ptank,
                                                        (context.flags & ptank_pool::FLAG_BRIGHT) != 0, -1);
@@ -249,21 +244,18 @@ namespace {
 
         if (p1->order_group != p2->order_group)
             return p1->order_group - p2->order_group;
-        if (p1->order_index != p2->order_index) {
+        if (p1->order_index != p2->order_index)
             return p1->order_index - p2->order_index;
-        }
 
         if (p1->dst_blend != p2->dst_blend)
             return p2->dst_blend - p1->dst_blend;
-        if (p1->src_blend != p2->src_blend) {
+        if (p1->src_blend != p2->src_blend)
             return p1->src_blend - p2->src_blend;
-        }
 
         const RwTexture* tex1 = RpPTankAtomicGetTexture(p1->ptank);
         const RwTexture* tex2 = RpPTankAtomicGetTexture(p2->ptank);
-        if (tex1 != tex2) {
+        if (tex1 != tex2)
             return (S32)tex1 - (S32)tex2;
-        }
 
         return p1->sequence_index - p2->sequence_index;
     }
@@ -374,9 +366,8 @@ void ptank_pool::grab_block(ptank_group_type type)
     ptank = NULL;
     group_data& group = groups[type];
 
-    if (group.used >= group.size && create_ptanks(group, 1) < 1) {
+    if (group.used >= group.size && create_ptanks(group, 1) < 1)
         return;
-    }
     ptank_context** end = group.buckets + group.buckets_used;
 
     for (ptank_context** it = group.buckets + 2; it < end; ++it) {
@@ -407,7 +398,7 @@ void ptank_pool::grab_block(ptank_group_type type)
         }
     }
 
-    for (ptank_context** it = group.buckets; it < end; ++it) {
+    for (ptank_context** it = group.buckets; it < end; ++it)
         if (*it) {
             ptank_context*& context = *it;
             if ((rs.flags & FLAG_NOZTEST) && !(context->flags & FLAG_NOZTEST)) {
@@ -438,5 +429,4 @@ void ptank_pool::grab_block(ptank_group_type type)
             group.used++;
             return;
         }
-    }
 }

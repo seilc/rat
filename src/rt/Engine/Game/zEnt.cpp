@@ -50,9 +50,7 @@ static void zEventDebugModeKeystroke();
 inline void checkpoint_collision_hack(zEnt* ent)
 {
     static U32 model_id = HASH_checkpoint_bind;
-    if (ent->asset->modelInfoID != model_id) {
-        return;
-    }
+    if (ent->asset->modelInfoID != model_id) return;
     static xTWEAKABLE F32 xlower = -0.5f, xupper = 0.5f;
     static xTWEAKABLE F32 ylower = 0.0f, yupper = 5.0f;
     xBound& bound = ent->bound;
@@ -157,9 +155,7 @@ void zEntInit(zEnt* ent, xEntAsset* asset, U32 type)
         }
         ent->bound.type = k_XBOUNDTYPE_OBB;
         zEntParseModelInfo(ent, asset->modelInfoID);
-        if (!ent->model) {
-            return;
-        }
+        if (!ent->model) return;
         ent->bound.mat = (xMat4x3*)ent->model->Mat;
         break;
     case 'BUTN':
@@ -581,15 +577,11 @@ void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)
 
         xASSERT_L(RT_FIRST_PLAYABLE ? 965 : 963, ent->model->Anim->Table);
         xAnimTable* tab = ent->model->Anim->Table;
-        if (!tab) {
-            break;
-        }
+        if (!tab) break;
 
         xAnimState* ast = xAnimTableGetStateID(tab, g_hash_xentanim[anum]);
         xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 972 : 970, ast, "%s missing anim state %d\n", xSceneID2Name(xglobals->sceneCur, ent->id), anum);
-        if (!ast) {
-            break;
-        }
+        if (!ast) break;
 
         if (anum != 0) {
             if (animEvent == eEventAnimPlayLoop) {
@@ -612,14 +604,10 @@ void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)
     {
         xASSERT_L(RT_FIRST_PLAYABLE ? 1003 : 1001, ent->model->Anim->Table);
         xAnimTable* tab = ent->model->Anim->Table;
-        if (!tab) {
-            break;
-        }
+        if (!tab) break;
         xAnimState* ast = xAnimTableGetStateID(tab, g_hash_xentanim[XENT_ANIM_IDLE]);
         xASSERT_L(RT_FIRST_PLAYABLE ? 1009 : 1007, ast);
-        if (!ast) {
-            break;
-        }
+        if (!ast) break;
         zEntTransitionToState(play, ast);
         single->CurrentSpeed = 0.0f;
 
@@ -655,18 +643,14 @@ void zEntAnimEvent_AutoAnim(zEnt* ent, U32 animEvent, const F32* animParam)
         if (anum1 < 0) break;
         if (anum2 < 0) break;
         if (anum1 > anum2) break;
-        if (anum2 >= XENT_ANIM_NOMORE) {
-            break;
-        }
+        if (anum2 >= XENT_ANIM_NOMORE) break;
 
         S32 anum = anum1 + (S32)xrand_RandomInt32() % (anum2 - anum1 + 1);
 
         xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1061 : 1059, (ent->model->Anim->Table),
                       "%s bad anim table", xSceneID2Name(xglobals->sceneCur, ent->id));
         xAnimTable* tab = ent->model->Anim->Table;
-        if (!tab) {
-            break;
-        }
+        if (!tab) break;
         xAnimState* ast = xAnimTableGetStateID(tab, g_hash_xentanim[anum]);
         xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 1067 : 1065, ast, "%s bad anim state %d", xSceneID2Name(xglobals->sceneCur, ent->id), anum);
         if (!ast) break;

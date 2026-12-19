@@ -268,9 +268,8 @@ void xParSysInit(xBase* b, xParSysAsset* tasset)
 
 void xParSysSetup(xParSys* t)
 {
-    if (t && t->tasset && t->tasset->parentParSysID != 0) {
+    if (t && t->tasset && t->tasset->parentParSysID != 0)
         t->parent = (xParSys*)zSceneFindObject(t->tasset->parentParSysID);
-    }
 
     t->txtr_particle = (RwTexture*)xSTFindAsset(t->tasset->textureID);
 }
@@ -337,9 +336,8 @@ void xParSysEventCB(xBase*, xBase* to, U32 toEvent, const F32*, xBase*, U32)
             xParGroupSetActive(t->group, TRUE);
         break;
     case eEventOff:
-        if (t->group) {
+        if (t->group)
             xParGroupSetActive(t->group, FALSE);
-        }
         break;
     }
 }
@@ -353,26 +351,22 @@ void xParSysUpdate(xBase* to, xScene*, F32 dt)
     xParSys* s = (xParSys*)to;
     xParSys* parent = s->parent;
 
-    if (s->tasset->renderFunc == eParSysRenderFuncSprite) {
+    if (s->tasset->renderFunc == eParSysRenderFuncSprite)
         par_sprite_begin();
-    }
     xASSERT_L(593, s);
 
     xParGroup* g = s->group;
     while (g != NULL) {
         if (g->m_active) {
-            if (parent) {
+            if (parent)
                 xParGroupUpdateR(parent, g, dt);
-            }
-            if (g->m_alive) {
+            if (g->m_alive)
                 xParGroupUpdate(s, g, dt);
-            }
         }
 
         xParGroupAnimate(g, dt);
-        if (g->m_num_of_particles > 0 && s->tasset->renderFunc == eParSysRenderFuncSprite) {
+        if (g->m_num_of_particles > 0 && s->tasset->renderFunc == eParSysRenderFuncSprite)
             par_sprite_update(*s, *g);
-        }
         g = g->m_next;
     }
 }
@@ -383,9 +377,8 @@ static void xParGroupUpdateR(xParSys* s, xParGroup* g, F32 dt)
     xASSERT_L(630, g);
     xASSERT_FMT_L(632, s != s->parent, "Particle system has itself as a parent!");
 
-    if (s->parent) {
+    if (s->parent)
         xParGroupUpdateR(s->parent, g, dt);
-    }
     xASSERT_L(637, s->group);
     if (s->group->m_active) {
         for (U32 i = 0; i < s->cmdCount; i++) {
@@ -393,9 +386,8 @@ static void xParGroupUpdateR(xParSys* s, xParGroup* g, F32 dt)
             xASSERT_L(645, cmd);
             if (cmd && cmd->tasset) {
                 xParCmdUpdateFunction func = xParCmdGetUpdateFunc(cmd->tasset->type);
-                if (func) {
+                if (func)
                     func(cmd, g, dt);
-                }
             }
         }
     }
@@ -408,9 +400,8 @@ void xParGroupUpdate(xParSys* s, xParGroup* g, F32 dt)
         xASSERT_L(664, cmd);
         if (cmd && cmd->tasset) {
             xParCmdUpdateFunction func = xParCmdGetUpdateFunc(cmd->tasset->type);
-            if (func) {
+            if (func)
                 func(cmd, g, dt);
-            }
         }
     }
 }

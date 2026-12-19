@@ -282,7 +282,7 @@ U32 zPlayerConstrainer::PlayersOOB(OOBExtent& extent, const xCam& cam, const xVe
 {
     U32 flags = 0;
     extent.init();
-    for (S32 i = 0; i < CURPLAYERS.size(); i++)
+    for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         if (CURPLAYERS[i]->GetCameraFocus()) {
             OOBExtent localExtent;
             flags |= PositionOOB(localExtent, cam.coll_mat, cam.fov - cCamMotionMarginAngle, depenAxis, CURPLAYERS[i]->frame->mat.pos, calcFlags);
@@ -304,6 +304,7 @@ U32 zPlayerConstrainer::PlayersOOB(OOBExtent& extent, const xCam& cam, const xVe
             if (localExtent.rightXMargin < extent.rightXMargin)
                 extent.rightXMargin = localExtent.rightXMargin;
         }
+    }
     return flags;
 }
 

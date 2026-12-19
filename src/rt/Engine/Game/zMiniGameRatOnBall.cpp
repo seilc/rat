@@ -229,9 +229,8 @@ void zMiniGameRatOnBall::PlayerCollisions(F32)
         ball->Depenetrate(ball2);
 
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_COLLISION"));
-        if (soundGroupHandle) {
+        if (soundGroupHandle)
             xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(ball));
-        }
         ball->Rumble(1);
         ball2->Rumble(1);
     }
@@ -272,9 +271,8 @@ void zMiniGameRatOnBall::GetOnionY(xVec3* inPos)
     bot += C * zd;
 
     F32 t = top / bot;
-    if (t > 0.0f) {
+    if (t > 0.0f)
         inPos->y -= t - 10.0f;
-    }
 }
 
 void zMiniGameRatOnBall::OnionCollisions(F32)
@@ -364,9 +362,8 @@ void zMiniGameRatOnBall::DropStageUpdate(F32 dt)
             onionSlice[activeSlices].stateTimer = 1.5f;
 
             xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_RINGWARN"));
-            if (soundGroupHandle) {
+            if (soundGroupHandle)
                 xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(onionSlice[activeSlices].ent));
-            }
         }
     }
 
@@ -387,9 +384,8 @@ void zMiniGameRatOnBall::DropStageUpdate(F32 dt)
                 onionSlice[i].state = ezMGOS_Dropping;
 
                 xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_RINGFALL"));
-                if (soundGroupHandle) {
+                if (soundGroupHandle)
                     xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(onionSlice[i].ent));
-                }
             }
             break;
         }
@@ -400,9 +396,8 @@ void zMiniGameRatOnBall::DropStageUpdate(F32 dt)
             pos->y -= 35.0f * dt;
 
             onionSlice[i].stateTimer -= dt;
-            if (onionSlice[i].stateTimer <= 0.0f) {
+            if (onionSlice[i].stateTimer <= 0.0f)
                 onionSlice[i].state = ezMGOS_Off;
-            }
             break;
         }
         case ezMGOS_Off:
@@ -436,9 +431,8 @@ void zMiniGameRatOnBall::GameStartEnter()
 
     if (displayInstructions) {
         zUIController* uic = (zUIController*)zSceneFindObject(xStrHash("MG_INST_TEXTBOX"));
-        if (uic) {
+        if (uic)
             zEntEvent(uic, eEventVisible);
-        }
     }
 }
 
@@ -451,9 +445,8 @@ void zMiniGameRatOnBall::GameStartUpdate(F32 dt)
             SwitchGameState(GAMESTATE_STAGE_START);
 
             zUIController* uic = (zUIController*)zSceneFindObject(xStrHash("MG_INST_TEXTBOX"));
-            if (uic) {
+            if (uic)
                 zEntEvent(uic, eEventInvisible);
-            }
         }
     } else {
         SwitchGameState(GAMESTATE_STAGE_START);
@@ -470,9 +463,8 @@ void zMiniGameRatOnBall::ReadySteadyGo()
     zEntEvent(msgImage, eEventVisible, 0.0f);
 
     xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_READY"));
-    if (soundGroupHandle) {
+    if (soundGroupHandle)
         xSndMgrPlay(soundGroupHandle, 0, NULL);
-    }
 }
 
 void zMiniGameRatOnBall::StageStartEnter()
@@ -497,9 +489,8 @@ void zMiniGameRatOnBall::StageStartUpdate(F32 dt)
                     xSndMgrPlay(soundGroupHandle, 0, NULL);
             } else {
                 xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_GO"));
-                if (soundGroupHandle) {
+                if (soundGroupHandle)
                     xSndMgrPlay(soundGroupHandle, 0, NULL);
-                }
             }
             msgImage->SetTexture(READY_TEX_IDS[prepScreenTexIdx]);
             prepScreenTimer = 1.5f;
@@ -526,9 +517,8 @@ bool zMiniGameRatOnBall::TestStageWinConditions(F32)
     }
 
     if (humanAlive) {
-        if (totalAlive == 1) {
+        if (totalAlive == 1)
             return true;
-        }
     }
     stageWinner = NULL;
     stageWinnerIdx = -1;
@@ -539,9 +529,7 @@ bool zMiniGameRatOnBall::TestGameWinConditions(F32)
 {
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         zMiniGameRatOnBallPlayer* player = (zMiniGameRatOnBallPlayer*)CURPLAYERS[i];
-        if (player->IsAI()) {
-            continue;
-        }
+        if (player->IsAI()) continue;
         if (player->GetStagesWon() > 3) {
             gameWinner = player;
             gameWinnerIdx = i;
@@ -559,9 +547,8 @@ bool zMiniGameRatOnBall::TestStageLoseConditions(F32)
     bool humanAlive = false;
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         zMiniGameRatOnBallPlayer* player = (zMiniGameRatOnBallPlayer*)CURPLAYERS[i];
-        if (!player->IsAI() && !player->IsStageDead()) {
+        if (!player->IsAI() && !player->IsStageDead())
             return false;
-        }
     }
 
     return true;
@@ -637,9 +624,8 @@ void zMiniGameRatOnBall::GamePlayUpdate(F32 dt)
 
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         S32 grabbedPickup;
-        if (pickups.Test((xVec3*)xEntGetPos(CURPLAYERS[i]), 3.0f, &grabbedPickup)) {
+        if (pickups.Test((xVec3*)xEntGetPos(CURPLAYERS[i]), 3.0f, &grabbedPickup))
             ((zMiniGamePlayer*)CURPLAYERS[i])->ApplyPickup(grabbedPickup, pickups.GetActiveTime(grabbedPickup));
-        }
     }
 
     stageEndSetupStage = 0;

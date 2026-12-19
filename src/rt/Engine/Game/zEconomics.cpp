@@ -122,11 +122,10 @@ void zEconomics::GiveLevelCompletionBonus()
     S32 expBonusToGive;
     xASSERT(CURPLAYERS.size() == 1);
     S32 currentExp = ((zCommonPlayer*)CURPLAYERS[0])->GetExperiencePoints();
-    if (currentExp + expBonus > lastUpgradeValue) {
+    if (currentExp + expBonus > lastUpgradeValue)
         expBonusToGive = lastUpgradeValue - currentExp;
-    } else {
+    else
         expBonusToGive = expBonus;
-    }
     ((zCommonPlayer*)CURPLAYERS[0])->GiveExperiencePoints(expBonusToGive);
 }
 
@@ -143,19 +142,17 @@ void zEconomics::GiveComboPoints(S32 enemyKilledCombo, zPlayer* player, xVec3)
 
     xASSERT(enemyKilledCombo >= 0 && enemyKilledCombo < MAX_COMBOS);
 
-    if (currentExp < low) {
+    if (currentExp < low)
         expPoints = NPCCombo[enemyKilledCombo].below;
-    } else if (currentExp > high) {
+    else if (currentExp > high)
         expPoints = NPCCombo[enemyKilledCombo].above;
-    } else {
+    else
         expPoints = NPCCombo[enemyKilledCombo].normal;
-    }
 
     {
         S32 currentExp = ((zCommonPlayer*)player)->GetExperiencePoints();
-        if (currentExp + expPoints > lastUpgradeValue) {
+        if (currentExp + expPoints > lastUpgradeValue)
             expPoints = lastUpgradeValue - currentExp;
-        }
         ((zCommonPlayer*)player)->GiveExperiencePoints(expPoints);
     }
 }

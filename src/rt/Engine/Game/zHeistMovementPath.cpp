@@ -47,14 +47,12 @@ zHeistMovementPath::zHeistMovementPath(zHeistMovementPathAsset* theAsset)
     movePointChain = NULL;
     numPoints = 0;
 
-    if (!heistMovementPathManager) {
+    if (!heistMovementPathManager)
         zHeistManager::Create();
-    }
 
     xASSERT_L(71, heistMovementPathManager);
-    if (heistMovementPathManager) {
+    if (heistMovementPathManager)
         pathArrayIdx = heistMovementPathManager->AddToPathCount();
-    }
 
     pathState = 0;
 }
@@ -240,9 +238,8 @@ S32 zHeistMovementPath::GetDefaultPathSelectIdx(S32 atStart)
 
 S32 zHeistMovementPath::GetNextPathSelectIdx(S32 currSelectIdx, S32 atStart)
 {
-    if (currSelectIdx == GetPathArrayIdx()) {
+    if (currSelectIdx == GetPathArrayIdx())
         return GetDefaultPathSelectIdx(atStart);
-    }
 
     S32 i;
     if (atStart) {
@@ -251,12 +248,10 @@ S32 zHeistMovementPath::GetNextPathSelectIdx(S32 currSelectIdx, S32 atStart)
                 S32 prevSelectPath = i;
                 i++;
                 for (; i != prevSelectPath;) {
-                    if (i >= MAX_CONNECTING_PATHS) {
+                    if (i >= MAX_CONNECTING_PATHS)
                         return GetPathArrayIdx();
-                    }
-                    if (connectStartPathArrayIdx[i] != -1) {
+                    if (connectStartPathArrayIdx[i] != -1)
                         return connectStartPathArrayIdx[i];
-                    }
                     i++;
                 }
             }
@@ -267,12 +262,10 @@ S32 zHeistMovementPath::GetNextPathSelectIdx(S32 currSelectIdx, S32 atStart)
                 S32 prevSelectPath = i;
                 i++;
                 for (; i != prevSelectPath;) {
-                    if (i >= MAX_CONNECTING_PATHS) {
+                    if (i >= MAX_CONNECTING_PATHS)
                         return GetPathArrayIdx();
-                    }
-                    if (connectEndPathArrayIdx[i] != -1) {
+                    if (connectEndPathArrayIdx[i] != -1)
                         return connectEndPathArrayIdx[i];
-                    }
                     i++;
                 }
             }
@@ -393,9 +386,8 @@ void zHeistMovementPathManager::RenderOverlays()
 void zHeistMovementPathManager::RegisterPath(zHeistMovementPath* regPath)
 {
     if (regPath->ValidatePath()) {
-        if (!pathArray) {
+        if (!pathArray)
             pathArray = (zHeistMovementPath**)xMEMALLOC_L(pathCount * sizeof(zHeistMovementPath*), 0, eMemMgrTag_Heists, 0, 513);
-        }
         InsertPath(regPath, regPath->GetPathArrayIdx());
     }
 }

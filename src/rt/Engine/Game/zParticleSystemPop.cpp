@@ -110,21 +110,18 @@ S32 zParticleSystemPop::update_particles(U8* mem, S32 count, ptank_pool& apool, 
 
 void zParticleGeneratorPop::update(F32 dt)
 {
-    if (!numLocators) {
+    if (!numLocators)
         return;
-    }
     for (S32 i = 0; i < numLocators; i++) {
-        if (i == 0 && !attach_to) {
+        if (i == 0 && !attach_to)
             continue;
-        }
         zParticleLocator* locator = locators[i];
         locator->update(dt);
 
         xVec3 center;
         locator->get_center(center);
-        if (xVec3DistFast(&center, &xglobals->cam->mat.pos) > asset->emitDistance) {
+        if (xVec3DistFast(&center, &xglobals->cam->mat.pos) > asset->emitDistance)
             continue;
-        }
 
         const zParticleSystemPop::asset_data& a = *(zParticleSystemPop::asset_data*)(asset + 1);
         emitted += xParticleBatchRequest(batch_id, asset->rate * dt);
@@ -290,9 +287,8 @@ void zParticleGeneratorPop::deactivateEnt(xEnt* ent)
         if (locators[i]->ent == ent)
             break;
     }
-    if (i == numLocators) {
+    if (i == numLocators)
         return;
-    }
     zParticleLocator* locator = locators[i];
     locator->deactivate();
     freeLocator(locator);
@@ -302,9 +298,8 @@ void zParticleGeneratorPop::deactivateEnt(xEnt* ent)
     numLocators--;
 
     zParticleLocator* tailLocator = sLocatorPool + sLocatorsUsed;
-    if (locator != tailLocator) {
+    if (locator != tailLocator)
         *locator = *tailLocator;
-    }
 }
 
 #if DEBUG || RELEASE
@@ -312,9 +307,8 @@ void zParticleGeneratorPop::add_tweaks(const char* prefix)
 {
     zParticleGenerator::add_tweaks(prefix);
     system->batch_group.add_tweaks(&batch_id, prefix);
-    if (locators[0]) {
+    if (locators[0])
         locators[0]->add_tweaks(prefix, *asset, attach_to);
-    }
 
     char buffer[128];
     sprintf(buffer, "%s\001system|", prefix);
@@ -338,9 +332,8 @@ void zParticleGeneratorPop::debug_render(bool all)
     zParticleGenerator::debug_render(all);
     for (S32 i = 0; i < numLocators; i++) {
         zParticleLocator* locator = locators[i];
-        if (all && locator->active()) {
+        if (all && locator->active())
             locator->debug_render();
-        }
     }
 }
 #endif

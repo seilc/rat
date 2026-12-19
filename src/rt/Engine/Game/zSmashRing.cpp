@@ -229,9 +229,8 @@ void module_type::update(F32 dt)
 
     for (; ring_emitter != end_ring_emitter; ring_emitter++)
         ring_emitter->owner->update(dt);
-    if (rings_used > 0) {
+    if (rings_used > 0)
         update_rings(dt);
-    }
     debug_update(dt);
 }
 
@@ -325,9 +324,8 @@ void module_type::free_ring(ring_type* ring)
     xASSERT_L(314, (ring >= rings) && (ring <= (rings + rings_used)));
     rings_used--;
     ring_type* tail = rings + rings_used;
-    if (tail != ring) {
+    if (tail != ring)
         *ring = *tail;
-    }
     flag.sort_rings = false;
 }
 
@@ -360,9 +358,8 @@ void module_type::render_rings()
     xASSERT_L(355, rings_used > 0);
     zRenderState(eRenderStateSmashRing);
 
-    if (flag.sort_rings) {
+    if (flag.sort_rings)
         quicksort_int(rings, rings_used, sizeof(ring_type), 0);
-    }
 
     xIMLockContext lock;
     xVec3* pos = NULL;
@@ -490,9 +487,8 @@ void module_type::debug_update(F32 dt)
         }
     }
 
-    if (!tweak::debug::test_ring::loop) {
+    if (!tweak::debug::test_ring::loop)
         debug->repeat_time = 0.0f;
-    }
 }
 #endif
 

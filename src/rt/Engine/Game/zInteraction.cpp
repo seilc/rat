@@ -936,7 +936,8 @@ void zLaunch::Update(F32 dt)
         }
     }
     else if (launchState == eLaunchStateFlingBegin) {
-    } else if (launchState == eLaunchStateFlungLift) {
+    }
+    else if (launchState == eLaunchStateFlungLift) {
         param += dt;
         if (param > path.minTime) {
             launchState = eLaunchStateFlungFall;

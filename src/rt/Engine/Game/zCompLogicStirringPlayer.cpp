@@ -128,8 +128,9 @@ void zCompLogicStirringPlayer::Update(xScene*, F32 dt)
             if (speed > 5.0f)
                 speed = 5.0f;
             model->Anim->Single->CurrentSpeed = speed;
-        } else
+        } else {
             model->Anim->Single->CurrentSpeed = 0.05f;
+        }
     } else {
         xVec3 pos, diff;
         pos.x = frame->mat.pos.x;

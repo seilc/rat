@@ -24,9 +24,8 @@ void zUICustomConditionallyDisabled::PreUpdate(F32)
         bool new_condition = zConditional_Evaluate(m_pCondition);
         if (m_bCondition != new_condition) {
             m_bCondition = new_condition;
-            if (!m_bCondition) {
+            if (!m_bCondition)
                 GetUI()->AutoMenu(&zUIAsset::autoMenuUp, eEventUIAutoMenuRunUp);
-            }
         }
     } else
         m_bCondition = true;

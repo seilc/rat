@@ -91,9 +91,8 @@ static BINK* iFMVOpen(const char* fullFile, U32 uBinkFlags)
     BinkSetMemory(BigMovieAlloc, BigMovieFree);
 
     BINK* hBinkMovie = NULL;
-    if (!iFileExists(fullFile, 0)) {
+    if (!iFileExists(fullFile, 0))
         return hBinkMovie;
-    }
 
     S32 numRetries = 0;
     do {
@@ -106,9 +105,8 @@ static BINK* iFMVOpen(const char* fullFile, U32 uBinkFlags)
             }
 
             hBinkMovie = BinkOpen(fullFile, uBinkFlags);
-            if (!hBinkMovie) {
+            if (!hBinkMovie)
                 iprintf("BinkOpen failed:  %s\n", BinkGetError());
-            }
         }
         if (iTRC_CHECK_L(188)) {
             iprintf("iFMVOpen: Disc error %s! Retrying (%d)...\n", fullFile, numRetries + 1);
@@ -133,21 +131,18 @@ static BINK* iFMVOpen(const char* fullFile, U32 uBinkFlags)
         }
     } while (!hBinkMovie && numRetries < 100);
 
-    if (numRetries > 0) {
+    if (numRetries > 0)
         OSReport("numRetries = %d\n", numRetries);
-    }
 
     xRegion reg = xSTGetLocalizationEnum();
     // BUG: always true, || instead of &&
     if (reg > eRegionUS && reg < eRegionUK && (reg != eRegionJP || reg != eRegionKR) && hBinkMovie->Frames == 0x511) {
-        if (strstr(fullFile, "FMVOM01.")) {
+        if (strstr(fullFile, "FMVOM01."))
             hBinkMovie->Frames = 0x50E;
-        }
     }
 
-    if (strstr(fullFile, "PROMO2.") && reg == eRegionJP) {
+    if (strstr(fullFile, "PROMO2.") && reg == eRegionJP)
         BinkGoto(hBinkMovie, 60, 0);
-    }
 
     return hBinkMovie;
 }
@@ -302,9 +297,8 @@ U32 iFMVPlay(const char* filename, U32 buttons, F32 time, U32 uSubtitlesAID, boo
         strcat(fullname, extension);
     }
 
-    if (!iFileExists(fullname, 0)) {
+    if (!iFileExists(fullname, 0))
         return 1;
-    }
     xFMVPauseSound(true);
 
     eGameOstrich old = zGameGetOstrich();
@@ -322,9 +316,8 @@ U32 iFMVPlay(const char* filename, U32 buttons, F32 time, U32 uSubtitlesAID, boo
 
 void iFMVSuspend()
 {
-    if (hBinkCurrMovie) {
+    if (hBinkCurrMovie)
         BinkPause(hBinkCurrMovie, 1);
-    }
 
     for (S32 i = 0; i < movie_asset_count; i++) {
         if (movie_array[i].hBink && !movie_array[i].movie_is_suspended) {
@@ -360,15 +353,13 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
             iPadStopRumble(&mPad[j]);
     }
 
-    if (skippable) {
+    if (skippable)
         buttons |= k_XPAD_B | k_XPAD_SELECT;
-    }
 
     char fullFile[256];
     U32 uBinkFlags = 0;
-    if (!filename) {
+    if (!filename)
         return 1;
-    }
     iFileFullPath(filename, fullFile);
 
     uBinkFlags = 0;
@@ -516,9 +507,8 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
 
             if (gSoak) {
                 F32 time = hBinkMovie->FrameNum / ((F32)hBinkMovie->FrameRate / hBinkMovie->FrameRateDiv);
-                if (time > 2.0f) {
+                if (time > 2.0f)
                     aborted = true;
-                }
             }
 
             S32 oneIfSkip = BinkDoFrame(hBinkMovie);
@@ -586,9 +576,8 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
                 }
                 iCameraShowRaster(xglobals->screen->icam);
             }
-            if (hBinkMovie->FrameNum != hBinkMovie->Frames) {
+            if (hBinkMovie->FrameNum != hBinkMovie->Frames)
                 BinkNextFrame(hBinkMovie);
-            }
         }
         waiting = BinkWait(hBinkMovie);
     }
@@ -611,11 +600,10 @@ static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, b
 
     xTRCPadRestoreAll();
 
-    if (aborted) {
+    if (aborted)
         return 2;
-    } else {
+    else
         return 0;
-    }
 }
 void iFMVResetCallback()
 {

@@ -66,9 +66,8 @@ S32 zParticleSystemSnow::update_particles(U8* mem, S32 count, ptank_pool& apool,
     xASSERT_L(57, context);
     zParticleGeneratorSnow& g = *(zParticleGeneratorSnow*)context;
 
-    if (g.killParticles) {
+    if (g.killParticles)
         return 0;
-    }
     asset_data& a = *(asset_data*)(g.asset + 1);
     xASSERT_FMT_L(65, a.gravity > 0.0f, "Snow gravity must be positive!!");
     F32 gravity = a.gravity;
@@ -219,9 +218,8 @@ void zParticleGeneratorSnow::update(F32 dt)
 
     S32 partAllocate = (S32)(newBoxes * (1.0f + subBoxHeight * (asset->rate * (subBoxRowSize * subBoxColSize) * 0.01f) / a.gravity));
     partAllocate += (S32)(activeBoxes * (1.0f + dt * (asset->rate * (subBoxRowSize * subBoxColSize) * 0.01f)));
-    if (!partAllocate) {
+    if (!partAllocate)
         return;
-    }
     particleLocation* locList = (particleLocation*)xMEMPUSHTEMP_L(partAllocate * sizeof(particleLocation), 0, 253);
     if (!locList) {
         xFAIL_MSG_L(256, ("Out of Memory while allocating %d bytes for Snow particles.", partAllocate * sizeof(particleLocation)));
@@ -260,9 +258,8 @@ void zParticleGeneratorSnow::update(F32 dt)
             p->rotSpeed = maxRotSpeed * xrand_RandomBipolarUnitFloatWithGap(0.5f);
             p->rotation = 0.0f;
 
-            if (firstEmit) {
+            if (firstEmit)
                 p->loc.y -= subBoxHeight * xrand_GenRandFloat();
-            }
             p->flags = xrand_RandomInt32() & 0xF;
         }
 
@@ -271,9 +268,8 @@ void zParticleGeneratorSnow::update(F32 dt)
 
     xMEMPOPTEMP(locList);
 
-    if (firstEmit) {
+    if (firstEmit)
         firstEmit = false;
-    }
 #if DEBUG || RELEASE
     debugInfo.failedEmit = emit;
 #endif
@@ -338,9 +334,8 @@ void zParticleGeneratorSnow::create(zParticleSystemSnow& system, zParticleAsset&
 
 void zParticleGeneratorSnow::reset()
 {
-    if (flags & FLAG_RUNNING) {
+    if (flags & FLAG_RUNNING)
         pause();
-    }
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();
@@ -424,9 +419,8 @@ void zParticleGeneratorSnow::debug_render(bool all)
 {
     zParticleGenerator::debug_render(all);
     if (all) {
-        if (locator.active()) {
+        if (locator.active())
             locator.debug_render();
-        }
         xVec3 dimensions = { subBoxRowSize, subBoxHeight, subBoxColSize };
         dimensions.Scale(0.5f);
         xBox box;

@@ -135,9 +135,10 @@ public:
 
     void AddSceneGroup(const char* sceneID)
     {
-        for (U32 i = 0; i < numSceneGroups; i++)
+        for (U32 i = 0; i < numSceneGroups; i++) {
             if (groups[i].code[0] == sceneID[0] && groups[i].code[1] == sceneID[1])
                 return;
+        }
         xASSERT_L(175, numSceneGroups < MAX_SCENE_GROUPS);
 
         groups[numSceneGroups].code[0] = sceneID[0];

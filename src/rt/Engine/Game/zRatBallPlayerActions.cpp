@@ -151,9 +151,8 @@ void zRatBallPlayerDrive::Move(xScene* s, F32 dt, xEntFrame* frame)
         initPending = false;
     }
     if (!player->HandleFlyCheat(s, dt, frame)) {
-        if (((zRatBallPlayer*)player)->isOn) {
+        if (((zRatBallPlayer*)player)->isOn)
             Physics(dt, frame);
-        }
     }
 }
 
@@ -281,18 +280,15 @@ void zRatBallPlayerDrive::Physics(F32 dt, xEntFrame*)
 
 bool zRatBallPlayerDrive::operator()(xEnt& ent)
 {
-    if (numCollisions == MAX_COLLISIONS) {
+    if (numCollisions == MAX_COLLISIONS)
         return false;
-    }
-    if (!(ent.chkby & k_XENT_COLLTYPE_PC)) {
+    if (!(ent.chkby & k_XENT_COLLTYPE_PC))
         return true;
-    }
 
     xCollis* pCollis = &collisions[numCollisions];
     xBoundHitsBound(&bound[currBound], &ent.bound, pCollis);
-    if (!(pCollis->flags & k_HIT_IT)) {
+    if (!(pCollis->flags & k_HIT_IT))
         return true;
-    }
 
     S32 collisionsDetected = 0;
     if (ent.collLev == k_XENT_COLLLEV_MODEL) {
@@ -302,15 +298,13 @@ bool zRatBallPlayerDrive::operator()(xEnt& ent)
         xBoundHitsModel(&bound[currBound], ent.collModel, pCollis, maxCollisions, DEG2RAD(22.5f));
 
         for (S32 f = 0; f < maxCollisions; f++) {
-            if (pCollis[f].flags & k_HIT_IT) {
+            if (pCollis[f].flags & k_HIT_IT)
                 collisionsDetected++;
-            } else {
+            else
                 break;
-            }
         }
-        if (collisionsDetected == 0) {
+        if (collisionsDetected == 0)
             return true;
-        }
     } else {
         collisionsDetected = 1;
     }
@@ -453,9 +447,8 @@ void zRatBallPlayerDrive::SphereCollision(const xVec3* pNewPosition, const xVec3
             collisionUserFlags[i] = zCOLLISION_NEEDS_REFLECTION | zCOLLISION_NEEDS_DEPEN_INNER_BOUND;
         }
 
-        if (drawLine) {
+        if (drawLine)
             DECOMP_FORCEVREGS(0);
-        }
     }
 
     if (numGroundCollisions) {
@@ -472,9 +465,8 @@ void zRatBallPlayerDrive::ApplyCollisionRebounds(xVec3* pVelocity)
     for (S32 i = 0; i < numCollisions; i++) {
         if (collisionUserFlags[i] & zCOLLISION_NEEDS_REFLECTION) {
             F32 normDot = xVec3Dot(&collisions[i].norm, pVelocity);
-            if (normDot >= 0.0f) {
+            if (normDot >= 0.0f)
                 continue;
-            }
 
             F32 normDotUp = xVec3Dot(&g_Y3, &collisions[i].norm);
             normDotUp = CLAMP(normDotUp, 0.0f, 1.0f);
@@ -619,9 +611,8 @@ static RpCollisionTriangle* nearestTrackCB(RpIntersection*, RpCollisionTriangle*
         tpoly->normSpeed = tpoly->currNormSpeed;
         tpoly->maxSpeed = tpoly->currMaxSpeed;
 #if DEBUG || RELEASE
-        if (sShowNearestTrack) {
+        if (sShowNearestTrack)
             DBprintf(DBML_DISP, "Nearest Track [%s]\n", xSTAssetName(tpoly->foundEnt->id));
-        }
 #endif
         return NULL;
     }
@@ -640,9 +631,8 @@ static RpCollisionTriangle* nearestTrackCB(RpIntersection*, RpCollisionTriangle*
         centvec.z = tpoly->center.z - xformVert[i].z;
         numer = v3dot(centvec., edgevec.);
         denom = xsqr(edgevec.x) + xsqr(edgevec.y) + xsqr(edgevec.z);
-        if (denom < 0.000001f) {
+        if (denom < 0.000001f)
             return collTriangle;
-        }
 
         if (numer <= 0.0f) {
             testdist2 = xsqr(centvec.x) + xsqr(centvec.y) + xsqr(centvec.z);
@@ -685,9 +675,8 @@ static RpCollisionTriangle* nearestTrackCB(RpIntersection*, RpCollisionTriangle*
     }
 
 #if DEBUG || RELEASE
-    if (sShowNearestTrack) {
+    if (sShowNearestTrack)
         DBprintf(DBML_DISP, "Nearest Track [%s]\n", xSTAssetName(tpoly->foundEnt->id));
-    }
 #endif
 
     return collTriangle;
@@ -722,9 +711,8 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
 
     for (S32 iRaftTrack = 0; iRaftTrack < numTracks; iRaftTrack++) {
         zRaftTrack* curRaftTrack = trackList[iRaftTrack];
-        if (!curRaftTrack->trackCount) {
+        if (!curRaftTrack->trackCount)
             continue;
-        }
         tpoly.currMinSpeed = curRaftTrack->asset->minSpeed;
         tpoly.currNormSpeed = curRaftTrack->asset->normSpeed;
         tpoly.currMaxSpeed = curRaftTrack->asset->maxSpeed;
@@ -750,9 +738,8 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
         }
     }
 
-    if (tpoly.neardist < 1.1f * player->bound.sph.r) {
+    if (tpoly.neardist < 1.1f * player->bound.sph.r)
         triIndex = tpoly.triIndex;
-    }
 
     if (triIndex != -1) {
         RpGeometry* geom = RpAtomicGetGeometry(tpoly.foundEnt->model->Data);
@@ -823,9 +810,8 @@ void zRatBallPlayerDrive::SlideTrackUpdate()
             }
         }
     }
-    if (tpoly.neardist < 1.1f * player->bound.sph.r) {
+    if (tpoly.neardist < 1.1f * player->bound.sph.r)
         triIndex = tpoly.triIndex;
-    }
 
     if (triIndex != -1)
         slideFastTrack = true;

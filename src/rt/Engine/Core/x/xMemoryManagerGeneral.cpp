@@ -44,11 +44,10 @@ void xMemoryManagerGeneral::Init(void* start, U32 size, Dir dir, Strategy strate
 
 void* xMemoryManagerGeneral::GetCurrentEnd() const
 {
-    if (dir == Up) {
+    if (dir == Up)
         return freeEnd == NULL ? GetArenaEnd() : NextBlockOfMemory(freeEnd);
-    } else {
+    else
         return freeEnd == NULL ? GetArenaStart() : freeEnd + 1;
-    }
 }
 
 #if DEBUG || RELEASE
@@ -121,14 +120,12 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
             }
         }
 
-        if (node == NULL) {
+        if (node == NULL)
             return node;
-        }
 
 #if DEBUG || RELEASE
-        if (node->size >= largestBlock) {
+        if (node->size >= largestBlock)
             updateLargestBlock = true;
-        }
 #endif
 
         if (node->size - sizeof(FreeNode) > size) {
@@ -144,9 +141,8 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
             FreeNode* next = NextBlockOfMemory(node);
             xASSERT_L(185, next == newNode);
 
-            if (node == freeEnd) {
+            if (node == freeEnd)
                 freeEnd = newNode;
-            }
 
 #if DEBUG || RELEASE
             freeElements++;
@@ -170,14 +166,12 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
             }
         }
 
-        if (node == NULL) {
+        if (node == NULL)
             return node;
-        }
 
 #if DEBUG || RELEASE
-        if (node->size >= largestBlock) {
+        if (node->size >= largestBlock)
             updateLargestBlock = true;
-        }
 #endif
 
         if (node->size - sizeof(FreeNode) > size) {
@@ -195,9 +189,8 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
             FreeNode* next = NextBlockOfMemory(node);
             xASSERT_L(242, next == newNode);
 
-            if (node == freeEnd) {
+            if (node == freeEnd)
                 freeEnd = newNode;
-            }
 
             FreeNode* swapNode = node;
             node = newNode;
@@ -226,15 +219,13 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
     U32 nodeSize = node->size;
 
 #if DEBUG || RELEASE
-    if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+    if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
         xMemMgrGenericMallocTally(nodeSize, xMemMgrGenericMallocGetTag());
-    }
     allocatedElements++;
     allocatedSpace += nodeSize;
 
-    if (updateLargestBlock) {
+    if (updateLargestBlock)
         UpdateLargestBlock();
-    }
 #endif
 
     AllocatedNode* allocatedNode = dir == Up ? (AllocatedNode*)node : (AllocatedNode*)xMEMADVANCE(node, (S32)-nodeSize);
@@ -243,9 +234,8 @@ void* xMemoryManagerGeneral::DoAllocate(U32 size, U32 options, const char*, cons
 #if DEBUG || RELEASE
     allocatedNode->next = allocatedHeap;
     allocatedNode->prev = NULL;
-    if (allocatedHeap) {
+    if (allocatedHeap)
         allocatedHeap->prev = allocatedNode;
-    }
 
     allocatedHeap = allocatedNode;
 
@@ -269,16 +259,14 @@ void xMemoryManagerGeneral::DoFree(void* pointer)
         allocatedNode->prev->next = allocatedNode->next;
     else
         allocatedHeap = allocatedHeap->next;
-    if (allocatedNode->next) {
+    if (allocatedNode->next)
         allocatedNode->next->prev = allocatedNode->prev;
-    }
 
     extraOverheadSpace -= allocatedNode->extraOverhead;
 #endif
 
-    if (dir == Down) {
+    if (dir == Down)
         allocatedNode = xMEMADVANCE(allocatedNode, size);
-    }
 
     FreeNode* node = (FreeNode*)allocatedNode;
     node->prev = NULL;
@@ -320,9 +308,8 @@ void xMemoryManagerGeneral::DoFree(void* pointer)
 #if DEBUG || RELEASE
         allocatedElements--;
         allocatedSpace -= size;
-        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
             xMemMgrGenericMallocRemove(size, xMemMgrGenericMallocGetTag());
-        }
 #endif
     }
 }
@@ -337,9 +324,8 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
     U32 nodeSize = allocatedNode->size;
 
 #if DEBUG || RELEASE
-    if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+    if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
         xMemMgrGenericMallocRemove(allocatedNode->size, xMemMgrGenericMallocGetTag());
-    }
     allocatedSpace -= allocatedNode->size;
 
     U16 originalExtraOverhead = allocatedNode->extraOverhead;
@@ -353,9 +339,8 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
 #if DEBUG || RELEASE
         reallocShrinks++;
         allocatedSpace += size;
-        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
             xMemMgrGenericMallocTally(size, xMemMgrGenericMallocGetTag());
-        }
 #endif
 
         return allocatedNode + 1;
@@ -365,13 +350,11 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
 #if DEBUG || RELEASE
         reallocNOPs++;
         allocatedSpace += size;
-        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
             xMemMgrGenericMallocTally(size, xMemMgrGenericMallocGetTag());
-        }
         allocatedNode->extraOverhead = nodeSize - size;
-        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
             xMemMgrGenericMallocTally(allocatedNode->extraOverhead, xMemMgrGenericMallocGetTag());
-        }
         extraOverheadSpace += allocatedNode->extraOverhead;
 #endif
 
@@ -389,18 +372,15 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
     FreeNode* beforeNode = afterNode ? afterNode->prev : freeEnd;
     U32 sizeBeforeNode = 0, sizeAfterNode = 0;
     if (dir == Up) {
-        if (beforeNode && NextBlockOfMemory(beforeNode) == (FreeNode*)allocatedNode) {
+        if (beforeNode && NextBlockOfMemory(beforeNode) == (FreeNode*)allocatedNode)
             sizeBeforeNode = beforeNode->size;
-        }
         if (afterNode && (FreeNode*)xMEMADVANCE(allocatedNode + 1, nodeSize) == afterNode)
             sizeAfterNode = afterNode->size;
     } else {
-        if (beforeNode && (FreeNode*)xMEMADVANCE(allocatedNode + 1, nodeSize) == xMEMADVANCE(beforeNode, (S32)-beforeNode->size)) {
+        if (beforeNode && (FreeNode*)xMEMADVANCE(allocatedNode + 1, nodeSize) == xMEMADVANCE(beforeNode, (S32)-beforeNode->size))
             sizeBeforeNode = beforeNode->size;
-        }
-        if (afterNode && afterNode + 1 == (FreeNode*)allocatedNode) {
+        if (afterNode && afterNode + 1 == (FreeNode*)allocatedNode)
             sizeAfterNode = afterNode->size;
-        }
     }
 
     if (sizeAfterNode != 0 && nodeSize + sizeAfterNode + sizeof(FreeNode) >= size)
@@ -413,9 +393,8 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
     if (sizeAfterNode == 0 && sizeBeforeNode == 0) {
 #if DEBUG || RELEASE
         reallocMisses++;
-        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+        if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
             xMemMgrGenericMallocTally(allocatedNode->size, xMemMgrGenericMallocGetTag());
-        }
         allocatedSpace += allocatedNode->size;
         allocatedNode->extraOverhead = originalExtraOverhead;
         extraOverheadSpace += allocatedNode->extraOverhead;
@@ -533,15 +512,13 @@ void* xMemoryManagerGeneral::DoReallocate(void* pointer, U32 size, U32 options, 
 #if DEBUG || RELEASE
     reallocGrows++;
     allocatedSpace += allocatedNode->size;
-    if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags) {
+    if (xMemMgrGenericMallocGetTag() < eMemMgrTag_NumTags)
         xMemMgrGenericMallocTally(allocatedNode->size, xMemMgrGenericMallocGetTag());
-    }
     allocatedNode->extraOverhead = allocatedNode->size - size;
     extraOverheadSpace += allocatedNode->extraOverhead;
 
-    if (updateLargestBlock) {
+    if (updateLargestBlock)
         UpdateLargestBlock();
-    }
 #endif
 
     return allocatedNode + 1;
@@ -663,9 +640,8 @@ xMemoryManagerGeneral::AllocatedNode* xMemoryManagerGeneral::ShortenNode(Allocat
     MergeNodes(newNode);
 
 #if DEBUG || RELEASE
-    if (newNode->size > largestBlock) {
+    if (newNode->size > largestBlock)
         largestBlock = newNode->size;
-    }
 #endif
 
     return allocatedNode;

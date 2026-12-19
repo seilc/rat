@@ -122,8 +122,9 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
         }
         else if (xfeq0(drv->outroTime))
             drv->influenceOfOldDriver = 0.0f;
-        else
+        else {
             drv->influenceOfOldDriver = drv->outroTimer / drv->outroTime;
+        }
     } else {
         drv->influenceOfOldDriver = 0.0f;
     }

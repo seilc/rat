@@ -46,18 +46,16 @@ void xSoundFXInit(xSoundFX* t, xSoundFXAsset* asset)
 
     if (!xSoundFXIsHandleSet(asset)) {
         t->asset->soundAsset = xSndMgrGetSoundGroup(t->asset->soundAssetID);
-        if (asset->soundAsset != ISND_INVALID_SND_GROUP_HANDLE) {
+        if (asset->soundAsset != ISND_INVALID_SND_GROUP_HANDLE)
             xSoundFXSetHandleSet(asset, true);
-        }
     }
     if (t->linkCount > 0)
         t->link = (xLinkAsset*)((U8*)t->asset + sizeof(xSoundFXAsset));
     else
         t->link = NULL;
 
-    if (xSoundFXWillSendDone(t)) {
+    if (xSoundFXWillSendDone(t))
         xSoundFXSetSendsDone(asset, true);
-    }
 #if DEBUG || RELEASE
     if (xSndMgrIsLoopedStream(asset->soundAsset) && xSoundFXSendsDone(asset)) {
         xFAIL_FMT_L(109, "SoundFX '%s' will never send DONE event because it loops",
@@ -145,9 +143,8 @@ static bool xSoundFXEnsureFreeAudioStream(bool willingToStopMainGameMusic)
 {
     bool haveFreeStreamedVoice;
 
-    if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0)) {
+    if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0))
         return true;
-    }
 
     xSndMgrStopPausedSounds(xSndCat_DIALOG);
     if (haveFreeStreamedVoice = iSndGetFreeStreamInfo(0)) {
@@ -155,9 +152,8 @@ static bool xSoundFXEnsureFreeAudioStream(bool willingToStopMainGameMusic)
         return true;
     }
 
-    if (willingToStopMainGameMusic) {
+    if (willingToStopMainGameMusic)
         zMusicKill();
-    }
     haveFreeStreamedVoice = iSndGetFreeStreamInfo(0);
     if (haveFreeStreamedVoice) {
         iprintf("Cancelled Music to get a streamed voice\n");
@@ -179,9 +175,8 @@ static void xSoundFXPlay(xSoundFX* t)
     xASSERT_L(376, xSoundFXIsSoundFXPlaying(t->asset));
 
     if (t->sndHandle != XSNDMGR_INVALID_SND_HANDLE) {
-        if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG) {
+        if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG)
             xSndMgrStop(t->sndHandle);
-        }
     }
 
     S32 sndFlags = 0;
@@ -197,9 +192,8 @@ static void xSoundFXPlay(xSoundFX* t)
         }
     } else if (t->asset->soundAsset != ISND_INVALID_SND_GROUP_HANDLE) {
         if (!zGameIsPaused() || !xSndMgrIsDialogPlaying() || xSndMgr_GetGroup(t->asset->soundAsset)->header.eSoundCategory != xSndCat_DIALOG) {
-            if (!zGameIsPaused() || !xSndMgrIsStream(t->asset->soundAsset) || xSoundFXEnsureFreeAudioStream(true)) {
+            if (!zGameIsPaused() || !xSndMgrIsStream(t->asset->soundAsset) || xSoundFXEnsureFreeAudioStream(true))
                 t->sndHandle = xSndMgrPlay(t->asset->soundAsset, sndFlags, &t->asset->pos);
-            }
         }
     }
 }

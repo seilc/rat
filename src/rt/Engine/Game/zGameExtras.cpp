@@ -81,13 +81,10 @@ void zGameExtras_SceneInit()
         EGGItem* egg = egg_next;
         egg_next++;
         egg->enabled = egg->fun_check(egg);
-        if (!egg->enabled) {
-            continue;
-        }
+        if (!egg->enabled) continue;
         somethingIsEnabled++;
-        if (egg->funcs->fun_init) {
+        if (egg->funcs->fun_init)
             egg->funcs->fun_init(egg);
-        }
     }
 
     if (somethingIsEnabled) g_enableGameExtras = TRUE;
@@ -95,19 +92,14 @@ void zGameExtras_SceneInit()
 
 void zGameExtras_SceneReset()
 {
-    if (!g_enableGameExtras) {
-        return;
-    }
+    if (!g_enableGameExtras) return;
     EGGItem* egg_next = g_eggBasket;
     while (egg_next->fun_check) {
         EGGItem* egg = egg_next;
         egg_next++;
-        if (!egg->enabled) {
-            continue;
-        }
-        if (egg->funcs->fun_reset) {
+        if (!egg->enabled) continue;
+        if (egg->funcs->fun_reset)
             egg->funcs->fun_reset(egg);
-        }
     }
 }
 
@@ -115,7 +107,8 @@ void zGameExtras_SceneExit()
 {
     if (!g_enableGameExtras) return;
     if (globals.cmgr) return;
-    if (zGameIsPaused()) return;
+    if (zGameIsPaused())
+        return;
 
     EGGItem* egg_next = g_eggBasket;
     while (egg_next->fun_check) {
@@ -123,9 +116,8 @@ void zGameExtras_SceneExit()
         egg_next++;
         if (!egg->enabled) continue;
         egg->enabled = FALSE;
-        if (egg->funcs->fun_done) {
+        if (egg->funcs->fun_done)
             egg->funcs->fun_done(egg);
-        }
     }
 
     g_enableGameExtras = FALSE;
@@ -139,16 +131,16 @@ void zGameExtras_SceneUpdate(F32 dt)
 
     if (!g_enableGameExtras) return;
     if (globals.cmgr) return;
-    if (zGameIsPaused()) return;
+    if (zGameIsPaused())
+        return;
 
     EGGItem* egg_next = g_eggBasket;
     while (egg_next->fun_check) {
         EGGItem* egg = egg_next;
         egg_next++;
         if (!egg->enabled) continue;
-        if (egg->funcs->fun_update) {
+        if (egg->funcs->fun_update)
             egg->funcs->fun_update(dt, egg);
-        }
     }
 }
 
@@ -352,13 +344,9 @@ static void AddToCheatPressed(U32 button)
 
 void zGameCheatsUpdate(F32 dt)
 {
-    if (GCN_DEMO_PARAM) {
-        return;
-    }
+    if (GCN_DEMO_PARAM) return;
 
-    if (zGameModeGet() != eGameMode_Pause) {
-        return;
-    }
+    if (zGameModeGet() != eGameMode_Pause) return;
 
 #if DEBUG || RELEASE
     static S32 displayPresses = FALSE;
@@ -410,9 +398,7 @@ void zGameCheatsUpdate(F32 dt)
         GECheat* rec_curr = rec_next;
         rec_next++;
         S32 rc = TestCheat(rec_curr->key_code);
-        if (!rc) {
-            continue;
-        }
+        if (!rc) continue;
         match++;
         if (rec_curr->flg_mode & 1)
             GEC_CheatFlagToggle(rec_curr->flg_keep);

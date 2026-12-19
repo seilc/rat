@@ -57,9 +57,8 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
     for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE + 1; i++) {
         RpAtomic* data = xModelFindAtomic(PUFF_MODEL_IDS[i]);
         xASSERT_FMT_L(57, data, "Can't find model for puffs!  Will crash later!");
-        if (!data) {
+        if (!data)
             return;
-        }
         models[i] = xModelInstanceAlloc(data, NULL, 0);
         xModelInstanceSetIDSafe_L(62, models[i], PUFF_MODEL_IDS[i]);
     }
@@ -72,9 +71,8 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
 
 void zMiniGamePufferoidsPuff::Update(F32 dt)
 {
-    if (!IsActive()) {
+    if (!IsActive())
         return;
-    }
     xVec3 moveVec;
     switch (state) {
     case 0:
@@ -169,9 +167,8 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
 
 void zMiniGamePufferoidsPuff::Render()
 {
-    if (!IsActive()) {
+    if (!IsActive())
         return;
-    }
     xModelInstance* model = models[ownerIndex + 1];
     xMat4x3Copy((xMat4x3*)model->Mat, &mat);
     model->Scale.assign(0.1f * currentSize + 1.0f);
@@ -200,9 +197,8 @@ void zMiniGamePufferoidsPuff::ProjectileHit(S32 owner, S32 value)
         }
     }
 
-    if (currentSize > 30.0f) {
+    if (currentSize > 30.0f)
         currentSize = 30.0f;
-    }
     if (currentSize == 30.0f)
         state = 1;
 }
@@ -348,9 +344,8 @@ void zMiniGamePufferoids::Update(F32 dt)
     pickups.Update(dt);
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         S32 grabbedPickup;
-        if (pickups.Test(xEntGetPos(CURPLAYERS[i]), 3.0f, &grabbedPickup)) {
+        if (pickups.Test(xEntGetPos(CURPLAYERS[i]), 3.0f, &grabbedPickup))
             ((zMiniGamePlayer*)CURPLAYERS[i])->ApplyPickup(grabbedPickup, pickups.GetActiveTime(grabbedPickup));
-        }
     }
 
     zMiniGamePufferoidsPuff* curr = activePuffs;
@@ -395,9 +390,8 @@ void zMiniGamePufferoids::Update(F32 dt)
             deadCount++;
     }
 
-    if (deadCount >= playerCount) {
+    if (deadCount >= playerCount)
         gameDone = true;
-    }
     if (gameDone) {
         CheckWinLoseConditions();
         SetWinLoseDisplay();
@@ -413,9 +407,8 @@ void zMiniGamePufferoids::Update(F32 dt)
 
 void zMiniGamePufferoids::Render()
 {
-    if (gameDone) {
+    if (gameDone)
         return;
-    }
     zMiniGamePufferoidsPuff* puff = activePuffs;
     while (puff) {
         puff->Render();

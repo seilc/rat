@@ -97,9 +97,8 @@ void zNPCCustomAV::Update(zNPC::zNPCCommon* npc, F32 dt)
     }
     case eCUSTOMAVSTATE_Looping:
         animLoopTime -= dt;
-        if (animLoopTime <= 0.0f) {
+        if (animLoopTime <= 0.0f)
             animState = eCUSTOMAVSTATE_Finished;
-        }
         break;
     case eCUSTOMAVSTATE_Finished:
         break;
@@ -110,9 +109,8 @@ void zNPCCustomAV::Update(zNPC::zNPCCommon* npc, F32 dt)
         soundDelay -= dt;
         if (soundDelay <= 0.0f) {
             soundGroupHandle = xSndMgrGetSoundGroup(asset->soundGroupID);
-            if (soundGroupHandle) {
+            if (soundGroupHandle)
                 soundHandle = xSndMgrPlay(soundGroupHandle, 0, NULL);
-            }
             soundState = eCUSTOMAVSTATE_Playing;
             zEntEvent(this, eEventCustomAVSoundStarted);
         }

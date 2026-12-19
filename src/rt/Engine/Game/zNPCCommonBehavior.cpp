@@ -191,9 +191,8 @@ bool zNPCCommonMoveToTransient::HasReachedTarget()
 
     F32 dist = pos2d.Distance2(ent2d);
 
-    if (dist <= xsqr(closeEnoughToTarget)) {
+    if (dist <= xsqr(closeEnoughToTarget))
         return true;
-    }
     return false;
 }
 
@@ -202,9 +201,8 @@ pointer_asset* zNPCCommonMoveToTransient::HasPointer()
     xEnt* entDest = GetMoveToEnt();
     if (((pointer_asset*)entDest)->valid() && entDest->baseType == eBaseTypeUnknown) {
         pointer_asset* pointerAsset = (pointer_asset*)entDest;
-        if (pointerAsset->valid()) {
+        if (pointerAsset->valid())
             return pointerAsset;
-        }
     }
     return NULL;
 }
@@ -216,9 +214,8 @@ bool zNPCCommonMoveToTransient::UpdateFacedDirection(F32 dt)
     turn_to_face(&direction, dt);
 
     F32 COS_FACED_ANGLE = icos(DEG2RAD(1.0f));
-    if (direction.dot(owner->frame->mat.at) > COS_FACED_ANGLE) {
+    if (direction.dot(owner->frame->mat.at) > COS_FACED_ANGLE)
         return true;
-    }
     return false;
 }
 
@@ -238,9 +235,8 @@ void zNPCCommonMoveToTransient::updateBehavior(F32 dt)
         }
         break;
     case 1:
-        if (UpdateFacedDirection(dt)) {
+        if (UpdateFacedDirection(dt))
             movingState = 2;
-        }
         break;
     case 2:
         break;
@@ -267,9 +263,8 @@ void zNPCCommonInterestingIdle::enterBehavior(const zNPCCommonBehavior*)
 
 void zNPCCommonInterestingIdle::exitBehavior()
 {
-    if (interestPointer) {
+    if (interestPointer)
         interestPointer->Release();
-    }
 }
 
 void zNPCCommonInterestingIdle::SetAsNotCurrent()
@@ -337,9 +332,8 @@ bool zNPCCommonInterestingIdle::UpdateFacedDirection(F32 dt)
     turn_to_face(&direction, dt);
 
     F32 COS_FACED_ANGLE = icos(DEG2RAD(1.0f));
-    if (direction.dot(owner->frame->mat.at) > COS_FACED_ANGLE) {
+    if (direction.dot(owner->frame->mat.at) > COS_FACED_ANGLE)
         return true;
-    }
     return false;
 }
 
@@ -378,9 +372,8 @@ void zNPCCommonPlayCustomTransient::enterBehavior(const zNPCCommonBehavior*)
 
 void zNPCCommonPlayCustomTransient::exitBehavior()
 {
-    if (owner->get_instance()->InSpawnState()) {
+    if (owner->get_instance()->InSpawnState())
         owner->ExitingSpawnState();
-    }
 }
 
 void zNPCCommonPlayCustomTransient::updateBehavior(F32 dt)

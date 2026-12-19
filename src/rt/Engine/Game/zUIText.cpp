@@ -233,9 +233,10 @@ void zUIText_Init(zUIText* text, zUITextAsset* asset)
 {
     new (text) zUIText();
 
-    if (xSTGetLocalizationEnum() == eRegionKR)
+    if (xSTGetLocalizationEnum() == eRegionKR) {
         if (asset->color == 0xFFFFC55F)
             asset->color = 0xFFDFDFDF;
+    }
 
     zUI_Init(text, asset);
 }

@@ -101,7 +101,7 @@ void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, 
     case eEventUISendStringAsCheat:
         if (stricmp(textBuffer, "YourNameInLights") == 0)
             zEntEvent(this, this, eEventUISignalCreditCode);
-        else
+        else {
             switch (zCheatProcess(textBuffer)) {
             case zCheatStatus_Ok:
                 zEntEvent(this, this, eEventUICheatOK);
@@ -121,6 +121,7 @@ void zUIUserString::DoHandleEvent(xBase* from, U32 toEvent, const F32* toParam, 
                 xSndMgrPauseSounds(xSndCat_MUSIC, false);
                 break;
             }
+        }
         break;
 
     default:

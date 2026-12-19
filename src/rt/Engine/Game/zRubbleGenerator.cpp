@@ -129,17 +129,14 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     F32 launchAngleCheck = tanLaunchAngle * simDistance0 + simHeight;
 
     xASSERT_FMT_L(239, (cosLaunchAngle * cosLaunchAngle)>EPSILON, "Rubble Generator: Cos of Launch angle is too close to 0");
-    if (cosLaunchAngle * cosLaunchAngle <= EPSILON) {
+    if (cosLaunchAngle * cosLaunchAngle <= EPSILON)
         return false;
-    }
     xASSERT_FMT_L(243, gravity>EPSILON, "Rubble Generator: gravity is too small");
-    if (gravity <= EPSILON) {
+    if (gravity <= EPSILON)
         return false;
-    }
     xASSERT_FMT_L(247, launchAngleCheck>EPSILON, "Rubble Generator: There is no sollution for this launch angle. tan of launch angle needs to be at least %f. Please increase the launch angle.", -simHeight / simDistance0);
-    if (launchAngleCheck <= EPSILON) {
+    if (launchAngleCheck <= EPSILON)
         return false;
-    }
 
     F32 initVelocity = xsqrt(gravity * simDistance0 * simDistance0 / (launchAngleCheck * (2.0f * cosLaunchAngle * cosLaunchAngle)));
     initVelY = initVelocity * sinLaunchAngle;
@@ -147,9 +144,8 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
 
     F32 hMax = simHeight + initVelY * initVelY / (2.0f * gravity);
     xASSERT_FMT_L(272, hMax>=0, "Rubble Generator: Calculated initial velocity for the rubble is not enough to go to the destination. This should never happen");
-    if (hMax < 0.0f) {
+    if (hMax < 0.0f)
         return false;
-    }
     inFlightTime = initVelY / gravity + xsqrt(2.0f * hMax / gravity);
 
     F32 V0x = initVelocity * cosLaunchAngle;
@@ -159,29 +155,25 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
 
     if (V0x < EPSILON) {
         xASSERT_FMT_L(291, energyLeftForBounces>EPSILON, "Rubble Generator: With this angle there is no energy left for bounces, please increase the Launch Angle. Another solution is increasing the height of Source");
-        if (energyLeftForBounces <= EPSILON) {
+        if (energyLeftForBounces <= EPSILON)
             return false;
-        }
         bounceCoef = 0.2f;
     }
     else if (simDistance1 < EPSILON) {
         bounceCoef = 0.0f;
     } else {
         xASSERT_FMT_L(307, energyLeftForBounces>EPSILON, "Rubble Generator: With this angle there is no energy left for bounces, please increase the Launch Angle. Another solution is increasing the height of Source");
-        if (energyLeftForBounces <= EPSILON) {
+        if (energyLeftForBounces <= EPSILON)
             return false;
-        }
 
         F32 c = gravity * simDistance1 / (2.0f * V0Endy * V0x);
         xASSERT_FMT_L(318, c>=0, "Rubble Generator: Somehow c<0 in bounce calculations. This should never happen!");
-        if (c < 0.0f) {
+        if (c < 0.0f)
             return false;
-        }
         bounceCoef = c / (1.0f + c);
         xASSERT_FMT_L(323, this->bounceCoef<0.8f, "Calculated bounce coefficient is too big. Please make Bounces distance ratio smaller");
-        if (bounceCoef >= 0.8f) {
+        if (bounceCoef >= 0.8f)
             return false;
-        }
     }
 
     totalBounceTime = 2.0f * V0Endy / gravity * (bounceCoef / (1.0f - bounceCoef));
@@ -209,9 +201,8 @@ bool zRubble::CalculateSimulationParameters(const xVec3* source, const xVec3* ta
     }
 
     F32 totalRotations = 2.0f * M_PI * rotations;
-    if (sphericalRubbleRotation) {
+    if (sphericalRubbleRotation)
         totalRotations += 0.5f * (rotationalVelocity * totalBounceTime);
-    }
 
     mInitialAngle = -totalRotations;
     mCurAngle = mInitialAngle;
@@ -268,9 +259,8 @@ void EventHandler(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBase
     zRubble* rubble = (zRubble*)to;
     switch (toEvent) {
     case eEventPickup:
-        if (rubble->GetParent() && rubble->GetParent()->IsFrozenObjectFountain()) {
+        if (rubble->GetParent() && rubble->GetParent()->IsFrozenObjectFountain())
             rubble->GetParent()->SignalDeactivated(rubble);
-        }
         rubble->SetTimeToDestroy(7.0f);
         rubble->SetPickedup(true);
         rubble->ReleaseCircle();
@@ -321,9 +311,8 @@ void zRubble::Init(U32 index, U32 randomModelID)
     zEntSimpleObj_Init(this, &fakeAsset, false, false);
     zEntSimpleObj_Setup(this);
 
-    if (!xModelInstStaticAlloc) {
+    if (!xModelInstStaticAlloc)
         xFAIL_ONCE_L(514, "%s", "Rubble don't every free the model they allocate, so this will potentially leak model instances");
-    }
 
     allocModel = model;
 
@@ -352,18 +341,16 @@ void zRubble::DeallocateDestructible()
 
     for (S32 i = 0; i < (S32)destructible->nstates; i++) {
         xModelInstance* model = destructible->dstates[i].model;
-        if (model) {
+        if (model)
             xModelInstanceFree_L(model, true, 553);
-        }
     }
     destructible = NULL;
 }
 
 bool zRubble::DestructibleInit(xDestructibleAsset* d_asset)
 {
-    if (destructible) {
+    if (destructible)
         DeallocateDestructible();
-    }
 #if DEBUG || RELEASE
     add_tweaks_destructible("Destructible");
 #endif
@@ -546,9 +533,8 @@ void zRubble::UpdateRubbleModel()
 void zRubble::SetupMeshCircle()
 {
     circle = xNavigationMeshAsset::GetFreeCircle();
-    if (!circle) {
+    if (!circle)
         return;
-    }
 
     xSphere sphere;
     xBoundGetSphere(sphere, bound);
@@ -593,12 +579,10 @@ void zRubble::SetSmashMePlease(bool smashMe)
 
 void zRubble::ReleaseCircle()
 {
-    if (!circle) {
+    if (!circle)
         return;
-    }
-    if (circle->mesh) {
+    if (circle->mesh)
         circle->mesh->RemoveCircle(circle);
-    }
     xNavigationMeshAsset::ReleaseCircle(circle);
     circle = NULL;
 }
@@ -715,9 +699,8 @@ void zRubble::Update(F32 dt)
         motionState = MS_SETTLED;
         moreFlags |= k_MORE_FLAGS_THROWABLE;
         HandleGroundHit(dt, 0, true);
-        if (NPCCollision) {
+        if (NPCCollision)
             SetupMeshCircle();
-        }
         break;
     case MS_SETTLED:
         break;
@@ -738,9 +721,8 @@ void zRubble::Reset()
     xGridRemove(&gridb);
     active = false;
     pickedup = false;
-    if (parent) {
+    if (parent)
         parent->SignalDeactivated(this);
-    }
     ReleaseCircle();
     NPCCollision = false;
     meltingTime = -1.0f;
@@ -762,9 +744,8 @@ void zRubbleGeneratorSceneSetup(zScene* scene)
     numActiveGenerators = 0;
     rubblePoolCount = 0;
 
-    if (scene->baseCount[eBaseTypeRubbleGenerator] == 0) {
+    if (scene->baseCount[eBaseTypeRubbleGenerator] == 0)
         return;
-    }
 
     U32 randomModelID = 0;
     zRubbleGenerator* current = (zRubbleGenerator*)scene->baseList[eBaseTypeRubbleGenerator];
@@ -779,9 +760,8 @@ void zRubbleGeneratorSceneSetup(zScene* scene)
     }
     xASSERT_FMT_L(1130, randomModelID != 0, "No models in rubble generator");
 
-    if (rubblePoolCount > zRubble_MAX_RUBBLES) {
+    if (rubblePoolCount > zRubble_MAX_RUBBLES)
         rubblePoolCount = zRubble_MAX_RUBBLES;
-    }
 
     rubblePool = new (eMemStaticType_0, eMemMgrTag_Rubble) zRubble[rubblePoolCount];
     for (U32 i = 0; i < rubblePoolCount; i++) {
@@ -847,9 +827,8 @@ void zRubbleGeneratorRender()
         zRubbleGenerator* current = (zRubbleGenerator*)xglobals->sceneCur->baseList[eBaseTypeRubbleGenerator];
         zRubbleGenerator* last = current + xglobals->sceneCur->baseCount[eBaseTypeRubbleGenerator];
         while (current < last) {
-            if (current->IsOn()) {
+            if (current->IsOn())
                 current->DebugRender();
-            }
             current++;
         }
     }
@@ -997,9 +976,8 @@ void zRubbleGenerator::Reset()
 {
     on = asset->flags & k_ZRUBBLEGENERATORASSET_START_ON;
     frozenObjectFountain = asset->flags & k_ZRUBBLEGENERATORASSET_FROZEN_OBJECT_FOUNTAIN;
-    if (frozenObjectFountain) {
+    if (frozenObjectFountain)
         on = true;
-    }
     if (on)
         numActiveGenerators++;
     nextSpawnTime = asset->spawnRate;
@@ -1018,9 +996,8 @@ void zRubbleGenerator::Spawn()
 
 void zRubbleGenerator::Spawn(const zRubbleMarker& from)
 {
-    if (spawnToCount == 0 || (frozenObjectFountain && !hitByFreezeRay)) {
+    if (spawnToCount == 0 || (frozenObjectFountain && !hitByFreezeRay))
         return;
-    }
 
     U32 spawnStatus[32], spawnStatusCount = 0;
     for (U32 i = 0; i < spawnToCount; i++) {
@@ -1032,9 +1009,8 @@ void zRubbleGenerator::Spawn(const zRubbleMarker& from)
         }
     }
 
-    if (spawnStatusCount == 0) {
+    if (spawnStatusCount == 0)
         return;
-    }
 
     U32 modelIndex = xrand_RandomChoice(modelUsedMask, modelUsedSetBits, asset->modelCount, (xRandomChoiceRule)asset->repeatType);
     xASSERT_FMT_L(1481, modelIndex < asset->modelCount, "Random choice is screwed up. This is really bad");
@@ -1144,9 +1120,8 @@ void zRubbleGenerator::SetupMarkers(U32 baseID, zRubbleMarker*& marker, U32& cou
 
 bool zRubbleGenerator::CheckSpawnStatus(RpAtomic* file, U32 which) const
 {
-    if (!file) {
+    if (!file)
         return false;
-    }
 
     xSphere sphere;
     sphere.center = spawnTo[which].pos;
@@ -1159,17 +1134,14 @@ bool zRubbleGenerator::CheckSpawnStatus(RpAtomic* file, U32 which) const
     bool hit = false;
     zRubbleHitCallback cb(&sphere, &hit);
     xGridCheckBound(colls_grid, bound, bound.qcd, cb);
-    if (hit) {
+    if (hit)
         return false;
-    }
     xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
-    if (hit) {
+    if (hit)
         return false;
-    }
     xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
-    if (hit) {
+    if (hit)
         return false;
-    }
 
     return true;
 }

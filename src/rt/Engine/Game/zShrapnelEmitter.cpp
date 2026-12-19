@@ -506,9 +506,8 @@ void zShrapnelEmitterSphere::spawn(const xMat4x3& mat, S32 amount)
         if (spawn_range > 0)
             amount += xrand_RandomInt32() % spawn_range;
     }
-    if (amount <= 0) {
+    if (amount <= 0)
         return;
-    }
     act->mat = mat;
 
     xVec3* dir_buffer = (xVec3*)xMEMPUSHTEMP_L(amount * sizeof(xVec3), 0, 555);

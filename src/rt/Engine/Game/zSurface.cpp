@@ -65,9 +65,8 @@ void zSurfaceInit()
 
             asset = (zSurfAssetIN*)xSTFindAssetByType('SURF', i, &size);
             xASSERT_L(79, asset);
-            if (asset == defaultAsset) {
+            if (asset == defaultAsset)
                 pDefaultSurface = surf;
-            }
             moprops->asset = asset;
 
             xBaseInit(surf, asset);
@@ -92,12 +91,10 @@ void zSurfaceInit()
                 xVALIDATE_L(106, moprops->uvfx[j].rot <= 360);
                 xVALIDATE_L(107, moprops->uvfx[j].rot >= 0);
                 // BUG: inverted clamps, before rot is copied
-                if (moprops->uvfx[j].rot <= 360.0f) {
+                if (moprops->uvfx[j].rot <= 360.0f)
                     moprops->uvfx[j].rot = 360.0f;
-                }
-                if (moprops->uvfx[j].rot >= 0.0f) {
+                if (moprops->uvfx[j].rot >= 0.0f)
                     moprops->uvfx[j].rot = 0.0f;
-                }
                 moprops->uvfx[j].rot = asset->uvfx[j].rot;
                 moprops->uvfx[j].rot_spd = asset->uvfx[j].rot_spd;
                 moprops->uvfx[j].trans = asset->uvfx[j].trans;
@@ -148,9 +145,8 @@ void zSurfaceRegisterMapper(U32 assetId)
         sMapper[sMapperCount] = (zMaterialMapAsset*)xSTFindAsset(assetId);
         xVALIDATE_L(173, sMapper[sMapperCount]);
 
-        if (sMapper[sMapperCount]) {
+        if (sMapper[sMapperCount])
             sMapperCount++;
-        }
     }
 }
 
@@ -184,9 +180,8 @@ xSurface* zSurfaceGetSurface(U32 mat_id)
 
                     for (U16 j = 0; j < nsurfs; j++) {
                         xSurface* surf = xSurfaceGetByIdx(j);
-                        if (surf->id == entry->surfaceAssetID) {
+                        if (surf->id == entry->surfaceAssetID)
                             return surf;
-                        }
                     }
                     DBprintf(DBML_DBG, "zSurfaceGetSurface: no mapping found for material %d.\n", entry->materialIndex);
                 }
@@ -201,15 +196,13 @@ xSurface* zSurfaceGetSurface(U32 oid, void* optr, xModelInstance* mptr)
 {
     xSurface* surf = NULL;
     if (optr) {
-        if (mptr) {
+        if (mptr)
             surf = mptr->Surf;
-        }
     } else {
         surf = zSurfaceGetSurface(oid);
     }
-    if (surf) {
+    if (surf)
         return surf;
-    }
 
     return pDefaultSurface;
 }
@@ -218,19 +211,16 @@ xSurface* zSurfaceGetSurface(const xSweptSphere* sphere)
 {
     if (sphere->hitIt || sphere->init_collide) {
         xSurface* surf = NULL;
-        if (sphere->optr && ((xBase*)sphere->optr)->baseType != eBaseTypeCollidable) {
+        if (sphere->optr && ((xBase*)sphere->optr)->baseType != eBaseTypeCollidable)
             xASSERT_L(274, sphere->optr == NULL || sphere->mptr != NULL);
-        }
         if (sphere->optr) {
-            if (sphere->mptr) {
+            if (sphere->mptr)
                 surf = sphere->mptr->Surf;
-            }
         } else {
             surf = zSurfaceGetSurface(sphere->oid);
         }
-        if (surf) {
+        if (surf)
             return surf;
-        }
     }
 
     return pDefaultSurface;
@@ -239,23 +229,20 @@ xSurface* zSurfaceGetSurface(const xSweptSphere* sphere)
 xSurface* zSurfaceGetSurface(const xCollis* coll)
 {
     xSurface* surf = NULL;
-    if (coll->optr && ((xBase*)coll->optr)->baseType != eBaseTypeCollidable) {
+    if (coll->optr && ((xBase*)coll->optr)->baseType != eBaseTypeCollidable)
         xASSERT_L(299, coll->optr == NULL || coll->mptr != NULL);
-    }
 
     if (coll->flags & k_HIT_IT) {
         if (coll->optr) {
-            if (coll->mptr) {
+            if (coll->mptr)
                 surf = coll->mptr->Surf;
-            }
         } else {
             surf = zSurfaceGetSurface(coll->oid);
         }
     }
 
-    if (surf) {
+    if (surf)
         return surf;
-    }
 
     return pDefaultSurface;
 }
@@ -347,14 +334,12 @@ inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
     texanim->txtr_animList = NULL;
 
     xGroup* grp = (xGroup*)texanim->group_ptr;
-    if (!grp) {
+    if (!grp)
         return;
-    }
 
     U32 num_items = xGroupGetCount(grp);
-    if (num_items < 1) {
+    if (num_items < 1)
         return;
-    }
 
     U32 amt = num_items * sizeof(RwTexture*);
     void* mem = xMEMALLOC_L(amt, 0, eMemMgrTag_Texture, 'SURF', 561);
@@ -367,9 +352,8 @@ inline void CacheTextureRefs(zSurfacePropTexAnim* texanim)
             continue;
         void* memptr = xSTFindAsset(aid_item);
         xASSERT_FMT_L(574, aid_item, "Texture Anim Asset '%s' not found", xSceneID2Name(xglobals->sceneCur, aid_item));
-        if (!memptr) {
+        if (!memptr)
             continue;
-        }
         RwTexture* txtr = (RwTexture*)memptr;
         texanim->txtr_animList[i] = txtr;
     }
@@ -385,14 +369,12 @@ void zSurfaceSetup(xSurface* s)
         for (S32 i = 0; i < 2; i++) {
             pp->texanim[i].group_ptr = NULL;
 
-            if (!pp->texanim[i].group) {
+            if (!pp->texanim[i].group)
                 continue;
-            }
             pp->texanim[i].group_ptr = zSceneFindObject(pp->texanim[i].group);
 
-            if (!pp->texanim[i].group_ptr) {
+            if (!pp->texanim[i].group_ptr)
                 continue;
-            }
 
             xASSERT_L(610, pp->texanim[i].group_ptr->baseType == eBaseTypeGroup);
 
@@ -508,9 +490,8 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
                     idx = 1;
                 p->texanim[idx].group = toParamWidget->id;
                 p->texanim[idx].group_ptr = toParamWidget;
-                if (p->texanim[idx].group_ptr) {
+                if (p->texanim[idx].group_ptr)
                     xASSERT_L(799, p->texanim[idx].group_ptr->baseType == eBaseTypeGroup);
-                }
             } else {
                 if (toParam[3] == 0.0f) {
                     p->texanim[0].group = 0;
@@ -629,10 +610,10 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
     xVec3 d;
 
     for (j = 0; j < 2; j++) {
-        if (j == 0 && !(moprops->uvfx_flags & UVANIM_FLAG_ON)) continue;
-        if (j == 1 && !(moprops->uvfx_flags & UVANIM_FLAG_ON2)) {
+        if (j == 0 && !(moprops->uvfx_flags & UVANIM_FLAG_ON))
             continue;
-        }
+        if (j == 1 && !(moprops->uvfx_flags & UVANIM_FLAG_ON2))
+            continue;
 
         switch (moprops->uvfx[j].mode) {
         case 0:
@@ -719,21 +700,19 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
     }
 
     for (j = 0; j < 2; j++) {
-        if (j == 0 && !(moprops->texanim_flags & SURF_TEXANIM_ON)) continue;
-        if (j == 1 && !(moprops->texanim_flags & SURF_TEXANIM_ON2)) {
+        if (j == 0 && !(moprops->texanim_flags & SURF_TEXANIM_ON))
             continue;
-        }
+        if (j == 1 && !(moprops->texanim_flags & SURF_TEXANIM_ON2))
+            continue;
 
         xGroup* g = (xGroup*)moprops->texanim[j].group_ptr;
-        if (!g) {
+        if (!g)
             continue;
-        }
         U32 max = xGroupGetCount(g);
         xASSERT_L(1083, max > 0);
         xASSERT_L(1084, max < 0xFFFFFF);
-        if (max < 1) {
+        if (max < 1)
             continue;
-        }
 
         if (moprops->texanim[j].mode == 0) {
             moprops->texanim[j].frame += moprops->texanim[j].speed * dt;
@@ -757,8 +736,7 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
             }
         }
 
-        if (moprops->texanim[j].group_idx >= max) {
+        if (moprops->texanim[j].group_idx >= max)
             moprops->texanim[j].group_idx = 0;
-        }
     }
 }

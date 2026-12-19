@@ -281,11 +281,12 @@ void zNPCProjectileGrub::Collide(const xVec3& dpos, F32)
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         const xSphere* extra_spheres[zPlayer::MAX_EXTRA_SPHERES];
         S32 num_spheres = CURPLAYERS[i]->GetCollisionSpheres(extra_spheres);
-        for (S32 j = 0; j < num_spheres; j++)
+        for (S32 j = 0; j < num_spheres; j++) {
             if (xSweptSphereToSphere(&sws, extra_spheres[j])) {
                 Explode(true, CURPLAYERS[i]);
                 return;
             }
+        }
     }
 
     xClumpColl_RestoreFilterFlags(old_filter_flags);

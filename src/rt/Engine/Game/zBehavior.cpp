@@ -111,9 +111,8 @@ bool zBehaviorManager::systemEvent(xBase* from, xBase* to, U32 to_event, const F
     xASSERT_L(142, curBehavior);
 
     if (curBehavior) {
-        if (curBehavior->systemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id)) {
+        if (curBehavior->systemEvent(from, to, to_event, to_param, to_param_widget, to_param_widget_id))
             return true;
-        }
     }
     behavior_node* node = behaviorEndOfList;
     while (node != &behaviorList) {
@@ -230,18 +229,16 @@ bool zBehaviorManager::IsFrozen()
 
 void zBehaviorManager::nuke(xEnt*, xVec3* sourcePos, F32 inTime, F32 inRadius, F32 outRadius)
 {
-    if (!xEntIsEnabled(getOwner())) {
+    if (!xEntIsEnabled(getOwner()))
         return;
-    }
 
     zNPCCommon* npc = (zNPCCommon*)getCurrentBehavior()->getOwner();
-    if (npc->get_instance()->ShouldIgnoreAllDamage()) {
+    if (npc->get_instance()->ShouldIgnoreAllDamage())
         return;
-    }
 
     F32 outRadius2 = xsqr(outRadius);
-    if (!behaviorNuke) return;
-
+    if (!behaviorNuke)
+        return;
     F32 inRadius2 = xsqr(inRadius);
 
     if (getFrozenBehavior() && getFrozenBehavior() == getCurrentBehavior()) {
@@ -300,9 +297,8 @@ bool zBehaviorManager::IsInDamageBehavior()
 
 void zBehaviorManager::damage(zCombatDamageInfo& damageInfo)
 {
-    if (!xEntIsEnabled(getOwner())) {
+    if (!xEntIsEnabled(getOwner()))
         return;
-    }
 
     zNPCCommon* npcOwner = (zNPCCommon*)getOwner();
 
@@ -320,13 +316,11 @@ void zBehaviorManager::damage(zCombatDamageInfo& damageInfo)
         blocked = getCurrentBehavior()->damage(damageInfo);
     }
 
-    if (getShieldBehavior() && getCurrentBehavior() == getShieldBehavior()) {
+    if (getShieldBehavior() && getCurrentBehavior() == getShieldBehavior())
         getCurrentBehavior()->damage(damageInfo);
-    }
 
-    if (damageInfo.source != zHS_LASERBEAM && !getCurrentBehavior()->DamageTransitionAllowable()) {
+    if (damageInfo.source != zHS_LASERBEAM && !getCurrentBehavior()->DamageTransitionAllowable())
         return;
-    }
 
     if ((getDamageBehavior() || getProjectileBehavior()) && !blocked) {
         ResetTransients(true);
@@ -342,9 +336,8 @@ void zBehaviorManager::damage(zCombatDamageInfo& damageInfo)
             case zHR_InstaThaw:
                 if (getProjectileBehavior()) {
                     getCurrentBehavior()->behaviorFlags &= ~zBEHAVIORFLAG_Uninterruptable;
-                    if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer) {
+                    if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer)
                         zOneLinerSystemPlay((zPlayer*)damageInfo.from, (zOneLinerTypes)5);
-                    }
 
                     RunDamageBehavior(getProjectileBehavior(), damageInfo);
                 } else {
@@ -399,20 +392,17 @@ void zBehaviorManager::damage(zCombatDamageInfo& damageInfo)
                 break;
 
             case zHR_FlyBack:
-                if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer) {
+                if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer)
                     zOneLinerSystemPlay((zPlayer*)damageInfo.from, (zOneLinerTypes)5);
-                }
                 RunDamageBehavior(getProjectileBehavior(), damageInfo);
                 break;
 
             case zHR_FlyBackFar:
-                if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer) {
+                if (damageInfo.from && damageInfo.from->baseType == eBaseTypePlayer)
                     zOneLinerSystemPlay((zPlayer*)damageInfo.from, (zOneLinerTypes)5);
-                }
 
-                if (zThrowableSystemFindRunningThrow(getOwner()) == -1) {
+                if (zThrowableSystemFindRunningThrow(getOwner()) == -1)
                     damageInfo.knockback.x *= 4.0f, damageInfo.knockback.y *= 2.0f, damageInfo.knockback.z *= 4.0f;
-                }
 
                 RunDamageBehavior(getProjectileBehavior(), damageInfo);
                 break;
@@ -448,13 +438,11 @@ bool zBehaviorManager::TestForJumpBehaviorChange(F32)
     zEntTrigger* isectrigger = zSpecialTriggersTree::IntersectingSphere(npcPos, npc->bound.sph.r, eJumpVolume, eNPCJumpVolume);
     if (!npc->inJumpVolume && isectrigger) {
         npc->inJumpVolume = true;
-        if (!getCurrentBehavior()->JumpTransitionAllowable()) {
+        if (!getCurrentBehavior()->JumpTransitionAllowable())
             return false;
-        }
 
-        if (!zSpecialTriggersTree::xEntIntersectsJumpTrigger(*npc, *isectrigger, npc->frame->mat.at, landPoint, NULL, NULL)) {
+        if (!zSpecialTriggersTree::xEntIntersectsJumpTrigger(*npc, *isectrigger, npc->frame->mat.at, landPoint, NULL, NULL))
             return false;
-        }
 
         zMeshPosition localMeshPos = npc->navigation_behavior->GetMeshPosition();
         bool result = localMeshPos.UpdatePositionAutoY(landPoint, *npc);
@@ -477,30 +465,25 @@ bool zBehaviorManager::TestForJumpBehaviorChange(F32)
         PushTransient(getJumpBehavior(), &tranData);
         return true;
     }
-    if (npc->inJumpVolume && !isectrigger) {
+    if (npc->inJumpVolume && !isectrigger)
         npc->inJumpVolume = false;
-    }
     return false;
 }
 
 bool zBehaviorManager::TestForShieldBehaviorChange(F32)
 {
-    if (!getCurrentBehavior()->DodgeTransitionAllowable()) {
+    if (!getCurrentBehavior()->DodgeTransitionAllowable())
         return false;
-    }
 
-    if (!getShieldBehavior()) {
+    if (!getShieldBehavior())
         return false;
-    }
 
-    if (!((zNPCCommon*)getCurrentBehavior()->getOwner())->ShieldHasEnergyToDeploy()) {
+    if (!((zNPCCommon*)getCurrentBehavior()->getOwner())->ShieldHasEnergyToDeploy())
         return false;
-    }
     xVec3 poi;
     U32 shieldDir = zNPCDodgeListGetDodgeDirection(getCurrentBehavior()->getOwner(), poi);
-    if (shieldDir == 0) {
+    if (shieldDir == 0)
         return false;
-    }
 
     return false;
 }
@@ -526,9 +509,8 @@ bool zBehaviorManager::TestForDeathVolumeBehaviorChange(F32)
         dmInfo.hitLocation = xVec3::m_Null;
         dmInfo.direction = xVec3::m_Null;
 
-        if (getCurrentBehavior() != getProjectileBehavior() && getCurrentBehavior() != getThrowBehavior()) {
+        if (getCurrentBehavior() != getProjectileBehavior() && getCurrentBehavior() != getThrowBehavior())
             damage(dmInfo);
-        }
 
         npc->deliver_damage(dmInfo);
         return true;
@@ -602,9 +584,8 @@ void zBehaviorManager::update(F32 dt)
         xASSERT_L(866, transient);
         transient->updateBehavior(dt);
 
-        if (originalTotal != transientTotal) {
+        if (originalTotal != transientTotal)
             return;
-        }
 
         if (testForCompleteChange(dt))
             return;
@@ -645,9 +626,8 @@ void zBehaviorManager::addBehavior(behavior* new_behavior, S32 priority)
             inserted_node->previous = pre;
             inserted_node->next = post;
 
-            if (post) {
+            if (post)
                 post->previous = inserted_node;
-            }
 
             behaviorEndOfList = behaviorList.next;
             while (behaviorEndOfList->next)
@@ -665,9 +645,8 @@ void zBehaviorManager::addBehavior(behavior* new_behavior, S32 priority)
 void zBehaviorManager::setBehavior(behavior* new_behavior)
 {
     behavior* prevBehavior = getCurrentBehavior();
-    if (prevBehavior && (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable)) {
+    if (prevBehavior && (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable))
         return;
-    }
 
     ResetTransients(false);
 
@@ -769,22 +748,19 @@ bool behavior::inAnimState(const char* state, F32 look_ahead, xModelInstance* mo
 
 bool behavior::inAnimStateRange(U32 stateIDstart, U32 stateIDend, F32 look_ahead, xModelInstance* model) const
 {
-    if (!model) {
+    if (!model)
         model = owner->model;
-    }
 
     xAnimState* astate = model->Anim->Single->State;
-    if (!astate) {
+    if (!astate)
         return false;
-    } else if (astate->ID < stateIDstart) {
+    else if (astate->ID < stateIDstart)
         return false;
-    } else if (astate->ID > stateIDend) {
+    else if (astate->ID > stateIDend)
         return false;
-    }
 
-    if (look_ahead <= 0.0f) {
+    if (look_ahead <= 0.0f)
         return true;
-    }
 
     switch (astate->Flags & AnimState_EndMask) {
     case AnimState_EndStop:
@@ -805,20 +781,17 @@ bool behavior::inAnimState(U32 stateID, F32 look_ahead, xModelInstance* model) c
 {
     xASSERT_L(1175, ( owner &&"Did you forget to add the state with addBehavior in the constructor?" ));
 
-    if (!model) {
+    if (!model)
         model = owner->model;
-    }
 
     xAnimState* astate = model->Anim->Single->State;
-    if (!astate) {
+    if (!astate)
         return false;
-    } else if (stateID != astate->ID) {
+    else if (stateID != astate->ID)
         return false;
-    }
 
-    if (look_ahead <= 0.0f) {
+    if (look_ahead <= 0.0f)
         return true;
-    }
 
     switch (astate->Flags & AnimState_EndMask) {
     case AnimState_EndStop:
@@ -842,20 +815,17 @@ bool behavior::isAnimStateStopped(const char* state, xModelInstance* model) cons
 
 bool behavior::isAnimStateStopped(U32 stateID, xModelInstance* model) const
 {
-    if (!model) {
+    if (!model)
         model = owner->model;
-    }
 
     xAnimState* astate = model->Anim->Single->State;
-    if (!astate) {
+    if (!astate)
         return false;
-    } else if (stateID != astate->ID) {
+    else if (stateID != astate->ID)
         return false;
-    }
 
-    if (astate->Flags & AnimState_EndMask) {
+    if (astate->Flags & AnimState_EndMask)
         return false;
-    }
     return model->Anim->Single->Time >= astate->Data->Duration && model->Anim->Single->CurrentSpeed == 0.0f;
 }
 
@@ -881,9 +851,8 @@ F32 behavior::getAnimTime()
 
 void behavior::setAnimState(U32 new_stateID, F32 blend, xModelInstance* model)
 {
-    if (!model) {
+    if (!model)
         model = owner->model;
-    }
     xAnimTransition* transition = xAnimTempTransitionAlloc();
     if (0.0f == blend) {
         transition->BlendRecip = 0.0f;
@@ -893,9 +862,8 @@ void behavior::setAnimState(U32 new_stateID, F32 blend, xModelInstance* model)
     transition->Dest = xAnimTableGetStateID(model->Anim->Table, new_stateID);
 
     xASSERT_FMT_L(1270, (transition->Dest), "0x%08x - destination state doesn't exists, fix me now !", new_stateID);
-    if (transition->Dest) {
+    if (transition->Dest)
         xAnimPlayStartTransition(model->Anim, transition);
-    }
     zNPC_STORE_ANIM_CHANGE((zNPCCommon*)owner);
 }
 
@@ -911,9 +879,8 @@ void behavior::setAnimState(const char* new_state, F32 blend, F32 dest_time, xMo
 
 void behavior::setAnimState(U32 new_stateID, F32 blend, F32 dest_time, xModelInstance* model)
 {
-    if (!model) {
+    if (!model)
         model = owner->model;
-    }
     xAnimTransition* transition = xAnimTempTransitionAlloc();
     if (0.0f == blend) {
         transition->BlendRecip = 0.0f;
@@ -924,17 +891,15 @@ void behavior::setAnimState(U32 new_stateID, F32 blend, F32 dest_time, xModelIns
     transition->DestTime = dest_time;
 
     xASSERT_FMT_L(1304, (transition->Dest), "%d - destination state doesn't exists, fix me now !", new_stateID);
-    if (transition->Dest) {
+    if (transition->Dest)
         xAnimPlayStartTransition(model->Anim, transition);
-    }
     zNPC_STORE_ANIM_CHANGE((zNPCCommon*)owner);
 }
 
 bool behavior::hasAnimEnded(xModelInstance* model)
 {
-    if (!model) {
+    if (!model)
         model = owner->model;
-    }
 
     xAnimState* astate = model->Anim->Single->State;
 
@@ -989,9 +954,8 @@ void behavior::replaceTest(behavior* oldDestBehavior, testFunc oldTestFunc, beha
 {
     testNode* node = &testList;
     while (node) {
-        if (node->changeToBehavior == oldDestBehavior && node->testFunction == oldTestFunc) {
+        if (node->changeToBehavior == oldDestBehavior && node->testFunction == oldTestFunc)
             break;
-        }
 
         node = node->next;
     }
@@ -1058,23 +1022,20 @@ behavior* behavior::runTests(F32 seconds)
     while (node) {
         xASSERT_L(1461, node);
 
-        if (node->waitTime) {
+        if (node->waitTime)
             node->remainingTime -= seconds;
-        }
 
         while (node->remainingTime <= 0.0f) {
-            if (node->waitTime) {
+            if (node->waitTime)
                 node->remainingTime += node->waitTime;
-            }
 
             if (node->testFunction(owner, this, node->changeToBehavior)) {
                 zBEHAVIOR_LOG(this, node->description, " is TRUE");
                 return node->changeToBehavior;
             }
 
-            if (!node->waitTime) {
+            if (!node->waitTime)
                 break;
-            }
         }
 
         node = node->next;
@@ -1101,9 +1062,8 @@ behavior::behavior()
 
 bool behavior::isAttackState()
 {
-    if (behaviorFlags & zBEHAVIORFLAG_Attack) {
+    if (behaviorFlags & zBEHAVIORFLAG_Attack)
         return true;
-    }
     return false;
 }
 
@@ -1111,9 +1071,8 @@ void zBehaviorManager::PushTransient(behavior* pushTransient, zTransientNodeData
 {
     behavior* prevBehavior = getCurrentBehavior();
     xASSERT_L(1529, prevBehavior);
-    if (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable) {
+    if (prevBehavior->behaviorFlags & zBEHAVIORFLAG_Uninterruptable)
         return;
-    }
     xASSERT_L(1533, pushTransient);
     xASSERT_L(1534, transientTotal < transientMax);
 
@@ -1177,9 +1136,8 @@ void zBehaviorManager::ResetTransients(bool enterCurBehavior)
 {
     while (transientTotal > 0) {
         behavior* prevBehavior = NULL;
-        if (transientTotal > 0) {
+        if (transientTotal > 0)
             prevBehavior = transientBehavior[transientTotal - 1].transient;
-        }
 
         xASSERT_L(1637, prevBehavior);
         xASSERT_L(1638, behaviorCurrentNonTransient);

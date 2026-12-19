@@ -77,9 +77,8 @@ zHeistDistractionObject::zHeistDistractionObject(zHeistDistractionObjectAsset* t
     else
         link = NULL;
 
-    if (!heistDistractionObjectManager) {
+    if (!heistDistractionObjectManager)
         zHeistManager::Create();
-    }
 
     xASSERT_L(101, heistDistractionObjectManager);
     objectArrayIdx = heistDistractionObjectManager->AddToObjectCount();
@@ -145,9 +144,8 @@ void zHeistDistractionObject::Update(F32 dt)
     }
 
     logoAlpha = zIcon_GetNewAlpha(logoAlpha, dt, trigger->frame->mat.pos, activated && !interactingPlayer, 40.0f);
-    if (!available) {
+    if (!available)
         logoAlpha *= 0.8f;
-    }
     for (S32 i = 0; i < CURPLAYERS.size() && !interactingPlayer; i++) {
         StartInteracting((zCommonPlayer*)CURPLAYERS[i]);
     }
@@ -185,9 +183,8 @@ void zHeistDistractionObjectManager::Update(F32)
 void zHeistDistractionObjectManager::RegisterObject(zHeistDistractionObject* regObj)
 {
     if (regObj) {
-        if (!objectArray) {
+        if (!objectArray)
             objectArray = (zHeistDistractionObject**)xMEMALLOC_L(objectCount * sizeof(zHeistDistractionObject*), 0, eMemMgrTag_Heists, 0, 229);
-        }
         InsertObject(regObj, regObj->GetObjectArrayIdx());
     }
 }

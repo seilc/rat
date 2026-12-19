@@ -204,8 +204,9 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             items[activeItem]->Signal(eEventUIFocusOn_Select);
 
             items[activeItem]->Signal(eEventSuccess);
-        } else
+        } else {
             items[activeItem]->Signal(eEventFailure);
+        }
         break;
 
     case eEventUISignalDown:
@@ -224,8 +225,9 @@ bool zUICustomArtworkManager::HandleEvent(xBase* from, U32 toEvent, const F32*, 
             items[activeItem]->Signal(eEventUIFocusOn_Select);
 
             items[activeItem]->Signal(eEventSuccess);
-        } else
+        } else {
             items[activeItem]->Signal(eEventFailure);
+        }
         break;
 
     case eEventUISignalEnlargeWindow:

@@ -171,14 +171,16 @@ void zButtonMasherMashChecker::Update(F32 dt)
             zEntEvent(this, eEventHighRateThreshold);
         }
         else if (curRate + retRate > asset->medRateThreshold) {
-        } else if (curRate + retRate > asset->lowRateThreshold) {
+        }
+        else if (curRate + retRate > asset->lowRateThreshold) {
             zEntEvent(this, eEventLowRateThreshold);
         } else {
             zEntEvent(this, eEventNoRateThreshold);
         }
     } else {
         if (curRate + retRate > asset->highRateThreshold) {
-        } else if (curRate + retRate > asset->medRateThreshold) {
+        }
+        else if (curRate + retRate > asset->medRateThreshold) {
             zEntEvent(this, eEventMedRateThreshold);
         }
         else if (curRate + retRate > asset->lowRateThreshold) {

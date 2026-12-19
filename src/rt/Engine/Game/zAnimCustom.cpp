@@ -96,9 +96,8 @@ void zAnimCustomReset()
 
 void zAnimCustomAdd(U32 id, xAnimFile* data, bool hasPhysics)
 {
-    if (!data) {
+    if (!data)
         return;
-    }
     if (hasPhysics) {
         data->FileFlags |= AnimFile_PhysicsX | AnimFile_PhysicsZ;
         xAnimCalcPhysicsData(data, data);

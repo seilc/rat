@@ -121,15 +121,13 @@ void zRatOnBallForces::Update(zMiniGameRatOnBallPlayer* player, xMat4x3* directi
     stickVec.y = directionMat->at.y * accel;
     stickVec.z = directionMat->at.z * accel;
 
-    if (ourPlayer->GetActivePickup() == 5) {
+    if (ourPlayer->GetActivePickup() == 5)
         stickVec.assign(0.0f, 0.0f, 0.0f);
-    }
 
     velocity = stickVec;
 
-    if (ourPlayer->GetActivePickup() == 5) {
+    if (ourPlayer->GetActivePickup() == 5)
         turboVec.assign(0.0f, 0.0f, 0.0f);
-    }
     velocity += turboVec;
 
     F32 decel = PLAYER_TURBO_DECEL * dt;
@@ -194,9 +192,8 @@ void zMiniGameRatOnBallPlayer::DebugHacks()
 
 void zMiniGameRatOnBallPlayer::Rumble(U32 rumbleType)
 {
-    if (!Get_humanPlayer() || !pad) {
+    if (!Get_humanPlayer() || !pad)
         return;
-    }
     xRumble::Manager::Get().Add(pad->GetXPad(), &rumbleEffects[rumbleType]);
 }
 
@@ -236,12 +233,10 @@ void zMiniGameRatOnBallPlayer::Init(xEntAsset* asset)
 
 void zMiniGameRatOnBallPlayer::BeginUpdate(F32 dt)
 {
-    if (!globals.mgManager->GetCurrentGame()->ShouldUpdatePlayer()) {
+    if (!globals.mgManager->GetCurrentGame()->ShouldUpdatePlayer())
         return;
-    }
-    if (dt < EPSILON) {
+    if (dt < EPSILON)
         return;
-    }
     if (!isAI) {
         if (GetControlOff()) {
             playerInput.Clear();
@@ -281,23 +276,20 @@ void zMiniGameRatOnBallPlayer::UpdateTurbo(F32 dt)
     turboTimer -= dt;
     if (!isAI && turboTimer <= 0.0f) {
         zPad* pad = GetPlayerInput().GetPad();
-        if (pad && pad->On(k_XPAD_A)) {
+        if (pad && pad->On(k_XPAD_A))
             UseTurbo();
-        }
     }
 
     xVec3 turboVec = forces.GetTurbo();
     F32 len2 = turboVec.length2();
-    if (len2 > 0.85f * PLAYER_TURBO) {
+    if (len2 > 0.85f * PLAYER_TURBO)
         zFX::light_dust::emit(frame->mat.pos, *xEntGetUpDirection(this), turbo_emit_remaining, g_O3, dt, &turbo_config);
-    }
 }
 
 void zMiniGameRatOnBallPlayer::UseTurbo()
 {
-    if (GetActivePickup() == 6) {
+    if (GetActivePickup() == 6)
         return;
-    }
 
     if (GetActivePickup() == 3)
         turboTimer = 0.0f;
@@ -311,9 +303,8 @@ void zMiniGameRatOnBallPlayer::UseTurbo()
 
 void zMiniGameRatOnBallPlayer::UseAITurbo()
 {
-    if (GetActivePickup() == 6) {
+    if (GetActivePickup() == 6)
         return;
-    }
     if (GetActivePickup() == 3) {
         turboTimer = 0.0f;
 
@@ -333,9 +324,8 @@ void zMiniGameRatOnBallPlayer::UseAITurbo()
 void zMiniGameRatOnBallPlayer::UpdateUIMarker(bool onff)
 {
     if (onff && !isAI) {
-        if (!uiMarker) {
+        if (!uiMarker)
             return;
-        }
         zEntEvent(uiMarker, eEventVisible);
 
         xVec3 worldPos = *xEntGetPos(this);
@@ -347,8 +337,9 @@ void zMiniGameRatOnBallPlayer::UpdateUIMarker(bool onff)
         uiMarker->current.x = screenPos.x;
         uiMarker->current.y = screenPos.y;
     }
-    else if (uiMarker)
+    else if (uiMarker) {
         zEntEvent(uiMarker, eEventInvisible);
+    }
 }
 
 void zMiniGameRatOnBallPlayer::UpdateUI(F32)
@@ -391,9 +382,8 @@ void zMiniGameRatOnBallPlayer::UpdateUI(F32)
         uiImageIdx = 6;
         break;
     }
-    if (uiImageIdx >= 0 && uiImage[uiImageIdx]) {
+    if (uiImageIdx >= 0 && uiImage[uiImageIdx])
         zEntEvent(uiImage[uiImageIdx], eEventVisible);
-    }
 }
 
 void zMiniGameRatOnBallPlayer::UpdateDead(F32)
@@ -416,9 +406,8 @@ void zMiniGameRatOnBallPlayer::UpdateRespawningPause(F32 dt)
         lifeState = 0;
 
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_RESPAWN"));
-        if (soundGroupHandle) {
+        if (soundGroupHandle)
             xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(this));
-        }
         if (!isAI)
             StartUIMarker();
     }
@@ -455,9 +444,8 @@ void zMiniGameRatOnBallPlayer::UpdateActive(F32 dt)
     xVec3 vecToUs = *xEntGetPos(this);
     if (vecToUs.length() > arenaRadius + 1.0f) {
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_OFF_EDGE"));
-        if (soundGroupHandle) {
+        if (soundGroupHandle)
             xSndMgrPlay(soundGroupHandle, 0, xEntGetPos(this));
-        }
 
         lives--;
         if (deathPGen) {
@@ -643,9 +631,8 @@ void zMiniGameRatOnBallPlayer::SceneSetupParticles(S32 idx)
 
     U32 pGenID = xStrHash(pGenName[idx]);
     xBase* ent = zSceneFindObject(pGenID);
-    if (ent) {
+    if (ent)
         xASSERT_L(868, ent->baseType == eBaseTypeParticleGenerator);
-    }
 
     U32 entID = xStrHash(entName[idx]);
     deathPGen = (zParticleGeneratorEarthDust*)ent;
@@ -698,9 +685,8 @@ void zMiniGameRatOnBallPlayer::Depenetrate(zMiniGameRatOnBallPlayer* awayFrom)
 
 void zMiniGameRatOnBallPlayer::ApplyPickup(S32 applyPickup, F32 activeTime)
 {
-    if (activePickupType != -1) {
+    if (activePickupType != -1)
         return;
-    }
 
     switch (applyPickup) {
     case 0:
@@ -780,9 +766,8 @@ void zMiniGameRatOnBallAI::Reset()
     aiTurboDistance = 2.0f * xurand() + 1.0f;
 
     aiTurboAngle = 1.0f - 0.75f * xurand();
-    if (aiTurboAngle > 0.75f) {
+    if (aiTurboAngle > 0.75f)
         aiTurboAngle = 0.75f;
-    }
     aiTurboChance = 0.6f * xurand() + 0.2f;
 }
 
@@ -794,9 +779,8 @@ void zMiniGameRatOnBallAI::ReevaluateTarget()
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
         zMiniGameRatOnBallPlayer* testTarget = (zMiniGameRatOnBallPlayer*)CURPLAYERS[i];
         if (testTarget != ourPlayer) {
-            if (testTarget->IsActive()) {
+            if (testTarget->IsActive())
                 tlist[total++] = testTarget;
-            }
         }
     }
 
@@ -814,15 +798,13 @@ void zMiniGameRatOnBallAI::ReevaluateTarget()
 void zMiniGameRatOnBallAI::Update(F32 dt)
 {
     reevaluateTargetTimer -= dt;
-    if (reevaluateTargetTimer <= 0.0f || !target || !target->IsActive()) {
+    if (reevaluateTargetTimer <= 0.0f || !target || !target->IsActive())
         ReevaluateTarget();
-    }
 
     xVec3 targetPos;
     targetPos.assign(0.0f, 0.0f, 0.0f);
-    if (target) {
+    if (target)
         targetPos = *xEntGetPos(target);
-    }
 
     F32 arenaRadius = ((zMiniGameRatOnBall*)zMiniGameBase::GetGame())->GetArenaRadius();
     F32 arenaBufferRadius = ((zMiniGameRatOnBall*)zMiniGameBase::GetGame())->GetArenaBufferRadius();
@@ -843,8 +825,7 @@ void zMiniGameRatOnBallAI::Update(F32 dt)
     ApplyAngleDiff(&ourPlayer->frame->mat, angleDiff, dt, PLAYER_TURN_SPEED);
 
     if (target && distToTarget <= aiTurboDistance) {
-        if (toTargetVec.dot(ourPlayer->frame->mat.at) >= aiTurboAngle && xurand() < aiTurboChance) {
+        if (toTargetVec.dot(ourPlayer->frame->mat.at) >= aiTurboAngle && xurand() < aiTurboChance)
             ourPlayer->UseAITurbo();
-        }
     }
 }

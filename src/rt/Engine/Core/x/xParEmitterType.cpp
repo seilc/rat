@@ -347,9 +347,8 @@ inline void ocircle_emit(xPar& p, xParEmitterAsset& a, F32, F32 radius)
     p.m_vel.Scale(a.e_circle.dir, a.vel.y);
     xParEmitterAngleVariation(&p, &a);
 
-    if (a.e_circle.deflection != 0.0f) {
+    if (a.e_circle.deflection != 0.0f)
         p.m_vel.AddScale(offset, radius * a.e_circle.deflection);
-    }
 }
 
 }
@@ -538,9 +537,8 @@ inline void transform_ent_bone(xVec3& loc, xVec3& vel, const xParEmitterAsset& a
         }
     } else {
         loc.Add(mat.pos, region.offset);
-        if (region.flags & 0x4) {
+        if (region.flags & 0x4)
             loc.y = region.offset.y;
-        }
     }
     if (region.flags & 0x4)
         loc.y = region.offset.y;
@@ -580,9 +578,8 @@ void xParEmitterEmitEntBone(xPar* p, xParEmitterAsset* a, F32, const xMat4x3& ma
     xVec3 offset = get_random_offset(region, mat);
     p->m_pos += offset;
 
-    if (region.deflection != 0.0f) {
+    if (region.deflection != 0.0f)
         p->m_vel.AddScale(offset, region.deflection);
-    }
 
     xParEmitterAngleVariation(p, a);
 }
@@ -600,9 +597,8 @@ void xParEmitterEmitEntBound(xPar* p, xParEmitterAsset* a, F32, const xEnt* ent)
     xVec3 offset = get_random_offset(ent->bound, region.expand, region.type);
     p->m_pos.Add(mat.pos, offset);
 
-    if (region.deflection != 0.0f) {
+    if (region.deflection != 0.0f)
         p->m_vel.AddScale(offset, region.deflection);
-    }
 
     xParEmitterAngleVariation(p, a);
 }

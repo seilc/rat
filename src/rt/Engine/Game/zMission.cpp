@@ -177,11 +177,10 @@ const char* zTask::GetTxtTaskAvailable()
 const char* zTask::GetTxtRequired()
 {
     static char* taskTxt[] = { "Required", "Bonus" };
-    if (asset->required) {
+    if (asset->required)
         return taskTxt[0];
-    } else {
+    else
         return taskTxt[1];
-    }
 }
 #endif
 
@@ -249,9 +248,8 @@ void zMission::DumpLog()
             found = true;
         }
     }
-    if (!found) {
+    if (!found)
         printf("No required missions.\n");
-    }
 
     found = false;
     for (S32 i = 0; i < MAX_MISSION_TASKS; i++) {
@@ -287,9 +285,8 @@ static void zMissionDumpALog(const tweak_info&)
 void zMission::AddStaticTweaks()
 {
     static bool alreadyAdded = false;
-    if (alreadyAdded) {
+    if (alreadyAdded)
         return;
-    }
     static const tweak_callback cb_dump_a_log = { zMissionDumpALog };
     const char* prefix = "Missions|";
     xAUTOTWEAK_MESSAGE(prefix, "Current Status", "Log!", &cb_dump_a_log, NULL, 0, false);
@@ -344,9 +341,8 @@ void zMission::HandleEvent(xBase*, U32 toEvent, const F32*, xBase*, U32)
 
 void zMission::TestForUnlocking()
 {
-    if (missionStatus != eMS_Locked) {
+    if (missionStatus != eMS_Locked)
         return;
-    }
 
     for (S32 i = 0; i < MAX_REQUIRED_MISSIONS; i++) {
         zMission* rq = requiredMission[i];
@@ -364,21 +360,18 @@ void zMission::TestForUnlocking()
 
 void zMission::TestForCompletion()
 {
-    if (missionStatus == eMS_Completed) {
+    if (missionStatus == eMS_Completed)
         return;
-    }
 
-    if (missionStatus == eMS_Locked) {
+    if (missionStatus == eMS_Locked)
         return;
-    }
 
     for (S32 i = 0; i < MAX_MISSION_TASKS; i++) {
         zTask* task = missionTask[i];
         if (task) {
             if (task->asset->required) {
-                if (task->available == eTS_Unavailable) {
+                if (task->available == eTS_Unavailable)
                     return;
-                }
 
                 if (task->completionStatus != eTCS_Completed)
                     return;

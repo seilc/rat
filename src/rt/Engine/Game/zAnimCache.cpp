@@ -28,9 +28,8 @@ void fillInCache(zAnimCacheEntry* cacheEntry, RpAtomic* model, F32 startTime, F3
     xVec3 tempPositions[IANIM_MAX_BONES];
     xQuat tempQuats[IANIM_MAX_BONES];
     xMat4x3 tempMats[IANIM_MAX_BONES];
-    if (endTime < 0.0f) {
+    if (endTime < 0.0f)
         endTime = cacheEntry->animFile->Duration;
-    }
     currentCacheIndex += (U32)std::ceilf((endTime - startTime) / (1.0f / 240.0f));
     xASSERT_FMT_L(51, currentCacheIndex <= kMaxSamples, "The animation cache size needs to be increased to at least %i", currentCacheIndex);
     xVec3* currentCachePos = cacheEntry->data;
@@ -56,9 +55,8 @@ void zAnimCacheCreateData(zCombatAttack* attackTableStates, U32 attackTableCount
 {
     xASSERT_FMT_L(84, attackTableStates && animPlay, "Invalid data passed into zAnimCacheCreateData");
     for (U32 i = 0; i < attackTableCount; i++) {
-        if (attackTableStates[i].effect != zAE_SIMPLE_STREAK) {
+        if (attackTableStates[i].effect != zAE_SIMPLE_STREAK)
             continue;
-        }
         for (U32 j = 0; j < MAX_EFFECT_BONES; j++) {
             attackTableStates[i].effectBones[j].positionCache = NULL;
             if (attackTableStates[i].effectBones[j].bone != 0xFFFF) {

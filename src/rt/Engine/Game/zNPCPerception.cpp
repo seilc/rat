@@ -49,9 +49,8 @@ void zNPCPerceptionTarget::SetEnt(xEnt* inEnt)
     targetEnt = inEnt;
 #if DEBUG
     const char* name = xSTAssetName(targetEnt);
-    if (name) {
+    if (name)
         strcpy(description, name);
-    }
 #endif
 }
 
@@ -168,9 +167,8 @@ void zNPCPerceptionTarget::UpdatePriorityDamagedBy(zNPC::zNPCCommon*, F32 import
 void zNPCPerceptionTarget::UpdatePriorityWidget(zNPC::zNPCCommon*, F32 importance)
 {
     F32 widgetPriority = 0.0f;
-    if (targetEnt->baseType != eBaseTypePlayer) {
+    if (targetEnt->baseType != eBaseTypePlayer)
         widgetPriority = 1.0f;
-    }
     AddToPriority("Widget", widgetPriority, importance);
 }
 
@@ -236,12 +234,10 @@ void zNPCPerception::UpdateBasics(F32 seconds)
 
 void zNPCPerception::DamagedBy(xEnt* damagedByEnt)
 {
-    if (widgetTargetEnt && !widgetAttackForever) {
+    if (widgetTargetEnt && !widgetAttackForever)
         widgetTargetEnt = NULL;
-    }
-    if (smashMeWidgetTargetEnt) {
+    if (smashMeWidgetTargetEnt)
         smashMeWidgetTargetEnt = NULL;
-    }
     if (damagedByEnt) {
         for (S32 i = 0; i < totalTargets; i++) {
             if (target[i].GetEnt() == damagedByEnt) {
@@ -276,9 +272,8 @@ bool zNPCPerception::CanWeDoCompleteUpdate(F32 seconds)
             completeUpdateCount--;
             return true;
         }
-        if (completeUpdateTimeSince >= 5.0f) {
+        if (completeUpdateTimeSince >= 5.0f)
             return true;
-        }
     }
     return false;
 }
@@ -312,9 +307,8 @@ void zNPCPerception::UpdateCompleteDoWork(F32)
 
     zNPCPerceptionTarget oldTarget[zMAX_PERCEPTION_TARGETS];
     S32 oldTotalTargets = totalTargets;
-    if (oldTotalTargets > 0) {
+    if (oldTotalTargets > 0)
         memcpy(oldTarget, target, oldTotalTargets * sizeof(zNPCPerceptionTarget));
-    }
 
     S32 size = CURPLAYERS.size();
     totalTargets = 0;
@@ -372,9 +366,8 @@ void zNPCPerception::UpdateComplete(F32 seconds, bool force)
 
 xEnt* zNPCPerception::GetPriorityTarget()
 {
-    if (totalTargets < 1) {
+    if (totalTargets < 1)
         return NULL;
-    }
     xEnt* ent = target[0].GetEnt();
     xASSERT_L(625, ent);
     return ent;
@@ -400,9 +393,8 @@ xVec3* zNPCPerception::GetPriorityTargetPos()
 
 F32 zNPCPerception::GetPriorityTargetDistance()
 {
-    if (totalTargets < 1) {
+    if (totalTargets < 1)
         return -1.0f;
-    }
     return target[0].GetDistance();
 }
 

@@ -116,8 +116,9 @@ void zParticleGeneratorPuffer::update(F32 dt)
             nextTimeEvent = a.minTimeOn + (a.maxTimeOn - a.minTimeOn) * xrand_GenRandFloat();
             startEmit = true;
             locator.make_locations(&curLoc, sizeof(xVec3), 1, 0);
-        } else
+        } else {
             nextTimeEvent = a.minTimeOff + (a.maxTimeOff - a.minTimeOff) * xrand_GenRandFloat();
+        }
     }
 
     if (isParticlesOn) {

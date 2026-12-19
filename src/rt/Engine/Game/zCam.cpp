@@ -196,9 +196,8 @@ void reset_debug_cam()
 
 bool update_debug_cam(F32 dt)
 {
-    if (globals.slowdown) {
+    if (globals.slowdown)
         dt *= (F32)(1 << globals.slowdown);
-    }
 
     if (debug_cam_active && !zPad::GetDebugPad()->Active()) {
         debug_cam_group.remove(*debug_cam, true);
@@ -216,9 +215,8 @@ bool update_debug_cam(F32 dt)
         }
     }
 
-    if (!debug_cam_active) {
+    if (!debug_cam_active)
         return false;
-    }
 
     debug_cam->refresh_input();
 
@@ -414,9 +412,8 @@ static F32 GetTargetFloorHeight(S32 whichTarget)
         if (dyFromMount > 3.5f)
             mountY = player->frame->mat.pos.y;
         else if (dyFromMount < 0.0f) {
-            if (sYTrackingBelowFloorEnabled || player->IsCheating()) {
+            if (sYTrackingBelowFloorEnabled || player->IsCheating())
                 mountY = player->frame->mat.pos.y;
-            }
         }
     }
     return mountY;
@@ -452,9 +449,8 @@ static void zCamCollideTriggersCamera()
             continue;
         const xTriggerAsset& asset = zEntTriggerAsset(trig);
 
-        if (asset.flags & (eSpecialVolumesMask | eDirectionalTrigger)) {
+        if (asset.flags & (eSpecialVolumesMask | eDirectionalTrigger))
             continue;
-        }
 
         bool want_enter = false, want_exit = false;
         const xLinkAsset* link = trig.link;
@@ -468,9 +464,8 @@ static void zCamCollideTriggersCamera()
 
         want_enter = want_enter && !(trig.entered & 0x4);
         want_exit = want_exit && (trig.entered & 0x4);
-        if (!want_enter && !want_exit) {
+        if (!want_enter && !want_exit)
             continue;
-        }
         bool inside = zEntTriggerHitsSphere(trig, camSphere, dummyDir);
         if (inside)
             trig.entered |= 0x4;
@@ -496,15 +491,13 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
 
     xVec3 frame_dir;
     F32 frame_dist = xVec3NormalizeSafe(frame_dir, frame_disp);
-    if (0.0f == frame_dist) {
+    if (0.0f == frame_dist)
         frame_dir = globals.cam->mat.at;
-    }
 
     for (S32 i = sc->numTrigs - 1; i >= 0; i--) {
         zEntTrigger* trig = (zEntTrigger*)sc->trigs[i];
-        if (!xBaseIsEnabled(trig)) {
+        if (!xBaseIsEnabled(trig))
             continue;
-        }
 
         xTriggerAsset* tasset = &trig->Asset();
 
@@ -538,16 +531,14 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
         }
 
         if (!start_inside && (end_inside || collide)) {
-            if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
+            if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f)
                 zEntEvent(trig, eEventEnterCameraTarget);
-            }
             trig->entered |= 0x20;
         }
 
         if (!end_inside && (start_inside || collide)) {
-            if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
+            if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f)
                 zEntEvent(trig, eEventExitCameraTarget);
-            }
             trig->entered &= ~0x20;
         }
     }
@@ -557,9 +548,8 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
     for (S32 i = 0; i < numVolumes; i++) {
         xCamTransition* camTransition = camVolumeTriggers[i]->camTransition;
         xASSERT_FMT_L(760, camTransition, "Camera Transition Volume %s has no Transition Object!", xSTAssetName(camVolumeTriggers[i]->id));
-        if (camTransition && !camTransition->IsActive()) {
+        if (camTransition && !camTransition->IsActive())
             camTransition->Start();
-        }
     }
 }
 
@@ -579,9 +569,8 @@ static void zCamUpdateBlendedTargets(F32 dt)
                 dontFocus = 1;
             }
 
-            if (dontFocus >= 0) {
+            if (dontFocus >= 0)
                 theSingleFocusTarget = 1 - dontFocus;
-            }
         }
     } else {
         theSingleFocusTarget = 0;
@@ -622,9 +611,8 @@ static void zCamUpdateBlendedTargets(F32 dt)
 
 static void zCamDoAnalogInput()
 {
-    if (globals.sceneCur->sceneID == IDTAG('M','N','U','S')) {
+    if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
         return;
-    }
 
     if (!globals.cam->primary || globals.cam->primary->owner != IDTAG('Z','C','A','M')) {
         globals.cam->analog.ang = 0.0f;
@@ -678,9 +666,8 @@ void zCamUpdate(F32 dt)
     }
     bool InDebugCam = update_debug_cam(dt);
     if (!InDebugCam) {
-        if (globals.screen->fov != globals.cam->fov) {
+        if (globals.screen->fov != globals.cam->fov)
             globals.screen->set_fov(globals.cam->fov);
-        }
         globals.screen->set_world_matrix(globals.cam->mat);
     }
 
@@ -769,14 +756,12 @@ xMat4x3& zCamGetMatrix()
 bool zCamGetDebugMode(xMat4x3** ppDebugCamMtx)
 {
 #if DEBUG || RELEASE
-    if (ppDebugCamMtx) {
+    if (ppDebugCamMtx)
         *ppDebugCamMtx = debug_cam_active ? &debug_cam->mat : NULL;
-    }
     return debug_cam_active;
 #else
-    if (ppDebugCamMtx) {
+    if (ppDebugCamMtx)
         *ppDebugCamMtx = NULL;
-    }
     return false;
 #endif
 }

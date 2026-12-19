@@ -129,7 +129,8 @@ U8 zCommonPlayerActionPushPull::GetDesiredState()
 
     if (stickDir.z > STICK_MAGNITUDE) {
         return 1;
-    } else if (stickDir.z < -STICK_MAGNITUDE) {
+    }
+    else if (stickDir.z < -STICK_MAGNITUDE) {
         return 2;
     } else {
         return 0;

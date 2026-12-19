@@ -366,9 +366,10 @@ read:
 
     xTRCPadInsert(pad->port);
 #if DEBUG || RELEASE
-    if (pad && xDebugModeGet() == 15)
+    if (pad && xDebugModeGet() == 15) {
         xprintf("pad %d state %d:  %05X (% 4d,% 4d) (% 4d,% 4d)\n", pad->port, pad->state,
                 sPadData[pad->port].button, sPadData[pad->port].stickX, sPadData[pad->port].stickY, sPadData[pad->port].substickX, sPadData[pad->port].substickY);
+    }
 #endif
 
     iPadUpdateRumble(pad);

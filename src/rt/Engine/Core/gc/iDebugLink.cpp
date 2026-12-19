@@ -26,9 +26,8 @@ void hioCallback()
 
 void procReadMailbox()
 {
-    if (!HIOReadMailbox(&mailbox)) {
+    if (!HIOReadMailbox(&mailbox))
         OSReport("HIOReadMailbox failed\n");
-    }
 }
 
 void iDebugLink::Allocate()
@@ -40,9 +39,8 @@ void iDebugLink::Allocate()
 eError iDebugLink::Initialize()
 {
     HIOEnumDevices(hioEnumCallback);
-    if (!HIOInit(exiChan, hioCallback)) {
+    if (!HIOInit(exiChan, hioCallback))
         return eUnableToInitialize;
-    }
 
     procReadMailbox();
 
@@ -73,9 +71,8 @@ eError iDebugLink::ReadyForAssetData(char**, S32, void*)
 
             OSReport("\nUpdating asset %s (0x%X) size (%d)\n", assetName, mAssetToUpdate, assetSize);
 
-            if (assetSize > 0x20000 - 0x508) {
+            if (assetSize > 0x20000 - 0x508)
                 return eGenericError;
-            }
             S32 roundedAssetSize = OSRoundUp32B(assetSize);
 
             U8* buffer = new U8[roundedAssetSize];
@@ -153,9 +150,8 @@ void iDebugLink::Update(F32)
 
 eError iDebugLink::HeartBeatResponse(char** argv, S32 argc, void*)
 {
-    if (argc > 0) {
+    if (argc > 0)
         xDebugLinkPrintf("\nReceived Hearbeat from %s!", argv[0]);
-    }
 
     return eSuccess;
 }

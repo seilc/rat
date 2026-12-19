@@ -40,8 +40,9 @@ void zCompLogicPourNSwirl::Update(xScene*, F32)
         if (small_glass)
             small_glass_mat = *small_glass->model->Mat;
         large_glass = (xEnt*)zSceneFindObject(xStrHash("BEVERAGE_GLASS_01"));
-        if (large_glass)
+        if (large_glass) {
             large_glass_mat = *large_glass->model->Mat;
+        }
 
         zEntEvent(xStrHash("POUR_CAM"), eEventSwitch);
 

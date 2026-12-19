@@ -61,9 +61,8 @@ S32 xSTStartup(PKRAssetType* handlers)
 
         xVALIDATE_L(87, handlers);
         g_typeHandlers = handlers;
-        if (!g_typeHandlers) {
+        if (!g_typeHandlers)
             DBprintf(DBML_WARN, "xSTStartup: No Asset Type Handlers?!?\n");
-        }
 
         XST_reset_raw();
 
@@ -97,9 +96,8 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
     st_STRAN_SCENE* sdata = NULL;
     const char* sfile = NULL;
     S32 cltver, cnt_retry;
-    if (fileflags & 0x10) {
+    if (fileflags & 0x10)
         sfile = filename;
-    }
 
     cltver = 0;
     cnt_retry = 0;
@@ -119,23 +117,20 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
         sdata->userdata = userdata;
         sdata->flgHipHop = flg_hiphop;
 
-        if (!sfile) {
+        if (!sfile)
             sfile = XST_translate_sid_path(sid, ".HOP", false);
-        }
         if (sfile) {
             strcpy(sdata->fnam, sfile);
 
-            if (iFileExists(sfile, fileflags)) {
+            if (iFileExists(sfile, fileflags))
                 cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-            }
         }
         if (cltver == 0) {
             sfile = XST_translate_sid(sid, ".HOP", false);
             if (sfile) {
                 strcpy(sdata->fnam, sfile);
-                if (iFileExists(sfile, fileflags)) {
+                if (iFileExists(sfile, fileflags))
                     cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-                }
             }
         }
 
@@ -164,30 +159,26 @@ S32 xSTPreLoadScene(U32 sid, void* userdata, S32 flg_hiphop, S32 fileflags, cons
         sdata->flgHipHop = flg_hiphop;
 
         if (sid != IDTAG('B','O','O','T') && sid != IDTAG('P','L','A','T') && sid != IDTAG('D','E','M','O') && sid != IDTAG('F','O','N','T')) {
-            if (!sfile) {
+            if (!sfile)
                 sfile = XST_translate_sid_path(sid, ".HIP", (flg_hiphop & XST_OPTS_MASKHH) == XST_OPTS_LOCAL);
-            }
             if (sfile) {
                 strcpy(sdata->fnam, sfile);
 
-                if (iFileExists(sfile, fileflags)) {
+                if (iFileExists(sfile, fileflags))
                     cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-                }
             }
         }
         if (cltver == 0) {
             sfile = XST_translate_sid(sid, ".HIP", (flg_hiphop & flg_hiphop & XST_OPTS_MASKHH) == XST_OPTS_LOCAL);
             if (sfile) {
                 strcpy(sdata->fnam, sfile);
-                if (iFileExists(sfile, fileflags)) {
+                if (iFileExists(sfile, fileflags))
                     cltver = XST_PreLoadScene(sdata, sfile, fileflags);
-                }
             }
         }
 
-        if ((flg_hiphop & XST_OPTS_MASKHH) != XST_OPTS_LOCAL) {
+        if ((flg_hiphop & XST_OPTS_MASKHH) != XST_OPTS_LOCAL)
             xASSERT_FMT_L(277, cltver != 0, "File not found:  '%s'\n", sfile);
-        }
 
         if (cltver == 0) {
             xVALIDATE_L(283, !sdata->spkg);
@@ -268,9 +259,8 @@ F32 xSTLoadStep(U32)
     else
         pct = 1.00001f;
 
-    if (pct > 1.0f) {
+    if (pct > 1.0f)
         DBprintf(DBML_VDBG, "STM: Stepper Loading Complete\n");
-    }
 
     iTRC_CHECK_L(429);
     iFileAsyncService();
@@ -287,9 +277,8 @@ void xSTDisconnect(U32 sid, S32 flg_hiphop)
 
     if (!doTheHOP) xVALIDATE_L(448, sdata);
 
-    if (sdata) {
+    if (sdata)
         g_pkrf->PkgDisconnect(sdata->spkg);
-    }
 }
 
 S32 xSTSwitchScene(U32 sid, void* userdata, S32(*progmon)(void*, F32))
@@ -330,7 +319,8 @@ const char* xSTAssetName(U32 aid)
         xASSERT_L(522, sdata);
         if (sdata->spkg) {
             aname = g_pkrf->AssetName(sdata->spkg, aid);
-            if (aname) break;
+            if (aname)
+                break;
         }
     }
 
@@ -376,9 +366,8 @@ en_pkrfindmyass xSTRandMemToAsset(PKRAssetTOCInfo* ainfo, const void* addr)
         xVALIDATE_L(572, sdata->spkg);
 
         rc_cur = PKRFindMyAsset(sdata->spkg, ainfo, addr);
-        if (rc_cur != PKR_FIND_FAILED) {
+        if (rc_cur != PKR_FIND_FAILED)
             return rc_cur;
-        }
     }
 
     return PKR_FIND_FAILED;
@@ -387,9 +376,8 @@ en_pkrfindmyass xSTRandMemToAsset(PKRAssetTOCInfo* ainfo, const void* addr)
 void* xSTFindAsset(U32 aid, U32* size)
 {
     xASSERT_FMT_L(598, aid, "xSTFindAsset function is called with 0 asset ID ");
-    if (!aid) {
+    if (!aid)
         return NULL;
-    }
     void* memloc = NULL;
     S32 scncnt, i;
     st_STRAN_SCENE* sdata;
@@ -400,14 +388,12 @@ void* xSTFindAsset(U32 aid, U32* size)
         xASSERT_L(623, sdata);
 
         asssize = 0;
-        if (!sdata->spkg) {
+        if (!sdata->spkg)
             return NULL;
-        }
         memloc = g_pkrf->LoadAsset(sdata->spkg, aid, NULL, NULL, &asssize);
         if (memloc) {
-            if (size) {
+            if (size)
                 *size = asssize;
-            }
             break;
         }
     }
@@ -418,9 +404,8 @@ void* xSTFindAsset(U32 aid, U32* size)
 st_PACKER_ATOC_NODE* xSTFindAssetNode(U32 aid, U32* size)
 {
     xASSERT_FMT_L(646, aid, "xSTFindAsset function is called with 0 asset ID ");
-    if (!aid) {
+    if (!aid)
         return NULL;
-    }
     st_PACKER_ATOC_NODE* memloc = NULL;
     S32 scncnt, i;
     st_STRAN_SCENE* sdata;
@@ -431,14 +416,12 @@ st_PACKER_ATOC_NODE* xSTFindAssetNode(U32 aid, U32* size)
         xASSERT_L(671, sdata);
 
         asssize = 0;
-        if (!sdata->spkg) {
+        if (!sdata->spkg)
             return NULL;
-        }
         memloc = PKR_FindAssetNode(sdata->spkg, aid, &asssize);
         if (memloc) {
-            if (size) {
+            if (size)
                 *size = asssize;
-            }
             break;
         }
     }
@@ -596,7 +579,8 @@ void xSTReportLoadTimes(U32 sceneID, S32 toScreen)
 
             if (!sceneID || sceneID == sdata->scnid) {
                 g_pkrf->dbgrpt_loadtimes(sdata->spkg, rptopts);
-                if (sceneID) break;
+                if (sceneID)
+                    break;
             }
         }
     }
@@ -614,11 +598,10 @@ static S32 XST_PreLoadScene(st_STRAN_SCENE* sdata, const char* sfile, S32 filefl
     sdata->spkg = g_pkrf->Init(sdata->userdata, sfile, 0x2E, &cltver, g_typeHandlers, fileflags);
     xVALIDATE_L(1026, sdata->spkg);
 
-    if (!sdata->spkg) {
+    if (!sdata->spkg)
         return 0;
-    } else {
+    else
         return cltver;
-    }
 }
 
 static char* XST_translate_sid(U32 sid, char* exten, bool local)
@@ -688,9 +671,8 @@ static st_STRAN_SCENE* XST_lock_next()
 
     xASSERT_MSG_L(1140, sdata, "No pack manager available");
 
-    if (sdata) {
+    if (sdata)
         sdata->lockid = uselock;
-    }
     return sdata;
 }
 

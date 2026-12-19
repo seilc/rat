@@ -51,9 +51,8 @@ S32 zParticleSystemRain::update_particles(U8* mem, S32 count, ptank_pool& apool,
     xASSERT_L(48, context);
     zParticleGeneratorRain& g = *(zParticleGeneratorRain*)context;
 
-    if (g.killParticles) {
+    if (g.killParticles)
         return 0;
-    }
     asset_data& a = *(asset_data*)(g.asset + 1);
     xASSERT_FMT_L(56, a.gravity > 0.0f, "Rain gravity must be positive!!");
     F32 gravity = a.gravity;
@@ -152,9 +151,8 @@ void zParticleGeneratorRain::update(F32 dt)
         emit -= have;
     }
 
-    if (firstEmit) {
+    if (firstEmit)
         firstEmit = false;
-    }
 #if DEBUG || RELEASE
     debugInfo.failedEmit = emit;
 #endif
@@ -186,9 +184,8 @@ void zParticleGeneratorRain::create(zParticleSystemRain& system, zParticleAsset&
 
 void zParticleGeneratorRain::reset()
 {
-    if (flags & FLAG_RUNNING) {
+    if (flags & FLAG_RUNNING)
         pause();
-    }
     zParticleGenerator::reset();
     emitted = 0.0f;
     locator.restart();
@@ -266,8 +263,7 @@ void zParticleGeneratorRain::add_tweaks(const char* prefix)
 void zParticleGeneratorRain::debug_render(bool all)
 {
     zParticleGenerator::debug_render(all);
-    if (all && locator.active()) {
+    if (all && locator.active())
         locator.debug_render();
-    }
 }
 #endif

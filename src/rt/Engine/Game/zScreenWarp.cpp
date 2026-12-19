@@ -156,23 +156,20 @@ void zScreenWarp::Update(F32 dt)
 {
     UpdateState();
 
-    if (!(flags & SW_FLAG_RUNNING)) {
+    if (!(flags & SW_FLAG_RUNNING))
         return;
-    }
 
     timer -= dt;
-    if (timer > 0.0f) {
+    if (timer > 0.0f)
         return;
-    }
     timer = asset->repeatDelay;
     xScreenWarp::emit(asset->pos, asset->radius, asset->duration, (xScreenWarp::type_enum)asset->effectType, asset->intensity, asset->frequency, 0);
 }
 
 void zScreenWarp::UpdateState()
 {
-    if (!(flags & SW_FLAG_ENABLED)) {
+    if (!(flags & SW_FLAG_ENABLED))
         return;
-    }
 
     const xVec3* camPos = &globals.cam->mat.pos;
     F32 dist = xVec3DistFast(camPos, &asset->pos);

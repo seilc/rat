@@ -93,9 +93,7 @@ struct zCamWidget : xCam
 
     virtual void update(xScene&, F32 dt)
     {
-        if (end_time <= 0.0f) {
-            return;
-        }
+        if (end_time <= 0.0f) return;
         time += dt;
 
         refresh_end_mat();
@@ -179,9 +177,8 @@ xCamAsset static_cam_asset;
 void activate_camera(const xCamAsset& a, xEnt* ent)
 {
 #if DEBUG || RELEASE
-    if (widget_cam->asset) {
+    if (widget_cam->asset)
         ((xCamAsset*)widget_cam->asset)->valid_flags &= ~0x1;
-    }
 #endif
     if (!activated) {
         widget_cam->cfg_common.blend_time = 0.0f;
@@ -196,9 +193,8 @@ void deactivate_camera(bool force_cut, bool restore_original)
 {
     if (activated) {
 #if DEBUG || RELEASE
-        if (widget_cam->asset) {
+        if (widget_cam->asset)
             ((xCamAsset*)widget_cam->asset)->valid_flags &= ~0x1;
-        }
 #endif
         widget_cam->cfg_common.blend_time = force_cut ? 0.0f : widget_cam->asset->trans_time;
         widget_cam->restore_original = restore_original;
@@ -349,9 +345,8 @@ void zCamMarkerInit(xBase* b, xCamAsset* asset)
 
     xASSERT_L(371, b);
 
-    if (b->linkCount) {
+    if (b->linkCount)
         b->link = (xLinkAsset*)(asset + 1);
-    }
 
     b->eventFunc = zCamMarkerEventCB;
     ((zCamMarker*)b)->asset = asset;
@@ -437,9 +432,8 @@ struct zCamPlayerPOI : zCam2Player
         refresh_mat();
 
 #if DEBUG || RELEASE
-        if (sTweakedAssetActive) {
+        if (sTweakedAssetActive)
             ApplyAssetSettings(sTweakedAsset);
-        }
         if (mDebugDraw) {
             xDrawSetColor(g_GRAY50);
 
@@ -463,9 +457,7 @@ struct zCamPlayerPOI : zCam2Player
     void ApplyAssetSettings(const xCamBinaryAsset& asset)
     {
         xASSERT_FMT_L(511, mTarget, "Binary POI has no target (Programming error) aID: %x", asset.mTargetID);
-        if (!mTarget) {
-            return;
-        }
+        if (!mTarget) return;
 
         if (((pointer_asset*)mTarget)->valid()) {
             set_secondary_target(((pointer_asset*)mTarget)->loc, asset.mTargetRadiusScale, DEG2RAD(asset.mTargetMarginAngle));
@@ -597,9 +589,7 @@ void zCamPlayerPOI::asset_tweak_close(const tweak_info&)
 void zCamPlayerPOI::AddTweaks()
 {
     static bool tweaksAdded = false;
-    if (tweaksAdded) {
-        return;
-    }
+    if (tweaksAdded) return;
     tweaksAdded = true;
     static tweak_callback asset_tweak_cb = tweak_callback::create_expand(asset_tweak_open, asset_tweak_close);
     xTWEAK_BRANCH("Camera|BinaryPOI", &asset_tweak_cb, NULL, 4);

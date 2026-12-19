@@ -236,9 +236,10 @@ void* MemoryManagerMulti::DoAllocate(U32 size, U32 options, const char*, const c
 #if DEBUG || RELEASE
         if (!warned) {
             fixed48Warn++;
-            if (iMEMMGR_SHOULD_WARN(fixed48Warn))
+            if (iMEMMGR_SHOULD_WARN(fixed48Warn)) {
                 printf(
                     "WARNING - out of 48 byte allocations, consider increasing the amount (%d)\n", fixed48Warn);
+            }
             warned = true;
         }
 #endif
@@ -484,9 +485,8 @@ extern char _stack_addr[];
 
 void iMemInit()
 {
-    if (memInited) {
+    if (memInited)
         return;
-    }
 
     void* rhs, *heap_end;
     U32 HeapBase, HeapSize;
@@ -577,9 +577,8 @@ void iMemVerify(void* addr, S32 val, unsigned long size)
 
     xASSERT_L(800, p);
     while (size--) {
-        if (*p != val) {
+        if (*p != val)
             OSReport("xMemCheck:  guard band overwrite detected at %08X\n", p);
-        }
         xASSERT_L(805, *p == val);
         p++;
     }
@@ -599,9 +598,8 @@ void iMemMgrEnableRenderWareMemoryHack(bool hackEnabled)
 
 void* iMemMgrMalloc(unsigned long size, U32)
 {
-    if (size == 200 && sMemMgrEnableRenderWareMemoryHack) {
+    if (size == 200 && sMemMgrEnableRenderWareMemoryHack)
         return NULL;
-    }
 
     if (size > 48) {
         size = (size + 47) & ~31;
@@ -751,9 +749,8 @@ U32 iMemMgrTotalArenaUsage()
 {
 #if DEBUG
     U32 totalAllocated = 0, totalFree = 0, largestAllocated = 0, largestFree = 0, smallestAllocated = 0, smallestFree = 0;
-    if (hackResourceArenaPointer) {
+    if (hackResourceArenaPointer)
         _rwResHeapGetStats(hackResourceArenaPointer, &totalAllocated, &totalFree, &largestAllocated, &largestFree, &smallestAllocated, &smallestFree);
-    }
 
     return totalAllocated;
 #else

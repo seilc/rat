@@ -31,9 +31,8 @@ namespace
 
 void zContextObjectTightrope::Draw() const
 {
-    if (asset->NoRender()) {
+    if (asset->NoRender())
         return;
-    }
     xASSERT_L(46, curve);
 
     xBox box;
@@ -124,31 +123,26 @@ bool zContextObjectTightrope::CanMount(zCommonPlayer* player, MountData& mountDa
 {
     const xVec3& dpos = player->frame->dpos;
     const xVec3& pos = player->frame->mat.pos;
-    if (dpos.y > 0.0f || player->Get_gravityDisabled()) {
+    if (dpos.y > 0.0f || player->Get_gravityDisabled())
         return false;
-    }
     xIsect intersectData;
     iBoxIsectVec(&bound, &pos, &intersectData);
-    if (intersectData.penned != -1.0f) {
+    if (intersectData.penned != -1.0f)
         return false;
-    }
     F32 dposLength2 = dpos.length2();
-    if (xfeq0(dposLength2)) {
+    if (xfeq0(dposLength2))
         return false;
-    }
     F32 curvePosU;
     xVec3 curvePos = curve->project_point(pos, &curvePosU, NULL, HUGE);
     xDrawSetColor(g_RED);
     xDrawSphere(&curvePos, 0.3f);
-    if (pos.y < curvePos.y) {
+    if (pos.y < curvePos.y)
         return false;
-    }
 
     F32 magnetizeDistSqr = xsqr(MAGNETIZE_DIST);
     F32 currDistance2 = pos.Distance2(curvePos);
-    if (currDistance2 > magnetizeDistSqr) {
+    if (currDistance2 > magnetizeDistSqr)
         return false;
-    }
 
     F32 currPriority = GetPriority(currDistance2);
     if (currDistance2 < xsqr(PREDICT_DIST) && currPriority < priority &&
@@ -232,7 +226,6 @@ U8 zContextObjectTightrope::ClearChkby() const
 
 void zContextObjectTightrope::RestoreChkby(U8 prevValue) const
 {
-    if (object) {
+    if (object)
         object->chkby = prevValue;
-    }
 }

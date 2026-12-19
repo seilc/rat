@@ -261,9 +261,8 @@ static void DBG_ModelIntegrityCheck(); // UNUSED
 static void* Model_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize)
 {
     xASSERT_FMT_L(RT_FIRST_PLAYABLE ? 410 : 409, indata != NULL, "Asset 0x%08X (%s) is missing it's data. Did you pack it right?", assetid, xSTAssetNameOrID(assetid));
-    if (!indata) {
+    if (!indata)
         return NULL;
-    }
 
 #if DEBUG || RELEASE
     gModelReadAssetIDDebug = assetid;
@@ -300,9 +299,8 @@ inline void advance_to_type_size(void*& packed_mem_addr)
 template <class T, int align>
 inline T* get_next_packed_mem(void*& packed_mem_addr, S32 array_len)
 {
-    if (array_len == 0) {
+    if (array_len == 0)
         return NULL;
-    }
 
     advance_to_type_size<align>(packed_mem_addr);
     T* ret = (T*)packed_mem_addr;
@@ -380,9 +378,8 @@ static void* BSP_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize
     rwmem.length = insize;
 
     stream = RwStreamOpen(rwSTREAMMEMORY, rwSTREAMREAD, &rwmem);
-    if (!stream) {
+    if (!stream)
         printf("BSP_Read RwStreamOpen failed\n");
-    }
     xASSERT_L(RT_FIRST_PLAYABLE ? 670 : 669, stream);
 
     if (!RwStreamFindChunk(stream, rwID_WORLD, NULL, NULL)) {
@@ -396,9 +393,8 @@ static void* BSP_Read(void*, U32 assetid, void* indata, U32 insize, U32* outsize
     }
 
     RpWorld* bsp = RpWorldStreamRead(stream);
-    if (!bsp) {
+    if (!bsp)
         printf("BSP_Read RpWorldStreamRead failed\n");
-    }
     xASSERT_L(RT_FIRST_PLAYABLE ? 693 : 692, bsp);
 
     xOutInfo("BSP", "BSP_Read(BSP AID:0x%08X):%s\n", assetid, bsp ? "Ok" : "BAD!");
@@ -448,9 +444,8 @@ static void JSP_Unload(void* userdata, U32)
 static RwTexture* TexCB(RwTexture* texture, void* data)
 {
     RwTexture** texFound = (RwTexture**)data;
-    if (!*texFound) {
+    if (!*texFound)
         *texFound = texture;
-    }
     return texture;
 }
 
@@ -555,9 +550,8 @@ static U32 soundEffectCB(U32 cbenum, xAnimActiveEffect* acteffect, xAnimSingle*,
             }
         }
     }
-    if (cbenum == AnimEffectCB_End) {
+    if (cbenum == AnimEffectCB_End)
         xSndMgrStop(acteffect->SndHandle);
-    }
 
     return sndhandle;
 }

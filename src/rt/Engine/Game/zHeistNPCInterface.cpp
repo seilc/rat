@@ -82,7 +82,8 @@ void zHeistNPCInterfaceManager::Update(F32 dt)
                         if (hasBeenDetected == 0) {
                             zEntEvent(gangMember, eEventDetected, NULL, detector, detector->id);
                             break;
-                        } else if (hasBeenDetected == 1) {
+                        }
+                        else if (hasBeenDetected == 1) {
                             zEntEvent(gangMember, detector, eEventAlerted);
                             zEntEvent(gangMember, eEventAlerted);
                             break;
@@ -691,7 +692,8 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
             moveVec.Scale(moveDist);
             xVec3Add(xEntGetFrame(GetEnt())->pos, moveVec);
             break;
-        } else if (GetEnt()) {
+        }
+        else if (GetEnt()) {
             if (xVec3Dist2(destinationPoint->pos, xEntGetPos(GetEnt())) < xsqr(GetEnt()->bound.sph.r)) {
                 detectionState = 6;
             }
@@ -722,7 +724,8 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
             moveVec.Scale(moveDist);
             xVec3Add(xEntGetFrame(GetEnt())->pos, moveVec);
             break;
-        } else if (GetEnt()) {
+        }
+        else if (GetEnt()) {
             if (xVec3Dist2(destinationPoint->pos, xEntGetPos(GetEnt())) < xsqr(GetEnt()->bound.sph.r)) {
                 detectionState = 8;
             }

@@ -262,9 +262,8 @@ void zForceFieldEffect::nearest_point_on_shield(xVec3& dest, const xVec3& source
 {
     F32 yOffset = midHeight / 2.0f;
     if (source.y > yOffset || source.y < -yOffset) {
-        if (source.y < 0.0f) {
+        if (source.y < 0.0f)
             yOffset = -yOffset;
-        }
         dest = source;
         dest.y -= yOffset;
         dest.safe_normalize(xVec3::m_UnitAxisX);
@@ -771,9 +770,8 @@ void zForceFieldEffect::Update(F32 dt)
 
     updateColor(dt);
 
-    if (shieldDestroyed) {
+    if (shieldDestroyed)
         updateDestroyEffects(dt);
-    }
     animate_heightmap(dt);
 
     energy_spin += energy::spin_speed * dt;
@@ -870,16 +868,14 @@ S32 zForceFieldEffect::sortForceFields(const void* elem1, const void* elem2)
 
     if (!ffe1->used)
         return -1;
-    if (!ffe2->used) {
+    if (!ffe2->used)
         return 1;
-    }
     // BUG: pos2 reads ffe1
     const xVec3& pos1 = ffe1->ball_mat.pos;
     const xVec3& pos2 = ffe1->ball_mat.pos;
     const xVec3& camPos = globals.cam->mat.pos;
-    if (camPos.Distance2(pos1) < camPos.Distance2(pos2)) {
+    if (camPos.Distance2(pos1) < camPos.Distance2(pos2))
         return -1;
-    }
     return 1;
 }
 

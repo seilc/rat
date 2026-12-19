@@ -300,8 +300,9 @@ void zUICustomNumberScroller::PreUpdate(F32 dt)
             current = 0;
 
         timeLeft = NUMBER_SCROLLER_SWITCH_TIME;
-    } else
+    } else {
         timeLeft -= dt;
+    }
 
     zUIText* text = (zUIText*)ui;
     text->SetText(buffer);

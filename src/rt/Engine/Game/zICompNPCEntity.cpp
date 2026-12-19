@@ -467,9 +467,10 @@ bool zICompNPCEntity::IsAnimationStopped(U32 AnimationID)
 
     xAnimState* astate = model->Anim->Single->State;
 
-    if (AnimationID)
+    if (AnimationID) {
         if (AnimationID != astate->ID)
             return false;
+    }
 
     if (astate->Flags & AnimState_EndMask)
         return false;
@@ -484,9 +485,10 @@ bool zICompNPCEntity::IsAnimationTranstitionFinished(U32 AnimationID)
 
     xAnimState* astate = model->Anim->Single->State;
 
-    if (AnimationID)
+    if (AnimationID) {
         if (AnimationID != astate->ID)
             return false;
+    }
 
     return model->Anim->Single->BlendFactor == 0.0f;
 }

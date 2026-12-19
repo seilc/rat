@@ -293,9 +293,8 @@ static void xEntAddShadowRecFlag(xEnt* ent)
     case eBaseTypeNPC:
     case eBaseTypeBoulder:
     case eBaseTypeNPCEntity:
-        if (ent->model && (ent->model->Pipe.Flags & (eSRCBLEND_MASK | eDESTBLEND_MASK))) {
+        if (ent->model && (ent->model->Pipe.Flags & (eSRCBLEND_MASK | eDESTBLEND_MASK)))
             ent->baseFlags &= (U16)~k_XBASE_RECEIVES_SHADOWS;
-        }
         break;
     default:
         ent->baseFlags &= (U16)~k_XBASE_RECEIVES_SHADOWS;
@@ -405,9 +404,8 @@ void xEntInitForType(xEnt* ent)
     }
 
 #if DEBUG || RELEASE
-    if (ent->bound.type) {
+    if (ent->bound.type)
         xEntDebugAdd(ent);
-    }
 #endif
 
     ent->baseFlags |= k_XBASE_IS_ENTITY;
@@ -478,9 +476,8 @@ namespace
             xBound b;
             xBoundFromSphere(b, *spheres[i]);
             xBoundHitsBound(&ent.bound, &b, &coll);
-            if (coll.flags & k_HIT_IT) {
+            if (coll.flags & k_HIT_IT)
                 break;
-            }
         }
         if (i != count) {
             xASSERT_FMT_L(979, zDestructibleGetFromEntity(&ent),
@@ -510,9 +507,8 @@ namespace
         driver.driving_count++;
 
         driver.driven = &ent;
-        if (driver.pflags & k_XENT_HAS_GRAVITY) {
+        if (driver.pflags & k_XENT_HAS_GRAVITY)
             driver.driven->pflags = k_XENT_HAS_GRAVITY;
-        }
 
         zDestructible* durst = zDestructibleGetFromEntity(&driver);
         if (durst) {
@@ -538,9 +534,8 @@ namespace
 
     void dismount_stacked_entity(xEnt& ent)
     {
-        if (!ent.driver) {
+        if (!ent.driver)
             return;
-        }
 
         zDestructible* durst = zDestructibleGetFromEntity(ent.driver);
         if (durst) {
@@ -548,9 +543,8 @@ namespace
             durst->notify_context = NULL;
         }
 
-        if (ent.driver->driving_count) {
+        if (ent.driver->driving_count)
             --ent.driver->driving_count;
-        }
         ent.driver = NULL;
 
         drop_driven_stacked_entity(ent);
@@ -574,21 +568,18 @@ namespace
 
     void update_stacked_entity(xScene& s, xEnt& ent, F32 dt)
     {
-        if (ent.driver && (ent.driver->pflags & k_XENT_HAS_GRAVITY)) {
+        if (ent.driver && (ent.driver->pflags & k_XENT_HAS_GRAVITY))
             return;
-        }
 
         xEntApplyPhysics(&ent, &s, dt);
         xEntMove(&ent, &s, dt);
         F32 dist = ((xMat4x3*)ent.model->Mat)->pos.y - ent.frame->mat.pos.y;
-        if (dist <= 0.0f) {
+        if (dist <= 0.0f)
             return;
-        }
         xVec3 hitloc;
         xEnt* hitent;
-        if (!collide_downward(hitloc, hitent, s, ent, dist)) {
+        if (!collide_downward(hitloc, hitent, s, ent, dist))
             return;
-        }
 
         xVec3 initialObjEuler;
         xMat4x3* objMat = (xMat4x3*)ent.model->Mat;
@@ -647,9 +638,8 @@ void xEntSetup(xEnt* ent)
             xModelInstance* minst = ent->model;
             if (minst->Next) {
                 while (minst) {
-                    if (minst->Pipe.Flags & eMATFX_MASK) {
+                    if (minst->Pipe.Flags & eMATFX_MASK)
                         minst->Surf = surf;
-                    }
                     minst = minst->Next;
                 }
             } else {
@@ -683,9 +673,8 @@ void xEntSetup(xEnt* ent)
             numModel = xSTAssetCountByType('MODL');
             for (i = 0; i < numModel; i++) {
                 xSTGetAssetInfoByType('MODL', i, &ainfo);
-                if (ainfo.mempos == collmod->Data) {
+                if (ainfo.mempos == collmod->Data)
                     break;
-                }
             }
             xASSERT_L(1245, i != numModel);
             assetname = ainfo.assetname;
@@ -707,14 +696,12 @@ void xEntSetup(xEnt* ent)
         }
     }
 
-    if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL) {
+    if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL)
         anim_coll::reset(*ent);
-    }
     HackHoldableTurret(ent);
 
-    if (ent->flags & k_XENT_IS_STACKED) {
+    if (ent->flags & k_XENT_IS_STACKED)
         setup_stacked_entity(*ent);
-    }
 }
 
 void xEntDrivenBySetup(xEnt* ent)
@@ -734,9 +721,8 @@ void xEntDrivenBySetup(xEnt* ent)
                     xMat4x3 invMat;
                     RwMatrixUpdate((RwMatrix*)&dent->frame->mat);
                     RwMatrixInvert((RwMatrix*)&invMat, (RwMatrix*)&dent->frame->mat);
-                    if (ent->model) {
+                    if (ent->model)
                         xMat4x3Mul(&ent->driveInfo->driveMat, (xMat4x3*)ent->model->Mat, &invMat);
-                    }
 
                     xMat3x3RMulVec(&ent->driveInfo->centerOffset, &invMat, xEntGetCenter(ent));
                     xVec3AddTo(&ent->driveInfo->centerOffset, &invMat.pos);
@@ -758,13 +744,11 @@ void xEntDrivenByReset(xEnt* ent)
             xEnt* dent = (xEnt*)xSceneResolvID(globals.sceneCur, la->dstAssetID);
             xVALIDATE_L(1359, dent);
             if (dent) {
-                if (!ent->driver) {
+                if (!ent->driver)
                     dent->driving_count++;
-                }
                 ent->driver = dent;
-                if (ent->driveInfo) {
+                if (ent->driveInfo)
                     ent->driveInfo->flags = 1;
-                }
             }
         }
     }
@@ -835,9 +819,8 @@ void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang)
         xVec3Copy(&frame.pos, &pos);
     } else {
         xMat4x3Mul(&frame, &ent->driveInfo->driveMat, &ent->driver->frame->mat);
-        if (ent->driver->driving_reset) {
+        if (ent->driver->driving_reset)
             ent->driveInfo->flags |= 0x4;
-        }
     }
 
     frame.flags = 0;
@@ -845,9 +828,8 @@ void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang)
     if (ent->model) {
         xModelSetFrame(ent->model, &frame);
 
-        if (ent->collModel) {
+        if (ent->collModel)
             xModelSetFrame(ent->collModel, &frame);
-        }
 
         if (ent->bound.type == k_XBOUNDTYPE_BOX) {
             xBoxForModel(ent->bound.box.box, ent->collModel ? ent->collModel : ent->model, true);
@@ -856,9 +838,8 @@ void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang)
                               true);
         }
 
-        if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL) {
+        if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL)
             anim_coll::reset(*ent);
-        }
 
         HackHoldableTurret(ent);
 
@@ -907,17 +888,14 @@ void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang)
         xRotCopy(&ent->frame->oldrot, &ent->frame->rot);
     }
 
-    if (ent->bupdate && ent->model) {
+    if (ent->bupdate && ent->model)
         ent->bupdate(ent, &((xMat4x3*)ent->model->Mat)->pos);
-    }
 
-    if (ent->flags & k_XENT_IS_STACKED) {
+    if (ent->flags & k_XENT_IS_STACKED)
         setup_stacked_entity(*ent);
-    }
 
-    if (ent->baseType == eBaseTypeStatic && ent->visUpdate) {
+    if (ent->baseType == eBaseTypeStatic && ent->visUpdate)
         ent->visUpdate(ent);
-    }
 }
 
 DECOMP_FORCEBLOCK((xEnt* ent, RpAtomic* imodel, char* buf, const char* filename) {
@@ -935,9 +913,8 @@ xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuse
     xASSERT_L(1697, imodel);
 
     xModelInstance* nextModel = NULL;
-    if (reuseInstance) {
+    if (reuseInstance)
         nextModel = reuseInstance->Next;
-    }
     xModelInstance* model = xModelInstanceAllocReuse(imodel, ent, 0, 0, NULL, reuseInstance);
 
     while (imodel = iModelFile_RWMultiAtomic(imodel)) {
@@ -950,9 +927,8 @@ xModelInstance* xEntLoadModel(xEnt* ent, RpAtomic* imodel, xModelInstance* reuse
                                  model);
         }
     }
-    if (ent) {
+    if (ent)
         ent->model = model;
-    }
     xASSERT_L(1726, model || xModelPoolStressTesting());
     return model;
 }
@@ -977,9 +953,8 @@ inline RwTexture* LocateSurfTexture_TexAnim(zSurfaceProps* surfProp, S32 idx_pas
     if (useGroups) {
         xGroup* grp = (xGroup*)surfProp->texanim[idx_pass].group_ptr;
         xASSERT_L(1806, grp);
-        if (!grp) {
+        if (!grp)
             return NULL;
-        }
 
         txtr = (RwTexture*)xGroupGetItemPtr(grp, idx_grpItem);
     } else
@@ -987,9 +962,8 @@ inline RwTexture* LocateSurfTexture_TexAnim(zSurfaceProps* surfProp, S32 idx_pas
     static S32 useGroups;
 #endif
     {
-        if (surfProp->texanim[idx_pass].txtr_animList) {
+        if (surfProp->texanim[idx_pass].txtr_animList)
             txtr = surfProp->texanim[idx_pass].txtr_animList[idx_grpItem];
-        }
     }
     return txtr;
 }
@@ -1005,11 +979,10 @@ void xEntSetupPipeline(xSurface* surf, RpAtomic* model)
     setMaterialTextureRestore = FALSE;
     setPipeline = FALSE;
 
-    if (!surf) return;
-
-    if (!surf->moprops) {
+    if (!surf)
         return;
-    }
+    if (!surf->moprops)
+        return;
     zSurfaceProps* pp = (zSurfaceProps*)surf->moprops;
 
     if (pp->texanim_flags & SURF_TEXANIM_ON) {
@@ -1032,9 +1005,8 @@ void xEntSetupPipeline(xSurface* surf, RpAtomic* model)
         }
 
         xFXanimUV2PSetTexture(texptr);
-        if (texptr) {
+        if (texptr)
             setPipeline = TRUE;
-        }
     }
 
     if (pp->uvfx_flags & (UVANIM_FLAG_ON | UVANIM_FLAG_ON2)) {
@@ -1101,9 +1073,8 @@ void xEntRender(xEnt* ent)
         return;
     if (!xEntIsVisible(ent))
         return;
-    if (ent->model->Flags & ModelInstance_NoRender) {
+    if (ent->model->Flags & ModelInstance_NoRender)
         return;
-    }
     ent->isCulled = 0;
 
     if (ent->baseType == eBaseTypePlayer || (ent->baseType == eBaseTypeNPCEntity && !(ent->flags & k_XENT_NO_SHADOW))) {
@@ -1125,13 +1096,11 @@ void xEntRender(xEnt* ent)
     }
 
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 4 && smcrecs && smcrecs[0].owner && ent->model->Data == smcrecs[0].owner->model->Data) {
+    if (xDebugModeGet() == 4 && smcrecs && smcrecs[0].owner && ent->model->Data == smcrecs[0].owner->model->Data)
         ent->model->Flags |= ModelInstance_DrawWire;
-    }
 
-    if (gDrawInvisibleWalls && ent->collModel && ent->model != ent->collModel) {
+    if (gDrawInvisibleWalls && ent->collModel && ent->model != ent->collModel)
         xModelRender(ent->collModel);
-    }
 #endif
     xModelRender(ent->model);
 
@@ -1140,9 +1109,8 @@ void xEntRender(xEnt* ent)
 #endif
 
 shadow:
-    if ((ent->baseType == eBaseTypeNPCEntity || ent->baseType == eBaseTypePlayer) && ent->entShadow && !(ent->flags & k_XENT_NO_SHADOW)) {
+    if ((ent->baseType == eBaseTypeNPCEntity || ent->baseType == eBaseTypePlayer) && ent->entShadow && !(ent->flags & k_XENT_NO_SHADOW))
         xShadow_ListAdd(ent);
-    }
 }
 
 #if DEBUG || RELEASE
@@ -1206,13 +1174,11 @@ void xEntUpdate(xEnt* ent, xScene* sc, F32 dt)
 
     xEntBeginUpdate(ent, sc, dt);
 
-    if (ent->pflags & k_XENT_HAS_VELOCITY) {
+    if (ent->pflags & k_XENT_HAS_VELOCITY)
         xEntApplyPhysics(ent, sc, dt);
-    }
 
-    if (ent->pflags & k_XENT_IS_MOVING) {
+    if (ent->pflags & k_XENT_IS_MOVING)
         xEntMove(ent, sc, dt);
-    }
 
     xFFXApply(ent, sc, dt);
 
@@ -1226,9 +1192,8 @@ void xEntUpdate(xEnt* ent, xScene* sc, F32 dt)
 
     xSTATS_BEGIN(t1);
 
-    if ((ent->flags & k_XENT_IS_STACKED) && (ent->pflags & k_XENT_HAS_GRAVITY)) {
+    if ((ent->flags & k_XENT_IS_STACKED) && (ent->pflags & k_XENT_HAS_GRAVITY))
         update_stacked_entity(*sc, *ent, dt);
-    }
     xEntEndUpdate(ent, sc, dt);
 
     xSTATS_END(t1, ent_update);
@@ -1255,9 +1220,8 @@ void xEntEndUpdate(xEnt* ent, xScene* sc, F32 dt)
     if (!ent->model)
         return;
     if (ent->frame) {
-        if (!(ent->frame->mode & 0x20000)) {
+        if (!(ent->frame->mode & 0x20000))
             xMat3x3Copy((xMat3x3*)ent->model->Mat, &ent->frame->mat);
-        }
         if (!(ent->frame->mode & 0x10000)) {
             xVec3* mpos = &((xMat4x3*)ent->model->Mat)->pos;
             xVec3* upos = &ent->frame->mat.pos;
@@ -1266,20 +1230,17 @@ void xEntEndUpdate(xEnt* ent, xScene* sc, F32 dt)
 
         if (ent->collModel && ent->collModel != ent->model)
             *ent->collModel->Mat = *ent->model->Mat;
-        if (ent->camcollModel && ent->camcollModel != ent->model) {
+        if (ent->camcollModel && ent->camcollModel != ent->model)
             *ent->camcollModel->Mat = *ent->model->Mat;
-        }
     }
 
     xModelEval(ent->model);
 
-    if (ent->bupdate) {
+    if (ent->bupdate)
         ent->bupdate(ent, &((xMat4x3*)ent->model->Mat)->pos);
-    }
 
-    if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL) {
+    if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL)
         anim_coll::refresh(*ent);
-    }
 
     if (ent->endUpdate)
         ent->endUpdate(ent, sc, dt);
@@ -1310,22 +1271,18 @@ void xEntDefaultTranslate(xEnt* ent, xVec3* dpos, xMat4x3* dmat)
 {
     xASSERT_L(2636, ent);
     if (dmat) {
-        if (ent->model) {
+        if (ent->model)
             xMat4x3Mul((xMat4x3*)ent->model->Mat, (xMat4x3*)ent->model->Mat, dmat);
-        }
-        if (ent->frame) {
+        if (ent->frame)
             xMat4x3Mul(&ent->frame->mat, &ent->frame->mat, dmat);
-        }
         xMat4x3ToWorld(xEntGetCenter(ent), dmat, xEntGetCenter(ent));
     } else {
         xASSERT_L(2647, dpos);
 
-        if (ent->model) {
+        if (ent->model)
             xVec3AddTo(xEntGetPos(ent), dpos);
-        }
-        if (ent->frame) {
+        if (ent->frame)
             xVec3AddTo(&ent->frame->mat.pos, dpos);
-        }
         xVec3AddTo(xEntGetCenter(ent), dpos);
     }
 }
@@ -1346,9 +1303,8 @@ static void xEntRotationToMatrix(xEntFrame* frame)
         frame->drot.angle = 0.0f;
     }
 
-    if (frame->mode & k_XENT_SET_ROT) {
+    if (frame->mode & k_XENT_SET_ROT)
         DBprintf(DBML_VDBG, "xEnt: k_XENT_SET_ROT intentionally ignored\n");
-    }
 }
 
 void xEntMotionToMatrix(xEnt* ent, xEntFrame* frame)
@@ -1356,42 +1312,36 @@ void xEntMotionToMatrix(xEnt* ent, xEntFrame* frame)
     xASSERT_L(2691, ent);
     xASSERT_L(2692, frame);
 
-    if (frame->mode & 0x1000) {
+    if (frame->mode & 0x1000)
         xEntRotationToMatrix(frame);
-    }
 
     if (frame->mode & k_XENT_SET_DPOS) {
-        if (frame->mode & k_XENT_LOCAL_DPOS) {
+        if (frame->mode & k_XENT_LOCAL_DPOS)
             xMat3x3RMulVec(&frame->setDpos(), &frame->mat, &frame->getDpos());
-        }
         xEntAddToPos(ent, &frame->getDpos());
         ent->frame->setDpos().assign(0.0f);
     }
 
     if (frame->mode & k_XENT_SET_DVEL) {
-        if (frame->mode & k_XENT_LOCAL_DPOS) {
+        if (frame->mode & k_XENT_LOCAL_DPOS)
             xMat3x3RMulVec(&frame->dvel, &frame->mat, &frame->dvel);
-        }
         xVec3AddTo(&frame->vel, &frame->dvel);
         ent->frame->dvel.assign(0.0f);
     }
 
-    if (!(frame->mode & 0x1000)) {
+    if (!(frame->mode & 0x1000))
         xEntRotationToMatrix(frame);
-    }
 }
 
 void xEntMove(xEnt* ent, xScene* sc, F32 dt)
 {
     xASSERT_L(2741, ent->frame);
 
-    if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL) {
+    if (ent->moreFlags & k_MORE_FLAGS_ANIM_COLL)
         anim_coll::pre_move(*ent);
-    }
 
-    if (ent->move) {
+    if (ent->move)
         ent->move(ent, sc, dt, ent->frame);
-    }
 
     xEntMotionToMatrix(ent, ent->frame);
 
@@ -1459,9 +1409,8 @@ void xEntApplyPhysics(xEnt* ent, xScene* sc, F32 dt)
     xASSERT_L(2839, ent->frame);
 
     if (ent->pflags & k_XENT_HAS_GRAVITY) {
-        if (sc->flags & 0x1) {
+        if (sc->flags & 0x1)
             ent->frame->vel.y += sc->gravity * dt;
-        }
     }
 
     if (ent->pflags & 0x10) {
@@ -1539,20 +1488,16 @@ void xEntCollide(xEnt* ent, xScene* sc, F32 dt)
         return;
     }
 
-    if (ent->collis->chk & (k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV)) {
+    if (ent->collis->chk & (k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV))
         xEntBeginCollide(ent, sc, dt);
-    }
 
-    if (ent->collis->chk & k_XENT_COLLTYPE_NPC) {
+    if (ent->collis->chk & k_XENT_COLLTYPE_NPC)
         xEntCollCheckNPCsByGrid(ent, sc, xEntCollCheckOneEntNoDepen);
-    }
-    if (ent->collis->chk & (k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN)) {
+    if (ent->collis->chk & (k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN))
         xEntCollCheckByGrid(ent, sc, xEntCollCheckOneEntNoDepen);
-    }
 
-    if (ent->collis->chk & k_XENT_COLLTYPE_ENV) {
+    if (ent->collis->chk & k_XENT_COLLTYPE_ENV)
         xEntCollCheckEnv(ent, sc);
-    }
 
     if (ent->collis->chk & (k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV)) {
         F32 sbr = (ent->bound.type == k_XBOUNDTYPE_SPHERE) ? ent->bound.sph.r : 0.7f;
@@ -1590,9 +1535,8 @@ void xEntCollide(xEnt* ent, xScene* sc, F32 dt)
 }
 void xEntBeginCollide(xEnt* ent, xScene*, F32)
 {
-    if (ent->bupdate) {
+    if (ent->bupdate)
         ent->bupdate(ent, &ent->frame->mat.pos);
-    }
 
     for (U8 idx = 0; idx < k_XENT_MAX_COLL; idx++) {
         xCollis* coll = &ent->collis->colls[idx];
@@ -1619,9 +1563,8 @@ void xEntEndCollide(xEnt* ent, xScene* sc, F32 dt)
     xASSERT_FMT_L(3104, ((U32*)(ent->collis->post) != (U32*)0xcccccccc),
                   "uninitialized ptr on the stack !");
 
-    if (ent->collis->post) {
+    if (ent->collis->post)
         ent->collis->post(ent, sc, dt, ent->collis);
-    }
 
 #if DEBUG || RELEASE
     if (xDebugModeGet() == 6 && (ent->miscflags & 0x4)) {
@@ -1790,9 +1733,8 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
         return ent;
     }
     if (ent->id == p->id) {
-        if (ent == p && ent->collType == k_XENT_COLLTYPE_NPC) {
+        if (ent == p && ent->collType == k_XENT_COLLTYPE_NPC)
             DECOMP_FORCEVREGS(0);
-        }
 
         if (ent->baseType != eBaseTypeBoulder && ent->baseType != eBaseTypeProjBomb) {
             xent_entent = FALSE;
@@ -1803,9 +1745,8 @@ xEnt* xEntCollCheckOneEntNoDepen(xEnt* ent, xScene*, void* data)
     coll = &p->collis->colls[p->collis->idx];
 
     if (ent->collLev == k_XENT_COLLLEV_MODEL) {
-        if (p->collType & (k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC)) {
+        if (p->collType & (k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC))
             modl_coll = TRUE;
-        }
     }
 
     if (modl_coll) {
@@ -1907,26 +1848,22 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
     for (idx = 6; idx < p->collis->idx; idx++) {
         xCollis* mf = &p->collis->colls[idx];
 
-        if (!(mf->flags & k_HIT_IT)) {
+        if (!(mf->flags & k_HIT_IT))
             continue;
-        }
         xEnt* fent = (xEnt*)mf->optr;
 
         if (fent) {
-            if (!(fent->collType == k_XENT_COLLTYPE_DYN || fent->collType == k_XENT_COLLTYPE_STAT || ((fent->pflags & 0x20) && 0.0f == mf->hdng.x && 0.0f == mf->hdng.z))) {
+            if (!(fent->collType == k_XENT_COLLTYPE_DYN || fent->collType == k_XENT_COLLTYPE_STAT || ((fent->pflags & 0x20) && 0.0f == mf->hdng.x && 0.0f == mf->hdng.z)))
                 continue;
-            }
 
-            if (!(p->collis->depenq ? p->collis->depenq(p, fent, sc, dt, mf) : (fent->collType & p->collis->pen) && (fent->penby & p->collType))) {
+            if (!(p->collis->depenq ? p->collis->depenq(p, fent, sc, dt, mf) : (fent->collType & p->collis->pen) && (fent->penby & p->collType)))
                 continue;
-            }
         } else {
-            if (!(p->collis->pen & k_XENT_COLLTYPE_ENV)) {
+            if (!(p->collis->pen & k_XENT_COLLTYPE_ENV))
                 continue;
-            }
         }
 
-        if (mf->dist < ml->dist)
+        if (mf->dist < ml->dist) {
             if (mf->hdng.y < -icos(M_PI / 3.0f) && (mf->norm.y > icos(nsn_angle) || p->frame->oldmat.pos.y > p->frame->mat.pos.y + dt * (sc->gravity * dt))) {
                 ml = mf;
                 stepping = FALSE;
@@ -1934,6 +1871,7 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
                 stepping = TRUE;
                 ml = mf;
             }
+        }
     }
 
     if (ml != coll) {
@@ -1973,18 +1911,15 @@ void xEntCollideCeiling(xEnt* p, xScene* sc, F32 dt)
 
         if (mf->optr) {
             xEnt* fent = (xEnt*)mf->optr;
-            if (!(p->collis->depenq ? p->collis->depenq(p, fent, sc, dt, mf) : (fent->collType & p->collis->pen) && (fent->penby & p->collType))) {
+            if (!(p->collis->depenq ? p->collis->depenq(p, fent, sc, dt, mf) : (fent->collType & p->collis->pen) && (fent->penby & p->collType)))
                 continue;
-            }
         } else {
-            if (!(p->collis->pen & k_XENT_COLLTYPE_ENV)) {
+            if (!(p->collis->pen & k_XENT_COLLTYPE_ENV))
                 continue;
-            }
         }
 
-        if (mf->hdng.y > icos(M_PI_4) && mf->dist < ml->dist) {
+        if (mf->hdng.y > icos(M_PI_4) && mf->dist < ml->dist)
             ml = mf;
-        }
     }
 
     if (ml != coll) {
@@ -2021,9 +1956,8 @@ void xEntCollideWalls(xEnt* p, xScene* sc, F32 dt)
             cent = (xEnt*)coll->optr;
             xASSERT_L(3726, cent);
             if (!(coll->flags & 0x2) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
-                if (0.0f != coll->depen.x || 0.0f != coll->depen.z) {
+                if (0.0f != coll->depen.x || 0.0f != coll->depen.z)
                     coll->depen.y = 0.0f;
-                }
                 xEntAddToPos(p, &coll->depen);
             }
         }
@@ -2116,13 +2050,11 @@ static S32 sBoneIndex;
 
 static void xEntDebugCB()
 {
-    if (dbg_idx == -1) {
+    if (dbg_idx == -1)
         return;
-    }
 
-    if (dbg_num == 0) {
+    if (dbg_num == 0)
         return;
-    }
     xASSERT_L(3947, dbg_idx >= 0);
     xASSERT_L(3948, dbg_idx < dbg_num);
 
@@ -2161,27 +2093,20 @@ static char* xEntCollTypeStrAll(char* str, U8 type)
 {
     xASSERT_L(3986, str);
     str[0] = '\0';
-    if (type & k_XENT_COLLTYPE_TRIG) {
+    if (type & k_XENT_COLLTYPE_TRIG)
         strcat(str, "trig ");
-    }
-    if (type & k_XENT_COLLTYPE_STAT) {
+    if (type & k_XENT_COLLTYPE_STAT)
         strcat(str, "stat ");
-    }
-    if (type & k_XENT_COLLTYPE_DYN) {
+    if (type & k_XENT_COLLTYPE_DYN)
         strcat(str, "dyn ");
-    }
-    if (type & k_XENT_COLLTYPE_NPC) {
+    if (type & k_XENT_COLLTYPE_NPC)
         strcat(str, "npc ");
-    }
-    if (type & k_XENT_COLLTYPE_PC) {
+    if (type & k_XENT_COLLTYPE_PC)
         strcat(str, "pc ");
-    }
-    if (type & k_XENT_COLLTYPE_ENV) {
+    if (type & k_XENT_COLLTYPE_ENV)
         strcat(str, "env ");
-    }
-    if (type & k_XENT_COLLTYPE_INHIBIT) {
+    if (type & k_XENT_COLLTYPE_INHIBIT)
         strcat(str, "inhibit ");
-    }
     return str;
 }
 
@@ -2350,9 +2275,8 @@ static void xEntDebugDraw(const xEnt* xent)
     xVec3 v;
     xMat4x3 t;
 
-    if (!xent->model) {
+    if (!xent->model)
         return;
-    }
     if (sBoneIndex) {
         xMat4x3Mul(&t, &((xMat4x3*)xent->model->Mat)[sBoneIndex], (xMat4x3*)xent->model->Mat);
     } else {
@@ -2408,9 +2332,8 @@ static void xEntDebugIPad(xEnt* xent)
         sBoneIndex = 0;
         dbg_tmr = 0.0f;
         dbg_idx++;
-        if (dbg_idx >= dbg_num) {
+        if (dbg_idx >= dbg_num)
             dbg_idx = 0;
-        }
     } else if (zPad::GetDebugPad()->On(k_XPAD_LEFT)) {
         if (zPad::GetDebugPad()->Pressed(k_XPAD_LEFT)) {
             dbg_holding_dec = TRUE;
@@ -2430,9 +2353,8 @@ static void xEntDebugIPad(xEnt* xent)
         sBoneIndex = 0;
         dbg_tmr = 0.0f;
         dbg_idx--;
-        if (dbg_idx < 0) {
+        if (dbg_idx < 0)
             dbg_idx = dbg_num - 1;
-        }
     }
 
     if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
@@ -2506,9 +2428,8 @@ void xModCollAddSample(xEnt* xent, S64 elapsed)
     xVALIDATE_L(4366, xent);
     xVALIDATE_L(4367, xent->model);
     xVALIDATE_L(4368, xent->model->Data);
-    if (!xent || !xent->model || !xent->model->Data) {
+    if (!xent || !xent->model || !xent->model->Data)
         return;
-    }
     xModCollRec* end = &mcrecs[num_mcrecs];
     for (xModCollRec* mc = mcrecs; mc < end; mc++) {
         if (mc->owner->model) {
@@ -2530,11 +2451,10 @@ static S32 CmpModCollCtime(const void* a, const void* b)
 {
     xModCollRec* mca = (xModCollRec*)a;
     xModCollRec* mcb = (xModCollRec*)b;
-    if (mca->ctime < mcb->ctime) {
+    if (mca->ctime < mcb->ctime)
         return 1;
-    } else if (mca->ctime > mcb->ctime) {
+    else if (mca->ctime > mcb->ctime)
         return -1;
-    }
     return 0;
 }
 
@@ -2542,15 +2462,14 @@ static S32 CmpModCollLtime(const void* a, const void* b)
 {
     xModCollRec* mca = (xModCollRec*)a;
     xModCollRec* mcb = (xModCollRec*)b;
-    if (mca->ltime < mcb->ltime) {
+    if (mca->ltime < mcb->ltime)
         return 1;
-    } else if (mca->ltime > mcb->ltime) {
+    else if (mca->ltime > mcb->ltime)
         return -1;
-    } else if (mca->ctime < mcb->ctime) {
+    else if (mca->ctime < mcb->ctime)
         return 1;
-    } else if (mca->ctime > mcb->ctime) {
+    else if (mca->ctime > mcb->ctime)
         return -1;
-    }
     return 0;
 }
 
@@ -2592,9 +2511,8 @@ static void xModCollCB()
         if (zPad::GetDebugPad()->Pressed(k_XPAD_C))
             mcmode = eModCollMode_None;
     } else {
-        if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
+        if (zPad::GetDebugPad()->Pressed(k_XPAD_C))
             mcmode = eModCollMode_CTime;
-        }
     }
     for (i = 0, mc = mcrecs; i < num_mcrecs; i++, mc++) {
         mc->ltime = 0;
@@ -2640,12 +2558,10 @@ bool xEntTurnToFace(xEnt* ent, const xVec3* target, F32 speedLimit, F32 dt)
 
         F32 angle = xacos(dot);
         F32 maxAngle = speedLimit * dt;
-        if (angle > maxAngle) {
+        if (angle > maxAngle)
             angle = maxAngle;
-        }
-        if (xVec3Dot(&ent->frame->rot.axis, &axis) < 0.0f) {
+        if (xVec3Dot(&ent->frame->rot.axis, &axis) < 0.0f)
             angle = -angle;
-        }
         ent->frame->drot.axis.assign(0.0f, 0.0f, 0.0f);
         ent->frame->drot.angle = angle;
         ent->frame->mode |= k_XENT_SET_DROT;
@@ -2673,15 +2589,12 @@ void xEntOpacityInit(xEntOpacity* opacity, xEnt* ent)
 }
 void xEntOpacityUpdate(xEntOpacity* opacity, xEnt* ent, F32 dt)
 {
-    if (!ent->model) {
+    if (!ent->model)
         return;
-    }
-    if (ent->model->Alpha == opacity->endAlpha) {
+    if (ent->model->Alpha == opacity->endAlpha)
         return;
-    }
-    if (0.0f == opacity->deltaOpacity) {
+    if (0.0f == opacity->deltaOpacity)
         return;
-    }
     ent->model->Alpha += opacity->deltaOpacity * dt;
 
     if (opacity->startAlpha < opacity->endAlpha)
@@ -2691,9 +2604,8 @@ void xEntOpacityUpdate(xEntOpacity* opacity, xEnt* ent, F32 dt)
 
     ent->model->Alpha = CLAMP(ent->model->Alpha, 0.0f, 1.0f);
 
-    if (1.0f == ent->model->Alpha || 0.0f == ent->model->Alpha) {
+    if (1.0f == ent->model->Alpha || 0.0f == ent->model->Alpha)
         ent->model->Pipe.Flags &= ~opacity->oldPipeFlags;
-    }
 }
 
 void xEntLoadCheckPoint()

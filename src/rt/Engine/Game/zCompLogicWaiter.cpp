@@ -88,9 +88,8 @@ bool zCompLogicWaiter::SystemEvent(xBase*, xBase*, U32 to_event, const F32* to_p
     case eEventNPCMoveTo:
         xASSERT_FMT_L(118, to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint,
                       "%s is not a move point", xSceneID2Name(xglobals->sceneCur, to_param_widget_id));
-        if (to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint) {
+        if (to_param_widget != NULL && to_param_widget->baseType == eBaseTypeMovePoint)
             curPatrolPoint = (xMovePoint*)to_param_widget;
-        }
         break;
     default:
         break;
@@ -184,9 +183,8 @@ void zCompLogicWaiter::Update(xScene*, F32 dt)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
 
-    if (!activated) {
+    if (!activated)
         return;
-    }
 
     if (compNPCEntity == NULL)
         return;
@@ -237,9 +235,8 @@ void zCompLogicWaiter::Update(xScene*, F32 dt)
         compNPCEntity->SetAnimState("WAITER_L_IDLE01");
     if (HitReactStartCheck(compNPCEntity))
         compNPCEntity->SetAnimState("WAITER_L_HITREACT01");
-    if (HitReactStopCheck(compNPCEntity)) {
+    if (HitReactStopCheck(compNPCEntity))
         compNPCEntity->SetAnimState("WAITER_L_RUN01");
-    }
     hitReactPending = false;
 
     U32 animID = compNPCEntity->model->Anim->Single->State->ID;
@@ -255,18 +252,16 @@ void zCompLogicWaiter::Update(xScene*, F32 dt)
     newPos.Sub(frame->mat.pos);
     xVec3Init(frame->setDpos(), newPos.x, newPos.y, newPos.z);
 
-    if (knockbackTimer > 0.0f) {
+    if (knockbackTimer > 0.0f)
         knockbackTimer -= dt;
-    }
 
     if (compNPCEntity && curPatrolPoint) {
         if (!arrived) {
             const xVec3* curPos = compNPCEntity->GetPosition();
 
             F32 mpArriveDistance = curPatrolPoint->asset->zoneRadius;
-            if (mpArriveDistance == -1.0f) {
+            if (mpArriveDistance == -1.0f)
                 mpArriveDistance = compNPCEntity->bound.sph.r;
-            }
 
             if (curPatrolPoint->pos->Distance2(*curPos) < xsqr(mpArriveDistance)) {
                 zEntEvent(owner, curPatrolPoint, eEventArrive);
@@ -294,18 +289,15 @@ void zCompLogicWaiter::Update(xScene*, F32 dt)
 
 bool zCompLogicWaiter::operator()(xEnt& ent)
 {
-    if (numCollisions == MAX_COLLISIONS) {
+    if (numCollisions == MAX_COLLISIONS)
         return false;
-    }
-    if (!(ent.chkby & k_XENT_COLLTYPE_NPC)) {
+    if (!(ent.chkby & k_XENT_COLLTYPE_NPC))
         return true;
-    }
 
     xCollis* pCollis = &collisions[numCollisions];
     xBoundHitsBound(&bound[currBound], &ent.bound, pCollis);
-    if (!(pCollis->flags & k_HIT_IT)) {
+    if (!(pCollis->flags & k_HIT_IT))
         return true;
-    }
 
     S32 collisionsDetected = 0;
     if (ent.collLev == k_XENT_COLLLEV_MODEL) {
@@ -315,15 +307,13 @@ bool zCompLogicWaiter::operator()(xEnt& ent)
         xBoundHitsModel(&bound[currBound], ent.collModel, pCollis, maxCollisions, DEG2RAD(22.5f));
 
         for (S32 f = 0; f < maxCollisions; f++) {
-            if (pCollis[f].flags & k_HIT_IT) {
+            if (pCollis[f].flags & k_HIT_IT)
                 collisionsDetected++;
-            } else {
+            else
                 break;
-            }
         }
-        if (collisionsDetected == 0) {
+        if (collisionsDetected == 0)
             return true;
-        }
     } else {
         collisionsDetected = 1;
     }
@@ -430,9 +420,8 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
             case eBaseTypeNPCEntity:
             {
                 zICompNPCEntity* npcEnt = (zICompNPCEntity*)pEntity;
-                if (npcEnt == compNPCEntity) {
+                if (npcEnt == compNPCEntity)
                     break;
-                }
                 xVec3 myPos = oldPos;
                 xVec3 theirPos = *xEntGetPos(pEntity);
 
@@ -525,9 +514,8 @@ void zCompLogicWaiter::ApplyCollisionRebounds(xVec3* pVelocity, xEntFrame* frame
     for (S32 i = 0; i < numCollisions; i++) {
         if (collisionUserFlags[i] & zCOLLISION_NEEDS_REFLECTION) {
             F32 normDot = xVec3Dot(&collisions[i].norm, pVelocity);
-            if (normDot >= 0.0f) {
+            if (normDot >= 0.0f)
                 continue;
-            }
             xVec3 initialVel = *pVelocity;
 
             pVelocity->x = pVelocity->x - collisions[i].norm.x * (normDot * (1.0f + collisionReflectionHorizontal));
@@ -596,12 +584,10 @@ bool zCompLogicWaiterTurnToFace(xEntFrame* frame, const xVec3* target, F32 speed
 
         F32 angle = xacos(dot);
         F32 maxAngle = speedLimit * dt;
-        if (angle > maxAngle) {
+        if (angle > maxAngle)
             angle = maxAngle;
-        }
-        if (xVec3Dot(&frame->rot.axis, &axis) < 0.0f) {
+        if (xVec3Dot(&frame->rot.axis, &axis) < 0.0f)
             angle = -angle;
-        }
         frame->drot.axis.assign(0.0f, 0.0f, 0.0f);
         frame->drot.angle = angle;
 
@@ -617,8 +603,7 @@ bool zCompLogicWaiter::isAnimStopped() const
 
     xAnimState* astate = compNPCEntity->model->Anim->Single->State;
 
-    if (astate->Flags & AnimState_EndMask) {
+    if (astate->Flags & AnimState_EndMask)
         return false;
-    }
     return compNPCEntity->model->Anim->Single->Time >= astate->Data->Duration;
 }

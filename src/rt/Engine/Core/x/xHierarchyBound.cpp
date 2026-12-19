@@ -89,8 +89,9 @@ namespace {
         if (bound->tweakInfo.boneNames) {
             U32 boneNameCount = CountElements(bound->tweakInfo.boneNames);
             xTWEAK_SELECT(buffer, &bound->nodes[which].bone, bound->tweakInfo.boneNames, NULL, boneNameCount, NULL, NULL, 0x2);
-        } else
+        } else {
             xTWEAK(buffer, &bound->nodes[which].bone, 0, bound->tweakInfo.boneCount, NULL, NULL, 0x2);
+        }
 
         sprintf(buffer, "%s|Entry %2d|Radius", base, which);
         xTWEAK(buffer, &bound->nodes[which].sphere.r, 0.0001f, 10000.0f, NULL, NULL, 0x2);
@@ -206,7 +207,7 @@ bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16
         return false;
 
     xSweptSphereResetCollision(sphere);
-    for (U32 i = 0; i < bound->count; i++)
+    for (U32 i = 0; i < bound->count; i++) {
         if (xSweptSphereToSphere(sphere, &bound->nodes[i].sphere)) {
             if (boundUserData)
                 *boundUserData = bound->nodes[i].userData;
@@ -214,6 +215,7 @@ bool xHierarchyBoundTest(const xHierarchyBound* bound, xSweptSphere* sphere, U16
                 *subsphere = i;
             return true;
         }
+    }
 
     return false;
 }

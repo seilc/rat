@@ -152,22 +152,19 @@ xBase* xSceneResolvID(xScene* sc, U32 id)
 {
     xASSERT_L(257, sc);
 
-    if (sc->resolvID) {
+    if (sc->resolvID)
         return sc->resolvID(id);
-    }
     return NULL;
 }
 
 const char* xSceneID2Name(xScene* sc, U32 id)
 {
     xASSERT_L(283, sc);
-    if (!sc) {
+    if (!sc)
         return "";
-    }
 
-    if (sc->id2Name) {
+    if (sc->id2Name)
         return sc->id2Name(id);
-    }
     return NULL;
 }
 
@@ -181,9 +178,8 @@ void xSceneForAllEnts(xScene* sc, xSceneEntCallback func, void* data)
     xASSERT_L(320, func);
 
     for (U16 i = 0; i < sc->numActEnts; i++) {
-        if (!func(sc->actEnts[i], sc, data)) {
+        if (!func(sc->actEnts[i], sc, data))
             break;
-        }
     }
 }
 
@@ -233,12 +229,10 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
         sz = sclgz;
         ez = eclgz;
 
-        if (sclgz > 0 && ln.p1.z < sclcz - quatrclz) {
+        if (sclgz > 0 && ln.p1.z < sclcz - quatrclz)
             sz--;
-        }
-        if (eclgz < grid->nz - 1 && ln.p2.z > eclcz + quatrclz) {
+        if (eclgz < grid->nz - 1 && ln.p2.z > eclcz + quatrclz)
             ez++;
-        }
         xASSERT_L(468, sz <= ez);
         for (z = sz; z <= ez; z++) {
             F32 cz = grid->csizez * (z - sz) + sclcz;
@@ -271,20 +265,17 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
                 ax = aclgx;
                 bx = bclgx;
 
-                if (aclgx > 0 && lx < aclcx - quatrclx) {
+                if (aclgx > 0 && lx < aclcx - quatrclx)
                     ax--;
-                }
-                if (bclgx < grid->nx - 1 && rx > bclcx + quatrclx) {
+                if (bclgx < grid->nx - 1 && rx > bclcx + quatrclx)
                     bx++;
-                }
                 xASSERT_L(526, ax <= bx);
                 for (x = ax; x <= bx; x++) {
                     xGridBound* cell = xGridIterFirstCell(grid, x, z, it);
                     while (cell) {
                         xBound* cellbound = (xBound*)(cell + 1);
-                        if (xQuickCullIsects(qcr, &cellbound->qcd)) {
+                        if (xQuickCullIsects(qcr, &cellbound->qcd))
                             rentcb(sc, r, qcr, (xEnt*)cell->data, data);
-                        }
                         cell = xGridIterNextCell(it);
                     }
                 }
@@ -292,20 +283,17 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
                 ax = aclgx;
                 bx = bclgx;
 
-                if (bclgx > 0 && rx < bclcx - quatrclx) {
+                if (bclgx > 0 && rx < bclcx - quatrclx)
                     bx--;
-                }
-                if (aclgx < grid->nx - 1 && lx > bclcx + quatrclx) {
+                if (aclgx < grid->nx - 1 && lx > bclcx + quatrclx)
                     ax++;
-                }
                 xASSERT_L(556, bx <= ax);
                 for (x = bx; x <= ax; x++) {
                     xGridBound* cell = xGridIterFirstCell(grid, x, z, it);
                     while (cell) {
                         xBound* cellbound = (xBound*)(cell + 1);
-                        if (xQuickCullIsects(qcr, &cellbound->qcd)) {
+                        if (xQuickCullIsects(qcr, &cellbound->qcd))
                             rentcb(sc, r, qcr, (xEnt*)cell->data, data);
-                        }
                         cell = xGridIterNextCell(it);
                     }
                 }
@@ -315,12 +303,10 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
         sz = sclgz;
         ez = eclgz;
 
-        if (eclgz > 0 && ln.p2.z < eclcz - quatrclz) {
+        if (eclgz > 0 && ln.p2.z < eclcz - quatrclz)
             ez--;
-        }
-        if (sclgz < grid->nz - 1 && ln.p1.z > sclcz + quatrclz) {
+        if (sclgz < grid->nz - 1 && ln.p1.z > sclcz + quatrclz)
             sz++;
-        }
         xASSERT_L(588, ez <= sz);
         for (z = ez; z <= sz; z++) {
             F32 cz = grid->csizez * (z - ez) + eclcz;
@@ -357,20 +343,17 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
                 ax = aclgx;
                 bx = bclgx;
 
-                if (aclgx > 0 && lx < aclcx - quatrclx) {
+                if (aclgx > 0 && lx < aclcx - quatrclx)
                     ax--;
-                }
-                if (bclgx < grid->nx - 1 && rx > bclcx + quatrclx) {
+                if (bclgx < grid->nx - 1 && rx > bclcx + quatrclx)
                     bx++;
-                }
                 xASSERT_L(650, ax <= bx);
                 for (x = ax; x <= bx; x++) {
                     xGridBound* cell = xGridIterFirstCell(grid, x, z, it);
                     while (cell) {
                         xBound* cellbound = (xBound*)(cell + 1);
-                        if (xQuickCullIsects(qcr, &cellbound->qcd)) {
+                        if (xQuickCullIsects(qcr, &cellbound->qcd))
                             rentcb(sc, r, qcr, (xEnt*)cell->data, data);
-                        }
                         cell = xGridIterNextCell(it);
                     }
                 }
@@ -378,20 +361,17 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
                 ax = aclgx;
                 bx = bclgx;
 
-                if (bclgx > 0 && rx < bclcx - quatrclx) {
+                if (bclgx > 0 && rx < bclcx - quatrclx)
                     bx--;
-                }
-                if (aclgx < grid->nx - 1 && lx > bclcx + quatrclx) {
+                if (aclgx < grid->nx - 1 && lx > bclcx + quatrclx)
                     ax++;
-                }
                 xASSERT_L(680, bx <= ax);
                 for (x = bx; x <= ax; x++) {
                     xGridBound* cell = xGridIterFirstCell(grid, x, z, it);
                     while (cell) {
                         xBound* cellbound = (xBound*)(cell + 1);
-                        if (xQuickCullIsects(qcr, &cellbound->qcd)) {
+                        if (xQuickCullIsects(qcr, &cellbound->qcd))
                             rentcb(sc, r, qcr, (xEnt*)cell->data, data);
-                        }
                         cell = xGridIterNextCell(it);
                     }
                 }
@@ -401,9 +381,8 @@ void xRayHitsGrid(xGrid* grid, xScene* sc, xRay3* r, xRayEntCallback rentcb, xQC
     xGridBound* cell = xGridIterFirstCell(&grid->other, it);
     while (cell) {
         xBound* cellbound = (xBound*)(cell + 1);
-        if (xQuickCullIsects(qcr, &cellbound->qcd)) {
+        if (xQuickCullIsects(qcr, &cellbound->qcd))
             rentcb(sc, r, qcr, (xEnt*)cell->data, data);
-        }
         cell = xGridIterNextCell(it);
     }
 }
@@ -460,9 +439,8 @@ void xRayHitsEnt(xScene*, xRay3* r, xQCData* qcr, xEnt* ent, void* colldata)
     }
     xCollis c;
     xRayHitsBound(r, &ent->bound, &c);
-    if (!(c.flags & k_HIT_IT)) {
+    if (!(c.flags & k_HIT_IT))
         return;
-    }
 
     if (c.dist < coll->dist) {
         coll->dist = c.dist;
@@ -506,15 +484,13 @@ void xRayHitsScene(xScene* sc, xRay3* r, xCollis* coll)
         coll->optr = NULL;
         coll->mptr = NULL;
     }
-    if (coll->dist < 0.0f) {
+    if (coll->dist < 0.0f)
         DBprintf(DBML_VDBG, "xRayHitsScene: origin enclosed.  anyone care?\n");
-    }
     if (coll->dist < HUGE) {
         coll->flags |= k_HIT_IT;
 
-        if (coll->flags & k_HIT_CALC_NORM) {
+        if (coll->flags & k_HIT_CALC_NORM)
             coll->norm = c.norm;
-        }
     } else {
         coll->flags &= ~k_HIT_IT;
     }
@@ -527,28 +503,24 @@ DECOMP_FORCEACTIVE("cameraFunc")
 void xRayHitsEntFlags(xScene*, xRay3* r, xCollis* coll, xQCData* qcr, xEnt* ent, U8 collType)
 {
     xASSERT_L(1087, ent);
-    if (!(ent->chkby & collType)) {
+    if (!(ent->chkby & collType))
         return;
-    }
 
-    if (qcr && !xQuickCullIsects(qcr, &ent->bound.qcd)) {
+    if (qcr && !xQuickCullIsects(qcr, &ent->bound.qcd))
         return;
-    }
 
     xCollis c;
     xRayHitsBound(r, &ent->bound, &c);
-    if (!(c.flags & k_HIT_IT)) {
+    if (!(c.flags & k_HIT_IT))
         return;
-    }
 
     if (ent->collLev == k_XENT_COLLLEV_MODEL) {
         if (ent->collModel)
             xRayHitsModel(r, ent->collModel, &c);
         else
             xRayHitsModel(r, ent->model, &c);
-        if (!(c.flags & k_HIT_IT)) {
+        if (!(c.flags & k_HIT_IT))
             return;
-        }
     }
 
     if (c.dist < coll->dist) {
@@ -573,20 +545,17 @@ namespace {
         }
         bool operator()(xEnt& ent)
         {
-            if (!(ent.chkby & chkby)) {
+            if (!(ent.chkby & chkby))
                 return true;
-            }
-            if (!(ent.collType & collType)) {
+            if (!(ent.collType & collType))
                 return true;
-            }
             if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) {
                 if (ent.model && ent.model->Surf) {
                     zSurfaceProps* prop = (zSurfaceProps*)ent.model->Surf->moprops;
 
                     if (prop && prop->asset) {
-                        if (!prop->asset->swimmable_surface) {
+                        if (!prop->asset->swimmable_surface)
                             return true;
-                        }
                     } else {
                         return true;
                     }
@@ -598,13 +567,11 @@ namespace {
             xCollis tempColl;
             tempColl.flags = ent.collLev == k_XENT_COLLLEV_MODEL ? k_HIT_CALC_DIST : hitCalc;
             xRayHitsBound(ray, &ent.bound, &tempColl);
-            if (!(tempColl.flags & k_HIT_IT)) {
+            if (!(tempColl.flags & k_HIT_IT))
                 return true;
-            }
 
-            if (tempColl.dist > coll->dist && !(tempColl.flags & 0x10) && ent.collLev == k_XENT_COLLLEV_MODEL) {
+            if (tempColl.dist > coll->dist && !(tempColl.flags & 0x10) && ent.collLev == k_XENT_COLLLEV_MODEL)
                 return true;
-            }
 
             xModelInstance* collModel = ent.collModel ? ent.collModel : ent.model;
 
@@ -617,12 +584,10 @@ namespace {
 
                 tempColl.flags = hitCalc;
                 xRayHitsModel(ray, collModel, &tempColl);
-                if (!(tempColl.flags & k_HIT_IT)) {
+                if (!(tempColl.flags & k_HIT_IT))
                     return true;
-                }
-                if (tempColl.dist > coll->dist) {
+                if (tempColl.dist > coll->dist)
                     return true;
-                }
             }
 
             memcpy(coll, &tempColl, sizeof(xCollis));
@@ -649,46 +614,38 @@ namespace {
 
         bool operator()(xEnt& ent)
         {
-            if (!(ent.chkby & chkby)) {
+            if (!(ent.chkby & chkby))
                 return true;
-            }
 
-            if (!(ent.collType & collType)) {
+            if (!(ent.collType & collType))
                 return true;
-            }
 
-            if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent)) {
+            if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !xEntIsVisible(&ent) && !zDestructibleGetFromEntity(&ent))
                 return true;
-            }
 
             xCollis tempColl;
             tempColl.flags = ent.collLev == k_XENT_COLLLEV_MODEL ? k_HIT_CALC_DIST : hitCalc;
             xSphereHitsBound(sphere, &ent.bound, &tempColl);
 
-            if (!(tempColl.flags & k_HIT_IT)) {
+            if (!(tempColl.flags & k_HIT_IT))
                 return true;
-            }
 
-            if (tempColl.dist > coll->dist) {
+            if (tempColl.dist > coll->dist)
                 return true;
-            }
 
             if (ent.collLev == k_XENT_COLLLEV_MODEL) {
                 tempColl.flags = hitCalc;
 
-                if (ent.collModel) {
+                if (ent.collModel)
                     xSphereHitsModel(sphere, ent.collModel, &tempColl);
-                } else {
+                else
                     xSphereHitsModel(sphere, ent.model, &tempColl);
-                }
 
-                if (!(tempColl.flags & k_HIT_IT)) {
+                if (!(tempColl.flags & k_HIT_IT))
                     return true;
-                }
 
-                if (tempColl.dist > coll->dist) {
+                if (tempColl.dist > coll->dist)
                     return true;
-                }
             }
 
             memcpy(coll, &tempColl, sizeof(xCollis));
@@ -718,9 +675,8 @@ void xRayHitsSceneFlags(xScene* sc, const xRay3* r, xCollis* coll, U8 collType, 
         xGridCheckBound(colls_grid, bound, bound.qcd, cb);
         xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
     }
-    if (chk & k_XENT_COLLTYPE_NPC) {
+    if (chk & k_XENT_COLLTYPE_NPC)
         xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
-    }
 
     if (chk & k_XENT_COLLTYPE_ENV) {
         xCollis tempColl;
@@ -753,9 +709,8 @@ void xSphereHitsScene(xScene* sc, const xSphere* sphere, xCollis* coll, U8 collT
         xGridCheckBound(colls_oso_grid, bound, bound.qcd, cb);
     }
 
-    if (chk & k_XENT_COLLTYPE_NPC) {
+    if (chk & k_XENT_COLLTYPE_NPC)
         xGridCheckBound(npcs_grid, bound, bound.qcd, cb);
-    }
 
     if (chk & k_XENT_COLLTYPE_ENV) {
         xCollis tempColl;
@@ -812,16 +767,14 @@ static U32 Mgc_TriBoxTest(xVec3* apkTri, xBox* rkBox)
         if (apkTri[i].z > rkBox->upper.z) curflag |= 0x10;
         else if (apkTri[i].z < rkBox->lower.z) curflag |= 0x20;
 
-        if (curflag == 0) {
+        if (curflag == 0)
             return TRUE;
-        }
 
         andflag &= curflag;
     }
 
-    if (andflag) {
+    if (andflag)
         return FALSE;
-    }
 
     xVec3SubMacro(&akE[0], &apkTri[1], &apkTri[0]);
     xVec3SubMacro(&akE[1], &apkTri[2], &apkTri[0]);
@@ -829,9 +782,8 @@ static U32 Mgc_TriBoxTest(xVec3* apkTri, xBox* rkBox)
     fMin0 = v3dot(kD., apkTri[0].);
     fMax0 = fMin0;
     ProjectBox(&kD, rkBox, &fMin1, &fMax1);
-    if (fMax1 < fMin0 || fMax0 < fMin1) {
+    if (fMax1 < fMin0 || fMax0 < fMin1)
         return FALSE;
-    }
 
     baxis.x = 0.0f;
     baxis.y = 0.0f;
@@ -869,9 +821,8 @@ static RpCollisionTriangle* nearestFloorCB(RpIntersection*, RpCollisionTriangle*
     F32 numer, denom, t, testdist2, neardx, neardz, nearmag;
 
     if (sUseJSP) {
-        if (((xClumpCollBSPTriangle*)collTriangle->index)->flags & 0x10) {
+        if (((xClumpCollBSPTriangle*)collTriangle->index)->flags & 0x10)
             return collTriangle;
-        }
         potentialOID = ((xClumpCollBSPTriangle*)collTriangle->index)->matIndex;
     } else {
         potentialOID = collTriangle->index;
@@ -890,9 +841,8 @@ static RpCollisionTriangle* nearestFloorCB(RpIntersection*, RpCollisionTriangle*
         xformNorm = *(xVec3*)&collTriangle->normal;
     }
 
-    if (xformNorm.y < nfpoly->floorDot) {
+    if (xformNorm.y < nfpoly->floorDot)
         return collTriangle;
-    }
 
     xformVert[3] = xformVert[0];
 
@@ -908,9 +858,8 @@ static RpCollisionTriangle* nearestFloorCB(RpIntersection*, RpCollisionTriangle*
         numer = v3dot(centvec., edgevec.);
         denom = xsqr(edgevec.x) + xsqr(edgevec.y) + xsqr(edgevec.z);
 
-        if (denom < 0.000001f) {
+        if (denom < 0.000001f)
             return collTriangle;
-        }
 
         if (numer <= 0.0f) {
             testdist2 = xsqr(centvec.x) + xsqr(centvec.y) + xsqr(centvec.z);
@@ -944,9 +893,8 @@ static RpCollisionTriangle* nearestFloorCB(RpIntersection*, RpCollisionTriangle*
             nearmag = xsqrt(xsqr(neardx) + xsqr(neardz));
             if (nearmag < 0.000001f)
                 return collTriangle;
-            if ((neardx * nfpoly->facingVec.x + neardz * nfpoly->facingVec.z) / nearmag < nfpoly->facingDot) {
+            if ((neardx * nfpoly->facingVec.x + neardz * nfpoly->facingVec.z) / nearmag < nfpoly->facingDot)
                 return collTriangle;
-            }
         }
 
         nfpoly->vert[0] = xformVert[0];
@@ -978,9 +926,8 @@ static RpCollisionTriangle* boxNearestFloorCB(RpIntersection* intersection, RpCo
         xformVert[2] = *(xVec3*)collTriangle->vertices[2];
     }
 
-    if (Mgc_TriBoxTest(xformVert, &nfpoly->box)) {
+    if (Mgc_TriBoxTest(xformVert, &nfpoly->box))
         return nearestFloorCB(intersection, collTriangle, distance, data);
-    }
     return collTriangle;
 }
 
@@ -998,28 +945,23 @@ static S32 gridNearestFloorCB(xEnt* ent, void* cbdata)
 {
     xNearFloorPoly* nfpoly = (xNearFloorPoly*)cbdata;
 
-    if (!ent->model || !ent->model->Surf || !ent->model->Surf->moprops) {
+    if (!ent->model || !ent->model->Surf || !ent->model->Surf->moprops)
         return TRUE;
-    }
     zSurfaceProps* props = (zSurfaceProps*)ent->model->Surf->moprops;
     bool flag = (props->asset->phys_flags & k_ZSURFASSETBASE_GRABBABLE) != 0;
 
-    if (!flag) {
+    if (!flag)
         return TRUE;
-    }
-    if (sNearestChk && !(ent->collType & sNearestChk)) {
+    if (sNearestChk && !(ent->collType & sNearestChk))
         return TRUE;
-    }
-    if (sNearestCollType && !(ent->chkby & sNearestCollType)) {
+    if (sNearestCollType && !(ent->chkby & sNearestCollType))
         return TRUE;
-    }
 
     xCollis tempC;
     tempC.flags = 0;
     xBoundHitsBound(&sNearestBound, &ent->bound, &tempC);
-    if (!(tempC.flags & k_HIT_IT)) {
+    if (!(tempC.flags & k_HIT_IT))
         return TRUE;
-    }
     if (ent->collLev == k_XENT_COLLLEV_MODEL) {
         sTestOPtr = ent;
         sTestMPtr = ent->collModel ? ent->collModel : ent->model;
@@ -1084,9 +1026,8 @@ U32 xSceneNearestFloorPoly(xScene* sc, xNearFloorPoly* nfpoly, U8 collType, U8 c
                 F32 testDist = nfpoly->neardist;
                 xClumpColl_ForAllIntersections(sc->env->geom->jsp_list[i]->colltree, &isx, sectorNearestFloorCB, nfpoly);
 
-                if (nfpoly->neardist < testDist) {
+                if (nfpoly->neardist < testDist)
                     nfpoly->oid = get_matid(sc->env->geom->jsp_list[i], nfpoly->oid, 0);
-                }
             }
         }
         sUseJSP = false;

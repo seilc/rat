@@ -135,9 +135,8 @@ void zCompSteeringBasic::Attached()
 
     const zNPCAssetRATS* npcAsset = ownerNPC->GetNPCAsset();
 
-    if (steeringParameters == NULL) {
+    if (steeringParameters == NULL)
         steeringParameters = &gDefaultSteeringBasicParams;
-    }
 
     m_vWanderTarget = xVec3::m_UnitAxisZ;
     m_vWanderTarget.Scale(Params()->wanderRadius);
@@ -215,9 +214,8 @@ void zCompSteeringBasic::AddStaticTweaks()
 
 void zCompSteeringBasic::DebugRenderForce(const xVec3* entPos, xVec3* Force, bool render, F32 multiplier, xColor color)
 {
-    if (!render) {
+    if (!render)
         return;
-    }
     static xVec3 ArrowDrawOffset = { 0.0f, 0.2f, 0.0f };
     xVec3 HeadingArrowStart;
     HeadingArrowStart.Add(*entPos, ArrowDrawOffset);
@@ -288,9 +286,8 @@ void zCompSteeringBasic::CalculateForce(xVec3& force, zSteeringBasicDynamics& st
         DebugRenderForce(steeringDynamics.pos, &WallAvoidenceForce, renderWallAvoidenceForce, params->wallAvoidenceMultiplier, g_WHITE);
 #endif
 
-        if (!AccumulateForce(force, WallAvoidenceForce, params->wallAvoidenceMultiplier, false)) {
+        if (!AccumulateForce(force, WallAvoidenceForce, params->wallAvoidenceMultiplier, false))
             return;
-        }
     }
 
     if (params->sphereAvoidenceOn) {
@@ -301,9 +298,8 @@ void zCompSteeringBasic::CalculateForce(xVec3& force, zSteeringBasicDynamics& st
         DebugRenderForce(steeringDynamics.pos, &SphereAvoidenceForce, renderSphereAvoidenceForce, params->sphereAvoidenceMultiplier, g_YELLOW);
 #endif
 
-        if (!AccumulateForce(force, SphereAvoidenceForce, params->sphereAvoidenceMultiplier, false)) {
+        if (!AccumulateForce(force, SphereAvoidenceForce, params->sphereAvoidenceMultiplier, false))
             return;
-        }
     }
 
     if (params->wanderOn && Arriver == NULL && ArriverV == NULL) {
@@ -314,9 +310,8 @@ void zCompSteeringBasic::CalculateForce(xVec3& force, zSteeringBasicDynamics& st
         DebugRenderForce(steeringDynamics.pos, &WanderForce, renderWanderForce, params->wanderMultiplier, g_GREEN);
 #endif
 
-        if (!AccumulateForce(force, WanderForce, params->wanderMultiplier, true)) {
+        if (!AccumulateForce(force, WanderForce, params->wanderMultiplier, true))
             return;
-        }
     }
 
     if (params->seekOn) {
@@ -327,9 +322,8 @@ void zCompSteeringBasic::CalculateForce(xVec3& force, zSteeringBasicDynamics& st
         DebugRenderForce(steeringDynamics.pos, &SeekForce, renderSeekForce, params->seekMultiplier, g_BLUE);
 #endif
 
-        if (!AccumulateForce(force, SeekForce, params->seekMultiplier, true)) {
+        if (!AccumulateForce(force, SeekForce, params->seekMultiplier, true))
             return;
-        }
     }
 
     if (params->fleeOn) {
@@ -340,9 +334,8 @@ void zCompSteeringBasic::CalculateForce(xVec3& force, zSteeringBasicDynamics& st
         DebugRenderForce(steeringDynamics.pos, &FleeForce, renderFleeForce, params->fleeMultiplier, g_RED);
 #endif
 
-        if (!AccumulateForce(force, FleeForce, params->fleeMultiplier, true)) {
+        if (!AccumulateForce(force, FleeForce, params->fleeMultiplier, true))
             return;
-        }
     }
 
     if (params->arriveOn) {
@@ -365,9 +358,8 @@ void zCompSteeringBasic::CalculateVelConstraints(xVec3& dVel, zSteeringBasicDyna
     const zCompSteeringBasicParams* params = Params();
 
     if (params->gravityOn) {
-        if (globals.sceneCur->flags & 0x1) {
+        if (globals.sceneCur->flags & 0x1)
             dVel.y -= 0.05f * dt;
-        }
     }
 
     if (params->frictionOn) {
@@ -463,9 +455,8 @@ void zCompSteeringBasic::GetWallAvoidenceForce(xVec3& avoidenceForce, zSteeringB
     xVec3 curForce;
     avoidenceForce = xVec3::m_Null;
 
-    if (!npcWalls) {
+    if (!npcWalls)
         return;
-    }
     const zCompSteeringBasicParams* params = Params();
 
     xVec3 WorldFeeler[NUM_FEELERS];
@@ -493,9 +484,8 @@ void zCompSteeringBasic::GetWallAvoidenceForce(xVec3& avoidenceForce, zSteeringB
         }
     }
 
-    if (NumberOfForcesApplied > 0) {
+    if (NumberOfForcesApplied > 0)
         avoidenceForce.Scale(1.0f / NumberOfForcesApplied);
-    }
 }
 
 class zSphereAvoidenceSearchCB
@@ -510,9 +500,8 @@ public:
 
     bool operator()(const xEnt& ent)
     {
-        if (!(ent.flags & k_XENT_IS_OBSTACLE)) {
+        if (!(ent.flags & k_XENT_IS_OBSTACLE))
             return true;
-        }
 
         xSphere sphBound;
         xBoundGetSphere(sphBound, ent.bound);
@@ -530,21 +519,18 @@ public:
         F32 PosRange = params->sphereAvoidenceRange + sphBound.r;
         F32 NegRange = -sphBound.r;
 
-        if (localPos.z < NegRange || localPos.z > PosRange) {
+        if (localPos.z < NegRange || localPos.z > PosRange)
             return true;
-        }
 
         F32 expandedRadius = steeringDynamics->boundRadius + sphBound.r;
 
         F32 absY = localPos.y; if (absY < 0.0f) absY = -absY;
-        if (absY > expandedRadius) {
+        if (absY > expandedRadius)
             return true;
-        }
 
         F32 absX = localPos.x; if (absX < 0.0f) absX = -absX;
-        if (absX > expandedRadius) {
+        if (absX > expandedRadius)
             return true;
-        }
 
         xVec3 curForce;
         curForce.y = 0.0f;
@@ -604,9 +590,8 @@ void zCompSteeringBasic::GetSeekForce(xVec3& seekForce, zSteeringBasicDynamics& 
     seekForce = xVec3::m_Null;
     if (Attractor || AttractorV) {
         if (Attractor) {
-            if (params->seekCheckObjectUsage && !xEntIsMagnetic(Attractor)) {
+            if (params->seekCheckObjectUsage && !xEntIsMagnetic(Attractor))
                 return;
-            }
 
             AttractorV = &Attractor->frame->mat.pos;
         }
@@ -614,9 +599,8 @@ void zCompSteeringBasic::GetSeekForce(xVec3& seekForce, zSteeringBasicDynamics& 
         xVec3 desiredVelocity;
         desiredVelocity.Sub(*AttractorV, *steeringDynamics.pos);
 
-        if (desiredVelocity.length2() >= xsqr(params->seekRadius)) {
+        if (desiredVelocity.length2() >= xsqr(params->seekRadius))
             return;
-        }
         desiredVelocity.normalize();
         desiredVelocity.Scale(Params()->maxSpeed);
 
@@ -632,9 +616,8 @@ void zCompSteeringBasic::GetFleeForce(xVec3& fleeForce, zSteeringBasicDynamics& 
     fleeForce = xVec3::m_Null;
     if (Repeller || RepellerV) {
         if (Repeller) {
-            if (params->fleeCheckObjectUsage && !xEntIsMagnetic(Repeller)) {
+            if (params->fleeCheckObjectUsage && !xEntIsMagnetic(Repeller))
                 return;
-            }
 
             RepellerV = &Repeller->frame->mat.pos;
         }
@@ -642,9 +625,8 @@ void zCompSteeringBasic::GetFleeForce(xVec3& fleeForce, zSteeringBasicDynamics& 
         xVec3 desiredVelocity;
         desiredVelocity.Sub(*steeringDynamics.pos, *RepellerV);
 
-        if (desiredVelocity.length2() >= xsqr(params->fleeRadius)) {
+        if (desiredVelocity.length2() >= xsqr(params->fleeRadius))
             return;
-        }
         desiredVelocity.normalize();
         desiredVelocity.Scale(Params()->maxSpeed);
 
@@ -660,9 +642,8 @@ void zCompSteeringBasic::GetArriveForce(xVec3& arriveForce, zSteeringBasicDynami
     arriveForce = xVec3::m_Null;
     if (Arriver || ArriverV) {
         if (Arriver) {
-            if (params->arriveCheckObjectUsage && !xEntIsMagnetic(Arriver)) {
+            if (params->arriveCheckObjectUsage && !xEntIsMagnetic(Arriver))
                 return;
-            }
 
             ArriverV = &Arriver->frame->mat.pos;
         }
@@ -671,9 +652,8 @@ void zCompSteeringBasic::GetArriveForce(xVec3& arriveForce, zSteeringBasicDynami
         desiredVelocity.Sub(*ArriverV, *steeringDynamics.pos);
         desiredVelocity.y = 0.0f;
 
-        if (desiredVelocity.length2() >= xsqr(params->arriveRadius)) {
+        if (desiredVelocity.length2() >= xsqr(params->arriveRadius))
             return;
-        }
         if (desiredVelocity.length2() <= xsqr(steeringDynamics.boundRadius)) {
             Arriver = NULL;
             ArriverV = NULL;
@@ -689,15 +669,13 @@ void zCompSteeringBasic::GetSweptSphereCollDPos(xVec3& collDPos, zSteeringBasicD
 {
     collDPos = xVec3::m_Null;
 
-    if (!npcWalls) {
+    if (!npcWalls)
         return;
-    }
     const zCompSteeringBasicParams* params = Params();
 
     F32 boundR = steeringDynamics.boundRadius;
-    if (boundR < EPSILON) {
+    if (boundR < EPSILON)
         DECOMP_FORCEVREGS(0);
-    }
     F32 ratioToThisWall = 0.0f;
     xVec3 collPoint, collNormal;
 

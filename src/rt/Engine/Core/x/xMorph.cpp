@@ -39,13 +39,11 @@ xMorphSeqFile* xMorphSeqSetup(void* data, xMorphFindAssetCallback FindAssetCB)
     assetlist = (U32*)(framelist + header->TimeCount);
     namelist = (char*)(assetlist + header->ModelCount * 2);
 
-    if (header->Flags & 0x80000000) {
+    if (header->Flags & 0x80000000)
         return header;
-    }
     header->Flags |= 0x80000000;
-    if (!(header->Flags & 0x1)) {
+    if (!(header->Flags & 0x1))
         namelist = NULL;
-    }
 
     for (i = 0; i < (S32)header->ModelCount * 2; i++) {
         if (assetlist[i]) {
@@ -74,9 +72,8 @@ xMorphSeqFile* xMorphSeqSetup(void* data, xMorphFindAssetCallback FindAssetCB)
             } else {
                 xASSERT_L(104, mphtgt);
                 skipsize = (mphtgt->NumVerts * 3 + 7) & ~7;
-                if (mphtgt->Flags & 0x1) {
+                if (mphtgt->Flags & 0x1)
                     skipsize *= 2;
-                }
                 if (j == 0) {
                     framelist[i].Flags = mphtgt->Flags;
                     framelist[i].NumVerts = mphtgt->NumVerts;

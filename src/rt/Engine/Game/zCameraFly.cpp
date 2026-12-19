@@ -91,9 +91,8 @@ F32 zCamFlyThrough::MatrixSpeed(zFlyKey* keys)
 
 void zCamFlyThrough::update(xScene&, F32 dt)
 {
-    if (mStopFly) {
+    if (mStopFly)
         return;
-    }
 
     if (CURPLAYERS[0]->GetPad()->Pressed(k_XPAD_A | k_XPAD_C) && mFlyTime > skipTimeFlythrough) {
         mStopFly = true;
@@ -137,9 +136,8 @@ void zCamFlyThrough::update(xScene&, F32 dt)
             F32 matdiff1 = MatrixSpeed(&keys[0]);
             F32 matdiff2 = MatrixSpeed(&keys[1]);
             F32 matdiff3 = MatrixSpeed(&keys[2]);
-            if (matdiff2 > 45.0f && matdiff2 > 5.0f * matdiff1 && matdiff2 > 5.0f * matdiff3) {
+            if (matdiff2 > 45.0f && matdiff2 > 5.0f * matdiff1 && matdiff2 > 5.0f * matdiff3)
                 flyLerp = 0.0f;
-            }
         }
     }
 
@@ -196,11 +194,10 @@ void zCamFlyThrough::stop()
 
 xCam* zCamFlyThrough::get_next()
 {
-    if (mStopFly) {
+    if (mStopFly)
         return mPreviousCam;
-    } else {
+    else
         return this;
-    }
 }
 void zCamFlyThrough::SetFlyData(void* data, U32 size, zCameraFly* fly, xCam* previous)
 {

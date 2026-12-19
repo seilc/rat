@@ -50,9 +50,8 @@ zStirringRemyIdle::zStirringRemyIdle()
 void zStirringRemyIdle::Update(zNPCBase* owner, F32)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
-    if (!compNPCEntity) {
+    if (!compNPCEntity)
         return;
-    }
     xEntFrame* entFrame = compNPCEntity->GetFrame();
     xVec3* entVel = &entFrame->vel;
     *entVel = xVec3::m_Null;
@@ -66,9 +65,8 @@ void zStirringRemyIdle::Enter(zNPCBase* owner)
 void zStirringRemyIdle::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
-    if (compNPCEntity) {
+    if (compNPCEntity)
         compNPCEntity->SetAnimState("IDLE01");
-    }
     arrived = false;
 }
 
@@ -91,19 +89,16 @@ void zStirringRemyRun::Update(zNPCBase* owner, F32 dt)
     zICompSteering* compSteering = owner->GetSteeringComponent();
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
 
-    if (compSteering && compNPCEntity) {
+    if (compSteering && compNPCEntity)
         compSteering->ApplySteering(compNPCEntity, dt);
-    }
 
-    if (!compNPCEntity) {
+    if (!compNPCEntity)
         return;
-    }
     const xVec3* curPos = compNPCEntity->GetPosition();
 
     F32 mpArriveDistance = curPatrolPoint->asset->zoneRadius;
-    if (mpArriveDistance == -1.0f) {
+    if (mpArriveDistance == -1.0f)
         mpArriveDistance = sArriveDistance2;
-    }
 
     if (curPatrolPoint->pos->Distance2(*curPos) < xsqr(mpArriveDistance)) {
         if (curIdx == runIdx) {
@@ -165,9 +160,8 @@ void zStirringRemyPush::Enter(zNPCBase* owner)
 void zStirringRemyPush::Resume(zNPCBase* owner)
 {
     zICompNPCEntity* compNPCEntity = owner->GetEntityComponent();
-    if (compNPCEntity) {
+    if (compNPCEntity)
         compNPCEntity->SetAnimState("PUSH01");
-    }
     gotPush = false;
 }
 

@@ -50,9 +50,8 @@ void zNPCWalls::Initialize(xGroup* group, bool invertWallNormals)
 
     for (S32 i = 0; i < numberOfWalls; i++) {
         xBase* b = xGroupGetItemPtr(group, i);
-        if (!b) {
+        if (!b)
             continue;
-        }
 
         if (b->baseType != eBaseTypeMovePoint) {
             xFAIL_MSG_L(RT_FIRST_PLAYABLE ? 93 : 91, "This NPC Walls group contains a non move point.");
@@ -221,9 +220,8 @@ F32 zNPCWalls::zWall::IntersectsLine(const xVec2& iLinePoint, const xVec2& iLine
     F32 dxStart = iLinePoint.x - start.x;
     F32 dyStart = iLinePoint.y - start.y;
     F32 Bot = dx2 * (end.y - start.y) - dy2 * (end.x - start.x);
-    if (Bot < EPSILON && Bot > -EPSILON) {
+    if (Bot < EPSILON && Bot > -EPSILON)
         return FLT_MAX;
-    }
     return (dyStart * dx2 - dxStart * dy2) / Bot;
 }
 
@@ -238,24 +236,20 @@ bool zNPCWalls::zWall::IntersectsSweptCircle(zSweptCircle& swCircle)
     F32 circleStartDistance = circleStartToWallStart.dot(normal);
     F32 circleEndDistance = circleEndToWallStart.dot(normal);
 
-    if (circleStartDistance <= circleEndDistance) {
+    if (circleStartDistance <= circleEndDistance)
         return false;
-    }
 
-    if (circleStartDistance < 0.0f || circleEndDistance >= R) {
+    if (circleStartDistance < 0.0f || circleEndDistance >= R)
         return false;
-    }
 
     if (circleStartDistance <= R) {
         F32 circleStartAlong = circleStartToWallStart.dot(dir);
 
-        if (circleStartAlong < 0.0f) {
+        if (circleStartAlong < 0.0f)
             return swCircle.SweptCircleToPoint(start) != 0;
-        }
 
-        if (circleStartAlong > length) {
+        if (circleStartAlong > length)
             return swCircle.SweptCircleToPoint(end) != 0;
-        }
 
         swCircle.hitSomething = true;
         swCircle.curDist = 0.0f;
@@ -269,13 +263,11 @@ bool zNPCWalls::zWall::IntersectsSweptCircle(zSweptCircle& swCircle)
 
     F32 s = IntersectsLine(LineSweepStart, swCircle.dir);
 
-    if (s > 1.0f) {
+    if (s > 1.0f)
         return swCircle.SweptCircleToPoint(end) != 0;
-    }
 
-    if (s < 0.0f) {
+    if (s < 0.0f)
         return swCircle.SweptCircleToPoint(start) != 0;
-    }
 
     swCircle.hitSomething = true;
     swCircle.contactPoint.AddScale(start, dir, length * s);

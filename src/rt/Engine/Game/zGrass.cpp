@@ -213,9 +213,7 @@ void zGrass::load(xBase& data, xDynAsset& asset, size_t asset_size)
     if (w->linkCount) w->link = (xLinkAsset*)(&a + 1);
     w->knoll = NULL;
 
-    if (!grass) {
-        return;
-    }
+    if (!grass) return;
     knoll_type* knoll = grass->knolls;
     knoll_type* end_knoll = knoll + grass->knolls_size;
     for (; knoll != end_knoll; knoll++) {
@@ -229,9 +227,7 @@ void zGrass::load(xBase& data, xDynAsset& asset, size_t asset_size)
 void zGrass::event_handler(xBase*, xBase* to, U32 event, const F32*, xBase*, U32)
 {
     base_widget* w = (base_widget*)to;
-    if (!w->knoll) {
-        return;
-    }
+    if (!w->knoll) return;
     switch (event) {
     case eEventVisible:
     case eEventFastVisible:
@@ -253,37 +249,27 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
     for (S32 i = 0; i < asses; i++) {
         U32 asset_size;
         asset_type* asset = (asset_type*)xSTFindAssetByType('DYNA', i, &asset_size);
-        if (asset->type != type) {
-            continue;
-        }
+        if (asset->type != type) continue;
 
         xDynAssetValidate_L(319, *asset, asset_size, asset_type, asset_type::type_name());
         zGrassMeshAsset* mesh = (zGrassMeshAsset*)xSTFindAsset(asset->mesh);
         xASSERT_FMT_L(322, mesh != 0, "%s %s - Could not find grass mesh: 0x%08x.",
                       asset_type::type_name(), xSTAssetNameOrID(asset->id), asset->mesh);
-        if (!mesh) {
-            continue;
-        }
+        if (!mesh) continue;
         U32 model_id;
         RpAtomic* atomic = xModelFindAtomic(asset->model, &model_id);
         xASSERT_FMT_L(329, atomic != 0, "%s %s - Could not find grass model: 0x%08x.",
                       asset_type::type_name(), xSTAssetNameOrID(asset->id), model_id);
-        if (!atomic) {
-            continue;
-        }
+        if (!atomic) continue;
         xModelPipe pipe = xModelGetPipe(atomic);
         bool prelight_only = (pipe.Flags & eLIGHT_MASK) == ePIPELIGHT_PRELIGHTONLY;
         xASSERT_FMT_L(336, prelight_only, "%s %s - Grass model is not prelit: %s.",
                       asset_type::type_name(), xSTAssetNameOrID(asset->id), xSTAssetNameOrID(model_id));
-        if (!prelight_only) {
-            continue;
-        }
+        if (!prelight_only) continue;
         knolls_size++;
     }
 
-    if (knolls_size <= 0) {
-        return;
-    }
+    if (knolls_size <= 0) return;
 
     knolls = new (eMemStaticType_0, eMemMgrTag_Grass, 0) knoll_type[knolls_size];
     knoll_type* knoll = knolls;
@@ -301,9 +287,7 @@ void zGrass::create_knolls(knoll_type*& knolls, S32& knolls_size)
 
         xModelPipe pipe = xModelGetPipe(atomic);
         bool prelight_only = (pipe.Flags & eLIGHT_MASK) == ePIPELIGHT_PRELIGHTONLY;
-        if (!prelight_only) {
-            continue;
-        }
+        if (!prelight_only) continue;
         if (asset->width_min < 0.1f)
             asset->width_min = 0.1f;
         if (asset->height_min < 0.25f)
@@ -394,9 +378,7 @@ void zGrass::create_caches()
         knoll->cache_index = caches_size - 1;
     }
 
-    if (caches_size == 0) {
-        return;
-    }
+    if (caches_size == 0) return;
 
     caches = new (eMemStaticType_0, eMemMgrTag_Grass, 0) grass_cache[caches_size];
     grass_cache* cache = caches, * end_cache = cache + caches_size;
@@ -486,9 +468,8 @@ void zGrass::allocate_grid_cell_boxes()
     S32 nonempty_cells = 0;
     for (S32 i = 0; i < grid_size; i++) {
         grid_cell& gcell = grid.cells[i];
-        if (gcell.tri_size) {
+        if (gcell.tri_size)
             nonempty_cells++;
-        }
 
         if ((i & 0xFF) == 0xFF || i == grid_size - 1) {
             grid.boxes[i >> 8] = nonempty_cells <= 0 ? NULL : new (eMemStaticType_0, eMemMgrTag_Grass, 0) xBox[nonempty_cells];
@@ -505,16 +486,12 @@ void zGrass::refresh_grid_cell_boxes()
         grid_cell& gcell = grid.cells[i];
         if (!(i & 0xFF))
             box_index = 0;
-        if (!gcell.tri_size) {
-            continue;
-        }
+        if (!gcell.tri_size) continue;
         F32 xlower = HUGE, xupper = -HUGE, ylower = HUGE, yupper = -HUGE, zlower = HUGE, zupper = -HUGE;
 
         const grass_mesh_tri* tri = world_mesh.tri + gcell.first_tri, * const end_tri = tri + gcell.tri_size;
         for (; tri != end_tri; tri++) {
-            if (!tri->emit) {
-                continue;
-            }
+            if (!tri->emit) continue;
             xASSERT_L(628, tri->knoll_index < knolls_size);
             xASSERT_L(629, tri->cache_index < caches_size);
             const knoll_type& knoll = knolls[tri->knoll_index];
@@ -580,9 +557,7 @@ void zGrass::partition_meshes()
     grid.ylower = ylower;
     grid.yupper = yupper;
 
-    if (!world_mesh.tri_size) {
-        return;
-    }
+    if (!world_mesh.tri_size) return;
 
     grid.originx = std::floorf(0.2f * xlower);
     grid.originz = std::floorf(0.2f * zlower);
@@ -684,14 +659,10 @@ void zGrass::emit_clones(clone_node*& clones, clone_node*& last_clone, const gra
 
         F32 rand_height = rand_height_min + rand_height_scale * xurand();
         F32 height = rand_height * (s * v0.height + t * v1.height + v * v2.height);
-        if (height < height_min) {
-            continue;
-        }
+        if (height < height_min) continue;
         F32 rand_width = rand_width_min + rand_width_scale * xurand();
         F32 width = rand_width;
-        if (width < width_min) {
-            continue;
-        }
+        if (width < width_min) continue;
         // BUG: shadows the int orient
         F32 orient = 2.0f * M_PI * xurand();
 
@@ -770,9 +741,7 @@ void zGrass::populate_cell(view_cell& vcell, S32 grid_index)
     const grass_mesh_tri* tri = world_mesh.tri + gcell.first_tri, * const end_tri = tri + gcell.tri_size;
 
     for (; tri != end_tri; tri++) {
-        if (!tri->emit) {
-            continue;
-        }
+        if (!tri->emit) continue;
         clone_node* clones;
         clone_node* last_clone;
         emit_clones(clones, last_clone, *tri);
@@ -808,9 +777,7 @@ void zGrass::displace_view_area(S32 new_xlower, S32 new_xupper, S32 new_zlower, 
     S32 old_zlower = view_area.originz;
     S32 old_zupper = old_zlower + view_area.sizez - 1;
 
-    if (new_xlower == old_xlower && new_xupper == old_xupper && new_zlower == old_zlower && new_zupper == old_zupper) {
-        return;
-    }
+    if (new_xlower == old_xlower && new_xupper == old_xupper && new_zlower == old_zlower && new_zupper == old_zupper) return;
 
     S32 begin_ix, end_ix, begin_iz, end_iz;
     if (new_xlower > new_xupper || new_zlower > new_zupper) {
@@ -833,9 +800,7 @@ void zGrass::displace_view_area(S32 new_xlower, S32 new_xupper, S32 new_zlower, 
         for (S32 ix = begin_ix; ix <= end_ix; ix++) {
             bool out_new = ix < new_xlower || ix > new_xupper || iz < new_zlower || iz > new_zupper;
             bool out_old = ix < old_xlower || ix > old_xupper || iz < old_zlower || iz > old_zupper;
-            if (out_new && out_old) {
-                continue;
-            }
+            if (out_new && out_old) continue;
 
             if (out_old) {
                 xASSERT_L(1022, (iz-new_zlower) < GRASS_MAX_VIEW_CELL_WIDTH);
@@ -946,9 +911,8 @@ void zGrass::process_view_area()
     F32 z = zstart;
     for (S32 viz = 0; viz != sizez; viz++, z += 5.0f) {
         F32 znear = 5.0f + z;
-        if (xabs(znear) > xabs(z)) {
+        if (xabs(znear) > xabs(z))
             znear = z;
-        }
         F32 znear2 = xsqr(znear);
         F32 x = xstart;
         S32 iz = viz + originz;
@@ -958,9 +922,7 @@ void zGrass::process_view_area()
             grid_cell& gcell = grid.cells[grid_index];
             if (!gcell.tri_size) continue;
             const xBox& box = get_grid_box(grid_index);
-            if (HUGE == box.lower.x) {
-                continue;
-            }
+            if (HUGE == box.lower.x) continue;
             view_cell& vcell = vcells[viz][vix];
             vcell.flags &= (U16)~vcell.FLAG_VISIBLE;
             F32 xnear = 5.0f + x;
@@ -981,9 +943,8 @@ void zGrass::process_view_area()
                 continue;
             }
 
-            if (!(vcell.flags & vcell.FLAG_INSTANCED)) {
+            if (!(vcell.flags & vcell.FLAG_INSTANCED))
                 populate_cell(vcell, grid_index);
-            }
             if (vcell.culling == rwSPHEREINSIDE) {
                 for (clone_node* clone = vcell.clones; clone; clone = clone->next)
                     clone->culling = rwSPHEREINSIDE;
@@ -1085,9 +1046,7 @@ void zGrass::render_view_area()
     for (S32 viz = 0; viz != sizez; viz++) {
         for (S32 vix = 0; vix != sizex; vix++) {
             view_cell& vcell = vcells[viz][vix];
-            if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
-                continue;
-            }
+            if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) continue;
 
             clone_node* clone = vcell.clones;
             for (; clone; clone = clone->next) {
@@ -1243,14 +1202,10 @@ void zGrass::debug_render()
             for (S32 ix = begin_ix; ix < end_ix; ix++) {
                 S32 vix = ix - begin_ix, viz = iz - begin_iz;
                 view_cell& vcell = view_area.cells[view_area.current_cells][iz - view_area.originz][ix - view_area.originx];
-                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
-                    continue;
-                }
+                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) continue;
                 S32 grid_index = get_grid_index(ix, iz);
                 grid_cell& gcell = grid.cells[grid_index];
-                if (!gcell.tri_size) {
-                    continue;
-                }
+                if (!gcell.tri_size) continue;
                 if (debug::render_mesh_wireframe) {
                     xDrawSetColor(g_RED);
                     F32 x = 5.0f * ix;
@@ -1291,14 +1246,10 @@ void zGrass::debug_render()
             for (S32 ix = begin_ix; ix < end_ix; ix++) {
                 S32 vix = ix - begin_ix, viz = iz - begin_iz;
                 view_cell& vcell = view_area.cells[view_area.current_cells][iz - view_area.originz][ix - view_area.originx];
-                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
-                    continue;
-                }
+                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) continue;
                 S32 grid_index = get_grid_index(ix, iz);
                 grid_cell& gcell = grid.cells[grid_index];
-                if (!gcell.tri_size) {
-                    continue;
-                }
+                if (!gcell.tri_size) continue;
                 total_tris += gcell.tri_size;
             }
         }
@@ -1313,14 +1264,10 @@ void zGrass::debug_render()
             for (S32 ix = begin_ix; ix < end_ix; ix++) {
                 S32 vix = ix - begin_ix, viz = iz - begin_iz;
                 view_cell& vcell = view_area.cells[view_area.current_cells][iz - view_area.originz][ix - view_area.originx];
-                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
-                    continue;
-                }
+                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) continue;
                 S32 grid_index = get_grid_index(ix, iz);
                 grid_cell& gcell = grid.cells[grid_index];
-                if (!gcell.tri_size) {
-                    continue;
-                }
+                if (!gcell.tri_size) continue;
                 const grass_mesh_tri* tri = world_mesh.tri + gcell.first_tri, * const end_tri = tri + gcell.tri_size;
                 for (; tri != end_tri; tri++) {
                     knoll_type& knoll = knolls[tri->knoll_index];
@@ -1392,9 +1339,7 @@ void zGrass::debug_render()
         for (S32 viz = 0; viz != sizez; viz++) {
             for (S32 vix = 0; vix != sizex; vix++) {
                 view_cell& vcell = vcells[viz][vix];
-                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) {
-                    continue;
-                }
+                if ((vcell.flags & (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) != (vcell.FLAG_INSTANCED | vcell.FLAG_VISIBLE)) continue;
 
                 clone_node* clone = vcell.clones;
                 for (; clone; clone = clone->next) {

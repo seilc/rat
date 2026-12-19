@@ -34,9 +34,8 @@ namespace
 
         xVec2 difference;
         difference.Sub(destinationPoint, startPoint);
-        if (difference.length2() <= EPSILON) {
+        if (difference.length2() <= EPSILON)
             return g_O2;
-        }
 
         xVec2 portal[2];
         S32 portalSide = start.GetPortal(destination, portal, radius);
@@ -77,13 +76,11 @@ namespace
                 return direction;
             }
 
-            if (portal[1].dot(rightNormal) > startPoint.dot(rightNormal)) {
+            if (portal[1].dot(rightNormal) > startPoint.dot(rightNormal))
                 rightNormal.assign(-(portal[1].y - startPoint.y), portal[1].x - startPoint.x);
-            }
 
-            if (portal[0].dot(leftNormal) > startPoint.dot(leftNormal)) {
+            if (portal[0].dot(leftNormal) > startPoint.dot(leftNormal))
                 leftNormal.assign(portal[0].y - startPoint.y, -(portal[0].x - startPoint.x));
-            }
         } else {
             leftNormal.assign(portal[0].y - startPoint.y, -(portal[0].x - startPoint.x));
             rightNormal.assign(-(portal[1].y - startPoint.y), portal[1].x - startPoint.x);
@@ -253,9 +250,8 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
         xVec2 toTarget;
         xVec2Sub(&toTarget, &targetPos, &myPos2D);
         F32 theDot = toTarget.dot(dir);
-        if (theDot < 1e-38f) {
+        if (theDot < 1e-38f)
             continue;
-        }
         xVec2 closestPt, perpVec;
         closestPt = dir * theDot + myPos2D;
         perpVec = closestPt - targetPos;
@@ -268,9 +264,8 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
 #endif
 
         F32 checkLength = currentCircle->GetRadius() + my_circle.GetRadius();
-        if (perpVec.length2() > xsqr(checkLength)) {
+        if (perpVec.length2() > xsqr(checkLength))
             continue;
-        }
 
         F32 targetDist = toTarget.length2();
         if (targetDist < minDist2) {
@@ -302,9 +297,8 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
 
         if (entity->baseType == eBaseTypeNPC) {
             if (threatCircle->ownerEntity->miscflags & 0x80) {
-                if (threatCircle->center.Distance2(my_circle.GetCenter()) <= xsqr(5.0f)) {
+                if (threatCircle->center.Distance2(my_circle.GetCenter()) <= xsqr(5.0f))
                     zEntEvent(NULL, 0, entity, eEventNPCAttackWidgetSmashMe, NULL, threatCircle->ownerEntity, threatCircle->ownerEntity->id);
-                }
 
                 xVec2Copy(&newDir, &dir);
                 return threatCircle;
@@ -319,9 +313,8 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
         DetermineSteeringDirection(entity, my_circle, dir, *threatCircle, pushDir2D, threatClusterSize);
         scale *= STEERING_PUSHVEC_SCALE * threatClusterSize;
 
-        if (entity->baseType == eBaseTypePlayer) {
+        if (entity->baseType == eBaseTypePlayer)
             scale *= 0.4f;
-        }
 #if DEBUG || RELEASE
         if (STEERING_DEBUG_RENDER) {
             xVec3 myCenter = my_circle.GetCenter();
@@ -345,9 +338,8 @@ F32 zMeshNavigationCommon::Normalize(xVec3& v)
 {
     F32 len2 = v.length2();
 
-    if (len2 < 0.000001f) {
+    if (len2 < 0.000001f)
         return 0.0f;
-    }
 
     F32 length = xsqrt(len2);
 
@@ -408,9 +400,8 @@ bool zMeshNavigationCommon::CollisionResponse(const xVec3&, const SphereCollisio
 void zMeshNavigationCommon::SweptSphereCollideComputeResponse(S32 stuckCollisions, SphereCollisionResults* sceneCollide, S32 depth, const xVec3& currentDir, xVec3& remainingDPos)
 {
     xVec3 naiveResponse = remainingDPos;
-    if (!CollisionResponse(currentDir, sceneCollide[depth], naiveResponse)) {
+    if (!CollisionResponse(currentDir, sceneCollide[depth], naiveResponse))
         return;
-    }
 
     if (stuckCollisions == 1) {
         remainingDPos = naiveResponse;
@@ -459,28 +450,24 @@ bool zMeshNavigationCommon::FindShortestCollision(xEnt& ent, xSweptSphere& sws, 
 
     if (lastHitDist > EPSILON && hitSomething) {
         hit = true;
-        if (sws.curdist < 0.0f) {
+        if (sws.curdist < 0.0f)
             sws.curdist = 0.0f;
-        }
         lastHitDist = sws.curdist;
     }
 
     if (lastHitDist > EPSILON && xSweptSphereToEnv(&sws, xglobals->sceneCur->env)) {
         hit = true;
-        if (sws.curdist < lastHitDist) {
+        if (sws.curdist < lastHitDist)
             lastHitDist = sws.curdist;
-        }
     }
 
     if (ent.baseType == eBaseTypePlayer) {
         if (lastHitDist > EPSILON && xSweptSphereToPlayer(&sws, xglobals->sceneCur, &ent, k_XENT_COLLTYPE_NPC, penby)) {
             hit = true;
-            if (sws.curdist < 0.0f) {
+            if (sws.curdist < 0.0f)
                 sws.curdist = 0.0f;
-            }
-            if (sws.curdist < lastHitDist) {
+            if (sws.curdist < lastHitDist)
                 lastHitDist = sws.curdist;
-            }
         }
     }
 
@@ -492,9 +479,8 @@ bool zMeshNavigationCommon::FindShortestCollision(xEnt& ent, const xSphere& sphe
     results.tested_dir = dir;
 
     results.collisionFlags = 0;
-    if (dist < 0.000001f) {
+    if (dist < 0.000001f)
         return false;
-    }
 
     xVec3 start;
     xVec3Add(start, sphere.center, initialDisp);
@@ -503,9 +489,8 @@ bool zMeshNavigationCommon::FindShortestCollision(xEnt& ent, const xSphere& sphe
     xSweptSpherePrepare(bestSweptSphere, start, dir, dist, sphere.r, 0);
 
     U8 penby = k_XENT_COLLTYPE_PC | k_XENT_COLLTYPE_DYN;
-    if (ent.baseType == eBaseTypePlayer) {
+    if (ent.baseType == eBaseTypePlayer)
         penby |= k_XENT_COLLTYPE_INHIBIT;
-    }
 
     if (FindShortestCollision(ent, bestSweptSphere, penby)) {
         results.sphereIndex = 0;

@@ -113,9 +113,8 @@ namespace {
             }
         }
 
-        if (g.cb_update_size) {
+        if (g.cb_update_size)
             g.cb_update_size(g.p, dt);
-        }
         g.angle += 0.2f;
         g.angle = (F32)((S32)g.angle % 360);
     }
@@ -125,9 +124,8 @@ namespace {
     {
         RwTexture* texture = NULL;
         texture = (RwTexture*)xSTFindAsset(id);
-        if (texture) {
+        if (texture)
             return texture->raster;
-        }
         return NULL;
     }
 
@@ -138,9 +136,8 @@ namespace {
         w = mat.up;
 
         xVec3 g_pos = g->pos;
-        if (g->flags & 0x20) {
+        if (g->flags & 0x20)
             g_pos.AddScale(g->dir, g->scale_dir);
-        }
 
         xVec3Normalize(&h, &h);
         xVec3Normalize(&w, &w);
@@ -161,19 +158,16 @@ namespace {
         F32 dot = g->dir.dot(cam_dir);
         xASSERT_FMT_L(137, dot <= 1.0f, " vectors are not normalized !!!");
 
-        if (g->flags & 0x10) {
+        if (g->flags & 0x10)
             dot = 1.0f - dot;
-        }
 
         F32 noise = 0.0f;
-        if (g->flags & 0x80) {
+        if (g->flags & 0x80)
             noise = g->p.noise;
-        }
 
         if (!(g->flags & 0x4)) {
-            if (dot <= g->cfg.vis_angle) {
+            if (dot <= g->cfg.vis_angle)
                 return;
-            }
 
             h *= (g->size + noise) * dot;
             w *= (g->size + noise) * dot;
@@ -359,9 +353,8 @@ void xScrFX_PulseGlaresSetFlag(S32 idx, S32 flag, bool reverse)
     xASSERT(idx > -1);
     xASSERT(flag > 0);
     xPulseGlare& g = glare_mgr.get(idx);
-    if (!reverse) {
+    if (!reverse)
         g.flags |= flag;
-    } else {
+    else
         g.flags &= ~flag;
-    }
 }

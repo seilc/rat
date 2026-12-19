@@ -43,9 +43,8 @@ void zCameraTweakGlobal_Add(U32 owner, F32 priority, F32 time, F32 pitch, F32 di
 
     S32 i;
     for (i = 0; i < sCamTweakCount; i++) {
-        if (owner == sCamTweakList[i].owner) {
+        if (owner == sCamTweakList[i].owner)
             return;
-        }
     }
 
     for (i = 0; i < sCamTweakCount; i++) {
@@ -137,9 +136,8 @@ void zCameraTweakGlobal_Reset()
 void zCameraTweakGlobal_Update(F32 dt)
 {
     sCamTweakLerp -= dt / sCamTweakTime;
-    if (sCamTweakLerp < 0.0f) {
+    if (sCamTweakLerp < 0.0f)
         sCamTweakLerp = 0.0f;
-    }
 
     sCamTweakPitchCur = sCamTweakPitch[1] * sCamTweakLerp + sCamTweakPitch[0] * (1.0f - sCamTweakLerp);
     sCamTweakDistMultCur = sCamTweakDistMult[1] * sCamTweakLerp + sCamTweakDistMult[0] * (1.0f - sCamTweakLerp);

@@ -69,9 +69,8 @@ S32 xTRCPadGetArrayIdx(S32 port)
 TRCPadInfo& xTRCPadGetPadFromID(S32 id)
 {
     for (S32 i = 0; i < k_MAX_TRC_PADS; i++) {
-        if (id == gTrcPad[i].id) {
+        if (id == gTrcPad[i].id)
             return gTrcPad[i];
-        }
     }
     xASSERT_FMT((0), "No pad id match, return trc pad 0 !");
     return gTrcPad[0];
@@ -144,11 +143,10 @@ S32 xTRCPadCountWereActiveTotal()
     S32 activecount = xTRCPadCount(TRC_PadActive);
     S32 missingcount = xTRCPadCount(TRC_PadMissing);
     S32 padstatecount = xTRCPadCount(TRC_PadStateMissingDuringGameplay);
-    if (padstatecount == 0 && missingcount == 0 && activecount == 0) {
+    if (padstatecount == 0 && missingcount == 0 && activecount == 0)
         return 0;
-    } else if (activecount == 2 || (activecount == 1 && (missingcount == 1 || padstatecount == 1)) || missingcount == 2 || padstatecount == 2) {
+    else if (activecount == 2 || (activecount == 1 && (missingcount == 1 || padstatecount == 1)) || missingcount == 2 || padstatecount == 2)
         return 2;
-    }
     return 1;
 }
 
@@ -246,15 +244,14 @@ bool xTRCPadIsPort(S32 port, TRCState state)
 {
     for (S32 i = 0; i < k_MAX_TRC_PADS; i++) {
         if (port == gTrcPad[i].id) {
-            if (state == gTrcPad[i].state) {
+            if (state == gTrcPad[i].state)
                 return true;
-            } else
+            else
                 return false;
         }
     }
-    if (state == TRC_Unknown) {
+    if (state == TRC_Unknown)
         return true;
-    }
     return false;
 }
 
@@ -265,9 +262,8 @@ bool xTRCPadGetPadPort(S32& idx, TRCState state)
         idx = gTrcPad[i++].id;
     }
     xASSERT_L(428, idx >= -1 && idx < k_MAX_TRC_PADS);
-    if (i == k_MAX_TRC_PADS) {
+    if (i == k_MAX_TRC_PADS)
         return false;
-    }
     idx = gTrcPad[i].id;
     return true;
 }
@@ -384,9 +380,8 @@ void xTRCUpdate(S32 i)
                 S32 startidx = 0;
                 if (!xTRCPadFindFirst(startidx, TRC_PadMissing)) {
                     startidx = 0;
-                    if (!xTRCPadFindFirstPadState(startidx, TRC_PadStateMissingDuringGameplay)) {
+                    if (!xTRCPadFindFirstPadState(startidx, TRC_PadStateMissingDuringGameplay))
                         xTRCReset();
-                    }
                 }
                 break;
             }
@@ -435,15 +430,12 @@ void xTRCInitMessages()
 
 static U32 pad_message_valid()
 {
-    if (gGameMode == eGameMode_Boot || gGameMode == eGameMode_Intro) {
+    if (gGameMode == eGameMode_Boot || gGameMode == eGameMode_Intro)
         return FALSE;
-    }
-    if (zMenuRunning()) {
+    if (zMenuRunning())
         return FALSE;
-    }
-    if (zGameModeGet() == eGameMode_Save || zGameModeGet() == eGameMode_Load) {
+    if (zGameModeGet() == eGameMode_Save || zGameModeGet() == eGameMode_Load)
         return TRUE;
-    }
     return TRUE;
 }
 
@@ -509,9 +501,8 @@ static S32 DisplayMessage(S32 port, TRCState state)
     case TRC_PadInserted:
     case TRC_PadPreInserted:
     {
-        if (!pad_message_valid()) {
+        if (!pad_message_valid())
             return FALSE;
-        }
         message_text = k_CONTROLLER_MISSING_MESSAGE;
         U32 len_message_text = strlen(message_text);
         if (len_message_text < sizeof(composed_message_text)) {
@@ -630,9 +621,8 @@ void xTRCDebugCB()
 
 void render_mem_card_no_space(S32 needed, S32 available, S32 neededFiles, bool enabled)
 {
-    if (available < 0 && neededFiles != -1 && needed != -1) {
+    if (available < 0 && neededFiles != -1 && needed != -1)
         available = 0;
-    }
     bad_card_needed = needed;
     bad_card_available = available;
     const char* error_text = "{i:text_mem_card_no_space}";

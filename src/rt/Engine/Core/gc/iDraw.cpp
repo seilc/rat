@@ -114,9 +114,8 @@ void iDrawEnd()
 {
     if (xglobals->PlaybackMode || gScreenDump)
         return;
-    if (gNumLineIndices < 2) {
+    if (gNumLineIndices < 2)
         return;
-    }
 
     RwIm3DTransform(gLineVerts, gNumLineVerts, (RwMatrix*)&g_I3, rwIM3D_VERTEXRGBA | rwIM3D_VERTEXXYZ | rwIM3D_ALLOPAQUE);
     RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, gLineIndicies, gNumLineIndices);
@@ -132,9 +131,8 @@ void iDrawEnd()
     xRenderStateZModesSet(TRUE, TRUE);
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    if (RwIm3DTransform(gShadedVerts, gNumShadedVerts, NULL, rwIM3D_VERTEXRGBA | rwIM3D_VERTEXXYZ)) {
+    if (RwIm3DTransform(gShadedVerts, gNumShadedVerts, NULL, rwIM3D_VERTEXRGBA | rwIM3D_VERTEXXYZ))
         RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-    }
     RwIm3DEnd();
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)cullstate);
     xRenderStateZModesSet(TRUE, ztest);
@@ -145,9 +143,8 @@ void iDrawShadedQuad(xColor color, RwMatrix* mat, xVec3* v1, xVec3* v2, xVec3* v
     RwCamera* camera = globals.screen->icam;
     RwIm3DVertex* v3d;
     U32 maxi = gNumShadedVerts + 6;
-    if (maxi >= MAX_SHADED_VERTS) {
+    if (maxi >= MAX_SHADED_VERTS)
         return;
-    }
 
     v3d = &gShadedVerts[gNumShadedVerts];
 
@@ -168,9 +165,8 @@ void iDrawShadedQuad(xColor color, RwMatrix* mat, xVec3* v1, xVec3* v2, xVec3* v
         eyedot = xVec3Dot(&eyedelta, &normal);
         if (cullmode == IDRAW_CULL_BACK && eyedot < 0.0f)
             return;
-        if (cullmode == IDRAW_CULL_FRONT && eyedot > 0.0f) {
+        if (cullmode == IDRAW_CULL_FRONT && eyedot > 0.0f)
             return;
-        }
     }
 
     if (mat) {
