@@ -3501,7 +3501,7 @@ void zSceneRenderPreFX()
 
     zReactiveRender();
 
-    while (entptr >= entlast) {
+    for (; entptr >= entlast; entptr--) {
         xEnt* ent = *entptr;
         xASSERT_L(5728, ent->baseType != eBaseTypeNPC);
 
@@ -3513,7 +3513,6 @@ void zSceneRenderPreFX()
                 ent->render(ent);
             }
         }
-        entptr--;
     }
     zModule::Mgr_RenderToBuckets();
 
@@ -3916,12 +3915,11 @@ void zSceneRender()
         xScrFXGlareRender(globals.cam->mat);
         xScrFXFullScreenGlareRender();
         globals.draw_player_after_fx = false;
-    } else {
+    } else
+#endif
+    {
         zSceneRenderPostFX();
     }
-#else
-    zSceneRenderPostFX();
-#endif
 
     xSTATS_END(tsr, scene_render);
 
