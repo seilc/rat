@@ -39,6 +39,8 @@ public:
 #if DEBUG || RELEASE
     void add_tweaks(const char* prefix, const char* debug_prefix);
     void debug_render();
+#else
+    void debug_render() {}
 #endif
 
     F32 total_distance()
@@ -122,6 +124,8 @@ public:
 #if DEBUG || RELEASE
     void add_tweaks(const char* prefix, const char* debug_prefix);
     void debug_render();
+#else
+    void debug_render() {}
 #endif
 };
 
