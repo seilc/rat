@@ -301,12 +301,11 @@ void xModelInstanceFreeDebug(xModelInstance* modelInst, bool animFree, const cha
 void xModelInstanceFree(xModelInstance* modelInst, bool animFree)
 #endif
 {
-    xModelInstance* child;
-    xModelInstance* curr;
+    xModelInstance* child, *curr;
     xModelInstance** prev;
+#if DEBUG || RELEASE
     xASSERT_FMT_L(730, modelInst->modelID != cFreeID, "Programming Bug: Duplicate Free of Model Instance. From file %s (%d), %s", file, line, function);
     xASSERT_FMT_L(731, modelInst->Next == NULL || modelInst->Next->modelID != cFreeID, "Programming Bug: Duplicate Free of Model Instance. From file %s (%d), %s", file, line, function);
-#if DEBUG || RELEASE
     if (modelInst->modelID == cFreeID) {
         return;
     }
