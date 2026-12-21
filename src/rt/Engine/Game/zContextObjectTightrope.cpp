@@ -45,8 +45,8 @@ void zContextObjectTightrope::Draw() const
     xVec3Copy(&camPos, (const xVec3*)&rwmatrix->pos);
     F32 d1 = camPos.Distance2(box.upper);
     F32 d2 = camPos.Distance2(box.lower);
-    F32 lowest = d1;
 
+    F32 lowest = d1;
     if (d2 < lowest)
         lowest = d2;
     F32 lodDistance = xsqrt(lowest);

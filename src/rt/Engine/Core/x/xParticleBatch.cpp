@@ -456,8 +456,8 @@ F32 xParticleBatchRequest(S32 system_id, F32 amount, S32 max_blocks)
     F32 throttledAmount = amount;
     xASSERT_L(580, (system_id >= 0) && (system_id < systems_size));
     internal_system& s = systems[system_id];
-    F32 newBlockUsage = (s.units_used + amount) / s.units_per_block;
 
+    F32 newBlockUsage = (s.units_used + amount) / s.units_per_block;
     if (max_blocks != 0) {
         F32 systemFreePercent = 1.0f - newBlockUsage / max_blocks;
         if (systemFreePercent < SCALE_SYSTEM_FREE_PERCENT) {
@@ -635,8 +635,8 @@ void xParticleBatchGroup::on_reload(const tweak_info& info)
     xASSERT_L(825, system_id != 0);
     xASSERT_L(826, (*system_id >= 0) && (*system_id < systems_size));
     const xParticleBatchSystem& isys = systems[*system_id];
-    xParticleBatchSystem system = isys;
 
+    xParticleBatchSystem system = isys;
     system.rs.texture = context.texture == 0 ? 0 : (RwTexture*)xSTFindAsset(context.texture);
     system.rs.src_blend = context.blend_src;
     system.rs.dst_blend = context.blend_dst;

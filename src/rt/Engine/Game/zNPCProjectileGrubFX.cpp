@@ -1017,9 +1017,9 @@ void zNPCProjectileGrubBigHitExplosionUpdate(F32 dt)
                     (sBigHitExplosions[i].modelMaxLife - sBigHitExplosions[i].modelCurrLife) / sBigHitExplosions[i].modelMaxLife;
             }
             F32 fadeOut = sBigHitExplosions[i].ffe->GetShieldFadeOutTime();
+
             F32 maxLife = sBigHitExplosions[i].maxLife - fadeOut;
             F32 scale = (maxLife - sBigHitExplosions[i].currLife) / maxLife * sBigHitExplosions[i].radius;
-
             scale = MAX(scale, 0.01f);
             if (sBigHitExplosions[i].currLife <= fadeOut)
                 scale = sBigHitExplosions[i].radius;

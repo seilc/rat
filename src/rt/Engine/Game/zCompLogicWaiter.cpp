@@ -478,8 +478,8 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
         F32 normDotUp = xVec3Dot(&g_Y3, &collisions[i].norm);
         normDotUp = CLAMP(normDotUp, 0.0f, 1.0f);
         F32 angleFromFlat = xacos(normDotUp);
-        bool isSteepSurface = angleFromFlat > DEG2RAD(45.0f);
 
+        bool isSteepSurface = angleFromFlat > DEG2RAD(45.0f);
 
         bool drawLine = true;
 
