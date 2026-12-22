@@ -128,6 +128,7 @@ F32 xacos(F32 x);
 F32 xasin(F32 x);
 F32 xatan(F32 x); // UNUSED
 F32 xatan2(F32 y, F32 x);
+F32 xmin(F32 a, F32 b); // UNUSED
 F32 xfmod(F32 x, F32 y);
 void xsqrtfast(F32& o, F32 fVal);
 void xsinfast(F32& fResult, F32 fAngle);
