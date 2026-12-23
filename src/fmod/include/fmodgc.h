@@ -50,7 +50,7 @@ signed char FSOUND_AUXFX_SetReverbHiDpl2(float, float, float, float, float);
 signed char FSOUND_AUXFX_ShutdownEffect(int);
 
 void FSOUND_GC_Sample_SetGCADPCMInfo(FSOUND_SAMPLE* sptr, FSOUND_GCADPCMINFO* info);
-signed char FSOUND_GC_Stream_SetGCADPCMLoopContext(FSOUND_STREAM* stream);
+void FSOUND_GC_Stream_SetGCADPCMLoopContext(FSOUND_STREAM* stream);
 
 void FSOUND_GC_SetUpdateDvdStatusCallback(FSOUND_GC_DVDSTATUSCALLBACK callback);
 void FSOUND_GC_SetDvdStatusCallback(FSOUND_GC_DVDSTATUSCALLBACK callback);
