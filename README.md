@@ -19,27 +19,17 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A decompilation of a [Ratatouille prototype](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype))
-for the GameCube, from January 18, 2006. All of Heavy Iron's code is decompiled, the engine included, and each build
-matches its original executable.
+A decompilation of a [Ratatouille prototype](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype)) for the GameCube, from January 18, 2006. All of Heavy Iron's code is decompiled, the engine included, and each build matches its original executable.
 
-The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
-game engine for the PlayStation 2, GameCube, and Xbox. The game can also be built from
-[evilengine](https://github.com/seilc/evilengine), which merges the decompilations of the EvilEngine games into one
-source tree.
+The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the PlayStation 2, GameCube, and Xbox. The game can also be built from [evilengine](https://github.com/seilc/evilengine), which merges the decompilations of the EvilEngine games into one source tree.
 
-This prototype is the only known build of Ratatouille that runs on EvilEngine. Its disc holds 4 builds of the game, each
-with its debug info, and the `DEBUG` build keeps it in full. That info names the functions, types, and variables, and
-records which source line each piece of code came from. No other EvilEngine game's GameCube build keeps this info, so
-this prototype is the best starting point for decompiling EvilEngine and its games.
+This prototype is the only known build of Ratatouille that runs on EvilEngine. Its disc holds 4 builds of the game, each with its debug info, and the `DEBUG` build keeps it in full. That info names the functions, types, and variables, and records which source line each piece of code came from. No other EvilEngine game's GameCube build keeps this info, so this prototype is the best starting point for decompiling EvilEngine and its games.
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Code matched before October 21, 2026 was decompiled by hand. Since then, new code has been decompiled with the help of
-an LLM, then reviewed and checked against the original binaries. Names, types, and the layout of the source may still be
-guesses where the binaries and their debug info don't show them.
+Code matched before October 21, 2026 was decompiled by hand. Since then, new code has been decompiled with the help of an LLM, then reviewed and checked against the original binaries. Names, types, and the layout of the source may still be guesses where the binaries and their debug info don't show them.
 
 ## Builds
 
@@ -123,20 +113,15 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 
 ## Running
 
-To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in
-Dolphin.
+To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in Dolphin.
 
-The `RELEASE` build was made for a prototype Wii controller, but it also reads a GameCube controller. It only does so
-when all 4 controller ports have a controller, otherwise it ignores the controller and crashes on the loading screen.
-In Dolphin, set every port to Standard Controller (Options > Controller Settings).
+The `RELEASE` build was made for a prototype Wii controller, but it also reads a GameCube controller. It only does so when all 4 controller ports have a controller, otherwise it ignores the controller and crashes on the loading screen. In Dolphin, set every port to Standard Controller (Options > Controller Settings).
 
 ### Memory
 
-The `DEBUG` and `RELEASE` builds need more memory than a retail GameCube has. Set the memory size to 35 MB in two
-places:
+The `DEBUG` and `RELEASE` builds need more memory than a retail GameCube has. Set the memory size to 35 MB in two places:
 
-1. Dolphin's memory override. Right-click the game in Dolphin, open Properties > Game Config > Editor, and add this to
-   the User Config:
+1. Dolphin's memory override. Right-click the game in Dolphin, open Properties > Game Config > Editor, and add this to the User Config:
 
    ```ini
    [Core]
@@ -144,21 +129,17 @@ places:
    MEM1Size = 36700160
    ```
 
-2. The disc's memory size. Write the bytes `02 30 00 00` at offset 4 of `sys/bi2.bin`. The game takes its memory size
-   from this file, not from Dolphin's setting.
+2. The disc's memory size. Write the bytes `02 30 00 00` at offset 4 of `sys/bi2.bin`. The game takes its memory size from this file, not from Dolphin's setting.
 
 Don't use more memory than this. From 36 MB up, Dolphin shows some textures and text as noise.
 
 ### Debug overlay
 
-In the `DEBUG` and `RELEASE` builds, press Z+Start to show the debug overlay. If you set `ShowMenuOnBoot = 1` in
-`files/rats.ini`, map your controller to both port 1 and port 2 in Dolphin first. With port 1 alone, Z+Start then
-turns the player's controls off and on instead of showing the overlay.
+In the `DEBUG` and `RELEASE` builds, press Z+Start to show the debug overlay. If you set `ShowMenuOnBoot = 1` in `files/rats.ini`, map your controller to both port 1 and port 2 in Dolphin first. With port 1 alone, Z+Start then turns the player's controls off and on instead of showing the overlay.
 
 ## Code style
 
-The game code is formatted by hand, not with clang-format. The `DEBUG` build records which source line each piece of
-code came from, and the layout follows it wherever it can. Some code looks inconsistent because of that, on purpose:
+The game code is formatted by hand, not with clang-format. The `DEBUG` build records which source line each piece of code came from, and the layout follows it wherever it can. Some code looks inconsistent because of that, on purpose:
 
 - **Two statements on one line.** The original had them on one line.
   ```cpp
@@ -182,14 +163,12 @@ code came from, and the layout follows it wherever it can. Some code looks incon
   pre_render_buckets<ptank_pool__color_mat>(buckets[PGT_COLOR_MAT],
                                             buckets[PGT_COLOR_MAT] + buckets_size[PGT_COLOR_MAT], dt);
   ```
-- **Braces on some one-statement bodies but not others.** Where the original's line numbers show whether a body had
-  braces, the code follows them, so one file can have both forms.
+- **Braces on some one-statement bodies but not others.** Where the original's line numbers show whether a body had braces, the code follows them, so one file can have both forms.
   ```cpp
   if (coll->flags & k_HIT_CALC_TOHIT)
       xMat3x3RMulVec(&coll->tohit, mat, &coll->tohit);
   ```
-- **Two ways to write `else if`.** Some code puts `} else if (...) {` on one line, and some breaks the line after the
-  `}`. The original's line numbers decide it where they can.
+- **Two ways to write `else if`.** Some code puts `} else if (...) {` on one line, and some breaks the line after the `}`. The original's line numbers decide it where they can.
   ```cpp
   }
   else if (ctilt > itilt) {
@@ -199,14 +178,11 @@ code came from, and the layout follows it wherever it can. Some code looks incon
   xASSERT_FMT_L(142, 0==xSTFindAsset(assetID, NULL), "movie assets should NOT be in memory %X", assetID);
   ```
 
-Please don't run an auto-formatter over the C/C++ source. New code that has no line information to follow uses 4-space
-indents, puts function braces on their own line, and keeps control-statement braces on the same line.
+Please don't run an auto-formatter over the C/C++ source. New code that has no line information to follow uses 4-space indents, puts function braces on their own line, and keeps control-statement braces on the same line.
 
 ## Source markers
 
-The disc's map files list every function the linker deadstripped as `UNUSED`, and the `DEBUG` build's debug info
-still describes most of them. The source declares each one, but gives it a body only where the body changes the built
-game, like a string kept in its original place.
+The disc's map files list every function the linker deadstripped as `UNUSED`, and the `DEBUG` build's debug info still describes most of them. The source declares each one, but gives it a body only where the body changes the built game, like a string kept in its original place.
 
 Comments in the source mark what the original binaries don't fully show:
 
@@ -234,5 +210,4 @@ Select an object from the left sidebar to begin diffing. Changes to the project 
 Matching `iAnim.cpp`, cleaning up includes.
 
 **[@encounter](https://github.com/encounter)** -
-Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
-[dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
+Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit), [dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
