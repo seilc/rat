@@ -2,11 +2,6 @@
 #define ZFROSTEFFECT_H
 
 #include "xDecal.h"
-#include "xMath.h"
-#include "xMath3.h"
-
-#include <rwcore.h>
-#include <rpworld.h>
 
 struct xEnt;
 

@@ -2,7 +2,6 @@
 #define XMOVEPOINT_H
 
 #include "xBase.h"
-#include "xDebug.h"
 #include "xMovePointAsset.h"
 
 struct xSpline3;

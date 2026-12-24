@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-#include <dolphin.h>
-
 struct RwCamera;
 
 #if DEBUG || RELEASE

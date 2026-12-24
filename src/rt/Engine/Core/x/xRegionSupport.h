@@ -3,8 +3,6 @@
 
 #include "iDebug.h"
 
-#include <string.h>
-
 enum xRegion
 {
     eRegionUnknown = -1,

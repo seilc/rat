@@ -1,11 +1,9 @@
 #ifndef XMODELWARP_H
 #define XMODELWARP_H
 
-#include "xMath2.h"
 #include "xMath3.h"
 #include "xColor.h"
 
-#include <rwcore.h>
 #include <rpworld.h>
 
 class xFXCameraTexture;

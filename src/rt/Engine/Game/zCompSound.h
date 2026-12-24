@@ -2,7 +2,6 @@
 #define ZCOMPSOUND_H
 
 #include "xSnd.h"
-#include "zCompParameters.h"
 #include "zICompSound.h"
 
 class zCompSoundParams : public zCompParameters

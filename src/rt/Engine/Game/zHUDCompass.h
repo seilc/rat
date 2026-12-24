@@ -3,7 +3,6 @@
 
 #include "xBase.h"
 #include "xMath3.h"
-#include "xVec3.h"
 #include "zHUDCompassAsset.h"
 
 struct RwTexture;

@@ -1,14 +1,9 @@
 #ifndef ZINCREDISLAM_H
 #define ZINCREDISLAM_H
 
-#include "xMath.h"
-#include "xMath3.h"
-#include "xColor.h"
 #include "xDecal.h"
 #include "xSnd.h"
 #include "zHitParameters.h"
-
-#include <rwcore.h>
 
 struct xEnt;
 

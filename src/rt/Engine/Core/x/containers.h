@@ -1,11 +1,8 @@
 #ifndef CONTAINERS_H
 #define CONTAINERS_H
 
-#include "xDebug.h"
 #include "xDebugTweak.h"
 #include "xMemMgr.h"
-
-#include <string.h>
 
 template <class T, size_t SIZE>
 class fixed_queue

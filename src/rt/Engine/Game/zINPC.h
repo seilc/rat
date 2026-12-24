@@ -1,12 +1,9 @@
 #ifndef ZINPC_H
 #define ZINPC_H
 
-#include "xBase.h"
-#include "xEnt.h"
 #include "zBase.h"
 #include "zICompLogic.h"
 #include "zICompNPCEntity.h"
-#include "zNPCBase.h"
 
 class zINPC
 {

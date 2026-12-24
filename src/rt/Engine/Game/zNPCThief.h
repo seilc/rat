@@ -1,7 +1,6 @@
 #ifndef ZNPCTHIEF_H
 #define ZNPCTHIEF_H
 
-#include "zNPCBase.h"
 #include "zCompStateMachine.h"
 
 struct xAnimTable;

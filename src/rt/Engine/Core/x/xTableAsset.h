@@ -2,7 +2,6 @@
 #define XTABLEASSET_H
 
 #include "xBaseAsset.h"
-#include "xstransvc.h"
 
 struct xTableAsset : xBaseAsset
 {

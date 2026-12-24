@@ -5,9 +5,6 @@
 #include "xColor.h"
 #include "xVec3.h"
 
-#include <rwcore.h>
-#include <rpworld.h>
-
 #define XJSP_MAX_NODE_LIGHTS 8 // GUESSED NAME
 
 struct xJSPNodeInfo

@@ -3,7 +3,6 @@
 
 #include "iPad.h"
 #include "xMath2.h"
-#include "xDebug.h"
 
 #define k_XPAD_MAX 4
 // GUESSED NAMES

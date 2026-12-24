@@ -2,7 +2,6 @@
 #define XHUDMETER_H
 
 #include "xHud.h"
-#include "xSndMgr.h"
 
 namespace xhud {
 

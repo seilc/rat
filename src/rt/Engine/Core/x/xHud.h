@@ -4,9 +4,6 @@
 #include "xBase.h"
 #include "xDynAsset.h"
 #include "xModel.h"
-#include "xColor.h"
-
-#include <stddef.h>
 
 struct tweak_info;
 

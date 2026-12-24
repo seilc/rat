@@ -3,12 +3,7 @@
 
 #include "xCam.h"
 #include "xGlobals.h"
-#include "xMath2.h"
-#include "xMath3.h"
-#include "xColor.h"
 
-#include <rwcore.h>
-#include <rpworld.h>
 #include <rpptank.h>
 
 // GUESSED NAME

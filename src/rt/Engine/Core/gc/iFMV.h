@@ -3,7 +3,6 @@
 
 #include "xpkrsvc.h"
 #include <rwcore.h>
-#include <dolphin.h>
 
 struct BINK;
 

@@ -1,19 +1,14 @@
 #ifndef ZPLAYER_H
 #define ZPLAYER_H
 
-#include "zEnt.h"
 #include "zPlayerAction.h"
 #include "zBrainTypes.h"
 #include "xModelBlur.h"
 #include "zPlayerInput.h"
-#include "xJSP.h"
 #include "zNPCAttacker.h"
 #include "xEntDrive.h"
 #include "zCombat.h"
 #include "containers.h"
-#include "xCam.h"
-#include "xPtankPool.h"
-#include "zPlayerContainer.h"
 
 struct zScene;
 struct zSlideCam;

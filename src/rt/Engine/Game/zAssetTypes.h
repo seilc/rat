@@ -1,7 +1,6 @@
 #ifndef ZASSETTYPES_H
 #define ZASSETTYPES_H
 
-#include "types.h"
 #include "xBaseAsset.h"
 #include "xMath3.h"
 #include "zBrainTypes.h"

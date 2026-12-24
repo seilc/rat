@@ -1,7 +1,6 @@
 #ifndef ZLIGHTWEIGHT_H
 #define ZLIGHTWEIGHT_H
 
-#include "xMemMgr.h"
 #include "containers.h"
 
 class zLightweightSystemBase

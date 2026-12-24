@@ -1,7 +1,6 @@
 #ifndef XANIM_H
 #define XANIM_H
 
-#include "xMath3.h"
 #include "xMemMgr.h"
 #include "xSndMgr.h"
 

@@ -3,8 +3,6 @@
 
 #include "xString.h"
 
-#include <string.h>
-
 struct tweak_info;
 struct xVec3;
 typedef struct xColor_tag xColor;

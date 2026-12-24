@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-#include <stddef.h>
-
 #define RMEM_GROWSTUB_SIZE 32
 
 // RyzMemGrow::flg_grow

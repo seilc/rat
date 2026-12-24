@@ -2,7 +2,6 @@
 #define ZMINIGAMEAVOIDTHESTUFFPLAYER_H
 
 #include "zMiniGamePlayer.h"
-#include "zPlayerAction.h"
 
 class zAvoidTheStuffPlayerMove : public zPlayerAction
 {

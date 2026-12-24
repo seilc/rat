@@ -2,14 +2,9 @@
 #define XCAM_H
 
 #include "xColor.h"
-#include "xDebug.h"
 #include "xDebugTweak.h"
-#include "xMath.h"
-#include "xMath2.h"
 #include "xMath3.h"
 #include "xPad.h"
-
-#include <rwcore.h>
 
 struct xCamGroup;
 struct xCamBlend;

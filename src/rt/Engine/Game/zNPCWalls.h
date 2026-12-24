@@ -2,8 +2,6 @@
 #define ZNPCWALLS_H
 
 #include "xBase.h"
-#include "xDynAsset.h"
-#include "xVec3.h"
 #include "zNPCWallsAsset.h"
 #if RT_FIRST_PLAYABLE
 #include "zSweptCircle.h"

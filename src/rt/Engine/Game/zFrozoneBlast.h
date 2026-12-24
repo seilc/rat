@@ -1,7 +1,6 @@
 #ifndef ZFROZONEBLAST_H
 #define ZFROZONEBLAST_H
 
-#include "xMath3.h"
 #include "xParticleBatch.h"
 
 struct xLight;

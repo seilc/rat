@@ -1,7 +1,6 @@
 #ifndef XMATH2_H
 #define XMATH2_H
 
-#include "xMath.h"
 #include "xVec3.h"
 
 struct xVec2

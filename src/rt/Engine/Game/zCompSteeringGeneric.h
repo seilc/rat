@@ -2,7 +2,6 @@
 #define ZCOMPSTEERINGGENERIC_H
 
 #include "xColor.h"
-#include "zCompParameters.h"
 #include "zICompSteering.h"
 #if RT_FIRST_PLAYABLE
 #include "zSweptCircle.h"

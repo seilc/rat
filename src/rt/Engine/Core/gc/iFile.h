@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-#include <dolphin.h>
-
 #define IFILE_NAMELEN_MAX 128
 
 // iFile::flags

@@ -2,10 +2,7 @@
 #define I2DQUADBUFFER_H
 
 #include "xColor.h"
-#include "xDebug.h"
 #include "iCamera.h"
-
-#include <rwcore.h>
 
 struct i2dRect
 {

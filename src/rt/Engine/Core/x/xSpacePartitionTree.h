@@ -2,7 +2,6 @@
 #define XSPACEPARTITIONTREE_H
 
 #include "xMath2.h"
-#include "xDebug.h"
 
 #include "decomp.h"
 

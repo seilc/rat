@@ -3,8 +3,6 @@
 
 #include "xMath3.h"
 
-#include <rwcore.h>
-
 class zFXScreenDecalConfig
 {
 public:

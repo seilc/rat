@@ -4,7 +4,6 @@
 #include "xFile.h"
 #include "xSndMgr.h"
 
-#include <rwcore.h>
 #include <rpworld.h>
 
 struct xModelPipe;

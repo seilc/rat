@@ -5,8 +5,6 @@
 #include "xAnim.h"
 #include "xModelBucket.h"
 
-#include <rpworld.h>
-
 struct xSphere;
 struct xSurface;
 struct xLight;

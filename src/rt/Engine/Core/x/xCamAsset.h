@@ -1,8 +1,6 @@
 #ifndef XCAMASSET_H
 #define XCAMASSET_H
 
-#include "xBaseAsset.h"
-#include "xDebug.h"
 #include "xDynAsset.h"
 #include "xVec3.h"
 

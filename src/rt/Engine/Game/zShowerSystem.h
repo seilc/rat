@@ -3,7 +3,6 @@
 
 #include "zLightWeight.h"
 #include "xShadowSimple.h"
-#include "containers.h"
 #include "xFX.h"
 
 struct xEnt;

@@ -4,7 +4,6 @@
 #include "types.h"
 
 #include <rwcore.h>
-#include <dolphin.h>
 
 extern void* hackResourceArenaPointer;
 extern GXDrawSyncCallback old_dsc;

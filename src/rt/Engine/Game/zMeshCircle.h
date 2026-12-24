@@ -2,7 +2,6 @@
 #define ZMESHCIRCLE_H
 
 #include "xMath2.h"
-#include "xMath3.h"
 #include "zNPCTypes.h"
 
 struct xEnt;

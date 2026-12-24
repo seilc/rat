@@ -1,14 +1,10 @@
 #ifndef XGLOBALS_H
 #define XGLOBALS_H
 
-#include "xMath3.h"
 #include "xUpdateCull.h"
 #include "iFog.h"
-#include "iTime.h"
 #include "xPlaybackBuffers.h"
 #include "zPlayerContainer.h"
-
-#include <rpworld.h>
 
 struct xCamGroup;
 struct xCamScreen;

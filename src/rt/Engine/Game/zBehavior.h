@@ -1,7 +1,6 @@
 #ifndef ZBEHAVIOR_H
 #define ZBEHAVIOR_H
 
-#include "xEnt.h"
 #include "zCombat.h"
 #include "zHashes.h"
 

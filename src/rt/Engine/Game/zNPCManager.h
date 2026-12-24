@@ -3,7 +3,6 @@
 
 #include "xBase.h"
 #include "xRMemData.h"
-#include "zBrainTypes.h"
 #include "zNPCTypes.h"
 
 class zNPCBase;

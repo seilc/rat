@@ -3,7 +3,6 @@
 
 #include "iMath3.h"
 #include "xVec3.h"
-#include "xDebug.h"
 
 struct xVec4
 {

@@ -4,9 +4,7 @@
 #include "xMath3.h"
 #include "xColor.h"
 #include "containers.h"
-#include "xDebug.h"
 
-#include <rwcore.h>
 #include <rpworld.h>
 
 struct tweak_info;

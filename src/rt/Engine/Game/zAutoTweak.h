@@ -3,8 +3,6 @@
 
 #include "xDebugTweak.h"
 
-#include <string.h>
-
 #if DEBUG || RELEASE
 namespace auto_tweak {
 

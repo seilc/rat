@@ -2,7 +2,6 @@
 #define ZNPCBASEIN2_H
 
 #include "xEnt.h"
-#include "zNPCAssetIN2.h"
 #include "zNPC.h"
 #include "zAnimFx.h"
 

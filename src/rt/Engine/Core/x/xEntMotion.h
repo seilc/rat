@@ -3,9 +3,7 @@
 
 #include "containers.h"
 #include "xBound.h"
-#include "xDebug.h"
 #include "xEntMotionAsset.h"
-#include "xMath3.h"
 
 class xNurbs;
 struct xEnt;

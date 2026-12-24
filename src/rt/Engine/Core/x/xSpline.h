@@ -1,7 +1,6 @@
 #ifndef XSPLINE_H
 #define XSPLINE_H
 
-#include "xDebug.h"
 #include "xVec3.h"
 
 struct xCoef

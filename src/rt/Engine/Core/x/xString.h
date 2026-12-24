@@ -3,8 +3,6 @@
 
 #include "xDebug.h"
 
-#include <stddef.h>
-
 struct xVec3;
 
 #define xToUpper(c) (((c) >= 'a' && (c) <= 'z') ? (c) - 32 : (c)) // GUESSED NAME

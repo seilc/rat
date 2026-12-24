@@ -3,7 +3,6 @@
 
 #include "xBase.h"
 #include "xSnd.h"
-#include "xVec3.h"
 #include "zSparkEmitterAsset.h"
 
 struct tweak_info;

@@ -2,7 +2,6 @@
 #define ZNPCGATE_H
 
 #include "xBase.h"
-#include "xDynAsset.h"
 #include "xMath3.h"
 #include "zNPCGateAsset.h"
 

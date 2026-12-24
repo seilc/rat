@@ -2,7 +2,6 @@
 #define ZNPCPROJECTILEGRUB_H
 
 #include "xDecal.h"
-#include "xMath.h"
 #include "xShadowSimple.h"
 #include "xSnd.h"
 #include "zNPCProjectile.h"

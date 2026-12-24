@@ -1,7 +1,6 @@
 #ifndef ZPLAYERCONSTRAINER_H
 #define ZPLAYERCONSTRAINER_H
 
-#include "xMath.h"
 #include "xVec3.h"
 
 struct SphereCollisionResults;

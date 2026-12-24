@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-#include <dolphin.h>
-
 extern OSSemaphore asyncSema;
 extern bool needToLock;
 

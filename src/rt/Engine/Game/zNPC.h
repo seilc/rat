@@ -2,7 +2,6 @@
 #define ZNPC_H
 
 #include "xBase.h"
-#include "xVec3.h"
 #include "xMath3.h"
 #include "zNPCAssetIN2.h"
 

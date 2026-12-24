@@ -3,7 +3,6 @@
 
 #include "zIComponent.h"
 #include "zNPCTypes.h"
-#include "xEnt.h"
 #include "xEntDrive.h"
 #include "zNPCHelper.h"
 

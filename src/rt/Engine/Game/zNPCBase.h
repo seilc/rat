@@ -2,7 +2,6 @@
 #define ZNPCBASE_H
 
 #include "xBase.h"
-#include "xMath3.h"
 #include "xModelAsset.h"
 #include "zNPCTypes.h"
 #include "zNPCAsset.h"

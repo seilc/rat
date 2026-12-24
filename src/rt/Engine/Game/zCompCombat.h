@@ -2,7 +2,6 @@
 #define ZCOMPCOMBAT_H
 
 #include "zCombat.h"
-#include "zCompParameters.h"
 #include "zICompCombat.h"
 
 class zCompCombatParams : public zCompParameters

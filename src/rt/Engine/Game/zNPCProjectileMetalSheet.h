@@ -2,7 +2,6 @@
 #define ZNPCPROJECTILEMETALSHEET_H
 
 #include "xBound.h"
-#include "xMath3.h"
 #include "xShadowSimple.h"
 #include "xSnd.h"
 #include "zNPCProjectile.h"

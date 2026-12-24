@@ -2,9 +2,7 @@
 #define ZCINEFXSHARED_H
 
 #include "xMath3.h"
-#include "xVec3.h"
 
-#include <rwcore.h>
 #include <rpworld.h>
 
 struct zCutsceneMgr;

@@ -3,8 +3,6 @@
 
 #include "types.h"
 
-#include <dolphin.h>
-
 typedef OSTime iTime; // GUESSED NAME
 
 #define iTimeFromSec(sec) ((iTime)OSSecondsToTicks(sec)) // GUESSED NAME

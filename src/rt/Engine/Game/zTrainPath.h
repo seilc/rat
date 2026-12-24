@@ -2,7 +2,6 @@
 #define ZTRAINPATH_H
 
 #include "xBase.h"
-#include "xDynAsset.h"
 #include "zTrainPathJunctionAsset.h"
 #include "xSplineAsset.h"
 

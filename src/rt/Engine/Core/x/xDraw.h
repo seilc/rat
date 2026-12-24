@@ -1,7 +1,6 @@
 #ifndef XDRAW_H
 #define XDRAW_H
 
-#include "xColor.h"
 #include "xMath2.h"
 #include "xMath3.h"
 #include "iDraw.h"

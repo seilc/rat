@@ -4,7 +4,6 @@
 #include "iMemMgr.h"
 #include "xDebug.h"
 
-#include <stddef.h>
 #include <new>
 
 struct xMemPool;

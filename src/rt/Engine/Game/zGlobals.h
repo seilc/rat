@@ -2,7 +2,6 @@
 #define ZGLOBALS_H
 
 #include "xGlobals.h"
-#include "xSndMgr.h"
 #include "zBrainTypes.h"
 #include "zConfiguration.h"
 #include "zMiniGameManager.h"

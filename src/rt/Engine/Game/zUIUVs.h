@@ -3,7 +3,6 @@
 
 #include "types.h"
 
-#include <rwcore.h>
 #include <rpworld.h>
 
 F32* zUIUVs_Init(RpAtomic* atomic, U32& texCoordsCount);

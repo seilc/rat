@@ -1,11 +1,8 @@
 #ifndef XSNDMGR_H
 #define XSNDMGR_H
 
-#include "iSnd.h"
-#include "xMath3.h"
 #include "xSnd.h"
 #include "xSndGroup.h"
-#include "xString.h"
 
 struct xEnt;
 

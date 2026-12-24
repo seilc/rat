@@ -4,7 +4,6 @@
 #include "xMath2.h"
 #include "xMath3.h"
 
-#include <rwcore.h>
 #include <rpworld.h>
 
 struct xEnt;

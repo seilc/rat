@@ -2,7 +2,6 @@
 #define ZCOMPSTEERINGBASIC_H
 
 #include "xColor.h"
-#include "zCompParameters.h"
 #include "zICompSteering.h"
 
 class zNPCWalls;

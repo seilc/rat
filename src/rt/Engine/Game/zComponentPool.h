@@ -1,8 +1,6 @@
 #ifndef ZCOMPONENTPOOL_H
 #define ZCOMPONENTPOOL_H
 
-#include "xDebug.h"
-#include "xMemMgr.h"
 #include "zCompParameters.h"
 
 template <class T, class I, class O>

@@ -1,11 +1,7 @@
 #ifndef XLIGHTVOLUME_H
 #define XLIGHTVOLUME_H
 
-#include "xColor.h"
 #include "xModel.h"
-#include "xDebug.h"
-
-#include <rpworld.h>
 
 class xLightVolume
 {

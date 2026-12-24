@@ -4,7 +4,6 @@
 #include "xBase.h"
 #include "xDynAsset.h"
 #include "xParEmitter.h"
-#include "xSnd.h"
 
 struct tweak_info;
 struct xCollis;

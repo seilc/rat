@@ -4,9 +4,6 @@
 #include "zRubbleGeneratorAsset.h"
 #include "zDestructible.h"
 #include "zEntSimpleObj.h"
-#include "xCollide.h"
-
-#include <string.h>
 
 struct xDestructibleAsset;
 struct xModelBucket;

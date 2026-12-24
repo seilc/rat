@@ -3,7 +3,6 @@
 
 #include "zMiniGameBase.h"
 #include "zPlayerContainer.h"
-#include "xMath3.h"
 
 struct pointer_asset;
 struct xGroup;

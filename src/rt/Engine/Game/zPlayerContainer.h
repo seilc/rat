@@ -1,7 +1,6 @@
 #ifndef ZPLAYERCONTAINER_H
 #define ZPLAYERCONTAINER_H
 
-#include "xDebug.h"
 #include "xEnt.h"
 
 struct zPlayer;

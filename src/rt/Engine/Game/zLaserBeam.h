@@ -2,12 +2,10 @@
 #define ZLASERBEAM_H
 
 #include "xBase.h"
-#include "xColor.h"
 #include "xDecal.h"
 #include "xDynAsset.h"
 #include "xFX.h"
 #include "xModel.h"
-#include "xVec3.h"
 
 struct xEnt;
 struct xMovePoint;

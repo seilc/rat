@@ -1,10 +1,7 @@
 #ifndef ZHEISTNPCINTERFACE_H
 #define ZHEISTNPCINTERFACE_H
 
-#include "xBase.h"
-#include "xColor.h"
 #include "xEnt.h"
-#include "xVec3.h"
 #include "zHeistMovementPath.h"
 #include "zHeistNPCInterfaceAsset.h"
 

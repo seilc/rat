@@ -2,7 +2,6 @@
 #define ZMESHPOSITION_H
 
 #include "xMath2.h"
-#include "xVec3.h"
 
 struct xEnt;
 class xNavigationMeshAsset;

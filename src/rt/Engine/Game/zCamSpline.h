@@ -2,7 +2,6 @@
 #define ZCAMSPLINE_H
 
 #include "xCam.h"
-#include "xSpringy.h"
 #include "zCamSplineCommonMix.h"
 
 struct zCamSpline : xCam, zCamSplineCommonMix

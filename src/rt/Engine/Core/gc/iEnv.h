@@ -5,9 +5,6 @@
 #include "xJSP.h"
 #include "iTime.h"
 
-#include <rwcore.h>
-#include <rpworld.h>
-
 struct xEnvAsset;
 
 struct iEnvMatOrder

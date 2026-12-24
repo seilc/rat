@@ -3,9 +3,6 @@
 
 #include "xCutsceneMgr.h"
 #include "xModelPipe.h"
-#include "xMath3.h"
-
-#include <rpworld.h>
 
 struct zCutsceneMgr : xCutsceneMgr
 {

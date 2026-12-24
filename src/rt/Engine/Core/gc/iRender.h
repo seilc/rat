@@ -3,8 +3,6 @@
 
 #include "xMath3.h"
 
-#include <rwcore.h>
-
 // GUESSED NAMES
 #define IRENDER_NUM_VERTEX_2D 288
 #define IRENDER_NUM_INDEX 960

@@ -1,9 +1,7 @@
 #ifndef XENT_H
 #define XENT_H
 
-#include "xBase.h"
 #include "xEntAsset.h"
-#include "xModel.h"
 #include "xCollide.h"
 #include "xGridBound.h"
 #include "xBound.h"
