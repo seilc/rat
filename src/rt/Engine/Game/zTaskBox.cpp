@@ -167,16 +167,16 @@ void ztaskbox::initiate()
 
 void ztaskbox::succeed()
 {
-    if (state == STATE_BEGIN || state == STATE_DESCRIPTION ||
-        state == STATE_REMINDER)
-        set_state(STATE_SUCCESS);
+    if (state != STATE_BEGIN && state != STATE_DESCRIPTION && state != STATE_REMINDER) return;
+
+    set_state(STATE_SUCCESS);
 }
 
 void ztaskbox::fail()
 {
-    if (state == STATE_BEGIN || state == STATE_DESCRIPTION ||
-        state == STATE_REMINDER)
-        set_state(STATE_FAILURE);
+    if (state != STATE_BEGIN && state != STATE_DESCRIPTION && state != STATE_REMINDER) return;
+
+    set_state(STATE_FAILURE);
 }
 
 void ztaskbox::complete()

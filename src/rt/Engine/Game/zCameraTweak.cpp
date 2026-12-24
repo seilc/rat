@@ -112,7 +112,7 @@ void zCameraTweakGlobal_Remove(U32 owner)
                 sCamTweakList[j] = sCamTweakList[j + 1];
             }
             sCamTweakCount--;
-            break;
+            return;
         }
     }
 }
