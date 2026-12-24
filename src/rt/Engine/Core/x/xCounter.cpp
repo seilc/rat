@@ -4,13 +4,10 @@
 #include "containers.h"
 #include "xEnt.h"
 #include "xPtankPool.h"
-#include "xstransvc.h"
 #include "xserializer.h"
-#include "zBase.h"
 #include "zEvent.h"
+#include "zScene.h"
 #include "zUICustomLevelManager.h"
-
-#include "decomp.h"
 
 namespace {
 
@@ -192,11 +189,52 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
     return;
 }
 
-DECOMP_FORCEACTIVE(
-    DEBUG || RELEASE ? "sc" : 0,
-    DEBUG ? "t->baseType == eBaseTypeCounter" : 0,
-    "Counter",
-    DEBUG || RELEASE ? "counter->baseType == eBaseTypeCounter" : 0,
-    "%d", "%.*s",
-    &xtextbox::jot::reset_flags
-)
+// UNUSED (reconstruction)
+void xCounterUpdate(xBase* to, xScene* sc, F32)
+{
+    xASSERT(to);
+    xASSERT(sc);
+
+    xCounter* t = (xCounter*)to;
+
+#if DEBUG
+    xASSERT(t->baseType == eBaseTypeCounter);
+#endif
+}
+
+static xtextbox::tag_type xCounterTag = { { "Counter", 7 }, xCounterParseTag, NULL, NULL }; // UNUSED (code from TSSM GC)
+
+// UNUSED (code from TSSM GC)
+void xCounterStartup()
+{
+    xtextbox::register_tags(&xCounterTag, 1);
+}
+
+// UNUSED (code from TSSM GC)
+void xCounterParseTag(xtextbox::jot& j, const xtextbox&, const xtextbox&, const xtextbox::split_tag& splitTag)
+{
+    j.reset_flags();
+    j.flag.invisible = j.flag.ethereal = true;
+    if (splitTag.action.size != 1 || splitTag.action.text[0] != ':' || !splitTag.value.size)
+        return;
+
+    char buffer[64];
+    const char* c = splitTag.value.text;
+    while (c <= splitTag.value.text + splitTag.value.size && c) {
+        if (*c == '}') break;
+        c++;
+    }
+
+    U32 size = c - splitTag.value.text;
+    U32 id = xStrHash(splitTag.value.text, size);
+    if (!id) return;
+    xCounter* counter = (xCounter*)zSceneFindObject(id);
+    if (!counter) return;
+    xASSERT(counter->baseType == eBaseTypeCounter);
+
+    j.flag.insert = j.flag.dynamic = true;
+    sprintf(buffer, "%d", counter->count);
+    char* text = (char*)j.context;
+    sprintf(text, "%.*s", 31, buffer);
+    j.context_size = 32;
+}
