@@ -127,10 +127,10 @@ bool zPlayerActionWallClimb::ValidLimbPos(const xVec3& pos, xVec3& actualPos)
 
 void zPlayerActionWallClimb::AddStates(xAnimTable* table)
 {
-    NewState(table, "WallGrab01", AnimState_EndTransition, 0x4000);
-    NewState(table, "WallClimbing01", AnimState_EndLoop, 0x8000);
-    NewState(table, "WallClimbUp01", AnimState_EndTransition, 0xA0);
-    NewState(table, "WallClimbLand01", AnimState_EndTransition, 0xA0);
+    NewState(table, "WallGrab01", AnimState_EndTransition, PLAYERANIM_WALLCLIMB_GRAB);
+    NewState(table, "WallClimbing01", AnimState_EndLoop, PLAYERANIM_WALLCLIMB_CLIMB);
+    NewState(table, "WallClimbUp01", AnimState_EndTransition, PLAYERANIM_LEDGE | PLAYERANIM_NO_TURN);
+    NewState(table, "WallClimbLand01", AnimState_EndTransition, PLAYERANIM_LEDGE | PLAYERANIM_NO_TURN);
 }
 
 void zPlayerActionWallClimb::AddInternalTransitions(xAnimTable* table)
@@ -218,7 +218,7 @@ void zPlayerActionWallClimb::Move(xScene* s, F32 dt, xEntFrame* frame)
         xVec3 dpos;
         dpos.assign(0.0f);
 
-        if (animFlags & 0x8000) {
+        if (animFlags & PLAYERANIM_WALLCLIMB_CLIMB) {
             F32 x = player->GetPlayerInput().stick1.x;
             F32 y = player->GetPlayerInput().stick1.y;
             player->model->Anim->Single->BilinearLerp[0] = 1.0f + -x;
@@ -354,7 +354,7 @@ void zPlayerActionWallClimbJump::AddTweaks()
 
 void zPlayerActionWallClimbJump::AddStates(xAnimTable* table)
 {
-    NewState(table, "WallClimbJump01", AnimState_EndTransition, 0x4);
+    NewState(table, "WallClimbJump01", AnimState_EndTransition, PLAYERANIM_MOVE_AIR);
 }
 
 void zPlayerActionWallClimbJump::AddActionTransitions(xAnimTable* table)

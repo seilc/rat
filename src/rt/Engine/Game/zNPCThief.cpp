@@ -75,7 +75,7 @@ void zNPCThief::AddTweaks(const char* branchString)
 
 void zNPCThief::CreateAnimTable(xAnimTable* table)
 {
-    xAnimTableNewState(table, "THIEF_L_ATTACK01", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "THIEF_L_ATTACK01", AnimState_EndStop, COMBATANIM_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewState(table, "THIEF_L_IDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewState(table, "THIEF_L_MOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewState(table, "THIEF_L_MOVEALERT01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);

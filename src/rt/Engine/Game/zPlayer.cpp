@@ -537,7 +537,7 @@ void zPlayer::Update_MiscDamage(F32)
 
         zCombatDamageInfo info;
         if (hit->source == zHS_FIRE)
-            info.flags |= 0x1;
+            info.flags |= k_ZCOMBATDAMAGEINFO_FORCE_KNOCKBACK;
         info.from = NULL;
         info.damage = hit->damage;
         info.source = hit->source;
@@ -592,10 +592,10 @@ void zPlayer::CollideTrigger(xScene* sc)
     U32 playerMask;
     switch (brain_id) {
     case eBrainType_Player_Remy:
-        playerMask = 0x8;
+        playerMask = k_ZENTTRIGGER_ENTERED_MRI;
         break;
     default:
-        playerMask = 0x1;
+        playerMask = k_ZENTTRIGGER_ENTERED_ANY;
     }
 
     for (triggerTypes = 0; triggerTypes < ARRAY_LENGTH(triggers); triggerTypes++) {
@@ -615,7 +615,7 @@ void zPlayer::CollideTrigger(xScene* sc)
             ray.max_t = frame_dist;
             ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;
 
-            bool start_inside = (trig->entered & playerMask & 0x18) ? true : false;
+            bool start_inside = (trig->entered & playerMask & (k_ZENTTRIGGER_ENTERED_FROZONE | k_ZENTTRIGGER_ENTERED_MRI)) ? true : false;
             bool end_inside = false;
             bool collide = false;
 
@@ -637,45 +637,45 @@ void zPlayer::CollideTrigger(xScene* sc)
 
             if ((collide && !start_inside && !end_inside) || (!start_inside && end_inside)) {
                 if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
-                    if (playerMask & 0x8) {
+                    if (playerMask & k_ZENTTRIGGER_ENTERED_MRI) {
                         gThisPlayer = xStrHash("MRI_PLYR");
                         zEntEvent(this, trig, eEventEnterMrI);
                     }
-                    else if (playerMask & 0x10) {
+                    else if (playerMask & k_ZENTTRIGGER_ENTERED_FROZONE) {
                         gThisPlayer = xStrHash("FRO_PLYR");
                         zEntEvent(this, trig, eEventEnterFrozone);
                     }
                     zEntEvent(this, trig, eEventEnterAny);
-                    if (trig->entered & 0x1) {
+                    if (trig->entered & k_ZENTTRIGGER_ENTERED_ANY) {
                         zEntEvent(this, trig, eEventEnterAll);
                     } else {
                         zEntEvent(this, trig, eEventEnterOne);
                     }
                 }
 
-                trig->entered |= 0x1;
+                trig->entered |= k_ZENTTRIGGER_ENTERED_ANY;
                 trig->entered |= playerMask;
             }
 
             if ((collide && !start_inside && !end_inside) || (!end_inside && start_inside)) {
                 if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f) {
-                    if (playerMask & 0x8) {
+                    if (playerMask & k_ZENTTRIGGER_ENTERED_MRI) {
                         gThisPlayer = xStrHash("MRI_PLYR");
                         zEntEvent(this, trig, eEventExitMrI);
                     }
-                    else if (playerMask & 0x10) {
+                    else if (playerMask & k_ZENTTRIGGER_ENTERED_FROZONE) {
                         gThisPlayer = xStrHash("FRO_PLYR");
                         zEntEvent(this, trig, eEventExitFrozone);
                     }
                     zEntEvent(this, trig, eEventExitAny);
-                    if (trig->entered & 0x1) {
+                    if (trig->entered & k_ZENTTRIGGER_ENTERED_ANY) {
                         zEntEvent(this, trig, eEventExitOne);
                     } else {
                         zEntEvent(this, trig, eEventExitAll);
                     }
                 }
 
-                trig->entered &= ~0x1;
+                trig->entered &= ~k_ZENTTRIGGER_ENTERED_ANY;
                 trig->entered &= ~playerMask;
             }
         }
@@ -1203,7 +1203,7 @@ void zPlayer::Update_BaseTimers(F32 dt)
 void zPlayer::Update_PlaySoundInIdleAnim(F32 dt)
 {
     zEnt* ent = this;
-    if (ent->model->Anim->Single->State && (ent->model->Anim->Single->State->UserFlags & 0x2000000)) {
+    if (ent->model->Anim->Single->State && (ent->model->Anim->Single->State->UserFlags & PLAYERANIM_IDLE)) {
         if (ent->model->Anim->Single->State->ID == HASH_Idle01) {
             idleSoundTimer -= dt;
             if (idleSoundTimer < 0.0f) {
@@ -1515,7 +1515,7 @@ void zPlayer::DefaultUpdate(F32 dt)
     if (bNearEnemy != bNearEnemyPrevious)
         Set_nearEnemyPrevious(bNearEnemy);
 
-    if (xEntGetAnimFlags(this) & 0x2000000) {
+    if (xEntGetAnimFlags(this) & PLAYERANIM_IDLE) {
         idleAnimationTimer += dt;
     } else {
         idleAnimationTimer = 0.0f;
@@ -2026,7 +2026,7 @@ void zPlayer::CollideSettle(bool on_ground_last_frame, F32 dt, F32 settle_rate, 
     }
 
     if ((on_ground_last_frame == true || sws.curdist < 0.001f) && StayOnGround() &&
-        (IsSwimming() == true || sws.worldNormal.dot(frame->mat.up) > ground_threshold) && (collide_flags & 0xd)) {
+        (IsSwimming() == true || sws.worldNormal.dot(frame->mat.up) > ground_threshold) && (collide_flags & (zPLAYER_COLLISION_STAT | zPLAYER_COLLISION_STATDYN | zPLAYER_COLLISION_ENV))) {
         F32 settle_amount = MIN(sws.curdist, max_settle_amount);
         frame->setDpos().AddScale(frame->mat.up, -settle_amount);
         floor_distance = sws.curdist - settle_amount;
@@ -2169,7 +2169,7 @@ bool zPlayer::FindShortestCollision(xSweptSphere& sws, U32& collisionFlags, S32 
     U8 collType = (Get_navMeshCollision() ? k_XENT_COLLTYPE_INHIBIT : 0) | k_XENT_COLLTYPE_PC;
     if (last_hit_dist > EPSILON && xSweptSphereToStatDyn(&sws, xglobals->sceneCur, this, collType, penby)) {
         hit = true;
-        UpdateSWSCollision(sws, 0x4, collisionFlags, last_hit_dist);
+        UpdateSWSCollision(sws, zPLAYER_COLLISION_STATDYN, collisionFlags, last_hit_dist);
     }
 
     if (last_hit_dist > EPSILON && xSweptSphereToEnv(&sws, xglobals->sceneCur->env)) {
@@ -2181,18 +2181,18 @@ bool zPlayer::FindShortestCollision(xSweptSphere& sws, U32& collisionFlags, S32 
         }
 
         hit = true;
-        UpdateSWSCollision(sws, 0x1, collisionFlags, last_hit_dist);
+        UpdateSWSCollision(sws, zPLAYER_COLLISION_ENV, collisionFlags, last_hit_dist);
     }
 
     if (last_hit_dist > EPSILON && CollideWithNPC() &&
         xSweptSphereToNPC(&sws, xglobals->sceneCur, this, k_XENT_COLLTYPE_PC, penby)) {
         hit = true;
-        UpdateSWSCollision(sws, 0x2, collisionFlags, last_hit_dist);
+        UpdateSWSCollision(sws, zPLAYER_COLLISION_NPC, collisionFlags, last_hit_dist);
     }
 
     if (last_hit_dist > EPSILON && xSweptSphereToPlayer(&sws, xglobals->sceneCur, this, k_XENT_COLLTYPE_PC, penby)) {
         hit = true;
-        UpdateSWSCollision(sws, 0x20, collisionFlags, last_hit_dist);
+        UpdateSWSCollision(sws, zPLAYER_COLLISION_PLAYER, collisionFlags, last_hit_dist);
     }
 
     return hit;
@@ -2472,7 +2472,7 @@ bool zPlayer::CollisionResponse(const xVec3& currentDir, const SphereCollisionRe
 
 bool zPlayer::DefaultCollisionResponse(const xVec3& current_dir, const SphereCollisionResults& scene_collide, xVec3& response_dpos)
 {
-    if (scene_collide.collisionFlags & 0x80) {
+    if (scene_collide.collisionFlags & zPLAYER_COLLISION_FARWALL) {
         zPlayerConstrainer::FarWallCollisionResponse(current_dir, scene_collide, response_dpos);
     } else {
         response_dpos.AddScale(scene_collide.normal, -response_dpos.dot(scene_collide.normal));

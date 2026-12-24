@@ -130,7 +130,7 @@ void zNPCAlarmer::CreateAnimTable(xAnimTable* table)
 
     xAnimTableNewState(table, "TEMP03_L_CARRYIDLE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
     xAnimTableNewState(table, "TEMP03_L_CARRYMOVE01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
-    xAnimTableNewState(table, "TEMP03_L_TAKE", AnimState_EndStop, 0x4000000, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
+    xAnimTableNewState(table, "TEMP03_L_TAKE", AnimState_EndStop, COMBATANIM_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, NULL, NULL);
 
     zICompLogic::CreateAnimTable(table);
 }

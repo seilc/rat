@@ -3,6 +3,13 @@
 
 #include "zCommonPlayerContextActions.h"
 
+// xAnimState::UserFlags
+// GUESSED NAMES
+#define PLAYERANIM_ROPECLIMB_UP 0x4000
+#define PLAYERANIM_ROPECLIMB_DOWN 0x8000
+#define PLAYERANIM_ROPECLIMB_MOVE 0x10000
+#define PLAYERANIM_ROPECLIMB_MOUNT 0x20000
+
 class zPlayerActionRopeClimb : public zPlayerContextAction
 {
 public:

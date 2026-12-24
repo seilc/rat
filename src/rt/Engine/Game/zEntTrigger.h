@@ -21,6 +21,14 @@ enum
     eEntTriggerTypeRect
 };
 
+// zEntTrigger::entered
+// GUESSED NAMES
+#define k_ZENTTRIGGER_ENTERED_ANY 0x1
+#define k_ZENTTRIGGER_ENTERED_CAMERA 0x4
+#define k_ZENTTRIGGER_ENTERED_MRI 0x8
+#define k_ZENTTRIGGER_ENTERED_FROZONE 0x10
+#define k_ZENTTRIGGER_ENTERED_CAMERATARGET 0x20
+
 struct zEntTrigger : zEnt
 {
     struct JumpTriggerExtra

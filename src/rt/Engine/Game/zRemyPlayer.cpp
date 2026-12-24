@@ -98,21 +98,21 @@ HFXSlamInfo uppercut_slam = { 1.0f, 10, &uppercut_slam_config };
 HFXSlamInfo finish_slam = { 3.0f, 30, &finish_slam_config };
 
 zCommonPlayer::AttackFX AttackFXList[] = {
-    { HASH_AttackPunch1L01, 0.14f, 0.24f, 0x0101, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch1R01, 0.14f, 0.24f, 0x0201, 0x07, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch2R01, 0.07f, 0.14f, 0x0201, 0x07, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch3L01, 0.07f, 0.26f, 0x0101, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch4R01, 0.14f, 0.25f, 0x0201, 0x07, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch1L01, 0.14f, 0.24f, 0x0102, 0x06, 0x1D, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch1R01, 0.14f, 0.24f, 0x0202, 0x06, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch2R01, 0.07f, 0.14f, 0x0202, 0x06, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch3L01, 0.07f, 0.26f, 0x0102, 0x06, 0x1D, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch4R01, 0.14f, 0.25f, 0x0202, 0x06, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch1L01, 0.14f, 0.24f, 0x0104, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch1R01, 0.14f, 0.24f, 0x0204, 0x07, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch2R01, 0.14f, 0.24f, 0x0204, 0x07, 0x12, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch3L01, 0.07f, 0.26f, 0x0104, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
-    { HASH_AttackPunch4R01, 0.14f, 0.25f, 0x0204, 0x07, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch1L01, 0.14f, 0.24f, k_ATTACKFX_LEFT_HAND | k_ATTACKFX_PUNCH_STARS, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch1R01, 0.14f, 0.24f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_PUNCH_STARS, 0x07, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch2R01, 0.07f, 0.14f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_PUNCH_STARS, 0x07, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch3L01, 0.07f, 0.26f, k_ATTACKFX_LEFT_HAND | k_ATTACKFX_PUNCH_STARS, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch4R01, 0.14f, 0.25f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_PUNCH_STARS, 0x07, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch1L01, 0.14f, 0.24f, k_ATTACKFX_LEFT_HAND | k_ATTACKFX_UPGRADE, 0x06, 0x1D, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch1R01, 0.14f, 0.24f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_UPGRADE, 0x06, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch2R01, 0.07f, 0.14f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_UPGRADE, 0x06, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch3L01, 0.07f, 0.26f, k_ATTACKFX_LEFT_HAND | k_ATTACKFX_UPGRADE, 0x06, 0x1D, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch4R01, 0.14f, 0.25f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_UPGRADE, 0x06, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch1L01, 0.14f, 0.24f, k_ATTACKFX_LEFT_HAND | k_ATTACKFX_PUNCH_STREAK, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch1R01, 0.14f, 0.24f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_PUNCH_STREAK, 0x07, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch2R01, 0.14f, 0.24f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_PUNCH_STREAK, 0x07, 0x12, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch3L01, 0.07f, 0.26f, k_ATTACKFX_LEFT_HAND | k_ATTACKFX_PUNCH_STREAK, 0x07, 0x1D, 0.004f, NULL, 0, NULL },
+    { HASH_AttackPunch4R01, 0.14f, 0.25f, k_ATTACKFX_RIGHT_HAND | k_ATTACKFX_PUNCH_STREAK, 0x07, 0x12, 0.004f, NULL, 0, NULL },
 };
 
 HitFX HitFXList[] = {
@@ -461,8 +461,8 @@ void zRemyPlayer::BoundUpdate(xVec3* _pos)
     numExtraSpheres = 0;
 
     U32 animFlags = xEntGetAnimFlags(this);
-    U32 playerMove = animFlags & 0xF;
-    if (playerMove != 6 && numExtraSpheres + 1 <= MAX_EXTRA_SPHERES && !OnLedge())
+    U32 playerMove = animFlags & PLAYERANIM_MOVE_MASK;
+    if (playerMove != PLAYERANIM_MOVE_DODGE && numExtraSpheres + 1 <= MAX_EXTRA_SPHERES && !OnLedge())
         BoundUpdateMidSphere(6, PLSBOUND_MIDRADIUS);
 
     zRemyPlayerCarry* carry = (zRemyPlayerCarry*)actionManager.GetAction(ezRemyPlayerActions_Carry);
@@ -717,7 +717,7 @@ void reset_punch_streak()
 } // namespace
 void zRemyPlayer::UpdateAttackFX(F32 dt)
 {
-    if (xEntGetAnimFlags(this) & 0x4000000) {
+    if (xEntGetAnimFlags(this) & COMBATANIM_ATTACK) {
         modelRender = 0;
 
         zCommonPlayerUpgradeLevel meleeUpgrade = GetUpgradeLevel(ezCommonPlayerUpgradeType_Melee);
@@ -742,7 +742,7 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                 pos = boneMat.pos;
                 xVec3Inv(nrm, boneMat.right);
 
-                if (atk->flags & 1) {
+                if (atk->flags & k_ATTACKFX_PUNCH_STARS) {
                     S32 start = (time - atk->start - dt) / atk->dt;
                     S32 end = (time - atk->start) / atk->dt;
                     if (start < 0)
@@ -768,7 +768,7 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
                         zFX::punch_stars::emit(pos, nrm, punch_stars_config.emit, vel, dt, &punch_stars_config);
                     }
                 }
-                if (atk->flags & 4) {
+                if (atk->flags & k_ATTACKFX_PUNCH_STREAK) {
                     if (attackStart)
                         start_punch_streak();
 
@@ -793,7 +793,7 @@ void zRemyPlayer::UpdateAttackFX(F32 dt)
 
 F32 zRemyPlayer::InitialDepenetrationVelocity()
 {
-    if (((xEntGetAnimFlags(this) & 0x4000000) != 0) == true)
+    if (((xEntGetAnimFlags(this) & COMBATANIM_ATTACK) != 0) == true)
         return 20.0f;
 
     return zPlayer::InitialDepenetrationVelocity();

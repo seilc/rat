@@ -203,7 +203,7 @@ void zRatBallPlayer::BoundUpdate(xVec3*)
     numExtraSpheres = 0;
 
     U32 animFlags = xEntGetAnimFlags(this);
-    U32 playerMove = animFlags & 0xF;
+    U32 playerMove = animFlags & PLAYERANIM_MOVE_MASK;
     if (numExtraSpheres + 1 <= MAX_EXTRA_SPHERES)
         BoundUpdateMidSphere(6, RB_PLSBOUND_MIDRADIUS);
 
@@ -249,7 +249,7 @@ bool zRatBallPlayer::AllowInteraction(zInteraction*)
 
 F32 zRatBallPlayer::InitialDepenetrationVelocity()
 {
-    if (((xEntGetAnimFlags(this) & 0x4000000) != 0) == true)
+    if (((xEntGetAnimFlags(this) & COMBATANIM_ATTACK) != 0) == true)
         return 20.0f;
 
     return zPlayer::InitialDepenetrationVelocity();

@@ -16,6 +16,14 @@ public:
     PLAYER_ACTION_CHECK_L(zPlayerContextAction, MountedCheck, 29)
 };
 
+// xAnimState::UserFlags
+// GUESSED NAMES
+#define PLAYERANIM_TIGHTROPE_MOVE 0x4000
+#define PLAYERANIM_TIGHTROPE_LEAN 0x8000
+#define PLAYERANIM_TIGHTROPE_TURN 0x10000
+#define PLAYERANIM_POLESWING_FLING 0x4000
+#define PLAYERANIM_POLESWING_REVERSE 0x8000
+
 class zPlayerTightrope : public zPlayerContextAction
 {
 public:

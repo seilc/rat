@@ -35,6 +35,9 @@ protected:
     zPlayer* ourPlayer;
 };
 
+// xAnimState::UserFlags
+#define PLAYERANIM_CARRY_DROP 0x4000 // GUESSED NAME
+
 class zRemyPlayerCarry : public zCommonPlayerAction
 {
 public:

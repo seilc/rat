@@ -7,6 +7,19 @@
 #include "zCombatEffects.h"
 #include "xSkyDome.h"
 
+// xAnimState::UserFlags
+// GUESSED NAMES
+#define COMBATANIM_ATTACK 0x4000000
+#define COMBATANIM_ATTACK_CONTINUE 0x8000000
+
+// zCombatDamageInfo::flags
+// GUESSED NAMES
+#define k_ZCOMBATDAMAGEINFO_FORCE_KNOCKBACK 0x1
+#define k_ZCOMBATDAMAGEINFO_FORCE_DAMAGE 0x2
+#define k_ZCOMBATDAMAGEINFO_NO_RUMBLE 0x4
+#define k_ZCOMBATDAMAGEINFO_NO_HIT_REACTION 0x8
+#define k_ZCOMBATDAMAGEINFO_USE_HIT_LOCATION 0x10
+
 struct zCombatDamageInfo
 {
     zCombatDamageInfo() : flags(0) {}

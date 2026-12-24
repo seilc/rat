@@ -22,10 +22,10 @@ void zPlayerActionWallRun::AddTweaks()
 
 void zPlayerActionWallRun::AddStates(xAnimTable* table)
 {
-    NewState(table, "WallRunningLeft01", AnimState_EndTransition, 0x4000);
-    NewState(table, "WallRunningRight01", AnimState_EndTransition, 0x8000);
-    NewState(table, "WallRunningLeftFall01", AnimState_EndTransition, 0x4);
-    NewState(table, "WallRunningRightFall01", AnimState_EndTransition, 0x4);
+    NewState(table, "WallRunningLeft01", AnimState_EndTransition, PLAYERANIM_WALLRUN_LEFT);
+    NewState(table, "WallRunningRight01", AnimState_EndTransition, PLAYERANIM_WALLRUN_RIGHT);
+    NewState(table, "WallRunningLeftFall01", AnimState_EndTransition, PLAYERANIM_MOVE_AIR);
+    NewState(table, "WallRunningRightFall01", AnimState_EndTransition, PLAYERANIM_MOVE_AIR);
 }
 
 void zPlayerActionWallRun::AddActionTransitions(xAnimTable* table)
@@ -56,17 +56,17 @@ void zPlayerActionWallRun::Move(xScene* s, F32 dt, xEntFrame* frame)
     }
 
     U32 animFlags = xEntGetAnimFlags(player);
-    if (!(animFlags & 0xC000)) {
+    if (!(animFlags & (PLAYERANIM_WALLRUN_RIGHT | PLAYERANIM_WALLRUN_LEFT))) {
         GetCommonPlayer()->HandleControl(dt);
     }
     GetCommonPlayer()->HandleMovement(s, dt, frame);
     GetCommonPlayer()->DoCollision(dt);
 
-    if (facingCorrectDir && (animFlags & 0xC000)) {
+    if (facingCorrectDir && (animFlags & (PLAYERANIM_WALLRUN_RIGHT | PLAYERANIM_WALLRUN_LEFT))) {
         xRay3 ray;
         xCollis collisionResults;
         ray.dir = player->frame->mat.right;
-        if (xEntGetAnimFlags(player) & 0x8000) {
+        if (xEntGetAnimFlags(player) & PLAYERANIM_WALLRUN_RIGHT) {
             ray.dir.negate();
         }
 
@@ -204,8 +204,8 @@ void zPlayerActionWallRunJump::AddTweaks()
 
 void zPlayerActionWallRunJump::AddStates(xAnimTable* table)
 {
-    NewState(table, "WallRunJumpLeft01", AnimState_EndTransition, 0x4004);
-    NewState(table, "WallRunJumpRight01", AnimState_EndTransition, 0x8004);
+    NewState(table, "WallRunJumpLeft01", AnimState_EndTransition, PLAYERANIM_WALLRUN_LEFT | PLAYERANIM_MOVE_AIR);
+    NewState(table, "WallRunJumpRight01", AnimState_EndTransition, PLAYERANIM_WALLRUN_RIGHT | PLAYERANIM_MOVE_AIR);
 }
 
 void zPlayerActionWallRunJump::AddActionTransitions(xAnimTable* table)
@@ -222,7 +222,7 @@ void zPlayerActionWallRunJump::AddTransitionsFrom(xAnimTable* table, const char*
 void zPlayerActionWallRunJump::Begin()
 {
     xMat3x3 playerMat = player->frame->mat;
-    if (xEntGetAnimFlags(player) & 0x4000) {
+    if (xEntGetAnimFlags(player) & PLAYERANIM_WALLRUN_LEFT) {
         playerMat.right.negate();
     }
     xMat3x3RMulVec(&player->frame->vel, &playerMat, &JUMP_VEL);
@@ -230,10 +230,10 @@ void zPlayerActionWallRunJump::Begin()
 
 U32 zPlayerActionWallRunJump::StartLeftCheck(xAnimTransition*, xAnimSingle*)
 {
-    return player->GetPlayerInput().pressed.jump && (xEntGetAnimFlags(player) & 0x4000);
+    return player->GetPlayerInput().pressed.jump && (xEntGetAnimFlags(player) & PLAYERANIM_WALLRUN_LEFT);
 }
 
 U32 zPlayerActionWallRunJump::StartRightCheck(xAnimTransition*, xAnimSingle*)
 {
-    return player->GetPlayerInput().pressed.jump && (xEntGetAnimFlags(player) & 0x8000);
+    return player->GetPlayerInput().pressed.jump && (xEntGetAnimFlags(player) & PLAYERANIM_WALLRUN_RIGHT);
 }

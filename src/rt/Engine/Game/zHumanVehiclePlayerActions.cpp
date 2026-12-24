@@ -112,7 +112,7 @@ void zHumanVehiclePlayerDrive::AddStates(xAnimTable* table)
 {
     NewState(table, "Idle01", AnimState_EndLoop, 0);
     NewState(table, "Walk01", AnimState_EndLoop, 0);
-    NewState(table, "Run01", AnimState_EndLoop, 0x10);
+    NewState(table, "Run01", AnimState_EndLoop, PLAYERANIM_LEAN);
     NewState(table, "SmHitReact01", AnimState_EndStop, 0);
     NewState(table, "LgHitReact01", AnimState_EndStop, 0);
 }
@@ -459,7 +459,7 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
     hvPlayer->LeanUpdate(steerAngle * absmag, dt);
 
     U32 animUserFlag = player->model->Anim->Single->State ? player->model->Anim->Single->State->UserFlags : 0;
-    if (animUserFlag & 0x10) {
+    if (animUserFlag & PLAYERANIM_LEAN) {
         if (player->model->Anim->Single->State->ID == HASH_Idle01)
             player->model->Anim->Single->BilinearLerp[0] = steer < 0.0f ? 0.0f : 2.0f;
         else
@@ -467,7 +467,7 @@ void zHumanVehiclePlayerDrive::Physics(F32 dt, F32 steer, F32 accel, xEntFrame* 
     }
 
     U32 blendUserFlag = player->model->Anim->Single->Blend && player->model->Anim->Single->Blend->State ? player->model->Anim->Single->Blend->State->UserFlags | 0x80000000 : 0;
-    if (blendUserFlag & 0x10) {
+    if (blendUserFlag & PLAYERANIM_LEAN) {
         if (player->model->Anim->Single->State->ID == HASH_Idle01)
             player->model->Anim->Single->Blend->BilinearLerp[0] = steer < 0.0f ? 0.0f : 2.0f;
         else

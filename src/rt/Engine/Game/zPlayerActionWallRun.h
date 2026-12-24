@@ -3,6 +3,11 @@
 
 #include "zCommonPlayerActions.h"
 
+// xAnimState::UserFlags
+// GUESSED NAMES
+#define PLAYERANIM_WALLRUN_LEFT 0x4000
+#define PLAYERANIM_WALLRUN_RIGHT 0x8000
+
 class zPlayerActionWallRun : public zCommonPlayerAction
 {
 public:

@@ -676,7 +676,7 @@ static void _AnimViewerSelectedCB(const tweak_info& info)
 
     astate->Flags &= ~AnimState_EndTransition;
     astate->Flags |= AnimState_EndLoop;
-    astate->UserFlags &= ~0x0C000000;
+    astate->UserFlags &= ~(COMBATANIM_ATTACK_CONTINUE | COMBATANIM_ATTACK);
 #endif
 }
 

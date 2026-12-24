@@ -621,7 +621,7 @@ void zNPCCommon::check_transient_damage()
 
             zCombatDamageInfo info;
             if (hit->source == zHS_FIRE)
-                info.flags |= 0x1;
+                info.flags |= k_ZCOMBATDAMAGEINFO_FORCE_KNOCKBACK;
             info.from = NULL;
             info.damage = hit->damage;
             info.source = hit->source;

@@ -74,11 +74,11 @@ void zPlayerIdle::Reset()
 
 void zPlayerIdle::AddStates(xAnimTable* table)
 {
-    NewStateMany(table, "Idle01", 2, AnimState_EndTranToSelf, 0x2000000, 1.0f, NULL, NULL, 0.0f, NULL, anIdleBeforeHandler12);
-    NewState(table, "Idle03", AnimState_EndTransition, 0x2000000, 1.0f, NULL, NULL, 0.0f, NULL, anIdleBeforeHandler3);
-    NewState(table, "Idle04", AnimState_EndTransition, 0x2000000, 1.0f, NULL, NULL, 0.0f, NULL, anIdleBeforeHandler4);
-    NewState(table, "IdlePlayerHitF01", AnimState_EndTransition, 0x2000000);
-    NewState(table, "IdlePlayerHitB01", AnimState_EndTransition, 0x2000000);
+    NewStateMany(table, "Idle01", 2, AnimState_EndTranToSelf, PLAYERANIM_IDLE, 1.0f, NULL, NULL, 0.0f, NULL, anIdleBeforeHandler12);
+    NewState(table, "Idle03", AnimState_EndTransition, PLAYERANIM_IDLE, 1.0f, NULL, NULL, 0.0f, NULL, anIdleBeforeHandler3);
+    NewState(table, "Idle04", AnimState_EndTransition, PLAYERANIM_IDLE, 1.0f, NULL, NULL, 0.0f, NULL, anIdleBeforeHandler4);
+    NewState(table, "IdlePlayerHitF01", AnimState_EndTransition, PLAYERANIM_IDLE);
+    NewState(table, "IdlePlayerHitB01", AnimState_EndTransition, PLAYERANIM_IDLE);
 }
 
 void zPlayerIdle::Begin()
@@ -241,7 +241,7 @@ U32 zPlayerIdle::StartWalkDoneCheck(xAnimTransition* tran, xAnimSingle* anim)
 
 void zPlayerSkidStop::AddStates(xAnimTable* table)
 {
-    NewStateMany(table, "SkidStop01", 2, AnimState_EndTransition, 0x9, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewStateMany(table, "SkidStop01", 2, AnimState_EndTransition, PLAYERANIM_MOVE_SKID, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 
 void zPlayerSkidStop::AddActionTransitions(xAnimTable* table)
@@ -287,7 +287,7 @@ U32 zPlayerSkidStop::IdleEnemyStopCheck(xAnimTransition*, xAnimSingle*)
 
 void zPlayerWalkStart::AddStates(xAnimTable* table)
 {
-    NewState(table, "StartWalk01", AnimState_EndTransition, 0xD, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "StartWalk01", AnimState_EndTransition, PLAYERANIM_MOVE_GENERIC, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 void zPlayerWalkStart::AddActionTransitions(xAnimTable* table)
 {
@@ -335,7 +335,7 @@ void zPlayerWalkStart::Update(F32 dt)
 
 void zPlayerWalk::AddStates(xAnimTable* table)
 {
-    NewState(table, "Walk01", AnimState_EndLoop, 0x12, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "Walk01", AnimState_EndLoop, PLAYERANIM_LEAN | PLAYERANIM_MOVE_WALK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 void zPlayerWalk::AddActionTransitions(xAnimTable* table)
 {
@@ -395,10 +395,10 @@ void zPlayerRun::AddTweaks()
 
 void zPlayerRun::AddStates(xAnimTable* table)
 {
-    NewState(table, "Run01", AnimState_EndLoop, 0x13, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "RunFastStart01", AnimState_EndTransition, 0x13, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "RunFastCycle01", AnimState_EndLoop, 0x15, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "RunFastEnd01", AnimState_EndTransition, 0x15, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "Run01", AnimState_EndLoop, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "RunFastStart01", AnimState_EndTransition, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "RunFastCycle01", AnimState_EndLoop, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN_FAST, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "RunFastEnd01", AnimState_EndTransition, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN_FAST, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 
 void zPlayerRun::AddInternalTransitions(xAnimTable* table)
@@ -481,7 +481,7 @@ U32 zPlayerRun::SlowRunCheck(xAnimTransition*, xAnimSingle*)
 
 void zPlayerSlip::AddStates(xAnimTable* table)
 {
-    NewState(table, "Slip01", AnimState_EndLoop, 0x2, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "Slip01", AnimState_EndLoop, PLAYERANIM_MOVE_WALK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 void zPlayerSlip::AddActionTransitions(xAnimTable* table)
 {
@@ -568,7 +568,7 @@ void zPlayerJump::AddTweaks()
 
 void zPlayerJump::AddStates(xAnimTable* table)
 {
-    NewStateMany(table, JUMP_START_DEFAULT_STATE, 2, AnimState_EndTransition, 0x4, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
+    NewStateMany(table, JUMP_START_DEFAULT_STATE, 2, AnimState_EndTransition, PLAYERANIM_MOVE_AIR, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
 }
 
 void zPlayerJump::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -683,7 +683,7 @@ void zPlayerDoubleJump::AddTweaks()
 
 void zPlayerDoubleJump::AddStates(xAnimTable* table)
 {
-    NewStateMany(table, "DoubleJump01", 2, AnimState_EndTransition, 0x4, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
+    NewStateMany(table, "DoubleJump01", 2, AnimState_EndTransition, PLAYERANIM_MOVE_AIR, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
 }
 
 void zPlayerDoubleJump::AddActionTransitions(xAnimTable* table)
@@ -738,8 +738,8 @@ void zPlayerDoubleJump::Timestep(F32)
 
 void zPlayerFall::AddStates(xAnimTable* table)
 {
-    NewStateMany(table, "Fall01", 2, AnimState_EndTransition, 0x4, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
-    NewStateMany(table, "FallHigh01", 2, AnimState_EndLoop, 0x4, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
+    NewStateMany(table, "Fall01", 2, AnimState_EndTransition, PLAYERANIM_MOVE_AIR, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
+    NewStateMany(table, "FallHigh01", 2, AnimState_EndLoop, PLAYERANIM_MOVE_AIR, 1.0f, NULL, NULL, 0.0f, NULL, NULL);
 }
 
 void zPlayerFall::AddInternalTransitions(xAnimTable* table)
@@ -789,11 +789,11 @@ void zPlayerFall::AddMatchedTransitionsFrom(xAnimTable* table, const char* fromS
 
 void zPlayerLand::AddStates(xAnimTable* table)
 {
-    NewState(table, "Land01", AnimState_EndTransition, 0xA, 1.0f, NULL, NULL, 0.0f, NULL, anLandBeforeEnter);
-    NewState(table, "Land02", AnimState_EndTransition, 0xB, 1.0f, NULL, NULL, 0.0f, NULL, anLandBeforeEnter);
+    NewState(table, "Land01", AnimState_EndTransition, PLAYERANIM_MOVE_LAND_WALK, 1.0f, NULL, NULL, 0.0f, NULL, anLandBeforeEnter);
+    NewState(table, "Land02", AnimState_EndTransition, PLAYERANIM_MOVE_LAND_RUN, 1.0f, NULL, NULL, 0.0f, NULL, anLandBeforeEnter);
 
-    NewState(table, "LandHigh01", AnimState_EndTransition, 0x20);
-    NewState(table, "LandHigh02", AnimState_EndTransition, 0x20);
+    NewState(table, "LandHigh01", AnimState_EndTransition, PLAYERANIM_NO_TURN);
+    NewState(table, "LandHigh02", AnimState_EndTransition, PLAYERANIM_NO_TURN);
 }
 
 void zPlayerLand::AddInternalTransitions(xAnimTable* table)
@@ -886,10 +886,10 @@ void zPlayerLand::Reset()
 
 void zPlayerTriggered::AddStates(xAnimTable* table)
 {
-    triggeredAnims[0] = NewState(table, "Triggered01", AnimState_EndTransition, 0x20);
-    triggeredAnims[1] = NewState(table, "Triggered02", AnimState_EndTransition, 0x20);
-    triggeredAnims[2] = NewState(table, "Triggered03", AnimState_EndTransition, 0x20);
-    triggeredAnims[3] = NewState(table, "Triggered04", AnimState_EndTransition, 0x20);
+    triggeredAnims[0] = NewState(table, "Triggered01", AnimState_EndTransition, PLAYERANIM_NO_TURN);
+    triggeredAnims[1] = NewState(table, "Triggered02", AnimState_EndTransition, PLAYERANIM_NO_TURN);
+    triggeredAnims[2] = NewState(table, "Triggered03", AnimState_EndTransition, PLAYERANIM_NO_TURN);
+    triggeredAnims[3] = NewState(table, "Triggered04", AnimState_EndTransition, PLAYERANIM_NO_TURN);
 }
 
 void zPlayerTriggered::AddActionTransitions(xAnimTable* table)
@@ -959,10 +959,10 @@ namespace
 
 void zPlayerDodge::AddStates(xAnimTable* table)
 {
-    NewState(table, "DodgeLeft01", AnimState_EndTransition, 0x4000026);
-    NewState(table, "DodgeRight01", AnimState_EndTransition, 0x4000026);
-    NewState(table, "DodgeBack01", AnimState_EndTransition, 0x4000026);
-    NewState(table, "DodgeFront01", AnimState_EndTransition, 0x4000026);
+    NewState(table, "DodgeLeft01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_NO_TURN | PLAYERANIM_MOVE_DODGE);
+    NewState(table, "DodgeRight01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_NO_TURN | PLAYERANIM_MOVE_DODGE);
+    NewState(table, "DodgeBack01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_NO_TURN | PLAYERANIM_MOVE_DODGE);
+    NewState(table, "DodgeFront01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_NO_TURN | PLAYERANIM_MOVE_DODGE);
 }
 void zPlayerDodge::AddActionTransitions(xAnimTable* table)
 {
@@ -1132,9 +1132,9 @@ void zPlayerDodge::AddTweaks()
 
 void zPlayerLedge::AddStates(xAnimTable* table)
 {
-    NewState(table, "LedgeGrab01", AnimState_EndTransition, 0x80);
-    NewState(table, "LedgeUp01", AnimState_EndTransition, 0x40000A0);
-    NewState(table, "LedgeLand01", AnimState_EndTransition, 0x20);
+    NewState(table, "LedgeGrab01", AnimState_EndTransition, PLAYERANIM_LEDGE);
+    NewState(table, "LedgeUp01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_LEDGE | PLAYERANIM_NO_TURN);
+    NewState(table, "LedgeLand01", AnimState_EndTransition, PLAYERANIM_NO_TURN);
 }
 
 void zPlayerLedge::AddInternalTransitions(xAnimTable* table)
@@ -1214,7 +1214,7 @@ U32 zPlayerLedge::LedgeGrabUpCB(xAnimTransition*, xAnimSingle*)
 void zPlayerLedge::Update(F32 dt)
 {
     zPlayerAction::Update(dt);
-    if (xEntGetAnimFlags(player) & 0x4000000) {
+    if (xEntGetAnimFlags(player) & COMBATANIM_ATTACK) {
         if (player->model->Anim->Single->Time / player->model->Anim->Single->State->Data->Duration >= 0.85f) {
             player->Set_collisionOn();
             player->Clear_gravityDisabled();
@@ -1224,8 +1224,8 @@ void zPlayerLedge::Update(F32 dt)
 
 void zPlayerHit::AddStates(xAnimTable* table)
 {
-    NewState(table, "HitFront01", AnimState_EndTransition, 0x1020);
-    NewState(table, "HitBack01", AnimState_EndTransition, 0x1020);
+    NewState(table, "HitFront01", AnimState_EndTransition, PLAYERANIM_HIT | PLAYERANIM_NO_TURN);
+    NewState(table, "HitBack01", AnimState_EndTransition, PLAYERANIM_HIT | PLAYERANIM_NO_TURN);
 }
 void zPlayerHit::AddInternalTransitions(xAnimTable* table)
 {
@@ -1263,10 +1263,10 @@ U32 zPlayerHit::HitBackCheck(xAnimTransition*, xAnimSingle*)
 
 void zPlayerLaunch::AddStates(xAnimTable* table)
 {
-    NewState(table, "LaunchFront01", AnimState_EndLoop, 0x1020);
-    NewState(table, "LaunchBack01", AnimState_EndLoop, 0x1020);
-    NewState(table, "LaunchLandFront01", AnimState_EndTransition, 0x1020);
-    NewState(table, "LaunchLandBack01", AnimState_EndTransition, 0x1020);
+    NewState(table, "LaunchFront01", AnimState_EndLoop, PLAYERANIM_HIT | PLAYERANIM_NO_TURN);
+    NewState(table, "LaunchBack01", AnimState_EndLoop, PLAYERANIM_HIT | PLAYERANIM_NO_TURN);
+    NewState(table, "LaunchLandFront01", AnimState_EndTransition, PLAYERANIM_HIT | PLAYERANIM_NO_TURN);
+    NewState(table, "LaunchLandBack01", AnimState_EndTransition, PLAYERANIM_HIT | PLAYERANIM_NO_TURN);
 }
 
 void zPlayerLaunch::AddInternalTransitions(xAnimTable* table)
@@ -1338,10 +1338,10 @@ void zPlayerDefeated::Begin()
 
 void zPlayerDefeated::AddStates(xAnimTable* table)
 {
-    NewState(table, "DefeatedBeginStand01", AnimState_EndStop, 0x20);
-    NewState(table, "DefeatedBeginMove01", AnimState_EndStop, 0x20);
-    NewState(table, "DefeatedBeginLandBack01", AnimState_EndStop, 0x20);
-    NewState(table, "DefeatedBeginLandFront01", AnimState_EndStop, 0x20);
+    NewState(table, "DefeatedBeginStand01", AnimState_EndStop, PLAYERANIM_NO_TURN);
+    NewState(table, "DefeatedBeginMove01", AnimState_EndStop, PLAYERANIM_NO_TURN);
+    NewState(table, "DefeatedBeginLandBack01", AnimState_EndStop, PLAYERANIM_NO_TURN);
+    NewState(table, "DefeatedBeginLandFront01", AnimState_EndStop, PLAYERANIM_NO_TURN);
 }
 
 U32 zPlayerDefeated::DeathCheck(xAnimTransition*, xAnimSingle*)
@@ -1412,7 +1412,7 @@ void zPlayerFallToDeath::AddTweaks()
 
 void zPlayerFallToDeath::Begin()
 {
-    player->Damage(zCombatDamageInfo(NULL, player->GetCurrentHitPoints(), zHS_INFINITE_FALL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, 0xE));
+    player->Damage(zCombatDamageInfo(NULL, player->GetCurrentHitPoints(), zHS_INFINITE_FALL, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null, k_ZCOMBATDAMAGEINFO_FORCE_DAMAGE | k_ZCOMBATDAMAGEINFO_NO_RUMBLE | k_ZCOMBATDAMAGEINFO_NO_HIT_REACTION));
 
     zOneLinerSystemPlay(player, (zOneLinerTypes)6);
     player->playStats.timesDefeated++;
@@ -1452,7 +1452,7 @@ void zPlayerFallToDeath::Update(F32 dt)
 
 void zPlayerCheat::AddStates(xAnimTable* table)
 {
-    NewState(table, "Cheat01", AnimState_EndLoop, 2, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "Cheat01", AnimState_EndLoop, PLAYERANIM_MOVE_WALK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 void zPlayerCheat::AddActionTransitions(xAnimTable* table)
 {
@@ -1477,14 +1477,14 @@ xTWEAKABLE F32 zPlayerPunchStartLerp = 0.7f;
 
 void zPlayerPunch::AddStates(xAnimTable* table)
 {
-    NewState(table, "AttackPunch1L01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch2L01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch3L01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch4L01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch1R01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch2R01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch3R01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "AttackPunch4R01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch1L01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch2L01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch3L01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch4L01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch1R01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch2R01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch3R01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "AttackPunch4R01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 void zPlayerPunch::AddActionTransitions(xAnimTable* table)
 {
@@ -1654,9 +1654,9 @@ void zPlayerSwitchLever::AddTweaks()
 
 void zPlayerSwitchLever::AddStates(xAnimTable* table)
 {
-    NewState(table, "SwitchLeverOff01", AnimState_EndTransition, 0x2020);
-    NewState(table, "SwitchLeverOn01", AnimState_EndTransition, 0x2020);
-    NewState(table, "SwitchLeverOnLand01", AnimState_EndTransition, 0x2020);
+    NewState(table, "SwitchLeverOff01", AnimState_EndTransition, PLAYERANIM_NO_MOVE | PLAYERANIM_NO_TURN);
+    NewState(table, "SwitchLeverOn01", AnimState_EndTransition, PLAYERANIM_NO_MOVE | PLAYERANIM_NO_TURN);
+    NewState(table, "SwitchLeverOnLand01", AnimState_EndTransition, PLAYERANIM_NO_MOVE | PLAYERANIM_NO_TURN);
 }
 
 void zPlayerSwitchLever::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -1753,9 +1753,9 @@ void zCommonPlayerDash::AddTweaks()
 
 void zCommonPlayerDash::AddStates(xAnimTable* table)
 {
-    NewState(table, "DashStart01", AnimState_EndTransition, 0x13, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "DashCycle01", AnimState_EndLoop, 0x15, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
-    NewState(table, "DashEnd01", AnimState_EndTransition, 0x15, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "DashStart01", AnimState_EndTransition, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "DashCycle01", AnimState_EndLoop, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN_FAST, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
+    NewState(table, "DashEnd01", AnimState_EndTransition, PLAYERANIM_LEAN | PLAYERANIM_MOVE_RUN_FAST, 1.0f, NULL, NULL, 0.0f, NULL, xAnimDefaultBeforeEnter);
 }
 
 void zCommonPlayerDash::Reset()

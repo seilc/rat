@@ -250,7 +250,7 @@ void zHumanVehiclePlayer::BoundUpdate(xVec3*)
     numExtraSpheres = 0;
 
     U32 animFlags = xEntGetAnimFlags(this);
-    U32 playerMove = animFlags & 0xF;
+    U32 playerMove = animFlags & PLAYERANIM_MOVE_MASK;
     if (numExtraSpheres + 4 <= MAX_EXTRA_SPHERES) {
         BoundUpdateMidSphere(3, PLSBOUND_MIDRADIUS);
         BoundUpdateMidSphere(9, PLSBOUND_RADIUS);
@@ -300,7 +300,7 @@ bool zHumanVehiclePlayer::AllowInteraction(zInteraction*)
 
 F32 zHumanVehiclePlayer::InitialDepenetrationVelocity()
 {
-    if (((xEntGetAnimFlags(this) & 0x4000000) != 0) == true)
+    if (((xEntGetAnimFlags(this) & COMBATANIM_ATTACK) != 0) == true)
         return 20.0f;
 
     return zPlayer::InitialDepenetrationVelocity();
@@ -463,9 +463,9 @@ void zHumanVehiclePlayer::LeanUpdate(F32 diffAngle, F32 dt)
     if (diffAngle > 0.0f)
         desiredLean = -desiredLean;
 
-    if ((model->Anim->Single->State->UserFlags & 0xF) == 2 || (model->Anim->Single->State->UserFlags & 0xF) == 10 ||
-        (model->Anim->Single->State->UserFlags & 0xF) == 3 || (model->Anim->Single->State->UserFlags & 0xF) == 12 ||
-        (model->Anim->Single->State->UserFlags & 0xF) == 11)
+    if ((model->Anim->Single->State->UserFlags & PLAYERANIM_MOVE_MASK) == PLAYERANIM_MOVE_WALK || (model->Anim->Single->State->UserFlags & PLAYERANIM_MOVE_MASK) == PLAYERANIM_MOVE_LAND_WALK ||
+        (model->Anim->Single->State->UserFlags & PLAYERANIM_MOVE_MASK) == PLAYERANIM_MOVE_RUN || (model->Anim->Single->State->UserFlags & PLAYERANIM_MOVE_MASK) == PLAYERANIM_MOVE_CARRY ||
+        (model->Anim->Single->State->UserFlags & PLAYERANIM_MOVE_MASK) == PLAYERANIM_MOVE_LAND_RUN)
         desiredLean *= LEAN_MOVE_MAXDEFLECT;
 
     desiredLean += 1.0f;
@@ -526,7 +526,7 @@ bool zHumanVehiclePlayer::Damage(const zCombatDamageInfo& damageInfo)
     if (IsDead() || cheatMode || !globals.settings.TakeDamage)
         return false;
 
-    if (controlOffTimer > 0.0f && !(damageInfo.flags & 0x2))
+    if (controlOffTimer > 0.0f && !(damageInfo.flags & k_ZCOMBATDAMAGEINFO_FORCE_DAMAGE))
         return false;
 
     if (hitTimer > 0.0f)
@@ -535,7 +535,7 @@ bool zHumanVehiclePlayer::Damage(const zCombatDamageInfo& damageInfo)
     hitTimer = globals.settings.DamageInvincibility;
 
     zHitSource hitSource = damageInfo.source;
-    bool force_knockback = (damageInfo.flags & 0x1) || hitSource == zHS_KNOCKBACK;
+    bool force_knockback = (damageInfo.flags & k_ZCOMBATDAMAGEINFO_FORCE_KNOCKBACK) || hitSource == zHS_KNOCKBACK;
 
     if (force_knockback)
         velocity = damageInfo.knockback;

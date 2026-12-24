@@ -183,7 +183,7 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
     const xAnimState* curState = ent->model->Anim->Single->State;
     if (animationState != curState || forceReset) {
         animationState = curState;
-        if (animationState->UserFlags & 0x08000000) {
+        if (animationState->UserFlags & COMBATANIM_ATTACK_CONTINUE) {
             if (!runningAttack)
                 resetSphere = true;
 
@@ -212,7 +212,7 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
             lastNPCDamaged = NULL;
             forceReset = false;
 
-            if (animationState->UserFlags & 0x04000000) {
+            if (animationState->UserFlags & COMBATANIM_ATTACK) {
                 runningAttackTimer = ent->model->Anim->Single->Time;
                 runningAttack = FindAttackState(animationState->ID);
                 xASSERT_L(336, runningAttack);
@@ -228,7 +228,7 @@ void zCombat::PostUpdate(xEnt* ent, F32 dt)
             resetSphere = true;
         }
     } else {
-        if ((animationState->UserFlags & 0x08000000) && runningAttack && animationState->ID != runningAttack->state) {
+        if ((animationState->UserFlags & COMBATANIM_ATTACK_CONTINUE) && runningAttack && animationState->ID != runningAttack->state) {
             runningAttackTimer += dt;
         } else {
             F32 newTime = ent->model->Anim->Single->Time;

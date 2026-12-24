@@ -30,10 +30,10 @@ void zCommonPlayerActionPushPull::AddTweaks()
 
 void zCommonPlayerActionPushPull::AddStates(xAnimTable* table)
 {
-    NewState(table, "PushPullGrab01", AnimState_EndTransition, 0x10000);
+    NewState(table, "PushPullGrab01", AnimState_EndTransition, PLAYERANIM_PUSHPULL_GRAB);
     NewState(table, "PushPullIdle01", AnimState_EndLoop, 0);
-    NewState(table, "PushPullPush01", AnimState_EndLoop, 0x4000);
-    NewState(table, "PushPullPull01", AnimState_EndLoop, 0x8000);
+    NewState(table, "PushPullPush01", AnimState_EndLoop, PLAYERANIM_PUSHPULL_PUSH);
+    NewState(table, "PushPullPull01", AnimState_EndLoop, PLAYERANIM_PUSHPULL_PULL);
     NewState(table, "PushPullRelease01", AnimState_EndTransition, 0);
 }
 
@@ -169,11 +169,11 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
     U32 animFlags = xEntGetAnimFlags(player);
     bool moved = false;
     bool moveable = zContextObject::MatchOrientation(frame, targetAngle, dt);
-    if (animFlags & 0x10000) {
+    if (animFlags & PLAYERANIM_PUSHPULL_GRAB) {
         frame->dpos.Scale(blendVel, dt);
         state = GetDesiredState();
     }
-    else if (moveable && ((animFlags & 0x4000) || (animFlags & 0x8000))) {
+    else if (moveable && ((animFlags & PLAYERANIM_PUSHPULL_PUSH) || (animFlags & PLAYERANIM_PUSHPULL_PULL))) {
         moved = true;
         U8 desiredState = GetDesiredState();
         if (desiredState && desiredState != state) {

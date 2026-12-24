@@ -42,6 +42,21 @@ enum ezCommonPlayerRumbleType // GUESSED NAME
     ezCommonPlayerRumbleType_Count
 };
 
+// zCommonPlayer::MoveInfo
+// GUESSED NAMES
+#define k_MOVEINFO_IDLE 0x1
+#define k_MOVEINFO_WALK 0x2
+#define k_MOVEINFO_RUN 0x4
+#define k_MOVEINFO_SNEAK 0x8
+
+// zCommonPlayer::AttackFX::flags
+// GUESSED NAMES
+#define k_ATTACKFX_PUNCH_STARS 0x1
+#define k_ATTACKFX_UPGRADE 0x2
+#define k_ATTACKFX_PUNCH_STREAK 0x4
+#define k_ATTACKFX_LEFT_HAND 0x100
+#define k_ATTACKFX_RIGHT_HAND 0x200
+
 struct zCommonPlayer : zPlayer
 {
     enum LedgeState

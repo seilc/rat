@@ -455,15 +455,15 @@ static void zCamCollideTriggersCamera()
                 want_exit = true;
         }
 
-        want_enter = want_enter && !(trig.entered & 0x4);
-        want_exit = want_exit && (trig.entered & 0x4);
+        want_enter = want_enter && !(trig.entered & k_ZENTTRIGGER_ENTERED_CAMERA);
+        want_exit = want_exit && (trig.entered & k_ZENTTRIGGER_ENTERED_CAMERA);
         if (!want_enter && !want_exit)
             continue;
         bool inside = zEntTriggerHitsSphere(trig, camSphere, dummyDir);
         if (inside)
-            trig.entered |= 0x4;
+            trig.entered |= k_ZENTTRIGGER_ENTERED_CAMERA;
         else
-            trig.entered &= ~0x4;
+            trig.entered &= ~k_ZENTTRIGGER_ENTERED_CAMERA;
 
         if (want_enter && inside)
             zEntEvent(&trig, eEventEnterCamera);
@@ -503,7 +503,7 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
         ray.max_t = frame_dist;
         ray.flags = XRAY3_USE_MIN | XRAY3_USE_MAX;
 
-        bool start_inside = (trig->entered & 0x20) ? true : false;
+        bool start_inside = (trig->entered & k_ZENTTRIGGER_ENTERED_CAMERATARGET) ? true : false;
         bool end_inside = false;
         bool collide = false;
 
@@ -526,13 +526,13 @@ static void zCamCollideTriggersCamTarget(xScene* sc)
         if (!start_inside && (end_inside || collide)) {
             if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f)
                 zEntEvent(trig, eEventEnterCameraTarget);
-            trig->entered |= 0x20;
+            trig->entered |= k_ZENTTRIGGER_ENTERED_CAMERATARGET;
         }
 
         if (!end_inside && (start_inside || collide)) {
             if (!(tasset->flags & eDirectionalTrigger) || xVec3Dot(&tasset->direction, &ray.dir) <= 0.0f)
                 zEntEvent(trig, eEventExitCameraTarget);
-            trig->entered &= ~0x20;
+            trig->entered &= ~k_ZENTTRIGGER_ENTERED_CAMERATARGET;
         }
     }
 

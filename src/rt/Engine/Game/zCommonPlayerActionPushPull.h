@@ -5,6 +5,12 @@
 
 class zPushableObject;
 
+// xAnimState::UserFlags
+// GUESSED NAMES
+#define PLAYERANIM_PUSHPULL_PUSH 0x4000
+#define PLAYERANIM_PUSHPULL_PULL 0x8000
+#define PLAYERANIM_PUSHPULL_GRAB 0x10000
+
 class zCommonPlayerActionPushPull : public zCommonPlayerAction
 {
 public:

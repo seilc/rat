@@ -21,12 +21,12 @@ void zPlayerActionRopeClimb::AddTweaks()
 
 void zPlayerActionRopeClimb::AddStates(xAnimTable* table)
 {
-    NewState(table, "RopeClimbReach01", AnimState_EndLoop, 0x20000);
-    NewState(table, "RopeClimbGrab01", AnimState_EndTransition, 0x20000);
-    NewState(table, "RopeClimbUpIdle01", AnimState_EndLoop, 0x4000);
-    NewState(table, "RopeClimbUpMove01", AnimState_EndLoop, 0x14000);
-    NewState(table, "RopeClimbDownIdle01", AnimState_EndLoop, 0x8000);
-    NewState(table, "RopeClimbDownMove01", AnimState_EndLoop, 0x18000);
+    NewState(table, "RopeClimbReach01", AnimState_EndLoop, PLAYERANIM_ROPECLIMB_MOUNT);
+    NewState(table, "RopeClimbGrab01", AnimState_EndTransition, PLAYERANIM_ROPECLIMB_MOUNT);
+    NewState(table, "RopeClimbUpIdle01", AnimState_EndLoop, PLAYERANIM_ROPECLIMB_UP);
+    NewState(table, "RopeClimbUpMove01", AnimState_EndLoop, PLAYERANIM_ROPECLIMB_MOVE | PLAYERANIM_ROPECLIMB_UP);
+    NewState(table, "RopeClimbDownIdle01", AnimState_EndLoop, PLAYERANIM_ROPECLIMB_DOWN);
+    NewState(table, "RopeClimbDownMove01", AnimState_EndLoop, PLAYERANIM_ROPECLIMB_MOVE | PLAYERANIM_ROPECLIMB_DOWN);
     NewState(table, "RopeClimbFlipUp01", AnimState_EndTransition, 0);
     NewState(table, "RopeClimbFlipDown01", AnimState_EndTransition, 0);
     NewState(table, "RopeClimbDismountUp01", AnimState_EndTransition, 0);
@@ -112,11 +112,11 @@ void zPlayerActionRopeClimb::Move(xScene* s, F32 dt, xEntFrame* frame)
     xDrawSetColor(g_BLUE);
     xDrawSphere(&pos, 0.5f);
 
-    if (!(animFlags & 0x20000)) {
-        if ((animFlags & 0x14000) == 0x14000) {
+    if (!(animFlags & PLAYERANIM_ROPECLIMB_MOUNT)) {
+        if ((animFlags & (PLAYERANIM_ROPECLIMB_MOVE | PLAYERANIM_ROPECLIMB_UP)) == (PLAYERANIM_ROPECLIMB_MOVE | PLAYERANIM_ROPECLIMB_UP)) {
             dismount = rope->Ascend(dt);
         }
-        else if ((animFlags & 0x18000) == 0x18000) {
+        else if ((animFlags & (PLAYERANIM_ROPECLIMB_MOVE | PLAYERANIM_ROPECLIMB_DOWN)) == (PLAYERANIM_ROPECLIMB_MOVE | PLAYERANIM_ROPECLIMB_DOWN)) {
             dismount = rope->Descend(dt);
         } else {
             rope->SwingInput(player->GetPlayerInput().stick1.x);
@@ -137,8 +137,8 @@ void zPlayerActionRopeClimb::End()
 
 void zPlayerActionRopeJump::AddStates(xAnimTable* table)
 {
-    NewState(table, "RopeJumpUp01", AnimState_EndLoop, 0x4);
-    NewState(table, "RopeJumpDown01", AnimState_EndLoop, 0x4);
+    NewState(table, "RopeJumpUp01", AnimState_EndLoop, PLAYERANIM_MOVE_AIR);
+    NewState(table, "RopeJumpDown01", AnimState_EndLoop, PLAYERANIM_MOVE_AIR);
 }
 
 void zPlayerActionRopeJump::AddActionTransitions(xAnimTable* table)
@@ -154,10 +154,10 @@ void zPlayerActionRopeJump::AddTransitionsFrom(xAnimTable* table, const char* fr
 
 U32 zPlayerActionRopeJump::StartUpCheck(xAnimTransition*, xAnimSingle* anim)
 {
-    return player->GetPlayerInput().pressed.jump && (anim->State->UserFlags & 0x4000);
+    return player->GetPlayerInput().pressed.jump && (anim->State->UserFlags & PLAYERANIM_ROPECLIMB_UP);
 }
 
 U32 zPlayerActionRopeJump::StartDownCheck(xAnimTransition*, xAnimSingle* anim)
 {
-    return player->GetPlayerInput().pressed.jump && (anim->State->UserFlags & 0x8000);
+    return player->GetPlayerInput().pressed.jump && (anim->State->UserFlags & PLAYERANIM_ROPECLIMB_DOWN);
 }

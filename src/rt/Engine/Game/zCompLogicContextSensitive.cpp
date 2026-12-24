@@ -364,7 +364,7 @@ void zConSenAttack1::Exit(zNPCBase* owner)
     combatDamageInfo.knockback = *compNPCEntity->GetHeading();
     combatDamageInfo.knockback *= 10.0f;
     combatDamageInfo.direction = xVec3::m_Null;
-    combatDamageInfo.flags |= 0x1;
+    combatDamageInfo.flags |= k_ZCOMBATDAMAGEINFO_FORCE_KNOCKBACK;
 
     CURPLAYERS[0]->Damage(combatDamageInfo);
 }

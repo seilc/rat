@@ -892,7 +892,7 @@ void zLightningCollision(zLightning* l, xVec3& start, xVec3& end)
 void zLightningCollide(const xBound& bound)
 {
     for (S32 i = 0; i < CURPLAYERS.size(); i++) {
-        bool onLedge = xEntGetAnimFlags(CURPLAYERS[i]) & 0x80;
+        bool onLedge = xEntGetAnimFlags(CURPLAYERS[i]) & PLAYERANIM_LEDGE;
         const xSphere* player_spheres[zPlayer::MAX_EXTRA_SPHERES];
         S32 num_spheres = CURPLAYERS[i]->GetCollisionSpheres(player_spheres);
 

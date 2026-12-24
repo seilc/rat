@@ -80,11 +80,11 @@ void zPlayerTightrope::AddStates(xAnimTable* table)
 {
     NewState(table, "TightropeMount01", AnimState_EndLoop, 0);
 
-    NewState(table, "TightropeIdle01", AnimState_EndLoop, 0xC000);
+    NewState(table, "TightropeIdle01", AnimState_EndLoop, PLAYERANIM_TIGHTROPE_LEAN | PLAYERANIM_TIGHTROPE_MOVE);
 
-    NewState(table, "TightropeWalk01", AnimState_EndLoop, 0xC000);
+    NewState(table, "TightropeWalk01", AnimState_EndLoop, PLAYERANIM_TIGHTROPE_LEAN | PLAYERANIM_TIGHTROPE_MOVE);
 
-    NewState(table, "TightropeTurn01", AnimState_EndTransition, 0x10000);
+    NewState(table, "TightropeTurn01", AnimState_EndTransition, PLAYERANIM_TIGHTROPE_TURN);
 
     NewState(table, "TightropeStartFallR01", AnimState_EndTransition, 0);
     NewState(table, "TightropeStartFallL01", AnimState_EndTransition, 0);
@@ -99,7 +99,7 @@ void zPlayerTightrope::AddStates(xAnimTable* table)
     NewState(table, "TightropeGetUp01", AnimState_EndTransition, 0);
     NewState(table, "TightropeDrop01", AnimState_EndTransition, 0);
 
-    NewState(table, "TightropeLand01", AnimState_EndTransition, 0x8000);
+    NewState(table, "TightropeLand01", AnimState_EndTransition, PLAYERANIM_TIGHTROPE_LEAN);
 }
 
 void zPlayerTightrope::AddInternalTransitions(xAnimTable* table)
@@ -319,11 +319,11 @@ void zPlayerTightrope::TightropeMove(F32 dt, xEntFrame* frame, const zContextObj
     F32 cosDiff = icos(angleDiff);
     speed = WALK_SPEED * (magnitude * cosDiff);
 
-    if (xEntGetAnimFlags(player) & 0x4000)
+    if (xEntGetAnimFlags(player) & PLAYERANIM_TIGHTROPE_MOVE)
         UpdatePos(tightrope, dt);
-    if (xEntGetAnimFlags(player) & 0x8000)
+    if (xEntGetAnimFlags(player) & PLAYERANIM_TIGHTROPE_LEAN)
         UpdateLean(magnitude, cosDiff, dt);
-    if (!(xEntGetAnimFlags(player) & 0x10000)) {
+    if (!(xEntGetAnimFlags(player) & PLAYERANIM_TIGHTROPE_TURN)) {
         xVec3 splineDir = tightrope->GetCurve()->evaluate(u, 1);
         zContextObject::MatchOrientation(frame, splineDir, dt, forward);
     } else {
@@ -465,10 +465,10 @@ void zPlayerPoleSwing::AddTweaks()
 
 void zPlayerPoleSwing::AddStates(xAnimTable* table)
 {
-    NewState(table, "PoleSwingReverse01", AnimState_EndTransition, 0x8000);
+    NewState(table, "PoleSwingReverse01", AnimState_EndTransition, PLAYERANIM_POLESWING_REVERSE);
     NewState(table, "PoleSwingGrab01", AnimState_EndLoop, 0);
     NewState(table, "PoleSwingSpin01", AnimState_EndTranToSelf, 0);
-    NewState(table, "PoleSwingFling01", AnimState_EndTransition, 0x4000);
+    NewState(table, "PoleSwingFling01", AnimState_EndTransition, PLAYERANIM_POLESWING_FLING);
 }
 
 void zPlayerPoleSwing::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16, F32, U32, U32)
@@ -588,7 +588,7 @@ void zPlayerPoleSwing::Move(xScene* s, F32 dt, xEntFrame* frame)
     if (GetCommonPlayer()->contextManager.Mounting()) {
         GetCommonPlayer()->HandleControl(dt);
     }
-    else if (animFlags & 0x4000) {
+    else if (animFlags & PLAYERANIM_POLESWING_FLING) {
         if (ALLOW_FULL_JUMP_CONTROL)
             GetCommonPlayer()->HandleControl(dt);
     }
@@ -690,7 +690,7 @@ void zPlayerTrampoline::AddStates(xAnimTable* table)
 {
     NewState(table, "SpringboardCompress01", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, anSpringboardBeforeEnter);
     NewState(table, "SpringboardLaunch01", AnimState_EndTransition, PLAYERANIM_SPRINGBOARD_LAUNCH, 1.0f, NULL, NULL, 0.0f, NULL, anSpringboardBeforeEnter);
-    NewState(table, "SpringboardFailed01", AnimState_EndTransition, 0x4);
+    NewState(table, "SpringboardFailed01", AnimState_EndTransition, PLAYERANIM_MOVE_AIR);
 }
 
 void zPlayerTrampoline::AddTransitionsFrom(xAnimTable* table, const char* fromStates, U16 priority, F32 blend, U32 flags, U32 userFlags)
@@ -760,7 +760,7 @@ void zPlayerTrampoline::Move(xScene* s, F32 dt, xEntFrame* frame)
         if (state == NO_INPUT && player->GetPlayerInput().pressed.jump)
             state = (single->Time / single->CurrentSpeed < TIME_LAUNCH_SUCCEEDED) ? SUCCESS : FAILURE;
     }
-    if (animFlags & 0x4) {
+    if (animFlags & PLAYERANIM_MOVE_AIR) {
         player->DefaultMove(s, dt, frame);
     } else {
         InterpolateToBoard(GetCommonPlayer()->springboard, dt);
@@ -771,9 +771,9 @@ void zPlayerTrampoline::Move(xScene* s, F32 dt, xEntFrame* frame)
 
 void zPlayerBoardLaunch::AddStates(xAnimTable* table)
 {
-    NewState(table, "SpringboardFly01", AnimState_EndLoop, 0x4);
-    NewState(table, "SpringboardApex01", AnimState_EndTransition, 0x4);
-    NewState(table, "SpringboardFall01", AnimState_EndLoop, 0x4);
+    NewState(table, "SpringboardFly01", AnimState_EndLoop, PLAYERANIM_MOVE_AIR);
+    NewState(table, "SpringboardApex01", AnimState_EndTransition, PLAYERANIM_MOVE_AIR);
+    NewState(table, "SpringboardFall01", AnimState_EndLoop, PLAYERANIM_MOVE_AIR);
 }
 
 void zPlayerBoardLaunch::AddStandardTransitionsFrom(xAnimTable* table, const char* fromStates)

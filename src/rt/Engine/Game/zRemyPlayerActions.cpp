@@ -125,10 +125,10 @@ void zRemyPlayerCarry::AddTweaks()
 
 void zRemyPlayerCarry::AddStates(xAnimTable* table)
 {
-    NewState(table, "CarryPickup01", AnimState_EndTransition, 0x20);
+    NewState(table, "CarryPickup01", AnimState_EndTransition, PLAYERANIM_NO_TURN);
     NewState(table, "CarryIdle01", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, anGrabCarryBeforeEnter);
-    NewState(table, "CarryWalk01", AnimState_EndLoop, 0xC, 1.0f, NULL, NULL, 0.0f, NULL, anGrabCarryBeforeEnter);
-    NewState(table, "CarryDrop01", AnimState_EndTransition, 0x4020);
+    NewState(table, "CarryWalk01", AnimState_EndLoop, PLAYERANIM_MOVE_CARRY, 1.0f, NULL, NULL, 0.0f, NULL, anGrabCarryBeforeEnter);
+    NewState(table, "CarryDrop01", AnimState_EndTransition, PLAYERANIM_CARRY_DROP | PLAYERANIM_NO_TURN);
 
     NewState(table, "CarryPickup01X", AnimState_EndTransition, 0, 1.0f, NULL, NULL, 0.0f, NULL, anGrabCarryBeforeEnter);
     NewState(table, "CarryIdle01X", AnimState_EndLoop, 0, 1.0f, NULL, NULL, 0.0f, NULL, anGrabCarryBeforeEnter);
@@ -310,7 +310,7 @@ bool zRemyPlayerCarry::GrabbedObjectKilled()
 
 void zRemyPlayerCarry::End()
 {
-    if (prevAnimFlags & 0x4000) {
+    if (prevAnimFlags & PLAYERANIM_CARRY_DROP) {
         if (GetCommonPlayer()->carry.grabbed)
             GetCommonPlayer()->carry.grabbed->Drop();
         GetCommonPlayer()->RemoveCarriedObject();
@@ -713,7 +713,7 @@ void zRemyPlayerUseGeneric::End()
 
 void zRemyPlayerUseSwipe::AddStates(xAnimTable* table)
 {
-    NewState(table, "UseSwipe01", AnimState_EndTransition, 0x4000007, 1.0f, NULL, NULL, 0.0f, NULL, anUseBeforeEnter);
+    NewState(table, "UseSwipe01", AnimState_EndTransition, COMBATANIM_ATTACK | PLAYERANIM_MOVE_ATTACK, 1.0f, NULL, NULL, 0.0f, NULL, anUseBeforeEnter);
     NewState(table, "UseSwipe01X", AnimState_EndTransition, 0);
 }
 
@@ -967,12 +967,12 @@ void zRemyPlayerUseGlide::AddTweaks()
 
 void zRemyPlayerUseGlide::AddStates(xAnimTable* table)
 {
-    NewState(table, "UseGlideIn01", AnimState_EndTransition, 0xE);
-    NewState(table, "UseGlideIn01X", AnimState_EndTransition, 0xE);
-    NewState(table, "UseGlide01", AnimState_EndLoop, 0xE);
-    NewState(table, "UseGlide01X", AnimState_EndLoop, 0xE);
-    NewState(table, "UseGlideOut01", AnimState_EndTransition, 0xE);
-    NewState(table, "UseGlideOut01X", AnimState_EndTransition, 0xE);
+    NewState(table, "UseGlideIn01", AnimState_EndTransition, PLAYERANIM_MOVE_GLIDE);
+    NewState(table, "UseGlideIn01X", AnimState_EndTransition, PLAYERANIM_MOVE_GLIDE);
+    NewState(table, "UseGlide01", AnimState_EndLoop, PLAYERANIM_MOVE_GLIDE);
+    NewState(table, "UseGlide01X", AnimState_EndLoop, PLAYERANIM_MOVE_GLIDE);
+    NewState(table, "UseGlideOut01", AnimState_EndTransition, PLAYERANIM_MOVE_GLIDE);
+    NewState(table, "UseGlideOut01X", AnimState_EndTransition, PLAYERANIM_MOVE_GLIDE);
 }
 
 void zRemyPlayerUseGlide::AddActionTransitions(xAnimTable* table)
@@ -1104,12 +1104,12 @@ void zRemyPlayerUseRoll::AddTweaks()
 
 void zRemyPlayerUseRoll::AddStates(xAnimTable* table)
 {
-    NewState(table, "UseRollIn01", AnimState_EndTransition, 0xD);
-    NewState(table, "UseRollIn01X", AnimState_EndTransition, 0xD);
-    NewState(table, "UseRoll01", AnimState_EndLoop, 0xD);
-    NewState(table, "UseRoll01X", AnimState_EndLoop, 0xD);
-    NewState(table, "UseRollOut01", AnimState_EndTransition, 0xD);
-    NewState(table, "UseRollOut01X", AnimState_EndTransition, 0xD);
+    NewState(table, "UseRollIn01", AnimState_EndTransition, PLAYERANIM_MOVE_GENERIC);
+    NewState(table, "UseRollIn01X", AnimState_EndTransition, PLAYERANIM_MOVE_GENERIC);
+    NewState(table, "UseRoll01", AnimState_EndLoop, PLAYERANIM_MOVE_GENERIC);
+    NewState(table, "UseRoll01X", AnimState_EndLoop, PLAYERANIM_MOVE_GENERIC);
+    NewState(table, "UseRollOut01", AnimState_EndTransition, PLAYERANIM_MOVE_GENERIC);
+    NewState(table, "UseRollOut01X", AnimState_EndTransition, PLAYERANIM_MOVE_GENERIC);
 }
 
 void zRemyPlayerUseRoll::AddActionTransitions(xAnimTable* table)
@@ -1203,7 +1203,7 @@ void zRemyPlayerUseRoll::End()
 
 void zRemyPlayerGrabWhif::AddStates(xAnimTable* table)
 {
-    NewState(table, "GrabWhif01", AnimState_EndTransition, 0xD);
+    NewState(table, "GrabWhif01", AnimState_EndTransition, PLAYERANIM_MOVE_GENERIC);
 }
 
 void zRemyPlayerGrabWhif::AddActionTransitions(xAnimTable* table)

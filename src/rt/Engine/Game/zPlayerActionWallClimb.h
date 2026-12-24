@@ -3,6 +3,11 @@
 
 #include "zCommonPlayerActions.h"
 
+// xAnimState::UserFlags
+// GUESSED NAMES
+#define PLAYERANIM_WALLCLIMB_GRAB 0x4000
+#define PLAYERANIM_WALLCLIMB_CLIMB 0x8000
+
 class zPlayerActionWallClimb : public zCommonPlayerAction
 {
 public:

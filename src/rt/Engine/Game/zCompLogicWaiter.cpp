@@ -389,7 +389,7 @@ void zCompLogicWaiter::SphereCollision(const xVec3* pNewPosition, const xVec3* p
                 combatDamageInfo.target = zHT_GENERAL;
                 combatDamageInfo.knockback = knockback;
                 combatDamageInfo.direction = xVec3::m_Null;
-                combatDamageInfo.flags |= 0x1;
+                combatDamageInfo.flags |= k_ZCOMBATDAMAGEINFO_FORCE_KNOCKBACK;
 
                 CURPLAYERS[0]->Damage(combatDamageInfo);
             }
