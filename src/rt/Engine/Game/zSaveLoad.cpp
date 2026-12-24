@@ -2032,6 +2032,8 @@ U32 zSaveLoad_LoadLoop()
             }
             break;
         }
+        case 6:
+            break;
         }
     }
 
