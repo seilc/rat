@@ -64,13 +64,11 @@ char* xStrTok(char* string, const char* control, char** nextoken)
 
     string = (char*)str;
 
-    while (*str) {
+    for (; *str; ++str)
         if (map[*str >> 3] & (1 << (*str & 0x7))) {
             *str = '\0'; ++str;
             break;
         }
-        ++str;
-    }
 
     *nextoken = (char*)str;
 
@@ -235,17 +233,13 @@ S32 xStrParseFloatList(F32* dest, const char* strbuf, S32 max)
         while (*str == '\t' ||
                *str == ' ' ||
                *str == '+' ||
-               *str == '[' ||
-               *str == ']' ||
-               *str == '{' ||
-               *str == '}' ||
-               *str == '(' ||
-               *str == ')' ||
+               *str == '[' || *str == ']' ||
+               *str == '{' || *str == '}' ||
+               *str == '(' || *str == ')' ||
                *str == ',' ||
                *str == ':' ||
-               *str == ';') {
+               *str == ';')
             ++str;
-        }
         if (*str == '\0') return index;
         S32 digits, negate;
         char tmpc;
