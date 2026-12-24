@@ -899,7 +899,7 @@ namespace zFire {
 
         firstVert = true;
         i = 0;
-        do {
+        while (true) {
             zFlame* flame = im_flames[i];
 
             S32 uvindex = (flame->face_frame + anim_frame) & 31;
@@ -940,11 +940,12 @@ namespace zFire {
             }
 
             i++;
-        } while (i < im_flames_size);
+            if (i >= im_flames_size) break;
+        }
 
         firstVert = true;
         i = 0;
-        do {
+        while (true) {
             zFlame* flame = im_flames[i];
             S32 intensity = (S32)(255.99f * flame->alpha);
             S32 alpha = (S32)(flame->alpha * tweak::brightness);
@@ -979,7 +980,8 @@ namespace zFire {
             }
 
             i++;
-        } while (i < im_flames_size);
+            if (i >= im_flames_size) break;
+        }
 
         xASSERT_L(1345, (face_pos - face_lock.pos) == face_verts);
         xASSERT_L(1346, (face_uv - face_lock.uv) == face_verts);
