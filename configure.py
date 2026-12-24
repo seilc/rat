@@ -271,11 +271,11 @@ cflags_sdk_base = [
     "-warn pragmas",
     "-requireprotos",
     '-pragma "cats off"',
-    "-D__GEKKO__",
     "-nosyspath",
     "-i src/dolphin/include",
     "-i src/dolphin/include/libc",
     "-ir src/dolphin/src",
+    "-D__GEKKO__",
 ]
 cflags_sdk_debug = [
     "-opt level=0",
@@ -325,9 +325,6 @@ cflags_rel = [
 cflags_rwcore_base = [
     *cflags_base,
     "-sym on",
-    "-DDOLPHIN",
-    "-DRW_USE_SPF",
-    "-DRWNOVECMULTFUNCS",
     "-gccinc",
     "-i src/dolphin/include",
     "-i src/rwsdk/include/gcn",
@@ -338,23 +335,20 @@ cflags_rwcore_base = [
     "-i src/rwsdk/src/pipe/p2",
     "-i src/rwsdk/src/pipe/p2/gcn",
     "-i src/rwsdk/src/plcore",
+    "-DDOLPHIN",
+    "-DRW_USE_SPF",
+    "-DRWNOVECMULTFUNCS",
 ]
 cflags_rwcore_debug = [
     *cflags_rwcore_base,
-    "-DRWDEBUG",
     "-inline off",
+    "-DRWDEBUG",
 ]
 cflags_rwcore_release = [
     *cflags_rwcore_base,
     "-O4,p",
 ]
-cflags_rwcore_list = [
-    cflags_rwcore_debug,
-    cflags_rwcore_release,
-    cflags_rwcore_release,
-    cflags_rwcore_release,
-]
-cflags_rwcore = cflags_rwcore_list[version_num]
+cflags_rwcore = cflags_rwcore_debug if version_num == 0 else cflags_rwcore_release
 
 cflags_rpcollis = [
     "-i src/rwsdk/plugin/collis",
@@ -429,15 +423,15 @@ cflags_rttilerd = [
 cflags_rat_base = [
     *cflags_base,
     "-lang=c++",
-    "-pool off",
+    '-pragma "cpp_extensions on"',
     "-schedule on",
-    "-char signed",
     "-str reuse,pool,readonly",
+    "-inline off",
+    "-pool off",
+    "-char signed",
     "-fp fmadd",
     "-use_lmw_stmw on",
-    '-pragma "cpp_extensions on"',
-    "-sym on",
-    "-inline off",
+    "-prefix prefix.mch",
     "-i src/rt",
     "-i src/rt/Engine/Core/gc",
     "-i src/rt/Engine/Core/x",
@@ -447,53 +441,49 @@ cflags_rat_base = [
     "-i src/revolution/include",
     "-i src/bink/bink",
     "-i src/fmod/include",
-    "-DDEBUG=0",
-    "-DRELEASE=0",
-    "-DMASTERDEBUG=0",
-    "-DMASTER=0",
-    "-DRT_FIRST_PLAYABLE=0",
-    "-DRT_GRC=0",
-    "-prefix prefix.mch",
+    f"-DDEBUG={int(config.version == 'DEBUG')}",
+    f"-DRELEASE={int(config.version == 'RELEASE')}",
+    f"-DMASTERDEBUG={int(config.version == 'MASTERDEBUG')}",
+    f"-DMASTER={int(config.version == 'MASTER')}",
+    f"-DRT_FIRST_PLAYABLE={int(config.version == 'RELEASE')}",
+    f"-DRT_GRC={int(config.version == 'RELEASE')}",
 ]
 cflags_rat_d = [
     *cflags_rat_base,
-    "-DDEBUG=1",
+    "-opt peep, speed",
+    "-sym on",
+    "-sdata 20",
+    "-sdata2 20",
     "-DBUILDNUM=129",
     r'-D__DATE__="\"Jan 11 2006\""',
     r'-D__TIME__="\"00:29:14\""',
     "-DRWDEBUG",
-    "-opt peep, speed",
-    "-sdata 20",
-    "-sdata2 20",
 ]
 cflags_rat_r = [
     *cflags_rat_base,
-    "-DRELEASE=1",
-    "-DRT_FIRST_PLAYABLE=1",
-    "-DRT_GRC=1",
+    "-opt level=4, peep, speed",
+    "-sym on",
+    "-sdata 24",
+    "-sdata2 24",
     "-DBUILDNUM=135",
     r'-D__DATE__="\"Jan 18 2006\""',
     r'-D__TIME__="\"15:52:40\""',
-    "-opt level=4, peep, speed",
-    "-sdata 24",
-    "-sdata2 24",
 ]
 cflags_rat_md = [
     *cflags_rat_base,
-    "-DMASTERDEBUG=1",
-    "-DBUILDNUM=135",
     "-opt level=4, peep, space",
+    "-sym on",
     "-sdata 64",
     "-sdata2 64",
+    "-DBUILDNUM=135",
 ]
 cflags_rat_m = [
     *cflags_rat_base,
-    "-DMASTER=1",
-    "-DBUILDNUM=135",
     "-opt level=4, peep, space",
+    "-sym off",
     "-sdata 64",
     "-sdata2 64",
-    "-sym off",
+    "-DBUILDNUM=135",
 ]
 cflags_rat_list = [
     cflags_rat_d,
