@@ -26,8 +26,8 @@ void on_update_counter_tweak(const tweak_info& info)
 {
     xCounter& c = *(xCounter*)info.context;
     const char* msg_st = NULL;
-    if (c.state == 0) msg_st = "Idle";
-    else if (c.state == 1) msg_st = "{r=1}Expired{~:r}";
+    if (c.state == k_XCOUNTER_STATE_IDLE) msg_st = "Idle";
+    else if (c.state == k_XCOUNTER_STATE_EXPIRED) msg_st = "{r=1}Expired{~:r}";
     else msg_st = "???";
     sprintf(c.stats, "{f=2}{w*.5}{h*.5}%d/%d %s %s", c.count, c.asset->count, msg_st,
             xBaseIsEnabled(&c) ? "Enabled" : "{r=1}Disabled{~:r}");
@@ -73,7 +73,7 @@ void xCounterInit(xBase* b, xCounterAsset* asset)
     else
         t->link = NULL;
 
-    t->state = 0;
+    t->state = k_XCOUNTER_STATE_IDLE;
     t->count = asset->count;
 
     add_tweaks(*t);
@@ -95,7 +95,7 @@ void xCounterReset(xBase* b)
     }
 
     t->count = t->asset->count;
-    t->state = 0;
+    t->state = k_XCOUNTER_STATE_IDLE;
 }
 
 void xCounterSave(xCounter* ent, xSerial* s)
@@ -148,13 +148,13 @@ void xCounterEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase* 
         break;
     case eEventReset:
     case eEventDebugReset:
-        t->state = 0;
+        t->state = k_XCOUNTER_STATE_IDLE;
         xASSERT_L(256, t->asset);
         t->count = t->asset->count;
         break;
     case eEventExpired:
         t->count = 0;
-        t->state = 1;
+        t->state = k_XCOUNTER_STATE_EXPIRED;
         break;
     case eEventSetCount:
         if (toParamWidget && toParamWidget->baseType == eBaseTypeCounter) {

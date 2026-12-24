@@ -69,7 +69,7 @@ void zSurfaceInit()
             surf->eventFunc = zSurfaceEventCB;
 
             surf->friction = asset->friction;
-            surf->state = asset->on ? 0 : 1;
+            surf->state = asset->on ? k_XSURFACE_STATE_ON : k_XSURFACE_STATE_OFF;
 
             moprops->uvfx_flags = asset->uvfx_flags;
             moprops->texanim_flags = asset->texture_anim_flags;
@@ -115,7 +115,7 @@ static void zSurfaceInitDefaultSurface()
     memset(&sDefaultSurfaceAsset, 0, sizeof(sDefaultSurfaceAsset));
     memset(&sDefaultSurfaceProps, 0, sizeof(sDefaultSurfaceProps));
     sDefaultSurface.friction = 1.0f;
-    sDefaultSurface.state = 0;
+    sDefaultSurface.state = k_XSURFACE_STATE_ON;
     sDefaultSurface.moprops = &sDefaultSurfaceProps;
     sDefaultSurfaceProps.asset = &sDefaultSurfaceAsset;
     sDefaultSurfaceAsset.game_damage_type = 0;
@@ -402,22 +402,22 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
 
     switch (toEvent) {
     case eEventOn:
-        t->state = 0;
+        t->state = k_XSURFACE_STATE_ON;
         break;
     case eEventOff:
-        t->state = 1;
+        t->state = k_XSURFACE_STATE_OFF;
         break;
     case eEventToggle:
-        if (t->state == 0) {
-            t->state = 1;
+        if (t->state == k_XSURFACE_STATE_ON) {
+            t->state = k_XSURFACE_STATE_OFF;
         } else {
-            t->state = 0;
+            t->state = k_XSURFACE_STATE_ON;
         }
         break;
     case eEventReset:
     case eEventDebugReset:
         zSurfaceResetSurface(t);
-        t->state = 0;
+        t->state = k_XSURFACE_STATE_ON;
         break;
     case eEventTextureAnimateOn:
         if (t->moprops) {
@@ -707,21 +707,21 @@ inline void zSurfaceUpdateTextureAnim(F32 dt, xSurface*, zSurfaceProps* moprops)
         if (max < 1)
             continue;
 
-        if (moprops->texanim[j].mode == 0) {
+        if (moprops->texanim[j].mode == k_ZSURF_TEXANIM_FORWARD) {
             moprops->texanim[j].frame += moprops->texanim[j].speed * dt;
             if (moprops->texanim[j].frame >= 1.0f) {
                 moprops->texanim[j].group_idx += (U32)moprops->texanim[j].frame;
                 moprops->texanim[j].frame -= (S32)moprops->texanim[j].frame;
             }
         }
-        else if (moprops->texanim[j].mode == 1) {
+        else if (moprops->texanim[j].mode == k_ZSURF_TEXANIM_BACKWARD) {
             moprops->texanim[j].frame += moprops->texanim[j].speed * dt;
             if (moprops->texanim[j].frame >= 1.0f) {
                 moprops->texanim[j].group_idx -= (U32)moprops->texanim[j].frame;
                 moprops->texanim[j].frame -= (S32)moprops->texanim[j].frame;
             }
         }
-        else if (moprops->texanim[j].mode == 2) {
+        else if (moprops->texanim[j].mode == k_ZSURF_TEXANIM_RANDOM) {
             moprops->texanim[j].frame += moprops->texanim[j].speed * dt;
             if (moprops->texanim[j].frame >= 1.0f) {
                 moprops->texanim[j].group_idx = xrand_RandomChoice(max);

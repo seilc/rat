@@ -167,7 +167,7 @@ S32 xCutscene_Destroy(xCutscene* csn)
                 DBprintf(DBML_WARN, "CutSceneDestroy skipped unload model at idx %d\n", i);
                 continue;
             }
-            if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 6) {
+            if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == k_XCUTSCENEDATA_TYPE_DELTAMODEL) {
                 RwFree(csn->Data[i].DataPtr);
             } else {
                 iModelUnload((RpAtomic*)csn->Data[i].DataPtr);
@@ -302,7 +302,7 @@ void xCutscene_SetCameraMatrix(xCutscene* csn, xMat4x3* mat)
     data = (xCutsceneData*)(csn->Play + 1);
     dataIndex = 0;
     while (dataIndex < csn->Play->NumData) {
-        if (data->DataType == 3) {
+        if (data->DataType == k_XCUTSCENEDATA_TYPE_CAMERA) {
             xMat3x3 tmpMat;
             xQuat quats[2];
             xQuat qresult;
@@ -602,7 +602,7 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
     animIndex = 0;
     dataIndex = 0;
     while (dataIndex < csn->Play->NumData) {
-        if (data->DataType == 2) {
+        if (data->DataType == k_XCUTSCENEDATA_TYPE_ANIM) {
             F32 breakTime = xCutsceneConvertBreak(csn->CamTime, csn->BreakList,
                                                   csn->Info->BreakCount, animIndex);
 
@@ -613,7 +613,7 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
             pipeCurr = NULL;
             if (!model) {
                 for (i = 0; i < csn->Info->NumData; i++) {
-                    if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 1 && data->AssetID == csn->Data[i].AssetID) {
+                    if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == k_XCUTSCENEDATA_TYPE_MODEL && data->AssetID == csn->Data[i].AssetID) {
                         model = (RpAtomic*)csn->Data[i].DataPtr;
                         tworoot = csn->Data[i].DataType & k_XCUTSCENEDATA_TWOROOT;
                         noshadow = csn->Data[i].DataType & k_XCUTSCENEDATA_NOSHADOW;
@@ -723,10 +723,10 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                         while (mphIndex < csn->Play->NumData) {
                             U32 morphAnimIndex = mphdata->AssetID & 0xFFFF;
                             U32 morphModelIndex = mphdata->AssetID >> 16;
-                            if ((mphdata->DataType == 4 || mphdata->DataType == 7) && morphAnimIndex == animIndex &&
+                            if ((mphdata->DataType == k_XCUTSCENEDATA_TYPE_MORPH || mphdata->DataType == k_XCUTSCENEDATA_TYPE_DELTAANIM) && morphAnimIndex == animIndex &&
                                 ((!hacked_model && morphModelIndex == visIdx) ||
                                  (hacked_model && morphModelIndex == cutsceneHackTableData2.atomic_Idx[visIdx]))) {
-                                if (mphdata->DataType == 4) {
+                                if (mphdata->DataType == k_XCUTSCENEDATA_TYPE_MORPH) {
                                     U32 numFrame = ((U32*)(mphdata + 1))[0];
                                     U32 numRun = ((U32*)(mphdata + 1))[1];
                                     xCutsceneMphFrame* mphFrame = (xCutsceneMphFrame*)((U32*)(mphdata + 1) + 2);
@@ -774,7 +774,7 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                                     void* deltaAnim = mphdata + 1;
                                     void* deltaModel = NULL;
                                     for (i = 0; i < csn->Info->NumData; i++)
-                                        if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 6 && data->AssetID == csn->Data[i].AssetID) {
+                                        if ((csn->Data[i].DataType & k_XCUTSCENEDATA_TYPE_MASK) == k_XCUTSCENEDATA_TYPE_DELTAMODEL && data->AssetID == csn->Data[i].AssetID) {
                                             deltaModel = csn->Data[i].DataPtr;
                                             break;
                                         }
@@ -1034,7 +1034,7 @@ namespace {
             data = (xCutsceneData*)(csn->Play + 1);
             dataIndex = 0;
             while (dataIndex < csn->Play->NumData) {
-                if (data->DataType == 3) {
+                if (data->DataType == k_XCUTSCENEDATA_TYPE_CAMERA) {
                     xMat3x3 tmpMat;
                     xQuat quats[2];
                     F32 invlerp, lerp, tmpXap, tmpFoc;

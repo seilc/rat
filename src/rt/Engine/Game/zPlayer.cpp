@@ -1098,7 +1098,7 @@ void zPlayer::UpdatePlayerDrive(F32 dt)
         }
     } else {
         xSurface* surf = floor_entity->model ? floor_entity->model->Surf : NULL;
-        if (surf && surf->state == 0 && zSurfaceGetDamageType(surf) != 0)
+        if (surf && surf->state == k_XSURFACE_STATE_ON && zSurfaceGetDamageType(surf) != 0)
             return;
 
         if (floor_entity != drv->driver) {
@@ -1694,7 +1694,7 @@ U32 zPlayer::DepenQuery(xEnt* p, xEnt*, xScene*, F32, xCollis* coll)
 {
     if (((zPlayer*)p)->CanTakeDamage()) {
         xSurface* surf = zSurfaceGetSurface(coll);
-        if (surf && surf->state == 0) {
+        if (surf && surf->state == k_XSURFACE_STATE_ON) {
             zSurfaceProps* prop = (zSurfaceProps*)surf->moprops;
             if (prop && prop->asset) {
                 switch (prop->asset->game_damage_type) {

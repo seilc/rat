@@ -43,6 +43,23 @@ struct zPlatFMRunTime
     xQuat destQuat;
 };
 
+// zPlatform::state (ePlatformTypeBreakaway)
+// GUESSED NAMES
+#define k_ZPLATFORM_BREAKAWAY_IDLE 0
+#define k_ZPLATFORM_BREAKAWAY_SNEAK 1
+#define k_ZPLATFORM_BREAKAWAY_WARN 2
+#define k_ZPLATFORM_BREAKAWAY_FALL 3
+#define k_ZPLATFORM_BREAKAWAY_COLLAPSED 4
+#define k_ZPLATFORM_BREAKAWAY_RETURN 5
+
+// zPlatform::state (ePlatformTypePaddle)
+// GUESSED NAMES
+#define k_ZPLATFORM_PADDLE_IDLE 0
+#define k_ZPLATFORM_PADDLE_BACK 1
+#define k_ZPLATFORM_PADDLE_FORTH 2
+#define k_ZPLATFORM_PADDLE_STUTTER_BACK 3
+#define k_ZPLATFORM_PADDLE_STUTTER_FORTH 4
+
 // zPlatform::plat_flags
 // GUESSED NAMES
 #define k_ZPLATFORM_ON 0x1

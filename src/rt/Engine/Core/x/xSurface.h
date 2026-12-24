@@ -5,6 +5,11 @@
 
 struct xEnt;
 
+// xSurface::state
+// GUESSED NAMES
+#define k_XSURFACE_STATE_ON 0
+#define k_XSURFACE_STATE_OFF 1
+
 struct xSurface : xBase
 {
     U32 idx;

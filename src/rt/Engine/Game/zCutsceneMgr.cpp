@@ -183,7 +183,7 @@ static void zCutsceneMgrPlayStart(zCutsceneMgr* t)
                 }
             }
 
-            if (hackid == t->csn->Data[j].AssetID && (t->csn->Data[j].DataType & k_XCUTSCENEDATA_TYPE_MASK) == 1) {
+            if (hackid == t->csn->Data[j].AssetID && (t->csn->Data[j].DataType & k_XCUTSCENEDATA_TYPE_MASK) == k_XCUTSCENEDATA_TYPE_MODEL) {
                 if (t->csn->Data[j].DataPtr) {
                     if (cutsceneHackTable[i].flags & k_ZCUTSCENEHACK_NOSHADOW)
                         t->csn->Data[j].DataType |= k_XCUTSCENEDATA_NOSHADOW;

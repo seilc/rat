@@ -177,7 +177,7 @@ void xEntMotionReset(xEntMotion* motion, xScene* sc)
     motion->t = 0.0f;
     motion->mech.current_scale = 1.0f;
     if (motion->type == k_XENTMOTIONTYPE_ER) {
-        motion->er.state = 0;
+        motion->er.state = k_XENTERSTATE_EXTENDING;
         xVec3Copy(&motion->er.a, &motion->asset->er.ret_pos);
         xVec3Add(&motion->er.b, &motion->asset->er.ret_pos, &motion->asset->er.ext_dpos);
     }
@@ -378,10 +378,10 @@ static void xEntERMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
             xVec3SMulBy(frame->setDpos(), scale);
         }
         frame->mode = k_XENT_SET_DPOS;
-        motion->er.state = 0;
+        motion->er.state = k_XENTERSTATE_EXTENDING;
     }
     else if (xEntERIsExtended(motion)) {
-        motion->er.state = 1;
+        motion->er.state = k_XENTERSTATE_EXTENDED;
     }
     else if (xEntERIsRetracting(motion)) {
         F32 rem = motion->er.ert - motion->t;
@@ -393,10 +393,10 @@ static void xEntERMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
             xVec3SMulBy(frame->setDpos(), scale);
         }
         frame->mode = k_XENT_SET_DPOS;
-        motion->er.state = 2;
+        motion->er.state = k_XENTERSTATE_RETRACTING;
     }
     else if (xEntERIsRetracted(motion)) {
-        motion->er.state = 3;
+        motion->er.state = k_XENTERSTATE_RETRACTED;
     }
 }
 

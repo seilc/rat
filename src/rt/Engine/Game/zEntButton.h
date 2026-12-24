@@ -5,6 +5,13 @@
 #include "zEnt.h"
 #include "zEntButtonAsset.h"
 
+// zEntButton::state, oldState
+// GUESSED NAMES
+#define k_ZENTBUTTON_STATE_UP 0
+#define k_ZENTBUTTON_STATE_PRESSING 1
+#define k_ZENTBUTTON_STATE_DOWN 3
+#define k_ZENTBUTTON_STATE_RELEASING 4
+
 typedef struct _zEntButton : zEnt
 {
     zEntButtonAsset* basset;

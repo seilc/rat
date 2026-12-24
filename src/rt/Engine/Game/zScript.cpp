@@ -51,7 +51,7 @@ void zScriptReset(zScript* t)
 
     t->time = 0.0f;
     t->current = (xScriptEventAsset*)(t->tasset + 1);
-    t->state = 0;
+    t->state = k_ZSCRIPT_STATE_STOPPED;
     t->scaleFactor = t->tasset->scaleFactor;
 }
 
@@ -84,18 +84,18 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
     default:
         break;
     case eEventRun:
-        t->state = 1;
+        t->state = k_ZSCRIPT_STATE_RUNNING;
         if (t->time == 0.0f) {
             zScriptExecuteEvents(t, 0.0f, 0.000000001f);
 
-            if (t->state == 1) {
+            if (t->state == k_ZSCRIPT_STATE_RUNNING) {
                 t->time = 0.000000001f;
             }
         }
         break;
     case eEventStop:
-        if (t->state == 1 || t->state == 2) {
-            t->state = 0;
+        if (t->state == k_ZSCRIPT_STATE_RUNNING || t->state == k_ZSCRIPT_STATE_PAUSED) {
+            t->state = k_ZSCRIPT_STATE_STOPPED;
         }
         break;
     case eEventTimerSet:
@@ -108,7 +108,7 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         zScriptReset(t);
         xBaseEnable(t);
         if (t->tasset->loop) {
-            t->state = 1;
+            t->state = k_ZSCRIPT_STATE_RUNNING;
         }
         break;
     case eEventScriptReset:
@@ -124,13 +124,13 @@ void zScriptEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         }
         break;
     case eEventPause:
-        if (t->state == 1) {
-            t->state = 2;
+        if (t->state == k_ZSCRIPT_STATE_RUNNING) {
+            t->state = k_ZSCRIPT_STATE_PAUSED;
         }
         break;
     case eEventUnpause:
-        if (t->state == 2) {
-            t->state = 1;
+        if (t->state == k_ZSCRIPT_STATE_PAUSED) {
+            t->state = k_ZSCRIPT_STATE_RUNNING;
         }
         break;
     }
@@ -194,7 +194,7 @@ static bool zScriptExecuteEvents(zScript* t, F32 start, F32 end)
                         }
                     }
                 }
-                if (t->state == 0) {
+                if (t->state == k_ZSCRIPT_STATE_STOPPED) {
                     return true;
                 }
             } else {
@@ -230,7 +230,7 @@ void zScriptUpdate(xBase* to, xScene* sc, F32 dt)
     }
 #endif
 
-    if (t->state == 1) {
+    if (t->state == k_ZSCRIPT_STATE_RUNNING) {
         if (!zScriptExecuteEvents(t, t->time, t->time + dt)) {
             xASSERT_L(380, t->scaleFactor);
             t->time += dt / t->scaleFactor;

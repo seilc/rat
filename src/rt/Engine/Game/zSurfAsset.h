@@ -29,6 +29,12 @@ struct zSurfColorFX
     F32 speed;
 };
 
+// zSurfTextureAnim::mode; zSurfacePropTexAnim::mode
+// GUESSED NAMES
+#define k_ZSURF_TEXANIM_FORWARD 0
+#define k_ZSURF_TEXANIM_BACKWARD 1
+#define k_ZSURF_TEXANIM_RANDOM 2
+
 struct zSurfTextureAnim
 {
     U16 pad;

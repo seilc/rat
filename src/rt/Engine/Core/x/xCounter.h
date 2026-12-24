@@ -7,6 +7,11 @@
 
 struct xScene;
 
+// xCounter::state
+// GUESSED NAMES
+#define k_XCOUNTER_STATE_IDLE 0
+#define k_XCOUNTER_STATE_EXPIRED 1
+
 typedef struct _xCounter : xBase
 {
     xCounterAsset* asset;

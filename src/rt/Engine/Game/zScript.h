@@ -4,6 +4,12 @@
 #include "xBase.h"
 #include "xScriptAsset.h"
 
+// zScript::state
+// GUESSED NAMES
+#define k_ZSCRIPT_STATE_STOPPED 0
+#define k_ZSCRIPT_STATE_RUNNING 1
+#define k_ZSCRIPT_STATE_PAUSED 2
+
 typedef struct _zScript : xBase
 {
     xScriptAsset* tasset;

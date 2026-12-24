@@ -189,6 +189,11 @@
 #define ZSCENE_PRINT // GUESSED NAME
 #endif
 
+// xEnt::isCulled (zSceneSetup)
+// GUESSED NAMES
+#define k_ZSCENE_PRIME_MOVER 1
+#define k_ZSCENE_DRIVEN 2
+
 #if DEBUG || RELEASE
 bool DRAW_SAFE_AREA;
 #endif
@@ -2758,7 +2763,7 @@ void zSceneSetup()
                 xEnt* ent = (xEnt*)s->base[i];
                 if (ent->driver) {
                     if (!ent->isCulled) {
-                        ent->isCulled = 2;
+                        ent->isCulled = k_ZSCENE_DRIVEN;
                         numDriven++;
                     }
                     driverCount = 0;
@@ -2771,7 +2776,7 @@ void zSceneSetup()
                         driverCount++;
                     }
                     if (!ent->isCulled) {
-                        ent->isCulled = 1;
+                        ent->isCulled = k_ZSCENE_PRIME_MOVER;
                         numPrimeMovers++;
                     }
                 }
@@ -2791,7 +2796,7 @@ void zSceneSetup()
                             if (gbase && (gbase->baseFlags & k_XBASE_IS_ENTITY)) {
                                 xEnt* gent = (xEnt*)gbase;
                                 if (gent->isCulled) {
-                                    if (gent->isCulled == 1) {
+                                    if (gent->isCulled == k_ZSCENE_PRIME_MOVER) {
                                         numPrimeMovers--;
                                     } else {
                                         numDriven--;
@@ -2822,7 +2827,7 @@ void zSceneSetup()
             for (S32 i = 0; i < s->num_base; i++) {
                 if (s->base[i] && (s->base[i]->baseFlags & k_XBASE_IS_ENTITY)) {
                     xEnt* ent = (xEnt*)s->base[i];
-                    if (ent->isCulled == 1) {
+                    if (ent->isCulled == k_ZSCENE_PRIME_MOVER) {
                         xGroupAsset* gasset = driveGroupList[currMover].asset;
                         driveGroupList[currMover].item = grpBaseList;
                         *grpBaseList = ent;
@@ -2832,7 +2837,7 @@ void zSceneSetup()
                         for (j = 0; j < s->num_base; j++) {
                             if (s->base[j] && (s->base[j]->baseFlags & k_XBASE_IS_ENTITY)) {
                                 xEnt* other = (xEnt*)s->base[j];
-                                if (other->isCulled == 2) {
+                                if (other->isCulled == k_ZSCENE_DRIVEN) {
                                     xASSERT_L(4474, other->driver);
                                     while (other->driver) {
                                         other = other->driver;

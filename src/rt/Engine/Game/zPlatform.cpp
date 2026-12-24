@@ -228,7 +228,7 @@ void zPlatform_Setup(zPlatform* plat, xScene* sc)
 
     if (plat->subType == ePlatformTypePaddle) {
         plat->tmr = 1e-9f;
-        plat->state = 2;
+        plat->state = k_ZPLATFORM_PADDLE_FORTH;
         plat->ctr = plat->plat_asset->paddle.startOrient;
     }
 
@@ -338,11 +338,11 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
 
     switch (plat->subType) {
     case ePlatformTypeER:
-        plat->state = 3;
+        plat->state = k_XENTERSTATE_RETRACTED;
         break;
     case ePlatformTypeBreakaway:
         plat->tmr = plat->plat_asset->ba.warningTime;
-        plat->state = 0;
+        plat->state = k_ZPLATFORM_BREAKAWAY_IDLE;
         plat->pflags = plat->pflags & (U8)~(k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY);
         plat->collis->chk = 0;
         xVec3Copy(&plat->frame->vel, &g_O3);
@@ -358,7 +358,7 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
         break;
     case ePlatformTypePaddle:
         plat->tmr = 1e-9f;
-        plat->state = 2;
+        plat->state = k_ZPLATFORM_PADDLE_FORTH;
         plat->ctr = plat->plat_asset->paddle.startOrient;
         break;
     case ePlatformTypeFM:
@@ -437,13 +437,13 @@ static F32 SolvePaddleMotion(zPlatform* plat, F32* time, F32 tmr)
     xPlatformPaddleData* paddle = &plat->plat_asset->paddle;
     F32 destOrient = paddle->orient[plat->ctr];
     F32 srcOrient;
-    if (plat->state == 1 || plat->state == 3) {
+    if (plat->state == k_ZPLATFORM_PADDLE_BACK || plat->state == k_ZPLATFORM_PADDLE_STUTTER_BACK) {
         if (plat->ctr + 1 == paddle->countOrient) {
             srcOrient = paddle->orientLoop;
         } else {
             srcOrient = paddle->orient[plat->ctr + 1];
         }
-    } else if (plat->state == 2 || plat->state == 4) {
+    } else if (plat->state == k_ZPLATFORM_PADDLE_FORTH || plat->state == k_ZPLATFORM_PADDLE_STUTTER_FORTH) {
         if (plat->ctr == 0) {
             destOrient = paddle->orientLoop;
             srcOrient = paddle->orient[paddle->countOrient - 1];
@@ -455,7 +455,7 @@ static F32 SolvePaddleMotion(zPlatform* plat, F32* time, F32 tmr)
     }
     F32 absDelta = xabs(destOrient - srcOrient);
 
-    if (plat->state == 3 || plat->state == 4) {
+    if (plat->state == k_ZPLATFORM_PADDLE_STUTTER_BACK || plat->state == k_ZPLATFORM_PADDLE_STUTTER_FORTH) {
         time[0] = 0.0f;
         time[1] = 0.2f;
         time[2] = 0.0f;
@@ -549,19 +549,19 @@ void zPlatform_PaddleStartRotate(xEnt* entplat, S32 direction, S32 stutter)
 
     if (stutter) {
         if (direction > 0) {
-            plat->state = 4;
+            plat->state = k_ZPLATFORM_PADDLE_STUTTER_FORTH;
         } else if (direction < 0) {
-            plat->state = 3;
+            plat->state = k_ZPLATFORM_PADDLE_STUTTER_BACK;
         }
     } else {
         if (direction > 0) {
-            plat->state = 2;
+            plat->state = k_ZPLATFORM_PADDLE_FORTH;
             plat->ctr++;
             if (plat->ctr >= plat->plat_asset->paddle.countOrient) {
                 plat->ctr = 0;
             }
         } else if (direction < 0) {
-            plat->state = 1;
+            plat->state = k_ZPLATFORM_PADDLE_BACK;
             plat->ctr--;
             if (plat->ctr < 0)
                 plat->ctr = plat->plat_asset->paddle.countOrient - 1;
@@ -860,20 +860,20 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
     }
 
     switch (plat->state) {
-    case 1:
+    case k_ZPLATFORM_BREAKAWAY_SNEAK:
         if (!((zCommonPlayer*)CURPLAYERS[0])->IsSneaking()) {
-            plat->state = 2;
+            plat->state = k_ZPLATFORM_BREAKAWAY_WARN;
             if (plat->plat_asset->ba.warningTime) {
                 zPlatform_Tremble(plat, 0.06f, 8.0f * M_PI, 1.0f + plat->plat_asset->ba.warningTime);
             }
         }
         break;
-    case 2:
+    case k_ZPLATFORM_BREAKAWAY_WARN:
         plat->tmr -= dt;
         if (plat->tmr <= 0.0f) {
             xSndMgrPlay(xSndMgrGetSoundGroup("Collapse"), 0, &((xMat4x3*)plat->model->Mat)->pos);
             zPlatform_BreakawayFallFX(plat, dt);
-            plat->state = 3;
+            plat->state = k_ZPLATFORM_BREAKAWAY_FALL;
 
             if (plat->bm) {
                 plat->model = plat->bm;
@@ -901,7 +901,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
             zEntEvent(plat, UNUSED_eEventBreak);
         }
         break;
-    case 3:
+    case k_ZPLATFORM_BREAKAWAY_FALL:
         plat->tmr -= dt;
 
         plat->elapsedTime += dt;
@@ -910,7 +910,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
         }
 
         if (plat->collis->colls[0].flags & k_HIT_IT) {
-            plat->state = 4;
+            plat->state = k_ZPLATFORM_BREAKAWAY_COLLAPSED;
             plat->pflags = plat->pflags & (U8)~(k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY);
             plat->collis->chk = 0;
             xVec3Copy(&plat->frame->vel, &g_O3);
@@ -920,7 +920,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
         if (plat->tmr <= 0.0f) {
             if (xBaseIsEnabled(plat)) {
                 plat->tmr = plat->plat_asset->ba.collapseIdleTime;
-                plat->state = 4;
+                plat->state = k_ZPLATFORM_BREAKAWAY_COLLAPSED;
 
                 if (plat->atbl) {
                     xAnimState* ast = xAnimTableGetState(plat->atbl, "loop3");
@@ -937,13 +937,13 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
             }
         }
         else if (plat->plat_asset->ba.collapseIdleTime - plat->tmr >= 25.0f) {
-            plat->state = 5;
+            plat->state = k_ZPLATFORM_BREAKAWAY_RETURN;
             plat->pflags = plat->pflags & (U8)~(k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY);
             plat->collis->chk = 0;
             xVec3Copy(&plat->frame->vel, &g_O3);
         }
         break;
-    case 4:
+    case k_ZPLATFORM_BREAKAWAY_COLLAPSED:
         plat->tmr -= dt;
 
         plat->elapsedTime += dt;
@@ -954,7 +954,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
         if (plat->tmr <= 0.0f) {
             if (!plat->atbl) {
                 plat->tmr = 0.0f;
-                plat->state = 5;
+                plat->state = k_ZPLATFORM_BREAKAWAY_RETURN;
                 break;
             }
             xAnimState* ast = xAnimTableGetState(plat->atbl, "loop4");
@@ -968,15 +968,15 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
             } else {
                 plat->tmr = 0.0f;
             }
-            plat->state = 5;
+            plat->state = k_ZPLATFORM_BREAKAWAY_RETURN;
         }
         break;
-    case 5:
+    case k_ZPLATFORM_BREAKAWAY_RETURN:
         plat->tmr -= dt;
         if (plat->tmr <= 0.0f) {
             if (!plat->atbl) {
                 plat->tmr = 0.0f;
-                plat->state = 0;
+                plat->state = k_ZPLATFORM_BREAKAWAY_IDLE;
                 plat->elapsedTime = 0.0f;
                 plat->pflags = plat->pflags & (U8)~(k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY);
                 plat->collis->chk = 0;
@@ -993,7 +993,7 @@ void zPlatformBreakaway_Update(zPlatform* plat, xScene* sc, F32 dt)
                 xModelEval(plat->model);
             }
 
-            plat->state = 0;
+            plat->state = k_ZPLATFORM_BREAKAWAY_IDLE;
             plat->tmr = 0.0f;
             plat->elapsedTime = 0.0f;
             plat->pflags = plat->pflags & (U8)~(k_XENT_HAS_VELOCITY | k_XENT_HAS_GRAVITY);
@@ -1186,7 +1186,7 @@ void zPlatform_Update(xEnt* entplat, xScene* sc, F32 dt)
             plat->tmr -= dt;
             if (plat->tmr < 0.0f) {
                 plat->tmr = 0.0f;
-                plat->state = 0;
+                plat->state = k_ZPLATFORM_PADDLE_IDLE;
             }
             orient = DEG2RAD(SolvePaddleMotion(plat, time, plat->tmr));
             xMat3x3RotC(&orientrot, 0.0f, 1.0f, 0.0f, orient);
@@ -1369,11 +1369,11 @@ static void zPlatform_BreakawayFallFX(zPlatform* plat, F32)
 void zPlatform_Mount(zPlatform* plat)
 {
     if (plat->subType == ePlatformTypeBreakaway) {
-        if (plat->state == 0) {
+        if (plat->state == k_ZPLATFORM_BREAKAWAY_IDLE) {
             if ((plat->plat_asset->ba.breakflags & 0x1) && ((zCommonPlayer*)CURPLAYERS[0])->IsSneaking()) {
-                plat->state = 1;
+                plat->state = k_ZPLATFORM_BREAKAWAY_SNEAK;
             } else {
-                plat->state = 2;
+                plat->state = k_ZPLATFORM_BREAKAWAY_WARN;
                 if (plat->plat_asset->ba.warningTime) {
                     zPlatform_Tremble(plat, 0.06f, 8.0f * M_PI, 1.0f + plat->plat_asset->ba.warningTime);
                 }
@@ -1497,7 +1497,7 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
             if (toParam) {
                 S32 iParam0 = (S32)toParam[0];
                 if (iParam0) {
-                    if (plat->state == 0)
+                    if (plat->state == k_ZPLATFORM_PADDLE_IDLE)
                         if ((plat->plat_asset->paddle.paddleFlags & 0x4) ||
                             !(iParam0 < 0 ? plat->ctr == 0 : plat->ctr + 1 == plat->plat_asset->paddle.countOrient))
                             zPlatform_PaddleStartRotate(plat, iParam0, (S32)toParam[1]);
@@ -1505,7 +1505,7 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
                     S32 destctr = (S32)toParam[1];
                     if (destctr >= 0 && destctr < plat->plat_asset->paddle.countOrient) {
                         plat->tmr = 1e-9f;
-                        plat->state = 2;
+                        plat->state = k_ZPLATFORM_PADDLE_FORTH;
                         plat->ctr = destctr;
                     }
                 }
@@ -1856,8 +1856,8 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
         }
 
         if (plat->subType == ePlatformTypeBreakaway) {
-            if (plat->state == 0 || plat->state == 1) {
-                plat->state = 1;
+            if (plat->state == k_ZPLATFORM_BREAKAWAY_IDLE || plat->state == k_ZPLATFORM_BREAKAWAY_SNEAK) {
+                plat->state = k_ZPLATFORM_BREAKAWAY_SNEAK;
             }
         }
         break;

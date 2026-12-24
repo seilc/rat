@@ -503,7 +503,7 @@ S32 xEntBoulder_KilledBySurface(xEntBoulder* ent, xScene*, F32)
     for (; coll < cend; coll++) {
         if (coll->flags & k_HIT_IT) {
             xSurface* surf = zSurfaceGetSurface(coll);
-            if (surf && surf->state == 0) {
+            if (surf && surf->state == k_XSURFACE_STATE_ON) {
                 zSurfaceProps* prop = (zSurfaceProps*)surf->moprops;
                 if (prop && prop->asset) {
                     if (ent->basset->flags & k_XENTBOULDERASSET_HURT_BY_SURFACE) {

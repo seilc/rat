@@ -27,6 +27,13 @@ enum xEntMechState
     k_XENTMECHSTATE_SCALE_BACK
 };
 
+// xEntERData::state
+// GUESSED NAMES
+#define k_XENTERSTATE_EXTENDING 0
+#define k_XENTERSTATE_EXTENDED 1
+#define k_XENTERSTATE_RETRACTING 2
+#define k_XENTERSTATE_RETRACTED 3
+
 struct xEntERData
 {
     xVec3 a;

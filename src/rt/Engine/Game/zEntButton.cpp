@@ -67,7 +67,7 @@ void zEntButton_Init(zEntButton* ent, xEntAsset* asset)
 
     ent->eventFunc = zEntButtonEventCB;
 
-    ent->state = 0;
+    ent->state = k_ZENTBUTTON_STATE_UP;
     ent->oldState = ent->state;
     ent->holdTimer = 0.0f;
     ent->counter = ent->basset->resetDelay;
@@ -109,12 +109,12 @@ void zEntButton_Save(zEntButton* ent, xSerial* s)
     xASSERT_L(185, ent);
     xASSERT_L(186, s);
 
-    if (ent->state == 3)
+    if (ent->state == k_ZENTBUTTON_STATE_DOWN)
         s->Write_b1(1);
     else
         s->Write_b1(0);
 
-    if (ent->state == 1)
+    if (ent->state == k_ZENTBUTTON_STATE_PRESSING)
         s->Write_b1(1);
     else
         s->Write_b1(0);
@@ -131,10 +131,10 @@ void zEntButton_Load(zEntButton* ent, xSerial* s)
     S32 pushing = 0;
     s->Read_b1(&pressed);
     if (pressed)
-        ent->state = 1;
+        ent->state = k_ZENTBUTTON_STATE_PRESSING;
     s->Read_b1(&pushing);
     if (pushing)
-        ent->state = 1;
+        ent->state = k_ZENTBUTTON_STATE_PRESSING;
 }
 
 void zEntButton_Reset(zEntButton* ent, xScene* sc)
@@ -154,7 +154,7 @@ void zEntButton_Reset(zEntButton* ent, xScene* sc)
     ent->chkby |= k_XENT_COLLTYPE_PC;
     ent->bupdate(ent, &((xMat4x3*)ent->model->Mat)->pos);
 
-    ent->state = 0;
+    ent->state = k_ZENTBUTTON_STATE_UP;
     xEntMotionStop(&ent->motion);
 
     ent->oldState = 5;
@@ -171,16 +171,16 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
     if (ent->motion.mech.state != ent->oldMotState) {
         switch (ent->motion.mech.state) {
         case k_XENTMECHSTATE_SLIDE_FORTH:
-            if (ent->state == 4)
-                ent->state = 0;
+            if (ent->state == k_ZENTBUTTON_STATE_RELEASING)
+                ent->state = k_ZENTBUTTON_STATE_UP;
             break;
 
         case k_XENTMECHSTATE_WAIT_RETURN:
             if (!xEntMotionIsStopped(&ent->motion))
-                ent->state = 3;
+                ent->state = k_ZENTBUTTON_STATE_DOWN;
             break;
         case k_XENTMECHSTATE_SLIDE_BACK:
-            ent->state = 4;
+            ent->state = k_ZENTBUTTON_STATE_RELEASING;
             break;
 
         case k_XENTMECHSTATE_ROT_BACK:
@@ -194,18 +194,18 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
 
     if (ent->state != ent->oldState) {
         switch (ent->state) {
-        case 1:
+        case k_ZENTBUTTON_STATE_PRESSING:
             xEntMotionRun(&ent->motion);
             break;
         case 2:
             break;
-        case 3:
+        case k_ZENTBUTTON_STATE_DOWN:
             xEntMotionStop(&ent->motion);
             break;
-        case 4:
+        case k_ZENTBUTTON_STATE_RELEASING:
             xEntMotionRun(&ent->motion);
             break;
-        case 0:
+        case k_ZENTBUTTON_STATE_UP:
             if (ent->motion.mech.state == k_XENTMECHSTATE_SLIDE_FORTH)
                 xEntMotionStop(&ent->motion);
             if (ent->basset->actMethod == 1) {
@@ -222,7 +222,7 @@ void zEntButton_Update(zEntButton* ent, xScene* sc, F32 dt)
         if (ent->basset->isReset && ent->state)
             ent->counter += dt;
 
-        if (ent->counter > ent->basset->resetDelay && ent->state == 3) {
+        if (ent->counter > ent->basset->resetDelay && ent->state == k_ZENTBUTTON_STATE_DOWN) {
             zEntEvent(ent, ent, eEventUnpress);
             xSndMgrPlay(xSndMgrGetSoundGroup("Button_up"), 0, &((xMat4x3*)ent->model->Mat)->pos);
         }
@@ -245,7 +245,7 @@ void zEntButton_Render(zEntButton* ent)
 {
     xModelInstance* model = ent->model;
 
-    if (ent->state == 3 && ent->modelPressed) {
+    if (ent->state == k_ZENTBUTTON_STATE_DOWN && ent->modelPressed) {
         ent->modelPressed->LightKit = model->LightKit;
         ent->model = ent->modelPressed;
     }
@@ -264,13 +264,13 @@ void zEntButton_Render(zEntButton* ent)
 void zEntButton_SetReady(zEntButton* ent)
 {
     if (ent->state)
-        ent->state = 4;
+        ent->state = k_ZENTBUTTON_STATE_RELEASING;
 }
 
 static void zEntButton_Press(zEntButton* ent)
 {
-    if (ent->state == 0) {
-        ent->state = 1;
+    if (ent->state == k_ZENTBUTTON_STATE_UP) {
+        ent->state = k_ZENTBUTTON_STATE_PRESSING;
         ent->counter = 0.0f;
     }
 }
@@ -283,7 +283,7 @@ static void _PressButtonSound(zEntButton* ent, U32)
 void zEntButton_Press(zEntButton* ent, U32 mask)
 {
     if (ent->basset->buttonActFlags & mask) {
-        if (ent->state == 0) {
+        if (ent->state == k_ZENTBUTTON_STATE_UP) {
             zEntEvent(ent, eEventPress);
             _PressButtonSound(ent, mask);
         }
@@ -320,7 +320,7 @@ void zEntButton_Hold(zEntButton* ent, U32 mask)
             }
         }
 
-        if (ent->state == 0) {
+        if (ent->state == k_ZENTBUTTON_STATE_UP) {
             zEntEvent(ent, eEventPress);
             _PressButtonSound(ent, 0);
         } else {

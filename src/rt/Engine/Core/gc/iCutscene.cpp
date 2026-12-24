@@ -38,7 +38,7 @@ void iCSSoundSetup(xCutscene* csn)
     U32 uDefaultLeftTrack = 0, uDefaultRightTrack = 0;
 
     while (dataIndex < numData) {
-        if (data->DataType == 5) {
+        if (data->DataType == k_XCUTSCENEDATA_TYPE_SOUND) {
             if (uDefaultLeftTrack == 0) {
                 uDefaultLeftTrack = data->AssetID;
             }
@@ -98,7 +98,7 @@ void* iCSSoundGetData(U32 assetID, U32* len)
 
     dataIndex = 0;
     while (dataIndex < numData) {
-        if (data->DataType == 5) {
+        if (data->DataType == k_XCUTSCENEDATA_TYPE_SOUND) {
             if (data->AssetID == csn->SndAssetID[channel]) {
                 foundChannel = channel;
                 retdata = data + 1;
@@ -209,7 +209,7 @@ S32 iCSLoadStep(xCutscene* csn)
         while (csn->DataLoading < (S32)csn->Info->NumData) {
             U32 tmpSize;
             void* foundModel;
-            if (csn->Data[csn->DataLoading].DataType == 6) {
+            if (csn->Data[csn->DataLoading].DataType == k_XCUTSCENEDATA_TYPE_DELTAMODEL) {
                 foundModel = NULL;
             } else {
                 foundModel = xSTFindAsset(csn->Data[csn->DataLoading].AssetID, &tmpSize);
@@ -230,7 +230,7 @@ S32 iCSLoadStep(xCutscene* csn)
                 }
 
                 if (csn->GotData) {
-                    if (csn->Data[csn->DataLoading].DataType == 6) {
+                    if (csn->Data[csn->DataLoading].DataType == k_XCUTSCENEDATA_TYPE_DELTAMODEL) {
                         csn->Data[csn->DataLoading].DataPtr = RwMalloc_L(
                             csn->Data[csn->DataLoading].ChunkSize, rwMEMHINTDUR_NADURATION, 334);
                         xASSERT_L(335, csn->Data[csn->DataLoading].DataPtr);
