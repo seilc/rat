@@ -32,6 +32,7 @@
 #define HASH_button_gc_b                        0x32B90728 // xStrHash("button_gc_b")
 #define HASH_button_gc_x                        0x32B9073E // xStrHash("button_gc_x")
 #define HASH_button_gc_y                        0x32B9073F // xStrHash("button_gc_y")
+#define HASH_button_ps2_triangle                0x0A588A3D // xStrHash("button_ps2_triangle")
 #define HASH_card_edgeburnb_ld                  0xCA8A6CAC // xStrHash("card_edgeburnb_ld")
 #define HASH_Carrying_Carryable_Property_Generic_Use_Property                                     0x35F3B22A // xStrHash("Carrying:Carryable Property:Generic Use Property")
 #define HASH_Carrying_Carryable_Property_Use_Property_Attract                                     0x45F261C6 // xStrHash("Carrying:Carryable Property:Use Property Attract")
