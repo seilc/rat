@@ -19,8 +19,6 @@
 
 #define CHEAT_COUNT 16 // GUESSED NAME
 
-struct EGGItem;
-
 struct EGGMisc
 {
     S32 other;
