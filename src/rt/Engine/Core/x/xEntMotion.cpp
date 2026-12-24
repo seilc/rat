@@ -253,10 +253,10 @@ void xEntMotionReset(xEntMotion* motion, xScene* sc)
             return;
         }
         xVec3Copy(&mech->original_position, (xVec3*)&ownr->model->Mat->pos);
-        if (mkasst->sld_axis == 0) {
+        if (mkasst->sld_axis == k_XENTMOTIONMECH_AXIS_X) {
             xVec3Copy(&mech->direction, (xVec3*)&ownr->model->Mat->right);
         }
-        else if (mkasst->sld_axis == 1) {
+        else if (mkasst->sld_axis == k_XENTMOTIONMECH_AXIS_Y) {
             xVec3Copy(&mech->direction, (xVec3*)&ownr->model->Mat->up);
         } else {
             xVec3Copy(&mech->direction, (xVec3*)&ownr->model->Mat->at);
@@ -264,15 +264,15 @@ void xEntMotionReset(xEntMotion* motion, xScene* sc)
 
         F32 scale = 1.0f, model_scale = 1.0f, asset_scale = 1.0f;
         switch (mkasst->sld_axis) {
-        case 0:
+        case k_XENTMOTIONMECH_AXIS_X:
             model_scale = !motion->owner->model->Scale.x ? 1.0f : motion->owner->model->Scale.x;
             asset_scale = !motion->owner->asset->scale.x ? 1.0f : motion->owner->asset->scale.x;
             break;
-        case 1:
+        case k_XENTMOTIONMECH_AXIS_Y:
             model_scale = !motion->owner->model->Scale.y ? 1.0f : motion->owner->model->Scale.y;
             asset_scale = !motion->owner->asset->scale.y ? 1.0f : motion->owner->asset->scale.y;
             break;
-        case 2:
+        case k_XENTMOTIONMECH_AXIS_Z:
             model_scale = !motion->owner->model->Scale.z ? 1.0f : motion->owner->model->Scale.z;
             asset_scale = !motion->owner->asset->scale.z ? 1.0f : motion->owner->asset->scale.z;
             break;
@@ -290,10 +290,10 @@ void xEntMotionReset(xEntMotion* motion, xScene* sc)
         mech->sliding_forth_decel_time = mkasst->sld_tm - mkasst->sld_dec_tm;
         mech->sliding_back_decel_time = mkasst->sld_tm - mkasst->sld_acc_tm;
 
-        if (mkasst->rot_axis == 0) {
+        if (mkasst->rot_axis == k_XENTMOTIONMECH_AXIS_X) {
             mech->entity_rotation_angle = &ownr->frame->rot.axis.y;
         }
-        else if (mkasst->rot_axis == 1) {
+        else if (mkasst->rot_axis == k_XENTMOTIONMECH_AXIS_Y) {
             mech->entity_rotation_angle = &ownr->frame->rot.axis.x;
         } else {
             mech->entity_rotation_angle = &ownr->frame->rot.axis.z;
@@ -865,37 +865,37 @@ static U32 xEntScale(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
     mech->current_scale = scale;
 
     switch (mkasst->scale_axis) {
-    case 0:
+    case k_XENTMOTIONMECH_AXIS_X:
         xVec3SMul((xVec3*)&model->Mat->right, (xVec3*)&model->Mat->right, scale_adjust);
         xVec3SMul(&frame->mat.right, &frame->mat.right, scale_adjust);
         break;
-    case 1:
+    case k_XENTMOTIONMECH_AXIS_Y:
         xVec3SMul((xVec3*)&model->Mat->up, (xVec3*)&model->Mat->up, scale_adjust);
         xVec3SMul(&frame->mat.up, &frame->mat.up, scale_adjust);
         break;
-    case 2:
+    case k_XENTMOTIONMECH_AXIS_Z:
         xVec3SMul((xVec3*)&model->Mat->at, (xVec3*)&model->Mat->at, scale_adjust);
         xVec3SMul(&frame->mat.at, &frame->mat.at, scale_adjust);
         break;
-    case 3:
+    case k_XENTMOTIONMECH_AXIS_XY:
         xVec3SMul((xVec3*)&model->Mat->right, (xVec3*)&model->Mat->right, scale_adjust);
         xVec3SMul((xVec3*)&model->Mat->up, (xVec3*)&model->Mat->up, scale_adjust);
         xVec3SMul(&frame->mat.right, &frame->mat.right, scale_adjust);
         xVec3SMul(&frame->mat.up, &frame->mat.up, scale_adjust);
         break;
-    case 4:
+    case k_XENTMOTIONMECH_AXIS_XZ:
         xVec3SMul((xVec3*)&model->Mat->right, (xVec3*)&model->Mat->right, scale_adjust);
         xVec3SMul((xVec3*)&model->Mat->at, (xVec3*)&model->Mat->at, scale_adjust);
         xVec3SMul(&frame->mat.right, &frame->mat.right, scale_adjust);
         xVec3SMul(&frame->mat.at, &frame->mat.at, scale_adjust);
         break;
-    case 5:
+    case k_XENTMOTIONMECH_AXIS_YZ:
         xVec3SMul((xVec3*)&model->Mat->up, (xVec3*)&model->Mat->up, scale_adjust);
         xVec3SMul((xVec3*)&model->Mat->at, (xVec3*)&model->Mat->at, scale_adjust);
         xVec3SMul(&frame->mat.up, &frame->mat.up, scale_adjust);
         xVec3SMul(&frame->mat.at, &frame->mat.at, scale_adjust);
         break;
-    case 6:
+    case k_XENTMOTIONMECH_AXIS_XYZ:
         xVec3SMul((xVec3*)&model->Mat->right, (xVec3*)&model->Mat->right, scale_adjust);
         xVec3SMul((xVec3*)&model->Mat->up, (xVec3*)&model->Mat->up, scale_adjust);
         xVec3SMul((xVec3*)&model->Mat->at, (xVec3*)&model->Mat->at, scale_adjust);
@@ -946,8 +946,8 @@ static U32 xEntSldMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
         }
 
         switch (mkasst->sld_axis) {
-        case 0:
-            if (mkasst->scale_axis == 0 || mkasst->scale_axis == 3 || mkasst->scale_axis == 4 || mkasst->scale_axis == 6) {
+        case k_XENTMOTIONMECH_AXIS_X:
+            if (mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_X || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XY || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XZ || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XYZ) {
                 if (0.0f != motion->owner->asset->scale.x * mech->current_scale)
                     speed /= motion->owner->asset->scale.x * mech->current_scale;
             } else {
@@ -955,8 +955,8 @@ static U32 xEntSldMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
                     speed /= motion->owner->asset->scale.x;
             }
             break;
-        case 1:
-            if (mkasst->scale_axis == 1 || mkasst->scale_axis == 3 || mkasst->scale_axis == 5 || mkasst->scale_axis == 6) {
+        case k_XENTMOTIONMECH_AXIS_Y:
+            if (mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_Y || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XY || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_YZ || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XYZ) {
                 if (0.0f != motion->owner->asset->scale.y * mech->current_scale)
                     speed /= motion->owner->asset->scale.y * mech->current_scale;
             } else {
@@ -964,8 +964,8 @@ static U32 xEntSldMove(xEntMotion* motion, xScene*, F32 dt, xEntFrame* frame)
                     speed /= motion->owner->asset->scale.y;
             }
             break;
-        case 2:
-            if (mkasst->scale_axis == 2 || mkasst->scale_axis == 4 || mkasst->scale_axis == 5 || mkasst->scale_axis == 6) {
+        case k_XENTMOTIONMECH_AXIS_Z:
+            if (mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_Z || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XZ || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_YZ || mkasst->scale_axis == k_XENTMOTIONMECH_AXIS_XYZ) {
                 if (0.0f != motion->owner->asset->scale.z * mech->current_scale)
                     speed /= motion->owner->asset->scale.z * mech->current_scale;
             } else {
@@ -1399,7 +1399,7 @@ static void xEntMotionDebugWrite(const xEntMotion* xem)
         xprintf("state:            %s\n", gps);
         if (xem->asset->mech.type != k_XENTMOTIONMECH_ROT) {
             xprintf("slide_axis:   %s",
-                    xem->asset->mech.sld_axis == 0 ? "X" : xem->asset->mech.sld_axis == 1 ? "Y" : "Z");
+                    xem->asset->mech.sld_axis == k_XENTMOTIONMECH_AXIS_X ? "X" : xem->asset->mech.sld_axis == k_XENTMOTIONMECH_AXIS_Y ? "Y" : "Z");
             xprintf("       slide_dist:   %.3f\n", xem->asset->mech.sld_dist);
             xprintf("slide_tm:     %.3f", xem->asset->mech.sld_tm);
             xprintf("   slide_speed:  %.3f\n", xem->mech.sliding_speed);
@@ -1416,7 +1416,7 @@ static void xEntMotionDebugWrite(const xEntMotion* xem)
         }
         if (xem->asset->mech.type != k_XENTMOTIONMECH_SLIDE) {
             xprintf("rot_axis:   %s",
-                    xem->asset->mech.rot_axis == 0 ? "X" : xem->asset->mech.rot_axis == 1 ? "Y" : "Z");
+                    xem->asset->mech.rot_axis == k_XENTMOTIONMECH_AXIS_X ? "X" : xem->asset->mech.rot_axis == k_XENTMOTIONMECH_AXIS_Y ? "Y" : "Z");
             xprintf("       rot_dist:   %.3f\n", xem->asset->mech.rot_dist);
             xprintf("rot_tm:     %.3f", xem->asset->mech.rot_tm);
             xprintf("   rot_speed:  %.3f\n", RAD2DEG(xem->mech.rotation_speed));
@@ -1429,7 +1429,7 @@ static void xEntMotionDebugWrite(const xEntMotion* xem)
         }
         if (xem->asset->mech.type != k_XENTMOTIONMECH_SCALE) {
             xprintf("rot_axis:   %s",
-                    xem->asset->mech.rot_axis == 0 ? "X" : xem->asset->mech.scale_axis == 1 ? "Y" : xem->asset->mech.scale_axis == 2 ? "Z" : xem->asset->mech.scale_axis == 3 ? "XY" : xem->asset->mech.scale_axis == 4 ? "XZ" : xem->asset->mech.scale_axis == 5 ? "YZ" : "XYZ");
+                    xem->asset->mech.rot_axis == k_XENTMOTIONMECH_AXIS_X ? "X" : xem->asset->mech.scale_axis == k_XENTMOTIONMECH_AXIS_Y ? "Y" : xem->asset->mech.scale_axis == k_XENTMOTIONMECH_AXIS_Z ? "Z" : xem->asset->mech.scale_axis == k_XENTMOTIONMECH_AXIS_XY ? "XY" : xem->asset->mech.scale_axis == k_XENTMOTIONMECH_AXIS_XZ ? "XZ" : xem->asset->mech.scale_axis == k_XENTMOTIONMECH_AXIS_YZ ? "YZ" : "XYZ");
             xprintf("scale_speed\t\t%.3f\n", xem->asset->mech.scale_amount);
             xprintf("scale_duration\t\t%.3f\n", xem->asset->mech.scale_duration);
         }

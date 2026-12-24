@@ -45,7 +45,7 @@ void xCamTransition::Init(zEntTrigger& theVolume)
     link = NULL;
     mAsset = NULL;
     eventFunc = zCamTransition_EventCB;
-    mType = 1;
+    mType = k_XCAMTRANSITION_TYPE_CURVE;
     mCamBlendBias = new (eMemStaticType_0, eMemMgrTag_Camera) xCamPathBias(&theVolume);
     mTransitionVolume = &theVolume;
     xASSERT_L(98, this->mCamBlendBias);
@@ -54,7 +54,7 @@ void xCamTransition::Init(zEntTrigger& theVolume)
 #if DEBUG || RELEASE
 void xCamTransition::Reset()
 {
-    if (mType == 1 && mCamBlendBias)
+    if (mType == k_XCAMTRANSITION_TYPE_CURVE && mCamBlendBias)
         ((xCamPathBias*)mCamBlendBias)->ResetCurve();
 }
 #endif
@@ -81,16 +81,16 @@ F32 xCamTransition::BlendTime() const
 
 bool xCamTransition::IsCut()
 {
-    return (mType == 1) ? false : (BlendTime() <= 0.0f);
+    return (mType == k_XCAMTRANSITION_TYPE_CURVE) ? false : (BlendTime() <= 0.0f);
 }
 
 void xCamTransition::GetParams(xCamTransitionParams& params)
 {
     switch (mType) {
-    case 0:
+    case k_XCAMTRANSITION_TYPE_TIME:
         params.blend_time = mAsset->mTime;
         break;
-    case 1:
+    case k_XCAMTRANSITION_TYPE_CURVE:
         params.blend_time = 0.0f;
         break;
     }
@@ -103,10 +103,10 @@ void xCamTransition::Start()
 {
     xBase* destCamera = NULL;
     switch (mType) {
-    case 0:
+    case k_XCAMTRANSITION_TYPE_TIME:
         destCamera = zSceneFindObject(mAsset->mDestCameraID);
         break;
-    case 1: {
+    case k_XCAMTRANSITION_TYPE_CURVE: {
         xBase* cameraA = zSceneFindObject(mTransitionVolume->Asset().camTransition.cameraAID);
         xBase* cameraB = zSceneFindObject(mTransitionVolume->Asset().camTransition.cameraBID);
         xASSERT_L(173, cameraA);
@@ -151,7 +151,7 @@ void xCamTransition::Start()
     } else {
         zCamPlayer* followCam = zCamGetDefault();
         xASSERT_FMT_L(231, followCam, "Trying to transition to the follow camera, but it is missing");
-        if (mType == 0 && params.blend_time == 0.0f) {
+        if (mType == k_XCAMTRANSITION_TYPE_TIME && params.blend_time == 0.0f) {
             xMat4x3 frame = *xEntGetFrame(CURPLAYERS[0]);
             followCam->set_start_theta(xClampAngle0_2PI(M_PI + xatan2(frame.at.x, frame.at.z)));
         }
@@ -166,10 +166,10 @@ void xCamTransition::Completed(bool sendCompletionEvents)
     mActive = false;
     if (sendCompletionEvents)
         switch (mType) {
-        case 0:
+        case k_XCAMTRANSITION_TYPE_TIME:
             zEntEvent(this, eEventCameraTransitionDone);
             break;
-        case 1: {
+        case k_XCAMTRANSITION_TYPE_CURVE: {
             F32 bias = ((xCamPathBias*)mCamBlendBias)->RawBias();
             zEntEvent(mTransitionVolume, bias < 0.5f ? eEventCameraTransitionToADone : eEventCameraTransitionToBDone);
             break;

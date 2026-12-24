@@ -5,6 +5,11 @@
 
 struct xLinkAsset;
 
+// xCamTransitionAsset::mType; xCamTransition::mType
+// GUESSED NAMES
+#define k_XCAMTRANSITION_TYPE_TIME 0
+#define k_XCAMTRANSITION_TYPE_CURVE 1
+
 struct xCamTransitionAsset : xDynAsset
 {
     enum { VERSION = 1 };

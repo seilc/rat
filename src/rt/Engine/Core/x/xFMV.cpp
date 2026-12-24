@@ -66,7 +66,7 @@ RwTexture* xFMVGetTexture(MOVIE* pMovie, U16 looping, U16 freezeframed, U32 star
     }
 
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 18) {
+    if (xDebugModeGet() == DM_MOVIE) {
         S32 frameSkipped;
         DECOMP_FORCEREGISTER(frameSkipped);
         xprintf("Time Code:       %02d:%02d:%02d:%02d\nFrame %d/%d\nSkipped %d\n",

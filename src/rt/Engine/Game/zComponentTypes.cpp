@@ -350,7 +350,7 @@ static void zComponentTypes_DebugCB()
 
 void zComponentTypes_SetupDebugServices()
 {
-    xDebugModeRegisterCallback(5, zComponentTypes_DebugCB);
+    xDebugModeRegisterCallback(DM_COMPONENTS, zComponentTypes_DebugCB);
 }
 
 template <class T>

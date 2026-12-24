@@ -71,7 +71,7 @@ void xTimerInit(xBase* b, xTimerAsset* tasset)
     else
         t->link = NULL;
 
-    t->state = 0;
+    t->state = k_XTIMER_STATE_IDLE;
     t->secondsLeft = GetRandomizedTime(tasset);
     t->runsInPause = xTimer_ObjIDIsPauseTimer(b->id);
     t->flags = 0;
@@ -84,7 +84,7 @@ void xTimerReset(xTimer* t)
 
     xBaseReset(t, t->tasset);
 
-    t->state = 0;
+    t->state = k_XTIMER_STATE_IDLE;
     t->secondsLeft = GetRandomizedTime(t->tasset);
     t->flags = 0;
 }
@@ -120,18 +120,18 @@ void xTimerEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U
 
     switch (toEvent) {
     case eEventRun:
-        t->state = 1;
+        t->state = k_XTIMER_STATE_RUN;
         break;
     case eEventStop:
-        if (t->state == 1)
-            t->state = 0;
+        if (t->state == k_XTIMER_STATE_RUN)
+            t->state = k_XTIMER_STATE_IDLE;
         break;
     case eEventReset:
     case eEventDebugReset:
         xTimerReset(t);
         break;
     case eEventExpired:
-        t->state = 0;
+        t->state = k_XTIMER_STATE_IDLE;
         break;
     case eEventTimerSet:
         t->secondsLeft = toParam[0];
@@ -152,7 +152,7 @@ void xTimerUpdate(xBase* to, xScene* sc, F32 dt)
 
     xASSERT_L(307, t->baseType == eBaseTypeTimer);
 
-    if (t->state == 1) {
+    if (t->state == k_XTIMER_STATE_RUN) {
         t->secondsLeft -= dt;
         if (t->secondsLeft <= 0.0f)
             zEntEvent(t, t, eEventExpired);

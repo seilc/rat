@@ -8,6 +8,12 @@
 #define PLAYERANIM_WALLRUN_LEFT 0x4000
 #define PLAYERANIM_WALLRUN_RIGHT 0x8000
 
+// zPlayerActionWallRun::mountState
+// GUESSED NAMES
+#define k_ZPLAYERACTIONWALLRUN_MOUNT_NONE 0
+#define k_ZPLAYERACTIONWALLRUN_MOUNT_LEFT 1
+#define k_ZPLAYERACTIONWALLRUN_MOUNT_RIGHT 2
+
 class zPlayerActionWallRun : public zCommonPlayerAction
 {
 public:

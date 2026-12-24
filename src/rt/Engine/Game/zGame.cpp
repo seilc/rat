@@ -592,7 +592,7 @@ void zGameLoop()
 
 #if DEBUG || RELEASE
         S64 diff = (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC) - gStats.cpu;
-        if (!globals.PlaybackMode && xDebugModeGet() == 11) {
+        if (!globals.PlaybackMode && xDebugModeGet() == DM_RENDER) {
             F32 ratio = 100.0f * (diff / (OS_TIMER_CLOCK / VBLANKS_PER_SEC));
             DECOMP_FORCEVREGS(ratio);
             DBprintf(DBML_DISP, "CPUMax %d Used %d free %d PctFree %.2f\n", (U64)(OS_TIMER_CLOCK / VBLANKS_PER_SEC), gStats.cpu, diff, ratio);
@@ -825,7 +825,7 @@ void zGameLoop()
         S64 tprof0, tprof1;
         S32 i = -1; xTRCPadGetPadPort(i, TRC_PadActive);
 
-        if (globals.profile && xDebugModeGet() == 3) {
+        if (globals.profile && xDebugModeGet() == DM_PROFILER) {
             if (mPad[i].pressed & k_XPAD_A) {
                 F32 elapsed = pcount ? paccum / pcount : 0.0f;
                 iFuncProfileFuncs(300, 0, elapsed);
@@ -856,7 +856,7 @@ void zGameLoop()
             if (mPad[i].pressed & k_XPAD_DOWN) iInstrProfileDump(globals.profFunc[5]);
         }
 
-        if (gLastProfileDump == 1 && xDebugModeGet() == 3) {
+        if (gLastProfileDump == 1 && xDebugModeGet() == DM_PROFILER) {
             iFuncProfileCategoryXPrint();
         }
 
@@ -957,7 +957,7 @@ void zGameLoop()
             gdt *= 1 << globals.slowdown;
         }
 
-        if (xDebugModeGet() == 2)
+        if (xDebugModeGet() == DM_TWEAK_PARAMETERS)
             xDebugTweakUpdate(gdt);
 
         xDebugGraphUpdate(gdt);
@@ -1030,7 +1030,7 @@ void zGameLoop()
         xDebugUpdate();
 
 #if DEBUG || RELEASE
-        if (zPad::GetDebugPad()->Active() && xDebugModeGet() == 2)
+        if (zPad::GetDebugPad()->Active() && xDebugModeGet() == DM_TWEAK_PARAMETERS)
             xDebugTweakRender();
 #endif
 
@@ -1265,7 +1265,7 @@ static S32 zGameLoopContinue()
 pause_ability zGameOkToPause()
 {
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 2)
+    if (xDebugModeGet() == DM_TWEAK_PARAMETERS)
         return PA_NONE;
 #endif
     if (globals.cmgr || xCMisRunning() || zGameIsPaused() || zPlayer::AllControlOff())

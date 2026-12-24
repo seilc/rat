@@ -68,7 +68,7 @@ static char* g_dbml_strz[13] = {
 
 bool xDebugIDontWantYourXprintsOnMyScreen()
 {
-    return (xDebugModeGet() == 8 || xDebugModeGet() == 19) || xglobals->dumpCutscene;
+    return (xDebugModeGet() == DM_SND || xDebugModeGet() == DM_FONTPERF) || xglobals->dumpCutscene;
 }
 
 xDebugModeCallback dm_callbacks[20] = {
@@ -204,7 +204,7 @@ void xSBRender(xSB* sb)
     static xtextbox tb = xtextbox::create(
         xfont::create(2, NSCREENX(12.0f), NSCREENY(12.0f), NSCREENX(2.0f), g_GRAY80), screen_bounds, 0, NSCREENY(2.0f));
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 8) {
+    if (xDebugModeGet() == DM_SND) {
         tb.font.width = NSCREENX(7.0f);
         tb.font.height = NSCREENY(7.0f);
     } else
@@ -551,9 +551,9 @@ void xDebugModeSet(S32 mode)
 {
     S32 oldmode = sDebugModeData[sDebugMode].virtualID;
 
-    if (mode == 2 && oldmode != 2)
+    if (mode == DM_TWEAK_PARAMETERS && oldmode != DM_TWEAK_PARAMETERS)
         debug_mode_tweak_begin();
-    else if (mode != 2 && oldmode == 2)
+    else if (mode != DM_TWEAK_PARAMETERS && oldmode == DM_TWEAK_PARAMETERS)
         debug_mode_tweak_end();
 
     S32 realMode = mapVirtualIDToRealID(mode);
@@ -988,7 +988,7 @@ void xDebugModeService()
                 if (p->x && p->y && p->y) {
                     SCENEIDSTR(xglobals->sceneCur->sceneID, str);
 
-                    if (sDebugMode >= sDebugModeLimit) xDebugModeSet(0);
+                    if (sDebugMode >= sDebugModeLimit) xDebugModeSet(DM_NONE);
                     if (sDebugModeData[sDebugMode].name) {
                         if (sDebugMode == 0) {
                             DBprintf(DBML_DISP, "\n%s   %.1f %.1f %.1f\n", str, p->x, p->y, p->z);
@@ -1004,7 +1004,7 @@ void xDebugModeService()
 
         static S32 delay_switch = 0;
         if (zPad::GetDebugPad()->Pressed(k_XPAD_L1) && zPad::GetDebugPad()->Pressed(k_XPAD_R1)) {
-            xDebugModeSet(1);
+            xDebugModeSet(DM_PAGE_SELECTOR);
             delay_switch = 0;
         }
         else if (zPad::GetDebugPad()->Pressed(k_XPAD_L1)) {
@@ -1029,25 +1029,25 @@ void xDebugModeService()
         }
         else delay_switch = 0;
 
-        if (xDebugModeGet() == 12 && zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
+        if (xDebugModeGet() == DM_MEM && zPad::GetDebugPad()->Pressed(k_XPAD_A)) {
             U32 usage = iMemSniffStackUsage();
             iprintf("maximum stack usage:  %d bytes (%6.2f KB)\n", usage, usage / 1024.0f);
         }
 
-        if (xDebugModeGet() == 8 && xprintf_display == 1)
+        if (xDebugModeGet() == DM_SND && xprintf_display == 1)
             xSndMgrDebugRender();
 
-        if (xDebugModeGet() == 16) {
+        if (xDebugModeGet() == DM_LENSFLARE) {
             if (zPad::GetDebugPad()->Pressed(k_XPAD_A))
                 gxLensFlareDebug ^= 1;
             if (zPad::GetDebugPad()->Pressed(k_XPAD_B))
                 gxLensFlareDebug ^= 2;
         }
 
-        if (xDebugModeGet() == 17)
+        if (xDebugModeGet() == DM_MODEL)
             xModelDebugPrintPoolUsage();
 
-        if (xDebugModeGet() == 14 && gGameState == eGameState_Play && xprintf_display == 1) {
+        if (xDebugModeGet() == DM_VRAM && gGameState == eGameState_Play && xprintf_display == 1) {
             RpWorld* world;
             RpMaterial* mat;
             static F32 coeff = 1.0f;
@@ -1451,7 +1451,7 @@ void xDebugGraphService()
     S64* ptr;
     F32 x, y, angle, mag, scale;
     U32 stack, val, stack_it, n;
-    if (xDebugModeGet() == 9) {
+    if (xDebugModeGet() == DM_GRAPH) {
         if (zPad::GetDebugPad()->Pressed(k_XPAD_R2)) g_xgdb_usage = !g_xgdb_usage;
 
         if (zPad::GetDebugPad()->Pressed(k_XPAD_L2)) {
@@ -1522,10 +1522,10 @@ void xDebugGraphService()
 
     xDebugGraphUpdate(&dg[4], (U32)gStats.cpu);
 
-    if (xDebugModeGet() == 9 || (gDG.flags & k_DGSTATE_ALWAYS_DRAW)) {
+    if (xDebugModeGet() == DM_GRAPH || (gDG.flags & k_DGSTATE_ALWAYS_DRAW)) {
         for (i = 0; i < XDG_MAX_GRAPHS; i++)
             if (gDG.draw & (1 << i)) {
-                if (xDebugModeGet() == 9 && (gDG.flags & k_DGSTATE_LEGEND)) {
+                if (xDebugModeGet() == DM_GRAPH && (gDG.flags & k_DGSTATE_LEGEND)) {
                     if (i < 4) {
                         val = gDG.field[i];
                         if ((gDG.flags & k_DGSTATE_SELECT) && i == gDG.pick && (gFrameCount & 0x1F) < 16) {
@@ -1542,7 +1542,7 @@ void xDebugGraphService()
             }
     }
 
-    if (xDebugModeGet() == 9)
+    if (xDebugModeGet() == DM_GRAPH)
         xDebugGraphSort();
 }
 #endif
@@ -1552,7 +1552,7 @@ void xDebugInit()
 #if DEBUG || RELEASE
     sDebugModeData[0].callback = NULL;
     sDebugModeData[0].name = "";
-    sDebugModeData[0].virtualID = 0;
+    sDebugModeData[0].virtualID = DM_NONE;
 
     sDebugModeLimit = 1;
     sDebugModeNextVirtualID = 1;

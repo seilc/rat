@@ -150,7 +150,7 @@ void zCheckpoint::TweakFinishEditCB(const tweak_info&)
     globals.settings.TakeDamage = takeDamage;
 
 #if DEBUG || RELEASE
-    xDebugModeSet(1);
+    xDebugModeSet(DM_PAGE_SELECTOR);
 #endif
     zPad::GetDebugPad()->DisablePad();
 }

@@ -708,13 +708,13 @@ U32 zVarEntryCB_IsVisible(void* context)
 U32 zVarEntryCB_TimerSecondsLeftValue(void* context)
 {
     xTimer* timer = (xTimer*)context;
-    return timer->state == 1 ? (U32)timer->secondsLeft : 0;
+    return timer->state == k_XTIMER_STATE_RUN ? (U32)timer->secondsLeft : 0;
 }
 
 U32 zVarEntryCB_TimerMilliSecondsLeftValue(void* context)
 {
     xTimer* timer = (xTimer*)context;
-    return timer->state == 1 ? (U32)(1000.0f * timer->secondsLeft) : 0;
+    return timer->state == k_XTIMER_STATE_RUN ? (U32)(1000.0f * timer->secondsLeft) : 0;
 }
 
 U32 zVarEntryCB_IsMNUS(void*)

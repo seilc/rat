@@ -378,7 +378,7 @@ void zIncrediSlam::Start(const xMat4x3& _startMat, F32 _hitRadius, S16 _hitPoint
             const zSurfaceProps* sp = (const zSurfaceProps*)surface->moprops;
             if (sp && sp->asset) {
                 U32 surfaceType = sp->asset->surf_type;
-                if (surfaceType == 6) {
+                if (surfaceType == k_ZSURF_TYPE_DIRT) {
                     ec.texture = cfg->decalDirt;
                 } else {
                     ec.texture = cfg->decalConcrete;

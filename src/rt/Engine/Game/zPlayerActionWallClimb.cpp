@@ -26,7 +26,7 @@ namespace
             return false;
         }
         zSurfaceProps* props = (zSurfaceProps*)surface->moprops;
-        return props != NULL && (props->asset->phys_flags & k_ZSURFASSETBASE_CLIMBABLE);
+        return props != NULL && (props->asset->phys_flags & k_ZSURF_CLIMBABLE);
     }
 
     bool RayHitsScene(const xRay3& ray)

@@ -289,7 +289,7 @@ bool IsLedgeGrabbable(xNearFloorPoly& nfpoly)
         return true;
 
     const xSurface* surface = nfpoly.mptr->Surf;
-    return surface && (((zSurfaceProps*)surface->moprops)->asset->phys_flags & k_ZSURFASSETBASE_GRABBABLE);
+    return surface && (((zSurfaceProps*)surface->moprops)->asset->phys_flags & k_ZSURF_GRABBABLE);
 }
 
 void BeforeAnimMatricesWrapper(xAnimPlay* play, xQuat* quat, xVec3* tran, S32 boneCount)

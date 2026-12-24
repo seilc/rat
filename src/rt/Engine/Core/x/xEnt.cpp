@@ -1076,7 +1076,7 @@ void xEntRender(xEnt* ent)
     }
 
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 4 && smcrecs && smcrecs[0].owner && ent->model->Data == smcrecs[0].owner->model->Data)
+    if (xDebugModeGet() == DM_COLLISION && smcrecs && smcrecs[0].owner && ent->model->Data == smcrecs[0].owner->model->Data)
         ent->model->Flags |= ModelInstance_DrawWire;
 
     if (gDrawInvisibleWalls && ent->collModel && ent->model != ent->collModel)
@@ -1096,7 +1096,7 @@ shadow:
 #if DEBUG || RELEASE
 static void xEntRender_DebugInfo(xEnt* ent)
 {
-    if (xDebugModeGet() == 4) {
+    if (xDebugModeGet() == DM_COLLISION) {
         ent->model->Flags &= (U16)~ModelInstance_DrawWire;
         xDrawSetColor(g_PIMP_GOLD);
         xBoundDraw(&ent->bound);
@@ -1106,7 +1106,7 @@ static void xEntRender_DebugInfo(xEnt* ent)
         xBoundDraw(&ent->bound);
     }
 
-    if (xDebugModeGet() == 6 && (ent->miscflags & k_MISC_FLAGS_DEBUG_SELECTED)) {
+    if (xDebugModeGet() == DM_ENT && (ent->miscflags & k_MISC_FLAGS_DEBUG_SELECTED)) {
         xDrawSetColor(g_PIMP_GOLD);
         xBoundDraw(&ent->bound);
         xDrawSetColor(g_ORANGE);
@@ -1547,7 +1547,7 @@ void xEntEndCollide(xEnt* ent, xScene* sc, F32 dt)
         ent->collis->post(ent, sc, dt, ent->collis);
 
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 6 && (ent->miscflags & k_MISC_FLAGS_DEBUG_SELECTED)) {
+    if (xDebugModeGet() == DM_ENT && (ent->miscflags & k_MISC_FLAGS_DEBUG_SELECTED)) {
         F32 sbr = (ent->bound.type == k_XBOUNDTYPE_SPHERE) ? ent->bound.sph.r : 0.7f;
         xVec3 start, end;
         xCollis* coll;
@@ -1991,7 +1991,7 @@ void xEntDebugInit()
 {
     U32 num_xents = MAX_DBG_XENTS;
 
-    xDebugModeRegisterCallback(6, xEntDebugCB);
+    xDebugModeRegisterCallback(DM_ENT, xEntDebugCB);
 
     dbg_num = 0;
     dbg_xents = (xEnt**)xMEMALLOC_L(num_xents * sizeof(xEnt*), 0, eMemMgrTag_Debug, 0, 3903);
@@ -2353,7 +2353,7 @@ static void xEntDebugIPad(xEnt* xent)
 static void xModCollCB();
 static void xModCollInit()
 {
-    xDebugModeRegisterCallback(4, xModCollCB);
+    xDebugModeRegisterCallback(DM_COLLISION, xModCollCB);
 
     mcrecs = (xModCollRec*)xMEMALLOC_L(MAX_MCRECS * sizeof(xModCollRec), 0, eMemMgrTag_Model, 0, 4313);
     num_mcrecs = 0;

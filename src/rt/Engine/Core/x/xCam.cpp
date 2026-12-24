@@ -843,9 +843,9 @@ void xCamDebug::refresh_input()
 {
 #if DEBUG || RELEASE
     switch (xDebugModeGet()) {
-    case 1:
-    case 2:
-    case 13:
+    case DM_PAGE_SELECTOR:
+    case DM_TWEAK_PARAMETERS:
+    case DM_MEMTRACKER:
         dpad.x = dpad.y = 0.0f;
         return;
     }

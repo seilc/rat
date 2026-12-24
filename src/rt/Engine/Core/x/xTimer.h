@@ -4,6 +4,12 @@
 #include "xBase.h"
 #include "xTimerAsset.h"
 
+// xTimer::state
+// GUESSED NAMES
+#define k_XTIMER_STATE_IDLE 0
+#define k_XTIMER_STATE_RUN 1
+#define k_XTIMER_STATE_EXPIRED 2
+
 struct xTimer : xBase
 {
     xTimerAsset* tasset;

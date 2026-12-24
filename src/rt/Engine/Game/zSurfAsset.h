@@ -53,11 +53,37 @@ struct zSurfUVFX
 
 // zSurfAssetBase::phys_flags
 // GUESSED NAMES
-#define k_ZSURFASSETBASE_SLIDE 0x1
-#define k_ZSURFASSETBASE_NOSTAND 0x8
-#define k_ZSURFASSETBASE_OOB 0x10
-#define k_ZSURFASSETBASE_CLIMBABLE 0x40
-#define k_ZSURFASSETBASE_GRABBABLE 0x80
+#define k_ZSURF_SLIDE 0x1
+#define k_ZSURF_NOSTAND 0x8
+#define k_ZSURF_OOB 0x10
+#define k_ZSURF_CLIMBABLE 0x40
+#define k_ZSURF_GRABBABLE 0x80
+
+// zSurfAssetBase::surf_type
+// GUESSED NAMES
+#define k_ZSURF_TYPE_DEFAULT 0
+#define k_ZSURF_TYPE_TILE 1
+#define k_ZSURF_TYPE_CARPET 2
+#define k_ZSURF_TYPE_SHORTGRASS 3
+#define k_ZSURF_TYPE_LONGGRASS 4
+#define k_ZSURF_TYPE_GRAVEL 5
+#define k_ZSURF_TYPE_DIRT 6
+#define k_ZSURF_TYPE_MUD 7
+#define k_ZSURF_TYPE_THORNS 8
+#define k_ZSURF_TYPE_METAL 9
+#define k_ZSURF_TYPE_SHEETMETAL 10
+#define k_ZSURF_TYPE_CONCRETE 11
+#define k_ZSURF_TYPE_MARBLE 12
+#define k_ZSURF_TYPE_STONE 13
+#define k_ZSURF_TYPE_WOOD 14
+#define k_ZSURF_TYPE_SNOW 15
+#define k_ZSURF_TYPE_ICE 16
+#define k_ZSURF_TYPE_SHALLOWWATER 17
+#define k_ZSURF_TYPE_DEEPWATER 18
+#define k_ZSURF_TYPE_TAR 19
+#define k_ZSURF_TYPE_SPECIAL1 20
+#define k_ZSURF_TYPE_DEEPACID 21
+#define k_ZSURF_TYPE_NONE 22
 
 struct zSurfAssetBase : xBaseAsset
 {

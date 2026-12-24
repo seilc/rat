@@ -297,6 +297,28 @@ if ((x) && !((x) > 0.0f) && !((x) < 0.0f)) {    \
 #define xFIX_NAN_ELEM_MSG(x, msg) xFIX_NAN_ELEM_MSG_L(__LINE__, x, msg)
 #define xFIX_NAN_VEC3(v) xFIX_NAN_VEC3_L(__LINE__, v)
 
+// xDebugModeGet, xDebugModeSet, xDebugModeRegisterCallback
+#define DM_NONE 0 // GUESSED NAME
+#define DM_PAGE_SELECTOR 1 // GUESSED NAME
+#define DM_TWEAK_PARAMETERS 2 // GUESSED NAME
+#define DM_PROFILER 3
+#define DM_COLLISION 4
+#define DM_COMPONENTS 5 // GUESSED NAME
+#define DM_ENT 6
+#define DM_SHADOW 7
+#define DM_SND 8
+#define DM_GRAPH 9
+#define DM_PAR 10
+#define DM_RENDER 11
+#define DM_MEM 12
+#define DM_MEMTRACKER 13 // GUESSED NAME
+#define DM_VRAM 14
+#define DM_PAD 15
+#define DM_LENSFLARE 16 // GUESSED NAME
+#define DM_MODEL 17 // GUESSED NAME
+#define DM_MOVIE 18 // GUESSED NAME
+#define DM_FONTPERF 19 // GUESSED NAME
+
 typedef void(*xDebugModeCallback)(); // GUESSED NAME
 
 void xDebugValidateFailed();

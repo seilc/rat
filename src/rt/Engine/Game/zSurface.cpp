@@ -247,7 +247,7 @@ U32 zSurfaceGetSlide(const xSurface* surf)
     if (surf->moprops) {
         zSurfAssetIN* sass = ((zSurfaceProps*)surf->moprops)->asset;
         xASSERT(sass);
-        return sass->phys_flags & k_ZSURFASSETBASE_SLIDE;
+        return sass->phys_flags & k_ZSURF_SLIDE;
     }
 
     return 0;
@@ -258,7 +258,7 @@ bool zSurfaceOutOfBounds(const xSurface& s)
     if (s.moprops) {
         zSurfAssetIN* a = ((zSurfaceProps*)s.moprops)->asset;
         xASSERT_L(358, a);
-        return (a->phys_flags & k_ZSURFASSETBASE_OOB) != 0;
+        return (a->phys_flags & k_ZSURF_OOB) != 0;
     }
     return false;
 }
@@ -296,7 +296,7 @@ U32 zSurfaceGetStandOn(const xSurface* surf)
     if (surf->moprops) {
         zSurfAssetIN* sass = ((zSurfaceProps*)surf->moprops)->asset;
         xASSERT_L(448, sass);
-        return !(sass->phys_flags & k_ZSURFASSETBASE_NOSTAND);
+        return !(sass->phys_flags & k_ZSURF_NOSTAND);
     }
     return 1;
 }
@@ -515,73 +515,73 @@ void zSurfaceGetName(S32 type, char* buffer)
     buffer[0] = '\0';
 
     switch (type) {
-    case 0:
+    case k_ZSURF_TYPE_DEFAULT:
         strcpy(buffer, "DEFAULT");
         break;
-    case 1:
+    case k_ZSURF_TYPE_TILE:
         strcpy(buffer, "TILE");
         break;
-    case 2:
+    case k_ZSURF_TYPE_CARPET:
         strcpy(buffer, "CARPET");
         break;
-    case 3:
+    case k_ZSURF_TYPE_SHORTGRASS:
         strcpy(buffer, "SHORTGRASS");
         break;
-    case 4:
+    case k_ZSURF_TYPE_LONGGRASS:
         strcpy(buffer, "LONGGRASS");
         break;
-    case 5:
+    case k_ZSURF_TYPE_GRAVEL:
         strcpy(buffer, "GRAVEL");
         break;
-    case 6:
+    case k_ZSURF_TYPE_DIRT:
         strcpy(buffer, "DIRT");
         break;
-    case 7:
+    case k_ZSURF_TYPE_MUD:
         strcpy(buffer, "MUD");
         break;
-    case 8:
+    case k_ZSURF_TYPE_THORNS:
         strcpy(buffer, "THORNS");
         break;
-    case 9:
+    case k_ZSURF_TYPE_METAL:
         strcpy(buffer, "METAL");
         break;
-    case 10:
+    case k_ZSURF_TYPE_SHEETMETAL:
         strcpy(buffer, "SHEETMETAL");
         break;
-    case 11:
+    case k_ZSURF_TYPE_CONCRETE:
         strcpy(buffer, "CONCRETE");
         break;
-    case 12:
+    case k_ZSURF_TYPE_MARBLE:
         strcpy(buffer, "MARBLE");
         break;
-    case 13:
+    case k_ZSURF_TYPE_STONE:
         strcpy(buffer, "STONE");
         break;
-    case 14:
+    case k_ZSURF_TYPE_WOOD:
         strcpy(buffer, "WOOD");
         break;
-    case 15:
+    case k_ZSURF_TYPE_SNOW:
         strcpy(buffer, "SNOW");
         break;
-    case 16:
+    case k_ZSURF_TYPE_ICE:
         strcpy(buffer, "ICE");
         break;
-    case 17:
+    case k_ZSURF_TYPE_SHALLOWWATER:
         strcpy(buffer, "SHALLOWWATER");
         break;
-    case 18:
+    case k_ZSURF_TYPE_DEEPWATER:
         strcpy(buffer, "DEEPWATER");
         break;
-    case 19:
+    case k_ZSURF_TYPE_TAR:
         strcpy(buffer, "TAR");
         break;
-    case 20:
+    case k_ZSURF_TYPE_SPECIAL1:
         strcpy(buffer, "SPECIAL1");
         break;
-    case 21:
+    case k_ZSURF_TYPE_DEEPACID:
         strcpy(buffer, "DeepAcid");
         break;
-    case 22:
+    case k_ZSURF_TYPE_NONE:
         strcpy(buffer, "NONE");
         break;
     default:

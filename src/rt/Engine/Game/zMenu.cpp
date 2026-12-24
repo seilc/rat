@@ -307,7 +307,7 @@ U32 zMenuLoop(S32 force_draw_black)
         xTRCUpdate(0);
 
 #if DEBUG || RELEASE
-        if (xDebugModeGet() == 2)
+        if (xDebugModeGet() == DM_TWEAK_PARAMETERS)
             xDebugTweakUpdate(time_elapsed);
 #endif
         xDrawBegin();
@@ -336,7 +336,7 @@ U32 zMenuLoop(S32 force_draw_black)
         xDebugUpdate();
 
 #if DEBUG || RELEASE
-        if (xDebugModeGet() == 2)
+        if (xDebugModeGet() == DM_TWEAK_PARAMETERS)
             xDebugTweakRender();
 #endif
         if (draw_black) {

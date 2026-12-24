@@ -203,7 +203,7 @@ S32 xShadowCameraCreate()
     if (!SetupShadow())
         return FALSE;
 #if DEBUG || RELEASE
-    xDebugModeRegisterCallback(7, xShadowDebug);
+    xDebugModeRegisterCallback(DM_SHADOW, xShadowDebug);
 #endif
 
     return TRUE;
@@ -495,7 +495,7 @@ void xShadowReceiveShadow(xEnt* ent, F32 shadowFactor, S32 shadowMode, RwMatrix*
                             }
 
 #if DEBUG || RELEASE
-                            if (xDebugModeGet() == 7)
+                            if (xDebugModeGet() == DM_SHADOW)
                                 xprintf("ent shadow tris:  %d\n", geom->numTriangles);
 #endif
                         }
@@ -983,7 +983,7 @@ void GCRestoreFrameBuffer()
     if ((S32)oldTextureFilter >= 1)
         RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, oldTextureFilter);
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 7) {
+    if (xDebugModeGet() == DM_SHADOW) {
         xDrawSetColor(255, 255, 255);
         xDrawLine2D(size, 2.0f + size, size, 18.0f + size);
         xDrawLine2D(2.0f + size, size, 18.0f + size, size);
@@ -1605,7 +1605,7 @@ void xShadowVertical_DrawCache(xShadowCache* cache, F32 shadowFactor, F32 fadeDi
 
     xRenderStateBlendModesSet(rwBLENDSRCALPHA, rwBLENDINVSRCALPHA);
 #if DEBUG
-    if (xDebugModeGet() == 7)
+    if (xDebugModeGet() == DM_SHADOW)
         xprintf("shadow tris:  %d\n", ShadowNumTriangles);
 #endif
 }

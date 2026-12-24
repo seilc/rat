@@ -782,9 +782,9 @@ void zCombatEffects::hit_effect(const zCombatAttack* runningAttack, xSurface* su
         U32 hitSurfaceType = 0;
         if (sp && sp->asset) {
             U32 surfaceType = sp->asset->surf_type;
-            if (surfaceType == 9 || surfaceType == 10) {
+            if (surfaceType == k_ZSURF_TYPE_METAL || surfaceType == k_ZSURF_TYPE_SHEETMETAL) {
                 hitSurfaceType = 1;
-            } else if (surfaceType == 13 || surfaceType == 12 || surfaceType == 11) {
+            } else if (surfaceType == k_ZSURF_TYPE_STONE || surfaceType == k_ZSURF_TYPE_MARBLE || surfaceType == k_ZSURF_TYPE_CONCRETE) {
                 hitSurfaceType = 2;
             }
         } else if (target && target->baseType == eBaseTypeNPC) {

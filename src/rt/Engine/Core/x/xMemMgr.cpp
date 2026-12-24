@@ -176,7 +176,7 @@ void xMemInit()
     gActiveHeap = 0;
 
 #if DEBUG || RELEASE
-    xDebugModeRegisterCallback(0xC, xMemDebugModeCB);
+    xDebugModeRegisterCallback(DM_MEM, xMemDebugModeCB);
     xMemMgrUsageTrackerInit();
 #endif
 
@@ -376,7 +376,7 @@ void xMemMgrUsageTrackerInit()
     }
 
     strcpy(xglobals->MemTrackLogFileName, "memtracklog.txt");
-    xDebugModeRegisterCallback(0xD, xMemMgrUsageTrackerCB);
+    xDebugModeRegisterCallback(DM_MEMTRACKER, xMemMgrUsageTrackerCB);
 }
 void xMemMgrUsageTrackerShutdown()
 {

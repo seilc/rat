@@ -725,7 +725,7 @@ void zPlayer::StoreCheckPoint(const zPlayerCheckPoint& theCheckPoint)
 #if DEBUG || RELEASE
 void zPlayer::Update_SlowMotion(F32)
 {
-    if (xDebugModeGet() == 2 || xDebugModeGet() == 1)
+    if (xDebugModeGet() == DM_TWEAK_PARAMETERS || xDebugModeGet() == DM_PAGE_SELECTOR)
         return;
 
     if (zPad::GetDebugPad()->Pressed(k_XPAD_DOWN)) {

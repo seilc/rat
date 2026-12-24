@@ -94,12 +94,12 @@ void zPlayerActionWallRun::Move(xScene* s, F32 dt, xEntFrame* frame)
 
 void zPlayerActionWallRun::Reset()
 {
-    mountState = 0;
+    mountState = k_ZPLAYERACTIONWALLRUN_MOUNT_NONE;
 }
 
 void zPlayerActionWallRun::Begin()
 {
-    mountState = 0;
+    mountState = k_ZPLAYERACTIONWALLRUN_MOUNT_NONE;
     fall = false;
     facingCorrectDir = false;
     player->Set_gravityDisabled();
@@ -113,13 +113,13 @@ void zPlayerActionWallRun::End()
 U32 zPlayerActionWallRun::StartLeftCheck(xAnimTransition*, xAnimSingle* anim)
 {
     transitionFromID = anim->State->ID;
-    return mountState == 1;
+    return mountState == k_ZPLAYERACTIONWALLRUN_MOUNT_LEFT;
 }
 
 U32 zPlayerActionWallRun::StartRightCheck(xAnimTransition*, xAnimSingle* anim)
 {
     transitionFromID = anim->State->ID;
-    return mountState == 2;
+    return mountState == k_ZPLAYERACTIONWALLRUN_MOUNT_RIGHT;
 }
 
 U32 zPlayerActionWallRun::FallCheck(xAnimTransition*, xAnimSingle*)
@@ -182,9 +182,9 @@ void zPlayerActionWallRun::NotifyCollision(const xVec3& currentDir, const Sphere
     targetAngle = xatan2(wallRight.x, wallRight.z);
 
     if (wallRight.dot(facingDir) > 0.0f) {
-        mountState = 2;
+        mountState = k_ZPLAYERACTIONWALLRUN_MOUNT_RIGHT;
     } else {
-        mountState = 1;
+        mountState = k_ZPLAYERACTIONWALLRUN_MOUNT_LEFT;
         targetAngle -= M_PI;
     }
 }

@@ -678,8 +678,8 @@ void zCompLogicAnimViewer::AddAllTweaks()
         }
     }
 
-    if (xDebugModeGet() != 2)
-        xDebugModeSet(2);
+    if (xDebugModeGet() != DM_TWEAK_PARAMETERS)
+        xDebugModeSet(DM_TWEAK_PARAMETERS);
 #endif
 }
 

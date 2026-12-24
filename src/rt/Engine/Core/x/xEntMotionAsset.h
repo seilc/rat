@@ -46,6 +46,16 @@ enum xEntMotionMechFlags // GUESSED NAME
     k_XENTMOTIONMECH_ONCE = 0x2
 };
 
+// xEntMotionMechData::sld_axis, rot_axis, scale_axis
+// GUESSED NAMES
+#define k_XENTMOTIONMECH_AXIS_X 0
+#define k_XENTMOTIONMECH_AXIS_Y 1
+#define k_XENTMOTIONMECH_AXIS_Z 2
+#define k_XENTMOTIONMECH_AXIS_XY 3
+#define k_XENTMOTIONMECH_AXIS_XZ 4
+#define k_XENTMOTIONMECH_AXIS_YZ 5
+#define k_XENTMOTIONMECH_AXIS_XYZ 6
+
 struct xEntMotionERData
 {
     xVec3 ret_pos;

@@ -609,11 +609,11 @@ void zHumanVehiclePlayerDrive::SphereCollision(const xVec3* pNewPosition, const 
 
             U32 surfaceType = pSurfaceProps->asset->surf_type;
             DECOMP_FORCEVREGS((U32)pSurfaceProps->asset->surf_type);
-            if (surfaceType == 16) {
+            if (surfaceType == k_ZSURF_TYPE_ICE) {
                 pCurrentSurface = &surfaceDescriptors[1];
                 collisionTypes[1] = 1;
             }
-            else if (surfaceType == 19) {
+            else if (surfaceType == k_ZSURF_TYPE_TAR) {
                 pCurrentSurface = &surfaceDescriptors[2];
                 collisionTypes[2] = 1;
             }

@@ -170,7 +170,7 @@ static bool IsEntityGrabbable(xEnt* ent)
 
     zSurfaceProps* props = (zSurfaceProps*)ent->model->Surf->moprops;
 
-    return (props->asset->phys_flags & k_ZSURFASSETBASE_GRABBABLE) != 0;
+    return (props->asset->phys_flags & k_ZSURF_GRABBABLE) != 0;
 }
 
 void zGridUpdateEnt(xEnt* ent)

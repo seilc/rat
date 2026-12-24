@@ -527,7 +527,7 @@ S32 xEntBoulder_KilledBySurface(xEntBoulder* ent, xScene*, F32)
                         }
                     }
                     if (ent->basset->flags & k_XENTBOULDERASSET_KILLED_BY_OOB) {
-                        if (prop->asset->phys_flags & k_ZSURFASSETBASE_OOB) {
+                        if (prop->asset->phys_flags & k_ZSURF_OOB) {
                             zEntEvent(ent, eEventKill);
                             return TRUE;
                         }

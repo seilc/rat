@@ -21,9 +21,9 @@ static xBase* zTimeDebugModeIteratorCB(xBase* b, zScene* s, void*)
 
     xprintf("%s %s (sec=%f)\n",
             zSceneGetName(t),
-            t->state == 1 ? "Run"
-                : t->state == 2 ? "Expired"
-                : t->state == 0 ? "Idle"
+            t->state == k_XTIMER_STATE_RUN ? "Run"
+                : t->state == k_XTIMER_STATE_EXPIRED ? "Expired"
+                : t->state == k_XTIMER_STATE_IDLE ? "Idle"
                 : "???",
             t->secondsLeft);
     return b;
