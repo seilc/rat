@@ -7,9 +7,6 @@
 #include "xSpline.h"
 #include "zCombatSystem.h"
 #include "zCommonPlayer.h"
-#include "zPlayerContainer.h"
-
-#include <stdio.h>
 
 namespace zNPC {
 

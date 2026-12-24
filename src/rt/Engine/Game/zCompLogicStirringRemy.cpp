@@ -1,16 +1,12 @@
 #include "xCommon.h"
 #include "zCompLogicStirringRemy.h"
 
-#include "xDebugTweak.h"
 #include "xMovePoint.h"
 #include "xPad.h"
-#include "xString.h"
 #include "zCompSteeringBasic.h"
 #include "zEvent.h"
 #include "zICompNPCEntity.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 class zMovePoint;
 

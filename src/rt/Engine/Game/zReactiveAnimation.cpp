@@ -1,15 +1,7 @@
 #include "xCommon.h"
 #include "zReactiveAnimation.h"
 
-#include "xAnim.h"
-#include "xBound.h"
-#include "xDebugTweak.h"
-#include "xEvent.h"
 #include "xGrid.h"
-#include "xModel.h"
-#include "xModelBucket.h"
-#include "xSndMgr.h"
-#include "xString.h"
 #include "xstransvc.h"
 #include "xTableAsset.h"
 #include "zFire.h"
@@ -18,9 +10,6 @@
 #include "zPlayer.h"
 #include "zEvent.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_ACTIVITIES 64 // GUESSED NAME
 

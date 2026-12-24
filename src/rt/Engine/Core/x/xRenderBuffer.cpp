@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "xRenderBuffer.h"
 
-#include "iCamera.h"
-
 iRenderArrays gRenderArr;
 iRenderInput gRenderBuffer;
 i2dQuadBuffer* gQuadBuffer;

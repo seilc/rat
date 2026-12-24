@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zPlayerLocationPlatform.h"
 
-#include "xEnt.h"
 #include "xGlobals.h"
 #include "xPad.h"
 #include "zINPC.h"

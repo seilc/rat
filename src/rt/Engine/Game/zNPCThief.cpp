@@ -1,9 +1,7 @@
 #include "xCommon.h"
 #include "zNPCThief.h"
 
-#include "xDebugTweak.h"
 #include "xEntMotion.h"
-#include "xGroup.h"
 #include "xHud.h"
 #include "xMovePoint.h"
 #include "zCarryableObject.h"
@@ -11,14 +9,11 @@
 #include "zComponentPool.h"
 #include "zCommonPlayer.h"
 #include "zCompSteeringBasic.h"
-#include "zGlobals.h"
 #include "zICompNPCEntity.h"
 #include "zNPCAssetThief.h"
-#include "zPlayer.h"
 #include "zScene.h"
 
 #include <float.h>
-#include <stdio.h>
 
 // GUESSED NAMES
 enum eThiefState

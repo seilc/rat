@@ -8,8 +8,6 @@
 #include "xDebugTweak.h"
 #include "zVar.h"
 
-#include <string.h>
-
 namespace {
 
 F32 subtitleFontWidth = 20.0f;

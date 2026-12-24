@@ -3,14 +3,9 @@
 
 #include "xGlobals.h"
 #include "xPad.h"
-#include "xString.h"
-#include "xScene.h"
 #include "iAsync.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 enum
 {

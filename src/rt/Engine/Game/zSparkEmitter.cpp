@@ -3,25 +3,17 @@
 
 #include "containers.h"
 #include "xCam.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xEvent.h"
 #include "xFont.h"
 #include "xGlobals.h"
 #include "xLight.h"
 #include "xLightEffect.h"
-#include "xRand.h"
-#include "xScene.h"
-#include "xSndMgr.h"
 #include "xSpacePartitionTree.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zHashes.h"
 #include "zParticleCustom.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 namespace
 {

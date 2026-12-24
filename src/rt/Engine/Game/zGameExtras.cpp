@@ -17,8 +17,6 @@
 
 #include "decomp.h"
 
-#include <string.h>
-
 #define CHEAT_COUNT 16 // GUESSED NAME
 
 struct EGGItem;

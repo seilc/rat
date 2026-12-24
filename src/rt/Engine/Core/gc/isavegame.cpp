@@ -3,22 +3,14 @@
 
 #include "containers.h"
 #include "xFile.h"
-#include "xMath.h"
 #include "xPad.h"
-#include "xRegionSupport.h"
 #include "xstransvc.h"
 #include "xSndMgr.h"
-#include "xutil.h"
-#include "iFile.h"
 #include "iTRC.h"
 #include "zGlobals.h"
 #include "zMain.h"
 
 #include "decomp.h"
-
-#include <dolphin.h>
-#include <stdio.h>
-#include <string.h>
 
 #define ISG_MAXSTR_SAVENAME 32
 // GUESSED NAMES

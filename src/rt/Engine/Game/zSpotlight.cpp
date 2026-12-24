@@ -2,23 +2,15 @@
 #include "zSpotlight.h"
 
 #include "xCollide.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xEvent.h"
 #include "xFXHighDynamicRange.h"
 #include "xIM.h"
-#include "xLightKit.h"
 #include "xLightVolume.h"
 #include "xMemory.h"
-#include "xModel.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "iAsync.h"
-#include "iDraw.h"
-#include "zBase.h"
 #include "zCam.h"
 #include "zEvent.h"
 #include "zGlobals.h"
@@ -26,9 +18,6 @@
 #include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <stdlib.h>
 
 xColor warnAuraColor = { 0x32, 0x32, 0x32, 0x32 };
 xColor warnLightColor = { 0x64, 0x64, 0x64, 0x80 };

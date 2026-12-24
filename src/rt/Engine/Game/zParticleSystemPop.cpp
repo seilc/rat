@@ -2,15 +2,9 @@
 #include "zParticleSystemPop.h"
 
 #include "containers.h"
-#include "xColor.h"
 #include "xFont.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
 #include "zParticleLocator.h"
-
-#include <stdio.h>
 
 enum
 {

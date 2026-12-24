@@ -2,16 +2,11 @@
 #include "zNPCCommon.h"
 
 #include "iCamera.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEvent.h"
 #include "xModelAsset.h"
 #include "xMovePoint.h"
 #include "xPlatformAsset.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "zCheat.h"
-#include "zCombat.h"
 #include "zCombatSystem.h"
 #include "zCam.h"
 #include "zCommonPlayer.h"
@@ -19,25 +14,17 @@
 #include "zSparkEmitter.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"
-#include "zGlobals.h"
 #include "zGoo.h"
 #include "zGrid.h"
 #include "zMeshNavigation.h"
-#include "zNPC.h"
 #include "zNPCCommonBehavior.h"
-#include "zNPCMgr.h"
-#include "zNPCMove.h"
 #include "zNPCNavigation.h"
 #include "zPlatform.h"
-#include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
 #include "zTransient.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 static xTWEAKABLE bool DRAW_ANIM_PHYSICS = false;
 

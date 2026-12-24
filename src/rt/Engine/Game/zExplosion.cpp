@@ -1,24 +1,16 @@
 #include "xCommon.h"
 #include "zExplosion.h"
 
-#include "iFile.h"
-#include "iSnd.h"
 #include "xDebugTweak.h"
 #include "xDecal.h"
 #include "xDraw.h"
 #include "xFile.h"
 #include "xFXHighDynamicRange.h"
 #include "xIni.h"
-#include "xMath.h"
 #include "xPtankPool.h"
-#include "xRand.h"
 #include "xScreenWarp.h"
 #include "xScrFx.h"
-#include "xSndMgr.h"
-#include "xSpacePartitionTree.h"
-#include "xString.h"
 #include "xTransient.h"
-#include "xutil.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zPlayer.h"
@@ -26,10 +18,6 @@
 #include "zTransient.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 namespace {
     const char ini_filename[] = "EXPLODE.INI";

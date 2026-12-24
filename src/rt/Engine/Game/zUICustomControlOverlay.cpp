@@ -2,14 +2,12 @@
 #include "zUICustomControlOverlay.h"
 
 #include "xFile.h"
-#include "xMath.h"
 #include "xRenderState.h"
 #include "xString.h"
 #include "xTextAsset.h"
 #include "zEvent.h"
 #include "zMain.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUICustomOptionsManager.h"
 #include "zUIText.h"
 

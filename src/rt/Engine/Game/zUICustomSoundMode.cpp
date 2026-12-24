@@ -5,12 +5,9 @@
 #include "xEvent.h"
 #include "xFont.h"
 #include "xPad.h"
-#include "xSnd.h"
-#include "xString.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUIText.h"
 
 zUICustomSoundMode* pUICustomSoundMode;

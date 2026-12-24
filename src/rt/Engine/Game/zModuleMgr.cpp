@@ -3,7 +3,6 @@
 
 #include "containers.h"
 #include "xFont.h"
-#include "xordarray.h"
 #include "xPad.h"
 #include "zCutsceneMgr.h"
 #include "zGame.h"

@@ -3,9 +3,7 @@
 
 #include "containers.h"
 #include "xEnt.h"
-#include "xPad.h"
 #include "xPtankPool.h"
-#include "zPlayerContainer.h"
 
 #include "decomp.h"
 

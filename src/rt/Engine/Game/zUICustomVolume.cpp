@@ -1,16 +1,10 @@
 #include "xCommon.h"
 #include "zUICustomVolume.h"
 
-#include "xDebugTweak.h"
 #include "xGroup.h"
-#include "xSndMgr.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUIImage.h"
-
-#include <stdio.h>
 
 xTWEAKABLE xColor VOLUME_ACTIVE_COLOR = { 0x62, 0xD8, 0xFF, 0xFF };
 xTWEAKABLE F32 VOLUME_WIDTH_PERCENTAGE = 0.6f;

@@ -3,18 +3,15 @@
 
 #include "xPad.h"
 #include "xPtankPool.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zSaveLoad.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUICustomStatsScreen.h"
 #include "zUICustomSysMessage.h"
 #include "zUIIncredibles.h"
 #include "zUIMgr.h"
-#include "zUIText.h"
 
 namespace {
 bool lastSceneWasAlreadyCompleted;

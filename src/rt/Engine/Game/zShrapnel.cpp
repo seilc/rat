@@ -1,23 +1,14 @@
 #include "xCommon.h"
 #include "zShrapnel.h"
 
-#include "xClumpColl.h"
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xFX.h"
 #include "xFile.h"
 #include "xFont.h"
 #include "xLight.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xRand.h"
 #include "xScreenWarp.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zAutoTweak.h"
-#include "zEnv.h"
-#include "zFire.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zLightning.h"
@@ -27,8 +18,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 #define MAX_FRAGS 150 // GUESSED NAME
 

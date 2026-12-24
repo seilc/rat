@@ -7,14 +7,11 @@
 #include "xFXHighDynamicRange.h"
 #include "xPTankPool.h"
 #include "xSpacePartitionTree.h"
-#include "xutil.h"
 #include "zEvent.h"
 #include "zParSys.h"
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 enum ptank_render_mode_enum
 {

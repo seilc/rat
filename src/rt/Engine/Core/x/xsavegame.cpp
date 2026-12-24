@@ -6,9 +6,6 @@
 
 #include "decomp.h"
 
-#include <stdio.h>
-#include <string.h>
-
 // GUESSED NAMES, except XSG_STG_INIT, XSG_STG_ABORT
 #define XSG_STG_INIT (1<<0)
 #define XSG_STG_LOADCLT (1<<1)

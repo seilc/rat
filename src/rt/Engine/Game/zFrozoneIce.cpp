@@ -1,20 +1,14 @@
 #include "xCommon.h"
 #include "zFrozoneIce.h"
 
-#include "iFile.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xFX.h"
 #include "xFile.h"
 #include "xIM.h"
-#include "xMath.h"
 #include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xRenderState.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "zCineFXShared.h"
 #include "zCutsceneMgr.h"
 #include "zFrostEffect.h"
@@ -24,9 +18,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_RECORDS 1024 // GUESSED NAME
 

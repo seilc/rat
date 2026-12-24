@@ -5,26 +5,20 @@
 #include "zMovePoint.h"
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
-#include "xGroup.h"
-#include "xRand.h"
 #include "xShadow.h"
 #include "xSurface.h"
-#include "xUpdateCull.h"
 #include "zCollGeom.h"
 #include "zEntButton.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zGrid.h"
 #include "zNPCCommon.h"
-#include "zPad.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zShrapnel.h"
 #include "zSurface.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 static xEntCollis sBoulderCollis;
 

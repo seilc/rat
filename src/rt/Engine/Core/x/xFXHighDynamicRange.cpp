@@ -2,18 +2,10 @@
 #include "xFXHighDynamicRange.h"
 
 #include "containers.h"
-#include "xDebugTweak.h"
-#include "xColor.h"
-#include "xMath.h"
-#include "xPad.h"
 #include "xPtankPool.h"
 #include "xRenderState.h"
-#include "iDebug.h"
-#include "iDraw.h"
 #include "iSystem.h"
 #include "zRenderState.h"
-
-#include <stdio.h>
 
 #define MAX_TEXDATA 8 // GUESSED NAME
 

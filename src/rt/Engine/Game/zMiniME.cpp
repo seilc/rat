@@ -1,18 +1,11 @@
 #include "xCommon.h"
 #include "zMiniME.h"
 
-#include "iFile.h"
-#include "iTime.h"
-#include "xColor.h"
 #include "xDraw.h"
-#include "xEvent.h"
 #include "xFile.h"
 #include "xIni.h"
-#include "xMath.h"
 #include "xPtankPool.h"
 #include "xRenderState.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zEvent.h"
 #include "zHashes.h"
 #include "zMain.h"
@@ -21,9 +14,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdlib.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define zMINIME_PRINT

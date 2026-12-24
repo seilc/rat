@@ -2,12 +2,8 @@
 #include "xCamFollow.h"
 
 #include "containers.h"
-#include "xCollideFast.h"
 #include "xCollideSweptSphere.h"
-#include "xEnt.h"
 #include "xPtankPool.h"
-#include "xScene.h"
-#include "zPlayerContainer.h"
 
 #include "decomp.h"
 

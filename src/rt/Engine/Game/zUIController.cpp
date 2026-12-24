@@ -6,8 +6,6 @@
 #include "xPad.h"
 #include "zPlayerContainer.h"
 
-#include <new>
-
 void zUIController::DoInit()
 {
     zUI::DoInit();

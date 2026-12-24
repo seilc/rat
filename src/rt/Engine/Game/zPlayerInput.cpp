@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zPlayerInput.h"
 
-#include "xMath.h"
-
 xTWEAKABLE U32 BUTTON_JUMP = k_XPAD_A;
 xTWEAKABLE U32 BUTTON_ACTION_MOVE = k_XPAD_D;
 xTWEAKABLE U32 BUTTON_CONTEXT_MOVE = k_XPAD_B;

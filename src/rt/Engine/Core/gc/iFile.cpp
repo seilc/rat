@@ -7,13 +7,7 @@
 #include "xString.h"
 #include "xTRC.h"
 #include "xutil.h"
-#include "iDebug.h"
-#include "iTRC.h"
 #include "zMain.h"
-
-#include <rwcore.h>
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_FILE_QUEUE 4 // GUESSED NAME
 

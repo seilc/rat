@@ -6,14 +6,8 @@
 #include "xEnt.h"
 #include "xPad.h"
 #include "xstransvc.h"
-#include "xSndMgr.h"
-#include "iDebug.h"
-#include "iFile.h"
-#include "iModel.h"
 #include "zAssetTypes.h"
 #include "zPlayerContainer.h"
-
-#include <string.h>
 
 U32 read_sizzze;
 

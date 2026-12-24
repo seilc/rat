@@ -1,12 +1,8 @@
 #include "xCommon.h"
 #include "zConversation.h"
 
-#include "xDebugTweak.h"
-#include "xSndMgr.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zLightWeight.h"
 #include "zPlayer.h"
 #include "zScene.h"
 

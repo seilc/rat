@@ -6,12 +6,8 @@
 #include "xPad.h"
 #include "xRand.h"
 #include "xstransvc.h"
-#include "xbinio.h"
-#include "iFile.h"
 #include "xFMV.h"
 #include "zAssetTypes.h"
-
-#include <string.h>
 
 namespace {
 

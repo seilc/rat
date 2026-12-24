@@ -4,24 +4,14 @@
 #include "xCounter.h"
 #include "xEnt.h"
 #include "xEntMotion.h"
-#include "xFont.h"
 #include "xHud.h"
-#include "xRegionSupport.h"
-#include "xSnd.h"
-#include "xSndMgr.h"
-#include "xString.h"
 #include "xTRC.h"
 #include "xTextAsset.h"
 #include "xTimer.h"
-#include "xsavegame.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "iSystem.h"
 #include "zCommonPlayer.h"
-#include "zConfiguration.h"
 #include "zCutsceneMgr.h"
 #include "zEconomics.h"
-#include "zGlobals.h"
 #include "zHashes.h"
 #include "zMain.h"
 #include "zMenu.h"
@@ -32,10 +22,6 @@
 #include "zUIIncredibles.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 U32 zVarEntryCB_IsSignedIn(void*) { return 0; }
 U32 zVarEntryCB_PendingFriendRequest(void*) { return 0; }

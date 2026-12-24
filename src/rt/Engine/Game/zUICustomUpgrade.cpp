@@ -5,19 +5,14 @@
 #include "xEvent.h"
 #include "xFile.h"
 #include "xHud.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "zCommonPlayer.h"
 #include "zDispatcher.h"
 #include "zEvent.h"
-#include "zGlobals.h"
-#include "zPortal.h"
 #include "zScene.h"
 #include "zUIText.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
 
 namespace {
 zUICustomUpgrade* pCustomUpgradesColumns[2]; // UNUSED

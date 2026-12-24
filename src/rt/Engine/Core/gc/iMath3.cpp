@@ -4,8 +4,6 @@
 #include "xMath2.h"
 #include "xOutputMgr.h"
 
-#include <string.h>
-
 struct xTri3
 {
     xVec3 p1;

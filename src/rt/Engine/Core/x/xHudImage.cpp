@@ -3,17 +3,12 @@
 
 #include "xEnt.h"
 #include "xHudAsset.h"
-#include "xDebugTweak.h"
 #include "xFont.h"
-#include "xMath.h"
-#include "xRand.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
 #include "xScrFx.h"
-#include "xstransvc.h"
 #include "zMain.h"
 #include "iDraw.h"
-#include "iMath.h"
 
 #include "decomp.h"
 

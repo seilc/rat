@@ -4,18 +4,13 @@
 #include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xIM.h"
-#include "xMath.h"
-#include "xRand.h"
 #include "xRenderState.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
-
-#include <string.h>
 
 // GUESSED NAMES
 #define MAX_RASTERS 32

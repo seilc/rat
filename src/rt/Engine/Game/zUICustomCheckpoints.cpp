@@ -4,15 +4,12 @@
 #include "i2dQuadBuffer.h"
 #include "xDebugTweak.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
 #include "xstransvc.h"
 #include "zMain.h"
 #include "zRenderState.h"
 #include "zUI.h"
-
-#include <stdio.h>
 
 #define MAX_CHECKPOINTS 8 // GUESSED NAME
 

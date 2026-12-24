@@ -2,18 +2,11 @@
 #include "zMiniGameDefendTheBasePlayer.h"
 
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xModel.h"
-#include "xString.h"
 #include "zCam.h"
 #include "zGlobals.h"
 #include "zMiniGameDefendTheBase.h"
-#include "zMiniGameManager.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 namespace
 {

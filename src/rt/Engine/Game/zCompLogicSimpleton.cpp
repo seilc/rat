@@ -1,15 +1,12 @@
 #include "xCommon.h"
 #include "zCompLogicSimpleton.h"
 
-#include "xEvent.h"
 #include "xGrid.h"
 #include "xMovePoint.h"
-#include "xstransvc.h"
 #include "zAnimCustom.h"
 #include "zAnimListAsset.h"
 #include "zCompSteeringBasic.h"
 #include "zEvent.h"
-#include "zICompNPCEntity.h"
 #include "zINPC.h"
 #include "zPlayer.h"
 

@@ -6,7 +6,6 @@
 #include "zGame.h"
 #include "zGlobals.h"
 #include "zScene.h"
-#include "xutil.h"
 #include "zMenu.h"
 
 #include "decomp.h"

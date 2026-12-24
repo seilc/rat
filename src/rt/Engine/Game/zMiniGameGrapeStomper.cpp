@@ -1,24 +1,14 @@
 #include "xCommon.h"
 #include "zMiniGameGrapeStomper.h"
 
-#include "xAnim.h"
 #include "xDecal.h"
-#include "xGroup.h"
-#include "xMath.h"
-#include "xRand.h"
-#include "xSndMgr.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zMiniGameGrapeStomperPlayer.h"
-#include "zMiniGameManager.h"
 #include "zScene.h"
 #include "zShrapnel.h"
 #include "zTextBox.h"
 #include "zUIImage.h"
-
-#include <stdio.h>
 
 #define NUM_DECAL_TEXTURES 3 // GUESSED NAME
 

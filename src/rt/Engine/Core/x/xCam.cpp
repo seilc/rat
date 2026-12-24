@@ -5,10 +5,6 @@
 #include "xCamTransition.h"
 #include "xDraw.h"
 #include "xGlobals.h"
-#include "containers.h"
-#include "xScene.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "zAutoTweak.h"
 #include "zGlobals.h"
 #include "zMain.h"
@@ -16,8 +12,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
 
 #if DEBUG || RELEASE
 bool gxCamShowDebugMessages;

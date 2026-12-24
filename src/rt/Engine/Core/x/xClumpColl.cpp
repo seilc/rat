@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "xClumpColl.h"
 
-#include "xMath.h"
-
 #include "decomp.h"
 
 #include <rtintsec.h>

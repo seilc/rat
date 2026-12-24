@@ -10,7 +10,6 @@
 #include "xRenderState.h"
 #include "xstransvc.h"
 #include "xTRC.h"
-#include "xutil.h"
 #include "zEvent.h"
 #include "zGame.h"
 #include "zGlobals.h"

@@ -3,19 +3,12 @@
 
 #include "xBound.h"
 #include "xDebugGraph.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEnt.h"
 #include "xEntDrive.h"
-#include "xMath.h"
-#include "xRand.h"
 #include "zCameraTweak.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 static F32 sCamPlayerTweakMountMinOffset;
 

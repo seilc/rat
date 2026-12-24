@@ -2,11 +2,7 @@
 #include "zPlayerActionWallRun.h"
 
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xScene.h"
-#include "zGlobals.h"
 #include "zScene.h"
 
 namespace

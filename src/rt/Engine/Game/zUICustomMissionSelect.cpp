@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zUICustomMissionSelect.h"
 
-#include "xEvent.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xstransvc.h"
 #include "zDispatcher.h"
@@ -10,14 +8,9 @@
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUICustomLevelManager.h"
 #include "zUICustomSysMessage.h"
-#include "zUIImage.h"
 #include "zUIIncredibles.h"
-#include "zUIText.h"
-
-#include <stdio.h>
 
 zUICustomMissionSelect::zUICustomMissionSelect(zUI* ui) : zUICustom(ui)
 {

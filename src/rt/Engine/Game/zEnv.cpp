@@ -3,9 +3,7 @@
 
 #include "xDebugTweak.h"
 #include "xEnt.h"
-#include "xEnv.h"
 #include "xFX.h"
-#include "xGroup.h"
 #include "xOutputMgr.h"
 #include "xstransvc.h"
 #include "xSurface.h"

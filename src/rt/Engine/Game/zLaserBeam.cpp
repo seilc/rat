@@ -1,23 +1,16 @@
 #include "xCommon.h"
 #include "zLaserBeam.h"
 
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xDynAsset.h"
 #include "xEnt.h"
-#include "xFX.h"
 #include "xFXHighDynamicRange.h"
 #include "xIM.h"
-#include "xMath.h"
 #include "xMemory.h"
-#include "xModel.h"
 #include "xMovePoint.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
 #include "xSpline.h"
-#include "xstransvc.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
 #include "zDestructible.h"
 #include "zEntSimpleObj.h"
 #include "zEvent.h"
@@ -29,8 +22,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
 
 #define MAX_INDEX 960
 

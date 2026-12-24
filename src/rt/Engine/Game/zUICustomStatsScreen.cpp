@@ -3,21 +3,15 @@
 
 #include "xEvent.h"
 #include "xFile.h"
-#include "xSndMgr.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
-#include "zPlayerContainer.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUIController.h"
 #include "zUICustomLevelManager.h"
 #include "zUIIncredibles.h"
 #include "zUIText.h"
-
-#include <stdio.h>
 
 namespace {
 S32 cheapCreditsCheat;

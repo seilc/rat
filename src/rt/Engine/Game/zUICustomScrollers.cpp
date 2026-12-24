@@ -2,20 +2,13 @@
 #include "zUICustomScrollers.h"
 
 #include "containers.h"
-#include "xDebugTweak.h"
-#include "xMath.h"
 #include "xPad.h"
-#include "xString.h"
 #include "xstransvc.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zScene.h"
 #include "zUICustomLevelManager.h"
-#include "zUIMotion.h"
 #include "zUIText.h"
-
-#include <stdio.h>
-#include <string.h>
 
 xTWEAKABLE S32 NUMBER_SCROLLER_ELEMENTS_PER_LINE = 12;
 xTWEAKABLE F32 NUMBER_SCROLLER_SWITCH_TIME = 0.4f;

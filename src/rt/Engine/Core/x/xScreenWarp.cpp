@@ -5,17 +5,10 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xMemory.h"
-#include "xRand.h"
 #include "xRenderState.h"
-#include "xString.h"
-#include "xutil.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
-#include "iMath.h"
-
-#include <stdio.h>
-#include <string.h>
 
 using namespace xScreenWarp;
 

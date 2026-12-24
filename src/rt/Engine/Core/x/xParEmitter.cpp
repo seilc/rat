@@ -1,33 +1,20 @@
 #include "xCommon.h"
 #include "xParEmitter.h"
 
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xGroup.h"
-#include "xMath.h"
 #include "xMovePoint.h"
 #include "xParEmitterType.h"
 #include "xParSys.h"
-#include "xRand.h"
 #include "xstransvc.h"
-#include "xutil.h"
-#include "xVolume.h"
 #include "zHashes.h"
 #include "zAutoTweak.h"
 #include "zCam.h"
 #include "zEvent.h"
 #include "zPlayer.h"
 #include "zScene.h"
-#include "iMath.h"
-#include "iModel.h"
 
 #include "decomp.h"
-
-#include <rpworld.h>
-#include <stdio.h>
-#include <string.h>
 
 #define PROP_INTERP_COUNT 14 // GUESSED NAME
 

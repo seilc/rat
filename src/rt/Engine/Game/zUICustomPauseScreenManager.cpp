@@ -3,7 +3,6 @@
 
 #include "containers.h"
 #include "xPad.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xTextureManager.h"
 #include "xTRC.h"
@@ -11,7 +10,6 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zMain.h"
-#include "zUI.h"
 #include "zUICustomLevelManager.h"
 #include "zUICustomSysMessage.h"
 

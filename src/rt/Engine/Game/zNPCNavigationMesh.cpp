@@ -6,7 +6,6 @@
 #include "xDraw.h"
 #include "xNavigationMeshAsset.h"
 #include "xPtankPool.h"
-#include "xScene.h"
 #include "xstransvc.h"
 #include "zCam.h"
 #include "zMeshCircle.h"

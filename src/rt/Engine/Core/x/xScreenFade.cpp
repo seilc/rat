@@ -3,13 +3,10 @@
 
 #include "xPad.h"
 #include "zGlobals.h"
-#include "zBase.h"
 #include "zGame.h"
 #include "zEvent.h"
 #include "xScrFx.h"
 #include "zScene.h"
-
-#include <string.h>
 
 namespace ScreenFade {
     namespace GlobalData {

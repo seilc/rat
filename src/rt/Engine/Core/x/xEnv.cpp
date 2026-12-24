@@ -6,8 +6,6 @@
 #include "xModel.h"
 #include "xstransvc.h"
 
-#include <stdio.h>
-
 xEnv* gCurXEnv;
 
 #if DEBUG || RELEASE

@@ -4,27 +4,18 @@
 #include "containers.h"
 #include "xBound.h"
 #include "xCollide.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEntBoulder.h"
-#include "xEvent.h"
 #include "xFont.h"
 #include "xGrid.h"
-#include "xSndMgr.h"
-#include "xstransvc.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
 #include "zCombat.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zGrid.h"
 #include "zPlayer.h"
-#include "zPlayerContainer.h"
 #include "zScene.h"
 #include "zVentType.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_SORTED_VENTS 128
 

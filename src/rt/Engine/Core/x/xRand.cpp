@@ -1,12 +1,6 @@
 #include "xCommon.h"
 #include "xRand.h"
 
-#include "xMath.h"
-#include "xVec3.h"
-#include "iMath.h"
-
-#include <cmath>
-
 #define N 624
 #define M 397
 // GUESSED NAMES

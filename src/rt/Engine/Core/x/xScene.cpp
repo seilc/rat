@@ -1,16 +1,9 @@
 #include "xCommon.h"
 #include "xScene.h"
 
-#include "xAnim.h"
-#include "xClumpColl.h"
-#include "xCollide.h"
 #include "xEnt.h"
 #include "xGrid.h"
-#include "xJSP.h"
-#include "xMath.h"
 #include "xMemory.h"
-#include "xModel.h"
-#include "xOutputMgr.h"
 #include "xPad.h"
 #include "xSpacePartitionTree.h"
 #include "xSurface.h"
@@ -22,9 +15,6 @@
 #include "zSurface.h"
 
 #include "decomp.h"
-
-#include <rpcollis.h>
-#include <string.h>
 
 void xSceneInit(xScene* sc, U16 numTrigs, U16 numSpecialTrigs, U16 numStats, U16 numDyns, U16 numNpcs)
 {

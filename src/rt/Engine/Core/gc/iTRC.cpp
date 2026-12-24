@@ -4,16 +4,10 @@
 #include "xEnt.h"
 #include "xPad.h"
 #include "xRumbleManager.h"
-#include "xstransvc.h"
-#include "iDebug.h"
 #include "iSystem.h"
-#include "iTime.h"
 #include "zMain.h"
 
-#include <rwcore.h>
-#include <dolphin.h>
 #include <fmodgc.h>
-#include <string.h>
 
 class ROMFont
 {

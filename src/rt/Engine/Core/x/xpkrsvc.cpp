@@ -2,20 +2,13 @@
 #include "xpkrsvc.h"
 #include "xEnt.h"
 #include "xPad.h"
-#include "xhipio.h"
 #include "xOutputMgr.h"
 #include "xFile.h"
-#include "xutil.h"
-#include "iTime.h"
 #include "zHashes.h"
 #include "zMain.h"
 #include "zPlayerContainer.h"
 
 #include "decomp.h"
-
-#include <rwcore.h>
-#include <string.h>
-#include <time.h>
 
 #define PKR_MAX_NAMLEN 128
 #define PKR_MAX_ARRAY 4096

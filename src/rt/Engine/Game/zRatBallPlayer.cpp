@@ -8,15 +8,9 @@
 #include "zCutsceneMgr.h"
 #include "xRumbleEmitter.h"
 #include "xEntBoulder.h"
-#include "xHierarchyBound.h"
 #include "xModelAsset.h"
 #include "zInteraction.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xColor.h"
-#include "xString.h"
-
-#include <stdio.h>
 
 #define MAX_MULTIATOMICS_COUNT 12
 

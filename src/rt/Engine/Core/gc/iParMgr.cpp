@@ -10,8 +10,6 @@
 #include "zGlobals.h"
 #include "zParSys.h"
 
-#include <string.h>
-
 static S32 gColorTableInit;
 static F32 gColorTable[256];
 

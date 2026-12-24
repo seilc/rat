@@ -2,14 +2,9 @@
 #include "zCompLogicWaiter.h"
 
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEvent.h"
 #include "xGrid.h"
 #include "xMovePoint.h"
-#include "xQuickCull.h"
-#include "xScene.h"
 #include "zCombat.h"
 #include "zEntSimpleObj.h"
 #include "zEvent.h"
@@ -22,9 +17,6 @@
 #include "zPlatform.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define WAITER_NUM_SPHERES 5 // GUESSED NAME
 

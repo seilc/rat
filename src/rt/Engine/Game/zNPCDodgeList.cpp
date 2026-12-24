@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCDodgeList.h"
 
-#include "iMath.h"
 #include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xEntMotion.h"
@@ -9,8 +8,6 @@
 #include "xHud.h"
 #include "xMemory.h"
 #include "xPtankPool.h"
-#include "xRand.h"
-#include "zPlayerContainer.h"
 
 #define MAX_DODGE_LIST_OBJECTS 40 // GUESSED NAME
 

@@ -3,17 +3,13 @@
 
 #include "iAsync.h"
 #include "iScrFx.h"
-#include "iMemMgr.h"
 #include "xPad.h"
 #include "zGameState.h"
 #include "xGlobals.h"
 #include "xShadow.h"
-#include "xDebugTweak.h"
 #include "xRenderState.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 DECOMP_FORCEACTIVE(
     "FX|Fog|Type",

@@ -1,15 +1,10 @@
 #include "xCommon.h"
 #include "zContextObject.h"
 
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xEntMotion.h"
 #include "xHud.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xRand.h"
 #include "xSplineAsset.h"
 #include "zCarryableObject.h"
 #include "zCommonPlayer.h"
@@ -17,7 +12,6 @@
 #include "zContextObjectPoleSwing.h"
 #include "zContextObjectTightrope.h"
 #include "zFXGlint.h"
-#include "zGlobals.h"
 #include "zScene.h"
 
 #define MAX_ENT_FX 16 // GUESSED NAME

@@ -1,15 +1,10 @@
 #include "xCommon.h"
 #include "zHumanVehiclePlayerActions.h"
 
-#include "xCollide.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xFile.h"
 #include "xFX.h"
 #include "xGrid.h"
-#include "xQuickCull.h"
-#include "xSndMgr.h"
 #include "xSurface.h"
 #include "zCam.h"
 #include "zCompLogicWaiter.h"
@@ -17,7 +12,6 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zGrid.h"
-#include "zHashes.h"
 #include "zICompNPCEntity.h"
 #include "zNPCCommon.h"
 #include "zPlatform.h"
@@ -25,9 +19,6 @@
 #include "zSurface.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 static void InitAttackState(zCombatAttack* attack, char* state, F32 start, F32 end, F32 radius, U16 bone0, zHitSource source, S16 damage); // UNUSED
 static void AddEffects(zCombatAttack* attack, zAttackHitEffect hitEffect, zAttackEffect effect, F32 start, F32 end, U16 bone0, U16 bone1, zCombatAttack::hitCallback hitCB); // UNUSED

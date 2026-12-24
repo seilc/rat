@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zNPCThiefOld.h"
 
-#include "zPlayerContainer.h"
-
 namespace {
 
 xTWEAKABLE F32 PLAYER_TOLERANCE_DISTANCE = 5.0f;

@@ -1,10 +1,8 @@
 #include "xCommon.h"
 #include "zCompLogicPourNSwirl.h"
 
-#include "xEvent.h"
 #include "xFont.h"
 #include "xPad.h"
-#include "xString.h"
 #include "zEvent.h"
 #include "zICompNPCEntity.h"
 #include "zScene.h"

@@ -5,14 +5,9 @@
 #include "xEnt.h"
 #include "xFont.h"
 #include "xGlobals.h"
-#include "xGroup.h"
 #include "xPad.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 void zRaftTrack::load(const asset_type& a)
 {

@@ -1,30 +1,15 @@
 #include "xCommon.h"
 #include "zRubbleGenerator.h"
 
-#include "xBound.h"
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEntMotion.h"
-#include "xEvent.h"
 #include "xFont.h"
-#include "xGrid.h"
-#include "xGroup.h"
 #include "xHud.h"
-#include "xMath.h"
 #include "xMemory.h"
-#include "xModel.h"
-#include "xModelBucket.h"
 #include "xNavigationMeshAsset.h"
-#include "xQuickCull.h"
-#include "xRand.h"
 #include "xRumbleEmitter.h"
-#include "xSndMgr.h"
-#include "xString.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zBomb.h"
-#include "zEnv.h"
 #include "zEvent.h"
 #include "zFXLightDust.h"
 #include "zGlobals.h"
@@ -37,8 +22,6 @@
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zThrowableSystem.h"
-
-#include <stdio.h>
 
 #define zRubble_MAX_RUBBLES 64 // GUESSED NAME
 

@@ -5,37 +5,20 @@
 #include "xClumpColl.h"
 #include "xCollide.h"
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEnv.h"
 #include "xEnt.h"
 #include "xGrid.h"
-#include "xJSP.h"
-#include "xMath.h"
 #include "xPtankPool.h"
-#include "xutil.h"
 #include "xIM.h"
-#include "xLightKit.h"
-#include "xModel.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
-#include "xShadowSimple.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zEnt.h"
 #include "zGrid.h"
 #include "zPad.h"
 #include "zScene.h"
-#include "iCamera.h"
-#include "iModel.h"
 #include "iSystem.h"
-#include "iTime.h"
 
 #include "decomp.h"
-
-#include <stdlib.h>
-#include <string.h>
 
 xTWEAKABLE F32 SHADOW_BIAS_AMT = 0.008f;
 xTWEAKABLE F32 SHADOW_MINNORMY = 0.0871557f;

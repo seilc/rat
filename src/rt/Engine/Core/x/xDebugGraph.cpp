@@ -1,16 +1,10 @@
 #include "xCommon.h"
 #include "xDebugGraph.h"
 
-#include "xColor.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xMath2.h"
-#include "xString.h"
 #include "xutil.h"
 #include "zMain.h"
-
-#include <stdio.h>
-#include <string.h>
 
 namespace {
     enum

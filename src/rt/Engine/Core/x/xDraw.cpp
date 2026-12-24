@@ -1,16 +1,10 @@
 #include "xCommon.h"
 #include "xDraw.h"
 
-#include "xColor.h"
-#include "xMath.h"
-#include "xRand.h"
 #include "xRenderState.h"
 #include "xutil.h"
-#include "iDraw.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 #if DEBUG || RELEASE
 // GUESSED NAMES

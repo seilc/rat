@@ -2,33 +2,22 @@
 #include "zCombat.h"
 
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEnt.h"
 #include "xFX.h"
 #include "xGrid.h"
-#include "xRumbleEmitter.h"
 #include "xRumbleManager.h"
-#include "xSndMgr.h"
 #include "xSurface.h"
-#include "xstransvc.h"
 #include "zCommonPlayer.h"
 #include "zDestructible.h"
 #include "zEntButton.h"
-#include "zEntSimpleObj.h"
 #include "zEvent.h"
-#include "zGlobals.h"
 #include "zGrid.h"
 #include "zINPC.h"
 #include "zNPCCommon.h"
-#include "zPad.h"
 #include "zReactiveAnimation.h"
 #include "zScene.h"
 #include "zShrapnel.h"
 #include "zSurface.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #if DEBUG || RELEASE
 #define EXTRA_DEBUG_BOUNDS 16 // GUESSED NAME

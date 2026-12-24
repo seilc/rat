@@ -2,12 +2,10 @@
 #include "zHeistLookoutPoint.h"
 
 #include "xEntMotion.h"
-#include "xEvent.h"
 #include "xFile.h"
 #include "xFont.h"
 #include "xHud.h"
 #include "xPtankPool.h"
-#include "xScene.h"
 #include "xSpacePartitionTree.h"
 #include "zCam.h"
 #include "zCamMarker.h"
@@ -15,9 +13,7 @@
 #include "zEntTrigger.h"
 #include "zEvent.h"
 #include "zFX.h"
-#include "zGlobals.h"
 #include "zHeistManager.h"
-#include "zPad.h"
 #include "zReticle.h"
 #include "zScene.h"
 

@@ -1,20 +1,14 @@
 #include "xCommon.h"
 #include "zUICustomSysMessage.h"
 
-#include "xEvent.h"
 #include "xFont.h"
-#include "xGroup.h"
 #include "xPad.h"
-#include "xString.h"
 #include "xTextAsset.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zPlayer.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUIController.h"
 #include "zUIIncredibles.h"
-#include "zUIText.h"
 
 bool gDontAutoMenu;
 bool gSysMessageManager_active;

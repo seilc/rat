@@ -2,24 +2,13 @@
 #include "zMiniGamePufferoids.h"
 
 #include "xCollideSweptSphere.h"
-#include "xEnvAsset.h"
-#include "xEvent.h"
-#include "xGroup.h"
-#include "xModel.h"
-#include "xRand.h"
-#include "xString.h"
-#include "xstransvc.h"
-#include "zEnv.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zMiniGameManager.h"
 #include "zMiniGamePufferoidsPlayer.h"
 #include "zOtherAsset.h"
 #include "zScene.h"
 #include "zTextBox.h"
 #include "zUIImage.h"
-
-#include <stdio.h>
 
 #define MAX_PUFFS 50 // GUESSED NAME
 

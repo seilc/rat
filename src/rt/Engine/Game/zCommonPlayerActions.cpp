@@ -2,12 +2,9 @@
 #include "zCommonPlayerActions.h"
 
 #include "xCutsceneMgr.h"
-#include "xDebugTweak.h"
 #include "xFX.h"
-#include "xRand.h"
 #include "zCombo.h"
 #include "zEvent.h"
-#include "zGlobals.h"
 #include "zHashes.h"
 #include "zOneLinerSystem.h"
 #include "zPlayerActionRopeClimb.h"

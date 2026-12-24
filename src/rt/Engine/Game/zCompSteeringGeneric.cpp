@@ -3,11 +3,8 @@
 
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xRand.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zICompNPCEntity.h"
-#include "zNPCHelper.h"
 #include "zNPCWalls.h"
 #include "zScene.h"
 #if RT_FIRST_PLAYABLE
@@ -17,7 +14,6 @@
 #include "decomp.h"
 
 #include <float.h>
-#include <stdio.h>
 
 static zCompSteeringGenericParams gDefaultSteeringBasicParams;
 

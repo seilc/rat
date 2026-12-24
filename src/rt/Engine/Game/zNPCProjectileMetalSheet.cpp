@@ -4,20 +4,13 @@
 #include "xClumpColl.h"
 #include "xCollide.h"
 #include "xCollideSweptSphere.h"
-#include "xModel.h"
-#include "xSndMgr.h"
 #include "xSpacePartitionTree.h"
 #include "xstransvc.h"
-#include "xutil.h"
-#include "zEnv.h"
 #include "zGlobals.h"
-#include "zHashes.h"
 #include "zNPCCommon.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zShrapnel.h"
-
-#include <string.h>
 
 namespace
 {

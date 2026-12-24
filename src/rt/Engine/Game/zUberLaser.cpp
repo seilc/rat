@@ -2,18 +2,11 @@
 #include "zUberLaser.h"
 
 #include "xCollide.h"
-#include "xDebugTweak.h"
 #include "xFont.h"
 #include "xFXHighDynamicRange.h"
 #include "xIM.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xModelBucket.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
-#include "xstransvc.h"
-#include "xString.h"
-#include "zBase.h"
 #include "zBomb.h"
 #include "zCombat.h"
 #include "zEvent.h"
@@ -24,8 +17,6 @@
 #include "zUberLaserAsset.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
 
 void zUberLaser::load(xBase& data, xDynAsset& asset, size_t asset_size)
 {

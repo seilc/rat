@@ -3,15 +3,8 @@
 
 #include "containers.h"
 #include "xCollide.h"
-#include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xFont.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xModelBucket.h"
-#include "xRand.h"
-#include "xScene.h"
-#include "xSpacePartitionTree.h"
 #include "xTransient.h"
 #include "zDestructible.h"
 #include "zGlobals.h"
@@ -21,9 +14,6 @@
 #include "zTransient.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define DEFAULT_EMITTERS_MAX 8

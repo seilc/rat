@@ -5,11 +5,6 @@
 #include "xPad.h"
 #include "zBase.h"
 #include "xGlobals.h"
-#include "xScene.h"
-#include "xDebugTweak.h"
-#include "xRand.h"
-
-#include <string.h>
 
 bool xLightEffectIsValid(xBase* base)
 {

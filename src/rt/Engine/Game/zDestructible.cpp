@@ -5,24 +5,15 @@
 #include "xCollide.h"
 #include "xEvent.h"
 #include "xFont.h"
-#include "xModel.h"
-#include "xModelPipe.h"
-#include "xQuickCull.h"
-#include "xRand.h"
 #include "xRumbleEmitter.h"
 #include "xScene.h"
-#include "xSndMgr.h"
 #include "xSoundFX.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
 #include "zCombo.h"
 #include "zEntSimpleObj.h"
 #include "zEvent.h"
 #include "zGrid.h"
 #include "zHashes.h"
-#include "zHitParameters.h"
 #include "zPad.h"
 #include "zParEmitter.h"
 #include "zPickup.h"
@@ -31,9 +22,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <cmath>
-#include <string.h>
 
 namespace
 {

@@ -2,20 +2,14 @@
 #include "zFire.h"
 
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"
 #include "xGrid.h"
 #include "xIM.h"
 #include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xRenderState.h"
 #include "xScreenWarp.h"
-#include "xSndMgr.h"
 #include "xstransvc.h"
 #include "xTransient.h"
-#include "xutil.h"
-#include "zBase.h"
 #include "zCheat.h"
 #include "zEntSimpleObj.h"
 #include "zExplosion.h"
@@ -31,8 +25,6 @@
 #include "zTransient.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 namespace {
 

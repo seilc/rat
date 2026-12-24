@@ -1,13 +1,9 @@
 #include "xCommon.h"
 #include "xHudUnitMeter.h"
 
-#include "xDebugTweak.h"
 #include "xFont.h"
 #include "xGlobals.h"
-#include "xMath.h"
 #include "zAutoTweak.h"
-
-#include <stdio.h>
 
 namespace xhud {
 

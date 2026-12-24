@@ -1,10 +1,7 @@
 #include "xCommon.h"
 #include "xEnt.h"
 #include "xFile.h"
-#include "xEvent.h"
-#include "xutil.h"
 #include "xGrid.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zDestructible.h"
 #include "zPlayer.h"
@@ -13,31 +10,15 @@
 #include "zGlobals.h"
 #include "zScene.h"
 #include "zCollGeom.h"
-#include "xCollide.h"
-#include "xstransvc.h"
-#include "xString.h"
-#include "xpkrsvc.h"
-#include "xMath.h"
 #include "xserializer.h"
-#include "xLinkAsset.h"
 #include "xFX.h"
-#include "xGroup.h"
-#include "iModel.h"
 #include "xDraw.h"
-#include "xColor.h"
 #include "xShadow.h"
 #include "xFFX.h"
 #include "zGrid.h"
-#include "iTime.h"
-#include "zPad.h"
-#include "xDebugTweak.h"
 #include "zHashes.h"
 
 #include "decomp.h"
-
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 struct xEnt::anim_coll_data
 {

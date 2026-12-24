@@ -4,12 +4,7 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xModel.h"
-#include "xModelPipe.h"
 #include "xRenderState.h"
-#include "xstransvc.h"
-#include "xutil.h"
-#include "zBase.h"
 #include "zCam.h"
 #include "zEvent.h"
 #include "zGlobals.h"
@@ -17,9 +12,6 @@
 #include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 namespace {
 

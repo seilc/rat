@@ -1,20 +1,14 @@
 #include "xCommon.h"
 #include "zNPCAsset.h"
 
-#include "xordarray.h"
 #include "xPad.h"
-#include "xstransvc.h"
-#include "xString.h"
 #include "xutil.h"
 #include "zNPCAssetChef.h"
-#include "zNPCAssetIN2.h"
 #include "zNPCAssetThiefOld.h"
 #include "zNPCBaseIN2.h"
 #include "zNPCMgr.h"
 #include "zNPCTypes.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 struct DynNPCInfo
 {

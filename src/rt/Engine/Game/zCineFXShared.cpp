@@ -1,14 +1,11 @@
 #include "xCommon.h"
 #include "zCineFXShared.h"
 
-#include "xColor.h"
 #include "xDraw.h"
 #include "xFX.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xPad.h"
 #include "xParEmitterType.h"
-#include "xParGroup.h"
 #include "xParSys.h"
 #include "zAutoTweak.h"
 #include "zCutsceneMgr.h"
@@ -16,7 +13,6 @@
 #include "zParEmitter.h"
 
 #include <rpskin.h>
-#include <stdio.h>
 
 #if DEBUG || RELEASE
 void zCinFX_clamp_bone_index(S32* index, RpAtomic* model)

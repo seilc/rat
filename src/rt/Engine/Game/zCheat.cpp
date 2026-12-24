@@ -4,18 +4,13 @@
 #include "xEntMotion.h"
 #include "xFXHighDynamicRange.h"
 #include "xHud.h"
-#include "xRand.h"
 #include "xScrFx.h"
 #include "xSpacePartitionTree.h"
-#include "xutil.h"
 #include "zBomb.h"
 #include "zCommonPlayer.h"
 #include "zFMV.h"
-#include "zGlobals.h"
 #include "zScene.h"
 #include "zUIImage.h"
-
-#include <string.h>
 
 zCheats gCheats;
 bool gCheatBouncyHenchmen;

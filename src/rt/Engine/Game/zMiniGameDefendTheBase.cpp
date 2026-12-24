@@ -2,24 +2,14 @@
 #include "zMiniGameDefendTheBase.h"
 
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
 #include "xDraw.h"
-#include "xEvent.h"
-#include "xGroup.h"
-#include "xModel.h"
-#include "xRand.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zMiniGameDefendTheBasePlayer.h"
-#include "zMiniGameManager.h"
 #include "zOtherAsset.h"
 #include "zScene.h"
 #include "zTextBox.h"
 #include "zUIImage.h"
-
-#include <stdio.h>
 
 #define MAX_ENEMIES 50 // GUESSED NAME
 

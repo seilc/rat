@@ -4,7 +4,6 @@
 #include "xEnt.h"
 #include "zScene.h"
 #include "zEvent.h"
-#include "xRand.h"
 #include "zNPCCoverPoint.h"
 #include "xOutputMgr.h"
 

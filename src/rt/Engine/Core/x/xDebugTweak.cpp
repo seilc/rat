@@ -5,22 +5,14 @@
 #include "xFile.h"
 #include "xFont.h"
 #include "xGlobals.h"
-#include "iMath.h"
 #include "iCamera.h"
 #include "xIni.h"
-#include "xMath.h"
-#include "xMath2.h"
-#include "xString.h"
-#include "xutil.h"
 #include "zGame.h"
 #include "zNPCAnimViewer.h"
 #include "zPad.h"
 #include "zRenderState.h"
 
 #include <cstring>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 bool gDebugTweakRendering;
 

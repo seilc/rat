@@ -5,17 +5,11 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFX.h"
-#include "xModel.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
-#include "zEnv.h"
 #include "zGoo.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <rpworld.h>
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_GOO_INSTANCES 24 // GUESSED NAME
 

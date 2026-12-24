@@ -1,27 +1,18 @@
 #include "xCommon.h"
 #include "zReticle.h"
 
-#include "iMath.h"
-#include "xDebugTweak.h"
-#include "xDynAsset.h"
 #include "xFile.h"
 #include "xFont.h"
 #include "xFX.h"
 #include "xFXHighDynamicRange.h"
 #include "xIM.h"
-#include "xMath.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
-#include "xstransvc.h"
-#include "xString.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
-
-#include <rwcore.h>
 
 #define MAX_RETICLES 4 // GUESSED NAME
 

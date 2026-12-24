@@ -3,31 +3,18 @@
 
 #include "containers.h"
 #include "iAsync.h"
-#include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xFile.h"
 #include "xGlobals.h"
 #include "xLight.h"
-#include "xMath.h"
-#include "xMath2.h"
 #include "xModelAsset.h"
 #include "xMemory.h"
 #include "xMorph.h"
 #include "xPad.h"
-#include "xString.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "iAnim.h"
 #include "iCamera.h"
-#include "iModel.h"
-#include "iTime.h"
-#include "iFile.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 #if DEBUG || RELEASE
 U32 poolSize[IANIM_MAX_BONES + 1];

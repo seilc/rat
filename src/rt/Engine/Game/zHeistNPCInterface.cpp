@@ -1,14 +1,8 @@
 #include "xCommon.h"
 #include "zHeistNPCInterface.h"
 
-#include "xBound.h"
-#include "xColor.h"
 #include "xDraw.h"
-#include "xEvent.h"
-#include "xMath2.h"
 #include "xMovePoint.h"
-#include "xScene.h"
-#include "xVec3.h"
 #include "zCommonPlayer.h"
 #include "zDestructible.h"
 #include "zEvent.h"
@@ -16,10 +10,7 @@
 #include "zHeistLookoutPoint.h"
 #include "zHeistManager.h"
 #include "zINPC.h"
-#include "zNPCBase.h"
 #include "zScene.h"
-
-#include <string.h>
 
 void zHeistNPCInterfaceManager::Init()
 {

@@ -2,32 +2,21 @@
 #include "zRemyPlayer.h"
 
 #include "zRemyPlayerActions.h"
-#include "zCommonPlayerActions.h"
 #include "zCommonPlayerContextActions.h"
 #include "zPlayerActionWallRun.h"
 #include "zPlayerActionWallClimb.h"
 #include "zPlayerActionRopeClimb.h"
 #include "zCommonPlayerActionPushPull.h"
-#include "zGlobals.h"
 #include "zHashes.h"
-#include "zCombatAttack.h"
 #include "zFXPunchStars.h"
 #include "zIncrediSlam.h"
-#include "xRumbleEmitter.h"
 #include "xRumbleManager.h"
 #include "xFX.h"
 #include "zFXRibbonPool.h"
 #include "xModelAsset.h"
-#include "xColor.h"
-#include "xString.h"
-#include "zCombatEffects.h"
 #include "zScene.h"
 #include "zGrid.h"
-#include "xCollide.h"
 #include "xSpacePartitionTree.h"
-#include "xDebugTweak.h"
-
-#include <stdio.h>
 
 #define MAX_MULTIATOMICS_COUNT 12
 #define NUM_REMY_ATTACK_STATES 14 // GUESSED NAME

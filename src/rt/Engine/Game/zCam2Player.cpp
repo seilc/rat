@@ -3,11 +3,9 @@
 
 #include "xClumpColl.h"
 #include "xDebugGraph.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "zAutoTweak.h"
 #include "zCam.h"
 #include "zPlayer.h"

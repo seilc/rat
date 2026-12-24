@@ -2,22 +2,15 @@
 #include "zTrainCar.h"
 
 #include "containers.h"
-#include "xCollide.h"
 #include "xFont.h"
 #include "xPtankPool.h"
 #include "xRumbleEmitter.h"
-#include "xSplineAsset.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zBase.h"
 #include "zDestructible.h"
 #include "zEnt.h"
 #include "zEvent.h"
 #include "zParEmitter.h"
-#include "zPlayerContainer.h"
 #include "zTrainPath.h"
-
-#include <string.h>
 
 class zFollowPath
 {

@@ -3,11 +3,7 @@
 
 #include "xClumpColl.h"
 #include "xDraw.h"
-#include "xEnt.h"
-#include "xEnv.h"
 #include "xGlobals.h"
-#include "xJSP.h"
-#include "xMath.h"
 #include "xOutputMgr.h"
 #include "xPad.h"
 #include "zGrid.h"

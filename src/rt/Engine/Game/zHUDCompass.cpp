@@ -1,19 +1,12 @@
 #include "xCommon.h"
 #include "zHUDCompass.h"
 
-#include "xEnt.h"
-#include "xEvent.h"
 #include "xGlobals.h"
 #include "xIM.h"
 #include "xPad.h"
 #include "xRenderState.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zEvent.h"
-#include "zMain.h"
 #include "zScene.h"
-
-#include <stdlib.h>
 
 xMat4x3& zCamGetMatrix();
 

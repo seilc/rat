@@ -1,17 +1,10 @@
 #include "xCommon.h"
 #include "zEnt.h"
 
-#include "iModel.h"
-#include "xEvent.h"
 #include "xFX.h"
-#include "xMath.h"
-#include "xModel.h"
 #include "xModelAsset.h"
 #include "xOutputMgr.h"
-#include "xRand.h"
-#include "xString.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zAnimList.h"
 #include "zAnimListAsset.h"
 #include "zEvent.h"
@@ -23,10 +16,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 enum
 {

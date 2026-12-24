@@ -1,22 +1,15 @@
 #include "xCommon.h"
 #include "zContextObjectClimbableRope.h"
 
-#include "xColor.h"
 #include "xDebugGraph.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xGrid.h"
 #include "xIM.h"
-#include "xQuickCull.h"
 #include "xRenderState.h"
-#include "xstransvc.h"
 #include "zCommonPlayer.h"
-#include "zGlobals.h"
 #include "zGrid.h"
 #include "zOtherAsset.h"
 #include "zScene.h"
-
-#include <string.h>
 
 namespace
 {

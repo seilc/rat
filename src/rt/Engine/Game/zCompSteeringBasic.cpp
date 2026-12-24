@@ -4,8 +4,6 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xGrid.h"
-#include "xRand.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zGrid.h"
@@ -14,8 +12,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
 
 #define NUM_FEELERS 3 // GUESSED NAME
 

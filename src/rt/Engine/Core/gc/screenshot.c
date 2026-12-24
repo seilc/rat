@@ -1,7 +1,5 @@
 #include "screenshot.h"
 
-#include <string.h>
-
 // GUESSED NAMES
 #define SCREEN_WIDTH 640
 #define SCREEN_HEIGHT 480

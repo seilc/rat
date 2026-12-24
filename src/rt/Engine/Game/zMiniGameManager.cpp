@@ -3,18 +3,13 @@
 
 #include "iCamera.h"
 #include "xCounter.h"
-#include "xDebugTweak.h"
 #include "xFile.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "zGlobals.h"
 #include "zMiniGameDefendTheBase.h"
 #include "zMiniGameGrapeStomper.h"
 #include "zMiniGameRatOnBall.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <string.h>
 
 namespace
 {

@@ -3,11 +3,7 @@
 
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEnt.h"
 #include "zPlayer.h"
-
-#include <stdio.h>
-#include <string.h>
 
 namespace {
 

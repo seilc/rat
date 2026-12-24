@@ -4,15 +4,11 @@
 #include "containers.h"
 #include "iDraw.h"
 #include "xCam.h"
-#include "xDebugTweak.h"
 #include "xFont.h"
 #include "xRenderState.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zScene.h"
-
-#include <new>
-#include <stdio.h>
 
 #if DEBUG || RELEASE
 namespace

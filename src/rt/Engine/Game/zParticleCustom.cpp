@@ -3,17 +3,12 @@
 
 #include "xDebugTweak.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 namespace
 {

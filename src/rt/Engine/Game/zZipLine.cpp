@@ -2,8 +2,6 @@
 #include "zZipLine.h"
 
 #include "xGlobals.h"
-#include "xScene.h"
-#include "xstransvc.h"
 #include "zEvent.h"
 #include "zScene.h"
 

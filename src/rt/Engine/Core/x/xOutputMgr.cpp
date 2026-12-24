@@ -5,9 +5,6 @@
 
 #include "decomp.h"
 
-#include <stdarg.h>
-#include <stdio.h>
-
 struct xOutModstat
 {
     U32 hval;

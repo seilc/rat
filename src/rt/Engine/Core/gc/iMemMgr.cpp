@@ -3,13 +3,7 @@
 
 #include "xMemoryManagerFixed.h"
 #include "xMemoryManagerGeneral.h"
-#include "iDebug.h"
 #include "iSystem.h"
-
-#include <rwcore.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 #if DEBUG || RELEASE
 #define Allocate(size, options, file, function, line) Allocate(size, options, file, function, line)

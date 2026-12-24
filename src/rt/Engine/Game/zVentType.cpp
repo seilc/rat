@@ -3,11 +3,8 @@
 
 #include "containers.h"
 #include "xPad.h"
-#include "zBase.h"
 #include "zPlayerContainer.h"
 #include "zScene.h"
-
-#include <string.h>
 
 void zVentType::load(const asset_type& a)
 {

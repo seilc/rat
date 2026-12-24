@@ -4,11 +4,8 @@
 #include "xDebugTweak.h"
 #include "xGlobals.h"
 #include "xPad.h"
-#include "xRand.h"
-#include "xSndMgr.h"
 #include "zGameState.h"
 #include "zScene.h"
-#include "iTime.h"
 
 enum eTrackReason
 {

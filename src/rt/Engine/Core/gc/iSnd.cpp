@@ -3,7 +3,6 @@
 
 #include "containers.h"
 #include "xPad.h"
-#include "xSnd.h"
 #include "xSndMgr.h"
 #include "xstransvc.h"
 #include "xFile.h"
@@ -13,13 +12,10 @@
 #include "iTRC.h"
 #include "zGame.h"
 #include "zMain.h"
-#include "xutil.h"
 
 #include "decomp.h"
 
 #include <fmodgc.h>
-#include <rwcore.h>
-#include <string.h>
 
 #define MAX_SND_TABLES (12)
 // GUESSED NAMES

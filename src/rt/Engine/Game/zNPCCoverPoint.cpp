@@ -3,13 +3,10 @@
 
 #include "xEvent.h"
 #include "xFont.h"
-#include "zBase.h"
 #include "zBehavior.h"
 #include "zDestructible.h"
-#include "zNPC.h"
 #include "zNPCCommon.h"
 #include "zPlayer.h"
-#include "zPlayerContainer.h"
 #include "zScene.h"
 
 static void sNPCCoverPointFindNPC(zNPCCoverPoint* coverPoint, xGroup* coverPointGroup, xGroup* npcGroup)

@@ -2,13 +2,10 @@
 #include "iARAMTmp.h"
 
 #include "iSystem.h"
-#include "iTime.h"
 #include "iTRC.h"
 #include "xstransvc.h"
 #include "xutil.h"
 #include "zScene.h"
-
-#include <string.h>
 
 #define MAX_MEMBLOCKS 32
 

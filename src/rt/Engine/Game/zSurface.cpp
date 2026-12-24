@@ -4,10 +4,6 @@
 #include "xBase.h"
 #include "xCollide.h"
 #include "xCollideSweptSphere.h"
-#include "xGroup.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xRand.h"
 #include "xstransvc.h"
 #include "xSurface.h"
 #include "zEvent.h"
@@ -16,8 +12,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 #define MAX_MAPPER 20
 

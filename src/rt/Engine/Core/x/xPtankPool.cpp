@@ -2,22 +2,14 @@
 #include "xPtankPool.h"
 
 #include "iAsync.h"
-#include "iMemMgr.h"
 #include "xDebugGraph.h"
-#include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"
 #include "xMemory.h"
-#include "xPad.h"
 #include "xRenderState.h"
-#include "xutil.h"
 #include "zRenderState.h"
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 namespace {
     S32 MAX_PTANKS_COLOR_MAT = 4;

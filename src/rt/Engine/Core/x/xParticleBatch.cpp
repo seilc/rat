@@ -2,16 +2,8 @@
 #include "xParticleBatch.h"
 
 #include "containers.h"
-#include "xDebugTweak.h"
-#include "xMath.h"
 #include "xMemory.h"
-#include "xPad.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "zScene.h"
-
-#include <stdlib.h>
-#include <string.h>
 
 namespace {
 

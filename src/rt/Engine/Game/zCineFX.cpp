@@ -4,7 +4,6 @@
 #include "xCutscene.h"
 #include "xFX.h"
 #include "xPad.h"
-#include "xString.h"
 #include "xstransvc.h"
 #include "zAutoTweak.h"
 #include "zCineFXShared.h"
@@ -13,9 +12,6 @@
 #include "zCutsceneMgr.h"
 #include "zParEmitter.h"
 #include "zPlayerContainer.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_CUTMAP 64 // GUESSED NAME
 

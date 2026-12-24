@@ -6,8 +6,6 @@
 #include "zICompNPCEntity.h"
 #include "zPlayer.h"
 
-#include <stdio.h>
-
 static zCompSteeringFlockingParams gDefaultFlockingParams;
 
 #if RT_FIRST_PLAYABLE

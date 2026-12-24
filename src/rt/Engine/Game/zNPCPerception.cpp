@@ -6,8 +6,6 @@
 #include "zCommonPlayer.h"
 #include "zNPCCommon.h"
 
-#include <string.h>
-
 static void CLAMP021(F32 min, F32* test, F32 max = 1.0f)
 {
     if (*test < min)

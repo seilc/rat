@@ -5,15 +5,9 @@
 #include "xBound.h"
 #include "xCam.h"
 #include "xCamAsset.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEnt.h"
 #include "xGlobals.h"
-#include "xMath.h"
 #include "xMovePoint.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zCam.h"
 #include "zCam2Player.h"
 #include "zCamPool.h"
@@ -24,9 +18,6 @@
 #include "zOtherAsset.h"
 #include "zPlayerConstrainer.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 namespace {
 bool activated;

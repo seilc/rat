@@ -4,17 +4,13 @@
 #include "containers.h"
 #include "xFont.h"
 #include "xPad.h"
-#include "xRegionSupport.h"
 #include "xSndMgr.h"
 #include "xstransvc.h"
 #include "xSubTitles.h"
-#include "xutil.h"
 #include "iFMV.h"
 #include "zGlobals.h"
 #include "zMenu.h"
 #include "zScene.h"
-
-#include <string.h>
 
 const zFMVFile* zFMVFileGetFile(eFMVFile fmvId)
 {

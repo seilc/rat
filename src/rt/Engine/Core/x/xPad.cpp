@@ -10,8 +10,6 @@
 
 #include "decomp.h"
 
-#include <string.h>
-
 xPad mPad[k_XPAD_MAX];
 
 S32 xPadInit()

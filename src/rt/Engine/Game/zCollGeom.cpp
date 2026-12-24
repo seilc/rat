@@ -2,15 +2,12 @@
 #include "zCollGeom.h"
 
 #include "containers.h"
-#include "iModel.h"
 #include "xEnt.h"
 #include "xFont.h"
 #include "xGlobals.h"
-#include "xModel.h"
 #include "xOutputMgr.h"
 #include "xPad.h"
 #include "xstransvc.h"
-#include "xString.h"
 #include "zBase.h"
 
 struct zCollGeomTable

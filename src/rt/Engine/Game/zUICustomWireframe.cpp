@@ -1,18 +1,13 @@
 #include "xCommon.h"
 #include "zUICustomWireframe.h"
 
-#include "iMath.h"
 #include "xFile.h"
-#include "xMath.h"
 #include "xRenderState.h"
 #include "xString.h"
-#include "xpkrsvc.h"
 #include "xstransvc.h"
 #include "zMain.h"
 #include "zUI.h"
 #include "zWireFrameAsset.h"
-
-#include <string.h>
 
 xTWEAKABLE F32 WIREFRAME_ROTATE_SPEED = 25.0f;
 xTWEAKABLE F32 WIREFRAME_UPDATE_RATE = 20.0f;

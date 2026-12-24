@@ -3,10 +3,7 @@
 
 #include "xPtankPool.h"
 #include "zNPCCommon.h"
-#include "zPlayerContainer.h"
 #include "zShrapnel.h"
-
-#include <string.h>
 
 using namespace zNPC;
 

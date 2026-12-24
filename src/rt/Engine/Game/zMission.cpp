@@ -2,15 +2,11 @@
 #include "zMission.h"
 
 #include "xDebugTweak.h"
-#include "xEvent.h"
 #include "xserializer.h"
-#include "xstransvc.h"
 #include "zCheckpoint.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 #if DEBUG || RELEASE
 static bool sDebugOutput = true;

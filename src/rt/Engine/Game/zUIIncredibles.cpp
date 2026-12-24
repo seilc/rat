@@ -2,15 +2,11 @@
 #include "zUIIncredibles.h"
 
 #include "xCounter.h"
-#include "xFont.h"
 #include "xIni.h"
-#include "xMath.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xTextureManager.h"
 #include "xserializer.h"
 #include "xutil.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zFMV.h"
 #include "zGame.h"
@@ -20,7 +16,6 @@
 #include "zLoadingScreen.h"
 #include "zMain.h"
 #include "zMusic.h"
-#include "zPortal.h"
 #include "zScene.h"
 #include "zUIController.h"
 #include "zUICustomArtworkManager.h"
@@ -30,10 +25,6 @@
 #include "zUICustomWireframe.h"
 
 #include "decomp.h"
-
-#include <ctype.h>
-#include <stdio.h>
-#include <string.h>
 
 #define FINAL_SCENES_COUNT 21
 #define MOVIES_COUNT 53 // GUESSED NAME

@@ -2,8 +2,6 @@
 #include "zNPCOneLiner.h"
 
 #include "xPtankPool.h"
-#include "xRand.h"
-#include "xSndMgr.h"
 #include "zConversation.h"
 #include "zGlobals.h"
 #include "zNPCCommon.h"

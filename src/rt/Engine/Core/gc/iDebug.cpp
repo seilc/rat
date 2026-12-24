@@ -2,17 +2,13 @@
 #include "iDebug.h"
 
 #include "containers.h"
-#include "iFile.h"
 #include "iSystem.h"
-#include "iTime.h"
 #include "xGlobals.h"
 #include "xPad.h"
-#include "xString.h"
 #include "zScene.h"
 #include "zUIImage.h"
 
 #include <rtcharse.h>
-#include <string.h>
 
 static RtCharset* mCharset;
 static RwRGBA mForegroundColor = { 200, 200, 200, 255 };

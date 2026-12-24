@@ -2,11 +2,8 @@
 #include "zCommonPlayerActionPushPull.h"
 
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "zCam.h"
-#include "zContextObject.h"
-#include "zGlobals.h"
 #include "zGrid.h"
 #include "zPushableObject.h"
 #include "zScene.h"

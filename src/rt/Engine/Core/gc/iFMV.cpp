@@ -2,30 +2,20 @@
 #include "iFMV.h"
 
 #include "xCam.h"
-#include "xColor.h"
 #include "xFile.h"
 #include "xFMV.h"
 #include "xGlobals.h"
-#include "xPad.h"
 #include "xstransvc.h"
 #include "xSubTitles.h"
 #include "xTRC.h"
 #include "iARAMTmp.h"
 #include "iCamera.h"
-#include "iDebug.h"
-#include "iFile.h"
-#include "iPad.h"
 #include "iSystem.h"
-#include "iTime.h"
-#include "iTRC.h"
 #include "zGame.h"
 #include "zGameState.h"
 #include "zMain.h"
 
 #include <bink.h>
-#include <rwcore.h>
-#include <dolphin.h>
-#include <string.h>
 
 static U32 iFMVPlay(const char* filename, U32 buttons, F32, U32 uSubtitlesAID, bool skippable, bool, bool displayDemoBlink, S32 uAudioTrack);
 

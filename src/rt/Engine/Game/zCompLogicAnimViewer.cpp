@@ -2,20 +2,11 @@
 #include "zCompLogicAnimViewer.h"
 
 #include "iFile.h"
-#include "xDebugTweak.h"
 #include "xIni.h"
-#include "xString.h"
 #include "xTRC.h"
-#include "xutil.h"
 #include "zCam.h"
 #include "zICompNPCEntity.h"
-#include "zPad.h"
 #include "zPlayer.h"
-
-#include <ctype.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 U32 zCompLogicAnimViewer::mNeedTweaks = 2;
 bool zCompLogicAnimViewer::mActionPressed;

@@ -5,9 +5,6 @@
 
 #include "decomp.h"
 
-#include <cmath>
-#include <string.h>
-
 static F32 sBasisBezier[4][4] = {
     -1.0f, 3.0f, -3.0f, 1.0f,
     3.0f, -6.0f, 3.0f, 0.0f,

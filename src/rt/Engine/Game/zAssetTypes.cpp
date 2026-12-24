@@ -7,22 +7,15 @@
 #include "xAnimAsset.h"
 #include "xFX.h"
 #include "xJSP.h"
-#include "xLightKit.h"
 #include "xMorph.h"
 #include "xMovePoint.h"
 #include "xNavigationMeshAsset.h"
 #include "xOutputMgr.h"
-#include "xRand.h"
-#include "xSndMgr.h"
 #include "xSplineAsset.h"
 #include "xstransvc.h"
-#include "xString.h"
 #include "xSubTitles.h"
-#include "zAnimFx.h"
-#include "zBase.h"
 #include "zBehavior.h"
 #include "zCutsceneMgr.h"
-#include "zEnv.h"
 #include "zGlobals.h"
 #include "zHumanVehiclePlayer.h"
 #include "zInteraction.h"
@@ -33,15 +26,11 @@
 #include "zNPCBaseIN2.h"
 #include "zNPCCommon.h"
 #include "zNPCManager.h"
-#include "zNPCTypes.h"
 #include "zPlatform.h"
 #include "zRatBallPlayer.h"
 #include "zRemyPlayer.h"
 #include "zScene.h"
 #include "zSpringboard.h"
-
-#include <stdio.h>
-#include <string.h>
 
 struct BrainTableEntry
 {

@@ -6,27 +6,19 @@
 #include "xMovePoint.h"
 #include "zAssetTypes.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
 #include "zCombat.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zLOD.h"
 #include "zNPCBaseIN2.h"
-#include "xDebugTweak.h"
-#include "xRand.h"
 #include "xRumbleEmitter.h"
-#include "xString.h"
 #include "zNPCAsset.h"
-#include "xstransvc.h"
 #include "zNPCChef.h"
 #include "zNPCDodgeList.h"
 #include "zNPCFootsteps.h"
 #include "zNPCLevelSpecific.h"
 #include "zNPCMgrpv.h"
 #include "zNPCNavigation.h"
-#include "zEnt.h"
-#include "zNPCOneLiner.h"
-#include "zNPCPerception.h"
 #include "zOneLinerSystem.h"
 #include "zNPCProjectileFrozen.h"
 #include "zNPCThiefOld.h"
@@ -38,8 +30,6 @@
 
 #include <alloca.h>
 #include <cstring>
-#include <stdio.h>
-#include <stdlib.h>
 
 using namespace zNPC;
 

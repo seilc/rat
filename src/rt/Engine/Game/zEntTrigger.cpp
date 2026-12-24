@@ -1,14 +1,9 @@
 #include "xCommon.h"
 #include "zEntTrigger.h"
 
-#include "iDraw.h"
-#include "iMath3.h"
 #include "xCamTransition.h"
-#include "xCollide.h"
 #include "xDraw.h"
-#include "xEvent.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zAutoTweak.h"
 #include "zEvent.h"
 #include "zGlobals.h"
@@ -17,9 +12,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_NEARBY_TRIGGERS 48
 #define MAX_SPECIAL_TRIGGERS 448 // GUESSED NAME

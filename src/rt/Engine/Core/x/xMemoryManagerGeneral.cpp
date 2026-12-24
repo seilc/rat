@@ -3,8 +3,6 @@
 
 #include "decomp.h"
 
-#include <stdio.h>
-
 #if DEBUG || RELEASE
 #define DoAllocate(size, options, file, function, line) DoAllocate(size, options, file, function, line)
 #define DoReallocate(pointer, size, options, file, function, line) DoReallocate(pointer, size, options, file, function, line)

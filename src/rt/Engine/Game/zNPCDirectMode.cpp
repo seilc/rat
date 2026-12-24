@@ -1,15 +1,8 @@
 #include "xCommon.h"
 #include "zNPCDirectMode.h"
 
-#include "xBase.h"
 #include "xDecal.h"
-#include "xDebugTweak.h"
 #include "xFont.h"
-#include "xPad.h"
-#include "xPtankPool.h"
-#include "xRand.h"
-#include "xScene.h"
-#include "xstransvc.h"
 #include "zCam.h"
 #include "zGlobals.h"
 

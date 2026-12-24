@@ -2,19 +2,9 @@
 #include "zParticleSystemWaterfall.h"
 
 #include "containers.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xFont.h"
-#include "xMath.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
-#include "zParticleLocator.h"
-
-#include <stddef.h>
-#include <stdio.h>
 
 zParticleGenerator* zParticleSystemWaterfall::create_generator(zParticleAsset& asset)
 {

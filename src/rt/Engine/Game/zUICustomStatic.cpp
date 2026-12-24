@@ -3,11 +3,7 @@
 
 #include "xDebugTweak.h"
 #include "xRand.h"
-#include "xString.h"
 #include "zUI.h"
-#include "zUIMotion.h"
-
-#include <stdio.h>
 
 xTWEAKABLE F32 STATIC_ALPHA = 128.0f;
 xTWEAKABLE F32 STATIC_MIN_OFF_TIME = 3.0f;

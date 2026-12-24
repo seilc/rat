@@ -1,16 +1,13 @@
 #include "xCommon.h"
 #include "zUIMgr.h"
 
-#include "iDraw.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xFXHighDynamicRange.h"
 #include "xFont.h"
 #include "xMemory.h"
 #include "xRenderState.h"
 #include "xScene.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zHashes.h"
 #include "zPlayer.h"
 #include "zRenderState.h"
@@ -21,10 +18,7 @@
 #include "zUIModel.h"
 #include "zUIMotionAsset.h"
 #include "zUIMotionCmdAsset.h"
-#include "zUIText.h"
 #include "zUIUserString.h"
-
-#include <stdio.h>
 
 enum
 {

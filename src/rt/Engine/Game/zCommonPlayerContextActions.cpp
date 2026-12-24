@@ -1,24 +1,17 @@
 #include "xCommon.h"
 #include "zCommonPlayerContextActions.h"
 
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xSplineAsset.h"
 #include "zCam.h"
-#include "zCamPlayer.h"
 #include "zCompLogicSpringBoard.h"
 #include "zContextObjectPoleSwing.h"
 #include "zContextObjectTightrope.h"
 #include "zEvent.h"
-#include "zGlobals.h"
 #include "zHeistLookoutPoint.h"
 #include "zINPC.h"
 #include "zScene.h"
 #include "zSpringboard.h"
-
-#include <stdio.h>
-#include <string.h>
 
 U32 zPlayerContextAction::MountedCheck(xAnimTransition*, xAnimSingle*)
 {

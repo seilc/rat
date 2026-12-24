@@ -3,19 +3,11 @@
 
 #include "xBase.h"
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xPad.h"
 #include "xPtankPool.h"
-#include "zPlayerContainer.h"
 
 #include "decomp.h"
-
-#include <ctype.h>
-#include <string.h>
-#include <stdlib.h>
-#include <stdio.h>
 
 #if DEBUG || RELEASE
 namespace {

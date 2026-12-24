@@ -5,11 +5,7 @@
 #include "xFont.h"
 #include "xRand.h"
 #include "xRenderState.h"
-#include "xString.h"
 #include "zUIImage.h"
-#include "zUIMotion.h"
-
-#include <stdio.h>
 
 xTWEAKABLE F32 POWER_EFFECT_MIN_WAIT = 3.0f;
 xTWEAKABLE F32 POWER_EFFECT_MAX_WAIT = 20.0f;

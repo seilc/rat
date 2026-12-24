@@ -4,15 +4,10 @@
 #include "containers.h"
 #include "xFont.h"
 #include "xPad.h"
-#include "xSndMgr.h"
 #include "xTextAsset.h"
 #include "zCheat.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zUI.h"
-
-#include <new>
-#include <string.h>
 
 void zUIUserString::DoInit()
 {

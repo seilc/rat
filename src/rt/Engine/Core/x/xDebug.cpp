@@ -3,26 +3,17 @@
 
 #include "iAsync.h"
 #include "iCamera.h"
-#include "iFile.h"
-#include "iMemMgr.h"
-#include "iMath.h"
-#include "iTime.h"
 #include "xDebugTweak.h"
 #include "xFile.h"
 #include "xFX.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xModel.h"
 #include "xPad.h"
-#include "xRegionSupport.h"
 #include "xRenderState.h"
 #include "xScrFx.h"
-#include "xSndMgr.h"
 #include "xSystem.h"
 #include "xTimestamp.h"
 #include "xDraw.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "zFMV.h"
 #include "zGame.h"
 #include "zGameState.h"
@@ -30,7 +21,6 @@
 #include "zMain.h"
 #include "zCam.h"
 #include "zCutsceneMgr.h"
-#include "zPad.h"
 #include "zPlayer.h"
 #include "zScene.h"
 
@@ -38,10 +28,6 @@
 
 #include <rpmatfx.h>
 #include <rttilerd.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 struct xSB
 {

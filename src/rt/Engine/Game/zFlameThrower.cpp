@@ -3,20 +3,12 @@
 
 #include "xBound.h"
 #include "xCollide.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEntMotion.h"
 #include "xHud.h"
-#include "xMath.h"
 #include "xPtankPool.h"
-#include "xRand.h"
-#include "xScene.h"
-#include "xString.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zBomb.h"
 #include "zCam.h"
-#include "zCombat.h"
 #include "zEvent.h"
 #include "zFXFireTrail.h"
 #include "zGlobals.h"
@@ -24,8 +16,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
 
 struct FlameThrowerCollisionInfo
 {

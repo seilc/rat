@@ -4,33 +4,21 @@
 #include "xDebugTweak.h"
 #include "xDecal.h"
 #include "xEntBoulder.h"
-#include "xEntBoulderAsset.h"
 #include "xEntMotion.h"
-#include "xEvent.h"
 #include "xFont.h"
 #include "xGrid.h"
 #include "xHud.h"
-#include "xLightKit.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xModelBucket.h"
 #include "xPtankPool.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
 #include "zBomb.h"
-#include "zCombat.h"
-#include "zEnv.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zHashes.h"
-#include "zLightWeight.h"
 #include "zParSysSnowsplosion.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zShrapnelAsset.h"
 #include "zThrowableSystem.h"
-
-#include <string.h>
 
 namespace
 {

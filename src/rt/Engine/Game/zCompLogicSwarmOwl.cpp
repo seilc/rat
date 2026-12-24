@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zCompLogicSwarmOwl.h"
 
-#include "xRand.h"
-#include "xSndMgr.h"
 #include "zCompSound.h"
 #include "zCompSteeringFlocking.h"
 #include "zCompSteeringFlockingBrain.h"

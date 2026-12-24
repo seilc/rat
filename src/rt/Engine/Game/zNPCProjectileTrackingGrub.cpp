@@ -3,26 +3,18 @@
 
 #include "xClumpColl.h"
 #include "xCollideSweptSphere.h"
-#include "xModel.h"
 #include "xScene.h"
-#include "xSndMgr.h"
 #include "xSpacePartitionTree.h"
 #include "xstransvc.h"
-#include "xString.h"
 #include "xSurface.h"
-#include "zBase.h"
 #include "zBomb.h"
-#include "zEnv.h"
 #include "zGlobals.h"
 #include "zNPCCommon.h"
 #include "zNPCProjectileFrozen.h"
 #include "zNPCProjectileGrub.h"
-#include "zNPCProjectileGrubFX.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zShrapnel.h"
-
-#include <string.h>
 
 namespace
 {

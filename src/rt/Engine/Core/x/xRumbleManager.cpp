@@ -4,8 +4,6 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
-#include <string.h>
-
 #define kMaxRumblingPads 4
 #define RUMBLELIVE_MAXTHRESHOLD 4.0f
 

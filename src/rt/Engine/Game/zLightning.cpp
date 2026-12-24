@@ -1,23 +1,15 @@
 #include "xCommon.h"
 #include "zLightning.h"
 
-#include "iRender.h"
 #include "xBound.h"
-#include "xDebugTweak.h"
-#include "xDynAsset.h"
 #include "xEnt.h"
 #include "xFont.h"
 #include "xFXHighDynamicRange.h"
 #include "xIM.h"
-#include "xMath.h"
 #include "xPtankPool.h"
-#include "xRand.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
-#include "xSndMgr.h"
-#include "xstransvc.h"
 #include "zCam.h"
-#include "zCombat.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zHashes.h"
@@ -25,9 +17,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_LIGHTNING 80 // GUESSED NAME
 #define MAX_LIGHTNING_POINTS 100

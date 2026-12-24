@@ -5,23 +5,14 @@
 #include "xFile.h"
 #include "xIM.h"
 #include "xIni.h"
-#include "xMath.h"
 #include "xMemory.h"
 #include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xRenderState.h"
-#include "xSndMgr.h"
-#include "xString.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zRenderState.h"
 #include "zScene.h"
-
-#include <stdlib.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define MAX_TEXTURES 8

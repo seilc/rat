@@ -2,11 +2,8 @@
 #include "xString.h"
 
 #include "xOutputMgr.h"
-#include "xMath.h"
 
 #include "decomp.h"
-
-#include <stdlib.h>
 
 #define CHAR_MAP_SIZE 32 // GUESSED NAME
 

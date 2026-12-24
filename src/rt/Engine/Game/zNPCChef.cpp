@@ -2,7 +2,6 @@
 #include "zNPCChef.h"
 
 #include "zEvent.h"
-#include "zPlayerContainer.h"
 
 #include "decomp.h"
 

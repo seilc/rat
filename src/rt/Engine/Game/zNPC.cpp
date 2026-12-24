@@ -9,8 +9,6 @@
 #include "zNPCNavigation.h"
 #include "zScene.h"
 
-#include <string.h>
-
 namespace zNPC {
 
 void zNPCInstance::set_data(zNPCBaseIN2* data)

@@ -2,18 +2,9 @@
 #include "zParticleSystemSnow.h"
 
 #include "containers.h"
-#include "xColor.h"
 #include "xDraw.h"
 #include "xFont.h"
-#include "xMath.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
-#include "zParticleLocator.h"
-
-#include <stdio.h>
-#include <string.h>
 
 struct zParticleSnowSubBox
 {

@@ -3,8 +3,6 @@
 
 #include "xDebugTweak.h"
 
-#include <stdio.h>
-
 void zCompParameters::AddTweak(const char* parentName, const char* groupName, const char* name, F32* v, F32 vmin, F32 vmax)
 {
     char buffer[256];

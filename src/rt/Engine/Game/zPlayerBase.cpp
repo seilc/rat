@@ -3,12 +3,7 @@
 
 #include "containers.h"
 #include "xCutscene.h"
-#include "xDebugTweak.h"
 #include "xPtankPool.h"
-#include "xSndMgr.h"
-#include "xstransvc.h"
-#include "xutil.h"
-#include "zConfiguration.h"
 #include "zCutsceneMgr.h"
 #include "zGlobals.h"
 #include "zPlayer.h"

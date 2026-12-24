@@ -3,7 +3,6 @@
 
 #include "containers.h"
 #include "xEnt.h"
-#include "iModel.h"
 #include "xPad.h"
 #include "zPlayerContainer.h"
 

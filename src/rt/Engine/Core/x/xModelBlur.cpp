@@ -3,16 +3,12 @@
 
 #include "containers.h"
 #include "xFXCameraTexture.h"
-#include "xDebugTweak.h"
 #include "xModel.h"
 #include "xLight.h"
-#include "xLightKit.h"
 #include "xFont.h"
 #include "xDraw.h"
-#include "xMath.h"
 #include "xPad.h"
 #include "xRenderState.h"
-#include "iDraw.h"
 #include "zGlobals.h"
 #include "zRenderState.h"
 

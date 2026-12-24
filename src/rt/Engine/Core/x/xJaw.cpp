@@ -4,8 +4,6 @@
 #include "xRand.h"
 #include "xstransvc.h"
 
-#include <cmath>
-
 struct xJawDataTable
 {
     U32 soundHashID;

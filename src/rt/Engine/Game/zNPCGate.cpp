@@ -2,10 +2,8 @@
 #include "zNPCGate.h"
 
 #include "xFont.h"
-#include "xGroup.h"
 #include "xMemory.h"
 #include "xSpacePartitionTree.h"
-#include "zBase.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"
 #include "zGlobals.h"

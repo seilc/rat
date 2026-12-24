@@ -19,7 +19,6 @@
 #include "zCompPerception.h"
 #include "zCompPerceptionParams.h"
 #include "zCompSound.h"
-#include "zCompSteeringBasic.h"
 #include "zCompSteeringFlocking.h"
 #include "zCompSteeringFlockingBrain.h"
 #include "zCompSteeringGeneric.h"

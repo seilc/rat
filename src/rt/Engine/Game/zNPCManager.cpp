@@ -4,20 +4,12 @@
 #include "xAnim.h"
 #include "xEnt.h"
 #include "xstransvc.h"
-#include "xString.h"
 #include "zAssetTypes.h"
-#include "zBase.h"
 #include "zCommonPlayer.h"
 #include "zCompStateMachine.h"
 #include "zDebugTweakBranch.h"
-#include "zICompLogic.h"
-#include "zNPCAsset.h"
-#include "zNPCBase.h"
 #include "zNPCCommon.h"
-#include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 bool gNPCManagerInitialized;
 zNPCManager* gNPCManager;

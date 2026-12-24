@@ -1,10 +1,7 @@
 #include "xCommon.h"
 #include "zNPCCommonBehavior.h"
 
-#include "xGroup.h"
 #include "xMovePoint.h"
-#include "xRand.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zMeshPosition.h"

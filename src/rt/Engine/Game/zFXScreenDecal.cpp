@@ -3,7 +3,6 @@
 
 #include "xEnt.h"
 #include "xIM.h"
-#include "xMath.h"
 #include "xRenderState.h"
 #include "xstransvc.h"
 #include "zMain.h"

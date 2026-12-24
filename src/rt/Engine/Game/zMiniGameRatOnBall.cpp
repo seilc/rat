@@ -1,27 +1,16 @@
 #include "xCommon.h"
 #include "zMiniGameRatOnBall.h"
 
-#include "xDebugTweak.h"
 #include "xEntMotion.h"
-#include "xEvent.h"
-#include "xGroup.h"
 #include "xHud.h"
-#include "xModel.h"
-#include "xRand.h"
-#include "xSndMgr.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zMiniGameManager.h"
 #include "zMiniGameRatOnBallPlayer.h"
 #include "zOtherAsset.h"
 #include "zScene.h"
 #include "zShrapnel.h"
 #include "zUIController.h"
 #include "zUIImage.h"
-
-#include <stdio.h>
 
 struct zRoBPlayerCollision
 {

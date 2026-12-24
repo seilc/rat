@@ -1,21 +1,16 @@
 #include "xCommon.h"
 #include "zUICustomSaveLoad.h"
 
-#include "xEvent.h"
 #include "xGroup.h"
 #include "xPad.h"
 #include "xPtankPool.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xTRC.h"
-#include "xutil.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zSaveLoad.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUICustomSysMessage.h"
-#include "zUIText.h"
 
 zUICustomSaveLoadManager* pUICustomSaveLoadManager;
 

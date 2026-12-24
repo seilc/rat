@@ -6,19 +6,12 @@
 #include "xDraw.h"
 #include "xDynAsset.h"
 #include "xEnt.h"
-#include "xMath.h"
 #include "xParticleBatch.h"
-#include "xRand.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 struct zSmokeEmitter::asset_type : xDynAsset
 {

@@ -5,19 +5,11 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFX.h"
-#include "xLightKit.h"
-#include "xMath.h"
-#include "xModel.h"
 #include "xRenderState.h"
 #include "xShadow.h"
 #include "xstransvc.h"
-#include "xutil.h"
-#include "xVec3.h"
 #include "iCamera.h"
-#include "iDebug.h"
-#include "iModel.h"
 #include "zHashes.h"
-#include "zBase.h"
 #include "zEntSimpleObj.h"
 #include "zGame.h"
 #include "zGlobals.h"
@@ -27,11 +19,6 @@
 #include "water/fxembm.h"
 #include "water/texconv.h"
 #include "water/textures.h"
-
-#include <rwcore.h>
-#include <rpworld.h>
-#include <rpmatfx.h>
-#include <stdio.h>
 
 // GUESSED NAME
 #define WATER_PRESET(width, shininess, height, frame)                                             \

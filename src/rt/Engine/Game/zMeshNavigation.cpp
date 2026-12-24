@@ -2,12 +2,9 @@
 #include "zMeshNavigation.h"
 
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEvent.h"
 #include "xNavigationMeshAsset.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zMeshCircle.h"

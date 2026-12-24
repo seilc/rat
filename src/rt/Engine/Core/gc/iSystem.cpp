@@ -4,39 +4,23 @@
 #include "xEnt.h"
 #include "xFX.h"
 #include "xFile.h"
-#include "xMath.h"
 #include "xPad.h"
 #include "xRenderState.h"
 #include "xShadow.h"
-#include "xSndMgr.h"
-#include "xString.h"
 #include "xstransvc.h"
 #include "iAsync.h"
 #include "iCamera.h"
-#include "iDebug.h"
-#include "iFile.h"
 #include "iFMV.h"
-#include "iMemMgr.h"
-#include "iPad.h"
-#include "iSnd.h"
-#include "iTime.h"
 #include "iTRC.h"
 #include "water/texcache.h"
 #include "zMain.h"
 
 #include "decomp.h"
 
-#include <rwcore.h>
-#include <rpworld.h>
-#include <rpcollis.h>
 #include <rpmatfx.h>
 #include <rpskin.h>
-#include <rphanim.h>
 #include <rpusrdat.h>
 #include <rpptank.h>
-#include <dolphin.h>
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_ARAM_BLOCKS 32 // GUESSED NAME
 

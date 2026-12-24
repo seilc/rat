@@ -4,18 +4,12 @@
 #include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xstransvc.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define RING_CHAINS 2

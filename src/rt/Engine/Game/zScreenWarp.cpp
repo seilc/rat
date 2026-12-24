@@ -3,19 +3,14 @@
 
 #include "containers.h"
 #include "xCam.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xDynAsset.h"
 #include "xFont.h"
 #include "xGlobals.h"
-#include "xScene.h"
 #include "xScreenWarp.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 struct zScreenWarpAsset : xDynAsset
 {

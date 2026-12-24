@@ -5,11 +5,7 @@
 #include "xGlobals.h"
 #include "xOutputMgr.h"
 #include "xPad.h"
-#include "xutil.h"
-#include "iFile.h"
 #include "iTRC.h"
-
-#include <string.h>
 
 #define STRAN_MAX_SCENES 32
 

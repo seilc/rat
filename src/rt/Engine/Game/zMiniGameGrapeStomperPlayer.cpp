@@ -1,13 +1,8 @@
 #include "xCommon.h"
 #include "zMiniGameGrapeStomperPlayer.h"
 
-#include "xModel.h"
-#include "xRand.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zGlobals.h"
 #include "zMiniGameGrapeStomper.h"
-#include "zMiniGameManager.h"
 #include "zScene.h"
 #include "zShrapnel.h"
 #include "zTextBox.h"

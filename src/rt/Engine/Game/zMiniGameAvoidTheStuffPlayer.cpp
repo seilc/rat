@@ -1,11 +1,9 @@
 #include "xCommon.h"
 #include "zMiniGameAvoidTheStuffPlayer.h"
 
-#include "xColor.h"
 #include "xDraw.h"
 #include "zCam.h"
 #include "zGlobals.h"
-#include "zMiniGameBase.h"
 #include "zScene.h"
 
 namespace

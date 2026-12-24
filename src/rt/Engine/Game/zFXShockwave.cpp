@@ -3,9 +3,7 @@
 
 #include "xDebugTweak.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xModel.h"
-#include "xModelBucket.h"
 #include "xstransvc.h"
 #include "zNPCProjectileGrub.h"
 #include "zNPCProjectileTrackingGrub.h"

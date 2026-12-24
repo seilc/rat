@@ -2,20 +2,12 @@
 #include "xScrFx.h"
 
 #include "containers.h"
-#include "xDebugTweak.h"
 #include "xEnt.h"
-#include "xGroup.h"
 #include "xIM.h"
-#include "xRand.h"
 #include "xRenderState.h"
 #include "xScrPulseGlare.h"
-#include "xString.h"
-#include "xstransvc.h"
-#include "xutil.h"
 #include "iAsync.h"
 #include "iCamera.h"
-#include "iDebug.h"
-#include "iMath.h"
 #include "iScrFx.h"
 #include "zHashes.h"
 #include "zCam.h"
@@ -27,7 +19,6 @@
 #include "zUIMgr.h"
 
 #include <float.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define MAX_GLARES 10

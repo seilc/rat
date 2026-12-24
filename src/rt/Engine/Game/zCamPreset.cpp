@@ -2,18 +2,11 @@
 #include "zCamPreset.h"
 
 #include "xDebugTweak.h"
-#include "xEnt.h"
-#include "xMath.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zOtherAsset.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #if DEBUG || RELEASE
 struct zCamPreset::debug_info

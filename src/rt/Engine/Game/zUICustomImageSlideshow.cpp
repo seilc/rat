@@ -3,10 +3,8 @@
 
 #include "xGroup.h"
 #include "xString.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUIImage.h"
 
 #include "decomp.h"

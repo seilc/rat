@@ -6,8 +6,6 @@
 #include "xstransvc.h"
 #include "xRenderState.h"
 
-#include <cmath>
-
 #define zMAX_PULSE_GLARES 128
 
 namespace {

@@ -4,14 +4,11 @@
 #include "xBase.h"
 #include "xPad.h"
 #include "xPtankPool.h"
-#include "xRand.h"
 #include "xRenderState.h"
 #include "xstransvc.h"
 #include "zHashes.h"
 
 #include "decomp.h"
-
-#include <rwcore.h>
 
 #define MAX_ACTION_LINES 8 // GUESSED NAME
 

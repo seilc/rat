@@ -8,7 +8,6 @@
 #include "xstransvc.h"
 #include "zMeshCircle.h"
 #include "zNPCMgr.h"
-#include "zPlayerContainer.h"
 
 zNavigationMesh* zNavigationMesh::activeNavMesh;
 

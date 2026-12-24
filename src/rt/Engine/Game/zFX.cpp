@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zFX.h"
 
-#include "xBase.h"
 #include "xEnt.h"
 #include "xPtankPool.h"
 #include "zFXShockwave.h"
@@ -9,7 +8,6 @@
 #include "zFXGoo.h"
 #include "zNPCProjectileGrubFX.h"
 #include "zParSysSnowsplosion.h"
-#include "zPlayerContainer.h"
 
 #define MAX_SHOCKWAVES 6 // GUESSED NAME
 

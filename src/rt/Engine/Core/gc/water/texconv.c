@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "water/texconv.h"
 
-#include <rwcore.h>
-
 static RwImage* ImageForwardDiff(RwImage* srcImage, F32 range_scale)
 {
     RwImage* dstImage;

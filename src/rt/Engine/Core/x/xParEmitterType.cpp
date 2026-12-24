@@ -3,14 +3,10 @@
 
 #include "xEnt.h"
 #include "xMath2.h"
-#include "xPar.h"
 #include "xParEmitter.h"
 #include "xParSys.h"
-#include "xRand.h"
 #include "xstransvc.h"
 #include "xVolume.h"
-#include "iDebug.h"
-#include "iMath.h"
 
 typedef struct _xMat2x2
 {

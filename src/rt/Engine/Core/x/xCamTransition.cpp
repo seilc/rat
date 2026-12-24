@@ -2,15 +2,11 @@
 #include "xCamTransition.h"
 
 #include "xCamTransitionAsset.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEntMotion.h"
-#include "xEvent.h"
 #include "xHud.h"
 #include "xSpacePartitionTree.h"
 #include "xSplineAsset.h"
-#include "xutil.h"
-#include "zBase.h"
 #include "zCam.h"
 #include "zCameraCurve.h"
 #include "zCamMarker.h"
@@ -18,7 +14,6 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zHumanVehiclePlayerActions.h"
-#include "zPlayer.h"
 #include "zScene.h"
 
 #include "decomp.h"

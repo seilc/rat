@@ -3,21 +3,13 @@
 
 #include "xDebugTweak.h"
 #include "xEnt.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xModelPipe.h"
-#include "xRand.h"
-#include "xString.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zShrapnel.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 // GUESSED NAMES
 #define DEFAULT_SPHERE_EMITTERS_MAX 16

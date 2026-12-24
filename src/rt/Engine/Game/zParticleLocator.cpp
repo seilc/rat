@@ -5,19 +5,12 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xRand.h"
-#include "xVec3.h"
-#include "iModel.h"
 #include "zHashes.h"
 #include "zParticleAsset.h"
 #include "zPlayer.h"
 #include "zScene.h"
 
 #include <rpskin.h>
-#include <stdio.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define MAX_POPPERS 8

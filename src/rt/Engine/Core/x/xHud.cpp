@@ -3,34 +3,20 @@
 
 #include "containers.h"
 #include "i2dQuadBuffer.h"
-#include "xHudAsset.h"
 #include "xHudFontMeter.h"
 #include "xHudImage.h"
 #include "xHudModel.h"
 #include "xHudText.h"
 #include "xHudUnitMeter.h"
-#include "xDebugTweak.h"
 #include "xCam.h"
-#include "xFont.h"
-#include "xLightKit.h"
-#include "xMath.h"
 #include "xModelAsset.h"
-#include "xString.h"
-#include "xstransvc.h"
-#include "xutil.h"
-#include "iCamera.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
 #include "zEnt.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zMiniGameManager.h"
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 namespace xhud {
 

@@ -6,16 +6,11 @@
 #include "xDebugTweak.h"
 #include "zGlobals.h"
 #include "zScene.h"
-#include "iTime.h"
-#include "iTRC.h"
 #include "iSystem.h"
-#include "iDebug.h"
-#include "xutil.h"
 
 #if RT_GRC
 #include <revolution/kpad.h>
 #endif
-#include <string.h>
 
 #if RT_GRC
 #define iPadControlMotor(chan, cmd) WPADControlMotor(chan, cmd) // GUESSED NAME

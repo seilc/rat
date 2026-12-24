@@ -3,16 +3,12 @@
 
 #include "xEvent.h"
 #include "xFont.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xTRC.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-#include "zUI.h"
 #include "zUICustomSysMessage.h"
 #include "zUIIncredibles.h"
-#include "zUIImage.h"
-#include "zUIText.h"
 
 namespace {
 bool mriIsOnTheLeft = true;

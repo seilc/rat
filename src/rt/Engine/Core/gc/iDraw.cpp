@@ -3,9 +3,7 @@
 
 #include "containers.h"
 #include "xCam.h"
-#include "xMath.h"
 #include "xRenderState.h"
-#include "xVec3.h"
 #include "zGlobals.h"
 #include "zMain.h"
 

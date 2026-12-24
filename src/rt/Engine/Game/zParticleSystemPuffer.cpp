@@ -2,20 +2,11 @@
 #include "zParticleSystemPuffer.h"
 
 #include "containers.h"
-#include "xColor.h"
 #include "xFont.h"
-#include "xMath.h"
-#include "xModel.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
 #include "zEvent.h"
 #include "zHashes.h"
-#include "zParticleLocator.h"
 #include "zShrapnelAsset.h"
-
-#include <stdio.h>
 
 zParticleGenerator* zParticleSystemPuffer::create_generator(zParticleAsset& asset)
 {

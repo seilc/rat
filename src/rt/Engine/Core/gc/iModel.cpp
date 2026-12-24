@@ -5,7 +5,6 @@
 #include "xFont.h"
 #include "xModel.h"
 #include "xPad.h"
-#include "xVec3.h"
 #include "xGlobals.h"
 #include "xstransvc.h"
 #include "iAnim.h"
@@ -18,9 +17,7 @@
 #include <rpskin.h>
 #include <rpmatfx.h>
 #include <rpusrdat.h>
-#include <rtanim.h>
 #include <rtskinsp.h>
-#include <string.h>
 
 #define HANIMMATRIXSTACKHEIGHT 32
 #define IMODEL_MAX_MATERIALS 32

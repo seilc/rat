@@ -4,7 +4,6 @@
 #include "xGroup.h"
 #include "xMemory.h"
 #include "xMovePoint.h"
-#include "zBase.h"
 #include "zScene.h"
 
 #include "decomp.h"

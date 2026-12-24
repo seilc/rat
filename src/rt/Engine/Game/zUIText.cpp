@@ -2,18 +2,11 @@
 #include "zUIText.h"
 
 #include "containers.h"
-#include "xDebugTweak.h"
 #include "xFont.h"
 #include "xPad.h"
-#include "xRegionSupport.h"
-#include "xstransvc.h"
 #include "xTextAsset.h"
-#include "xutil.h"
 #include "zEvent.h"
 #include "zGlobals.h"
-
-#include <new>
-#include <stdio.h>
 
 namespace
 {

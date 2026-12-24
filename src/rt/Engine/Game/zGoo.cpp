@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zGoo.h"
 
-#include "xEvent.h"
 #include "xOutputMgr.h"
 #include "xstransvc.h"
 #include "xSurface.h"

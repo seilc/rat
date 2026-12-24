@@ -2,15 +2,9 @@
 #include "zPlayerActionWallClimb.h"
 
 #include "xCollideSweptSphere.h"
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xQuickCull.h"
-#include "xScene.h"
 #include "xSurface.h"
 #include "zCam.h"
-#include "zCamPlayer.h"
-#include "zGlobals.h"
 #include "zScene.h"
 #include "zSurface.h"
 

@@ -3,8 +3,6 @@
 
 #include "decomp.h"
 
-#include <rwcore.h>
-
 void xIMLock(xIMLockContext& context, xIMFormat format, S32 vertCount)
 {
     xASSERT_L(9, vertCount > 0);

@@ -4,16 +4,11 @@
 #include "containers.h"
 #include "xGlobals.h"
 #include "xPad.h"
-#include "xString.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zHashes.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUICustomLevelManager.h"
 #include "zUIImage.h"
-
-#include <stdio.h>
 
 char sceneBaseImage[32];
 

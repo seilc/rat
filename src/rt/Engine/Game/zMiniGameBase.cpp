@@ -1,17 +1,12 @@
 #include "xCommon.h"
 #include "zMiniGameBase.h"
 
-#include "xColor.h"
 #include "xDraw.h"
-#include "xMath.h"
-#include "xString.h"
 #include "xTimer.h"
 #include "zCam.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 zMiniGameBase* zMiniGameBase::currentMiniGame;
 

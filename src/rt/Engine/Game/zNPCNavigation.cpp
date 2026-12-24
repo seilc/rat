@@ -12,7 +12,6 @@
 #include "zMeshNavigation.h"
 #include "zMeshPosition.h"
 #include "zNPCCommon.h"
-#include "zPlayerContainer.h"
 
 namespace
 {

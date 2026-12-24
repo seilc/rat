@@ -4,8 +4,6 @@
 #include "xAnim.h"
 #include "xModel.h"
 
-#include <string.h>
-
 struct zAnimCustomFile
 {
     zAnimCustomFile* next;

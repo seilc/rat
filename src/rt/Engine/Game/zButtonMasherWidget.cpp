@@ -1,11 +1,9 @@
 #include "xCommon.h"
 #include "zButtonMasherWidget.h"
 
-#include "xEvent.h"
 #include "zEvent.h"
 #include "zPad.h"
 #include "zPlayer.h"
-#include "zPlayerInput.h"
 #include "zScene.h"
 
 zButtonMasherMashChecker** zButtonMasherController::objectArray;

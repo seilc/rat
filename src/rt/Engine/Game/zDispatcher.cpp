@@ -1,26 +1,15 @@
 #include "xCommon.h"
 #include "zDispatcher.h"
 
-#include "iTRC.h"
 #include "xCM.h"
 #include "xCounter.h"
-#include "xEvent.h"
 #include "xFXHighDynamicRange.h"
-#include "xGroup.h"
 #include "xHud.h"
 #include "xIni.h"
-#include "xMath.h"
 #include "xNavigationMeshAsset.h"
-#include "xPad.h"
-#include "xRumbleEmitter.h"
 #include "xRumbleManager.h"
-#include "xScrFx.h"
-#include "xSnd.h"
-#include "xSndMgr.h"
-#include "xString.h"
 #include "xTRC.h"
 #include "xTextureManager.h"
-#include "xstransvc.h"
 #include "zCam.h"
 #include "zCompStateMachine.h"
 #include "zEvent.h"
@@ -31,7 +20,6 @@
 #include "zHud.h"
 #include "zMain.h"
 #include "zMenu.h"
-#include "zMiniGameManager.h"
 #include "zMiniME.h"
 #include "zMusic.h"
 #include "zNavigationMesh.h"
@@ -47,9 +35,6 @@
 #include "zVar.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define ZDSP_LOOP_SAFETY 31000
 // GUESSED NAMES

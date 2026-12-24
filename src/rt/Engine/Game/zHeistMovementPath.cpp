@@ -1,13 +1,10 @@
 #include "xCommon.h"
 #include "zHeistMovementPath.h"
 
-#include "xColor.h"
 #include "xGlobals.h"
 #include "xMovePoint.h"
 #include "xPad.h"
 #include "xRenderState.h"
-#include "xScene.h"
-#include "xVec3.h"
 #include "zEvent.h"
 #include "zHeistManager.h"
 #include "zScene.h"

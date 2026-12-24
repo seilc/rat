@@ -2,22 +2,15 @@
 #include "zCam.h"
 
 #include "xCamTransition.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEvent.h"
 #include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "zCameraCurve.h"
 #include "zCameraTweak.h"
 #include "zCamMarker.h"
-#include "zCommonPlayer.h"
 #include "zCommonPlayerActions.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"
-#include "zGlobals.h"
-#include "zOtherAsset.h"
-#include "zPad.h"
-#include "zPlayer.h"
 #include "zScene.h"
 
 static void zCamCollideTriggersCamera();

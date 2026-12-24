@@ -17,10 +17,6 @@
 
 #include "decomp.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 char xDebugLink::mBuffer[2048];
 
 xDebugLink::xDebugLink()

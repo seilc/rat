@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "xRegionSupport.h"
 
-#include <string.h>
-
 char* region_array[eRegionCount] = {
     "US",
     "BE",

@@ -2,9 +2,6 @@
 #include "zCombatAttack.h"
 
 #include "xPtankPool.h"
-#include "zPlayerContainer.h"
-
-#include <string.h>
 
 zCombatAttack::zCombatAttack()
 {

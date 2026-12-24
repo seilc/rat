@@ -4,18 +4,12 @@
 #include "xDebugTweak.h"
 #include "xGroup.h"
 #include "xIni.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xTextureManager.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUIImage.h"
 #include "zUIText.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define TOTAL_BONUS ((U32)80) // GUESSED NAME
 

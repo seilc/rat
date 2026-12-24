@@ -1,13 +1,8 @@
 #include "xCommon.h"
 #include "zFXFireTrail.h"
 
-#include "xDebugTweak.h"
-#include "xMath.h"
 #include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xstransvc.h"
-#include "xString.h"
 
 fire_trail::config fire_trail::default_config;
 

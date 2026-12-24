@@ -5,21 +5,13 @@
 #include "xCollide.h"
 #include "xCollideFast.h"
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xGrid.h"
-#include "xMath.h"
 #include "xPtankPool.h"
-#include "xQuickCull.h"
-#include "xScene.h"
-#include "xutil.h"
 #include "zGrid.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define MAX_SUBDIV_SIZE 16 // GUESSED NAME
 

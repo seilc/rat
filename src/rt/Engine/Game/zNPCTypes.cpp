@@ -28,7 +28,6 @@
 #include "zCompLogicSpringBoard.h"
 #include "zCompLogicContextSensitive.h"
 #include "zCompLogicAnimViewer.h"
-#include "zICompLogic.h"
 #include "zNPCAssetSwarm.h"
 #include "zNPCAssetThief.h"
 #include "zNPCAssetSimpleton.h"
@@ -43,9 +42,7 @@
 #include "zNPCAssetContextSensitive.h"
 #include "zNPCAssetAnimViewer.h"
 #include "zNPCAssetInstaKill.h"
-#include "xDynAsset.h"
 #include "xEnt.h"
-#include "xString.h"
 
 template <class _T>
 zNPCBase* zNPCTypes_AllocateNPC(S32 numberOfNPCs)

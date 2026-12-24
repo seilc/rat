@@ -1,18 +1,14 @@
 #include "xCommon.h"
 #include "xFX.h"
 
-#include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"
 #include "xIM.h"
-#include "xMath.h"
 #include "xRand.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"
 #include "xScene.h"
-#include "xString.h"
 #include "xstransvc.h"
 #include "xSurface.h"
-#include "xutil.h"
 #include "iFX.h"
 #include "zHashes.h"
 #include "zAutoTweak.h"
@@ -24,7 +20,6 @@
 
 #include "decomp.h"
 
-#include <string.h>
 #include <rpmatfx.h>
 
 // GUESSED NAMES

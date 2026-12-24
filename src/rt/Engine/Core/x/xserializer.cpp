@@ -4,12 +4,9 @@
 #include "xRand.h"
 #include "xString.h"
 #include "xordarray.h"
-#include "xMath.h"
 #include "xutil.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 #define XSER_BITOP_DEPTH 32
 #define XSER_BITOP_ELESIZE 4

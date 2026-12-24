@@ -1,18 +1,11 @@
 #include "xCommon.h"
 #include "xSndMgr.h"
 
-#include "iMemMgr.h"
 #include "iTRC.h"
-#include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xIni.h"
-#include "xPad.h"
 #include "xPtankPool.h"
-#include "xRand.h"
-#include "xString.h"
 #include "xstransvc.h"
-#include "xutil.h"
-#include "zBase.h"
 #include "zCutsceneMgr.h"
 #include "zGlobals.h"
 #include "zMain.h"
@@ -23,7 +16,6 @@
 #include "decomp.h"
 
 #include <fmodgc.h>
-#include <string.h>
 
 #define XSND_DEFAULT_PRIORITY ((U8)128) // GUESSED NAME
 

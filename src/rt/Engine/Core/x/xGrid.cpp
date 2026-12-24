@@ -1,15 +1,11 @@
 #include "xCommon.h"
 #include "xGrid.h"
 
-#include "xEnt.h"
 #include "xGlobals.h"
-#include "xMath.h"
 #include "xOutputMgr.h"
 #include "xPad.h"
 
 #include "decomp.h"
-
-#include <string.h>
 
 static xGridBound** xGridGetCell(xGrid* grid, const xEnt* ent, S32& grx, S32& grz);
 

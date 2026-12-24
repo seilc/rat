@@ -5,8 +5,6 @@
 #include "xString.h"
 #include "xutil.h"
 
-#include <string.h>
-
 #define COUNT_MAX_SCENES 200
 
 namespace {

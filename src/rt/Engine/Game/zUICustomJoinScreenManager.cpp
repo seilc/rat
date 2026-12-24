@@ -8,10 +8,8 @@
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zScene.h"
-#include "zUI.h"
 #include "zUICustomSysMessage.h"
 #include "zUIIncredibles.h"
-#include "zUIText.h"
 
 zUICustom* pUICustomDropJoinSceneManager;
 

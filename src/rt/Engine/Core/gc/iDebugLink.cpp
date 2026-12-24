@@ -3,11 +3,8 @@
 
 #include "xGlobals.h"
 #include "xPad.h"
-#include "xstransvc.h"
 #include "xEvent.h"
 #include "zScene.h"
-
-#include <string.h>
 
 static s32 exiChan;
 u32 mailbox;

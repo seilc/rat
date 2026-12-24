@@ -3,9 +3,7 @@
 
 #include "xBase.h"
 #include "xEntMotion.h"
-#include "xPad.h"
 #include "xPtankPool.h"
-#include "xRand.h"
 #include "zNPCTypes.h"
 
 const zNPCTypeInfoIN2* zNPCTypesGetInfo()

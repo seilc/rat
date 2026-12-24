@@ -1,23 +1,15 @@
 #include "xCommon.h"
 #include "xCollideSweptSphere.h"
 
-#include "xClumpColl.h"
 #include "xCollide.h"
 #include "xCollideFast.h"
 #include "xCollideSphereBox.h"
-#include "xCollideSpherePolygon.h"
 #include "xCollideSpherePolygonUnprocessed.h"
-#include "xEnv.h"
-#include "xMath.h"
-#include "xScene.h"
-#include "zEntSimpleObj.h"
 #include "zGoo.h"
 #include "zGrid.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zReactiveAnimation.h"
-
-#include <rpcollis.h>
 
 struct zSweptSphereGlobals
 {

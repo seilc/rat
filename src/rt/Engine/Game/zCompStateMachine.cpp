@@ -3,12 +3,8 @@
 
 #include "xGlobals.h"
 #include "xPad.h"
-#include "zNPCBase.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 zCompStateMachine::zCompStateMachine()
 {

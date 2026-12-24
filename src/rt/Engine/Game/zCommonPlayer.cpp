@@ -2,11 +2,9 @@
 #include "zCommonPlayer.h"
 
 #include "zAnimCache.h"
-#include "zBase.h"
 #include "zCam.h"
 #include "zCarryableObject.h"
 #include "zCheat.h"
-#include "zCombat.h"
 #include "zCombatSystem.h"
 #include "zConversation.h"
 #include "zEconomics.h"
@@ -15,14 +13,11 @@
 #include "zEvent.h"
 #include "zFXLightDust.h"
 #include "zGoo.h"
-#include "zHashes.h"
 #include "zINPC.h"
 #include "zNPCCommon.h"
 #include "zNPCGate.h"
 #include "zOneLinerSystem.h"
-#include "zPad.h"
 #include "zPickup.h"
-#include "zCommonPlayerActions.h"
 #include "zRemyPlayerActions.h"
 #include "zCommonPlayerContextActions.h"
 #include "zRocket.h"
@@ -30,29 +25,21 @@
 #include "zScene.h"
 #include "zSurface.h"
 #include "zSpringboard.h"
-#include "zSurfAsset.h"
 #include "iAnim.h"
 #include "xCM.h"
 #include "xCollideSweptSphere.h"
-#include "xDebugTweak.h"
 #include "xDecal.h"
 #include "xDraw.h"
 #include "xEntBoulder.h"
 #include "xFile.h"
 #include "xLight.h"
-#include "xMath.h"
 #include "xMovePoint.h"
-#include "xRumbleEmitter.h"
 #include "xRumbleManager.h"
 #include "xSerializer.h"
-#include "xSndMgr.h"
 #include "xSpline.h"
 #include "xSurface.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 struct zCommonPlayer::StepFX::zDecalEmitterWithID
 {

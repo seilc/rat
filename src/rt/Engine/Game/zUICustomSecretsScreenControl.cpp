@@ -1,16 +1,11 @@
 #include "xCommon.h"
 #include "zUICustomSecretsScreenControl.h"
 
-#include "xEvent.h"
-#include "xMath.h"
 #include "xRenderState.h"
 #include "zEvent.h"
 #include "zMain.h"
 #include "zScene.h"
 #include "zUI.h"
-#include "zUIAsset.h"
-
-#include <rwcore.h>
 
 zUICustomSecretsScreenControl::zUICustomSecretsScreenControl(zUI* ui) : zUICustom(ui), input(NULL)
 {

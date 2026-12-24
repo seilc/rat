@@ -1,10 +1,7 @@
 #include "xCommon.h"
 #include "zCameraFly.h"
 
-#include "xMath.h"
 #include "xScrFx.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zCam.h"
 #include "zEvent.h"
 #include "zPlayer.h"

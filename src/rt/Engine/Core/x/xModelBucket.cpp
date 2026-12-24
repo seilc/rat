@@ -5,24 +5,13 @@
 #include "xLight.h"
 #include "xGlobals.h"
 #include "xCam.h"
-#include "xDebugTweak.h"
-#include "xMath.h"
-#include "xstransvc.h"
-#include "xString.h"
-#include "xScene.h"
-#include "xEnt.h"
 #include "xRenderState.h"
 #include "xFXHighDynamicRange.h"
-#include "xutil.h"
-#include "iModel.h"
 #include "iCamera.h"
-#include "iDraw.h"
 #include "iAsync.h"
 
 #include <rpmatfx.h>
 #include <rpskin.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 struct xModelAlphaBucket
 {

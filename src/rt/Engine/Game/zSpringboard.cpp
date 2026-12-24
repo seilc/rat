@@ -1,13 +1,9 @@
 #include "xCommon.h"
 #include "zSpringboard.h"
 
-#include "xAnim.h"
 #include "xCollideSweptSphere.h"
 #include "xMemory.h"
-#include "xModel.h"
-#include "zBase.h"
 #include "zContextObject.h"
-#include "zEnt.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zPlayer.h"

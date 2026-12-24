@@ -2,13 +2,11 @@
 #include "zHeistInteractionObject.h"
 
 #include "xEntMotion.h"
-#include "xEvent.h"
 #include "xFile.h"
 #include "xFont.h"
 #include "xHud.h"
 #include "xMovePoint.h"
 #include "xPtankPool.h"
-#include "xScene.h"
 #include "xSpacePartitionTree.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"

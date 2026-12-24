@@ -3,25 +3,18 @@
 
 #include "xLightEffect.h"
 #include "xDebugTweak.h"
-#include "xstransvc.h"
 #include "xModel.h"
 #include "xScene.h"
 #include "xGrid.h"
 #include "xBound.h"
-#include "xCollide.h"
-#include "xQuickCull.h"
 #include "xEnt.h"
 #include "xDraw.h"
-#include "xMath.h"
 #include "zHashes.h"
 #include "zGlobals.h"
 #include "zScene.h"
 #include "zEvent.h"
 #include "zPlayer.h"
 #include "zGrid.h"
-
-#include <stdio.h>
-#include <string.h>
 
 enum { k_MAX_X_LIGHTS = 128 };
 // GUESSED NAMES

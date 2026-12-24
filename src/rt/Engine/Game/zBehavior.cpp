@@ -1,27 +1,20 @@
 #include "xCommon.h"
 #include "zBehavior.h"
 
-#include "iTime.h"
-#include "xDebugTweak.h"
 #include "xFilter.h"
 #include "xSpacePartitionTree.h"
 #include "xstransvc.h"
 #include "zBase.h"
 #include "zEntTrigger.h"
 #include "zMeshPosition.h"
-#include "zNPC.h"
 #include "zNPCCommon.h"
 #include "zNPCDodgeList.h"
 #include "zNPCFootsteps.h"
 #include "zNPCNavigation.h"
 #include "zOneLinerSystem.h"
-#include "zPlayerContainer.h"
 #include "zThrowableSystem.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 using namespace zNPC;
 

@@ -1,21 +1,10 @@
 #include "xCommon.h"
 #include "zMiniGameRatOnBallPlayer.h"
 
-#include "xDebugTweak.h"
-#include "xDraw.h"
-#include "xModel.h"
-#include "xRand.h"
-#include "xRumbleEmitter.h"
 #include "xRumbleManager.h"
-#include "xShadowSimple.h"
-#include "xSndMgr.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zCam.h"
 #include "zEvent.h"
-#include "zEnv.h"
 #include "zGlobals.h"
-#include "zMiniGameManager.h"
 #include "zMiniGameRatOnBall.h"
 #include "zParticleSystemEarthDust.h"
 #include "zScene.h"
@@ -23,9 +12,6 @@
 #include "zUIImage.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <string.h>
 
 enum
 {

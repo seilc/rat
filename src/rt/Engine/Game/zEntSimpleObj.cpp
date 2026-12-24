@@ -4,24 +4,13 @@
 #include "iAnim.h"
 #include "iAnimSKB.h"
 #include "iCamera.h"
-#include "iDebug.h"
-#include "iModel.h"
-#include "xCollide.h"
 #include "xEntMotion.h"
 #include "xFX.h"
 #include "xFont.h"
 #include "xGrid.h"
 #include "xLight.h"
-#include "xLightKit.h"
-#include "xModel.h"
-#include "xModelBucket.h"
-#include "xModelPipe.h"
 #include "xNavigationMeshAsset.h"
 #include "xRenderState.h"
-#include "xSkyDome.h"
-#include "xString.h"
-#include "xUpdateCull.h"
-#include "xstransvc.h"
 #include "zCollGeom.h"
 #include "zContextObject.h"
 #include "zDestructible.h"
@@ -39,9 +28,6 @@
 #include "zReactiveAnimation.h"
 #include "zScene.h"
 #include "zToss.h"
-
-#include <stdlib.h>
-#include <string.h>
 
 #define MAX_ENT_SURFS 32
 

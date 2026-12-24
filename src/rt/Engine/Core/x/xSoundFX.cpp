@@ -4,7 +4,6 @@
 #include "xPad.h"
 #include "zEvent.h"
 #include "xstransvc.h"
-#include "xRand.h"
 #include "zMusic.h"
 #include "zGame.h"
 #include "zScene.h"

@@ -5,24 +5,15 @@
 #include "xCollide.h"
 #include "xEnt.h"
 #include "xFont.h"
-#include "xMath.h"
-#include "xPar.h"
 #include "xParCmd.h"
 #include "xParEmitter.h"
 #include "xParGroup.h"
-#include "xQuickCull.h"
-#include "xRand.h"
-#include "xString.h"
-#include "xVec3.h"
 #include "xVolumeAsset.h"
 #include "zCombat.h"
 #include "zGlobals.h"
 #include "zPlayer.h"
 #include "zScene.h"
 #include "zVolume.h"
-
-#include <stdio.h>
-#include <string.h>
 
 #define k_DAMAGE_PLAYER_SKIP_MAX 10
 

@@ -6,14 +6,10 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xIM.h"
-#include "xModel.h"
 #include "xModelWarp.h"
 #include "xParticleBatch.h"
-#include "xRand.h"
 #include "xRenderState.h"
-#include "xString.h"
 #include "xstransvc.h"
-#include "iTime.h"
 #include "zGlobals.h"
 #include "zHashes.h"
 #include "zNPCProjectileGrubFX.h"
@@ -23,10 +19,6 @@
 #include "zScene.h"
 
 #include "decomp.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 #define MAX_FORCE_FIELDS 9 // GUESSED NAME
 

@@ -1,36 +1,27 @@
 #include "xCommon.h"
 #include "zInteraction.h"
 
-#include "xAnim.h"
 #include "xCutscene.h"
-#include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xEntMotion.h"
 #include "xFX.h"
 #include "xFXHighDynamicRange.h"
 #include "xFont.h"
 #include "xGrid.h"
-#include "xGroup.h"
 #include "xHud.h"
 #include "xLight.h"
 #include "xMemory.h"
 #include "xRenderState.h"
-#include "xScene.h"
-#include "xString.h"
-#include "xstransvc.h"
 #include "zCommonPlayer.h"
 #include "zEntSimpleObj.h"
 #include "zEntTrigger.h"
 #include "zEvent.h"
-#include "zGlobals.h"
 #include "zHeistInteractionObject.h"
 #include "zHeistLookoutPoint.h"
 #include "zReticle.h"
 #include "zScene.h"
 #include "zSparkEmitter.h"
 #include "zSurfAsset.h"
-
-#include <string.h>
 
 namespace {
     F32 sAlphaUpRate = 1.0f;

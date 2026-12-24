@@ -4,24 +4,15 @@
 #include "iSystem.h"
 #include "xFile.h"
 #include "xGlobals.h"
-#include "xMath.h"
 #include "xstransvc.h"
-#include "xutil.h"
 #include "zGame.h"
 #include "zPad.h"
 #if RT_FIRST_PLAYABLE
-#include "zConfiguration.h"
 #include "zGlobals.h"
 #include "zScene.h"
 #endif
 
 #include "decomp.h"
-
-#include <rwcore.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 // GUESSED NAMES, except MAX_ALLOC_IDENTIFIERS
 #define XMEM_GUARD_BREAK_ADDR 0x234D060

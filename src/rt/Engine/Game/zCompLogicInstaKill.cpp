@@ -10,7 +10,6 @@
 #include "zICompPerception.h"
 #include "zNPCAssetInstaKill.h"
 #include "zNPCInstaKill.h"
-#include "zPlayerContainer.h"
 #include "zScene.h"
 
 // GUESSED NAMES

@@ -6,9 +6,6 @@
 
 #include "decomp.h"
 
-#include <stdio.h>
-#include <string.h>
-
 #if DEBUG || RELEASE
 struct xResponseCurve::debug_data
 {

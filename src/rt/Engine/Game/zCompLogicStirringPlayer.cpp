@@ -1,11 +1,8 @@
 #include "xCommon.h"
 #include "zCompLogicStirringPlayer.h"
 
-#include "xDebugTweak.h"
-#include "xEvent.h"
 #include "xFont.h"
 #include "xPad.h"
-#include "xString.h"
 #include "zEvent.h"
 #include "zHashes.h"
 #include "zICompNPCEntity.h"

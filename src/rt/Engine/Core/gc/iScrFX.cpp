@@ -2,7 +2,6 @@
 #include "iScrFx.h"
 
 #include "xBase.h"
-#include "xMath.h"
 #include "xRenderState.h"
 #include "xScrFx.h"
 #include "iCamera.h"

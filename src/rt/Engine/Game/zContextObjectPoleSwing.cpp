@@ -1,12 +1,9 @@
 #include "xCommon.h"
 #include "zContextObjectPoleSwing.h"
 
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEntMotion.h"
 #include "xHud.h"
-#include "xScene.h"
 #include "zCommonPlayer.h"
 #include "zScene.h"
 

@@ -1,17 +1,12 @@
 #include "xCommon.h"
 #include "zUI.h"
 
-#include "iPad.h"
 #include "xDebugTweak.h"
-#include "xEvent.h"
 #include "xFont.h"
-#include "xMath.h"
 #include "xMemory.h"
 #include "xPad.h"
 #include "xScene.h"
 #include "xTRC.h"
-#include "xstransvc.h"
-#include "zBase.h"
 #include "zEvent.h"
 #include "zGame.h"
 #include "zGameState.h"
@@ -24,8 +19,6 @@
 #include "zUIMgr.h"
 #include "zUIMotionAsset.h"
 #include "zUIMotionCmdAsset.h"
-
-#include <stdio.h>
 
 bool zUI::bAllowInput = true;
 bool zUI::bAllowSelectInput = true;

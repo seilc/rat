@@ -1,11 +1,7 @@
 #include "xCommon.h"
 #include "zPlayerOneLinerData.h"
 
-#include "iTime.h"
-#include "xDebugTweak.h"
-#include "xMath.h"
 #include "zNPCCommon.h"
-#include "zNPCMgr.h"
 #include "zOneLinerSystem.h"
 #include "zPlayer.h"
 

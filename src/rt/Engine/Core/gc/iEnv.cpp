@@ -2,26 +2,18 @@
 #include "iEnv.h"
 
 #include "containers.h"
-#include "xClumpColl.h"
 #include "xEnt.h"
 #include "xFile.h"
-#include "xModel.h"
 #include "xPad.h"
 #include "xRenderState.h"
-#include "xString.h"
 #include "xstransvc.h"
 #include "zGlobals.h"
 #include "zJSPExtraData.h"
-#include "zMain.h"
 #include "iCamera.h"
-#include "iMath3.h"
-#include "iModel.h"
 
 #include "decomp.h"
 
-#include <rpcollis.h>
 #include <rpmatfx.h>
-#include <string.h>
 
 static S32 sBeginDrawFX;
 #if DEBUG || RELEASE

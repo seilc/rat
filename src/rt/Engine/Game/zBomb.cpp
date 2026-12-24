@@ -7,13 +7,10 @@
 #include "xGrid.h"
 #include "xPtankPool.h"
 #include "xSpacePartitionTree.h"
-#include "zCombat.h"
 #include "zGrid.h"
 #include "zNPCCommon.h"
 #include "zPlayer.h"
 #include "zScene.h"
-
-#include <string.h>
 
 namespace
 {

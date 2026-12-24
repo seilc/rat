@@ -3,10 +3,7 @@
 
 #include "xutil.h"
 #include "zCommonPlayer.h"
-#include "zGlobals.h"
 #include "zScene.h"
-
-#include <stdio.h>
 
 S32 zEconomics::instanceCount;
 S32 zEconomics::lastUpgradeValue;

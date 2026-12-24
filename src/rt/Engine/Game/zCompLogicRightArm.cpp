@@ -1,18 +1,10 @@
 #include "xCommon.h"
 #include "zCompLogicRightArm.h"
 
-#include "iModel.h"
-#include "xAnim.h"
-#include "xDebugTweak.h"
 #include "xModel.h"
 #include "xPad.h"
-#include "xString.h"
-#include "zICompNPCEntity.h"
 #include "zINPC.h"
 #include "zScene.h"
-
-#include <stdio.h>
-#include <string.h>
 
 struct AttachInfo
 {

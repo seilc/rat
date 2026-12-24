@@ -4,9 +4,7 @@
 #include "containers.h"
 #include "xDynAsset.h"
 #include "xFont.h"
-#include "xGroupAsset.h"
 #include "xPad.h"
-#include "xstransvc.h"
 #include "zBase.h"
 #include "zEvent.h"
 #include "zGlobals.h"
@@ -16,8 +14,6 @@
 #include "zUIImage.h"
 #include "zUIMgr.h"
 #include "zUIText.h"
-
-#include <string.h>
 
 namespace {
 

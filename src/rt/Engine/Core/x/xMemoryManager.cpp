@@ -3,8 +3,6 @@
 
 #include "decomp.h"
 
-#include <stdio.h>
-
 #if DEBUG || RELEASE
 #define Allocate(size, options, file, function, line) Allocate(size, options, file, function, line)
 #define Reallocate(pointer, size, options, file, function, line) Reallocate(pointer, size, options, file, function, line)

@@ -4,7 +4,6 @@
 #include "zCommonPlayer.h"
 #include "zCompPerceptionParams.h"
 #include "zICompNPCEntity.h"
-#include "zNPCHelper.h"
 #include "zScene.h"
 
 #if RT_FIRST_PLAYABLE

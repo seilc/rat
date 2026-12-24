@@ -9,7 +9,6 @@
 #include "zParticleSystemRain.h"
 #include "zParticleSystemSnow.h"
 #include "zParticleSystemWaterfall.h"
-#include "zPlayerContainer.h"
 
 class zParticleSystemDummy : public zParticleSystem
 {

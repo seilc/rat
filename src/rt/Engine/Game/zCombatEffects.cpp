@@ -1,32 +1,18 @@
 #include "xCommon.h"
 #include "zCombatEffects.h"
 
-#include "xDebugTweak.h"
 #include "xDecal.h"
 #include "xFX.h"
-#include "xMath.h"
-#include "xParticleBatch.h"
-#include "xPtankPool.h"
-#include "xRand.h"
 #include "xScrFx.h"
 #include "xSpacePartitionTree.h"
-#include "xstransvc.h"
 #include "xSurface.h"
 #include "zAnimCache.h"
 #include "zAutoTweak.h"
-#include "zBase.h"
-#include "zCombatAttack.h"
 #include "zCommonPlayer.h"
 #include "zFXRibbonPool.h"
-#include "zGlobals.h"
 #include "zNPCCommon.h"
-#include "zPlayer.h"
 #include "zScene.h"
 #include "zSurface.h"
-#include "zSurfAsset.h"
-
-#include <stdio.h>
-#include <string.h>
 
 // GUESSED NAMES
 #define MAX_DECAL_EMITTERS 1

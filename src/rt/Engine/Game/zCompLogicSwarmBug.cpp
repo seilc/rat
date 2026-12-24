@@ -3,8 +3,6 @@
 
 #include "xEntMotion.h"
 #include "xHud.h"
-#include "xRand.h"
-#include "xSndMgr.h"
 #include "zCommonPlayer.h"
 #include "zCompSound.h"
 #include "zCompSteeringFlocking.h"

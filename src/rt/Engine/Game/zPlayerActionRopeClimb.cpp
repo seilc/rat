@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zPlayerActionRopeClimb.h"
 
-#include "xColor.h"
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "zContextObjectClimbableRope.h"
 

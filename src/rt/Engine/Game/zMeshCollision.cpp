@@ -5,9 +5,6 @@
 #include "xNavigationMeshAsset.h"
 #include "zMeshCircle.h"
 #include "zMeshPosition.h"
-#include "iDebug.h"
-
-#include <string.h>
 
 #define MAX_SUB_MESH_COUNT 3
 // GUESSED NAMES

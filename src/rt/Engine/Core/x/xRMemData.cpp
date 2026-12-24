@@ -7,8 +7,6 @@
 
 #include "decomp.h"
 
-#include <string.h>
-
 #if DEBUG
 static U32 g_total_alloc = 0;
 #endif

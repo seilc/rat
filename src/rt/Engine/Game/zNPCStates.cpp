@@ -4,7 +4,6 @@
 #include "containers.h"
 #include "xMovePoint.h"
 #include "xPad.h"
-#include "xString.h"
 #include "zICompNPCEntity.h"
 #include "zPlayerContainer.h"
 
