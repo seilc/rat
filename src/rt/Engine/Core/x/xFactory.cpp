@@ -6,16 +6,14 @@
 static S32 OrdTest_infotype(const void* vkey, void* vitem); // UNUSED
 static S32 OrdComp_infotype(void* vkey, void* vitem); // UNUSED
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 xFactoryInst* xFactory::CreateItem(S32 typeID, void* userdata, RyzMemGrow* callerzgrow)
 {
     S32 idx;
     xFactoryInst* item;
-    XGOFTypeInfo pattern = {};
+    XGOFTypeInfo pattern = { typeID };
     XGOFTypeInfo* darec = NULL;
     RyzMemGrow* grow = callerzgrow;
-
-    pattern.tid = typeID;
 
     idx = XOrdLookup(&infolist, &pattern, OrdTest_infotype);
     if (idx >= 0) {
@@ -31,14 +29,13 @@ xFactoryInst* xFactory::CreateItem(S32 typeID, void* userdata, RyzMemGrow* calle
     }
 
     item = darec->creator(darec->tid, grow, userdata);
+
     if (!item) {
         return item;
     }
-
     item->itemType = darec->tid;
     item->prevprod = NULL;
     item->nextprod = NULL;
-
     if (products) {
         item->nextprod = products;
         products->prevprod = item;
@@ -50,7 +47,7 @@ xFactoryInst* xFactory::CreateItem(S32 typeID, void* userdata, RyzMemGrow* calle
     return item;
 }
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 void xFactory::DestroyAll()
 {
     while (products) {
@@ -58,71 +55,65 @@ void xFactory::DestroyAll()
     }
 }
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 void xFactory::DestroyItem(xFactoryInst* item)
 {
     S32 idx;
-    XGOFTypeInfo pattern = {};
+    XGOFTypeInfo pattern = { item->itemType };
 
-    pattern.tid = item->itemType;
-
-    if (item) {
-        if (products == item) {
-            products = item->nextprod;
-            if (products) {
-                products->prevprod = NULL;
-            }
-        }
-
-        if (item->prevprod) {
-            item->prevprod->nextprod = item->nextprod;
-        }
-
-        if (item->nextprod) {
-            item->nextprod->prevprod = item->prevprod;
-        }
-
-        item->prevprod = NULL;
-        item->nextprod = NULL;
-
-        idx = XOrdLookup(&infolist, &pattern, OrdTest_infotype);
-        XGOFTypeInfo* darec = (XGOFTypeInfo*)infolist.list[idx];
-        darec->destroyer(item);
+    if (!item) {
+        return;
     }
+
+    if (products == item) {
+        products = item->nextprod;
+
+        if (products) {
+            products->prevprod = NULL;
+        }
+    }
+
+    if (item->prevprod) {
+        item->prevprod->nextprod = item->nextprod;
+    }
+    if (item->nextprod) {
+        item->nextprod->prevprod = item->prevprod;
+    }
+
+    item->prevprod = NULL;
+    item->nextprod = NULL;
+
+    idx = XOrdLookup(&infolist, &pattern, OrdTest_infotype);
+    XGOFTypeInfo* darec = (XGOFTypeInfo*)infolist.list[idx];
+    darec->destroyer(item);
+
+    return;
 }
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 static S32 OrdTest_infotype(const void* vkey, void* vitem)
 {
     S32 rc = 0;
     XGOFTypeInfo* key = (XGOFTypeInfo*)vkey;
     XGOFTypeInfo* item = (XGOFTypeInfo*)vitem;
 
-    if (key->tid < item->tid) {
-        rc = -1;
-    } else if (key->tid > item->tid) {
-        rc = 1;
-    } else {
-        rc = 0;
-    }
+    if (key->tid < item->tid) rc = -1;
+    else if (key->tid > item->tid) rc = 1;
+    else rc = 0;
 
     return rc;
 }
 
-// UNUSED (code from Incredibles GC, TSSM GC, BFBB GC)
+// UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, BFBB GC)
 static S32 OrdComp_infotype(void* vkey, void* vitem)
 {
     S32 rc = 0;
     XGOFTypeInfo* key = (XGOFTypeInfo*)vkey;
     XGOFTypeInfo* item = (XGOFTypeInfo*)vitem;
 
-    if (key->tid < item->tid) {
-        rc = -1;
-    } else if (key->tid > item->tid) {
-        rc = 1;
-    } else {
-        rc = 0;
-    }
+    if (key->tid < item->tid) rc = -1;
+    else if (key->tid > item->tid) rc = 1;
+    else rc = 0;
 
     return rc;
 }
