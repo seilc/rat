@@ -5,20 +5,23 @@
 
 #include <rtslerp.h>
 
-struct SKAKey {
+struct SKAKey
+{
     F32 quat[4];
     F32 tran[3];
     F32 time;
     U32 prevFrame;
 };
 
-struct SKAHeader {
+struct SKAHeader
+{
     U32 numFrames;
     U32 flags;
     F32 duration;
 };
 
-struct ANMHeader {
+struct ANMHeader
+{
     U32 chunkType;
     U32 chunkLength;
     U32 chunkVersion;
@@ -29,7 +32,8 @@ struct ANMHeader {
     F32 duration;
 };
 
-struct ANMKey {
+struct ANMKey
+{
     F32 time;
     F32 quat[4];
     F32 tran[3];
