@@ -4,8 +4,6 @@
 #include "zPlayer.h"
 #include "zContextObject.h"
 
-struct xHierarchyBoundInitData;
-
 struct zHumanVehiclePlayer : zPlayer
 {
     virtual void Init(xEntAsset* asset);

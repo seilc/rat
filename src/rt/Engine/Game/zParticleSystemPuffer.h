@@ -5,8 +5,6 @@
 #include "zParticleGenerator.h"
 #include "zParticleLocator.h"
 
-struct xModelInstance;
-struct zParticleGeneratorPuffer;
 struct zShrapnelAsset;
 
 class zParticleSystemPuffer : public zParticleSystem

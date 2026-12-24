@@ -5,7 +5,6 @@
 #include "xMath3.h"
 #include "zHUDCompassAsset.h"
 
-struct RwTexture;
 struct xEnt;
 class zHUDCompassObject;
 class zHUDCompassSystem;

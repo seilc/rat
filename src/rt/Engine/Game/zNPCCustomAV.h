@@ -6,7 +6,6 @@
 #include "zNPCCustomAVAsset.h"
 
 struct xMovePointAsset;
-struct xVec3;
 
 namespace zNPC {
 class zNPCCommon;

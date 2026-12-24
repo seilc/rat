@@ -4,14 +4,11 @@
 #include "types.h"
 
 struct xVec3;
-struct xVec4;
 struct xBox;
-struct xBBox;
 struct xSphere;
 struct xCylinder;
 struct xRay3;
 struct xIsect;
-struct xMat3x3;
 struct xMat4x3;
 struct xTri3;
 class xPlane;

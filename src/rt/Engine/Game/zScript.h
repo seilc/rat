@@ -15,7 +15,6 @@ typedef struct _zScript : xBase
 } zScript;
 
 struct xScene;
-struct xSerial;
 
 void zScriptInit(void* b, void* tasset);
 void zScriptInit(xBase* b, xScriptAsset* tasset);

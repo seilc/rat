@@ -3,7 +3,6 @@
 
 #include "zEnt.h"
 
-class zPlayerActionManager;
 struct zPlayer;
 struct SphereCollisionResults;
 

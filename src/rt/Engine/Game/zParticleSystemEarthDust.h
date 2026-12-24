@@ -5,8 +5,6 @@
 #include "zParticleGenerator.h"
 #include "zParticleLocator.h"
 
-struct xModelInstance;
-struct zParticleGeneratorEarthDust;
 struct zShrapnelAsset;
 
 class zParticleSystemEarthDust : public zParticleSystem

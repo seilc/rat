@@ -5,8 +5,6 @@
 #include "xShadowSimple.h"
 #include "xFX.h"
 
-struct xEnt;
-struct xVec3;
 struct xLightKit;
 struct xModelInstance;
 struct xCameraFXShakeParams;

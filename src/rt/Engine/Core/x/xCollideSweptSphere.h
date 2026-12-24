@@ -5,8 +5,6 @@
 #include "xQuickCull.h"
 #include "xJSP.h"
 
-struct RpCollTree;
-struct xBound;
 struct xEnv;
 struct xScene;
 struct xSweptSphere;

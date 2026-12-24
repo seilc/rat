@@ -3,8 +3,6 @@
 
 #include "xDebug.h"
 
-struct xVec3;
-
 enum xRandomChoiceRule
 {
     xRandomChoiceRule_ANY_EXCEPT_LAST,

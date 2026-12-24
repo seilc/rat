@@ -3,7 +3,6 @@
 
 #include "xModel.h"
 
-struct xEnt;
 struct xEnv;
 struct xJSPHeader;
 struct xQCData;

@@ -7,10 +7,6 @@
 #include "zCombatEffects.h"
 #include "xSkyDome.h"
 
-struct xEnv;
-struct xSurface;
-struct xSweptSphere;
-
 struct zCombatDamageInfo
 {
     zCombatDamageInfo() : flags(0) {}

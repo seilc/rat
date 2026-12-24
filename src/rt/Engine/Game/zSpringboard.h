@@ -4,9 +4,6 @@
 #include "xDynAsset.h"
 #include "xEnt.h"
 
-struct xAnimSingle;
-struct xAnimTable;
-struct xAnimTransition;
 struct SphereCollisionResults;
 
 struct zSpringboardAsset : xDynAsset

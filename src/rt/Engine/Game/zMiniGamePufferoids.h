@@ -6,7 +6,6 @@
 #include "zPlayerContainer.h"
 
 struct pointer_asset;
-struct xGroup;
 struct ztextbox;
 class zUIImage;
 

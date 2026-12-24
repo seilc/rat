@@ -5,8 +5,6 @@
 #include "zParticleGenerator.h"
 #include "zParticleLocator.h"
 
-struct zParticleGeneratorRain;
-
 class zParticleSystemRain : public zParticleSystem
 {
     xParticleBatchGroup batch_group;

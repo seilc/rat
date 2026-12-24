@@ -5,7 +5,6 @@
 
 struct xDynAsset;
 struct xEnt;
-struct xVec3;
 struct xWaterShading;
 struct tweak_info;
 

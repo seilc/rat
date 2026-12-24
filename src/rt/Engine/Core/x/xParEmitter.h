@@ -8,7 +8,6 @@
 struct xPar;
 struct xParGroup;
 struct xParSys;
-struct xSerial;
 struct xScene;
 
 // xParEmitter::emit_flags

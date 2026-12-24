@@ -5,7 +5,6 @@
 #include "zParticleGenerator.h"
 #include "zParticleLocator.h"
 
-struct zParticleGeneratorSnow;
 struct zParticleSnowSubBox;
 
 class zParticleSystemSnow : public zParticleSystem

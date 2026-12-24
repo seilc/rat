@@ -3,8 +3,6 @@
 
 #include "xCam.h"
 
-struct xScene;
-
 struct xCamFollow : xCam
 {
     struct config : xCamConfigFollow

@@ -4,10 +4,7 @@
 #include "xParticleBatch.h"
 
 class zCombatAttack;
-struct xEnt;
-struct xEntFrame;
 struct xFXRibbon;
-struct xSurface;
 
 namespace zCombatEffects {
 

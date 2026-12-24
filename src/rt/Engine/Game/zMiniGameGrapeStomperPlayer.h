@@ -3,7 +3,6 @@
 
 #include "zMiniGamePlayer.h"
 
-struct zShrapnelAsset;
 class InputChecker;
 
 class zMiniGameGrapeStomperPlayer : public zMiniGamePlayer

@@ -5,8 +5,6 @@
 #include "xSnd.h"
 #include "zHitParameters.h"
 
-struct xEnt;
-
 // GUESSED NAMES
 #define INCREDISLAM_MAX_WAVES 3
 #define INCREDISLAM_WAVE_LAYERS 9

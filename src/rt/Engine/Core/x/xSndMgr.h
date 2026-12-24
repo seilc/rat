@@ -4,8 +4,6 @@
 #include "xSnd.h"
 #include "xSndGroup.h"
 
-struct xEnt;
-
 #define XSNDMGR_INVALID_SND_HANDLE ((xSndHandle)0xFFFFFFFF)
 
 enum xSndMixerFaderName

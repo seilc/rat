@@ -8,7 +8,6 @@ struct xCamAsset;
 struct xCamBinaryAsset;
 struct xCamTransitionParams;
 struct xEnt;
-struct xSerial;
 
 struct zCamMarker : xBase
 {

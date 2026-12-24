@@ -5,8 +5,6 @@
 #include "xEnt.h"
 #include "zContextObject.h"
 
-struct RwRaster;
-
 class zCollidable : public xEnt
 {
 public:

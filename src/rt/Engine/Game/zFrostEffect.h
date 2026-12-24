@@ -3,8 +3,6 @@
 
 #include "xDecal.h"
 
-struct xEnt;
-
 class zFrostEffect
 {
 public:

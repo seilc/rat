@@ -6,7 +6,6 @@
 #include "zScript.h"
 
 class zCheckpoint;
-struct xSerial;
 
 enum ezTaskCompletionStatus
 {

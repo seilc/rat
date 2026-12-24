@@ -5,13 +5,11 @@
 #include "xAnim.h"
 #include "xModelBucket.h"
 
-struct xSphere;
 struct xSurface;
 struct xLight;
 struct xLightKit;
 template <class T> struct basic_rect;
 
-struct xModelInstance;
 struct xModelPool;
 
 #if DEBUG || RELEASE

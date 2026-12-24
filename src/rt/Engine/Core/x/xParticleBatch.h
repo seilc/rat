@@ -3,8 +3,6 @@
 
 #include "xPtankPool.h"
 
-struct tweak_info;
-
 typedef S32(*xParticleBatchUpdateCallback)(U8*, S32, ptank_pool&, F32, void*); // GUESSED NAME
 
 struct xParticleBatchSystem

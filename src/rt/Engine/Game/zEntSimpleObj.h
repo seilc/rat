@@ -4,10 +4,8 @@
 #include "xSimpleObjAsset.h"
 #include "zEnt.h"
 
-struct xModelBucket;
 struct zDestructible;
 struct zEntSimpleObj;
-struct zScene;
 
 struct zSimpleMgr
 {

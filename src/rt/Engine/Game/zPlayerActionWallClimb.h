@@ -3,8 +3,6 @@
 
 #include "zCommonPlayerActions.h"
 
-struct xJSPHeader;
-
 class zPlayerActionWallClimb : public zCommonPlayerAction
 {
 public:

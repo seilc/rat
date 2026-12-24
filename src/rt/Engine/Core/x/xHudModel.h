@@ -3,8 +3,6 @@
 
 #include "xHud.h"
 
-struct xAnimTable;
-
 xAnimTable* xHUDCreateAnimTable(); // UNUSED
 
 namespace xhud {

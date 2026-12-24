@@ -10,7 +10,6 @@
 
 struct xEnt;
 struct xIniFile;
-struct xResponseCurve;
 struct zScene;
 
 struct curve_node

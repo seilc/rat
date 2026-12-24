@@ -9,7 +9,6 @@ class navigation_mesh_driven;
 }
 
 struct zDestructible;
-class zFollowPath;
 class zPathWalker;
 
 void IntersectLineWithCircle(const xVec3& line_origin, const xVec3& line_dir, const xVec3& circle_center,

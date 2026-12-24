@@ -5,9 +5,7 @@
 #include "zFire.h"
 
 struct xDynAsset;
-struct xEnt;
 struct xScene;
-struct tweak_info;
 
 struct zFlameEmitter : public xBase
 {

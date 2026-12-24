@@ -8,12 +8,8 @@
 struct xCollis;
 struct xEnt;
 struct xGrid;
-struct xModelInstance;
 struct xQCData;
-struct xRay3;
 struct xScene;
-struct xSerial;
-struct xSphere;
 
 // GUESSED NAMES
 typedef xBase*(*xSceneResolvIDCallback)(U32);

@@ -10,12 +10,8 @@
 #include "zCombat.h"
 #include "containers.h"
 
-struct zScene;
 struct zSlideCam;
-struct xModelAssetParam;
 class zInteraction;
-struct xSweptSphere;
-struct SphereCollisionResults;
 
 struct zPlayerCheckPoint
 {

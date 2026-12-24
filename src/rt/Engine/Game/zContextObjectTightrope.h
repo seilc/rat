@@ -5,7 +5,6 @@
 #include "zContextObject.h"
 
 class xNurbs;
-struct xEnt;
 
 struct zContextObjectTightropeAsset : xDynAsset
 {

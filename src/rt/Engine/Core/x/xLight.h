@@ -5,8 +5,6 @@
 #include "xLightAsset.h"
 #include "iLight.h"
 
-struct xModelInstance;
-struct xEnv;
 class xLightEffectBase;
 
 // xLight::flags

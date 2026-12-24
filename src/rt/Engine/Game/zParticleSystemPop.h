@@ -5,7 +5,6 @@
 #include "zParticleGenerator.h"
 
 class zParticleLocator;
-struct zParticleGeneratorPop;
 
 class zParticleSystemPop : public zParticleSystem
 {

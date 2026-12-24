@@ -3,8 +3,6 @@
 
 #include "zICompLogic.h"
 
-struct xAnimTable;
-
 class zCompLogicPourNSwirl : public zICompLogic
 {
     U32 whichPot;

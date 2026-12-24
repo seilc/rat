@@ -6,7 +6,6 @@
 #include "xDestructibleAsset.h"
 
 struct xBase;
-struct xEnt;
 struct xScene;
 struct zParEmitter;
 

@@ -6,11 +6,6 @@
 #include "zInteractionAsset.h"
 #include "zOtherAsset.h"
 
-struct xAnimSingle;
-struct xAnimTable;
-struct xAnimTransition;
-struct xEnt;
-struct xLight;
 struct zCommonPlayer;
 struct zEntTrigger;
 struct zScene;

@@ -6,7 +6,6 @@
 #include "zICompLogic.h"
 #endif
 
-struct xAnimTable;
 #if RT_FIRST_PLAYABLE
 class zCompSteeringGenericParams;
 class zCompPerceptionParams;

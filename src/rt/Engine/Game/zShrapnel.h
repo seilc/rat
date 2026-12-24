@@ -11,7 +11,6 @@
 #include "zFire.h"
 #include "zSmoke.h"
 
-struct xLight;
 struct zScene;
 struct zLightning;
 struct zParEmitter;

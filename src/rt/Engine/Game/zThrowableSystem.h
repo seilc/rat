@@ -3,12 +3,6 @@
 
 #include "zCommonPlayer.h"
 
-struct xEnt;
-struct xSweptSphere;
-struct xVec3;
-struct zPlayer;
-struct zShrapnelAsset;
-
 struct zThrowableSystemTarget
 {
     const xVec3* target;

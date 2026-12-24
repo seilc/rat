@@ -9,13 +9,8 @@
 #include "xScene.h"
 
 struct xFFX;
-struct tweak_info;
 
-struct xEnt;
-struct xEntFrame;
 struct xEntCollis;
-struct xEntDriveInfo;
-struct xEntShadow;
 
 struct xEntFrame
 {

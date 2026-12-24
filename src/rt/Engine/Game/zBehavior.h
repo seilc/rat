@@ -7,7 +7,6 @@
 class behavior;
 struct zEntTrigger;
 struct SphereCollisionResults;
-struct zPlayer;
 
 // behavior::behaviorFlags
 static const U32 zBEHAVIORFLAG_Attack = 0x1; // GUESSED NAME

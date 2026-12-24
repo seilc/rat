@@ -6,7 +6,6 @@
 
 struct xIMLockContext;
 struct xModelInstance;
-struct tweak_info;
 
 class zForceFieldEffect
 {

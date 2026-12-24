@@ -3,8 +3,6 @@
 
 #include "xParticleBatch.h"
 
-struct xLight;
-
 // UNUSED (code from RotU GC)
 class zFrozoneBlast
 {

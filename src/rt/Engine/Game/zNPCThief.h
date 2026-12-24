@@ -3,7 +3,6 @@
 
 #include "zCompStateMachine.h"
 
-struct xAnimTable;
 struct xGroup;
 struct xMovePoint;
 class zCarryableObject;

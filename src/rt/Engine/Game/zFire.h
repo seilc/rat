@@ -6,8 +6,6 @@
 #include "xSnd.h"
 #include "xSpacePartitionTree.h"
 
-struct xEnt;
-
 namespace xScreenWarp {
 struct warper;
 }

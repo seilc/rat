@@ -4,7 +4,6 @@
 #include "xBase.h"
 
 struct xEnt;
-struct xVec3;
 class xNavigationMeshAsset;
 class zMeshCircle;
 

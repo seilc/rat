@@ -6,8 +6,6 @@
 #include "xSnd.h"
 #include "zNPCProjectile.h"
 
-struct xEnt;
-struct xModelInstance;
 struct zShrapnelAsset;
 
 #define TGRUB_MAX_PROJECTILES 40 // GUESSED NAME

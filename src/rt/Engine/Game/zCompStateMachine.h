@@ -3,9 +3,6 @@
 
 #include "zICompLogic.h"
 
-struct xBase;
-class zNPCBase;
-class zCompStateMachine;
 class zCompState;
 
 enum eStateTranstitionType

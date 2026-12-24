@@ -6,9 +6,7 @@
 #include "iDraw.h"
 
 struct xOBB;
-class xCone;
 struct xQCData;
-struct xConic;
 
 #if DEBUG || RELEASE
 void xDrawBegin();

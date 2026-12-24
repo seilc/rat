@@ -8,9 +8,6 @@
 #include "zNPCSquad.h"
 #include "zNPCTypes.h"
 
-struct xScene;
-struct zCommonPlayer;
-
 namespace xRumble {
 struct sphericalEmitter;
 }

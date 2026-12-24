@@ -7,7 +7,6 @@
 #endif
 
 #if RT_FIRST_PLAYABLE
-struct xAnimTable;
 class zCompSteeringGenericParams;
 class zCompPerceptionParams;
 class zICompNPCEntityParams;

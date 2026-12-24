@@ -5,9 +5,7 @@
 #include "xDynAsset.h"
 #include "xParEmitter.h"
 
-struct tweak_info;
 struct xCollis;
-struct xEnt;
 struct zVentType;
 
 enum eVentState

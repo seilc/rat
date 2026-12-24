@@ -7,7 +7,6 @@
 
 struct SphereCollisionResults;
 struct zCombatDamageInfo;
-struct xEnt;
 
 class zICompLogic : public zIComponent<zNPCBase>
 {

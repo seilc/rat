@@ -7,7 +7,6 @@
 
 struct xMat3x3;
 struct xMat4x3;
-struct xVec3;
 struct xModelInstance;
 
 class zMiniGameObject

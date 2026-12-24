@@ -7,8 +7,6 @@
 
 #include <rpworld.h>
 
-struct tweak_info;
-
 struct xFXRing
 {
     U32 texture;

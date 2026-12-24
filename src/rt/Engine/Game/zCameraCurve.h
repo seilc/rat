@@ -8,7 +8,6 @@
 
 struct xCam;
 struct xCamTransitionParams;
-struct tweak_info;
 class xNurbs;
 class zCamPoolBase;
 

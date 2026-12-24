@@ -14,7 +14,6 @@
 #include "zSparkEmitterAsset.h"
 #include "zNPCMgr.h"
 
-struct xGroup;
 class zNPCNavigate;
 class zMeshPosition;
 struct zNPCBlurInstance;

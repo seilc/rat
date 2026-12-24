@@ -7,8 +7,6 @@
 #include "zNPCProjectile.h"
 #include "zNPCProjectileGrubFX.h"
 
-struct xEnt;
-struct xModelInstance;
 struct zShrapnelAsset;
 
 struct GrubConfig

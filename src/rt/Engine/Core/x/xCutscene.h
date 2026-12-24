@@ -7,8 +7,6 @@
 #include <rpworld.h>
 
 struct xModelPipe;
-struct xEnt;
-struct xMat4x3;
 
 struct xCutsceneAudioTrack
 {

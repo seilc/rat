@@ -5,10 +5,6 @@
 #include "xSnd.h"
 #include "zSparkEmitterAsset.h"
 
-struct tweak_info;
-struct xDynAsset;
-struct xEnt;
-
 class zSparkEmitter : public xBase
 {
 public:

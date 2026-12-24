@@ -11,7 +11,6 @@ typedef struct _zEnv : xBase
 
 struct xEnv;
 struct xLightKit;
-struct xSerial;
 
 void zEnvInit(void* env, void* easset);
 void zEnvInit(zEnv* env, xEnvAsset* easset);

@@ -6,8 +6,6 @@
 #include "xEntDrive.h"
 #include "zNPCHelper.h"
 
-class zNPCBase;
-
 class zICompNPCEntityParams : public zCompParameters
 {
 public:

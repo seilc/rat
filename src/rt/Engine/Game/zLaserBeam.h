@@ -7,11 +7,8 @@
 #include "xFX.h"
 #include "xModel.h"
 
-struct xEnt;
 struct xMovePoint;
 struct xSpline3;
-struct RwRaster;
-struct tweak_info;
 
 struct zLaserBeamAsset : xDynAsset
 {

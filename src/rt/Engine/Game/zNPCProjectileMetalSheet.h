@@ -6,7 +6,6 @@
 #include "xSnd.h"
 #include "zNPCProjectile.h"
 
-struct xModelInstance;
 struct zShrapnelAsset;
 struct RpAtomic;
 

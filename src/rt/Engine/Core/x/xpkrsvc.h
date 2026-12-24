@@ -53,7 +53,6 @@ struct PKRAssetTOCInfo
 #endif
 };
 
-struct st_HIPLOADDATA;
 struct st_PACKER_READ_DATA;
 
 struct PKRReadFuncs

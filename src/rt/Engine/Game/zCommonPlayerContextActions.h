@@ -110,8 +110,6 @@ protected:
     F32 animTime;
 };
 
-class zSpringboard;
-
 class zPlayerSpringboard : public zCommonPlayerAction
 {
 public:

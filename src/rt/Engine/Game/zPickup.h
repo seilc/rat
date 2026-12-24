@@ -8,7 +8,6 @@
 #include "xFX.h"
 
 struct zPlayer;
-struct xEnt;
 struct xShadowSimpleCache;
 struct zSparkEmitterAsset;
 

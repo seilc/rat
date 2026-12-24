@@ -3,8 +3,6 @@
 
 #include "zICompLogic.h"
 
-struct tweak_info;
-
 class zCompLogicAnimViewer : public zICompLogic
 {
     F32 mCurAnimCycleDuration;

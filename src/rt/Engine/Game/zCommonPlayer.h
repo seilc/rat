@@ -9,17 +9,9 @@
 #include "xJaw.h"
 
 struct pointer_asset;
-struct tweak_info;
-struct xModelInstance;
-struct xNearFloorPoly;
 struct zParEmitter;
-struct xEnv;
-struct xHierarchyBoundInitData;
-struct xLight;
 struct zSurfAssetIN;
 class zCarryableObject;
-class zCombatAttack;
-class zInteraction;
 class zNPCBase;
 class zSpringboard;
 

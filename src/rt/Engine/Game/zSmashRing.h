@@ -4,8 +4,6 @@
 #include "xColor.h"
 #include "xMath3.h"
 
-struct tweak_callback;
-
 class zSmashRingEmitter
 {
 public:

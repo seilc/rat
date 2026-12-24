@@ -5,7 +5,6 @@
 #include "zHeistMovementPath.h"
 #include "zHeistNPCInterfaceAsset.h"
 
-struct xMovePoint;
 class zHeistDistractionObject;
 class zHeistGangMemberInterfaceManager;
 class zHeistLookoutPoint;

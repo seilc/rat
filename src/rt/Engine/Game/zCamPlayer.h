@@ -5,9 +5,6 @@
 #include "xCamSupport.h"
 
 struct xEnt;
-#if DEBUG || RELEASE
-struct tweak_info;
-#endif
 
 struct zCamPlayer : xCam
 {

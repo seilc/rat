@@ -5,9 +5,6 @@
 #include "xRMemData.h"
 #include "zNPCTypes.h"
 
-class zNPCBase;
-struct xAnimTable;
-struct xDynAsset;
 struct xScene;
 struct zScene;
 

@@ -7,9 +7,7 @@
 #include "xMath3.h"
 
 struct xEnt;
-struct RwRaster;
 struct RpAtomic;
-struct tweak_info;
 
 struct zSpotlightAsset : xDynAsset
 {

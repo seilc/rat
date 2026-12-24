@@ -3,8 +3,6 @@
 
 #include "zPlayer.h"
 
-struct xHierarchyBoundInitData;
-
 struct zRatBallPlayer : zPlayer
 {
     virtual void Init(xEntAsset* asset);

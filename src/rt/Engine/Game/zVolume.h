@@ -6,7 +6,6 @@
 #include <rwcore.h>
 
 struct RpAtomic;
-struct xVec3;
 
 class zVolume : public xVolume
 {

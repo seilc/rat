@@ -5,9 +5,6 @@
 #include "zDestructible.h"
 #include "zEntSimpleObj.h"
 
-struct xDestructibleAsset;
-struct xModelBucket;
-struct zScene;
 class zMeshCircle;
 
 struct zRubbleMarker

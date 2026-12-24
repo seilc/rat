@@ -7,7 +7,6 @@
 
 struct xMovePoint;
 struct xEntFrame;
-class zICompNPCEntity;
 
 class zCompLogicWaiter : public zICompLogic
 {
