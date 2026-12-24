@@ -20,8 +20,7 @@
 #include <stdio.h>
 
 namespace {
-// UNUSED (code from RotU GC)
-zUICustomUpgrade* pCustomUpgradesColumns[2];
+zUICustomUpgrade* pCustomUpgradesColumns[2]; // UNUSED
 S32 playerCount;
 }
 

@@ -1,8 +1,7 @@
 #include "xCommon.h"
 #include "zMain.h"
 
-// UNUSED (reconstruction)
-static char* ISG_GC_GAMENAME = "GICE";
+static char* ISG_GC_GAMENAME = "GICE"; // UNUSED (reconstruction)
 
 #include "iAsync.h"
 #include "iCamera.h"

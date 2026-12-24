@@ -188,9 +188,9 @@ Comments in the source mark what the original binaries don't fully show:
 
 | Comment | Meaning |
 |---|---|
-| `// UNUSED` after a declaration | The function was deadstripped. |
-| `// UNUSED (code from RotU GC)` above a body | A deadstripped function whose code another Heavy Iron game kept. The comment names those games, newest first. |
-| `// UNUSED (reconstruction)` above a body | Our own body for deadstripped code. Its size and debug info match the original exactly, where the map files and debug info have them. |
+| `// UNUSED` after a declaration | The function or variable was deadstripped. |
+| `// UNUSED (code from RotU GC)` above a body, or after a variable | Deadstripped code that another Heavy Iron game kept. The comment names those games, newest first. |
+| `// UNUSED (reconstruction)` above a body, or after a variable | Our own version of deadstripped code. Its size and debug info match the original exactly, where the map files and debug info have them. |
 | `// GUESSED NAME` | A name we chose, because no binary or debug info gives it. `// GUESSED NAMES` on a line of its own covers the lines below it. |
 | `// FAKEMATCH: <kinds>` | Code written only to make the build match, which Heavy Iron most likely didn't write. The kinds say which part. |
 

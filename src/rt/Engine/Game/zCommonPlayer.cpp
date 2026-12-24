@@ -83,8 +83,7 @@ static xTWEAKABLE bool DRAW_ANIM_PHYSICS = false;
 F32 CENTER_OF_MASS_HEIGHT = 1.0f;
 
 namespace {
-// UNUSED (reconstruction)
-const char* INPUT_NAMES[] = { "NONE", "T1", "T2", "T3", "T4", "R1", "R2", "R3", "R4", "END" };
+const char* INPUT_NAMES[] = { "NONE", "T1", "T2", "T3", "T4", "R1", "R2", "R3", "R4", "END" }; // UNUSED (reconstruction)
 
 xTWEAKABLE S16 INSTANT_KILL_DAMAGE = 10000;
 xTWEAKABLE bool NO_HIT_POINT_DAMAGE = true;

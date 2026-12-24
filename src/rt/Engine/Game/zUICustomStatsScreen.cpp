@@ -21,8 +21,7 @@
 
 namespace {
 S32 cheapCreditsCheat;
-// UNUSED (code from RotU GC)
-S32 oldCurSceneFlags;
+S32 oldCurSceneFlags; // UNUSED
 }
 
 static const en_zStatistics PlayerStats[] = {

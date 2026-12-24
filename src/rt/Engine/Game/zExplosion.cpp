@@ -166,8 +166,7 @@ namespace {
         MAX_DECAL_TYPE
     };
 
-    // UNUSED (reconstruction)
-    const char* decal_type_labels[MAX_DECAL_TYPE] = { "None", "Impact", "Burn", "Plasma" };
+    const char* decal_type_labels[MAX_DECAL_TYPE] = { "None", "Impact", "Burn", "Plasma" }; // UNUSED (reconstruction)
     const U32 decal_type_ids[MAX_DECAL_TYPE] = { HASH_None, HASH_Impact, HASH_Burn, HASH_Plasma };
     const S32 decal_blend_mode[MAX_DECAL_TYPE - 1] = {
         xDecal::BLEND_MODE_AVERAGE,

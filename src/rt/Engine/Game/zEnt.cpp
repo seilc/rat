@@ -545,8 +545,7 @@ void zEntAnimEvent(zEnt* ent, U32 animEvent, const F32* animParam)
 }
 
 U32 g_hash_xentanim[XENT_ANIM_NOMORE] = { 0 };
-// UNUSED (code from TSSM GC, BFBB GC, BFBB PS2)
-char* g_strz_xentanim[XENT_ANIM_NOMORE] = { "Idle01", "Anim02", "Anim03", "Anim04", "Anim05" };
+char* g_strz_xentanim[XENT_ANIM_NOMORE] = { "Idle01", "Anim02", "Anim03", "Anim04", "Anim05" }; // UNUSED (code from TSSM GC, BFBB GC, BFBB PS2)
 
 #if DEBUG
 DECOMP_FORCEACTIVE("il == ir", "XENT_ANIM_IDLE==0")
