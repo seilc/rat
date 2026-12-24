@@ -47,7 +47,7 @@ xCam* zCamPoolBase::GetNextCamera()
 void zCamPoolBase::CheckCameraFlags()
 {
     for (S32 i = 0; i < mNumCameras; i++) {
-        if (mCameras[i]->group_flags & 0x10)
+        if (mCameras[i]->group_flags & k_XCAM_GROUP_BLENDED)
             mCameras[i]->group->PrintCamMsg("FOUND BLENDED", mCameras[i]->owner);
     }
 }

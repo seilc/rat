@@ -205,48 +205,48 @@ xPar* xParEmitterEmitCustom(xParEmitter* p, F32 dt, xParEmitterCustomSettings* i
     if (!pe)
         return NULL;
 
-    if (flags & 0x1) {
+    if (flags & k_XPAREMITTER_CUSTOM_RESTORE) {
         memcpy(&sSaveEmmiterSettings, pe, sizeof(xParEmitterAsset));
         memcpy(&sSaveEmmiterPropSettings, p->prop, sizeof(xParEmitterPropsAsset));
     }
 
-    if (flags & 0x100) {
+    if (flags & k_XPAREMITTER_CUSTOM_POS) {
         pe->pos = info->pos;
         p->last_emit_position = info->last_emit_position;
     }
-    if (flags & 0x10)
+    if (flags & k_XPAREMITTER_CUSTOM_RATE)
         p->prop->rate = info->rate;
-    if (flags & 0x2)
+    if (flags & k_XPAREMITTER_CUSTOM_LIFE)
         p->prop->life = info->life;
-    if (flags & 0x2000)
+    if (flags & k_XPAREMITTER_CUSTOM_EMIT_VOLUME)
         p->emit_volume = info->emit_volume;
-    if (flags & 0x4)
+    if (flags & k_XPAREMITTER_CUSTOM_SIZE_BIRTH)
         p->prop->size_birth = info->size_birth;
-    if (flags & 0x8)
+    if (flags & k_XPAREMITTER_CUSTOM_SIZE_DEATH)
         p->prop->size_death = info->size_death;
 
-    if (flags & 0x200) {
+    if (flags & k_XPAREMITTER_CUSTOM_VEL) {
         pe->vel = info->vel;
         p->last_emit_velocity = info->last_emit_velocity;
         p->prop->vel = info->vel;
     }
-    if (flags & 0x40)
+    if (flags & k_XPAREMITTER_CUSTOM_VEL_ANGLE_VARIATION)
         pe->vel_angle_variation = info->vel_angle_variation;
 
-    if (flags & 0x400) {
+    if (flags & k_XPAREMITTER_CUSTOM_COLOR_BIRTH) {
         p->prop->color_birth[0] = info->color_birth[0];
         p->prop->color_birth[1] = info->color_birth[1];
         p->prop->color_birth[2] = info->color_birth[2];
         p->prop->color_birth[3] = info->color_birth[3];
     }
-    if (flags & 0x800) {
+    if (flags & k_XPAREMITTER_CUSTOM_COLOR_DEATH) {
         p->prop->color_death[0] = info->color_death[0];
         p->prop->color_death[1] = info->color_death[1];
         p->prop->color_death[2] = info->color_death[2];
         p->prop->color_death[3] = info->color_death[3];
     }
 
-    if (flags & 0x1000) {
+    if (flags & k_XPAREMITTER_CUSTOM_RADIUS) {
         switch (p->tasset->emit_type) {
         case eParRegionXZCircleEdge:
         case eParRegionXZCircle:
@@ -267,7 +267,7 @@ xPar* xParEmitterEmitCustom(xParEmitter* p, F32 dt, xParEmitterCustomSettings* i
 
     xPar* emitted_par = xParEmitterEmit(p, dt);
 
-    if (flags & 0x1) {
+    if (flags & k_XPAREMITTER_CUSTOM_RESTORE) {
         memcpy(pe, &sSaveEmmiterSettings, sizeof(xParEmitterAsset));
         memcpy(p->prop, &sSaveEmmiterPropSettings, sizeof(xParEmitterPropsAsset));
     }
@@ -937,9 +937,9 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
         };
         static tweak_callback cb_bone_index = tweak_callback::create(on_change_bone_index);
         zAUTOTWEAK(prefix, "\001Bone Index", &asset.e_entbone.bone, 0, 64, &cb_bone_index, &emit, 2);
-        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbone.flags, 0x1, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Transform Offset", &asset.e_entbone.flags, 0x2, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Use Root Y", &asset.e_entbone.flags, 0x4, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbone.flags, k_XPEENTBONE_TRANSFORM_VELOCITY, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Transform Offset", &asset.e_entbone.flags, k_XPEENTBONE_TRANSFORM_OFFSET, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Use Root Y", &asset.e_entbone.flags, k_XPEENTBONE_USE_ROOT_Y, NULL, NULL, 2);
         zAUTOTWEAK_SELECT(prefix, "Type", &asset.e_entbone.type, type_labels, NULL, ARRAY_LENGTH(type_labels), NULL, NULL, 2);
         zAUTOTWEAK(prefix, "Offset ", &asset.e_entbone.offset, 0, 0, NULL, NULL, 2);
         zAUTOTWEAK(prefix, "Radius", &asset.e_entbone.radius, 0.0f, 1e9f, NULL, NULL, 2);
@@ -960,7 +960,7 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
             "Volume",
             "Edge"
         };
-        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbound.flags, 0x1, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbound.flags, k_XPEENTBOUND_TRANSFORM_VELOCITY, NULL, NULL, 2);
         zAUTOTWEAK_SELECT(prefix, "Type", &asset.e_entbound.type, type_labels, NULL, ARRAY_LENGTH(type_labels), NULL, NULL, 2);
         zAUTOTWEAK(prefix, "Expand", &asset.e_entbound.expand, -1e9f, 1e9f, NULL, NULL, 2);
         zAUTOTWEAK(prefix, "Deflection", &asset.e_entbound.deflection, -1e9f, 1e9f, NULL, NULL, 2);
@@ -1157,12 +1157,12 @@ static void explode_tweaks(xParEmitter& emit)
 
         static tweak_callback cb_render_type = tweak_callback::create_change(on_change_render_type);
         zAUTOTWEAK_SELECT(prefix, "Render Type", &asys.renderFunc, render_type_names, NULL, eParSysRenderFuncCount, &cb_render_type, &sys, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot \001Left", &asys.parFlags, 0x8, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot \002Top", &asys.parFlags, 0x10, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot \003Right", &asys.parFlags, 0x20, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot Bottom", &asys.parFlags, 0x40, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "PTank Render", &asys.parFlags, 0x80, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Bright", &asys.parFlags, 0x100, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Pivot \001Left", &asys.parFlags, k_XPARSYSASSET_PIVOT_LEFT, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Pivot \002Top", &asys.parFlags, k_XPARSYSASSET_PIVOT_TOP, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Pivot \003Right", &asys.parFlags, k_XPARSYSASSET_PIVOT_RIGHT, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Pivot Bottom", &asys.parFlags, k_XPARSYSASSET_PIVOT_BOTTOM, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "PTank Render", &asys.parFlags, k_XPARSYSASSET_PTANK_RENDER, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Bright", &asys.parFlags, k_XPARSYSASSET_BRIGHT, NULL, NULL, 2);
 
         static tweak_callback cb_change_texture = tweak_callback::create(on_change_texture);
         zAUTOTWEAK_SELECT(prefix, "Texture", &asys.textureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, &sys, 2);

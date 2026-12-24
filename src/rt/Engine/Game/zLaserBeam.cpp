@@ -444,7 +444,7 @@ void zLaserBeam::activate(F32 time)
             path.loc = path.target_loc;
         }
         prev_ribbon_flags = 0;
-        ribbon_flags = 1;
+        ribbon_flags = k_XFXRIBBON_JOINT_BREAK;
         flag.active = true;
     }
     else if (fade_state == FADE_NONE) {
@@ -541,7 +541,7 @@ void zLaserBeam::refresh_ribbon()
     ribbon_cfg.curve = ribbon_curves[rc].curve;
     ribbon_cfg.curve_size = ribbon_curves[rc].size;
     if (asset->ribbon.glow)
-        ribbon_cfg.flags |= 4;
+        ribbon_cfg.flags |= k_XFXRIBBON_BRIGHT;
     ribbon_cfg.raster = xFXRibbon::get_raster(asset->ribbon.texture);
     ribbon->set_config(&ribbon_cfg);
 }
@@ -918,15 +918,15 @@ void zLaserBeam::update_ribbon()
     xASSERT_L(1212, subdiv > 0);
 
     if (motion[0].dist < motion[0].end_dist)
-        ribbon_flags = 1;
-    else if (!(ribbon_flags & prev_ribbon_flags & 1)) {
+        ribbon_flags = k_XFXRIBBON_JOINT_BREAK;
+    else if (!(ribbon_flags & prev_ribbon_flags & k_XFXRIBBON_JOINT_BREAK)) {
         xVec3 safety = { 0.0f, 1.0f, 0.0f }, tan;
         tan.cross(norm, motion[0].heading);
         tan.safe_normalize(safety);
 
-        if ((motion[0].flags & 1) && (prev_ribbon_flags & 1))
+        if ((motion[0].flags & 1) && (prev_ribbon_flags & k_XFXRIBBON_JOINT_BREAK))
             ribbon->insert(motion[0].end, tan, asset->ribbon.scale, 1.0f, ribbon_flags);
-        if (!(ribbon_flags & 1) && (all_motion[0].flags & 1) && !ribbon->empty()) {
+        if (!(ribbon_flags & k_XFXRIBBON_JOINT_BREAK) && (all_motion[0].flags & 1) && !ribbon->empty()) {
             xFXRibbon::joint_data& joint = *ribbon->begin();
             joint.loc = motion[0].end;
         } else {
@@ -940,12 +940,12 @@ void zLaserBeam::update_ribbon()
     }
 
     for (size_t i = 1; i < subdiv; i++) {
-        if (ribbon_flags & prev_ribbon_flags & 1) {
+        if (ribbon_flags & prev_ribbon_flags & k_XFXRIBBON_JOINT_BREAK) {
             prev_ribbon_flags = ribbon_flags;
             ribbon_flags = 0;
         }
         else if (motion[i].dist < motion[i].end_dist)
-            ribbon_flags = 1;
+            ribbon_flags = k_XFXRIBBON_JOINT_BREAK;
         else {
             xVec3 tan;
             tan.cross(norm, motion[i].heading);

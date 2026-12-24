@@ -120,6 +120,22 @@ struct xCamTransitionParams : xCamConfigCommon
     xCamTransition* mTransitionObject;
 };
 
+// xCam::flags
+// GUESSED NAMES
+#define k_XCAM_STARTED 0x1
+#define k_XCAM_TRANSIENT 0x4
+#define k_XCAM_NO_COLLISION 0x40
+#define k_XCAM_SPRUNG 0x80
+
+// xCam::group_flags
+#define k_XCAM_GROUP_BLENDED 0x10 // GUESSED NAME
+
+// xCam::debug.flags
+// GUESSED NAMES
+#define k_XCAM_DEBUG_RENDER 0x1
+#define k_XCAM_DEBUG_RENDER_MASK 0x7
+#define k_XCAM_DEBUG_RENDER_OVERRIDE 0x8
+
 struct xCam
 {
     xMat4x3 mat;
@@ -135,7 +151,7 @@ struct xCam
     xCamSpatialInfo coll_spatial;
     xCamConfigCommon cfg_common;
 
-    bool started() const { return flags & 0x1; }
+    bool started() const { return flags & k_XCAM_STARTED; }
     bool blending() const { return blender != NULL; }
     xCamBlend* get_blender() const { return blender; }
     bool active();
@@ -151,7 +167,7 @@ struct xCam
     virtual void update(xScene& scene, F32 dt) = 0;
     virtual void pre_update(xScene&) {}
     virtual void post_update(xScene&) {}
-    virtual xCam* get_next() { return flags & 0x1 ? this : NULL; }
+    virtual xCam* get_next() { return flags & k_XCAM_STARTED ? this : NULL; }
     virtual xCam* find_camera(U32 ownerID) { return owner == ownerID ? this : NULL; }
     virtual zCam2Player* get_zCam2Player() const { return NULL; }
     virtual F32 getCameraPlayerAudioBias() const { return 0.0f; }

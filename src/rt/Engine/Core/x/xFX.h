@@ -76,6 +76,17 @@ void xFXanimUVDestroy(); // UNUSED
 
 #define MAX_ACTIVITIES 32 // GUESSED NAME
 
+// xFXRibbon::config_type::flags
+// GUESSED NAMES
+#define k_XFXRIBBON_TEXTURE_STRETCH 0x1
+#define k_XFXRIBBON_VMAJOR 0x2
+#define k_XFXRIBBON_BRIGHT 0x4
+
+// xFXRibbon::joint_data::flags
+// GUESSED NAMES
+#define k_XFXRIBBON_JOINT_BREAK 0x1
+#define k_XFXRIBBON_JOINT_ORIENT 0x20000
+
 struct xFXRibbon
 {
     struct joint_data

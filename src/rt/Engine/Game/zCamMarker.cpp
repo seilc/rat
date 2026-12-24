@@ -545,7 +545,7 @@ bool zCamBinaryPOI::Activate(const xCamTransitionParams* transitionParams, bool 
         cam->owner = id;
         cam->cfg_common.priority = 129;
         cam->flags |= 0x2;
-        cam->flags &= ~0x40;
+        cam->flags &= ~k_XCAM_NO_COLLISION;
         globals.cam->transition_to(*cam, transitionParams, forceRestart, false);
         return true;
     }

@@ -62,6 +62,12 @@ enum eParBoneRegion
     eParBoneRegionAtCircleEdge
 };
 
+// xPEEntBone::flags
+// GUESSED NAMES
+#define k_XPEENTBONE_TRANSFORM_VELOCITY 0x1
+#define k_XPEENTBONE_TRANSFORM_OFFSET 0x2
+#define k_XPEENTBONE_USE_ROOT_Y 0x4
+
 struct xPEEntBone
 {
     U8 flags;
@@ -79,6 +85,9 @@ enum eParBoundRegion
     eParBoundRegionVolume,
     eParBoundRegionEdge
 };
+
+// xPEEntBound::flags
+#define k_XPEENTBOUND_TRANSFORM_VELOCITY 0x1 // GUESSED NAME
 
 struct xPEEntBound
 {

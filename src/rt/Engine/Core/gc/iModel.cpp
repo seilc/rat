@@ -704,6 +704,12 @@ DECOMP_FORCEACTIVE("NA", "NEAREST", "LINEAR", "MIPNEAREST", "MIPLINEAR", "LINEAR
                    "                   T=%s   Ref=%d   %dx%dx%d  %d\n", "   VERY BAD THINGS...\n")
 #endif
 
+// sMaterialFlags
+// GUESSED NAMES
+#define IMODEL_MATERIAL_ALPHA 0x1
+#define IMODEL_MATERIAL_COLOR 0x2
+#define IMODEL_MATERIAL_TEXTURE 0x4
+
 static RwRGBA sMaterialColor[IMODEL_MAX_MATERIALS];
 static RwTexture* sMaterialTexture[IMODEL_MAX_MATERIALS];
 static U8 sMaterialAlpha[IMODEL_MAX_MATERIALS];
@@ -735,7 +741,7 @@ void iModelSetMaterialAlpha(RpAtomic* model, U8 alpha)
         RpMaterialSetColor(material, &new_col);
     }
 
-    sMaterialFlags |= 0x1;
+    sMaterialFlags |= IMODEL_MATERIAL_ALPHA;
     sLastMaterial = model;
 }
 
@@ -750,23 +756,23 @@ void iModelResetMaterial(RpAtomic* model)
     for (S32 i = 0; i < geom->matList.numMaterials; i++) {
         RpMaterial* material = geom->matList.materials[i];
 
-        if ((sMaterialFlags & 0x3) == 0x3) {
+        if ((sMaterialFlags & (IMODEL_MATERIAL_ALPHA | IMODEL_MATERIAL_COLOR)) == (IMODEL_MATERIAL_ALPHA | IMODEL_MATERIAL_COLOR)) {
             RwRGBA newColor = sMaterialColor[i];
             newColor.alpha = sMaterialAlpha[i];
             RpMaterialSetColor(material, &newColor);
         } else {
-            if (sMaterialFlags & 0x2) {
+            if (sMaterialFlags & IMODEL_MATERIAL_COLOR) {
                 RwRGBA newColor = sMaterialColor[i];
                 newColor.alpha = RpMaterialGetColor(material)->alpha;
                 RpMaterialSetColor(material, &newColor);
             }
-            if (sMaterialFlags & 0x1) {
+            if (sMaterialFlags & IMODEL_MATERIAL_ALPHA) {
                 RwRGBA newColor = *RpMaterialGetColor(material);
                 newColor.alpha = sMaterialAlpha[i];
                 RpMaterialSetColor(material, &newColor);
             }
         }
-        if (sMaterialFlags & 0x4)
+        if (sMaterialFlags & IMODEL_MATERIAL_TEXTURE)
             RpMaterialSetTexture(material, sMaterialTexture[i]);
     }
 
@@ -797,7 +803,7 @@ void iModelSetMaterialTexture(RpAtomic* model, void* texture)
     sMaterialIdx = 0;
     RpGeometryForAllMaterials(geom, iModelSetMaterialTextureCB, texture);
 
-    sMaterialFlags |= 0x4;
+    sMaterialFlags |= IMODEL_MATERIAL_TEXTURE;
     sLastMaterial = model;
 }
 
@@ -845,7 +851,7 @@ void iModelMaterialMul(RpAtomic* model, F32 rm, F32 gm, F32 bm)
     sMaterialIdx = 0;
     RpGeometryForAllMaterials(geom, iModelMaterialMulCB, cols);
 
-    sMaterialFlags |= 0x2;
+    sMaterialFlags |= IMODEL_MATERIAL_COLOR;
     sLastMaterial = model;
 }
 

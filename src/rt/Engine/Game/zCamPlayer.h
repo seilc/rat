@@ -6,6 +6,21 @@
 
 struct xEnt;
 
+// zCamPlayer::flags
+// GUESSED NAMES
+#define k_ZCAMPLAYER_TRACK_TARGET 0x10000
+#define k_ZCAMPLAYER_SECONDARY_TARGET 0x20000
+#define k_ZCAMPLAYER_SNAP 0x40000
+#define k_ZCAMPLAYER_STRAFE 0x80000
+
+// zCamPlayer::start_zone.which
+// GUESSED NAMES
+#define k_ZCAMPLAYER_START_PHI 0x1
+#define k_ZCAMPLAYER_START_DIST 0x2
+#define k_ZCAMPLAYER_START_THETA 0x4
+#define k_ZCAMPLAYER_START_PITCH_OFFSET 0x8
+#define k_ZCAMPLAYER_START_YAW_OFFSET 0x10
+
 struct zCamPlayer : xCam
 {
     struct rest_config
@@ -20,8 +35,8 @@ struct zCamPlayer : xCam
     virtual void start();
     virtual void update(xScene&, F32 dt);
 
-    void track_target() { flags |= 0x10000; }
-    void track_ground() { flags &= ~0x10000; }
+    void track_target() { flags |= k_ZCAMPLAYER_TRACK_TARGET; }
+    void track_ground() { flags &= ~k_ZCAMPLAYER_TRACK_TARGET; }
 
     F32 get_rest_dist_default() const;
     void get_rest(rest_config&) const; // UNUSED
@@ -232,12 +247,12 @@ public:
     static void on_test_pitch_offset_reset(const tweak_info& info);
 #endif
 
-    void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= 4; }
-    void set_start_dist(F32 dist) { start_zone.dist = dist; start_zone.which |= 2; }
-    void set_start_phi(F32 phi) { start_zone.phi = phi; start_zone.which |= 1; }
-    void set_start_pitch_offset(F32 pitch_offset) { start_zone.pitch_offset = pitch_offset; start_zone.which |= 8; }
-    void set_start_yaw_offset(F32 yaw_offset) { start_zone.yaw_offset = yaw_offset; start_zone.which |= 0x10; }
-    void reset_secondary_target() { flags &= ~0x20000; }
+    void set_start_theta(F32 theta) { start_zone.theta = theta; start_zone.which |= k_ZCAMPLAYER_START_THETA; }
+    void set_start_dist(F32 dist) { start_zone.dist = dist; start_zone.which |= k_ZCAMPLAYER_START_DIST; }
+    void set_start_phi(F32 phi) { start_zone.phi = phi; start_zone.which |= k_ZCAMPLAYER_START_PHI; }
+    void set_start_pitch_offset(F32 pitch_offset) { start_zone.pitch_offset = pitch_offset; start_zone.which |= k_ZCAMPLAYER_START_PITCH_OFFSET; }
+    void set_start_yaw_offset(F32 yaw_offset) { start_zone.yaw_offset = yaw_offset; start_zone.which |= k_ZCAMPLAYER_START_YAW_OFFSET; }
+    void reset_secondary_target() { flags &= ~k_ZCAMPLAYER_SECONDARY_TARGET; }
     void set_blend_speed_rest_dist(F32 rest_dist) { blend_speed.rest_dist = rest_dist; }
     void set_blend_speed_collide_dist(F32 collide_dist) { blend_speed.collide_dist = collide_dist; }
 };

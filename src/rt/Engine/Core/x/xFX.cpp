@@ -229,8 +229,8 @@ void xFX_SceneEnter(RpWorld* world)
 
         zSurfMatFX* fxp = &pp->asset->matfx;
         if (fxp->flags) {
-            if (fxp->flags == 0x10)
-                fxp->flags |= 0x1;
+            if (fxp->flags == k_ZSURFMATFX_SPECULAR)
+                fxp->flags |= k_ZSURFMATFX_ENVMAP;
             RpMaterial* mp = RpWorldGetMaterial(world, i);
             RwTexture* mptex = RpMaterialGetTexture(mp);
             if (!mptex) {
@@ -240,7 +240,7 @@ void xFX_SceneEnter(RpWorld* world)
 
             gFXSurfaceFlags = fxp->flags;
 
-            if (fxp->flags & 0x1) {
+            if (fxp->flags & k_ZSURFMATFX_ENVMAP) {
                 RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID);
                 if (!env) {
                     iprintf("ERROR:  env map %08X not found!\n", fxp->envmapID);
@@ -248,10 +248,10 @@ void xFX_SceneEnter(RpWorld* world)
                 }
                 MaterialSetEnvMap(mp, env);
                 RpMatFXMaterialSetEnvMapCoefficient(mp, shiny_factor * fxp->shininess);
-                iprintf("%s mapping material %08X with map %08X, coeff %6.3f\n", (fxp->flags & 0x10) ? "Specular" : "Env", mp, fxp->envmapID, fxp->shininess);
+                iprintf("%s mapping material %08X with map %08X, coeff %6.3f\n", (fxp->flags & k_ZSURFMATFX_SPECULAR) ? "Specular" : "Env", mp, fxp->envmapID, fxp->shininess);
             }
 
-            if (fxp->flags & 0x2) {
+            if (fxp->flags & k_ZSURFMATFX_BUMPMAP) {
                 RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID);
                 if (!bump) {
                     iprintf("ERROR:  bump map %08X not found!\n", fxp->bumpmapID);
@@ -262,7 +262,7 @@ void xFX_SceneEnter(RpWorld* world)
                 iprintf("Bump mapping material %08X with map %08X, coeff %6.3f\n", mp, fxp->bumpmapID, fxp->bumpiness);
             }
 
-            if (fxp->flags & 0x4) {
+            if (fxp->flags & k_ZSURFMATFX_BUMPENVMAP) {
                 RwTexture* env = (RwTexture*)xSTFindAsset(fxp->envmapID);
                 RwTexture* bump = (RwTexture*)xSTFindAsset(fxp->bumpmapID);
                 if (!env || !bump) {
@@ -273,7 +273,7 @@ void xFX_SceneEnter(RpWorld* world)
                     continue;
                 }
                 MaterialSetBumpEnvMap(mp, env, fxp->shininess, bump, fxp->bumpiness);
-                iprintf("%s mapping material %08X with map %08X, coeff %6.3f\n", (fxp->flags & 0x10) ? "Specular" : "Env", mp, fxp->envmapID, fxp->shininess);
+                iprintf("%s mapping material %08X with map %08X, coeff %6.3f\n", (fxp->flags & k_ZSURFMATFX_SPECULAR) ? "Specular" : "Env", mp, fxp->envmapID, fxp->shininess);
                 iprintf("Bump mapping material %08X with map %08X, coeff %6.3f\n", mp, fxp->bumpmapID, fxp->bumpiness);
             }
         }
@@ -391,7 +391,7 @@ static RpMaterial* MaterialSetEnvMap(RpMaterial* material, void* data)
         textureName = RwTextureGetName(texture);
         RwFrame* frame;
         if (texture) {
-            if (gFXSurfaceFlags & 0x10) {
+            if (gFXSurfaceFlags & k_ZSURFMATFX_SPECULAR) {
                 if (xglobals->screen->icam)
                     frame = RwCameraGetFrame(xglobals->screen->icam);
                 else {
@@ -463,7 +463,7 @@ static RpMaterial* MaterialSetBumpEnvMap(RpMaterial* material, RwTexture* env, F
 
     RpMatFXMaterialSetEffects(material, rpMATFXEFFECTBUMPENVMAP);
     RwFrame* frame;
-    if (gFXSurfaceFlags & 0x10) {
+    if (gFXSurfaceFlags & k_ZSURFMATFX_SPECULAR) {
         frame = RwCameraGetFrame(xglobals->screen->icam);
     } else {
         frame = RpLightGetFrame(MainLight);
@@ -731,7 +731,7 @@ void xFXRibbon::insert(const xVec3& loc, const xVec3& norm, F32 scale, F32 alpha
     if (act->joints.front_full()) return;
     act->joints.push_front(eMemMgrTag_FXRibbon);
     joint_data& joint = act->joints.front();
-    joint.flags = flags & 0x1;
+    joint.flags = flags & k_XFXRIBBON_JOINT_BREAK;
     joint.loc = loc;
     joint.norm = norm;
     joint.born = act->mtime;
@@ -810,7 +810,7 @@ void xFXRibbon::render()
         S32 next_it = it - subsize + 1;
         for (S32 break_it = it - 1; break_it >= next_it; ) {
             break_it--;
-            if (act->joints[break_it].flags & 0x1) {
+            if (act->joints[break_it].flags & k_XFXRIBBON_JOINT_BREAK) {
                 next_it = break_it + 1;
                 subsize = it - next_it;
                 break;
@@ -877,9 +877,9 @@ void xFXRibbon::refresh_joint(joint_data& joint, const joint_iterator& it)
     if (!act) return;
 
     xVec3* p[2];
-    if (!(joint.flags & 0x20000)) return;
+    if (!(joint.flags & k_XFXRIBBON_JOINT_ORIENT)) return;
 
-    joint.flags &= ~0x20000;
+    joint.flags &= ~k_XFXRIBBON_JOINT_ORIENT;
 
     if (it == act->joints.begin()) {
         p[0] = &joint.loc;
@@ -958,7 +958,7 @@ void xFXRibbon::render_strip(RwIm3DVertex* verts, joint_iterator first, size_t s
     RwIm3DVertex* endv = v;
     v = verts;
     F32 ulookup[2] = { 0.0f, 1.0f };
-    switch (cfg->flags & 0x3) {
+    switch (cfg->flags & (k_XFXRIBBON_TEXTURE_STRETCH | k_XFXRIBBON_VMAJOR)) {
     case 0: {
         S32 back = first.global_index() & 1;
         for (; v != endv; back ^= 1) {
@@ -968,7 +968,7 @@ void xFXRibbon::render_strip(RwIm3DVertex* verts, joint_iterator first, size_t s
         }
         break;
     }
-    case 1: {
+    case k_XFXRIBBON_TEXTURE_STRETCH: {
         F32 du = -texture_increment_scale / size;
         F32 u = 1.0f - texture_offset;
         while (v != endv) {
@@ -978,7 +978,7 @@ void xFXRibbon::render_strip(RwIm3DVertex* verts, joint_iterator first, size_t s
         }
         break;
     }
-    case 2: {
+    case k_XFXRIBBON_VMAJOR: {
         S32 back = first.global_index() & 1;
         for (; v != endv; back ^= 1) {
             F32 u = ulookup[back];
@@ -987,7 +987,7 @@ void xFXRibbon::render_strip(RwIm3DVertex* verts, joint_iterator first, size_t s
         }
         break;
     }
-    case 3: {
+    case k_XFXRIBBON_TEXTURE_STRETCH | k_XFXRIBBON_VMAJOR: {
         F32 du = -texture_increment_scale / size;
         F32 u = 1.0f - texture_offset;
         while (v != endv) {
@@ -1102,9 +1102,9 @@ void xFXRibbon::add_tweaks(const char* debug_name, const char* tweak_prefix, twe
     zAUTOTWEAK_SELECT(prefix, "blend_src", &debug->cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
     zAUTOTWEAK_SELECT(prefix, "blend_dst", &debug->cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
     zAUTOTWEAK(prefix, "pivot", &debug->cfg.pivot, 0.0f, 1.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "texture_stretch", &debug->cfg.flags, 0x1, &cb_config, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "vmajor", &debug->cfg.flags, 0x2, &cb_config, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "bright", &debug->cfg.flags, 0x4, &cb_config, this, 0x2);
+    zAUTOTWEAK_FLAG(prefix, "texture_stretch", &debug->cfg.flags, k_XFXRIBBON_TEXTURE_STRETCH, &cb_config, this, 0x2);
+    zAUTOTWEAK_FLAG(prefix, "vmajor", &debug->cfg.flags, k_XFXRIBBON_VMAJOR, &cb_config, this, 0x2);
+    zAUTOTWEAK_FLAG(prefix, "bright", &debug->cfg.flags, k_XFXRIBBON_BRIGHT, &cb_config, this, 0x2);
 
     static tweak_callback cb_change_texture = tweak_callback::create_change(on_change_texture);
     zAUTOTWEAK_SELECT(prefix, "texture", &debug->texture, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, this, 0x2);

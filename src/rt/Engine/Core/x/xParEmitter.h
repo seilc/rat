@@ -47,6 +47,21 @@ struct xParEmitter : xBase
     xVec3 last_attach_loc;
 };
 
+// xParEmitterCustomSettings::custom_flags
+// GUESSED NAMES
+#define k_XPAREMITTER_CUSTOM_RESTORE 0x1
+#define k_XPAREMITTER_CUSTOM_LIFE 0x2
+#define k_XPAREMITTER_CUSTOM_SIZE_BIRTH 0x4
+#define k_XPAREMITTER_CUSTOM_SIZE_DEATH 0x8
+#define k_XPAREMITTER_CUSTOM_RATE 0x10
+#define k_XPAREMITTER_CUSTOM_VEL_ANGLE_VARIATION 0x40
+#define k_XPAREMITTER_CUSTOM_POS 0x100
+#define k_XPAREMITTER_CUSTOM_VEL 0x200
+#define k_XPAREMITTER_CUSTOM_COLOR_BIRTH 0x400
+#define k_XPAREMITTER_CUSTOM_COLOR_DEATH 0x800
+#define k_XPAREMITTER_CUSTOM_RADIUS 0x1000
+#define k_XPAREMITTER_CUSTOM_EMIT_VOLUME 0x2000
+
 struct xParEmitterCustomSettings : xParEmitterPropsAsset
 {
     U32 custom_flags;

@@ -23,6 +23,7 @@
 #include "zCutsceneMgr.h"
 #include "zPlayer.h"
 #include "zScene.h"
+#include "zSurfAsset.h"
 
 #include "decomp.h"
 
@@ -1107,9 +1108,9 @@ void xDebugModeService()
                     if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
                         envmode++;
                         if (envmode == 1 || envmode == 2) {
-                            U32 flags = 0x1;
+                            U32 flags = k_ZSURFMATFX_ENVMAP;
                             if (envmode == 2)
-                                flags |= 0x10;
+                                flags |= k_ZSURFMATFX_SPECULAR;
                             xFXDebugSetSurfaceFlags(flags);
                             xFXEnvMap(mat, xinfo.aid, coeff);
                         } else {
@@ -1161,7 +1162,7 @@ void xDebugModeService()
                     xprintf("coeff:  %.3f\n", coeff);
                     switch (RpMatFXMaterialGetEffects(mat)) {
                     case rpMATFXEFFECTENVMAP:
-                        if (xFXDebugGetSurfaceFlags() & 0x10)
+                        if (xFXDebugGetSurfaceFlags() & k_ZSURFMATFX_SPECULAR)
                             xprintf("env mapped (specular)\n");
                         else
                             xprintf("env mapped\n");
@@ -1170,7 +1171,7 @@ void xDebugModeService()
                         xprintf("bump mapped\n");
                         break;
                     case rpMATFXEFFECTBUMPENVMAP:
-                        if (xFXDebugGetSurfaceFlags() & 0x10)
+                        if (xFXDebugGetSurfaceFlags() & k_ZSURFMATFX_SPECULAR)
                             xprintf("bump + env (specular)\n");
                         else
                             xprintf("bump + env\n");

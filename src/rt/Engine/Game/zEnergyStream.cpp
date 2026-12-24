@@ -27,7 +27,7 @@ namespace
         }
 
         static xFXRibbon::config_type cfg;
-        cfg.flags = 7;
+        cfg.flags = k_XFXRIBBON_TEXTURE_STRETCH | k_XFXRIBBON_VMAJOR | k_XFXRIBBON_BRIGHT;
         cfg.blend_src = rwBLENDSRCALPHA;
         cfg.blend_dst = rwBLENDINVSRCALPHA;
         cfg.life_time = HUGE;

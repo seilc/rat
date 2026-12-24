@@ -75,6 +75,8 @@ typedef enum _xCollsIdx
 // GUESSED NAMES, except k_HIT_IT, k_HIT_CALC_HDNG, k_HIT_CALC_TRI
 #define k_HIT_IT ((U32)(1 << 0))
 #define k_HIT_NO_DEPEN ((U32)(1 << 1))
+#define k_HIT_FLOOR ((U32)(1 << 2))
+#define k_HIT_CEILING ((U32)(1 << 3))
 #define k_HIT_INSIDE ((U32)(1 << 4))
 #define k_HIT_CALC_DIST ((U32)(1 << 8))
 #define k_HIT_CALC_NORM ((U32)(1 << 9))

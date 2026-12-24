@@ -878,7 +878,7 @@ void init_spiral_ribbons()
 
 void start_spiral_ribbon(xFXRibbon&, spiral_config&, spiral_data& data)
 {
-    data.ribbon_flags = 1;
+    data.ribbon_flags = k_XFXRIBBON_JOINT_BREAK;
     data.emit_frac = 0.0f;
     data.time = 0.0f;
 }
@@ -975,7 +975,7 @@ xFXRibbon::curve_node punch_streak_ribbon_curve[3] = {
 inline void default_ribbon(xFXRibbon* effect)
 {
     static xFXRibbon::config_type cfg;
-    cfg.flags = 5;
+    cfg.flags = k_XFXRIBBON_TEXTURE_STRETCH | k_XFXRIBBON_BRIGHT;
     cfg.blend_src = rwBLENDSRCALPHA;
     cfg.blend_dst = rwBLENDONE;
     cfg.life_time = 0.25f;

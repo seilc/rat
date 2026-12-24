@@ -1341,7 +1341,7 @@ static void zPlatform_Tremble(zPlatform* plat, F32 ampl, F32 freq, F32 dur)
         xParEmitterCustomSettings info;
         S32 i;
 
-        info.custom_flags = 0x100;
+        info.custom_flags = k_XPAREMITTER_CUSTOM_POS;
         info.pos = *xEntGetCenter(plat);
 
         for (i = 0; i < 25; i++) {
@@ -1356,7 +1356,7 @@ static void zPlatform_BreakawayFallFX(zPlatform* plat, F32)
         xParEmitterCustomSettings info;
         S32 i;
 
-        info.custom_flags = 0x100;
+        info.custom_flags = k_XPAREMITTER_CUSTOM_POS;
         info.pos = *xEntGetCenter(plat);
         info.pos.y += 0.5f;
 

@@ -165,7 +165,7 @@ void zVent::update(F32 dt)
     memset(&ventInfo, 0, sizeof(ventInfo));
 
     xMat4x3* pMat = &mat;
-    ventInfo.custom_flags = 0x300;
+    ventInfo.custom_flags = k_XPAREMITTER_CUSTOM_POS | k_XPAREMITTER_CUSTOM_VEL;
 
     xVec3 ventVel;
     xMat3x3RMulVec(&ventVel, pMat, &initVelocity[state]);

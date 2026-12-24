@@ -631,9 +631,9 @@ void zCamUpdate(F32 dt)
 {
 #if DEBUG || RELEASE
     if (zPlayer::IsAnyCheating())
-        globals.cam->set_child_flags(0x40, 0);
+        globals.cam->set_child_flags(k_XCAM_NO_COLLISION, 0);
     else
-        globals.cam->set_child_flags(0, 0x40);
+        globals.cam->set_child_flags(0, k_XCAM_NO_COLLISION);
 #endif
 
     lastCameraLookAt = globals.cameraLookAt;

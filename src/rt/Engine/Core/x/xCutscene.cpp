@@ -998,7 +998,7 @@ namespace {
             xCam::create();
             coord_type = XCAM_COORD_CART;
             orient_type = XCAM_ORIENT_QUAT;
-            flags |= 0x4;
+            flags |= k_XCAM_TRANSIENT;
             cfg_common.priority = 255;
             cfg_common.blend_time = 0.0f;
         }
@@ -1019,7 +1019,7 @@ namespace {
 
         xCam* get_next()
         {
-            if (csn && (flags & 0x1))
+            if (csn && (flags & k_XCAM_STARTED))
                 return this;
             return previous_cam;
         }

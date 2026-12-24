@@ -21,6 +21,12 @@ struct xIMLockContext
     xIMFormat format;
 };
 
+// xIMLockParameters::flags
+// GUESSED NAMES
+#define k_XIMLOCKPARAMETERS_CPOS 0x1
+#define k_XIMLOCKPARAMETERS_CUV 0x4
+#define k_XIMLOCKPARAMETERS_CCOLOR 0x10
+
 struct xIMLockParameters
 {
     S32 flags;

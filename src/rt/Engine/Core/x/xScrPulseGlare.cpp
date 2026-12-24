@@ -102,12 +102,12 @@ namespace {
 
     void update_pulse_glare(xPulseGlare& g, F32 dt)
     {
-        if (g.flags & 0x2) {
+        if (g.flags & k_XPULSEGLARE_TIMED) {
             g.elapsed += dt;
             if (g.lifetime < g.elapsed) {
                 g.elapsed = 0.0f;
-                g.flags &= ~0x2;
-                g.flags &= ~0x1;
+                g.flags &= ~k_XPULSEGLARE_TIMED;
+                g.flags &= ~k_XPULSEGLARE_ON;
             }
         }
 
@@ -134,7 +134,7 @@ namespace {
         w = mat.up;
 
         xVec3 g_pos = g->pos;
-        if (g->flags & 0x20)
+        if (g->flags & k_XPULSEGLARE_OFFSET)
             g_pos.AddScale(g->dir, g->scale_dir);
 
         xVec3Normalize(&h, &h);
@@ -148,7 +148,7 @@ namespace {
         xVec3Normalize(&g->dir, &g->dir);
         xVec3Normalize(&cam_dir, &cam_dir);
 
-        if (!(g->flags & 0x40)) {
+        if (!(g->flags & k_XPULSEGLARE_FACE_CAMERA)) {
             xVec3Cross(&h, &w, &g->dir);
             xVec3Normalize(&h, &h);
         }
@@ -156,14 +156,14 @@ namespace {
         F32 dot = g->dir.dot(cam_dir);
         xASSERT_FMT_L(137, dot <= 1.0f, " vectors are not normalized !!!");
 
-        if (g->flags & 0x10)
+        if (g->flags & k_XPULSEGLARE_INVERT)
             dot = 1.0f - dot;
 
         F32 noise = 0.0f;
-        if (g->flags & 0x80)
+        if (g->flags & k_XPULSEGLARE_NOISE)
             noise = g->p.noise;
 
-        if (!(g->flags & 0x4)) {
+        if (!(g->flags & k_XPULSEGLARE_FIXED_SIZE)) {
             if (dot <= g->cfg.vis_angle)
                 return;
 
@@ -174,7 +174,7 @@ namespace {
             w *= g->size + noise;
         }
 
-        if (g->flags & 0x8) {
+        if (g->flags & k_XPULSEGLARE_ROTATE) {
             xMat3x3 m;
             xMat3x3Rot(&m, &mat.at, 45.0f * dot * 0.5f * (1/(22/7.f)));
             xMat3x3RMulVec(&h, &m, &h);
@@ -225,8 +225,8 @@ void xPulseGlareMgr::init()
 S32 xPulseGlareMgr::get_next_idx()
 {
     for (S32 i = 0; i < zMAX_PULSE_GLARES; i++) {
-        if (!(glares[i].flags & 0x1) && !(glares[i].flags & 0x100)) {
-            glares[i].flags |= 0xE9;
+        if (!(glares[i].flags & k_XPULSEGLARE_ON) && !(glares[i].flags & k_XPULSEGLARE_RESERVED)) {
+            glares[i].flags |= k_XPULSEGLARE_ON | k_XPULSEGLARE_ROTATE | k_XPULSEGLARE_OFFSET | k_XPULSEGLARE_FACE_CAMERA | k_XPULSEGLARE_NOISE;
             return i;
         }
     }
@@ -244,7 +244,7 @@ xPulseGlare& xPulseGlareMgr::get(U32 i)
 void xPulseGlareMgr::update(F32 dt)
 {
     for (S32 i = 0; i < zMAX_PULSE_GLARES; i++) {
-        if (glares[i].flags & 0x1)
+        if (glares[i].flags & k_XPULSEGLARE_ON)
             update_pulse_glare(glares[i], dt);
     }
 }
@@ -252,7 +252,7 @@ void xPulseGlareMgr::update(F32 dt)
 void xPulseGlareMgr::render(const xMat4x3& mat)
 {
     for (S32 i = 0; i < zMAX_PULSE_GLARES; i++) {
-        if (glares[i].flags & 0x1)
+        if (glares[i].flags & k_XPULSEGLARE_ON)
             render_pulse_glare(mat, &glares[i]);
     }
 }

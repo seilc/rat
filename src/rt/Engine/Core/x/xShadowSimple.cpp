@@ -145,7 +145,7 @@ static void xShadowSimple_SceneCollide(xShadowSimpleCache* cache, const xVec3* p
         isx.t.line.end.y = cache->envHeight;
     }
 
-    if (!(cache->flags & 0x10)) {
+    if (!(cache->flags & k_XSHADOWSIMPLE_ENV_ONLY)) {
         ShadowSimpleCBParam cbparam;
 
         xQCData qcd;
@@ -190,7 +190,7 @@ static void xShadowSimple_CalcCorners(xShadowSimpleCache* cache, const xMat4x3* 
     }
 
     xVec3 shadowRight, shadowAt;
-    if (cache->flags & 0x2) {
+    if (cache->flags & k_XSHADOWSIMPLE_ORIENTED) {
         shadowRight.x = mat->right.x * radius * ecc;
         shadowRight.z = mat->right.z * radius * ecc;
         shadowRight.y = shadowRight.x * cache->dydx + shadowRight.z * cache->dydz;
@@ -283,7 +283,7 @@ void xShadowSimple_CacheInit(xShadowSimpleCache* cache, xEnt* ent, U8 alpha)
     memset(cache, 0, sizeof(xShadowSimpleCache));
     cache->envHeight = HUGE;
     cache->shadowHeight = HUGE;
-    cache->flags = 0x1;
+    cache->flags = k_XSHADOWSIMPLE_FIRST_ADD;
     cache->alpha = alpha;
     cache->collSkipsItem = ent;
 
@@ -333,7 +333,7 @@ void xShadowSimple_CacheInit(xShadowSimpleCache* cache, U8 alpha)
     memset(cache, 0, sizeof(xShadowSimpleCache));
     cache->envHeight = HUGE;
     cache->shadowHeight = HUGE;
-    cache->flags = 0x1;
+    cache->flags = k_XSHADOWSIMPLE_FIRST_ADD;
     cache->alpha = alpha;
     cache->collSkipsItem = NULL;
     cache->ptr_raster = sShadRaster;
@@ -501,8 +501,8 @@ void xShadowSimple_Add_Expert(xShadowSimpleCache* cache, const xMat4x3* mat_owne
         radius = cache->radiusOptional;
     xASSERT_L(781, radius>=0.0f);
 
-    if (cache->flags & 0x1) {
-        cache->flags &= (U16)~0x1;
+    if (cache->flags & k_XSHADOWSIMPLE_FIRST_ADD) {
+        cache->flags &= (U16)~k_XSHADOWSIMPLE_FIRST_ADD;
         cache->poly.vert[0].x = HUGE;
 
         xShadowSimple_SceneCollide(cache, &mat_owner->pos, height);
@@ -516,7 +516,7 @@ void xShadowSimple_Add_Expert(xShadowSimpleCache* cache, const xMat4x3* mat_owne
         }
     } else {
         U32 ownerMoved;
-        if (cache->flags & 0x8) {
+        if (cache->flags & k_XSHADOWSIMPLE_TOLERANCE) {
             xVec3 delta;
             delta.Sub(cache->pos, mat_owner->pos);
             F32 ds2_moved = delta.length2();
@@ -525,7 +525,7 @@ void xShadowSimple_Add_Expert(xShadowSimpleCache* cache, const xMat4x3* mat_owne
             ownerMoved = (cache->pos.x != mat_owner->pos.x || cache->pos.y != mat_owner->pos.y || cache->pos.z != mat_owner->pos.z);
         }
 
-        if ((cache->flags & 0x8) && (ownerMoved || cache->castOnEnt)) {
+        if ((cache->flags & k_XSHADOWSIMPLE_TOLERANCE) && (ownerMoved || cache->castOnEnt)) {
             XSSC_Add_NudgeItAndFudgeIt(cache, mat_owner);
         }
         else if (cache->shadowHeight != HUGE && (ownerMoved || cache->castOnEnt)) {

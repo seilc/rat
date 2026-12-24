@@ -246,7 +246,7 @@ void zCamPlayer::start()
     xCam::start();
     xASSERT_L(423, group != 0);
     was_colliding = true;
-    if (flags & 0x40000)
+    if (flags & k_ZCAMPLAYER_SNAP)
         snap_reset(snap_mat);
     else
         reset();
@@ -355,13 +355,13 @@ void zCamPlayer::snap_to(const xMat4x3& mat)
         snap_reset(mat);
     } else {
         snap_mat = mat;
-        flags |= 0x40000;
+        flags |= k_ZCAMPLAYER_SNAP;
     }
 }
 
 void zCamPlayer::set_secondary_target(const xVec3& center, F32 radius, F32 margin_angle)
 {
-    flags |= 0x20000;
+    flags |= k_ZCAMPLAYER_SECONDARY_TARGET;
     secondary.ent = NULL;
     secondary.center = center;
     secondary.radius = radius;
@@ -448,7 +448,7 @@ void zCamPlayer::snap_reset(const xMat4x3& mat)
 
     set_rest(restore_cfg, true, 0.0f);
 
-    flags &= ~0x40000;
+    flags &= ~k_ZCAMPLAYER_SNAP;
 }
 
 void zCamPlayer::reset()
@@ -480,13 +480,13 @@ void zCamPlayer::reset()
 
 void zCamPlayer::reset_zone()
 {
-    zone.end.dist = (start_zone.which & 0x2) ? start_zone.dist : tweak::zone_rest::dist;
+    zone.end.dist = (start_zone.which & k_ZCAMPLAYER_START_DIST) ? start_zone.dist : tweak::zone_rest::dist;
 
-    zone.end.input_center_phi = (start_zone.which & 0x1) ? start_zone.phi : tweak::zone_rest::phi;
+    zone.end.input_center_phi = (start_zone.which & k_ZCAMPLAYER_START_PHI) ? start_zone.phi : tweak::zone_rest::phi;
 
-    zone.end.yaw_offset = (start_zone.which & 0x10) ? start_zone.yaw_offset : 0.0f;
+    zone.end.yaw_offset = (start_zone.which & k_ZCAMPLAYER_START_YAW_OFFSET) ? start_zone.yaw_offset : 0.0f;
 
-    zone.end.pitch_offset = (start_zone.which & 0x8) ? start_zone.pitch_offset : 0.0f;
+    zone.end.pitch_offset = (start_zone.which & k_ZCAMPLAYER_START_PITCH_OFFSET) ? start_zone.pitch_offset : 0.0f;
 
     zone.cur = zone.start = zone.end;
     memset(&zone.vel, 0, sizeof(zone.vel));
@@ -503,7 +503,7 @@ void zCamPlayer::reset_basis()
 
     basis.dist = zone.cur.dist;
 
-    if (start_zone.which & 0x4)
+    if (start_zone.which & k_ZCAMPLAYER_START_THETA)
         basis.theta = start_zone.theta;
     else
         basis.theta = M_PI + xatan2(mat.at.x, mat.at.z);
@@ -531,7 +531,7 @@ void zCamPlayer::reset_target()
 
 void zCamPlayer::reset_mount()
 {
-    if (!tweak::debug::track_in_y && !(flags & 0x10000) && CURPLAYERS[0]->IsFloorColliding()) {
+    if (!tweak::debug::track_in_y && !(flags & k_ZCAMPLAYER_TRACK_TARGET) && CURPLAYERS[0]->IsFloorColliding()) {
         floor_height = CURPLAYERS[0]->GetFloorPosition()->y;
     } else {
         floor_height = target_goal.loc.y;
@@ -631,7 +631,7 @@ void zCamPlayer::update_mount(F32 dt)
         return;
     }
 
-    if (tweak::debug::track_in_y || (flags & 0x10000)) {
+    if (tweak::debug::track_in_y || (flags & k_ZCAMPLAYER_TRACK_TARGET)) {
         floor_height = target.loc.y;
         mount_height += target.motion.y;
     }
@@ -699,7 +699,7 @@ void zCamPlayer::update_drift(F32)
     basis.phi = phi;
     basis.dist = dist;
 
-    if (tweak::debug::strafe || (flags & 0x80000)) {
+    if (tweak::debug::strafe || (flags & k_ZCAMPLAYER_STRAFE)) {
         vel_drift.dtheta = 0.0f;
     } else {
         vel_drift.dtheta = xrmod(M_PI + (theta - basis.theta)) - M_PI;
@@ -829,7 +829,7 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
     if (zPlayer::IsAnyCheating())
         return;
 
-    bool have_secondary = (flags & 0x20000) != 0;
+    bool have_secondary = (flags & k_ZCAMPLAYER_SECONDARY_TARGET) != 0;
     const xEnt* ent = secondary.ent;
     xVec3* center = &secondary.center;
     F32 radius = secondary.radius;
@@ -909,7 +909,7 @@ void zCamPlayer::update_secondary_clamping(F32 dt)
 
 void zCamPlayer::update_aggression(F32 dt)
 {
-    if (flags & 0x40) {
+    if (flags & k_XCAM_NO_COLLISION) {
         aggression.theta_vel = 0.0f;
         aggression.delay_start = tweak::aggression::delay_start;
         return;
@@ -1130,7 +1130,7 @@ void zCamPlayer::apply_basis()
 
 void zCamPlayer::precollide()
 {
-    if (flags & 0x40) {
+    if (flags & k_XCAM_NO_COLLISION) {
         was_colliding = false;
         return;
     }
@@ -1150,7 +1150,7 @@ void zCamPlayer::precollide()
 
 void zCamPlayer::collide_pivot()
 {
-    if (flags & 0x40)
+    if (flags & k_XCAM_NO_COLLISION)
         return;
     losbar.stern_loc = basis.loc;
     if (!losbar.collide_pivot())
@@ -1180,7 +1180,7 @@ void zCamPlayer::collide_pivot()
 
 void zCamPlayer::collide_compress()
 {
-    if (flags & 0x40)
+    if (flags & k_XCAM_NO_COLLISION)
         return;
     losbar.stern_loc = basis.loc;
     if (!losbar.collide_compress())
@@ -1224,7 +1224,7 @@ void zCamPlayer::debug_render()
     path.debug_render();
     losbar.debug_render();
 
-    if (xCam::debug.flags & 0x1) {
+    if (xCam::debug.flags & k_XCAM_DEBUG_RENDER) {
         xVec3 origin = { result.origin.x, result.origin.y + get_current_default_height(), result.origin.z };
         xDrawSetColor(xCam::debug.color[2]);
         xDrawSphere2(&origin, 0.25f, 7);

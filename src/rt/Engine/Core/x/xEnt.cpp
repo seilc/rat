@@ -1860,7 +1860,7 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
         *coll = *ml;
 
         if (flr_dist < sbr) {
-            ml->flags |= k_HIT_NO_DEPEN | 0x4;
+            ml->flags |= k_HIT_NO_DEPEN | k_HIT_FLOOR;
 
             if (stepping) {
                 p->frame->mat.pos.y += 1.5f * dt;
@@ -1908,7 +1908,7 @@ void xEntCollideCeiling(xEnt* p, xScene* sc, F32 dt)
         DBprintf(DBML_VDBG, "xEntCollideCeiling: hit it.\n");
 
         *coll = *ml;
-        ml->flags |= k_HIT_NO_DEPEN | 0x8;
+        ml->flags |= k_HIT_NO_DEPEN | k_HIT_CEILING;
 
         if (ceil_dist < sbr) {
             p->frame->mat.pos.y -= sbr - ceil_dist;

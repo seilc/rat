@@ -61,7 +61,7 @@ inline bool using_ptank_render(const xParSysAsset& sys)
 #endif
 
     return ptank_render_mode == PTANK_RENDER_ALL ||
-        (ptank_render_mode == PTANK_RENDER_DEFAULT && (sys.parFlags & 0x80));
+        (ptank_render_mode == PTANK_RENDER_DEFAULT && (sys.parFlags & k_XPARSYSASSET_PTANK_RENDER));
 }
 
 static void par_sprite_begin()
@@ -76,18 +76,18 @@ static void par_sprite_update(xParSys& sys, xParGroup& group)
         return;
     U32 pivot = sys.tasset->parFlags;
     xVec3 offset_right, offset_up;
-    if (pivot & 0x8) {
+    if (pivot & k_XPARSYSASSET_PIVOT_LEFT) {
         offset_right = par_offset_right;
     }
-    else if (pivot & 0x20) {
+    else if (pivot & k_XPARSYSASSET_PIVOT_RIGHT) {
         offset_right.Negate(par_offset_right);
     } else {
         offset_right = 0.0f;
     }
-    if (pivot & 0x10) {
+    if (pivot & k_XPARSYSASSET_PIVOT_TOP) {
         offset_up.Negate(par_offset_up);
     }
-    else if (pivot & 0x40) {
+    else if (pivot & k_XPARSYSASSET_PIVOT_BOTTOM) {
         offset_up = par_offset_up;
     } else {
         offset_up = 0.0f;
@@ -100,13 +100,13 @@ static void par_sprite_update(xParSys& sys, xParGroup& group)
     pool.rs.flags = 0;
     pool.reset();
 
-    if (sys.tasset->parFlags & 0x80) {
+    if (sys.tasset->parFlags & k_XPARSYSASSET_PTANK_RENDER) {
         pool.rs.flags |= ptank_pool::FLAG_ORDERED;
         pool.order_index = sys.tasset->priority;
         pool.order_group = 'HOBO';
     }
     S32 min_alpha;
-    if (sys.tasset->parFlags & 0x100) {
+    if (sys.tasset->parFlags & k_XPARSYSASSET_BRIGHT) {
         pool.rs.flags |= ptank_pool::FLAG_BRIGHT;
         min_alpha = xFXHighDynamicRangeGetBackgroundGlow();
     } else {
@@ -197,7 +197,7 @@ void xParSysInit(xBase* b, xParSysAsset* tasset)
     else
         t->link = NULL;
 
-    t->visible = tasset->parFlags & 0x1;
+    t->visible = tasset->parFlags & k_XPARSYSASSET_VISIBLE;
     t->cmdCount = tasset->cmdCount;
 
     U32 size, i;
@@ -278,7 +278,7 @@ void xParSysReset(xParSys* t)
     if (t->group) {
         xParGroupKillAllParticles(t->group);
 
-        t->visible = t->tasset->parFlags & 0x1;
+        t->visible = t->tasset->parFlags & k_XPARSYSASSET_VISIBLE;
 
         xParGroupSetAging(t->group, ((t->tasset->parFlags >> 1) & 0x1) == 0);
         xParGroupSetVisibility(t->group, t->visible);

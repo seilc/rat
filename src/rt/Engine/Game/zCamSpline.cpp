@@ -33,7 +33,7 @@ void zCamSpline::start()
     orient_type = XCAM_ORIENT_QUAT;
 
     flags &= ~0x2;
-    flags |= 0x80;
+    flags |= k_XCAM_SPRUNG;
 
     mSprungTargetPos.SetResponsiveness(2.0f * cDefaultCameraSpring);
     mSprungTargetPos.SetGoal(globals.cameraLookAt);

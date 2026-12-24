@@ -40,20 +40,20 @@ void xIMLock(xIMLockContext& context, xIMFormat format, S32 vertCount, const xIM
     S32 color_qwords = (vertCount * sizeof(xColor) + (16-1)) / 16;
     S32 alloc_qwords = 0;
 
-    if (!(params.flags & 0x1))
+    if (!(params.flags & k_XIMLOCKPARAMETERS_CPOS))
         alloc_qwords += pos_qwords;
 
-    if (!(params.flags & 0x4))
+    if (!(params.flags & k_XIMLOCKPARAMETERS_CUV))
         alloc_qwords += uv_qwords;
 
-    if (!(params.flags & 0x10))
+    if (!(params.flags & k_XIMLOCKPARAMETERS_CCOLOR))
         alloc_qwords += color_qwords;
 
     context.data = xMEMPUSHTEMP((alloc_qwords*16), 0);
 
     U8* data_buffer = (U8*)context.data;
 
-    if (params.flags & 0x1) {
+    if (params.flags & k_XIMLOCKPARAMETERS_CPOS) {
         xASSERT(params.cpos != 0);
         context.pos = (xVec3*)params.cpos;
     } else {
@@ -61,7 +61,7 @@ void xIMLock(xIMLockContext& context, xIMFormat format, S32 vertCount, const xIM
         data_buffer += pos_qwords*16;
     }
 
-    if (params.flags & 0x4) {
+    if (params.flags & k_XIMLOCKPARAMETERS_CUV) {
         xASSERT(params.cuv != 0);
         context.uv = (xVec2*)params.cuv;
     } else {
@@ -69,7 +69,7 @@ void xIMLock(xIMLockContext& context, xIMFormat format, S32 vertCount, const xIM
         data_buffer += uv_qwords*16;
     }
 
-    if (params.flags & 0x10) {
+    if (params.flags & k_XIMLOCKPARAMETERS_CCOLOR) {
         xASSERT(params.ccolor != 0);
         context.color = (xColor*)params.ccolor;
     } else {
@@ -115,7 +115,7 @@ void xIMRender(xIMLockContext& context, const xMat4x3* mat, U32 flags)
     for (; vert != end_vert; color++, pos++, uv++, vert++) {
         RwIm3DVertexSetPos(vert, pos->x, pos->y, pos->z);
         RwIm3DVertexSetUV(vert, uv->x, uv->y);
-        if (flags & 0x10)
+        if (flags & rwIM3D_VERTEXRGBA)
             RwIm3DVertexSetRGBA(vert, color->r, color->g, color->b, color->a);
     }
 

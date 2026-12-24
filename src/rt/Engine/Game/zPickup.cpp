@@ -174,7 +174,7 @@ bool zPickup::Init(InstanceAsset& asset_)
 
     if (asset->typeHash == HASH_Gallery) {
         static xFXRibbon::config_type cfg;
-        cfg.flags = 1;
+        cfg.flags = k_XFXRIBBON_TEXTURE_STRETCH;
         cfg.blend_src = rwBLENDSRCALPHA;
         cfg.blend_dst = rwBLENDONE;
         cfg.life_time = 1.0f;

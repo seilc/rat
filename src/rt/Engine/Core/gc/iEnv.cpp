@@ -346,7 +346,7 @@ static S32 CmpMatOrder(const void* a, const void* b)
     else if (anod->sortOrder < bnod->sortOrder)
         return -1;
 
-    S32 decalcmp = (anod->nodeFlags & 0x2) - (bnod->nodeFlags & 0x2);
+    S32 decalcmp = (anod->nodeFlags & k_XJSPNODEINFO_DECAL) - (bnod->nodeFlags & k_XJSPNODEINFO_DECAL);
 
     if (decalcmp) {
         if (decalcmp > 0)
@@ -365,7 +365,7 @@ static S32 CmpMatOrder(const void* a, const void* b)
     else if (matfx1 < matfx2)
         return -1;
 
-    S32 sidecmp = (anod->nodeFlags & 0x4) - (bnod->nodeFlags & 0x4);
+    S32 sidecmp = (anod->nodeFlags & k_XJSPNODEINFO_DOUBLE_SIDED) - (bnod->nodeFlags & k_XJSPNODEINFO_DOUBLE_SIDED);
 
     if (sidecmp) {
         if (sidecmp > 0)
@@ -507,13 +507,13 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
 
                 if (!xModelSphereCull(iModelWorldBoundSphere(apAtom, &frame->ltm))) {
                     if (backcullon) {
-                        if (nodeInfo->nodeFlags & 0x4) {
+                        if (nodeInfo->nodeFlags & k_XJSPNODEINFO_DOUBLE_SIDED) {
                             backcullon = FALSE;
                             currMatGroup = 0;
                             RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLNONE);
                         }
                     } else {
-                        if (!(nodeInfo->nodeFlags & 0x4)) {
+                        if (!(nodeInfo->nodeFlags & k_XJSPNODEINFO_DOUBLE_SIDED)) {
                             backcullon = TRUE;
                             currMatGroup = 0;
                             RwRenderStateSet(rwRENDERSTATECULLMODE, (void*)rwCULLMODECULLBACK);
@@ -521,13 +521,13 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
                     }
 
                     if (zbufferon) {
-                        if (nodeInfo->nodeFlags & 0x2) {
+                        if (nodeInfo->nodeFlags & k_XJSPNODEINFO_DECAL) {
                             zbufferon = FALSE;
                             currMatGroup = 0;
                             xRenderStateZModesSet(FALSE, TRUE);
                         }
                     } else {
-                        if (!(nodeInfo->nodeFlags & 0x2)) {
+                        if (!(nodeInfo->nodeFlags & k_XJSPNODEINFO_DECAL)) {
                             zbufferon = TRUE;
                             currMatGroup = 0;
                             xRenderStateZModesSet(TRUE, TRUE);
@@ -535,7 +535,7 @@ static void iEnvMatOrderRenderGC(iEnv* env, bool alpha)
                     }
 
                     U32 flagValue;
-                    if (nodeInfo->nodeFlags & 0x2) {
+                    if (nodeInfo->nodeFlags & k_XJSPNODEINFO_DECAL) {
                         flagValue = 0;
                     } else {
                         flagValue = (nodeInfo->nodeFlags >> 14) & 0x3;

@@ -142,13 +142,13 @@ void xLightInit(xBase* b, xLightAsset* tasset)
     sprintf(buffer, "%s|On", name);
     xTWEAK_FLAG(buffer, &light->flags, f_XLIGHT_ON, NULL, NULL, 0x2);
     sprintf(buffer, "%s|ApplyToNPC", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, 0x1, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_NPC, NULL, NULL, 0x2);
     sprintf(buffer, "%s|ApplyToPlayer", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, 0x2, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_PLAYER, NULL, NULL, 0x2);
     sprintf(buffer, "%s|ApplyToObjects", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, 0x4, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_OBJECTS, NULL, NULL, 0x2);
     sprintf(buffer, "%s|ApplyToENV", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, 0x8, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_ENV, NULL, NULL, 0x2);
     sprintf(buffer, "%s|DrawDebugSpherePos", name);
     xTWEAK_BOOL(buffer, &light->drawDebugSpherePos, NULL, NULL, 0x2);
     sprintf(buffer, "%s|DrawDebugSphereRange", name);
@@ -186,7 +186,7 @@ void xLightInitTempLights()
         sTempLightAssets[i].lightType = eLightType_Point;
         sTempLightAssets[i].lightEffectID = 0;
         sTempLightAssets[i].lightEffectSpeed = 1.0f;
-        sTempLightAssets[i].lightFlags = 0xF;
+        sTempLightAssets[i].lightFlags = k_XLIGHTASSET_APPLY_TO_NPC | k_XLIGHTASSET_APPLY_TO_PLAYER | k_XLIGHTASSET_APPLY_TO_OBJECTS | k_XLIGHTASSET_APPLY_TO_ENV;
         sTempLightAssets[i].lightSphere.center = xVec3::m_Null;
         sTempLightAssets[i].lightSphere.r = 0.0f;
         xFColorCopyB(&sTempLightAssets[i].lightColor, g_WHITE);
@@ -221,7 +221,7 @@ xLight* xLightCreateTempInternal(bool useLightCard)
             continue;
         sTempLights[i].flags = f_XLIGHT_USED;
 
-        sTempLightAssets[i].lightFlags = 0xF;
+        sTempLightAssets[i].lightFlags = k_XLIGHTASSET_APPLY_TO_NPC | k_XLIGHTASSET_APPLY_TO_PLAYER | k_XLIGHTASSET_APPLY_TO_OBJECTS | k_XLIGHTASSET_APPLY_TO_ENV;
 
         iLightSetPos(&sTempLights[i].light, xVec3::m_Null);
         iLightSetRadius(&sTempLights[i].light, 0.0f);
@@ -326,12 +326,12 @@ void xLightReset(xLight* xl)
     iLightSetColor(&xl->light, xl->tasset->lightColor);
 
     xl->flags = f_XLIGHT_USED;
-    if (xl->tasset->lightFlags & 0x10)
+    if (xl->tasset->lightFlags & k_XLIGHTASSET_START_ON)
         xl->flags |= f_XLIGHT_ON;
     xl->transTimeLeft = 0.0f;
 
     xl->flags = f_XLIGHT_USED;
-    if (xl->tasset->lightFlags & 0x10)
+    if (xl->tasset->lightFlags & k_XLIGHTASSET_START_ON)
         xl->flags |= f_XLIGHT_ON;
     xl->lightCardScale = xl->tasset->lightCardScale;
 
@@ -558,7 +558,7 @@ void xLightAddLocalEnv(xEnv* env)
             continue;
 
         if (xlight->flags & f_XLIGHT_ON) {
-            if (xlight->tasset->lightFlags & 0x8) {
+            if (xlight->tasset->lightFlags & k_XLIGHTASSET_APPLY_TO_ENV) {
                 iLight* light = &xlight->light;
                 iLightEnv(light, 3);
                 iLightJSPPreRender(env, light);
@@ -641,15 +641,15 @@ void xLightPrepLocal()
 
             xLightCollisionCallback static_callback(*lightSphere, xlight);
 
-            if (xlight->tasset->lightFlags & 0x4) {
+            if (xlight->tasset->lightFlags & k_XLIGHTASSET_APPLY_TO_OBJECTS) {
                 xGridCheckBound(colls_grid, tempBound, tempBound.qcd, static_callback);
                 xGridCheckBound(colls_oso_grid, tempBound, tempBound.qcd, static_callback);
                 xGridCheckBound(grabbable_grid, tempBound, tempBound.qcd, static_callback);
             }
-            if (xlight->tasset->lightFlags & 0x1)
+            if (xlight->tasset->lightFlags & k_XLIGHTASSET_APPLY_TO_NPC)
                 xGridCheckBound(npcs_grid, tempBound, tempBound.qcd, static_callback);
 
-            if (xlight->tasset->lightFlags & 0x2) {
+            if (xlight->tasset->lightFlags & k_XLIGHTASSET_APPLY_TO_PLAYER) {
                 for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                     xSphere* extra_spheres[10];
                     S32 numSpheres = CURPLAYERS[i]->GetCollisionSpheres((const xSphere**)extra_spheres);
@@ -856,7 +856,7 @@ void xLightDebugReset(xLight* light)
     const xLightAsset* tasset = light->tasset;
 
     light->flags = f_XLIGHT_USED;
-    if (light->tasset->lightFlags & 0x10)
+    if (light->tasset->lightFlags & k_XLIGHTASSET_START_ON)
         light->flags |= f_XLIGHT_ON;
 
     light->lightEffect = NULL;

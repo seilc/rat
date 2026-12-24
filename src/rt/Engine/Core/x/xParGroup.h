@@ -8,6 +8,13 @@ typedef void(*xParGroupRenderFunction)(void* data, xParGroup* ps); // GUESSED NA
 
 struct xParCmdTex;
 
+// xParGroup::m_flags
+// GUESSED NAMES
+#define k_XPARGROUP_SHARED_PARS 0x2
+#define k_XPARGROUP_NO_AGING 0x4
+#define k_XPARGROUP_NO_BACK2LIFE 0x8
+#define k_XPARGROUP_NO_STEALING 0x10
+
 struct xParGroup
 {
     xPar* m_root;

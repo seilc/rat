@@ -501,7 +501,7 @@ void zCam2Player::apply_basis()
 void zCam2Player::create()
 {
     xCam::create();
-    flags |= 0x80;
+    flags |= k_XCAM_SPRUNG;
     coord_type = XCAM_COORD_CART;
     orient_type = XCAM_ORIENT_QUAT;
     mHaveSecondary = false;
@@ -573,7 +573,7 @@ void zCam2Player::update_camera_goals(F32 dt)
 
 void zCam2Player::update(xScene&, F32 dt)
 {
-    U32 savedClumpFilter = xClumpColl_SetFilterFlags(0x40, 0, 0xFF);
+    U32 savedClumpFilter = xClumpColl_SetFilterFlags(k_XCLUMPCOLL_CAMERA, 0, 0xFF);
 
     mLastBasis = mBasis;
     mYawOffset = rest.yaw_offset;

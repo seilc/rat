@@ -313,7 +313,7 @@ void zRemyPlayer::Init(xEntAsset* asset)
 
     mShockWaveAlphaCurve.reset(1, alphaCurve, ARRAY_LENGTH(alphaCurve));
 
-    punch_streak_cfg.flags = 5;
+    punch_streak_cfg.flags = k_XFXRIBBON_TEXTURE_STRETCH | k_XFXRIBBON_BRIGHT;
     punch_streak_cfg.blend_src = 5;
     punch_streak_cfg.blend_dst = 2;
     punch_streak_cfg.life_time = 0.25f;

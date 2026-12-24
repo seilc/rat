@@ -39,12 +39,12 @@ namespace {
 
 void xCam::start()
 {
-    flags |= 0x1;
+    flags |= k_XCAM_STARTED;
 }
 
 void xCam::stop()
 {
-    flags &= ~0x1;
+    flags &= ~k_XCAM_STARTED;
 }
 
 void xCam::scene_enter()
@@ -88,7 +88,7 @@ void xCam::refresh_mat(xMat4x3& mat, const xCamSpatialInfo& spatial)
 void xCam::refresh_mat()
 {
     refresh_mat(mat, spatial);
-    if (flags & 0x80) {
+    if (flags & k_XCAM_SPRUNG) {
         refresh_mat(coll_mat, coll_spatial);
     } else {
         coll_mat = mat;
@@ -107,7 +107,7 @@ void xCam::create()
 
 bool xCam::active()
 {
-    return flags & 0x1;
+    return flags & k_XCAM_STARTED;
 }
 
 // UNUSED (reconstruction)
@@ -137,7 +137,7 @@ void xCam::debug_init()
 
 void xCam::debug_render()
 {
-    if (debug.flags & 0x1) {
+    if (debug.flags & k_XCAM_DEBUG_RENDER) {
         xDrawSetColor(debug.color[0]);
         xDrawSphere2(&mat.pos, 0.25f, 7);
 
@@ -191,8 +191,8 @@ void xCam::add_tweaks_common(const char* prefix)
         zAUTOTWEAK(prefix, "\001info|orient \001roll", &spatial.orient.euler.roll, -1000.0f, 1000.0f, NULL, NULL, 2);
     }
 
-    zAUTOTWEAK_FLAG(prefix, "\001debug|render", &debug.flags, 0x9, NULL, NULL, 2);
-    zAUTOTWEAK_FLAG(prefix, "\001debug|render override", &debug.flags, 0x8, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "\001debug|render", &debug.flags, k_XCAM_DEBUG_RENDER | k_XCAM_DEBUG_RENDER_OVERRIDE, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "\001debug|render override", &debug.flags, k_XCAM_DEBUG_RENDER_OVERRIDE, NULL, NULL, 2);
 }
 
 void xCam::add_tweaks_config_follow(const char* prefix)
@@ -315,7 +315,7 @@ void xCamGroup::set_primary(xCam* toCamera, bool force_restart)
 {
     if (!force_restart && primary && primary == toCamera) return;
 
-    if (primary && !(primary->group_flags & 0x10)) {
+    if (primary && !(primary->group_flags & k_XCAM_GROUP_BLENDED)) {
         stop(*primary);
         mat = primary->mat;
         coll_mat = primary->coll_mat;
@@ -346,7 +346,7 @@ xCam* xCamGroup::get_blend(xCamTransition* transition, xCam& to)
         }
         else if (blend_time <= 0.0f) goto no_blend;
 
-        if (to.group_flags & 0x10) {
+        if (to.group_flags & k_XCAM_GROUP_BLENDED) {
             xASSERT_L(454, to.blender != 0);
             xCamBlend* parent = to.blender;
             xCam* pTo = &to;
@@ -385,7 +385,7 @@ no_blend:
 
 void xCamGroup::notify_released(xCam& cam)
 {
-    cam.group_flags &= ~0x10;
+    cam.group_flags &= ~k_XCAM_GROUP_BLENDED;
     cam.blender = NULL;
 }
 
@@ -398,7 +398,7 @@ void xCamGroup::set_child_flags(S32 add, S32 remove)
 static void do_transient_replacement(xCam*& curCam)
 {
     xCam* next;
-    while (curCam && (curCam->flags & 0x4) && (next = curCam->get_next()) != curCam) {
+    while (curCam && (curCam->flags & k_XCAM_TRANSIENT) && (next = curCam->get_next()) != curCam) {
         if (curCam->started())
             curCam->stop();
         curCam->group = NULL;
@@ -410,14 +410,14 @@ static void do_transient_replacement(xCam*& curCam)
 void xCamGroup::debug_render(bool force, bool sparse)
 {
     if (!primary) return;
-    if (!(primary->debug.flags & 0x8)) {
+    if (!(primary->debug.flags & k_XCAM_DEBUG_RENDER_OVERRIDE)) {
         if (!force)
-            primary->debug.flags &= ~0x7;
+            primary->debug.flags &= ~k_XCAM_DEBUG_RENDER_MASK;
         else if (sparse) {
-            primary->debug.flags &= ~0x7;
-            primary->debug.flags |= 0x1;
+            primary->debug.flags &= ~k_XCAM_DEBUG_RENDER_MASK;
+            primary->debug.flags |= k_XCAM_DEBUG_RENDER;
         } else
-            primary->debug.flags |= 0x7;
+            primary->debug.flags |= k_XCAM_DEBUG_RENDER_MASK;
     }
     primary->debug_render();
 }
@@ -568,7 +568,7 @@ xCamBias* xCamBias::GetBiasObject(xCamTransition* transition, xCamTimeBias& time
 void xCamBlend::create()
 {
     xCam::create();
-    flags |= 0x4;
+    flags |= k_XCAM_TRANSIENT;
     coord_type = XCAM_COORD_INVALID;
     orient_type = XCAM_ORIENT_INVALID;
 }
@@ -624,11 +624,11 @@ void xCamBlend::start()
     coord_type = coord_table[src->coord_type][dst->coord_type];
     orient_type = orient_table[src->orient_type][dst->orient_type];
 
-    S32 combined_sprung_flags = (src->flags | dst->flags) & 0x80;
+    S32 combined_sprung_flags = (src->flags | dst->flags) & k_XCAM_SPRUNG;
     if (combined_sprung_flags)
-        flags |= 0x80;
+        flags |= k_XCAM_SPRUNG;
     else
-        flags &= ~0x80;
+        flags &= ~k_XCAM_SPRUNG;
 
     bias->Start();
     xCam::start();
@@ -719,8 +719,8 @@ xCam* xCamBlend::find_camera(U32 ownerID)
 void xCamBlend::attach(xCam& src, xCam& dst)
 {
     src.blender = dst.blender = this;
-    src.group_flags |= 0x10;
-    dst.group_flags |= 0x10;
+    src.group_flags |= k_XCAM_GROUP_BLENDED;
+    dst.group_flags |= k_XCAM_GROUP_BLENDED;
     group_flags = 0x1;
     this->src = &src;
     this->dst = &dst;

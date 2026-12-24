@@ -519,12 +519,12 @@ inline void transform_ent_bone(xVec3& loc, xVec3& vel, const xParEmitterAsset& a
 {
     const xPEEntBone& region = a.e_entbone;
 
-    if (region.flags & 0x1)
+    if (region.flags & k_XPEENTBONE_TRANSFORM_VELOCITY)
         xMat3x3RMulVec(&vel, &mat, &a.vel);
     else vel = a.vel;
 
-    if (region.flags & 0x2) {
-        if (region.flags & 0x4) {
+    if (region.flags & k_XPEENTBONE_TRANSFORM_OFFSET) {
+        if (region.flags & k_XPEENTBONE_USE_ROOT_Y) {
             xVec3 offset = { region.offset.x, 0.0f, region.offset.z };
             xMat4x3ToWorld(&loc, &mat, &offset);
             loc.y = region.offset.y;
@@ -533,10 +533,10 @@ inline void transform_ent_bone(xVec3& loc, xVec3& vel, const xParEmitterAsset& a
         }
     } else {
         loc.Add(mat.pos, region.offset);
-        if (region.flags & 0x4)
+        if (region.flags & k_XPEENTBONE_USE_ROOT_Y)
             loc.y = region.offset.y;
     }
-    if (region.flags & 0x4)
+    if (region.flags & k_XPEENTBONE_USE_ROOT_Y)
         loc.y = region.offset.y;
 }
 
@@ -586,7 +586,7 @@ void xParEmitterEmitEntBound(xPar* p, xParEmitterAsset* a, F32, const xEnt* ent)
     const xModelInstance& model = *ent->model;
     const xMat4x3& mat = *(const xMat4x3*)model.Mat;
 
-    if (region.flags & 0x1)
+    if (region.flags & k_XPEENTBOUND_TRANSFORM_VELOCITY)
         xMat3x3RMulVec(&p->m_vel, &mat, &a->vel);
     else p->m_vel = a->vel;
 

@@ -161,7 +161,7 @@ void zCamFlyThrough::update(xScene&, F32 dt)
 void zCamFlyThrough::create()
 {
     xCam::create();
-    flags |= 0x4;
+    flags |= k_XCAM_TRANSIENT;
     orient_type = XCAM_ORIENT_QUAT;
     coord_type = XCAM_COORD_CART;
 }

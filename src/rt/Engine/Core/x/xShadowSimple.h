@@ -11,6 +11,13 @@ struct xShadowSimplePoly
     xVec3 norm;
 };
 
+// xShadowSimpleCache::flags
+// GUESSED NAMES
+#define k_XSHADOWSIMPLE_FIRST_ADD 0x1
+#define k_XSHADOWSIMPLE_ORIENTED 0x2
+#define k_XSHADOWSIMPLE_TOLERANCE 0x8
+#define k_XSHADOWSIMPLE_ENV_ONLY 0x10
+
 struct xShadowSimpleCache
 {
     U16 flags;

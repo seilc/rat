@@ -11,6 +11,11 @@
 
 #include "decomp.h"
 
+// ptank_context::flags
+// GUESSED NAMES
+#define k_PTANK_CONTEXT_USED 0x10000
+#define k_PTANK_CONTEXT_NO_TEXTURE 0x20000
+
 namespace {
     S32 MAX_PTANKS_COLOR_MAT = 4;
     S32 MAX_PTANKS_COLOR_MAT_UV2 = 8;
@@ -316,13 +321,13 @@ void xPTankPoolRender()
             ptank += g->size;
 
             for (ptank_context* p = g->ptanks, *endp = p + g->size; p != endp; ++p) {
-                if (p->flags & 0x10000) {
+                if (p->flags & k_PTANK_CONTEXT_USED) {
                     S32 used = RpPTankAtomicGetActiveParticlesCount(p->ptank);
-                    p->flags &= ~0x10000;
+                    p->flags &= ~k_PTANK_CONTEXT_USED;
                 }
-                else if (!(p->flags & 0x20000)) {
+                else if (!(p->flags & k_PTANK_CONTEXT_NO_TEXTURE)) {
                     RpPTankAtomicSetTexture(p->ptank, NULL);
-                    p->flags |= 0x20000;
+                    p->flags |= k_PTANK_CONTEXT_NO_TEXTURE;
                 }
             }
             g->used = 0;
@@ -334,7 +339,7 @@ void xPTankPoolRender()
     ptank_context* end_ptank = ptank;
     qsort(ptanks, end_ptank - ptanks, sizeof(ptank_context), compare_ptanks);
     for (ptank = ptanks; ptank != end_ptank; ++ptank) {
-        if (ptank->flags & 0x10000)
+        if (ptank->flags & k_PTANK_CONTEXT_USED)
             render_ptank(*ptank, render_flags);
     }
 
@@ -381,7 +386,7 @@ void ptank_pool::grab_block(ptank_group_type type)
                 current_sequence_index++;
 
                 ptank = context->ptank;
-                context->flags = (context->flags & 0xFFFF0000) | (rs.flags & 0xFFFF) | 0x10000;
+                context->flags = (context->flags & 0xFFFF0000) | (rs.flags & 0xFFFF) | k_PTANK_CONTEXT_USED;
                 context = context->next;
                 group.used++;
                 return;
@@ -415,7 +420,7 @@ void ptank_pool::grab_block(ptank_group_type type)
             context->sequence_index = current_sequence_index;
             current_sequence_index++;
 
-            context->flags = rs.flags | 0x10000;
+            context->flags = rs.flags | k_PTANK_CONTEXT_USED;
             context = context->next;
             group.used++;
             return;

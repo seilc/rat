@@ -60,7 +60,7 @@ xFXRibbon* initRibbon(xFXRibbon* ribbon)
     }
 
     static xFXRibbon::config_type cfg;
-    cfg.flags = 1;
+    cfg.flags = k_XFXRIBBON_TEXTURE_STRETCH;
     cfg.blend_src = rwBLENDSRCALPHA;
     cfg.blend_dst = rwBLENDONE;
     cfg.life_time = 0.3f;

@@ -27,6 +27,7 @@ struct xClumpCollBSPVertInfo
 #define k_XCLUMPCOLL_VISIBLE 0x8
 #define k_XCLUMPCOLL_NOT_FLOOR 0x10
 #define k_XCLUMPCOLL_SHADOW 0x20
+#define k_XCLUMPCOLL_CAMERA 0x40
 
 struct xClumpCollBSPTriangle
 {

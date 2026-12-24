@@ -7,6 +7,11 @@
 
 #define XJSP_MAX_NODE_LIGHTS 8 // GUESSED NAME
 
+// xJSPNodeInfo::nodeFlags
+// GUESSED NAMES
+#define k_XJSPNODEINFO_DECAL 0x2
+#define k_XJSPNODEINFO_DOUBLE_SIDED 0x4
+
 struct xJSPNodeInfo
 {
     S32 originalMatIndex;

@@ -13,6 +13,14 @@ enum eLightType
     eLightType_Point
 };
 
+// xLightAsset::lightFlags
+// GUESSED NAMES
+#define k_XLIGHTASSET_APPLY_TO_NPC 0x1
+#define k_XLIGHTASSET_APPLY_TO_PLAYER 0x2
+#define k_XLIGHTASSET_APPLY_TO_OBJECTS 0x4
+#define k_XLIGHTASSET_APPLY_TO_ENV 0x8
+#define k_XLIGHTASSET_START_ON 0x10
+
 struct xLightAsset : xDynAsset
 {
     static const char* type_name() { return "Effect:light"; }

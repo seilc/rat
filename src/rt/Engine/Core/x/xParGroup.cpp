@@ -32,7 +32,7 @@ void xParGroupInit(xParGroup* ps)
     ps->m_priority = 0;
     ps->m_next = NULL;
     ps->m_prev = NULL;
-    ps->m_flags |= 0x2;
+    ps->m_flags |= k_XPARGROUP_SHARED_PARS;
     ps->m_flags |= 0x1;
 }
 
@@ -50,9 +50,9 @@ void xParGroupSetAging(xParGroup* ps, S32 age)
     xASSERT_L(76, ps);
 
     if (age) {
-        FLAG_REMOVE(ps->m_flags, 0x4);
+        FLAG_REMOVE(ps->m_flags, k_XPARGROUP_NO_AGING);
     } else {
-        ps->m_flags |= 0x4;
+        ps->m_flags |= k_XPARGROUP_NO_AGING;
     }
 }
 
@@ -61,9 +61,9 @@ void xParGroupSetBack2Life(xParGroup* ps, S32 b2l)
     xASSERT_L(90, ps);
 
     if (b2l) {
-        FLAG_REMOVE(ps->m_flags, 0x8);
+        FLAG_REMOVE(ps->m_flags, k_XPARGROUP_NO_BACK2LIFE);
     } else {
-        ps->m_flags |= 0x8;
+        ps->m_flags |= k_XPARGROUP_NO_BACK2LIFE;
     }
 }
 
@@ -139,7 +139,7 @@ void xParGroupAnimate(xParGroup* ps, F32 dt)
     xASSERT_L(303, ps);
 
     i = ps->m_root;
-    if (ps->m_flags & 0x4) {
+    if (ps->m_flags & k_XPARGROUP_NO_AGING) {
         age = 0.0f;
     }
     if (ps->m_root == NULL) {
@@ -238,15 +238,15 @@ xPar* xParGroupAddPar(xParGroup* ps)
 {
     xASSERT_L(587, ps);
     xPar* p;
-    if (ps->m_flags & 0x2) {
+    if (ps->m_flags & k_XPARGROUP_SHARED_PARS) {
         p = xParAlloc();
         if (!p) {
             S32 myPriority = ps->m_priority;
             for (U8 i = 0; i < REG_TABLE_MAX; i++) {
                 if (sParGroupRegTable[i] &&
                         sParGroupRegTable[i] != ps &&
-                        (sParGroupRegTable[i]->m_flags & 0x2) &&
-                        !(sParGroupRegTable[i]->m_flags & 0x10) &&
+                        (sParGroupRegTable[i]->m_flags & k_XPARGROUP_SHARED_PARS) &&
+                        !(sParGroupRegTable[i]->m_flags & k_XPARGROUP_NO_STEALING) &&
                         sParGroupRegTable[i]->m_priority < myPriority &&
                         sParGroupRegTable[i]->m_root) {
                     xParGroupKillPar(sParGroupRegTable[i], sParGroupRegTable[i]->m_root);
@@ -297,7 +297,7 @@ void xParGroupKillPar(xParGroup* ps, xPar* p)
 
     ps->m_num_of_particles--;
 
-    if (ps->m_flags & 0x2) {
+    if (ps->m_flags & k_XPARGROUP_SHARED_PARS) {
         xParFree(p);
     } else {
         xParGroupAddParToDeadList(ps, p);

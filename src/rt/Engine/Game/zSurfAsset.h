@@ -5,6 +5,13 @@
 #include "xVec3.h"
 #include "zHitParameters.h"
 
+// zSurfMatFX::flags
+// GUESSED NAMES
+#define k_ZSURFMATFX_ENVMAP 0x1
+#define k_ZSURFMATFX_BUMPMAP 0x2
+#define k_ZSURFMATFX_BUMPENVMAP 0x4
+#define k_ZSURFMATFX_SPECULAR 0x10
+
 struct zSurfMatFX
 {
     U32 flags;
