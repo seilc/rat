@@ -438,41 +438,41 @@ void zUI::DoAddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|X", baseName);
-    xTWEAK(buffer, &current.x, -SCREEN_WIDTH, SCREEN_WIDTH, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.x, -SCREEN_WIDTH, SCREEN_WIDTH, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Y", baseName);
-    xTWEAK(buffer, &current.y, -640.0f, 640.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.y, -640.0f, 640.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Z", baseName);
     static tweak_callback cbChangeZ = tweak_callback::create_change(OnChangeZ);
-    xTWEAK(buffer, &z, 0.0f, 1000.0f, &cbChangeZ, NULL, 0x2);
+    xTWEAK(buffer, &z, 0.0f, 1000.0f, &cbChangeZ, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Width", baseName);
-    xTWEAK(buffer, &current.width, 0.0f, SCREEN_WIDTH, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.width, 0.0f, SCREEN_WIDTH, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Height", baseName);
-    xTWEAK(buffer, &current.height, 0.0f, SCREEN_HEIGHT, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.height, 0.0f, SCREEN_HEIGHT, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Brightness", baseName);
-    xTWEAK(buffer, &current.brightness, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &current.brightness, 0, 255, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Color", baseName);
-    xTWEAK_COLOR(buffer, &current.color, NULL, NULL, 0x2);
+    xTWEAK_COLOR(buffer, &current.color, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Visible", baseName);
-    xTWEAK_BOOL(buffer, &visible, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &visible, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Focus", baseName);
-    xTWEAK_BOOL(buffer, &focus, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &focus, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Selected", baseName);
-    xTWEAK_BOOL(buffer, &selected, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &selected, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Brighten", baseName);
-    xTWEAK_BOOL(buffer, &brighten, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &brighten, NULL, NULL, DTF_BUFFER);
 
     static tweak_callback cbCurrentMotion = tweak_callback::create_converter(OnCurrentMotion, NULL);
     sprintf(buffer, "%s|Current Motion", baseName);
-    xTWEAK_MESSAGE(buffer, (const char*)NULL, &cbCurrentMotion, this, 0x2);
+    xTWEAK_MESSAGE(buffer, (const char*)NULL, &cbCurrentMotion, this, DTF_BUFFER);
 
     static tweak_callback cbStopMotion = tweak_callback::create_change(OnStopMotion);
     sprintf(buffer, "%s|Stop Motion", baseName);
-    xTWEAK_MESSAGE(buffer, "Go!", &cbStopMotion, this, 0x2);
+    xTWEAK_MESSAGE(buffer, "Go!", &cbStopMotion, this, DTF_BUFFER);
 }
 #endif
 
@@ -821,10 +821,10 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
 
     char buffer[128];
     sprintf(buffer, "%s|\001Count", base);
-    xTWEAK(buffer, &asset->cmdCount, 0, 0, NULL, NULL, 0x3);
+    xTWEAK(buffer, &asset->cmdCount, 0, 0, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
 
     sprintf(buffer, "%s|\001Time", base);
-    xTWEAK(buffer, &asset->totalTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->totalTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
     char* start = (char*)(asset + 1);
     for (S32 i = 0; i < asset->cmdCount; i++) {
@@ -842,32 +842,32 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         zUIMotionCmdAsset* cmd = (zUIMotionCmdAsset*)start;
 
         sprintf(buffer, "%s|Cmd %d|Type", base, i);
-        xTWEAK_MESSAGE(buffer, TYPES[cmd->type], NULL, NULL, 0x2);
+        xTWEAK_MESSAGE(buffer, TYPES[cmd->type], NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|Cmd %d|Start Time", base, i);
-        xTWEAK(buffer, &cmd->startTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &cmd->startTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|Cmd %d|End Time", base, i);
-        xTWEAK(buffer, &cmd->endTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &cmd->endTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|Cmd %d|Accel Time", base, i);
-        xTWEAK(buffer, &cmd->accelTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &cmd->accelTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|Cmd %d|Decel Time", base, i);
-        xTWEAK(buffer, &cmd->decelTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &cmd->decelTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|Cmd %d|Enable", base, i);
-        xTWEAK(buffer, &cmd->enabled, 0, 1, NULL, NULL, 0x2);
+        xTWEAK(buffer, &cmd->enabled, 0, 1, NULL, NULL, DTF_BUFFER);
 
         switch (cmd->type) {
         case k_ZUIMOTIONCMD_MOVE:
         {
             zUIMotionCmdMove* derived = (zUIMotionCmdMove*)cmd;
             sprintf(buffer, "%s|Cmd %d|Distance X", base, i);
-            xTWEAK(buffer, &derived->distX, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->distX, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Distance Y", base, i);
-            xTWEAK(buffer, &derived->distY, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->distY, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdMove);
             break;
@@ -876,16 +876,16 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdScale* derived = (zUIMotionCmdScale*)cmd;
             sprintf(buffer, "%s|Cmd %d|Amount X", base, i);
-            xTWEAK(buffer, &derived->amountX, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->amountX, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Amount Y", base, i);
-            xTWEAK(buffer, &derived->amountY, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->amountY, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Center Pivot Offset X", base, i);
-            xTWEAK(buffer, &derived->centerOffsetX, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->centerOffsetX, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Center Pivot Offset Y", base, i);
-            xTWEAK(buffer, &derived->centerOffsetY, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->centerOffsetY, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdScale);
             break;
@@ -894,13 +894,13 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdRotate* derived = (zUIMotionCmdRotate*)cmd;
             sprintf(buffer, "%s|Cmd %d|Rotation", base, i);
-            xTWEAK(buffer, &derived->rotation, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->rotation, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Center Pivot Offset X", base, i);
-            xTWEAK(buffer, &derived->centerOffsetX, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->centerOffsetX, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Center Pivot Offset Y", base, i);
-            xTWEAK(buffer, &derived->centerOffsetY, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->centerOffsetY, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdRotate);
             break;
@@ -909,9 +909,9 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdOpacity* derived = (zUIMotionCmdOpacity*)cmd;
             sprintf(buffer, "%s|Cmd %d|Start Opacity", base, i);
-            xTWEAK(buffer, &derived->startOpacity, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startOpacity, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|End Opacity", base, i);
-            xTWEAK(buffer, &derived->endOpacity, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endOpacity, 0, 255, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdOpacity);
             break;
@@ -920,19 +920,19 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdAbsoluteScale* derived = (zUIMotionCmdAbsoluteScale*)cmd;
             sprintf(buffer, "%s|Cmd %d|Start X", base, i);
-            xTWEAK(buffer, &derived->startX, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startX, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Start Y", base, i);
-            xTWEAK(buffer, &derived->startY, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startY, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|End X", base, i);
-            xTWEAK(buffer, &derived->endX, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endX, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|End Y", base, i);
-            xTWEAK(buffer, &derived->endY, -10000.0f, 10000.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endY, -10000.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
             sprintf(buffer, "%s|Cmd %d|Center Pivot", base, i);
-            xTWEAK_BOOL(buffer, &derived->centerPivot, NULL, NULL, 0x2);
+            xTWEAK_BOOL(buffer, &derived->centerPivot, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdAbsoluteScale);
             break;
@@ -941,9 +941,9 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdBrightness* derived = (zUIMotionCmdBrightness*)cmd;
             sprintf(buffer, "%s|Cmd %d|Start Brightness", base, i);
-            xTWEAK(buffer, &derived->startBrightness, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startBrightness, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|End Brightness", base, i);
-            xTWEAK(buffer, &derived->endBrightness, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endBrightness, 0, 255, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdBrightness);
             break;
@@ -952,17 +952,17 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdColor* derived = (zUIMotionCmdColor*)cmd;
             sprintf(buffer, "%s|Cmd %d|Start Red", base, i);
-            xTWEAK(buffer, &derived->startRed, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startRed, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|Start Green", base, i);
-            xTWEAK(buffer, &derived->startGreen, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startGreen, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|Start Blue", base, i);
-            xTWEAK(buffer, &derived->startBlue, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->startBlue, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|End Red", base, i);
-            xTWEAK(buffer, &derived->endRed, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endRed, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|End Green", base, i);
-            xTWEAK(buffer, &derived->endGreen, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endGreen, 0, 255, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|End Blue", base, i);
-            xTWEAK(buffer, &derived->endBlue, 0, 255, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->endBlue, 0, 255, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdColor);
             break;
@@ -971,9 +971,9 @@ void zUI_ExpandMotionTweaks(const tweak_info& info)
         {
             zUIMotionCmdUVScroll* derived = (zUIMotionCmdUVScroll*)cmd;
             sprintf(buffer, "%s|Cmd %d|Amount U", base, i);
-            xTWEAK(buffer, &derived->amountU, -15.0f, 15.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->amountU, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
             sprintf(buffer, "%s|Cmd %d|Amount V", base, i);
-            xTWEAK(buffer, &derived->amountV, -15.0f, 15.0f, NULL, NULL, 0x2);
+            xTWEAK(buffer, &derived->amountV, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
 
             start += sizeof(zUIMotionCmdUVScroll);
             break;

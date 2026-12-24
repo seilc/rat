@@ -854,8 +854,8 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
         break;
     case eParRegionXZCircleEdge:
     case eParRegionXZCircle:
-        zAUTOTWEAK(prefix, "Radius", &asset.e_circle.radius, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Deflection", &asset.e_circle.deflection, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Radius", &asset.e_circle.radius, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Deflection", &asset.e_circle.deflection, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
         if (reset) {
             asset.e_circle.radius = 1.0f;
             asset.e_circle.deflection = 0.0f;
@@ -863,17 +863,17 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
         break;
     case eParRegionXZRectEdge:
     case eParRegionXZRect:
-        zAUTOTWEAK(prefix, "X Length", &asset.e_rect.x_len, 0.0f, 1e6f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Z Length", &asset.e_rect.z_len, 0.0f, 1e6f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "X Length", &asset.e_rect.x_len, 0.0f, 1e6f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Z Length", &asset.e_rect.z_len, 0.0f, 1e6f, NULL, NULL, DTF_BUFFER);
         if (reset) {
             asset.e_rect.x_len = 1.0f;
             asset.e_rect.z_len = 1.0f;
         }
         break;
     case eParRegionLine:
-        zAUTOTWEAK(prefix, "Location 1 ", &asset.e_line.pos1, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Location 2 ", &asset.e_line.pos2, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius", &asset.e_line.radius, 0.0f, 1e6f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Location 1 ", &asset.e_line.pos1, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Location 2 ", &asset.e_line.pos2, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius", &asset.e_line.radius, 0.0f, 1e6f, NULL, NULL, DTF_BUFFER);
         if (reset) {
             asset.e_line.pos1.assign(0.0f);
             asset.e_line.pos2.assign(1.0f);
@@ -882,7 +882,7 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
         break;
     case eParRegionVolume:
         static tweak_callback cb_volume_entity = tweak_callback::create(on_change_volume_entity);
-        zAUTOTWEAK_SELECT(prefix, "Entity", &asset.e_volume.emit_volumeID, all_entity_labels, all_entity_ids, all_entity_count, &cb_volume_entity, &emit, 2);
+        zAUTOTWEAK_SELECT(prefix, "Entity", &asset.e_volume.emit_volumeID, all_entity_labels, all_entity_ids, all_entity_count, &cb_volume_entity, &emit, DTF_BUFFER);
         if (reset)
             asset.e_volume.emit_volumeID = 0;
         break;
@@ -890,19 +890,19 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
     case eParRegionSphere:
     case eParRegionSphereEdgeUpper:
     case eParRegionSphereEdgeLower:
-        zAUTOTWEAK(prefix, "Radius", &asset.e_sphere.radius, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Radius", &asset.e_sphere.radius, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
         if (reset)
             asset.e_sphere.radius = 1.0f;
         break;
     case eParRegionOffsetPoint:
-        zAUTOTWEAK(prefix, "Location", &asset.e_offsetp.offset, 0, 0, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Location", &asset.e_offsetp.offset, 0, 0, NULL, NULL, DTF_BUFFER);
         if (reset)
             asset.e_offsetp.offset.assign(0.0f);
         break;
     case eParRegionVCylEdge:
-        zAUTOTWEAK(prefix, "Height", &asset.e_vcyl.height, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius", &asset.e_vcyl.radius, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Deflection", &asset.e_vcyl.deflection, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Height", &asset.e_vcyl.height, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius", &asset.e_vcyl.radius, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Deflection", &asset.e_vcyl.deflection, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
         if (reset) {
             asset.e_vcyl.height = asset.e_vcyl.radius = 1.0f;
             asset.e_vcyl.deflection = 0.0f;
@@ -910,10 +910,10 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
         break;
     case eParRegionCircleEdge:
     case eParRegionCircle:
-        zAUTOTWEAK(prefix, "Radius", &asset.e_circle.radius, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Deflection", &asset.e_circle.deflection, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Radius", &asset.e_circle.radius, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Deflection", &asset.e_circle.deflection, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
         static tweak_callback cb_circle_dir = tweak_callback::create(on_change_circle_dir);
-        zAUTOTWEAK(prefix, "Direction", &asset.e_circle.dir, 0, 0, &cb_circle_dir, &asset, 2);
+        zAUTOTWEAK(prefix, "Direction", &asset.e_circle.dir, 0, 0, &cb_circle_dir, &asset, DTF_BUFFER);
         if (reset) {
             asset.e_circle.radius = 1.0f;
             asset.e_circle.deflection = 0.0f;
@@ -936,14 +936,14 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
             "At Circle-Edge"
         };
         static tweak_callback cb_bone_index = tweak_callback::create(on_change_bone_index);
-        zAUTOTWEAK(prefix, "\001Bone Index", &asset.e_entbone.bone, 0, 64, &cb_bone_index, &emit, 2);
-        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbone.flags, k_XPEENTBONE_TRANSFORM_VELOCITY, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Transform Offset", &asset.e_entbone.flags, k_XPEENTBONE_TRANSFORM_OFFSET, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Use Root Y", &asset.e_entbone.flags, k_XPEENTBONE_USE_ROOT_Y, NULL, NULL, 2);
-        zAUTOTWEAK_SELECT(prefix, "Type", &asset.e_entbone.type, type_labels, NULL, ARRAY_LENGTH(type_labels), NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Offset ", &asset.e_entbone.offset, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius", &asset.e_entbone.radius, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Deflection", &asset.e_entbone.deflection, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001Bone Index", &asset.e_entbone.bone, 0, 64, &cb_bone_index, &emit, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbone.flags, k_XPEENTBONE_TRANSFORM_VELOCITY, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Transform Offset", &asset.e_entbone.flags, k_XPEENTBONE_TRANSFORM_OFFSET, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Use Root Y", &asset.e_entbone.flags, k_XPEENTBONE_USE_ROOT_Y, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_SELECT(prefix, "Type", &asset.e_entbone.type, type_labels, NULL, ARRAY_LENGTH(type_labels), NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Offset ", &asset.e_entbone.offset, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius", &asset.e_entbone.radius, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Deflection", &asset.e_entbone.deflection, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
         if (reset) {
             asset.e_entbone.bone = 0;
             asset.e_entbone.flags = 0;
@@ -960,10 +960,10 @@ void add_region_tweaks(xParEmitter& emit, bool reset)
             "Volume",
             "Edge"
         };
-        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbound.flags, k_XPEENTBOUND_TRANSFORM_VELOCITY, NULL, NULL, 2);
-        zAUTOTWEAK_SELECT(prefix, "Type", &asset.e_entbound.type, type_labels, NULL, ARRAY_LENGTH(type_labels), NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Expand", &asset.e_entbound.expand, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Deflection", &asset.e_entbound.deflection, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK_FLAG(prefix, "Transform Velocity", &asset.e_entbound.flags, k_XPEENTBOUND_TRANSFORM_VELOCITY, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_SELECT(prefix, "Type", &asset.e_entbound.type, type_labels, NULL, ARRAY_LENGTH(type_labels), NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Expand", &asset.e_entbound.expand, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Deflection", &asset.e_entbound.deflection, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
         if (reset) {
             asset.e_entbound.flags = 0;
             asset.e_entbound.type = eParBoundRegionVolume;
@@ -1016,10 +1016,10 @@ void add_interp_tweak(const char* cat, const char* title, xParInterp& pi)
 {
     char prefix[128];
     sprintf(prefix, "%s%s|", cat, title);
-    zAUTOTWEAK(prefix, "A", &pi.val[0], -1e9f, 1e9f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "B", &pi.val[1], -1e9f, 1e9f, NULL, NULL, 2);
-    zAUTOTWEAK_SELECT(prefix, "Type", &pi.interp, interp_type_names, NULL, ARRAY_LENGTH(interp_type_names), NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Frequency", &pi.freq, -1e9f, 1e9f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "A", &pi.val[0], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "B", &pi.val[1], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "Type", &pi.interp, interp_type_names, NULL, ARRAY_LENGTH(interp_type_names), NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Frequency", &pi.freq, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
 }
 
 void verify_tables()
@@ -1083,7 +1083,7 @@ static void add_tweaks(xParEmitter& emit)
     char name[128];
     sprintf(name, "Particle Emitters|%s", get_asset_name(emit.tasset));
     static tweak_callback cb_explode = tweak_callback::create_expand(on_expand_emitter);
-    xTWEAK_BRANCH(name, &cb_explode, &emit, 2);
+    xTWEAK_BRANCH(name, &cb_explode, &emit, DTF_BUFFER);
 }
 
 static void explode_tweaks(xParEmitter& emit)
@@ -1092,22 +1092,22 @@ static void explode_tweaks(xParEmitter& emit)
 
     char prefix[128];
     sprintf(prefix, "Particle Emitters|%s", asset_name);
-    xTWEAK_BRANCH(prefix, NULL, NULL, 2);
+    xTWEAK_BRANCH(prefix, NULL, NULL, DTF_BUFFER);
     strcat(prefix, "|");
     char* end = prefix + strlen(prefix);
 
-    zAUTOTWEAK_FLAG(prefix, "Active", &emit.emit_flags, k_XPAREMITTER_ACTIVE, NULL, NULL, 2);
-    zAUTOTWEAK_FLAG(prefix, "Attach Velocity", &emit.emit_flags, k_XPAREMITTER_ATTACH_VELOCITY, NULL, NULL, 2);
-    zAUTOTWEAK_FLAG(prefix, "Attach Visibility", &emit.emit_flags, k_XPAREMITTER_ATTACH_VISIBILITY, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "Active", &emit.emit_flags, k_XPAREMITTER_ACTIVE, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "Attach Velocity", &emit.emit_flags, k_XPAREMITTER_ATTACH_VELOCITY, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "Attach Visibility", &emit.emit_flags, k_XPAREMITTER_ATTACH_VISIBILITY, NULL, NULL, DTF_BUFFER);
 
     strcpy(end, "\001Current|");
-    zAUTOTWEAK(prefix, "\001Count", &emit.group->m_num_of_particles, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK_SELECT(prefix, "Rate Mode", &emit.rate_mode, interp_type_names, NULL, ARRAY_LENGTH(interp_type_names), NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rate", &emit.rate, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rate Time", &emit.rate_time, 0.0f, 1e5f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotation Yaw", &emit.rot[0], 0, 255, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotation Pitch", &emit.rot[1], 0, 255, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotation Roll", &emit.rot[2], 0, 255, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "\001Count", &emit.group->m_num_of_particles, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "Rate Mode", &emit.rate_mode, interp_type_names, NULL, ARRAY_LENGTH(interp_type_names), NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rate", &emit.rate, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rate Time", &emit.rate_time, 0.0f, 1e5f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rotation Yaw", &emit.rot[0], 0, 255, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rotation Pitch", &emit.rot[1], 0, 255, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rotation Roll", &emit.rot[2], 0, 255, NULL, NULL, DTF_BUFFER);
     *end = '\0';
 
     xASSERT_L(1740, emit.tasset != 0);
@@ -1116,11 +1116,11 @@ static void explode_tweaks(xParEmitter& emit)
         static tweak_callback cb_emit_type = tweak_callback::create_change(on_change_region_type);
         static tweak_callback cb_attach_to = tweak_callback::create(on_change_attach_to);
 
-        zAUTOTWEAK_SELECT(prefix, "\002Region\001 Type", &asset.emit_type, region_type_names, NULL, ARRAY_LENGTH(region_type_names), &cb_emit_type, &emit, 2);
-        zAUTOTWEAK(prefix, "Start Location ", &asset.pos, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Start Velocity ", &asset.vel, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Velocity Angle Variation", &asset.vel_angle_variation, 0.0f, 2.0f * M_PI, NULL, NULL, 2);
-        zAUTOTWEAK_SELECT(prefix, "Attach To", &asset.attachToID, all_entity_labels, all_entity_ids, all_entity_count, &cb_attach_to, &emit, 2);
+        zAUTOTWEAK_SELECT(prefix, "\002Region\001 Type", &asset.emit_type, region_type_names, NULL, ARRAY_LENGTH(region_type_names), &cb_emit_type, &emit, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Start Location ", &asset.pos, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Start Velocity ", &asset.vel, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Velocity Angle Variation", &asset.vel_angle_variation, 0.0f, 2.0f * M_PI, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_SELECT(prefix, "Attach To", &asset.attachToID, all_entity_labels, all_entity_ids, all_entity_count, &cb_attach_to, &emit, DTF_BUFFER);
         add_region_tweaks(emit, false);
     }
 
@@ -1147,29 +1147,29 @@ static void explode_tweaks(xParEmitter& emit)
         xParSys& sys = *emit.parSys;
         xParSysAsset& asys = *sys.tasset;
 
-        zAUTOTWEAK(prefix, "Visible", &sys.visible, 0, 1, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Priority", &asys.priority, 0, 255, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Max Particles", &asys.maxPar, 0, 0xFFFF, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Visible", &sys.visible, 0, 1, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Priority", &asys.priority, 0, 255, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Max Particles", &asys.maxPar, 0, 0xFFFF, NULL, NULL, DTF_BUFFER);
 
-        zAUTOTWEAK_SELECT(prefix, "Blend: Source", &asys.renderSrcBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Blend: Source", &asys.renderSrcBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, DTF_BUFFER);
 
-        zAUTOTWEAK_SELECT(prefix, "Blend: Destination", &asys.renderDstBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Blend: Destination", &asys.renderDstBlendMode, tweak_blend_mode_labels, NULL, MAX_TWEAK_BLEND_MODES, NULL, NULL, DTF_BUFFER);
 
         static tweak_callback cb_render_type = tweak_callback::create_change(on_change_render_type);
-        zAUTOTWEAK_SELECT(prefix, "Render Type", &asys.renderFunc, render_type_names, NULL, eParSysRenderFuncCount, &cb_render_type, &sys, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot \001Left", &asys.parFlags, k_XPARSYSASSET_PIVOT_LEFT, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot \002Top", &asys.parFlags, k_XPARSYSASSET_PIVOT_TOP, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot \003Right", &asys.parFlags, k_XPARSYSASSET_PIVOT_RIGHT, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Pivot Bottom", &asys.parFlags, k_XPARSYSASSET_PIVOT_BOTTOM, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "PTank Render", &asys.parFlags, k_XPARSYSASSET_PTANK_RENDER, NULL, NULL, 2);
-        zAUTOTWEAK_FLAG(prefix, "Bright", &asys.parFlags, k_XPARSYSASSET_BRIGHT, NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Render Type", &asys.renderFunc, render_type_names, NULL, eParSysRenderFuncCount, &cb_render_type, &sys, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Pivot \001Left", &asys.parFlags, k_XPARSYSASSET_PIVOT_LEFT, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Pivot \002Top", &asys.parFlags, k_XPARSYSASSET_PIVOT_TOP, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Pivot \003Right", &asys.parFlags, k_XPARSYSASSET_PIVOT_RIGHT, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Pivot Bottom", &asys.parFlags, k_XPARSYSASSET_PIVOT_BOTTOM, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "PTank Render", &asys.parFlags, k_XPARSYSASSET_PTANK_RENDER, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_FLAG(prefix, "Bright", &asys.parFlags, k_XPARSYSASSET_BRIGHT, NULL, NULL, DTF_BUFFER);
 
         static tweak_callback cb_change_texture = tweak_callback::create(on_change_texture);
-        zAUTOTWEAK_SELECT(prefix, "Texture", &asys.textureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, &sys, 2);
+        zAUTOTWEAK_SELECT(prefix, "Texture", &asys.textureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, &sys, DTF_BUFFER);
 
         static tweak_callback cb_cmd_count = tweak_callback::create(on_change_cmd_count);
         U32 max_commands = sys.cmdCount <= 8 ? 8 : sys.cmdCount;
-        zAUTOTWEAK(prefix, "\001Command Count", &sys.cmdCount, (U32)0, max_commands - 1, &cb_cmd_count, &emit, 2);
+        zAUTOTWEAK(prefix, "\001Command Count", &sys.cmdCount, (U32)0, max_commands - 1, &cb_cmd_count, &emit, DTF_BUFFER);
         for (U32 i = 0; i < sys.cmdCount; i++) {
             xParCmd& cmd = sys.cmd[i];
             sprintf(end, "\001Commands|%02d|", i);

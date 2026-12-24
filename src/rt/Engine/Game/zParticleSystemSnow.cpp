@@ -399,9 +399,9 @@ void zParticleGeneratorSnow::add_tweaks(const char* prefix)
     xAUTOTWEAK_VAR(prefix, DAMPENING, 0.0f, 1.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, MAX_RENDER_DISTANCE, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, MAX_PARTICLE_BLOCKS, 0, 64, NULL, NULL, 0, true);
-    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK_VAR(prefix, debugInfo.activeBoxes, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, DTF_READ_ONLY, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, DTF_READ_ONLY, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.activeBoxes, 0.0f, 1e9f, NULL, NULL, DTF_READ_ONLY, true);
 }
 
 void zParticleGeneratorSnow::debug_render(bool all)

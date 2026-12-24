@@ -42,22 +42,22 @@ void xLightEffectFlicker::InitDebugTweak()
 
     char name[128], buffer[128];
     sprintf(name, "Widgets|Light Effects|%s", effectName);
-    xTWEAK_BRANCH(name, NULL, NULL, 0x2);
+    xTWEAK_BRANCH(name, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Max Color Variation R", name);
-    xTWEAK(buffer, &tasset->maxColorVariation.r, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->maxColorVariation.r, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Max Color Variation G", name);
-    xTWEAK(buffer, &tasset->maxColorVariation.g, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->maxColorVariation.g, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Max Color Variation B", name);
-    xTWEAK(buffer, &tasset->maxColorVariation.b, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->maxColorVariation.b, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Flicker Color Channels Together", name);
-    xTWEAK_FLAG(buffer, &tasset->flags, 0x1, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->flags, 0x1, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Constant Flicker Time", name);
-    xTWEAK(buffer, &tasset->flickerRate, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->flickerRate, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Random Flicker Time", name);
-    xTWEAK(buffer, &tasset->randomFlickerRate, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->randomFlickerRate, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Blend Time", name);
-    xTWEAK(buffer, &tasset->blendTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->blendTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 
@@ -127,26 +127,26 @@ void xLightEffectStrobe::InitDebugTweak()
 
     char name[128], buffer[128];
     sprintf(name, "Widgets|Light Effects|%s", effectName);
-    xTWEAK_BRANCH(name, NULL, NULL, 0x2);
+    xTWEAK_BRANCH(name, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Min Color R", name);
-    xTWEAK(buffer, &tasset->minColor.r, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->minColor.r, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Min Color G", name);
-    xTWEAK(buffer, &tasset->minColor.g, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->minColor.g, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Min Color B", name);
-    xTWEAK(buffer, &tasset->minColor.b, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->minColor.b, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Fade Up Time", name);
-    xTWEAK(buffer, &tasset->fadeUpTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->fadeUpTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Fade Down Time", name);
-    xTWEAK(buffer, &tasset->fadeDownTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->fadeDownTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Constant Time At Max", name);
-    xTWEAK(buffer, &tasset->timeMax, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->timeMax, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Constant Time At Min", name);
-    xTWEAK(buffer, &tasset->timeMin, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->timeMin, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Random Time At Max", name);
-    xTWEAK(buffer, &tasset->randomTimeMax, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->randomTimeMax, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Random Time At Min", name);
-    xTWEAK(buffer, &tasset->randomTimeMin, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &tasset->randomTimeMin, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

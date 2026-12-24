@@ -216,7 +216,7 @@ void zParticleSetup()
                     xSTAssetNameOrID((*gen)->asset->id));
             sprintf((*gen)->tweakPrefix, "%s|", prefix);
             static tweak_callback tweakCallback = tweak_callback::create_expand(zParticleGenerator::addTweaksCB);
-            xTWEAK_BRANCH(prefix, &tweakCallback, *gen, 2);
+            xTWEAK_BRANCH(prefix, &tweakCallback, *gen, DTF_BUFFER);
         }
     }
 #endif

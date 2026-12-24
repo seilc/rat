@@ -55,7 +55,7 @@ xFunctionGenerator::xFunctionGenerator(const xFunctionGeneratorAsset* asset)
     char name[128];
     sprintf(name, "Widgets|Function Generator|%s", xSceneID2Name((xScene*)xglobals->sceneCur, asset->id));
     static tweak_callback cb = tweak_callback::create_expand(FunctionGeneratorExpandTweaks);
-    xTWEAK_BRANCH(name, &cb, this, 0x2);
+    xTWEAK_BRANCH(name, &cb, this, DTF_BUFFER);
 #endif
 }
 
@@ -197,49 +197,49 @@ void xFunctionGenerator::AddTweaks(const char* base)
     xFunctionGeneratorAsset* ncasset = (xFunctionGeneratorAsset*)asset;
 
     sprintf(buffer, "%s|Start Cycle Width", base);
-    xTWEAK(buffer, &ncasset->startCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->startCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Middle Cycle Width", base);
-    xTWEAK(buffer, &ncasset->middleCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->middleCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|End Cycle Width", base);
-    xTWEAK(buffer, &ncasset->endCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->endCycleWidth, 0.00000001f, 1000000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Start Pulse Width", base);
-    xTWEAK(buffer, &ncasset->startPulseWidth, 0.0f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->startPulseWidth, 0.0f, 1000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Middle Pulse Width", base);
-    xTWEAK(buffer, &ncasset->middlePulseWidth, 0.0f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->middlePulseWidth, 0.0f, 1000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|End Pulse Width", base);
-    xTWEAK(buffer, &ncasset->endPulseWidth, 0.0f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->endPulseWidth, 0.0f, 1000000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Middle Time", base);
-    xTWEAK(buffer, &ncasset->middleTime, 0.0f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->middleTime, 0.0f, 1000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|End Time", base);
-    xTWEAK(buffer, &ncasset->endTime, 0.0f, 1000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ncasset->endTime, 0.0f, 1000000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Middle Enabled", base);
-    xTWEAK_BOOL(buffer, &ncasset->middleEnabled, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &ncasset->middleEnabled, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|End Enabled", base);
-    xTWEAK_BOOL(buffer, &ncasset->endEnabled, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &ncasset->endEnabled, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Override", base);
-    xTWEAK_BOOL(buffer, &override, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &override, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Current Cycle Width", base);
-    xTWEAK(buffer, &currentCycleWidth, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &currentCycleWidth, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Current Pulse Width", base);
-    xTWEAK(buffer, &currentPulseWidth, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &currentPulseWidth, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Current Time", base);
-    xTWEAK(buffer, &currentTime, 0.0f, 1000000000.0f, NULL, NULL, 0x3);
+    xTWEAK(buffer, &currentTime, 0.0f, 1000000000.0f, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     sprintf(buffer, "%s|Current State", base);
-    xTWEAK_BOOL(buffer, &currentState, NULL, NULL, 0x3);
+    xTWEAK_BOOL(buffer, &currentState, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     sprintf(buffer, "%s|Current Started", base);
-    xTWEAK_BOOL(buffer, &started, NULL, NULL, 0x3);
+    xTWEAK_BOOL(buffer, &started, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
 
     sprintf(buffer, "%s|Start", base);
     static tweak_callback cb1 = tweak_callback::create_change(FunctionGeneratorStartTweak);
-    xTWEAK_MESSAGE(buffer, "Go!", &cb1, this, 0x2);
+    xTWEAK_MESSAGE(buffer, "Go!", &cb1, this, DTF_BUFFER);
 
     sprintf(buffer, "%s|Stop", base);
     static tweak_callback cb2 = tweak_callback::create_change(FunctionGeneratorStopTweak);
-    xTWEAK_MESSAGE(buffer, "Go!", &cb2, this, 0x2);
+    xTWEAK_MESSAGE(buffer, "Go!", &cb2, this, DTF_BUFFER);
 }
 #endif
 

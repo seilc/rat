@@ -1325,7 +1325,7 @@ void zLaserBeam::add_tweaks()
     sprintf(prefix, "FX|Laser Beam|%s|", debug->name);
 
     static tweak_callback cb_move_player = tweak_callback::create_change(on_move_player);
-    zAUTOTWEAK_MESSAGE(prefix, "\001- {c=ffff4444}Go To", "Go!", &cb_move_player, this, 0x2);
+    zAUTOTWEAK_MESSAGE(prefix, "\001- {c=ffff4444}Go To", "Go!", &cb_move_player, this, DTF_BUFFER);
 
     static tweak_callback cb_reload = tweak_callback::create_change(on_reload);
     static tweak_callback cb_onoff = tweak_callback::create_change(on_onoff);

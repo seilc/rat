@@ -475,7 +475,7 @@ void zFlameEmitter::add_tweaks()
     xAUTOTWEAK_MEMBER(prefix, a., knockback, 0.0f, 1e9f, &cb_refresh_props, this, 0, true);
 
     static tweak_callback cb_update_flame_heat = tweak_callback::create_update(on_update_flame_heat);
-    xAUTOTWEAK_MESSAGE(prefix, "\001stats|flame_heat", debug->flame_heat, &cb_update_flame_heat, this, 1, false);
+    xAUTOTWEAK_MESSAGE(prefix, "\001stats|flame_heat", debug->flame_heat, &cb_update_flame_heat, this, DTF_READ_ONLY, false);
 }
 
 void zFlameEmitter::enable_hilight(const tweak_info& info)

@@ -1841,10 +1841,10 @@ namespace DBG_Persist
         if (needToAddTweaks) {
             needToAddTweaks = 0;
             const char* prefix = "Debugging Options|Persistency|";
-            zAUTOTWEAK(prefix, "Dump Raw Buffer Data", &dumpBuffer, 0, 1, NULL, NULL, 2);
-            zAUTOTWEAK(prefix, "Tally Breakdown", &logTally, 0, 1, NULL, NULL, 2);
-            zAUTOTWEAK(prefix, "List Each Item", &logEachItem, 0, 1, NULL, NULL, 2);
-            zAUTOTWEAK(prefix, "Note Type Change", &logSwitches, 0, 1, NULL, NULL, 2);
+            zAUTOTWEAK(prefix, "Dump Raw Buffer Data", &dumpBuffer, 0, 1, NULL, NULL, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "Tally Breakdown", &logTally, 0, 1, NULL, NULL, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "List Each Item", &logEachItem, 0, 1, NULL, NULL, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "Note Type Change", &logSwitches, 0, 1, NULL, NULL, DTF_BUFFER);
         }
     }
 #else
@@ -4383,9 +4383,9 @@ static void add_texture_tweaks()
             sprintf(tweak_buffer,
                     "{f=2}{w*.5}{h*.5}%3dx%3dx%2d\t{c=ffffffff}{tex:0x%08X;scale=screen_height;dst=0,.01,.15,.15;off=.15,.16}", texture->raster->width, texture->raster->height, texture->raster->depth, info.aid);
 
-            xTWEAK_MESSAGE(tweak_name, tweak_buffer, NULL, NULL, 0x2);
+            xTWEAK_MESSAGE(tweak_name, tweak_buffer, NULL, NULL, DTF_BUFFER);
             sprintf(tweak_name, "Assets|Texture Settings|%s\002", label_buffer);
-            xTWEAK_MESSAGE(tweak_name, tweak_buffer, NULL, NULL, 0x2);
+            xTWEAK_MESSAGE(tweak_name, tweak_buffer, NULL, NULL, DTF_BUFFER);
             tweak_buffer += strlen(tweak_buffer) + 1;
         }
 
@@ -4590,17 +4590,17 @@ static void prepare_model_list()
             sprintf(buffer, "Debugging Options|Performance|Render Individual Models|%s", tweaks[runningCount].label);
             static tweak_callback cb = tweak_callback::create_converter(convert_model_to_visibility, convert_visibility_to_model);
             static bool dummy = true;
-            xTWEAK_BOOL(buffer, &dummy, &cb, tweaks[runningCount].pointer, 0x6);
+            xTWEAK_BOOL(buffer, &dummy, &cb, tweaks[runningCount].pointer, DTF_BUFFER | DTF_NO_LOAD);
 
             runningCount++;
         }
     }
     static const tweak_callback cb_disable_all = { disable_all_models };
-    xTWEAK_MESSAGE("Debugging Options|Performance|Render Individual Models|\001Disable All", "Go!", &cb_disable_all, NULL, 0x4);
+    xTWEAK_MESSAGE("Debugging Options|Performance|Render Individual Models|\001Disable All", "Go!", &cb_disable_all, NULL, DTF_NO_LOAD);
     static const tweak_callback cb_enable_all = { enable_all_models };
-    xTWEAK_MESSAGE("Debugging Options|Performance|Render Individual Models|\001Enable All", "Go!", &cb_enable_all, NULL, 0x4);
+    xTWEAK_MESSAGE("Debugging Options|Performance|Render Individual Models|\001Enable All", "Go!", &cb_enable_all, NULL, DTF_NO_LOAD);
     static const tweak_callback cb_toggle_all = { toggle_all_models };
-    xTWEAK_MESSAGE("Debugging Options|Performance|Render Individual Models|\001Toggle All", "Go!", &cb_toggle_all, NULL, 0x4);
+    xTWEAK_MESSAGE("Debugging Options|Performance|Render Individual Models|\001Toggle All", "Go!", &cb_toggle_all, NULL, DTF_NO_LOAD);
 
     quicksort_istr(tweaks, runningCount, sizeof(ModelTweakInit));
 

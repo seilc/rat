@@ -136,42 +136,42 @@ void xLightInit(xBase* b, xLightAsset* tasset)
 
     char name[128];
     sprintf(name, "Widgets|Lights|%s", xSceneID2Name((xScene*)xglobals->sceneCur, tasset->id));
-    xTWEAK_BRANCH(name, NULL, NULL, 0x2);
+    xTWEAK_BRANCH(name, NULL, NULL, DTF_BUFFER);
 
     char buffer[128];
     sprintf(buffer, "%s|On", name);
-    xTWEAK_FLAG(buffer, &light->flags, f_XLIGHT_ON, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &light->flags, f_XLIGHT_ON, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ApplyToNPC", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_NPC, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_NPC, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ApplyToPlayer", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_PLAYER, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_PLAYER, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ApplyToObjects", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_OBJECTS, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_OBJECTS, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ApplyToENV", name);
-    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_ENV, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &tasset->lightFlags, k_XLIGHTASSET_APPLY_TO_ENV, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|DrawDebugSpherePos", name);
-    xTWEAK_BOOL(buffer, &light->drawDebugSpherePos, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &light->drawDebugSpherePos, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|DrawDebugSphereRange", name);
-    xTWEAK_BOOL(buffer, &light->drawDebugSphereRange, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &light->drawDebugSphereRange, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|AttachedTo", name);
-    xTWEAK_MESSAGE(buffer, light->attachedToName, NULL, NULL, 0x3);
+    xTWEAK_MESSAGE(buffer, light->attachedToName, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     sprintf(buffer, "%s|AttachedOffset", name);
-    xTWEAK_VEC3(buffer, &light->attachedOffset, NULL, NULL, 0x2);
+    xTWEAK_VEC3(buffer, &light->attachedOffset, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|LightCardScale", name);
-    xTWEAK(buffer, &light->lightCardScale, 0.0f, 100.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &light->lightCardScale, 0.0f, 100.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Effect", name);
-    xTWEAK_MESSAGE(buffer, light->effectName, NULL, NULL, 0x3);
+    xTWEAK_MESSAGE(buffer, light->effectName, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     sprintf(buffer, "%s|EffectRunning", name);
-    xTWEAK_BOOL(buffer, &light->lightEffectRunning, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &light->lightEffectRunning, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|EffectSpeed", name);
-    xTWEAK(buffer, &light->lightEffectSpeed, 0.01f, 100.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &light->lightEffectSpeed, 0.01f, 100.0f, NULL, NULL, DTF_BUFFER);
 
     static const tweak_callback detachLight = { DetachLightCB };
     sprintf(buffer, "%s|Detach", name);
-    xTWEAK_MESSAGE(buffer, "Free me!", &detachLight, light, 0x2);
+    xTWEAK_MESSAGE(buffer, "Free me!", &detachLight, light, DTF_BUFFER);
 
     iLightAddTweak(&light->light, name);
 #endif

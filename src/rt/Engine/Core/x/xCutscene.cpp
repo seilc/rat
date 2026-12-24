@@ -46,8 +46,8 @@ void xCutscene_InitBegin()
     memset(sCutTocInfo, 0, sizeof(sCutTocInfo));
     sCutTocMax = 0;
 
-    xTWEAK_BOOL("Cutscene|Draw model bounds", &gCutsceneDrawBounds, NULL, NULL, 2);
-    xTWEAK_BOOL("Cutscene|Draw line to origin", &gCutsceneDrawLineToOrigin, NULL, NULL, 2);
+    xTWEAK_BOOL("Cutscene|Draw model bounds", &gCutsceneDrawBounds, NULL, NULL, DTF_BUFFER);
+    xTWEAK_BOOL("Cutscene|Draw line to origin", &gCutsceneDrawLineToOrigin, NULL, NULL, DTF_BUFFER);
 }
 
 void xCutscene_InitTOC(void* toc)

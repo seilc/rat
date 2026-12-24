@@ -228,14 +228,14 @@ void iLightAddTweak(iLight* light, const char* name)
 
     char buffer[128];
     sprintf(buffer, "%s|Position", name);
-    xTWEAK_VEC3(buffer, &light->sph.center, &positionUpdateCallback, light, 0x2);
+    xTWEAK_VEC3(buffer, &light->sph.center, &positionUpdateCallback, light, DTF_BUFFER);
     sprintf(buffer, "%s|Radius", name);
-    xTWEAK(buffer, &light->sph.r, 0.0f, 1000.0f, &radiusUpdateCallback, light, 0x2);
+    xTWEAK(buffer, &light->sph.r, 0.0f, 1000.0f, &radiusUpdateCallback, light, DTF_BUFFER);
     sprintf(buffer, "%s|ColorR", name);
-    xTWEAK(buffer, &light->color.r, 0.0f, 1.0f, &colorUpdateCallback, light, 0x2);
+    xTWEAK(buffer, &light->color.r, 0.0f, 1.0f, &colorUpdateCallback, light, DTF_BUFFER);
     sprintf(buffer, "%s|ColorG", name);
-    xTWEAK(buffer, &light->color.g, 0.0f, 1.0f, &colorUpdateCallback, light, 0x2);
+    xTWEAK(buffer, &light->color.g, 0.0f, 1.0f, &colorUpdateCallback, light, DTF_BUFFER);
     sprintf(buffer, "%s|ColorB", name);
-    xTWEAK(buffer, &light->color.b, 0.0f, 1.0f, &colorUpdateCallback, light, 0x2);
+    xTWEAK(buffer, &light->color.b, 0.0f, 1.0f, &colorUpdateCallback, light, DTF_BUFFER);
 }
 #endif

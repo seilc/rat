@@ -863,12 +863,12 @@ zDestructible* zDestructibleGetFromEntity(xEnt* ent)
 #if DEBUG || RELEASE
 void add_tweaks_destructible(const char* prefix)
 {
-    zAUTOTWEAK(prefix, "|launch angle", &LAUNCH_ANGLE, 0.001f, 90.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "|launch velocity", &LAUNCH_VEL, 0.001f, 100.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "|damage radius", &DAMAGE_RADIUS, 0.001f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "|max time no collisions", &MAX_TIME_NO_COLLISIONS, 0.001f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "|hit to destroy time", &HIT_TO_DESTROY_TIME, 0.001f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "|vertical velocity", &Y_VELOCITY, 0.001f, 100.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "|launch angle", &LAUNCH_ANGLE, 0.001f, 90.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "|launch velocity", &LAUNCH_VEL, 0.001f, 100.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "|damage radius", &DAMAGE_RADIUS, 0.001f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "|max time no collisions", &MAX_TIME_NO_COLLISIONS, 0.001f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "|hit to destroy time", &HIT_TO_DESTROY_TIME, 0.001f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "|vertical velocity", &Y_VELOCITY, 0.001f, 100.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

@@ -2992,36 +2992,36 @@ void xDecalEmitter::add_tweaks(const char* prefix)
 {
     strcpy(debug->prefix, prefix);
 
-    zAUTOTWEAK(prefix, "\001Active", (U32*)&units._size, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "\001Rendered", &debug->rendered, 0, 0, NULL, NULL, 0x2);
+    zAUTOTWEAK(prefix, "\001Active", (U32*)&units._size, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\001Rendered", &debug->rendered, 0, 0, NULL, NULL, DTF_BUFFER);
 
     static tweak_callback cb_config = tweak_callback::create_change(on_change_config);
     static tweak_callback cb_ztest = tweak_callback::create_change(on_change_ztest);
-    zAUTOTWEAK_FLAG(prefix, "disable z-test", &cfg.flags, FLAG_NOZTEST, &cb_ztest, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "orient at camera", &cfg.flags, FLAG_ORIENT_CAMERA, NULL, NULL, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "bright", &cfg.flags, FLAG_BRIGHT, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "life_time", &cfg.life_time, 0.01f, 100000.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_src", &cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_dst", &cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
+    zAUTOTWEAK_FLAG(prefix, "disable z-test", &cfg.flags, FLAG_NOZTEST, &cb_ztest, this, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "orient at camera", &cfg.flags, FLAG_ORIENT_CAMERA, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "bright", &cfg.flags, FLAG_BRIGHT, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "life_time", &cfg.life_time, 0.01f, 100000.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "blend_src", &cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "blend_dst", &cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, DTF_BUFFER);
 
     static tweak_callback cb_curve = tweak_callback::create_change(on_change_curve);
-    zAUTOTWEAK(prefix, "Curv\001e Size", &curve_size, (U32)2, (U32)MAX_CURVE_NODES, &cb_curve, this, 0x2);
+    zAUTOTWEAK(prefix, "Curv\001e Size", &curve_size, (U32)2, (U32)MAX_CURVE_NODES, &cb_curve, this, DTF_BUFFER);
 
     static tweak_callback cb_change_texture = tweak_callback::create_change(on_change_texture);
-    zAUTOTWEAK_SELECT(prefix, "texture|\001asset", &debug->texture, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "texture|\001asset", &debug->texture, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, this, DTF_BUFFER);
 
-    zAUTOTWEAK(prefix, "texture|\001uv0_u", &cfg.texture.uv[0].x, 0.0f, 1.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK(prefix, "texture|\001uv0_v", &cfg.texture.uv[0].y, 0.0f, 1.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK(prefix, "texture|\001uv1_u", &cfg.texture.uv[1].x, 0.0f, 1.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK(prefix, "texture|\001uv1_v", &cfg.texture.uv[1].y, 0.0f, 1.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK(prefix, "texture|\002\001rows", &cfg.texture.rows, 1, 128, &cb_config, this, 0x2);
-    zAUTOTWEAK(prefix, "texture|\002cols", &cfg.texture.cols, 1, 128, &cb_config, this, 0x2);
+    zAUTOTWEAK(prefix, "texture|\001uv0_u", &cfg.texture.uv[0].x, 0.0f, 1.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\001uv0_v", &cfg.texture.uv[0].y, 0.0f, 1.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\001uv1_u", &cfg.texture.uv[1].x, 0.0f, 1.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\001uv1_v", &cfg.texture.uv[1].y, 0.0f, 1.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\002\001rows", &cfg.texture.rows, 1, 128, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\002cols", &cfg.texture.cols, 1, 128, &cb_config, this, DTF_BUFFER);
     static char* tm_labels[MAX_TM] = { "Explicit", "Random", "Cycle" };
-    zAUTOTWEAK_SELECT(prefix, "texture|\003mode", (U32*)&cfg.texture.mode, (const char**)tm_labels, (const U32*)NULL, MAX_TM, &cb_config, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "texture|\003mode", (U32*)&cfg.texture.mode, (const char**)tm_labels, (const U32*)NULL, MAX_TM, &cb_config, this, DTF_BUFFER);
 
-    zAUTOTWEAK(prefix, "texture|\004\001units", &texture.units, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "texture|\004\002width", &texture.size.x, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "texture|\004\002height", &texture.size.y, 0, 0, NULL, NULL, 0x2);
+    zAUTOTWEAK(prefix, "texture|\004\001units", &texture.units, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\004\002width", &texture.size.x, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "texture|\004\002height", &texture.size.y, 0, 0, NULL, NULL, DTF_BUFFER);
 
     update_curve_tweaks();
     add_spiral_tweaks();
@@ -3030,15 +3030,15 @@ void xDecalEmitter::add_tweaks(const char* prefix)
 void xDecalEmitter::add_spiral_tweaks()
 {
     const char* prefix = debug->prefix;
-    zAUTOTWEAK(prefix, "\002active", &debug->spiral.active, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "\002bind_to_player", &debug->spiral.bind_to_player, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "center ", &debug->spiral.center, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "size", &debug->spiral.size, 0.0f, 100000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "scale", &debug->spiral.scale, 0.0f, 100000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "radius", &debug->spiral.radius, 0.0f, 100000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "freq", &debug->spiral.freq, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "duration", &debug->spiral.duration, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "rate", &debug->spiral.rate, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
+    zAUTOTWEAK(prefix, "\002active", &debug->spiral.active, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\002bind_to_player", &debug->spiral.bind_to_player, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "center ", &debug->spiral.center, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "size", &debug->spiral.size, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "scale", &debug->spiral.scale, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "radius", &debug->spiral.radius, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "freq", &debug->spiral.freq, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "duration", &debug->spiral.duration, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "rate", &debug->spiral.rate, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
 }
 
 void xDecalEmitter::update_curve_tweaks()
@@ -3055,9 +3055,9 @@ void xDecalEmitter::update_curve_tweaks()
             if (xDebugGetTweak(prefix)) continue;
             strcat(tail, "|");
             static tweak_callback cb_node_time = tweak_callback::create_change(on_change_node_time);
-            zAUTOTWEAK(prefix, "time", &curve[i].time, 0.0f, 1.0f, &cb_node_time, this, 0x2);
-            zAUTOTWEAK(prefix, "color ", &curve[i].color, 0, 0, NULL, NULL, 0x2);
-            zAUTOTWEAK(prefix, "scale", &curve[i].scale, 0.0f, 100000.0f, NULL, NULL, 0x2);
+            zAUTOTWEAK(prefix, "time", &curve[i].time, 0.0f, 1.0f, &cb_node_time, this, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "color ", &curve[i].color, 0, 0, NULL, NULL, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "scale", &curve[i].scale, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
         } else
             xTWEAK_REMOVE(prefix);
     }

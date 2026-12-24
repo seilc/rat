@@ -7,12 +7,12 @@ void zCompParameters::AddTweak(const char* parentName, const char* groupName, co
 {
     char buffer[256];
     sprintf(buffer, "%s|%s|%s", parentName, groupName, name);
-    xTWEAK(buffer, v, vmin, vmax, NULL, NULL, 0x2);
+    xTWEAK(buffer, v, vmin, vmax, NULL, NULL, DTF_BUFFER);
 }
 
 void zCompParameters::AddTweak(const char* parentName, const char* groupName, const char* name, bool* v)
 {
     char buffer[256];
     sprintf(buffer, "%s|%s|%s", parentName, groupName, name);
-    xTWEAK_BOOL(buffer, v, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, v, NULL, NULL, DTF_BUFFER);
 }

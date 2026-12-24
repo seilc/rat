@@ -120,9 +120,9 @@ void xShadowInit()
     RpLightSetFrame(ShadowLight, frame);
 
 #if DEBUG || RELEASE
-    xTWEAK_SELECT("Player|BowlingDecal|cache|SrcBlend", &sCacheSrcBlend, (const char**)sCacheBlendLabels, sCacheBlendValues, sCacheNumBlendModes, NULL, NULL, 0x2);
+    xTWEAK_SELECT("Player|BowlingDecal|cache|SrcBlend", &sCacheSrcBlend, (const char**)sCacheBlendLabels, sCacheBlendValues, sCacheNumBlendModes, NULL, NULL, DTF_BUFFER);
     xTWEAK_SELECT("Player|BowlingDecal|cache|DestBlend", &sCacheDestBlend,
-                  (const char**)sCacheBlendLabels, sCacheBlendValues, sCacheNumBlendModes, NULL, NULL, 0x2);
+                  (const char**)sCacheBlendLabels, sCacheBlendValues, sCacheNumBlendModes, NULL, NULL, DTF_BUFFER);
 
     xTWEAK_BOOL("FX|Shadow|shadow_tri_depth_cull", &shadow_tri_depth_cull, NULL, NULL, 0);
     xTWEAK_BOOL("FX|Shadow|shadow_tri_depth_culled", &shadow_tri_depth_culled, NULL, NULL, 0);

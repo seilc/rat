@@ -75,10 +75,10 @@ void zCinFX_IndexInput_Twk(const char* prefix_root, NCINEntry* fxrec)
     IndexInput* pi = &fxrec->index;
 
     sprintf(prefix, "%s|", prefix_base);
-    zAUTOTWEAK(prefix, "\001Cin Anim Index", &pi->idx_anim, 0, 1000, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "\002Anim Bone Index", &pi->idx_bone, 0, 1000, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "\003Anim Bone A Index", &pi->idx_boneA, 0, 1000, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "\004Anim Bone B Index", &pi->idx_boneB, 0, 1000, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "\001Cin Anim Index", &pi->idx_anim, 0, 1000, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\002Anim Bone Index", &pi->idx_bone, 0, 1000, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\003Anim Bone A Index", &pi->idx_boneA, 0, 1000, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\004Anim Bone B Index", &pi->idx_boneB, 0, 1000, NULL, NULL, DTF_BUFFER);
 }
 
 void zCinFX_BasicInput_Twk(const char* prefix_root, NCINEntry* fxrec)
@@ -90,10 +90,10 @@ void zCinFX_BasicInput_Twk(const char* prefix_root, NCINEntry* fxrec)
     PosInput* pi = &fxrec->basic;
 
     sprintf(prefix, "%s|", prefix_base);
-    zAUTOTWEAK(prefix, "pos_A[0] - PtA", &pi->pos_A[0], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "pos_A[1] - PtA", &pi->pos_A[1], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "pos_B[0] - PtB", &pi->pos_B[0], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "pos_B[1] - PtB", &pi->pos_B[1], 0, 0, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "pos_A[0] - PtA", &pi->pos_A[0], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pos_A[1] - PtA", &pi->pos_A[1], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pos_B[0] - PtB", &pi->pos_B[0], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pos_B[1] - PtB", &pi->pos_B[1], 0, 0, NULL, NULL, DTF_BUFFER);
 }
 #endif
 
@@ -190,11 +190,11 @@ void zCinFX_BoneProbe_Twk(const char* prefix_root, NCINEntry* fxrec)
     PosInput* pi = &fxrec->basic;
 
     sprintf(prefix, "%s|", prefix_base);
-    zAUTOTWEAK(prefix, "pos_A[0] - Bone Local Offset", &pi->pos_A[0], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "pos_A[1] - unused", &pi->pos_A[1], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "pos_B[0] - World Position", &pi->pos_B[0], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "pos_B[1] - unused", &pi->pos_B[1], 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "render", &fxrec->fxdata.probedata.render, 0, 0, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "pos_A[0] - Bone Local Offset", &pi->pos_A[0], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pos_A[1] - unused", &pi->pos_A[1], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pos_B[0] - World Position", &pi->pos_B[0], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pos_B[1] - unused", &pi->pos_B[1], 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "render", &fxrec->fxdata.probedata.render, 0, 0, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

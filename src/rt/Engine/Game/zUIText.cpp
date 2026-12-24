@@ -191,29 +191,29 @@ void zUIText::DoAddTweaks(const char* baseName)
     static char* justifyYNames[] = { "Top", "Center", "Bottom" };
 
     sprintf(buffer, "%s|Font", baseName);
-    xTWEAK_SELECT(buffer, &asset->font, (const char**)fontNames, NULL, ARRAY_LENGTH(fontNames), NULL, NULL, 0x2);
+    xTWEAK_SELECT(buffer, &asset->font, (const char**)fontNames, NULL, ARRAY_LENGTH(fontNames), NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|FontSizeW", baseName);
-    xTWEAK(buffer, &asset->fontSizeW, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->fontSizeW, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|FontSizeH", baseName);
-    xTWEAK(buffer, &asset->fontSizeH, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->fontSizeH, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|FontSpacingX", baseName);
-    xTWEAK(buffer, &asset->fontSpacingX, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->fontSpacingX, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|FontSpacingY", baseName);
-    xTWEAK(buffer, &asset->fontSpacingY, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->fontSpacingY, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|TextBoxInsetTop", baseName);
-    xTWEAK(buffer, &asset->textBoxInsetTop, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->textBoxInsetTop, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|TextBoxInsetLeft", baseName);
-    xTWEAK(buffer, &asset->textBoxInsetLeft, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->textBoxInsetLeft, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|TextBoxInsetRight", baseName);
-    xTWEAK(buffer, &asset->textBoxInsetRight, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->textBoxInsetRight, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|TextBoxInsetBottom", baseName);
-    xTWEAK(buffer, &asset->textBoxInsetBottom, 0, 255, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->textBoxInsetBottom, 0, 255, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|CJK Scale", baseName);
-    xTWEAK_FLAG(buffer, &asset->textFlags, 0x1, NULL, NULL, 0x2);
+    xTWEAK_FLAG(buffer, &asset->textFlags, 0x1, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Horizontal Justification", baseName);
-    xTWEAK_SELECT(buffer, &asset->justifyX, (const char**)justifyXNames, NULL, ARRAY_LENGTH(justifyXNames), NULL, NULL, 0x2);
+    xTWEAK_SELECT(buffer, &asset->justifyX, (const char**)justifyXNames, NULL, ARRAY_LENGTH(justifyXNames), NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Vertical Justification", baseName);
-    xTWEAK_SELECT(buffer, &asset->justifyY, (const char**)justifyYNames, NULL, ARRAY_LENGTH(justifyYNames), NULL, NULL, 0x2);
+    xTWEAK_SELECT(buffer, &asset->justifyY, (const char**)justifyYNames, NULL, ARRAY_LENGTH(justifyYNames), NULL, NULL, DTF_BUFFER);
 }
 #endif
 

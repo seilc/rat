@@ -39,10 +39,10 @@ void zSlideCam::add_tweaks(const char* prefix)
     add_tweaks_common(prefix);
     add_tweaks_config_follow(prefix);
 
-    zAUTOTWEAK(prefix, "spring const", &cfg.spring_const, 0.001f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "spring len", &cfg.spring_len, 0.001f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "damp const", &cfg.damp_const, 0.001f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "vertical offset", &cfg.vertical_offset, -10.0f, 10.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "spring const", &cfg.spring_const, 0.001f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "spring len", &cfg.spring_len, 0.001f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "damp const", &cfg.damp_const, 0.001f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "vertical offset", &cfg.vertical_offset, -10.0f, 10.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

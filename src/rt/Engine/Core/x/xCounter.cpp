@@ -39,7 +39,7 @@ void add_tweaks(xCounter& counter)
     sprintf(prefix, "Widgets|Counters|%s", get_asset_name(counter.asset));
     static tweak_callback cb_update = tweak_callback::create_update(on_update_counter_tweak);
     counter.stats[0] = '\0';
-    xTWEAK_MESSAGE(prefix, counter.stats, &cb_update, &counter, 0x3);
+    xTWEAK_MESSAGE(prefix, counter.stats, &cb_update, &counter, DTF_READ_ONLY | DTF_BUFFER);
 }
 #else
 void add_tweaks(xCounter& counter)

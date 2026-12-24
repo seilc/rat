@@ -1165,8 +1165,8 @@ void zGrass::add_knoll_tweaks(knoll_type& knoll)
 
     asset_type& a = *(asset_type*)knoll.asset;
 
-    xAUTOTWEAK_MESSAGE(prefix, "mesh", knoll.debug->mesh_name, NULL, NULL, 1, false);
-    xAUTOTWEAK_MESSAGE(prefix, "model", knoll.debug->model_name, NULL, NULL, 1, false);
+    xAUTOTWEAK_MESSAGE(prefix, "mesh", knoll.debug->mesh_name, NULL, NULL, DTF_READ_ONLY, false);
+    xAUTOTWEAK_MESSAGE(prefix, "model", knoll.debug->model_name, NULL, NULL, DTF_READ_ONLY, false);
     xAUTOTWEAK_MEMBER(prefix, a., width_scale, 0.01f, 100.0f, &cb_reset, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., height_scale, 0.01f, 100.0f, &cb_reset, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., density_scale, 0.01f, 100000.0f, &cb_refresh_density, NULL, 0, true);

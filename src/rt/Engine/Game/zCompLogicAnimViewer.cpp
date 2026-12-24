@@ -219,13 +219,13 @@ void AnimFrameStepper::AddTweaks(const char* prefix)
     char buf[256];
 
     sprintf(buf, "%sFrame", prefix);
-    xTWEAK(buf, &frame, 0, 200, NULL, NULL, 0x7);
+    xTWEAK(buf, &frame, 0, 200, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER | DTF_NO_LOAD);
     sprintf(buf, "%sStep", prefix);
-    xTWEAK_MESSAGE(buf, "Go!", &cb_tweak_single_step, this, 0x2);
+    xTWEAK_MESSAGE(buf, "Go!", &cb_tweak_single_step, this, DTF_BUFFER);
     sprintf(buf, "%sFPS", prefix);
-    xTWEAK(buf, &stepFPS, 1, 30, NULL, NULL, 0x6);
+    xTWEAK(buf, &stepFPS, 1, 30, NULL, NULL, DTF_BUFFER | DTF_NO_LOAD);
     sprintf(buf, "%sTime", prefix);
-    xTWEAK(buf, &timeScale, 0.05f, 1.0f, NULL, NULL, 0x6);
+    xTWEAK(buf, &timeScale, 0.05f, 1.0f, NULL, NULL, DTF_BUFFER | DTF_NO_LOAD);
 #endif
 }
 
@@ -426,10 +426,10 @@ void AnimSequence::Step::AddTweaks(const char* prefix, S32 index)
     char buf[256];
 
     sprintf(buf, "%s%2d Blend", prefix, index + 1);
-    xTWEAK(buf, &blendFrames, 0, 60, NULL, NULL, 0x6);
+    xTWEAK(buf, &blendFrames, 0, 60, NULL, NULL, DTF_BUFFER | DTF_NO_LOAD);
     sprintf(buf, "%s%2d Name", prefix, index + 1);
     UpdateTweaks(NULL);
-    xTWEAK_MESSAGE(buf, tweakName, NULL, NULL, 0x6);
+    xTWEAK_MESSAGE(buf, tweakName, NULL, NULL, DTF_BUFFER | DTF_NO_LOAD);
 }
 
 void AnimSequence::UpdateTweaks()
@@ -659,9 +659,9 @@ void zCompLogicAnimViewer::AddAllTweaks()
     static const char* autoLabels[MAX_AUTO_VALUES] = { "Off", "On" };
     static const U32 autoValues[MAX_AUTO_VALUES] = { 0, 1 };
     xDebugResetTweaks();
-    xTWEAK_MESSAGE("AnimViewer|Reload", "Go!", &cb_tweak_reload_ini, NULL, 0x4);
-    xTWEAK_MESSAGE("AnimViewer|Action", "Go!", &cb_tweak_action, NULL, 0x4);
-    xTWEAK_SELECT("AnimViewer|Auto", &mAutoAction, autoLabels, autoValues, MAX_AUTO_VALUES, &cb_tweak_autoAction, NULL, 0x4);
+    xTWEAK_MESSAGE("AnimViewer|Reload", "Go!", &cb_tweak_reload_ini, NULL, DTF_NO_LOAD);
+    xTWEAK_MESSAGE("AnimViewer|Action", "Go!", &cb_tweak_action, NULL, DTF_NO_LOAD);
+    xTWEAK_SELECT("AnimViewer|Auto", &mAutoAction, autoLabels, autoValues, MAX_AUTO_VALUES, &cb_tweak_autoAction, NULL, DTF_NO_LOAD);
     sAnimSequence.AddTweaks("AnimViewer|");
     sAnimFrameStepper.AddTweaks("AnimViewer|");
 

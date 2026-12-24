@@ -327,8 +327,8 @@ static void zCineFXTweakThisTable(const char* prefix_root, NCINEntry* fxtab)
         char tweakBase[128], prefix[128];
         sprintf(tweakBase, "%s|%03d %s", prefix_root, ++idx_entry, info->twk_name);
         sprintf(prefix, "%s|%s|", tweakBase, "\002Info");
-        zAUTOTWEAK(prefix, "tym_beg", &info->tym_beg, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "tym_end", &info->tym_end, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "tym_beg", &info->tym_beg, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "tym_end", &info->tym_end, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
 
         zCinFX_BasicInput_Twk(tweakBase, fxrec);
         zCinFX_IndexInput_Twk(tweakBase, fxrec);

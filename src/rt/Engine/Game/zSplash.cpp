@@ -1458,7 +1458,7 @@ namespace
         char prefix[128];
         sprintf(prefix, "FX|Splash|%s|", plan.name);
 
-        xAUTOTWEAK_MESSAGE(prefix, "\001type", "splash", NULL, NULL, 0x1, false);
+        xAUTOTWEAK_MESSAGE(prefix, "\001type", "splash", NULL, NULL, DTF_READ_ONLY, false);
 
         static tweak_callback cb_cfg = { on_change_splash_config };
         splash_config& cfg = plan.splash;
@@ -1514,7 +1514,7 @@ namespace
         char prefix[128];
         sprintf(prefix, "FX|Splash|%s|", plan.name);
 
-        xAUTOTWEAK_MESSAGE(prefix, "\001type", "plume", NULL, NULL, 0x1, false);
+        xAUTOTWEAK_MESSAGE(prefix, "\001type", "plume", NULL, NULL, DTF_READ_ONLY, false);
 
         static tweak_callback cb_cfg = { on_change_plume_config };
         plume_config& cfg = plan.plume;
@@ -1544,7 +1544,7 @@ namespace
         char prefix[128];
         sprintf(prefix, "FX|Splash|%s|", plan.name);
 
-        xAUTOTWEAK_MESSAGE(prefix, "\001type", "bubble", NULL, NULL, 0x1, false);
+        xAUTOTWEAK_MESSAGE(prefix, "\001type", "bubble", NULL, NULL, DTF_READ_ONLY, false);
 
         static tweak_callback cb_cfg = { on_change_bubble_config };
         bubble_config& cfg = plan.bubble;
@@ -1617,7 +1617,7 @@ namespace
         sprintf(prefix, "FX|Splash|%s|", plan.name);
         char* end = prefix + strlen(prefix);
 
-        xAUTOTWEAK_MESSAGE(prefix, "\001type", "chain", NULL, NULL, 0x1, false);
+        xAUTOTWEAK_MESSAGE(prefix, "\001type", "chain", NULL, NULL, DTF_READ_ONLY, false);
 
         static const tweak_callback cb_links_size = { on_change_links_size };
         xAUTOTWEAK(prefix, "\002Size", &plan.chain.links_size, 0, MAX_CHAIN_LINKS, &cb_links_size, &plan, 0, false);

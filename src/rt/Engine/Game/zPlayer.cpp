@@ -307,8 +307,8 @@ void zPlayer::SetupTweaks()
 
     sprintf(buffer, "Player|%s|", xSceneID2Name(xglobals->sceneCur, id));
     prefix = buffer;
-    xAUTOTWEAK(prefix, "Position", &frame->mat.pos, 0, 0, NULL, NULL, 4, false);
-    xAUTOTWEAK(prefix, "Velocity ", &frame->vel, 0, 0, NULL, NULL, 4, false);
+    xAUTOTWEAK(prefix, "Position", &frame->mat.pos, 0, 0, NULL, NULL, DTF_NO_LOAD, false);
+    xAUTOTWEAK(prefix, "Velocity ", &frame->vel, 0, 0, NULL, NULL, DTF_NO_LOAD, false);
 
     sprintf(buffer, "Player|OnScreen|");
     xAUTOTWEAK_BOOL_VAR(prefix, drawScreenBound, NULL, NULL, 0, true);

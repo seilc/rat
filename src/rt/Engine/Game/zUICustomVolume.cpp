@@ -112,12 +112,12 @@ void zUICustomVolume::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|Active Color", baseName);
-    xTWEAK_COLOR(buffer, &VOLUME_ACTIVE_COLOR, NULL, NULL, 0x2);
+    xTWEAK_COLOR(buffer, &VOLUME_ACTIVE_COLOR, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Height Percentage", baseName);
-    xTWEAK(buffer, &VOLUME_HEIGHT_PERCENTAGE, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &VOLUME_HEIGHT_PERCENTAGE, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     // BUG: width tweak registered under the height's name
     sprintf(buffer, "%s|Height Percentage", baseName);
-    xTWEAK(buffer, &VOLUME_WIDTH_PERCENTAGE, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &VOLUME_WIDTH_PERCENTAGE, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

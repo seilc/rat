@@ -333,37 +333,37 @@ void zUIImage::DoAddTweaks(const char* baseName)
     char buffer[128];
 
     sprintf(buffer, "%s|U1", baseName);
-    xTWEAK(buffer, &asset->u1, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->u1, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|V1", baseName);
-    xTWEAK(buffer, &asset->v1, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->v1, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|U2", baseName);
-    xTWEAK(buffer, &asset->u2, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->u2, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|V2", baseName);
-    xTWEAK(buffer, &asset->v2, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->v2, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|U3", baseName);
-    xTWEAK(buffer, &asset->u3, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->u3, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|V3", baseName);
-    xTWEAK(buffer, &asset->v3, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->v3, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|U4", baseName);
-    xTWEAK(buffer, &asset->u4, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->u4, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|V4", baseName);
-    xTWEAK(buffer, &asset->v4, -15.0f, 15.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->v4, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Color 1", baseName);
-    xTWEAK_COLOR(buffer, &asset->color1, NULL, NULL, 0x2);
+    xTWEAK_COLOR(buffer, &asset->color1, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Color 2", baseName);
-    xTWEAK_COLOR(buffer, &asset->color2, NULL, NULL, 0x2);
+    xTWEAK_COLOR(buffer, &asset->color2, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Color 3", baseName);
-    xTWEAK_COLOR(buffer, &asset->color3, NULL, NULL, 0x2);
+    xTWEAK_COLOR(buffer, &asset->color3, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Color 4", baseName);
-    xTWEAK_COLOR(buffer, &asset->color4, NULL, NULL, 0x2);
+    xTWEAK_COLOR(buffer, &asset->color4, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Rotation", baseName);
-    xTWEAK(buffer, &currentImage.rotation, -36000.0f, 36000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &currentImage.rotation, -36000.0f, 36000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Texture", baseName);
     static tweak_callback textureCB = tweak_callback::create_change(OnUIImageUpdateTexture);
-    xTWEAK_SELECT(buffer, &asset->image, all_texture_labels, all_texture_ids, all_texture_count, &textureCB, this, 0x2);
+    xTWEAK_SELECT(buffer, &asset->image, all_texture_labels, all_texture_ids, all_texture_count, &textureCB, this, DTF_BUFFER);
 }
 #endif
 

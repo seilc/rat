@@ -84,27 +84,27 @@ void unit_meter_widget::setup()
     sprintf(name, "HUD|%s|%s|", category(), xSTAssetName((void*)a));
 
     char* prefix = name;
-    zAUTOTWEAK(prefix, "Offset \001X", &res.offset.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, 2);
-    zAUTOTWEAK(prefix, "Offset \001Y", &res.offset.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, 2);
+    zAUTOTWEAK(prefix, "Offset \001X", &res.offset.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Offset \001Y", &res.offset.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, DTF_BUFFER);
 #endif
     char tempString[128];
     S32 i;
     char* modelName[NUM_METER_MODELS] = { "ModelEmpty", "ModelFull" };
     for (i = 0; i < NUM_METER_MODELS; i++) {
         sprintf(tempString, "%s|Location \001X", modelName[i]);
-        zAUTOTWEAK(prefix, tempString, &res.model[i].loc.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, 2);
+        zAUTOTWEAK(prefix, tempString, &res.model[i].loc.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, DTF_BUFFER);
 
         sprintf(tempString, "%s|Location \001Y", modelName[i]);
-        zAUTOTWEAK(prefix, tempString, &res.model[i].loc.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, 2);
+        zAUTOTWEAK(prefix, tempString, &res.model[i].loc.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, DTF_BUFFER);
 
         sprintf(tempString, "%s|Location \001Z", modelName[i]);
-        zAUTOTWEAK(prefix, tempString, &res.model[i].loc.z, -100.0f, 100.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, tempString, &res.model[i].loc.z, -100.0f, 100.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(tempString, "%s|Size \001Width", modelName[i]);
-        zAUTOTWEAK(prefix, tempString, &res.model[i].size.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, 2);
+        zAUTOTWEAK(prefix, tempString, &res.model[i].size.x, 0.0f, (F32)FB_XRES, &tweakOffsetX, NULL, DTF_BUFFER);
 
         sprintf(tempString, "%s|Size \001Height", modelName[i]);
-        zAUTOTWEAK(prefix, tempString, &res.model[i].size.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, 2);
+        zAUTOTWEAK(prefix, tempString, &res.model[i].size.y, 0.0f, (F32)FB_YRES, &tweakOffsetY, NULL, DTF_BUFFER);
     }
 }
 

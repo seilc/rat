@@ -23,29 +23,29 @@ namespace
     {
         char buffer[128];
         sprintf(buffer, "%s|%s|U1", baseName, thisName);
-        xTWEAK(buffer, &asset->u1, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->u1, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|V1", baseName, thisName);
-        xTWEAK(buffer, &asset->v1, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->v1, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|U2", baseName, thisName);
-        xTWEAK(buffer, &asset->u2, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->u2, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|V2", baseName, thisName);
-        xTWEAK(buffer, &asset->v2, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->v2, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|U3", baseName, thisName);
-        xTWEAK(buffer, &asset->u3, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->u3, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|V3", baseName, thisName);
-        xTWEAK(buffer, &asset->v3, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->v3, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|U4", baseName, thisName);
-        xTWEAK(buffer, &asset->u4, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->u4, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|V4", baseName, thisName);
-        xTWEAK(buffer, &asset->v4, -15.0f, 15.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &asset->v4, -15.0f, 15.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|Color", baseName, thisName);
-        xTWEAK_COLOR(buffer, &asset->color, NULL, NULL, 0x2);
+        xTWEAK_COLOR(buffer, &asset->color, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "%s|%s|Enabled", baseName, thisName);
-        xTWEAK_BOOL(buffer, &asset->enabled, NULL, NULL, 0x2);
+        xTWEAK_BOOL(buffer, &asset->enabled, NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|%s|Texture", baseName, thisName);
         static tweak_callback textureCB = tweak_callback::create_update(OnUpdateTexture);
-        xTWEAK_SELECT(buffer, &asset->image, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, 0x2);
+        xTWEAK_SELECT(buffer, &asset->image, all_texture_labels, all_texture_ids, all_texture_count, NULL, NULL, DTF_BUFFER);
     }
 } // namespace
 #endif
@@ -167,26 +167,26 @@ void zUIBox::DoAddTweaks(const char* baseName)
     AddBoxPartTweaks(baseName, "Center", &asset->parts[8]);
 
     sprintf(buffer, "%s|BorderWidth", baseName);
-    xTWEAK(buffer, &asset->borderWidth, -1000.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->borderWidth, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|BorderHeight", baseName);
-    xTWEAK(buffer, &asset->borderHeight, -1000.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->borderHeight, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|widthPerUV", baseName);
-    xTWEAK(buffer, &asset->widthPerUV, 0.1f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->widthPerUV, 0.1f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|heightPerUV", baseName);
-    xTWEAK(buffer, &asset->heightPerUV, 0.1f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->heightPerUV, 0.1f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|CenterWidthPerUV", baseName);
-    xTWEAK(buffer, &asset->centerWidthPerUV, 0.1f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->centerWidthPerUV, 0.1f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|CenterHeightPerUV", baseName);
-    xTWEAK(buffer, &asset->centerHeightPerUV, 0.1f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &asset->centerHeightPerUV, 0.1f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ScaleHSide", baseName);
-    xTWEAK_BOOL(buffer, &asset->scaleHSide, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &asset->scaleHSide, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ScaleVSide", baseName);
-    xTWEAK_BOOL(buffer, &asset->scaleVSide, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &asset->scaleVSide, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|ScaleCenter", baseName);
-    xTWEAK_BOOL(buffer, &asset->scaleCenter, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &asset->scaleCenter, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|StretchUVsOnMotionScale", baseName);
-    xTWEAK_BOOL(buffer, &asset->stretchUVsOnMotionScale, NULL, NULL, 0x2);
+    xTWEAK_BOOL(buffer, &asset->stretchUVsOnMotionScale, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

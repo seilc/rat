@@ -225,21 +225,6 @@ namespace {
         DT_FLAG
     };
 
-    enum
-    {
-        // GUESSED NAMES, except DTF_BUFFER
-        DTF_READ_ONLY = 0x1,
-        DTF_BUFFER = 0x2,
-        DTF_NO_LOAD = 0x4,
-        DTF_NO_SCALE_NAME = 0x8,
-        DTF_NO_SCALE_VALUE = 0x10,
-        DTF_CHECKED = 0x20,
-        DTF_EXPANDED = 0x100,
-        DTF_ERASED = 0x200,
-        DTF_SELECTED = 0x400,
-        DTF_CHANGED = 0x800
-    };
-
     namespace debug_tweak {
         struct value_type : tweak_info
         {

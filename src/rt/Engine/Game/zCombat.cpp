@@ -306,7 +306,7 @@ void zCombat::SetupTweaks(const char* base, xEnt* ent, const char** bones, S32 b
     DEBUG_ent = ent;
 
     static tweak_callback cb = tweak_callback::create_expand(::ExplodeCombatTweaks);
-    xTWEAK_BRANCH(base, &cb, this, 2);
+    xTWEAK_BRANCH(base, &cb, this, DTF_BUFFER);
 }
 
 void zCombat::ExplodeCombatTweaks(const char* base, S32 baseSize)
@@ -315,17 +315,17 @@ void zCombat::ExplodeCombatTweaks(const char* base, S32 baseSize)
     strncpy(buffer, base, baseSize);
 
     strcpy(buffer + baseSize, "|CurrentHitPoints");
-    xTWEAK(buffer, &currentHitPoints, 0, 0x7fff, NULL, NULL, 2);
+    xTWEAK(buffer, &currentHitPoints, 0, 0x7fff, NULL, NULL, DTF_BUFFER);
     strcpy(buffer + baseSize, "|MaximumHitPoints");
-    xTWEAK(buffer, &maximumHitPoints, 0, 0x7fff, NULL, NULL, 2);
+    xTWEAK(buffer, &maximumHitPoints, 0, 0x7fff, NULL, NULL, DTF_BUFFER);
     strcpy(buffer + baseSize, "|flag RunningEffect");
-    xTWEAK_BOOL(buffer, &runningEffect, NULL, NULL, 3);
+    xTWEAK_BOOL(buffer, &runningEffect, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     strcpy(buffer + baseSize, "|flag RunningBlur");
-    xTWEAK_BOOL(buffer, &runningBlur, NULL, NULL, 3);
+    xTWEAK_BOOL(buffer, &runningBlur, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     strcpy(buffer + baseSize, "|flag Hitting");
-    xTWEAK_BOOL(buffer, &hitting, NULL, NULL, 3);
+    xTWEAK_BOOL(buffer, &hitting, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
     strcpy(buffer + baseSize, "|RunningAttackTimer");
-    xTWEAK(buffer, &runningAttackTimer, 0.0f, 1000.0f, NULL, NULL, 2);
+    xTWEAK(buffer, &runningAttackTimer, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     strcpy(buffer + baseSize, "|Bounds");
     xHierarchyBoundAddDebugTweaks(&bounds, buffer, DEBUG_bones, DEBUG_boneCount);
 
@@ -340,44 +340,44 @@ void zCombat::ExplodeCombatTweaks(const char* base, S32 baseSize)
             strcpy(statename, state->Name);
 
         sprintf(buffer + baseSize, "|States|%s|AttackStart", statename);
-        xTWEAK(buffer, &asset->attackStart, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->attackStart, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|AttackEnd", statename);
-        xTWEAK(buffer, &asset->attackEnd, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->attackEnd, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|AttackRadius", statename);
-        xTWEAK(buffer, &asset->attackRadius, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->attackRadius, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|EffectStart", statename);
-        xTWEAK(buffer, &asset->effectStart, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->effectStart, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|EffectEnd", statename);
-        xTWEAK(buffer, &asset->effectEnd, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->effectEnd, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Damage", statename);
-        xTWEAK(buffer, &asset->damage, 0, 0x7fff, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->damage, 0, 0x7fff, NULL, NULL, DTF_BUFFER);
 
         for (S32 i = 0; i < MAX_HIT_BONES; i++) {
             sprintf(buffer + baseSize, "|States|%s|BoneOffset%d", statename, i + 1);
-            xTWEAK_VEC3(buffer, &asset->hitBones[i].boneOffset, NULL, NULL, 2);
+            xTWEAK_VEC3(buffer, &asset->hitBones[i].boneOffset, NULL, NULL, DTF_BUFFER);
             sprintf(buffer + baseSize, "|States|%s|Bone%d", statename, i + 1);
             if (!DEBUG_bones)
-                xTWEAK(buffer, &asset->hitBones[i].bone, 0, (DEBUG_ent && DEBUG_ent->model) ? (U16)DEBUG_ent->model->BoneCount : (U16)99, NULL, NULL, 2);
+                xTWEAK(buffer, &asset->hitBones[i].bone, 0, (DEBUG_ent && DEBUG_ent->model) ? (U16)DEBUG_ent->model->BoneCount : (U16)99, NULL, NULL, DTF_BUFFER);
             else
-                xTWEAK_SELECT(buffer, &asset->hitBones[i].bone, DEBUG_bones, NULL, DEBUG_boneCount, NULL, NULL, 2);
+                xTWEAK_SELECT(buffer, &asset->hitBones[i].bone, DEBUG_bones, NULL, DEBUG_boneCount, NULL, NULL, DTF_BUFFER);
         }
 
         sprintf(buffer + baseSize, "|States|%s|Effect", statename);
-        xTWEAK(buffer, &asset->effect, 0, zAE_COUNT, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->effect, 0, zAE_COUNT, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Hit Effect", statename);
-        xTWEAK(buffer, &asset->hitEffect, 0, 10, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->hitEffect, 0, 10, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Blur|Start", statename);
-        xTWEAK(buffer, &asset->blurEffect.start, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->blurEffect.start, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Blur|End", statename);
-        xTWEAK(buffer, &asset->blurEffect.end, -1.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->blurEffect.end, -1.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Blur|Life", statename);
-        xTWEAK(buffer, &asset->blurEffect.life, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->blurEffect.life, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Blur|Alpha", statename);
-        xTWEAK(buffer, &asset->blurEffect.alpha, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->blurEffect.alpha, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Blur|FadeInTime", statename);
-        xTWEAK(buffer, &asset->blurEffect.fadeInTime, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->blurEffect.fadeInTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer + baseSize, "|States|%s|Blur|FadeOutTime", statename);
-        xTWEAK(buffer, &asset->blurEffect.fadeOutTime, 0.0f, 1000.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &asset->blurEffect.fadeOutTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     }
 }
 #endif

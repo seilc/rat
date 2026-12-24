@@ -240,6 +240,6 @@ void zCamSpline::add_tweaks(const char* prefix)
 {
     xCam::add_tweaks(prefix);
     AddTweaks(prefix);
-    zAUTOTWEAK(prefix, "Yaw Correction", &yawCorrection, 0, 1, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Yaw Correction", &yawCorrection, 0, 1, NULL, NULL, DTF_BUFFER);
 }
 #endif

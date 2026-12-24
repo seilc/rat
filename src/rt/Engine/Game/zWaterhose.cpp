@@ -308,37 +308,37 @@ void zWaterhose::AddTweaks(U32 number)
 
     strcpy(name, name1);
     strcat(name, "Enable");
-    xTWEAK(name, &enabled, 0, 1, NULL, NULL, 2);
+    xTWEAK(name, &enabled, 0, 1, NULL, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Gravity");
-    xTWEAK(name, &gravity, 0.0f, 50.0f, NULL, NULL, 2);
+    xTWEAK(name, &gravity, 0.0f, 50.0f, NULL, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Friction");
-    xTWEAK(name, &friction, 0.0f, 50.0f, NULL, NULL, 2);
+    xTWEAK(name, &friction, 0.0f, 50.0f, NULL, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Color|R");
-    xTWEAK(name, &color.r, 0, 255, NULL, NULL, 2);
+    xTWEAK(name, &color.r, 0, 255, NULL, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Color|G");
-    xTWEAK(name, &color.g, 0, 255, NULL, NULL, 2);
+    xTWEAK(name, &color.g, 0, 255, NULL, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Color|B");
-    xTWEAK(name, &color.b, 0, 255, NULL, NULL, 2);
+    xTWEAK(name, &color.b, 0, 255, NULL, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Card Texture");
     static tweak_callback cb_change_texture = tweak_callback::create(TweakChangeWHwaveTextureCB);
-    zAUTOTWEAK_SELECT(prefix, name, &tweakWHcardTextureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, NULL, 2);
+    zAUTOTWEAK_SELECT(prefix, name, &tweakWHcardTextureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, NULL, DTF_BUFFER);
 
     strcpy(name, name1);
     strcat(name, "Particle Texture");
     static tweak_callback cb_change_textureB = tweak_callback::create(TweakChangeWHparticleTextureCB);
-    zAUTOTWEAK_SELECT(prefix, name, &tweakWHParticleTextureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_textureB, NULL, 2);
+    zAUTOTWEAK_SELECT(prefix, name, &tweakWHParticleTextureID, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_textureB, NULL, DTF_BUFFER);
 }
 
 void zWaterhose::RemoveTweaks(U32 number)

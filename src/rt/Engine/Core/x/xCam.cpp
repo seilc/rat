@@ -159,55 +159,55 @@ void xCam::debug_render()
 
 void xCam::add_tweaks_common(const char* prefix)
 {
-    zAUTOTWEAK(prefix, "priority", &cfg_common.priority, 0, 254, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "blend_time", &cfg_common.blend_time, 0.0f, 1e9f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "priority", &cfg_common.priority, 0, 254, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "blend_time", &cfg_common.blend_time, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
 
-    zAUTOTWEAK(prefix, "\001info|\001location ", &mat.pos, 0, 0, NULL, NULL, 3);
-    zAUTOTWEAK(prefix, "\001info|\002facing ", &mat.at, 0, 0, NULL, NULL, 3);
+    zAUTOTWEAK(prefix, "\001info|\001location ", &mat.pos, 0, 0, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\001info|\002facing ", &mat.at, 0, 0, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
 
-    zAUTOTWEAK(prefix, "\001info|\003fov", &fov, 10.0f, 170.0f, &cb_tweak_convert_degrees, NULL, 2);
+    zAUTOTWEAK(prefix, "\001info|\003fov", &fov, 10.0f, 170.0f, &cb_tweak_convert_degrees, NULL, DTF_BUFFER);
 
     switch (coord_type) {
     case XCAM_COORD_CART:
-        zAUTOTWEAK(prefix, "\001info|coord ", &spatial.coord.cart, 0, 0, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001info|coord ", &spatial.coord.cart, 0, 0, NULL, NULL, DTF_BUFFER);
         break;
     case XCAM_COORD_CYLINDER:
-        zAUTOTWEAK(prefix, "\001info|coord \001origin ", &spatial.coord.cylinder.origin, 0, 0, NULL, NULL, 3);
-        zAUTOTWEAK(prefix, "\001info|coord \002dist", &spatial.coord.cylinder.dist, 0.001f, 1000.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\001info|coord \003height", &spatial.coord.cylinder.height, -1000.0f, 1000.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\001info|coord theta", &spatial.coord.cylinder.theta, -1000.0f, 1000.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001info|coord \001origin ", &spatial.coord.cylinder.origin, 0, 0, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001info|coord \002dist", &spatial.coord.cylinder.dist, 0.001f, 1000.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001info|coord \003height", &spatial.coord.cylinder.height, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001info|coord theta", &spatial.coord.cylinder.theta, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
         break;
     case XCAM_COORD_SPHERE:
-        zAUTOTWEAK(prefix, "\001info|coord \001origin ", &spatial.coord.sphere.origin, 0, 0, NULL, NULL, 3);
-        zAUTOTWEAK(prefix, "\001info|coord \002dist", &spatial.coord.sphere.dist, 0.001f, 1000.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001info|coord \001origin ", &spatial.coord.sphere.origin, 0, 0, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001info|coord \002dist", &spatial.coord.sphere.dist, 0.001f, 1000.0f, NULL, NULL, DTF_BUFFER);
     }
 
     switch (orient_type) {
     case XCAM_ORIENT_QUAT:
         break;
     case XCAM_ORIENT_EULER:
-        zAUTOTWEAK(prefix, "\001info|orient \001yaw", &spatial.orient.euler.yaw, -1000.0f, 1000.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\001info|orient \001pitch", &spatial.orient.euler.pitch, -0.49f * M_PI, 0.49f * M_PI, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\001info|orient \001roll", &spatial.orient.euler.roll, -1000.0f, 1000.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001info|orient \001yaw", &spatial.orient.euler.yaw, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001info|orient \001pitch", &spatial.orient.euler.pitch, -0.49f * M_PI, 0.49f * M_PI, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001info|orient \001roll", &spatial.orient.euler.roll, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     }
 
-    zAUTOTWEAK_FLAG(prefix, "\001debug|render", &debug.flags, k_XCAM_DEBUG_RENDER | k_XCAM_DEBUG_RENDER_OVERRIDE, NULL, NULL, 2);
-    zAUTOTWEAK_FLAG(prefix, "\001debug|render override", &debug.flags, k_XCAM_DEBUG_RENDER_OVERRIDE, NULL, NULL, 2);
+    zAUTOTWEAK_FLAG(prefix, "\001debug|render", &debug.flags, k_XCAM_DEBUG_RENDER | k_XCAM_DEBUG_RENDER_OVERRIDE, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "\001debug|render override", &debug.flags, k_XCAM_DEBUG_RENDER_OVERRIDE, NULL, NULL, DTF_BUFFER);
 }
 
 void xCam::add_tweaks_config_follow(const char* prefix)
 {
     xCamConfigFollow* fcfg = config_follow();
     if (!fcfg) return;
-    zAUTOTWEAK(prefix, "zone_rest|offset ", &fcfg->zone_rest.offset, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "zone_rest|face ", &fcfg->zone_rest.face, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "zone_above|offset ", &fcfg->zone_above.offset, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "zone_above|face ", &fcfg->zone_above.face, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "zone_below|offset ", &fcfg->zone_below.offset, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "zone_below|face ", &fcfg->zone_below.face, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "speed_zone_offset", &fcfg->speed_zone_offset, 0.0f, 100000.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "speed_zone_face", &fcfg->speed_zone_face, 0.0f, 100000.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "speed_move_orbit", &fcfg->speed_move_orbit, 0.0f, 100000.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "zone_rest|offset ", &fcfg->zone_rest.offset, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "zone_rest|face ", &fcfg->zone_rest.face, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "zone_above|offset ", &fcfg->zone_above.offset, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "zone_above|face ", &fcfg->zone_above.face, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "zone_below|offset ", &fcfg->zone_below.offset, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "zone_below|face ", &fcfg->zone_below.face, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "speed_zone_offset", &fcfg->speed_zone_offset, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "speed_zone_face", &fcfg->speed_zone_face, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "speed_move_orbit", &fcfg->speed_move_orbit, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 
@@ -874,10 +874,10 @@ void xCamDebug::add_tweaks(const char* prefix)
 {
     add_tweaks_common(prefix);
 
-    zAUTOTWEAK(prefix, "stick_vel_x", &cfg.stick_vel.x, -100000.0f, 100000.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "stick_vel_y", &cfg.stick_vel.y, -100000.0f, 100000.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "move_vel_", &cfg.move_vel, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "slow_turn", &cfg.slow_turn, 0.0f, 1.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "slow_move", &cfg.slow_move, 0.0f, 1.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "stick_vel_x", &cfg.stick_vel.x, -100000.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "stick_vel_y", &cfg.stick_vel.y, -100000.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "move_vel_", &cfg.move_vel, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "slow_turn", &cfg.slow_turn, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "slow_move", &cfg.slow_move, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif

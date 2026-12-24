@@ -29,8 +29,8 @@ namespace tweak {
 
         void AddTweaks(const char* prefix)
         {
-            zAUTOTWEAK(prefix, "Render", &render, 0, 1, NULL, NULL, 2);
-            zAUTOTWEAK(prefix, "Enable Locking", &lock_enable, 0, 1, NULL, NULL, 2);
+            zAUTOTWEAK(prefix, "Render", &render, 0, 1, NULL, NULL, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "Enable Locking", &lock_enable, 0, 1, NULL, NULL, DTF_BUFFER);
         }
     } // namespace debug
 

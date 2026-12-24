@@ -44,7 +44,7 @@ void zReferenceInit(zReference* t, zReferenceAsset* a)
     char buffer[128];
     sprintf(buffer, "Widgets|Reference|%s|Value", xSceneID2Name(xglobals->sceneCur, a->id));
     static tweak_callback cb = tweak_callback::create_converter(ReferenceMemToTweak, NULL);
-    xTWEAK_MESSAGE(buffer, "", &cb, t, 0x3);
+    xTWEAK_MESSAGE(buffer, "", &cb, t, DTF_READ_ONLY | DTF_BUFFER);
 #endif
 }
 

@@ -1547,16 +1547,16 @@ void _AddMoveSpeedTweak(const char* base, const char* name, F32* values)
     sprintf(prefix, "%s%s", base, name);
 
     sprintf(buffer, "%s|Walk Speed", prefix);
-    xTWEAK(buffer, &values[1], 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[1], 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Run Speed", prefix);
-    xTWEAK(buffer, &values[2], 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[2], 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Walk Start", prefix);
-    xTWEAK(buffer, &values[3], 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[3], 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 
     sprintf(buffer, "%s|Run Start", prefix);
-    xTWEAK(buffer, &values[4], 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[4], 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 }
 
 void _AddAnimTweak(const char* base, const char* name, F32* values)
@@ -1565,11 +1565,11 @@ void _AddAnimTweak(const char* base, const char* name, F32* values)
     sprintf(prefix, "%s|%s|", base, name);
 
     sprintf(buffer, "%s|Scale", prefix);
-    xTWEAK(buffer, &values[0], 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[0], 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Min", prefix);
-    xTWEAK(buffer, &values[1], 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[1], 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Max", prefix);
-    xTWEAK(buffer, &values[2], 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &values[2], 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 }
 
 S32 sTweakDamagePoints = 1;

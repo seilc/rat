@@ -315,8 +315,8 @@ void zParticleGeneratorPop::add_tweaks(const char* prefix)
     xAUTOTWEAK_MEMBER(prefix, a., lifetime, 0.0f, 1e9f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., maxAlpha, 0.0f, 255.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_MEMBER(prefix, a., maxAlpha, 0.0f, 255.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
-    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.attemptedEmit, 0.0f, 1e9f, NULL, NULL, DTF_READ_ONLY, true);
+    xAUTOTWEAK_VAR(prefix, debugInfo.failedEmit, 0.0f, 1e9f, NULL, NULL, DTF_READ_ONLY, true);
 }
 
 void zParticleGeneratorPop::debug_render(bool all)

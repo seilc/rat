@@ -258,7 +258,7 @@ void zUICustomArtworkManager::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|ARTWORK_SCROLL_TIMER", baseName);
-    xTWEAK(buffer, &ARTWORK_SCROLL_TIMER, 0.0f, 10000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &ARTWORK_SCROLL_TIMER, 0.0f, 10000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

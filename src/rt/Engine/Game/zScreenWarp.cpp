@@ -72,7 +72,7 @@ void zScreenWarp::addDebugTweaks()
 
     static const tweak_callback cb_enable = { on_enable };
     xAUTOTWEAK_FLAG(prefix, "Enabled", &flags, SW_FLAG_ENABLED, &cb_enable, this, 0);
-    xAUTOTWEAK_FLAG(prefix, "Running", &flags, SW_FLAG_RUNNING, NULL, NULL, 1);
+    xAUTOTWEAK_FLAG(prefix, "Running", &flags, SW_FLAG_RUNNING, NULL, NULL, DTF_READ_ONLY);
 }
 
 void zScreenWarp::on_enable(const tweak_info& info)

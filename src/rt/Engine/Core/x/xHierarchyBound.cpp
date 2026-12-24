@@ -75,21 +75,21 @@ namespace {
         };
         char buffer[128];
         sprintf(buffer, "%s|Entry %2d", base, which);
-        xTWEAK_BRANCH(buffer, &tweak_param_cb, bound, 0x2);
+        xTWEAK_BRANCH(buffer, &tweak_param_cb, bound, DTF_BUFFER);
 
         sprintf(buffer, "%s|Entry %2d|Bone", base, which);
         if (bound->tweakInfo.boneNames) {
             U32 boneNameCount = CountElements(bound->tweakInfo.boneNames);
-            xTWEAK_SELECT(buffer, &bound->nodes[which].bone, bound->tweakInfo.boneNames, NULL, boneNameCount, NULL, NULL, 0x2);
+            xTWEAK_SELECT(buffer, &bound->nodes[which].bone, bound->tweakInfo.boneNames, NULL, boneNameCount, NULL, NULL, DTF_BUFFER);
         } else {
-            xTWEAK(buffer, &bound->nodes[which].bone, 0, bound->tweakInfo.boneCount, NULL, NULL, 0x2);
+            xTWEAK(buffer, &bound->nodes[which].bone, 0, bound->tweakInfo.boneCount, NULL, NULL, DTF_BUFFER);
         }
 
         sprintf(buffer, "%s|Entry %2d|Radius", base, which);
-        xTWEAK(buffer, &bound->nodes[which].sphere.r, 0.0001f, 10000.0f, NULL, NULL, 0x2);
+        xTWEAK(buffer, &bound->nodes[which].sphere.r, 0.0001f, 10000.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(buffer, "%s|Entry %2d|User Data", base, which);
-        xTWEAK(buffer, &bound->nodes[which].userData, 0, 0xFFFF, NULL, NULL, 0x2);
+        xTWEAK(buffer, &bound->nodes[which].userData, 0, 0xFFFF, NULL, NULL, DTF_BUFFER);
     }
 
     void OnSphereListSelect(const tweak_info& info); // UNUSED
@@ -245,12 +245,12 @@ void xHierarchyBoundAddDebugTweaks(xHierarchyBound* bound, const char* base, con
     char buffer[128];
 
     sprintf(buffer, "%s|\1Master Radius", base);
-    xTWEAK(buffer, &bound->master.r, 0.0001f, 10000.0f, &master_tweaks, bound, 0x2);
+    xTWEAK(buffer, &bound->master.r, 0.0001f, 10000.0f, &master_tweaks, bound, DTF_BUFFER);
 
     sprintf(buffer, "%s|\1Entry Count", base);
-    xTWEAK(buffer, &bound->count, 1, bound->maxCount, &entry_tweaks, bound, 0x2);
+    xTWEAK(buffer, &bound->count, 1, bound->maxCount, &entry_tweaks, bound, DTF_BUFFER);
     sprintf(buffer, "%s|\1Entry Max", base);
-    xTWEAK(buffer, &bound->maxCount, 0, 0, &master_tweaks, bound, 0x3);
+    xTWEAK(buffer, &bound->maxCount, 0, 0, &master_tweaks, bound, DTF_READ_ONLY | DTF_BUFFER);
 
     bound->tweakInfo.boneNames = boneNames;
     bound->tweakInfo.boneCount = boneCount;

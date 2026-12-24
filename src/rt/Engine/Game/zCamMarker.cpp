@@ -273,7 +273,7 @@ void add_tweak_stub(xCamAsset& a)
 
     char name[128];
     sprintf(name, "Camera|Widgets|%s", xSTAssetNameOrID(a.id));
-    xTWEAK_BRANCH(name, &cb_explode, &a, 2);
+    xTWEAK_BRANCH(name, &cb_explode, &a, DTF_BUFFER);
 
     a.valid_flags &= ~0x1;
 }
@@ -582,17 +582,17 @@ void zCamPlayerPOI::AddTweaks()
     if (tweaksAdded) return;
     tweaksAdded = true;
     static tweak_callback asset_tweak_cb = tweak_callback::create_expand(asset_tweak_open, asset_tweak_close);
-    xTWEAK_BRANCH("Camera|BinaryPOI", &asset_tweak_cb, NULL, 4);
+    xTWEAK_BRANCH("Camera|BinaryPOI", &asset_tweak_cb, NULL, DTF_NO_LOAD);
     static char* prefix = "Camera|";
     xCamBinaryAsset& BinaryPOI = sTweakedAsset;
 
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mDistanceScale, 0.0f, 5.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mFarWallScale, 0.0f, 5.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mNearWallScale, 0.0f, 5.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mPhiOffset, -15.0f, 15.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mYawOffset, -50.0f, 50.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mTargetRadiusScale, 0.0f, 200.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, BinaryPOI.mTargetMarginAngle, -45.0f, 45.0f, NULL, NULL, 4, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mDistanceScale, 0.0f, 5.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mFarWallScale, 0.0f, 5.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mNearWallScale, 0.0f, 5.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mPhiOffset, -15.0f, 15.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mYawOffset, -50.0f, 50.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mTargetRadiusScale, 0.0f, 200.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, BinaryPOI.mTargetMarginAngle, -45.0f, 45.0f, NULL, NULL, DTF_NO_LOAD, true);
 
     prefix = "Camera|BinaryPOI|";
     xAUTOTWEAK_VAR(prefix, mDebugDraw, 0, 1, NULL, NULL, 0, true);

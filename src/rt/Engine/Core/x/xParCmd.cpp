@@ -830,7 +830,7 @@ void add_command_tweaks(const char* prefix, xParCmdAsset& cmd)
     case eParCmdDamagePlayer:
     {
         xParCmdDamagePlayer& ccmd = (xParCmdDamagePlayer&)cmd;
-        zAUTOTWEAK(prefix, "Granularity ", &ccmd.granular, 1, 1000, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Granularity ", &ccmd.granular, 1, 1000, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdVelocityApply:
@@ -844,66 +844,66 @@ void add_command_tweaks(const char* prefix, xParCmdAsset& cmd)
     case eParCmdApplyCamMat:
     {
         xParCmdMove& ccmd = (xParCmdMove&)cmd;
-        zAUTOTWEAK(prefix, "", &ccmd.dir, 0, 0, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "", &ccmd.dir, 0, 0, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdJet:
     {
         xParCmdJet& ccmd = (xParCmdJet&)cmd;
-        zAUTOTWEAK(prefix, "Center ", &ccmd.center, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Acceleration ", &ccmd.acc, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius Squared", &ccmd.radiusSqr, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Center ", &ccmd.center, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Acceleration ", &ccmd.acc, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius Squared", &ccmd.radiusSqr, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdKillOld:
     {
         xParCmdKillOld& ccmd = (xParCmdKillOld&)cmd;
-        zAUTOTWEAK(prefix, "Max Age", &ccmd.ageMax, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Max Age", &ccmd.ageMax, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdKillSlow:
     {
         xParCmdKillSlow& ccmd = (xParCmdKillSlow&)cmd;
-        zAUTOTWEAK(prefix, "Max Speed Squared", &ccmd.speedLimitSqr, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Kill Below Max", &ccmd.kill_less_than, 0, 1, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Max Speed Squared", &ccmd.speedLimitSqr, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Kill Below Max", &ccmd.kill_less_than, 0, 1, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdFollow:
     {
         xParCmdFollow& ccmd = (xParCmdFollow&)cmd;
-        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdOrbitPoint:
     {
         xParCmdOrbitPoint& ccmd = (xParCmdOrbitPoint&)cmd;
-        zAUTOTWEAK(prefix, "Center ", &ccmd.center, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius Squared", &ccmd.maxRadiusSqr, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Center ", &ccmd.center, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius Squared", &ccmd.maxRadiusSqr, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdOrbitLine:
     {
         xParCmdOrbitLine& ccmd = (xParCmdOrbitLine&)cmd;
-        zAUTOTWEAK(prefix, "Location ", &ccmd.p, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Axis ", &ccmd.axis, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius Squared", &ccmd.maxRadiusSqr, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Location ", &ccmd.p, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Axis ", &ccmd.axis, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Epsilon", &ccmd.epsilon, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius Squared", &ccmd.maxRadiusSqr, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdScale3rdPolyReg:
     case eParCmdAlpha3rdPolyReg:
     {
         xParCmdScale3rdPolyReg& ccmd = (xParCmdScale3rdPolyReg&)cmd;
-        zAUTOTWEAK(prefix, "Constant", &ccmd.constant, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "a", &ccmd.a, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "a2", &ccmd.a2, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "a3", &ccmd.a3, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Constant", &ccmd.constant, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "a", &ccmd.a, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "a2", &ccmd.a2, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "a3", &ccmd.a3, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdTex:
@@ -919,16 +919,16 @@ void add_command_tweaks(const char* prefix, xParCmdAsset& cmd)
             "Previous Particle Down",
         };
         static tweak_callback cb_tex = tweak_callback::create_change(on_change_tex_command);
-        zAUTOTWEAK(prefix, "\001x1", &ccmd.x1, 0.0f, 1.0f, &cb_tex, &cmd, 2);
-        zAUTOTWEAK(prefix, "\001y1", &ccmd.y1, 0.0f, 1.0f, &cb_tex, &cmd, 2);
-        zAUTOTWEAK(prefix, "\002x2", &ccmd.x2, 0.0f, 1.0f, &cb_tex, &cmd, 2);
-        zAUTOTWEAK(prefix, "\002y2", &ccmd.y2, 0.0f, 1.0f, &cb_tex, &cmd, 2);
-        zAUTOTWEAK_SELECT(prefix, "\003Birth Mode", &ccmd.birthMode, birth_mode_labels, NULL, ARRAY_LENGTH(birth_mode_labels), NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\004Rows", &ccmd.rows, 1, 15, &cb_tex, &cmd, 2);
-        zAUTOTWEAK(prefix, "\005Columns", &ccmd.cols, 1, 15, &cb_tex, &cmd, 2);
-        zAUTOTWEAK(prefix, "\006Unit Count", &ccmd.unit_count, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\006Unit \001Width", &ccmd.unit_width, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "\006Unit \002Height", &ccmd.unit_height, 0, 0, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "\001x1", &ccmd.x1, 0.0f, 1.0f, &cb_tex, &cmd, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\001y1", &ccmd.y1, 0.0f, 1.0f, &cb_tex, &cmd, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\002x2", &ccmd.x2, 0.0f, 1.0f, &cb_tex, &cmd, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\002y2", &ccmd.y2, 0.0f, 1.0f, &cb_tex, &cmd, DTF_BUFFER);
+        zAUTOTWEAK_SELECT(prefix, "\003Birth Mode", &ccmd.birthMode, birth_mode_labels, NULL, ARRAY_LENGTH(birth_mode_labels), NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\004Rows", &ccmd.rows, 1, 15, &cb_tex, &cmd, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\005Columns", &ccmd.cols, 1, 15, &cb_tex, &cmd, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\006Unit Count", &ccmd.unit_count, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\006Unit \001Width", &ccmd.unit_width, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "\006Unit \002Height", &ccmd.unit_height, 0, 0, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdTexAnim:
@@ -948,62 +948,62 @@ void add_command_tweaks(const char* prefix, xParCmdAsset& cmd)
             "Previous",
             "Next Hold",
         };
-        zAUTOTWEAK_SELECT(prefix, "Animation Mode", &ccmd.anim_mode, mode_labels, NULL, ARRAY_LENGTH(mode_labels), NULL, NULL, 2);
-        zAUTOTWEAK_SELECT(prefix, "Wrap Mode", &ccmd.anim_wrap_mode, wrap_mode_labels, NULL, ARRAY_LENGTH(wrap_mode_labels), NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Stop Below Max Speed", &ccmd.throttle_spd_less_than, 0, 1, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Max Speed Squared", &ccmd.throttle_spd_sqr, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Delay", &ccmd.throttle_time, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Animation Mode", &ccmd.anim_mode, mode_labels, NULL, ARRAY_LENGTH(mode_labels), NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK_SELECT(prefix, "Wrap Mode", &ccmd.anim_wrap_mode, wrap_mode_labels, NULL, ARRAY_LENGTH(wrap_mode_labels), NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Stop Below Max Speed", &ccmd.throttle_spd_less_than, 0, 1, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Max Speed Squared", &ccmd.throttle_spd_sqr, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Delay", &ccmd.throttle_time, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdPlayerCollision:
     {
         xParCmdPlayerCollision& ccmd = (xParCmdPlayerCollision&)cmd;
-        zAUTOTWEAK(prefix, "Min Time", &ccmd.min, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Max Time", &ccmd.max, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Min Time", &ccmd.min, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Max Time", &ccmd.max, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdCustom:
     {
         xParCmdCustom& ccmd = (xParCmdCustom&)cmd;
-        zAUTOTWEAK(prefix, "ID", &ccmd.user_id, 0U, 0xFFFFFFFFU, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Value 0", &ccmd.user_val[0], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Value 1", &ccmd.user_val[1], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Value 2", &ccmd.user_val[2], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Value 3", &ccmd.user_val[3], -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "ID", &ccmd.user_id, 0U, 0xFFFFFFFFU, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Value 0", &ccmd.user_val[0], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Value 1", &ccmd.user_val[1], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Value 2", &ccmd.user_val[2], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Value 3", &ccmd.user_val[3], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdKillDistance:
     {
         xParCmdKillDistance& ccmd = (xParCmdKillDistance&)cmd;
-        zAUTOTWEAK(prefix, "Max Distance Squared", &ccmd.dSqr, 0.0f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Kill Beyond Max", &ccmd.kill_greater_than, 0, 1, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Max Distance Squared", &ccmd.dSqr, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Kill Beyond Max", &ccmd.kill_greater_than, 0, 1, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdAge:
     {
         xParCmdAge& ccmd = (xParCmdAge&)cmd;
-        zAUTOTWEAK(prefix, "Age Rate", &ccmd.age_rate, 0.0f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Age Rate", &ccmd.age_rate, 0.0f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdApplyWind:
     {
         xParCmdApplyWind& ccmd = (xParCmdApplyWind&)cmd;
-        zAUTOTWEAK(prefix, "Strength", &ccmd.strength, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Strength", &ccmd.strength, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdRotPar:
     {
         xParCmdRotPar& ccmd = (xParCmdRotPar&)cmd;
-        zAUTOTWEAK(prefix, "Min ", &ccmd.min, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Max ", &ccmd.max, 0, 0, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Min ", &ccmd.min, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Max ", &ccmd.max, 0, 0, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdRotateAround:
     {
         xParCmdRotateAround& ccmd = (xParCmdRotateAround&)cmd;
-        zAUTOTWEAK(prefix, "Center ", &ccmd.pos, 0, 0, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Radius Growth", &ccmd.radius_growth, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Yaw", &ccmd.yaw, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Center ", &ccmd.pos, 0, 0, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Radius Growth", &ccmd.radius_growth, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Yaw", &ccmd.yaw, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdSmokeAlpha:
@@ -1013,7 +1013,7 @@ void add_command_tweaks(const char* prefix, xParCmdAsset& cmd)
             "Pit",
             "Chimney",
         };
-        zAUTOTWEAK_SELECT(prefix, "Type", &ccmd.type, labels, NULL, ARRAY_LENGTH(labels), NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Type", &ccmd.type, labels, NULL, ARRAY_LENGTH(labels), NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdScale:
@@ -1023,68 +1023,68 @@ void add_command_tweaks(const char* prefix, xParCmdAsset& cmd)
             "Smoke",
             "Fire",
         };
-        zAUTOTWEAK_SELECT(prefix, "Type", &ccmd.type, labels, NULL, ARRAY_LENGTH(labels), NULL, NULL, 2);
+        zAUTOTWEAK_SELECT(prefix, "Type", &ccmd.type, labels, NULL, ARRAY_LENGTH(labels), NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdAnimalMagentism:
     {
         xParCmdAnimalMagentism& ccmd = (xParCmdAnimalMagentism&)cmd;
-        zAUTOTWEAK(prefix, "Magnetism", &ccmd.magnetism, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Magnetism", &ccmd.magnetism, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdCollideFall:
     {
         xParCmdCollideFall& ccmd = (xParCmdCollideFall&)cmd;
-        zAUTOTWEAK(prefix, "Y", &ccmd.y, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Bounce", &ccmd.bounce, 0.0f, 1000.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Y", &ccmd.y, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Bounce", &ccmd.bounce, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdCollideFallSticky:
     {
         xParCmdCollideFallSticky& ccmd = (xParCmdCollideFallSticky&)cmd;
-        zAUTOTWEAK(prefix, "Y", &ccmd.y, -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Bounce", &ccmd.bounce, 0.0f, 1000.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Sticky", &ccmd.sticky, 0.0f, 1.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Y", &ccmd.y, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Bounce", &ccmd.bounce, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Sticky", &ccmd.sticky, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdShaper:
     {
         xParCmdShaperData& ccmd = (xParCmdShaperData&)cmd;
-        zAUTOTWEAK(prefix, "Alpha \001Birth", &ccmd.custAlpha[0], -1.0f, 255.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Alpha \001life=1/3", &ccmd.custAlpha[1], -1.0f, 255.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Alpha \001life=2/3", &ccmd.custAlpha[2], -1.0f, 255.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Alpha Death", &ccmd.custAlpha[3], -1.0f, 255.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Alpha \001Birth", &ccmd.custAlpha[0], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Alpha \001life=1/3", &ccmd.custAlpha[1], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Alpha \001life=2/3", &ccmd.custAlpha[2], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Alpha Death", &ccmd.custAlpha[3], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
 
-        zAUTOTWEAK(prefix, "Size \001Birth", &ccmd.custSize[0], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Size \001life=1/3", &ccmd.custSize[1], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Size \001life=2/3", &ccmd.custSize[2], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Size Death", &ccmd.custSize[3], -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Size \001Birth", &ccmd.custSize[0], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Size \001life=1/3", &ccmd.custSize[1], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Size \001life=2/3", &ccmd.custSize[2], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Size Death", &ccmd.custSize[3], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
 
-        zAUTOTWEAK(prefix, "Scale Speed", &ccmd.dampSpeed, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Scale Speed", &ccmd.dampSpeed, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
 
-        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Gravity", &ccmd.gravity, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
     case eParCmdAlphaInOut:
     {
         xParCmdAlphaInOutData& ccmd = (xParCmdAlphaInOutData&)cmd;
-        zAUTOTWEAK(prefix, "Alpha \001Birth", &ccmd.custAlpha[0], -1.0f, 255.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Alpha \001life=1/3", &ccmd.custAlpha[1], -1.0f, 255.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Alpha \001life=2/3", &ccmd.custAlpha[2], -1.0f, 255.0f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Alpha Death", &ccmd.custAlpha[3], -1.0f, 255.0f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Alpha \001Birth", &ccmd.custAlpha[0], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Alpha \001life=1/3", &ccmd.custAlpha[1], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Alpha \001life=2/3", &ccmd.custAlpha[2], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Alpha Death", &ccmd.custAlpha[3], -1.0f, 255.0f, NULL, NULL, DTF_BUFFER);
     }
         break;
     case eParCmdSizeInOut:
     {
         xParCmdSizeInOutData& ccmd = (xParCmdSizeInOutData&)cmd;
-        zAUTOTWEAK(prefix, "Size \001Birth", &ccmd.custSize[0], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Size \001life=1/3", &ccmd.custSize[1], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Size \001life=2/3", &ccmd.custSize[2], -1e9f, 1e9f, NULL, NULL, 2);
-        zAUTOTWEAK(prefix, "Size Death", &ccmd.custSize[3], -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Size \001Birth", &ccmd.custSize[0], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Size \001life=1/3", &ccmd.custSize[1], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Size \001life=2/3", &ccmd.custSize[2], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
+        zAUTOTWEAK(prefix, "Size Death", &ccmd.custSize[3], -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
     case eParCmdDampenSpeed:
     {
         xParCmdDampenData& ccmd = (xParCmdDampenData&)cmd;
-        zAUTOTWEAK(prefix, "Scale Speed", &ccmd.dampSpeed, -1e9f, 1e9f, NULL, NULL, 2);
+        zAUTOTWEAK(prefix, "Scale Speed", &ccmd.dampSpeed, -1e9f, 1e9f, NULL, NULL, DTF_BUFFER);
     }
     }
 }
@@ -1379,7 +1379,7 @@ void xParCmdAddTweaks(const char* prefix, xParCmd& cmd)
 #endif
 
     static tweak_callback cb_type = tweak_callback::create_change(on_change_type);
-    zAUTOTWEAK_SELECT(prefix, "\001\001Type", &cmd.tasset->type, command_labels, NULL, eParCmdCount, &cb_type, &cmd, 2);
+    zAUTOTWEAK_SELECT(prefix, "\001\001Type", &cmd.tasset->type, command_labels, NULL, eParCmdCount, &cb_type, &cmd, DTF_BUFFER);
     add_command_tweaks(prefix, *cmd.tasset);
 }
 #endif

@@ -1095,22 +1095,22 @@ void xFXRibbon::add_tweaks(const char* debug_name, const char* tweak_prefix, twe
 
     const char* prefix = debug->tweak_prefix;
 
-    zAUTOTWEAK(prefix, "\001Active Joints", &debug->active_joints, 0, 0, NULL, NULL, 0x2);
+    zAUTOTWEAK(prefix, "\001Active Joints", &debug->active_joints, 0, 0, NULL, NULL, DTF_BUFFER);
 
     static tweak_callback cb_config = tweak_callback::create_change(on_change_config);
-    zAUTOTWEAK(prefix, "life_time", &debug->cfg.life_time, 0.001f, 1000000000.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_src", &debug->cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
-    zAUTOTWEAK_SELECT(prefix, "blend_dst", &debug->cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, 0x2);
-    zAUTOTWEAK(prefix, "pivot", &debug->cfg.pivot, 0.0f, 1.0f, &cb_config, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "texture_stretch", &debug->cfg.flags, k_XFXRIBBON_TEXTURE_STRETCH, &cb_config, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "vmajor", &debug->cfg.flags, k_XFXRIBBON_VMAJOR, &cb_config, this, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "bright", &debug->cfg.flags, k_XFXRIBBON_BRIGHT, &cb_config, this, 0x2);
+    zAUTOTWEAK(prefix, "life_time", &debug->cfg.life_time, 0.001f, 1000000000.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "blend_src", &debug->cfg.blend_src, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "blend_dst", &debug->cfg.blend_dst, tweak_blend_mode_labels, tweak_blend_mode_values, MAX_TWEAK_BLEND_MODES, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "pivot", &debug->cfg.pivot, 0.0f, 1.0f, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "texture_stretch", &debug->cfg.flags, k_XFXRIBBON_TEXTURE_STRETCH, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "vmajor", &debug->cfg.flags, k_XFXRIBBON_VMAJOR, &cb_config, this, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "bright", &debug->cfg.flags, k_XFXRIBBON_BRIGHT, &cb_config, this, DTF_BUFFER);
 
     static tweak_callback cb_change_texture = tweak_callback::create_change(on_change_texture);
-    zAUTOTWEAK_SELECT(prefix, "texture", &debug->texture, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, this, 0x2);
+    zAUTOTWEAK_SELECT(prefix, "texture", &debug->texture, all_texture_labels, all_texture_ids, all_texture_count, &cb_change_texture, this, DTF_BUFFER);
 
     static tweak_callback cb_curve = tweak_callback::create_change(on_change_curve);
-    zAUTOTWEAK(prefix, "Curv\001e Size", &debug->cfg.curve_size, (U32)2, (U32)MAX_CURVE_NODES, &cb_curve, this, 0x2);
+    zAUTOTWEAK(prefix, "Curv\001e Size", &debug->cfg.curve_size, (U32)2, (U32)MAX_CURVE_NODES, &cb_curve, this, DTF_BUFFER);
 
     memcpy(debug->curve, cfg->curve, cfg->curve_size * sizeof(curve_node));
     debug->cfg.curve = debug->curve;
@@ -1212,19 +1212,19 @@ void xFXRibbon::add_spiral_tweaks()
     sprintf(prefix, "%s\002Test Spiral|", debug->tweak_prefix);
 
     static tweak_callback cb_spiral = tweak_callback::create_change(on_start_spiral);
-    zAUTOTWEAK_MESSAGE(prefix, "\001Start", "Blah", &cb_spiral, this, 0x2);
+    zAUTOTWEAK_MESSAGE(prefix, "\001Start", "Blah", &cb_spiral, this, DTF_BUFFER);
 
     static tweak_callback cb_activate = tweak_callback::create_change(on_activate_spiral);
-    zAUTOTWEAK(prefix, "\002repeat", &debug->spiral.repeat, 0, 0, &cb_activate, this, 0x2);
-    zAUTOTWEAK(prefix, "\002bind_to_player", &debug->spiral.bind_to_player, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "center ", &debug->spiral.center, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "offset ", &debug->spiral.offset, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "radius_inner", &debug->spiral.radius_inner, 0.0f, 100000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "radius_outer", &debug->spiral.radius_outer, 0.0f, 100000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "freq", &debug->spiral.freq, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "duration", &debug->spiral.duration, 0.0f, 1000000000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "orient", &debug->spiral.orient, -1000000000.0f, 1000000000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "random_orient_increase", &debug->spiral.random_orient_increase, -1000000000.0f, 1000000000.0f, NULL, NULL, 0x2);
+    zAUTOTWEAK(prefix, "\002repeat", &debug->spiral.repeat, 0, 0, &cb_activate, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "\002bind_to_player", &debug->spiral.bind_to_player, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "center ", &debug->spiral.center, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "offset ", &debug->spiral.offset, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "radius_inner", &debug->spiral.radius_inner, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "radius_outer", &debug->spiral.radius_outer, 0.0f, 100000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "freq", &debug->spiral.freq, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "duration", &debug->spiral.duration, 0.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "orient", &debug->spiral.orient, -1000000000.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "random_orient_increase", &debug->spiral.random_orient_increase, -1000000000.0f, 1000000000.0f, NULL, NULL, DTF_BUFFER);
 }
 
 void xFXRibbon::update_curve_tweaks()
@@ -1244,9 +1244,9 @@ void xFXRibbon::update_curve_tweaks()
             strcat(tail, "|");
             static tweak_callback cb_node_time = tweak_callback::create_change(on_change_node_time);
             static tweak_callback cb_node_value = tweak_callback::create_change(on_change_node_value);
-            zAUTOTWEAK(prefix, "time", &curve[i].time, 0.0f, 1.0f, &cb_node_time, this, 0x2);
-            zAUTOTWEAK(prefix, "color ", &curve[i].color, 0, 0, &cb_node_value, this, 0x2);
-            zAUTOTWEAK(prefix, "scale", &curve[i].scale, 0.0f, 100000.0f, &cb_node_value, this, 0x2);
+            zAUTOTWEAK(prefix, "time", &curve[i].time, 0.0f, 1.0f, &cb_node_time, this, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "color ", &curve[i].color, 0, 0, &cb_node_value, this, DTF_BUFFER);
+            zAUTOTWEAK(prefix, "scale", &curve[i].scale, 0.0f, 100000.0f, &cb_node_value, this, DTF_BUFFER);
         } else
             xTWEAK_REMOVE(prefix);
     }

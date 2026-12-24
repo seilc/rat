@@ -41,7 +41,7 @@ void zCheckpoint::SceneInit(zScene* scene)
     }
 
     static tweak_callback tweakOnOffCB = tweak_callback::create_edit(NULL, TweakFinishEditCB);
-    xTWEAK("Checkpoint Active", &currentActive, 1, lastCheckpointNumber, &tweakOnOffCB, NULL, 0x4);
+    xTWEAK("Checkpoint Active", &currentActive, 1, lastCheckpointNumber, &tweakOnOffCB, NULL, DTF_NO_LOAD);
 }
 
 void zCheckpoint::SceneReset(zScene* scene)

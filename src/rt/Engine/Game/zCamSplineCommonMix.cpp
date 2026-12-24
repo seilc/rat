@@ -71,7 +71,7 @@ void zCamSplineCommonMix::DM_Draw()
 #if DEBUG || RELEASE
 void zCamSplineCommonMix::AddTweaks(const char* prefix)
 {
-    zAUTOTWEAK(prefix, "Debug Lines On", &mDebugDraw, 0, 1, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Spring Response", &mSpringResponse, 0.1f, 500.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Debug Lines On", &mDebugDraw, 0, 1, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Spring Response", &mSpringResponse, 0.1f, 500.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif

@@ -495,21 +495,21 @@ namespace {
 
 void add_rc_tweaks(const char* prefix, render_context& rc)
 {
-    zAUTOTWEAK(prefix, "Location \001X", &rc.loc.x, 0.0f, (F32)FB_XRES, &tweakConvertX, NULL, 2);
-    zAUTOTWEAK(prefix, "Location \001Y", &rc.loc.y, 0.0f, (F32)FB_YRES, &tweakConvertY, NULL, 2);
-    zAUTOTWEAK(prefix, "Location \001Z", &rc.loc.z, -100.0f, 100.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Size \001Width", &rc.size.x, 0.001f, (F32)FB_XRES, &tweakConvertX, NULL, 2);
-    zAUTOTWEAK(prefix, "Size \002Height", &rc.size.y, 0.001f, (F32)FB_YRES, &tweakConvertY, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotate Yaw", &rc.rot.x, -2.0f * M_PI, 2.0f * M_PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotate Pitch", &rc.rot.y, -M_PI, M_PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Rotate Roll", &rc.rot.z, -2.0f * M_PI, 2.0f * M_PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Color \001Red", &rc.r, 0.0f, 1.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Color \002Green", &rc.g, 0.0f, 1.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Color \003Blue", &rc.b, 0.0f, 1.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Color \004Alpha", &rc.a, 0.0f, 1.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Location \001X", &rc.loc.x, 0.0f, (F32)FB_XRES, &tweakConvertX, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Location \001Y", &rc.loc.y, 0.0f, (F32)FB_YRES, &tweakConvertY, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Location \001Z", &rc.loc.z, -100.0f, 100.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Size \001Width", &rc.size.x, 0.001f, (F32)FB_XRES, &tweakConvertX, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Size \002Height", &rc.size.y, 0.001f, (F32)FB_YRES, &tweakConvertY, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rotate Yaw", &rc.rot.x, -2.0f * M_PI, 2.0f * M_PI, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rotate Pitch", &rc.rot.y, -M_PI, M_PI, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Rotate Roll", &rc.rot.z, -2.0f * M_PI, 2.0f * M_PI, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Color \001Red", &rc.r, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Color \002Green", &rc.g, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Color \003Blue", &rc.b, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Color \004Alpha", &rc.a, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 
     U8* pVar = (U8*)&rc.size.z;
-    zAUTOTWEAK(prefix, "Debug Area", pVar, 0, 1, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Debug Area", pVar, 0, 1, NULL, NULL, DTF_BUFFER);
 }
 
 }
@@ -526,8 +526,8 @@ void widget::add_common_tweaks(const char*, const char* object_prefix)
 
     *buffer = '\0';
     char* prefix = name;
-    zAUTOTWEAK(prefix, "Visible", &flag.visible, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Enabled", &flag.enabled, 0, 0, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Visible", &flag.visible, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Enabled", &flag.enabled, 0, 0, NULL, NULL, DTF_BUFFER);
 }
 
 void widget::add_tweaks()
@@ -535,14 +535,14 @@ void widget::add_tweaks()
     char name[128];
     sprintf(name, "HUD|%s|%s", category(), xSTAssetName((void*)a));
     static tweak_callback cb_explode = tweak_callback::create_expand(on_expand);
-    xTWEAK_BRANCH(name, &cb_explode, this, 2);
+    xTWEAK_BRANCH(name, &cb_explode, this, DTF_BUFFER);
 }
 
 void widget::explode_tweaks()
 {
     char type_prefix[64], name[128];
     sprintf(name, "HUD|%s|%s", category(), xSTAssetName((void*)a));
-    xTWEAK_BRANCH(name, NULL, NULL, 2);
+    xTWEAK_BRANCH(name, NULL, NULL, DTF_BUFFER);
 
     sprintf(type_prefix, "HUD|%s|\001Globals|", category());
     strcat(name, "|");

@@ -724,7 +724,7 @@ static void _OnExpandListAllTypes(const tweak_info&)
                 char prefix[512];
 
                 sprintf(prefix, "NPC OLD|List All Types|%s", xSTAssetName(data->id));
-                xTWEAK_BOOL(prefix, &data->npc_selection, &logDebugInfoCB, data, 2);
+                xTWEAK_BOOL(prefix, &data->npc_selection, &logDebugInfoCB, data, DTF_BUFFER);
 
                 sprintf(prefix, "NPC OLD|Bones-N-Verts|%s|%s|%s|", ((zNPCCommon*)data)->get_type_name(), xSTAssetName(data->id), "Bones-N-Verts");
 
@@ -734,13 +734,13 @@ static void _OnExpandListAllTypes(const tweak_info&)
 
                 static tweak_callback cb_show_vertex = tweak_callback::create(on_change_show_vertex, on_select_debug_me);
 
-                zAUTOTWEAK(prefix, "Active Model", &gEnt_ActiveModel, 0, 127, &cb_active_model, data, 2);
+                zAUTOTWEAK(prefix, "Active Model", &gEnt_ActiveModel, 0, 127, &cb_active_model, data, DTF_BUFFER);
 
-                zAUTOTWEAK(prefix, "Show Bone", &gEnt_ShowBone, -1, (S32)data->model->BoneCount, &cb_debug_me, data, 2);
-                zAUTOTWEAK(prefix, "Show Bone Pos", &gEnt_ShowBoneLoc, 0, 0, &cb_debug_me, data, 3);
+                zAUTOTWEAK(prefix, "Show Bone", &gEnt_ShowBone, -1, (S32)data->model->BoneCount, &cb_debug_me, data, DTF_BUFFER);
+                zAUTOTWEAK(prefix, "Show Bone Pos", &gEnt_ShowBoneLoc, 0, 0, &cb_debug_me, data, DTF_READ_ONLY | DTF_BUFFER);
 
-                zAUTOTWEAK(prefix, "Show Vertex", &gEnt_ShowVertex, -1, 0x7FFF, &cb_show_vertex, data, 2);
-                zAUTOTWEAK(prefix, "Vertex Pos", &gEnt_ShowVertexLoc, 0, 0, &cb_debug_me, data, 3);
+                zAUTOTWEAK(prefix, "Show Vertex", &gEnt_ShowVertex, -1, 0x7FFF, &cb_show_vertex, data, DTF_BUFFER);
+                zAUTOTWEAK(prefix, "Vertex Pos", &gEnt_ShowVertexLoc, 0, 0, &cb_debug_me, data, DTF_READ_ONLY | DTF_BUFFER);
             }
         }
     }
@@ -778,13 +778,13 @@ static void _OnExpandBonesNVerts(const tweak_info&)
 
                 static tweak_callback cb_show_vertex = tweak_callback::create(on_change_show_vertex, on_select_debug_me);
 
-                zAUTOTWEAK(prefix, "Active Model", &gEnt_ActiveModel, 0, 127, &cb_active_model, data, 2);
+                zAUTOTWEAK(prefix, "Active Model", &gEnt_ActiveModel, 0, 127, &cb_active_model, data, DTF_BUFFER);
 
-                zAUTOTWEAK(prefix, "Show Bone", &gEnt_ShowBone, -1, (S32)data->model->BoneCount, &cb_debug_me, data, 2);
-                zAUTOTWEAK(prefix, "Show Bone Pos", &gEnt_ShowBoneLoc, 0, 0, &cb_debug_me, data, 3);
+                zAUTOTWEAK(prefix, "Show Bone", &gEnt_ShowBone, -1, (S32)data->model->BoneCount, &cb_debug_me, data, DTF_BUFFER);
+                zAUTOTWEAK(prefix, "Show Bone Pos", &gEnt_ShowBoneLoc, 0, 0, &cb_debug_me, data, DTF_READ_ONLY | DTF_BUFFER);
 
-                zAUTOTWEAK(prefix, "Show Vertex", &gEnt_ShowVertex, -1, 0x7FFF, &cb_show_vertex, data, 2);
-                zAUTOTWEAK(prefix, "Vertex Pos", &gEnt_ShowVertexLoc, 0, 0, &cb_debug_me, data, 3);
+                zAUTOTWEAK(prefix, "Show Vertex", &gEnt_ShowVertex, -1, 0x7FFF, &cb_show_vertex, data, DTF_BUFFER);
+                zAUTOTWEAK(prefix, "Vertex Pos", &gEnt_ShowVertexLoc, 0, 0, &cb_debug_me, data, DTF_READ_ONLY | DTF_BUFFER);
             }
         }
     }
@@ -807,9 +807,9 @@ void zNPCMgr::ScenePostInit()
             npctype->setup();
     }
 
-    xTWEAK_MESSAGE("NPC OLD|List All Types|Expand", (const char*)NULL, &listAllTypeTweakCB, NULL, 2);
-    xTWEAK_MESSAGE("NPC OLD|List All Types|Toggle All", (const char*)NULL, &listAllToggleTweakCB, NULL, 2);
-    xTWEAK_MESSAGE("NPC OLD|Bones-N-Verts|Expand", (const char*)NULL, &bonesNVertsTweakCB, NULL, 2);
+    xTWEAK_MESSAGE("NPC OLD|List All Types|Expand", (const char*)NULL, &listAllTypeTweakCB, NULL, DTF_BUFFER);
+    xTWEAK_MESSAGE("NPC OLD|List All Types|Toggle All", (const char*)NULL, &listAllToggleTweakCB, NULL, DTF_BUFFER);
+    xTWEAK_MESSAGE("NPC OLD|Bones-N-Verts|Expand", (const char*)NULL, &bonesNVertsTweakCB, NULL, DTF_BUFFER);
 
     for (en_npctyp type = NPC_TYPE_UNKNOWN; type < NPC_TYPE_COUNT; ((S32&)type)++) {
         if (instanceCount[type] > 0) {
@@ -839,7 +839,7 @@ void zNPCMgr::ScenePostInit()
                     while (animNext) {
                         char prefix[512];
                         sprintf(prefix, "NPC OLD|Anim Viewer|%s|%s", xSTAssetName(data->id), animNext->Name);
-                        xTWEAK_MESSAGE(prefix, "GO!", &animViewerTestCB, data, 2);
+                        xTWEAK_MESSAGE(prefix, "GO!", &animViewerTestCB, data, DTF_BUFFER);
 
                         animNext = animNext->Next;
                     }

@@ -381,13 +381,13 @@ U32 zPlayerConstrainer::PositionOOB(OOBExtent& extent, const xMat4x3& camMat, F3
 #if DEBUG || RELEASE
 void zPlayerConstrainer::SetupTweaks(const char* prefix)
 {
-    zAUTOTWEAK(prefix, "Constraints|Near Wall", &sDefaultNearWall, 0.1f, 20.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Far Wall", &sDefaultFarWall, 0.1f, 100.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Debug Render", &sDebugRender, 0, 1, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Player Disable", &sPlayerDisable, 0, 1, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Camera Disable", &sCameraDisable, 0, 1, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Player Radius (for rail camera motion)", &cPlayerRadius, 0.0f, 3.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Camera Margin Angle", &cCamMotionMarginAngle, 0.0f, 15.0f, &cb_tweak_convert_degrees, NULL, 2);
-    zAUTOTWEAK(prefix, "Constraints|Player Margin Angle", &cPlayerMotionMarginAngle, 0.0f, 15.0f, &cb_tweak_convert_degrees, NULL, 2);
+    zAUTOTWEAK(prefix, "Constraints|Near Wall", &sDefaultNearWall, 0.1f, 20.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Far Wall", &sDefaultFarWall, 0.1f, 100.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Debug Render", &sDebugRender, 0, 1, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Player Disable", &sPlayerDisable, 0, 1, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Camera Disable", &sCameraDisable, 0, 1, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Player Radius (for rail camera motion)", &cPlayerRadius, 0.0f, 3.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Camera Margin Angle", &cCamMotionMarginAngle, 0.0f, 15.0f, &cb_tweak_convert_degrees, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Constraints|Player Margin Angle", &cPlayerMotionMarginAngle, 0.0f, 15.0f, &cb_tweak_convert_degrees, NULL, DTF_BUFFER);
 }
 #endif

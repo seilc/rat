@@ -161,9 +161,9 @@ void zUICustomDescriptionScroller::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|Text Scroll Speed", baseName);
-    xTWEAK(buffer, &DESCRIPTION_SCROLLER_SPEED, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &DESCRIPTION_SCROLLER_SPEED, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Text Scroll Extra Chars", baseName);
-    xTWEAK(buffer, &DESCRIPTION_SCROLLER_FADE_CHARS, 0, 50, NULL, NULL, 0x2);
+    xTWEAK(buffer, &DESCRIPTION_SCROLLER_FADE_CHARS, 0, 50, NULL, NULL, DTF_BUFFER);
 }
 #endif
 
@@ -244,13 +244,13 @@ void zUICustomMapScroller::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|Scroll Acceleration", baseName);
-    xTWEAK(buffer, &MAP_SCROLLER_ACCELERATION, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &MAP_SCROLLER_ACCELERATION, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Max Scroll Speed", baseName);
-    xTWEAK(buffer, &MAP_SCROLLER_MAX_SPEED, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &MAP_SCROLLER_MAX_SPEED, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Slow Scroll Speed", baseName);
-    xTWEAK(buffer, &MAP_SCROLLER_SLOW_SPEED, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &MAP_SCROLLER_SLOW_SPEED, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Slow Distance", baseName);
-    xTWEAK(buffer, &MAP_SCROLLER_SLOW_DISTANCE, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &MAP_SCROLLER_SLOW_DISTANCE, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 
@@ -306,6 +306,6 @@ void zUICustomNumberScroller::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|Scroll Switch Time", baseName);
-    xTWEAK(buffer, &NUMBER_SCROLLER_SWITCH_TIME, 0.0001f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &NUMBER_SCROLLER_SWITCH_TIME, 0.0001f, 1000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif

@@ -445,10 +445,10 @@ RpAtomic* zFXGooRenderAtomic(RpAtomic* atomic)
         for (S32 a = 0; a < MAX_GOO_INSTANCES; a++, goo++) {
             if (goo->atomic) {
                 sprintf(str_buf, "%sGoo #%d Center", "Goo|", a);
-                xTWEAK_VEC3(str_buf, &goo->center, NULL, NULL, 3);
+                xTWEAK_VEC3(str_buf, &goo->center, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
 
                 sprintf(str_buf, "%sGoo #%d Alpha", "Goo|", a);
-                xTWEAK(str_buf, &goo->alpha, 0.0f, 1.0f, NULL, NULL, 3);
+                xTWEAK(str_buf, &goo->alpha, 0.0f, 1.0f, NULL, NULL, DTF_READ_ONLY | DTF_BUFFER);
             }
         }
 

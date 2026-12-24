@@ -101,8 +101,8 @@ void zRaftTrack::addTweaks()
 
     asset_type& a = (asset_type&)*asset;
 
-    zAUTOTWEAK(prefix, "Minimum Speed", &a.minSpeed, 0.0f, 1000.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Normal Speed", &a.normSpeed, 0.0f, 1000.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Maximum Speed", &a.maxSpeed, 0.0f, 1000.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Minimum Speed", &a.minSpeed, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Normal Speed", &a.normSpeed, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Maximum Speed", &a.maxSpeed, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif

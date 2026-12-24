@@ -201,7 +201,7 @@ void zUIMgrInit(zScene* s)
         sprintf(name, "Widgets|UI|%s|%s", zUIMgrGetTypeName(uiElements[i]), xSceneID2Name(xglobals->sceneCur, uiElements[i]->GetAsset()->id));
         uiCallbacks = tweak_callback::create_expand(OnExpandTweaks);
         uiCallbacks.on_update = OnUpdateTweak;
-        xTWEAK_BRANCH(name, &uiCallbacks, uiElements[i], 0x2);
+        xTWEAK_BRANCH(name, &uiCallbacks, uiElements[i], DTF_BUFFER);
     }
 
     S32 count = xSTAssetCountByType('UIM ');
@@ -210,7 +210,7 @@ void zUIMgrInit(zScene* s)
         char name[128];
         sprintf(name, "Widgets|UI Motion|%s", xSceneID2Name(xglobals->sceneCur, asset->id));
         static tweak_callback uimotionCallbacks = tweak_callback::create_expand(zUI_ExpandMotionTweaks);
-        xTWEAK_BRANCH(name, &uimotionCallbacks, asset, 0x2);
+        xTWEAK_BRANCH(name, &uimotionCallbacks, asset, DTF_BUFFER);
     }
 #endif
 }

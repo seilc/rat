@@ -90,8 +90,8 @@ void zUICustomCheckpoints::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|Hit Checkpoints", baseName);
-    xTWEAK(buffer, &sceneCheckPointHit, 0, 100, NULL, NULL, 0x2);
+    xTWEAK(buffer, &sceneCheckPointHit, 0, 100, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Total Checkpoints", baseName);
-    xTWEAK(buffer, &sceneCheckPointTotal, 0, 100, NULL, NULL, 0x2);
+    xTWEAK(buffer, &sceneCheckPointTotal, 0, 100, NULL, NULL, DTF_BUFFER);
 }
 #endif

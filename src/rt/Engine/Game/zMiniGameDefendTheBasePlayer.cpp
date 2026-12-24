@@ -207,8 +207,8 @@ void zMiniGameDefendTheBasePlayer::SetupTweaks()
     char* prefix = ZMINIGAME_TYPE_PREFIX;
     char buf[128];
     sprintf(buf, "%s|Defend the Base|Shot Speed", prefix);
-    xTWEAK(buf, &SHOT_SPEED, 0.0f, 100.0f, NULL, NULL, 0x2);
+    xTWEAK(buf, &SHOT_SPEED, 0.0f, 100.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buf, "%s|Defend the Base|Player Turn Speed", prefix);
-    xTWEAK(buf, &PLAYER_TURN_SPEED, 0.0f, 2.0f * M_PI, NULL, NULL, 0x2);
+    xTWEAK(buf, &PLAYER_TURN_SPEED, 0.0f, 2.0f * M_PI, NULL, NULL, DTF_BUFFER);
 }
 #endif

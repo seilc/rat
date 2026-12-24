@@ -89,9 +89,9 @@ inline void zFrag_CheckDuplicateModel(const zFrag*)
 #if DEBUG || RELEASE
 void zFrag_Throttler_AddTweaks(const char* prefix)
 {
-    zAUTOTWEAK(prefix, "Max Frags", &cFragThrottleCeiling, 15, MAX_FRAGS, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Threshold Percent", &cFragThrottleThresholdPercent, 0.1f, 1.0f, NULL, NULL, 2);
-    xAUTOTWEAK_VAR(prefix, sNumActiveFrags, 0, MAX_FRAGS, NULL, NULL, 1, true);
+    zAUTOTWEAK(prefix, "Max Frags", &cFragThrottleCeiling, 15, MAX_FRAGS, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Threshold Percent", &cFragThrottleThresholdPercent, 0.1f, 1.0f, NULL, NULL, DTF_BUFFER);
+    xAUTOTWEAK_VAR(prefix, sNumActiveFrags, 0, MAX_FRAGS, NULL, NULL, DTF_READ_ONLY, true);
 }
 #endif
 

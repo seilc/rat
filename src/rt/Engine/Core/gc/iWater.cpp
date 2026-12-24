@@ -371,20 +371,20 @@ void iWaterSceneEnter(RpWorld*)
         sprintf(pfx, "FX|GC Water|Layer %d", i);
 
         sprintf(str, "%s|U", pfx);
-        xTWEAK(str, &bp->u, 0.0f, 1.0f, NULL, NULL, 0x2);
+        xTWEAK(str, &bp->u, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
         sprintf(str, "%s|V", pfx);
-        xTWEAK(str, &bp->v, 0.0f, 1.0f, NULL, NULL, 0x2);
+        xTWEAK(str, &bp->v, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(str, "%s| U scale", pfx);
-        xTWEAK(str, &bp->us, -5.0f, 5.0f, NULL, NULL, 0x2);
+        xTWEAK(str, &bp->us, -5.0f, 5.0f, NULL, NULL, DTF_BUFFER);
         sprintf(str, "%s| V scale", pfx);
-        xTWEAK(str, &bp->vs, -5.0f, 5.0f, NULL, NULL, 0x2);
+        xTWEAK(str, &bp->vs, -5.0f, 5.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(str, "%s|Scale", pfx);
-        xTWEAK(str, &bp->scale, -16.0f, 16.0f, NULL, NULL, 0x2);
+        xTWEAK(str, &bp->scale, -16.0f, 16.0f, NULL, NULL, DTF_BUFFER);
 
         sprintf(str, "%s|Alpha", pfx);
-        xTWEAK(str, &bp->alpha, 0, 255, NULL, NULL, 0x2);
+        xTWEAK(str, &bp->alpha, 0, 255, NULL, NULL, DTF_BUFFER);
     }
 #endif
 

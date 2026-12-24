@@ -391,27 +391,27 @@ void zVent::addTweaks()
 
     _auto_tweak_branch(prefix, "", &cbHilight, this, 0);
 
-    zAUTOTWEAK_FLAG(prefix, "Boulder Destroy", &a.flags, k_ZVENT_BOULDER_DESTROY, NULL, NULL, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "Damage Spongeball", &a.flags, k_ZVENT_DAMAGE_SPONGEBALL, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Boulder influence", &a.boulderInfluence, 0.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Direction \001yaw", &a.dir.x, -1000.0f, 1000.0f, &cbMoveDir, this, 0x2);
-    zAUTOTWEAK(prefix, "Direction \002pitch", &a.dir.y, -1000.0f, 1000.0f, &cbMoveDir, this, 0x2);
-    zAUTOTWEAK(prefix, "Direction roll", &a.dir.z, -1000.0f, 1000.0f, &cbMoveDir, this, 0x2);
-    zAUTOTWEAK(prefix, "Location ", &a.loc, 0, 0, &cbMove, this, 0x2);
-    zAUTOTWEAK(prefix, "Bounds|lowerLeftX", &a.lowerLeftX, -1000.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Bounds|lowerLeftY", &a.lowerLeftY, -1000.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Bounds|lowerLeftZ", &a.lowerLeftZ, -1000.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Bounds|upperRight", &a.upperRight, 0, 0, NULL, NULL, 0x2);
-    zAUTOTWEAK_FLAG(prefix, "Timer|built in timers used ", &a.flags, k_ZVENT_USE_TIMERS, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Timer|idle time", &a.idleTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Timer|warning time", &a.warnTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Timer|damage time", &a.damageTime, 0.0f, 1000.0f, NULL, NULL, 0x2);
-    zAUTOTWEAK(prefix, "Damage Points", &a.damagePoints, 0, 100, NULL, NULL, 0x2);
+    zAUTOTWEAK_FLAG(prefix, "Boulder Destroy", &a.flags, k_ZVENT_BOULDER_DESTROY, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "Damage Spongeball", &a.flags, k_ZVENT_DAMAGE_SPONGEBALL, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Boulder influence", &a.boulderInfluence, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Direction \001yaw", &a.dir.x, -1000.0f, 1000.0f, &cbMoveDir, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Direction \002pitch", &a.dir.y, -1000.0f, 1000.0f, &cbMoveDir, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Direction roll", &a.dir.z, -1000.0f, 1000.0f, &cbMoveDir, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Location ", &a.loc, 0, 0, &cbMove, this, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Bounds|lowerLeftX", &a.lowerLeftX, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Bounds|lowerLeftY", &a.lowerLeftY, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Bounds|lowerLeftZ", &a.lowerLeftZ, -1000.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Bounds|upperRight", &a.upperRight, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_FLAG(prefix, "Timer|built in timers used ", &a.flags, k_ZVENT_USE_TIMERS, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Timer|idle time", &a.idleTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Timer|warning time", &a.warnTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Timer|damage time", &a.damageTime, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Damage Points", &a.damagePoints, 0, 100, NULL, NULL, DTF_BUFFER);
     {
         char _buffer[128];
         strcpy(_buffer, prefix);
         strcat(_buffer, "State");
-        xTWEAK_SELECT(_buffer, (U32*)&state, (const char**)zVentStateNames, zVentStateValues, eVentStateMax, NULL, NULL, 0x2);
+        xTWEAK_SELECT(_buffer, (U32*)&state, (const char**)zVentStateNames, zVentStateValues, eVentStateMax, NULL, NULL, DTF_BUFFER);
     }
 }
 #endif

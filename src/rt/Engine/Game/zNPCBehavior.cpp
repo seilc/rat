@@ -109,13 +109,13 @@ void move::add_tweaks(const char* prefix)
 {
     char buffer[1024];
     sprintf(buffer, "%sMaxSpeed", prefix);
-    xTWEAK(buffer, &move_speed, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &move_speed, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%sMinSpeed", prefix);
-    xTWEAK(buffer, &min_speed, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &min_speed, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%sTurnSpeed", prefix);
-    xTWEAK(buffer, &turn_speed, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &turn_speed, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%sAcceleration", prefix);
-    xTWEAK(buffer, &acceleration, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &acceleration, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif
 

@@ -77,20 +77,20 @@ void zUICustomStatic::AddTweaks(const char* baseName)
 {
     char buffer[128];
     sprintf(buffer, "%s|Min Off Timer", baseName);
-    xTWEAK(buffer, &STATIC_MIN_OFF_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_MIN_OFF_TIME, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Max Off Timer", baseName);
-    xTWEAK(buffer, &STATIC_MAX_OFF_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_MAX_OFF_TIME, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Fade In Timer", baseName);
-    xTWEAK(buffer, &STATIC_FADE_IN_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_FADE_IN_TIME, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Min On Timer", baseName);
-    xTWEAK(buffer, &STATIC_MIN_ON_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_MIN_ON_TIME, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Max On Timer", baseName);
-    xTWEAK(buffer, &STATIC_MAX_ON_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_MAX_ON_TIME, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Fade Out Timer", baseName);
-    xTWEAK(buffer, &STATIC_FADE_OUT_TIME, 0.0f, 1000.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_FADE_OUT_TIME, 0.0f, 1000.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|UV Strength", baseName);
-    xTWEAK(buffer, &STATIC_UV_STRENGTH, 0.0f, 1.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_UV_STRENGTH, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     sprintf(buffer, "%s|Alpha", baseName);
-    xTWEAK(buffer, &STATIC_ALPHA, 0.0f, 255.0f, NULL, NULL, 0x2);
+    xTWEAK(buffer, &STATIC_ALPHA, 0.0f, 255.0f, NULL, NULL, DTF_BUFFER);
 }
 #endif

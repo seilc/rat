@@ -384,7 +384,7 @@ void zCameraCurve::Follower::DebugRender()
 
 void zCameraCurve::AddTweaks(const char* prefix)
 {
-    zAUTOTWEAK(prefix, "Force Blend Completion", &sForceBlendCompletion, 0, 1, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Force Blend Completion", &sForceBlendCompletion, 0, 1, NULL, NULL, DTF_BUFFER);
 }
 
 #if DEBUG || RELEASE
@@ -402,18 +402,18 @@ void zCameraCurve::Follower::bead_tweak_close(const tweak_info&)
 void zCameraCurve::Follower::AddTweaks()
 {
     static tweak_callback bead_tweak_cb = tweak_callback::create_expand(bead_tweak_open, bead_tweak_close);
-    xTWEAK_BRANCH("Camera|Bead", &bead_tweak_cb, NULL, 4);
+    xTWEAK_BRANCH("Camera|Bead", &bead_tweak_cb, NULL, DTF_NO_LOAD);
     static char* prefix = "Camera|";
     BeadInfo& Bead = sTweakedBead;
 
-    xAUTOTWEAK_VAR(prefix, Bead.mDistanceScale, 0.0f, 4.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mFarWallScale, 0.0f, 4.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mNearWallScale, 0.0f, 4.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mPitchOffset, -90.0f, 90.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mLeadOffset, -50.0f, 50.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mYOffset, -20.0f, 20.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mTargetRadius, 0.5f, 100.0f, NULL, NULL, 4, true);
-    xAUTOTWEAK_VAR(prefix, Bead.mTargetMarginAngle, -90.0f, 90.0f, NULL, NULL, 4, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mDistanceScale, 0.0f, 4.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mFarWallScale, 0.0f, 4.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mNearWallScale, 0.0f, 4.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mPitchOffset, -90.0f, 90.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mLeadOffset, -50.0f, 50.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mYOffset, -20.0f, 20.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mTargetRadius, 0.5f, 100.0f, NULL, NULL, DTF_NO_LOAD, true);
+    xAUTOTWEAK_VAR(prefix, Bead.mTargetMarginAngle, -90.0f, 90.0f, NULL, NULL, DTF_NO_LOAD, true);
 }
 #endif
 

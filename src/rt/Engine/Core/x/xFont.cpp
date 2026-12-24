@@ -1391,7 +1391,7 @@ void log_cache(bool hit)
         xTWEAK("Text System|Cache Hits", &hits, 0, 0, NULL, NULL, 0);
         xTWEAK("Text System|Cache Misses", &misses, 0, 0, NULL, NULL, 0);
         static const tweak_callback cb_percent = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, on_update_percent };
-        xTWEAK_MESSAGE("Text System|Cache Success", percent, &cb_percent, NULL, 0x1);
+        xTWEAK_MESSAGE("Text System|Cache Success", percent, &cb_percent, NULL, DTF_READ_ONLY);
     }
     if (hit) hits++;
     else misses++;

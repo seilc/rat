@@ -30,13 +30,13 @@ void zEntTriggerSceneEnter()
 {
 #if DEBUG || RELEASE
     char prefix[256] = "Triggers|";
-    zAUTOTWEAK(prefix, "Draw all", &gDrawAllTriggers, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Draw No Enter Volumes", &gDrawNoEnterVolumes, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Draw Jump Volumes", &gDrawJumpVolumes, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Draw Height Volumes", &gDrawHeightVolumes, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Draw Slow Collision Volumes", &gDrawSlowCollisionVolumes, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Draw all the rest", &gDrawAllTheRest, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "Draw NPC Death Volumes", &gDrawNPCDeathVolumes, 0, 0, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "Draw all", &gDrawAllTriggers, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Draw No Enter Volumes", &gDrawNoEnterVolumes, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Draw Jump Volumes", &gDrawJumpVolumes, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Draw Height Volumes", &gDrawHeightVolumes, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Draw Slow Collision Volumes", &gDrawSlowCollisionVolumes, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Draw all the rest", &gDrawAllTheRest, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "Draw NPC Death Volumes", &gDrawNPCDeathVolumes, 0, 0, NULL, NULL, DTF_BUFFER);
 #endif
 }
 

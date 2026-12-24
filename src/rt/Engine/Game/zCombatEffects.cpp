@@ -647,10 +647,10 @@ void add_decal_tweaks(const char* prefix, decal_data& decal)
 {
     static char* emitter_labels[] = { "Attack Splash" };
 
-    zAUTOTWEAK(prefix, "size", &decal.size, 0.0f, 100.0f, NULL, NULL, 2);
-    zAUTOTWEAK_SELECT(prefix, "emitter", &decal.emitter, (const char**)emitter_labels, NULL, ARRAY_LENGTH(emitter_labels), NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "index-first", &decal.first, 0, 255, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "index-last", &decal.last, 0, 255, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "size", &decal.size, 0.0f, 100.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK_SELECT(prefix, "emitter", &decal.emitter, (const char**)emitter_labels, NULL, ARRAY_LENGTH(emitter_labels), NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "index-first", &decal.first, 0, 255, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "index-last", &decal.last, 0, 255, NULL, NULL, DTF_BUFFER);
 }
 
 void add_effect_tweaks()
@@ -857,16 +857,16 @@ void add_spiral_ribbon_tweaks(spiral_config& cfg, const char* debug_name)
     char prefix[128];
     sprintf(prefix, "Combat|Effects|Spiral Ribbon|%s|", debug_name);
 
-    zAUTOTWEAK(prefix, "duration", &cfg.duration, 0.0f, 5.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "offset", &cfg.offset, 0, 0, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "freq", &cfg.freq, 0.0f, 50.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "radius_inner", &cfg.radius_inner, 0.0f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "radius_outer", &cfg.radius_outer, 0.0f, 10.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "orient", &cfg.orient, -M_PI, M_PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "ang_offset", &cfg.ang_offset, 0.0f, 2.0f * M_PI, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "fade", &cfg.fade, 0.0f, 1.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "taper", &cfg.taper, 0.0f, 1.0f, NULL, NULL, 2);
-    zAUTOTWEAK(prefix, "rate", &cfg.rate, 0.0f, 500.0f, NULL, NULL, 2);
+    zAUTOTWEAK(prefix, "duration", &cfg.duration, 0.0f, 5.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "offset", &cfg.offset, 0, 0, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "freq", &cfg.freq, 0.0f, 50.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "radius_inner", &cfg.radius_inner, 0.0f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "radius_outer", &cfg.radius_outer, 0.0f, 10.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "orient", &cfg.orient, -M_PI, M_PI, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "ang_offset", &cfg.ang_offset, 0.0f, 2.0f * M_PI, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "fade", &cfg.fade, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "taper", &cfg.taper, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
+    zAUTOTWEAK(prefix, "rate", &cfg.rate, 0.0f, 500.0f, NULL, NULL, DTF_BUFFER);
 #endif
 }
 

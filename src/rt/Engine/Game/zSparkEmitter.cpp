@@ -52,7 +52,7 @@ void zSparkEmitterAsset::AddTweaks(const char* prefix)
     xAUTOTWEAK_VAR(prefix, light.up, 0.0f, 10.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, light.max, 0.0f, 100000.0f, NULL, NULL, 0, true);
     xAUTOTWEAK_VAR(prefix, light.down, 0.0f, 10.0f, NULL, NULL, 0, true);
-    xAUTOTWEAK_VAR(prefix, soundAsset, 0, 0, NULL, NULL, 1, true);
+    xAUTOTWEAK_VAR(prefix, soundAsset, 0, 0, NULL, NULL, DTF_READ_ONLY, true);
 }
 #endif
 
@@ -128,7 +128,7 @@ void zSparkEmitter::Load(zSparkEmitterAsset* asset)
     char buffer[256];
     sprintf(buffer, "%s|%s", defaultTweakPrefix, xSceneID2Name(xglobals->sceneCur, id));
     static tweak_callback tweakCallback = tweak_callback::create_expand(AddTweaks);
-    xTWEAK_BRANCH(buffer, &tweakCallback, this, 0x2);
+    xTWEAK_BRANCH(buffer, &tweakCallback, this, DTF_BUFFER);
 #endif
 }
 

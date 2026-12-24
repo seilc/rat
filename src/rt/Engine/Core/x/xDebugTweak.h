@@ -46,6 +46,22 @@ struct tweak_callback
     { tweak_callback cb = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, convert_mem_to_tweak, convert_tweak_to_mem }; return cb; }
 };
 
+// tweak_info::flags
+enum
+{
+    // GUESSED NAMES, except DTF_BUFFER
+    DTF_READ_ONLY = 0x1,
+    DTF_BUFFER = 0x2,
+    DTF_NO_LOAD = 0x4,
+    DTF_NO_SCALE_NAME = 0x8,
+    DTF_NO_SCALE_VALUE = 0x10,
+    DTF_CHECKED = 0x20,
+    DTF_EXPANDED = 0x100,
+    DTF_ERASED = 0x200,
+    DTF_SELECTED = 0x400,
+    DTF_CHANGED = 0x800
+};
+
 struct tweak_info
 {
     substr name;
@@ -138,15 +154,15 @@ void xDebugAddSelectTweak(const char* name, S16* v, const char** labels, const S
 void xDebugAddSelectTweak(const char* name, S8* v, const char** labels, const S8* values, U32 labels_size, const tweak_callback* cb, void* context, U32 flags);
 void xDebugAddSelectTweak(const char* name, U32* v, const char** labels, const U32* values, U32 labels_size, const tweak_callback* cb, void* context, U32 flags);
 void xDebugAddSelectTweak(const char* name, U16* v, const char** labels, const U16* values, U32 labels_size, const tweak_callback* cb, void* context, U32 flags);
-void xDebugAddSelectTweak(const char* name, U8* v, const char** labels, const U8* values, U32 labels_size, const tweak_callback* cb = NULL, void* context = NULL, U32 flags = 0x2);
+void xDebugAddSelectTweak(const char* name, U8* v, const char** labels, const U8* values, U32 labels_size, const tweak_callback* cb = NULL, void* context = NULL, U32 flags = DTF_BUFFER);
 void xDebugAddSelectTweak(const char* name, F32* v, const char** labels, const F32* values, U32 labels_size, const tweak_callback* cb, void* context, U32 flags);
-void xDebugAddFlagTweak(const char* name, U32* v, U32 mask, const tweak_callback* cb = NULL, void* context = NULL, U32 flags = 0x2);
+void xDebugAddFlagTweak(const char* name, U32* v, U32 mask, const tweak_callback* cb = NULL, void* context = NULL, U32 flags = DTF_BUFFER);
 void xDebugAddFlagTweak(const char* name, U16* v, U16 mask, const tweak_callback* cb, void* context, U32 flags); // UNUSED
 void xDebugAddFlagTweak(const char* name, U8* v, U8 mask, const tweak_callback* cb, void* context, U32 flags);
 U32 xDebugCountChildTweaks(const tweak_info& info);
 void xDebugAddTweak(const char* name, xVec3* v, const tweak_callback* cb, void* context, U32 flags);
 void xDebugAddTweak(const char* name, xColor* v, const tweak_callback* cb, void* context, U32 flags);
-void xDebugAddBranchTweak(const char* name, const tweak_callback* cb, void* context, U32 flags = 0x2);
+void xDebugAddBranchTweak(const char* name, const tweak_callback* cb, void* context, U32 flags = DTF_BUFFER);
 void xDebugAddTweak(const char* name, bool* v, const tweak_callback* cb, void* context, U32 flags);
 void xDebugAddTweak(const char* name, const char* message, const tweak_callback* cb, void* context, U32 flags);
 
@@ -274,7 +290,7 @@ inline void xDebugAddTweak(const char*, const S32*, S32, S32, const tweak_callba
 inline void xDebugAddTweak(const char*, const U32*, U32, U32, const tweak_callback*, void*, U32) {}
 inline void xDebugAddTweak(const char*, const U8*, U8, U8, const tweak_callback*, void*, U32) {}
 inline void xDebugAddTweak(const char*, const F32*, F32, F32, const tweak_callback*, void*, U32) {}
-inline void xDebugAddBranchTweak(const char*, const tweak_callback*, void*, U32 = 0x2) {}
+inline void xDebugAddBranchTweak(const char*, const tweak_callback*, void*, U32 = DTF_BUFFER) {}
 
 inline void xDebugRemoveTweak(const char*) {}
 inline void xDebugRemoveTweaks(const char*, xDebugRemoveTweaksCallback = NULL, void* = NULL) {}

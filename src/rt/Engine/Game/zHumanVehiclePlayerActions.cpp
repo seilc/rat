@@ -73,13 +73,13 @@ void zHumanVehiclePlayerDrive::AddTweaks()
 
     for (S32 i = 0; i < NUM_DRIVE_SURFACES; i++) {
         sprintf(buffer, "Player|Human Vehicle|Surfaces|%c: %s Slide Threshold", 'A' + i, surfaceNames[i]);
-        xTWEAK(buffer, &surfaceDescriptors[i].slideThreshold, 0.0f, 50.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &surfaceDescriptors[i].slideThreshold, 0.0f, 50.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "Player|Human Vehicle|Surfaces|%c: %s Traction Static", 'A' + i, surfaceNames[i]);
-        xTWEAK(buffer, &surfaceDescriptors[i].staticTraction, 0.0f, 1.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &surfaceDescriptors[i].staticTraction, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "Player|Human Vehicle|Surfaces|%c: %s Traction Sliding", 'A' + i, surfaceNames[i]);
-        xTWEAK(buffer, &surfaceDescriptors[i].slidingTraction, 0.0f, 1.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &surfaceDescriptors[i].slidingTraction, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
         sprintf(buffer, "Player|Human Vehicle|Surfaces|%c: %s Top Speed Factor", 'A' + i, surfaceNames[i]);
-        xTWEAK(buffer, &surfaceDescriptors[i].topSpeedFactor, 0.0f, 1.0f, NULL, NULL, 2);
+        xTWEAK(buffer, &surfaceDescriptors[i].topSpeedFactor, 0.0f, 1.0f, NULL, NULL, DTF_BUFFER);
     }
 
     xTWEAK_BOOL("Player|Human Vehicle|Is Sliding", &isSliding, NULL, NULL, 0);

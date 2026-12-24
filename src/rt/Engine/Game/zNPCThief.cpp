@@ -69,7 +69,7 @@ void zNPCThief::AddTweaks(const char* branchString)
     char buffer[256];
 
     sprintf(buffer, "%s|tolga", branchString);
-    xTWEAK(buffer, &tolga, 0, 10, NULL, NULL, 2);
+    xTWEAK(buffer, &tolga, 0, 10, NULL, NULL, DTF_BUFFER);
 }
 #endif
 
