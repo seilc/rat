@@ -1080,7 +1080,7 @@ static RpCollisionTriangle* shadowCacheEnvCB(RpIntersection*, RpWorldSector*, Rp
     if (tri->normal.y < context->minNormY)
         return tri;
 
-    if (sShadowCollJSP && !(((xClumpCollBSPTriangle*)tri->index)->flags & 0x8))
+    if (sShadowCollJSP && !(((xClumpCollBSPTriangle*)tri->index)->flags & k_XCLUMPCOLL_VISIBLE))
         return tri;
 
     xShadowPoly* poly = &cache->poly[cache->polyCount];
@@ -1924,7 +1924,7 @@ void xShadowManager_Render()
     xASSERT_L(5653, ARRAY_LENGTH(cacheUsed) >= SHADOW_CACHE_MAX);
 
     old_xClumpColl_FilterFlags = xClumpColl_FilterFlags;
-    xClumpColl_FilterFlags |= 0x20;
+    xClumpColl_FilterFlags |= k_XCLUMPCOLL_SHADOW;
 
     for (i = SHADOW_CACHE_MAX; i < sMgrCount; i++) {
         sMgrList[i].cache = NULL;

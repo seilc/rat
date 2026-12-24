@@ -3,6 +3,11 @@
 
 #include "xEnt.h"
 
+// xEntDrive::flags
+// GUESSED NAMES
+#define k_XENTDRIVE_TURN_WITH_DRIVER 0x1
+#define k_XENTDRIVE_FOLLOW_TRI 0x2
+
 struct xEntDrive
 {
     struct triData : xCollis::tri_data

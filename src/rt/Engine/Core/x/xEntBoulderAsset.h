@@ -4,6 +4,22 @@
 #include "xDynAsset.h"
 #include "xSndMgr.h"
 
+// xEntBoulderAsset::flags
+// GUESSED NAMES
+#define k_XENTBOULDERASSET_NO_BOUNCE 0x1
+#define k_XENTBOULDERASSET_DAMAGE_PLAYER 0x2
+#define k_XENTBOULDERASSET_IGNORE_DESTRUCTIBLES 0x4
+#define k_XENTBOULDERASSET_DAMAGE_NPCS 0x8
+#define k_XENTBOULDERASSET_HURT_BY_SURFACE 0x10
+#define k_XENTBOULDERASSET_KILLED_BY_OOB 0x20
+#define k_XENTBOULDERASSET_SURFACE_MASK 0x70
+#define k_XENTBOULDERASSET_HIT_BY_NPC 0x80
+#define k_XENTBOULDERASSET_HIT_BY_PLAYER 0x100
+#define k_XENTBOULDERASSET_KILL_TIMER 0x200
+#define k_XENTBOULDERASSET_FORCED_AXIS 0x400
+#define k_XENTBOULDERASSET_AXIS_RIGHT 0x800
+#define k_XENTBOULDERASSET_AXIS_UP 0x1000
+
 struct xEntBoulderAsset
 {
     F32 gravity;
@@ -31,6 +47,9 @@ struct xEntBoulderAsset
     U8 uBoneIndex;
     F32 fInitNonCollideTime;
 };
+
+// xBoulderGeneratorAsset::flags
+#define k_XBOULDERGENERATORASSET_LOCAL_SPACE 0x1 // GUESSED NAME
 
 struct xBoulderGeneratorAsset : xDynAsset
 {

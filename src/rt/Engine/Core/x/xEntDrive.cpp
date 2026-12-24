@@ -54,7 +54,7 @@ void xEntDriveMount(xEntDrive* drv, xEnt* driver, F32 mt, const xCollis* coll)
         drv->introTime = mt;
     }
 
-    if (drv->flags & 0x1) {
+    if (drv->flags & k_XENTDRIVE_TURN_WITH_DRIVER) {
         xVec3 euler;
         xMat3x3 a_descaled;
         F32 dummy;
@@ -66,7 +66,7 @@ void xEntDriveMount(xEntDrive* drv, xEnt* driver, F32 mt, const xCollis* coll)
     }
 
     if (coll && (coll->flags & k_HIT_CALC_TRI)) {
-        drv->flags |= 0x2;
+        drv->flags |= k_XENTDRIVE_FOLLOW_TRI;
         (xCollis::tri_data&)drv->tri = coll->tri;
         drv->tri.loc = xCollisTriHit(drv->tri, *driver->model);
         xMat4x3ToLocal(&drv->tri.loc, (xMat4x3*)drv->driver->model->Mat, &drv->tri.loc);
@@ -97,7 +97,7 @@ void xEntDriveDismount(xEntDrive* drv, F32 dmt)
     drv->influenceOfDriver = 0.0f;
     drv->introTime = 0.0f;
     drv->introTimer = 0.0f;
-    drv->flags &= ~0x2;
+    drv->flags &= ~k_XENTDRIVE_FOLLOW_TRI;
 
     xVec3Copy(&drv->lastDrivenPos, &drv->driven->frame->mat.pos);
     xMat4x3ToLocal(&drv->drivenPosInOldDriver, (xMat4x3*)drv->oldDriver->model->Mat, &drv->lastDrivenPos);
@@ -145,7 +145,7 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
         return;
     }
 
-    if (drv->influenceOfDriver && (drv->flags & 0x1)) {
+    if (drv->influenceOfDriver && (drv->flags & k_XENTDRIVE_TURN_WITH_DRIVER)) {
         xVec3 euler;
         xMat3x3 rot, a_descaled;
         F32 dummy;
@@ -169,7 +169,7 @@ void xEntDriveUpdate(xEntDrive* drv, xScene*, F32 dt, const xCollis*)
         drv->dLoc += drv->driven->frame->getDpos();
     }
     if (drv->influenceOfDriver) {
-        if (drv->flags & 0x2) {
+        if (drv->flags & k_XENTDRIVE_FOLLOW_TRI) {
             xModelInstance& m = *drv->driver->model;
             if (xModelAnimCollDirty(m)) xModelAnimCollRefresh(m);
 

@@ -228,7 +228,7 @@ void zICompNPCEntity::Reset(zNPCBase* ownerNPC)
     }
 
     xEntDriveInit(npcDrive, this);
-    npcDrive->flags = 1;
+    npcDrive->flags = k_XENTDRIVE_TURN_WITH_DRIVER;
 
     xModelInstance* m = model;
     while (m) {

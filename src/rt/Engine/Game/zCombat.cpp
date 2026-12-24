@@ -620,7 +620,7 @@ void zCombat::CheckForCollision(xEnt* attacker, xEnt* target, xSweptSphere* sphe
     xASSERT_L(904, attacker != target);
     zCombat* targetCombat = zCombatGetFrom(target);
 
-    if (target->miscflags & 0x10) {
+    if (target->miscflags & k_MISC_FLAGS_MODEL_HIT) {
         hitIt = xSweptSphereToBound(sphere, &target->bound) != 0;
         if (hitIt) {
             xSweptSphereResetCollision(sphere);

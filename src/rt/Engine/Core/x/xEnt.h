@@ -102,6 +102,15 @@ typedef U32(*xEntCollisDepenQueryCallback)(xEnt*, xEnt*, xScene*, F32, xCollis*)
 #define k_MORE_FLAGS_LEDGE_GRAB ((U8)1<<7)
 #define k_MORE_FLAGS_MAGNETIC ((U16)1<<9)
 
+// xEnt::miscflags
+// GUESSED NAMES
+#define k_MISC_FLAGS_AUTO_ANIM 0x1
+#define k_MISC_FLAGS_DEBUG_SELECTED 0x4
+#define k_MISC_FLAGS_CHECKPOINT 0x8
+#define k_MISC_FLAGS_MODEL_HIT 0x10
+#define k_MISC_FLAGS_NO_NAV_AVOID 0x40
+#define k_MISC_FLAGS_SMASH_ME_PLEASE 0x80
+
 #define k_XENT_MAX_COLL 18
 
 struct xEntCollis
@@ -121,6 +130,13 @@ struct xEntCollis
     xEntCollisPostCallback post;
     xEntCollisDepenQueryCallback depenq;
 };
+
+// xEntDriveInfo::flags
+// GUESSED NAMES
+#define k_XENTDRIVEINFO_ON 0x1
+#define k_XENTDRIVEINFO_TRANSLATION_ONLY 0x2
+#define k_XENTDRIVEINFO_DRIVER_RESET 0x4
+#define k_XENTDRIVEINFO_NORMALIZE 0x8
 
 struct xEntDriveInfo
 {

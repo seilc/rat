@@ -26,6 +26,12 @@ struct xDestructibleAssetState
     xDestructibleAssetAttachedAnimList* animlist;
 };
 
+// xDestructibleAsset::behaviour; zDestructible::behaviour
+// GUESSED NAMES
+#define k_DESTRUCT_BEHAVIOUR_TIMER 0x1
+#define k_DESTRUCT_BEHAVIOUR_AFFECT_ALL 0x2
+#define k_DESTRUCT_BEHAVIOUR_PLAYER_GRACE 0x8
+
 struct xDestructibleAsset
 {
     U32 id;

@@ -5,6 +5,13 @@
 #include "zEntSimpleObj.h"
 #include "zHitParameters.h"
 
+// zReactiveAnimationData::kill_flags
+// GUESSED NAMES
+#define k_ZREACTIVE_KILL_LOD 0x1
+#define k_ZREACTIVE_KILL_NO_IDLE 0x2
+#define k_ZREACTIVE_KILL_BURNT 0x4
+#define k_ZREACTIVE_KILL_DEACTIVATED 0x8
+
 inline bool zReactiveIsReactive(zEntSimpleObj& ent)
 {
     return ent.sflags >> 9 & 1;

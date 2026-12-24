@@ -944,7 +944,7 @@ void zPlayer::Reset()
     frame->rot.angle = asset->ang.x;
 
     xEntDriveInit(GetDrive(), this);
-    GetDrive()->flags = 1;
+    GetDrive()->flags = k_XENTDRIVE_TURN_WITH_DRIVER;
 
     xEntBeginCollide(this, globals.sceneCur, 0.0f);
 
@@ -1072,7 +1072,7 @@ void zPlayer::UpdatePlayerDrive(F32 dt)
 
                 if (oplat->subType == ePlatformTypeBreakaway)
                     zPlatform_Dismount(oplat);
-                if (oplat->plat_asset->flags & 0x1)
+                if (oplat->plat_asset->flags & k_XPLATFORMASSET_SHAKE)
                     zPlatform_Shake(oplat, dt);
             }
         }
@@ -1117,7 +1117,7 @@ void zPlayer::UpdatePlayerDrive(F32 dt)
                 return;
 
             platform = (zPlatform*)floor_entity;
-            if (!(platform->plat_flags & 0x1))
+            if (!(platform->plat_flags & k_ZPLATFORM_ON))
                 return;
 
             if (platform->subType != ePlatformTypeSpringboard) {
@@ -1131,7 +1131,7 @@ void zPlayer::UpdatePlayerDrive(F32 dt)
 
                 if (platform->subType == ePlatformTypeBreakaway)
                     zPlatform_Mount(platform);
-                if (platform->plat_asset->flags & 0x1)
+                if (platform->plat_asset->flags & k_XPLATFORMASSET_SHAKE)
                     zPlatform_Shake(platform, dt);
             }
         } else {
@@ -1846,7 +1846,7 @@ static void RenderDebugTris()
         xClumpCollBSPTriangle* triangle = debug_tris[i];
 
         xVec3 p0, p1, p2;
-        if (triangle->flags & 0x2) {
+        if (triangle->flags & k_XCLUMPCOLL_FLIPPED) {
             p0 = *(xVec3*)&triangle->v.p[0];
             p1 = *(xVec3*)&triangle->v.p[1];
             p2 = *(xVec3*)&triangle->v.p[2];

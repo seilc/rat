@@ -19,6 +19,15 @@ struct xClumpCollBSPVertInfo
     U16 meshVertIndex;
 };
 
+// xClumpCollBSPTriangle::flags
+// GUESSED NAMES
+#define k_XCLUMPCOLL_MORE 0x1
+#define k_XCLUMPCOLL_FLIPPED 0x2
+#define k_XCLUMPCOLL_COLLIDABLE 0x4
+#define k_XCLUMPCOLL_VISIBLE 0x8
+#define k_XCLUMPCOLL_NOT_FLOOR 0x10
+#define k_XCLUMPCOLL_SHADOW 0x20
+
 struct xClumpCollBSPTriangle
 {
     union

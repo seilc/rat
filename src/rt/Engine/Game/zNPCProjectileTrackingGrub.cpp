@@ -307,7 +307,7 @@ void zNPCProjectileTrackingGrub::Collide(const xVec3& dpos, F32)
     xVec3 start = position, end;
     end.Add(position, dpos);
 
-    U32 old_filter_flags = xClumpColl_SetFilterFlags(0, 12, 12);
+    U32 old_filter_flags = xClumpColl_SetFilterFlags(0, k_XCLUMPCOLL_COLLIDABLE | k_XCLUMPCOLL_VISIBLE, k_XCLUMPCOLL_COLLIDABLE | k_XCLUMPCOLL_VISIBLE);
 
     xSweptSpherePrepare(&sws, &start, &end, GetRadius(), 1);
 

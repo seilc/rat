@@ -28,7 +28,7 @@ xCollsIdx xCollideGetCollsIdx(const xCollis* coll, const xVec3* tohit, const xMa
     xVALIDATE_L(65, xabs(mat->at.y) < 1e-5f);
     xVALIDATE_L(66, xabs(mat->right.y) < 1e-5f);
 
-    if (!(coll->flags & 0x20000) && xsqr(tohit->y) > xsqr(tohit->x) + xsqr(tohit->z) && (coll->optr && coll->mptr && coll->mptr->Surf ? zSurfaceGetStandOn(coll->mptr->Surf) : 1)) {
+    if (!(coll->flags & k_HIT_NOT_FLOOR) && xsqr(tohit->y) > xsqr(tohit->x) + xsqr(tohit->z) && (coll->optr && coll->mptr && coll->mptr->Surf ? zSurfaceGetStandOn(coll->mptr->Surf) : 1)) {
         if (tohit->y < 0.0f)
             return k_XCOLLS_IDX_FLOOR;
 
@@ -83,7 +83,7 @@ U32 xSphereHitsSphere(const xSphere* a, const xSphere* b, xCollis* coll)
     }
 
     if (isx.contained <= 0.0f)
-        coll->flags |= 0x10;
+        coll->flags |= k_HIT_INSIDE;
 
     coll->dist = a->r + isx.penned;
 
@@ -127,7 +127,7 @@ U32 xSphereHitsBox(const xSphere* a, const xBox* b, xCollis* coll)
     }
 
     if (isx.contained <= 0.0f)
-        coll->flags |= 0x10;
+        coll->flags |= k_HIT_INSIDE;
 
     coll->dist = isx.dist;
 
@@ -518,7 +518,7 @@ static S32 xParabolaEnvCB(xClumpCollBSPTriangle* triangles, void* data)
         if (xClumpColl_IsCollidableTriangle(triangles->flags)) {
             xVec3 *v0, *v1, *v2;
             v0 = (xVec3*)&triangles->v.p[0];
-            if (triangles->flags & 0x2) {
+            if (triangles->flags & k_XCLUMPCOLL_FLIPPED) {
                 v1 = (xVec3*)&triangles->v.p[2];
                 v2 = (xVec3*)&triangles->v.p[1];
             } else {
@@ -612,7 +612,7 @@ static S32 xParabolaEnvCB(xClumpCollBSPTriangle* triangles, void* data)
                 }
             }
         }
-    } while (triangles++->flags & 0x1);
+    } while (triangles++->flags & k_XCLUMPCOLL_MORE);
 
     return TRUE;
 }
@@ -779,7 +779,7 @@ static S32 LeafNodeCapsuleIntersect(xClumpCollBSPTriangle* triangles, void* data
         if (xClumpColl_IsCollidableTriangle(triangles->flags)) {
             RwV3d *v0, *v1, *v2;
             v0 = &triangles->v.p[0];
-            if (triangles->flags & 0x2) {
+            if (triangles->flags & k_XCLUMPCOLL_FLIPPED) {
                 v1 = &triangles->v.p[2];
                 v2 = &triangles->v.p[1];
             } else {
@@ -800,7 +800,7 @@ static S32 LeafNodeCapsuleIntersect(xClumpCollBSPTriangle* triangles, void* data
             if (!cbParam->u.worldCB(NULL, NULL, &collisionTri, 0.0f, cbParam->data))
                 return FALSE;
         }
-    } while (triangles++->flags & 0x1);
+    } while (triangles++->flags & k_XCLUMPCOLL_MORE);
 
     return TRUE;
 }
@@ -960,7 +960,7 @@ U32 xBoxHitsSphere(const xBox* a, const xSphere* b, xCollis* coll)
     }
 
     if (isx.contained <= 0.0f)
-        coll->flags |= 0x10;
+        coll->flags |= k_HIT_INSIDE;
 
     coll->dist = isx.dist;
 
@@ -1884,11 +1884,11 @@ static RpCollisionTriangle* rayHitsEnvCB(RpIntersection*, RpWorldSector* sector,
         coll->oid = ((xClumpCollBSPTriangle*)tri->index)->matIndex;
 
         U8 flags = ((xClumpCollBSPTriangle*)tri->index)->flags;
-        if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !(flags & 0x8)) return tri;
-        if (flags & 0x10) {
-            coll->flags |= 0x20000;
+        if ((coll->flags & k_HIT_IGNORE_INVISIBLE) && !(flags & k_XCLUMPCOLL_VISIBLE)) return tri;
+        if (flags & k_XCLUMPCOLL_NOT_FLOOR) {
+            coll->flags |= k_HIT_NOT_FLOOR;
         } else {
-            coll->flags &= ~0x20000;
+            coll->flags &= ~k_HIT_NOT_FLOOR;
         }
     } else {
         coll->oid = tri->index;

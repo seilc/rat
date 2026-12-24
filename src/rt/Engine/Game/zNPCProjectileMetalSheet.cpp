@@ -202,7 +202,7 @@ void zNPCProjectileMetalSheet::Collide(const xVec3& dpos, F32)
             return;
         }
 
-        U32 previousFlags = xClumpColl_SetFilterFlags(0, 8, 8);
+        U32 previousFlags = xClumpColl_SetFilterFlags(0, k_XCLUMPCOLL_VISIBLE, k_XCLUMPCOLL_VISIBLE);
         S32 hitEnv = xSweptSphereToEnv(&sws, xglobals->sceneCur->env);
         xClumpColl_RestoreFilterFlags(previousFlags);
 

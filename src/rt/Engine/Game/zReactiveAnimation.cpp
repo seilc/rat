@@ -268,7 +268,7 @@ inline zReactiveGenre* get_genre(zEntSimpleObj& ent)
 void setup_entity(zEntSimpleObj& ent, zReactiveGenre* genre)
 {
     ent.atbl = genre->table;
-    ent.sflags |= 0x200;
+    ent.sflags |= k_ZENTSIMPLEOBJ_REACTIVE;
     ent.moreFlags |= k_MORE_FLAGS_HITTABLE;
     ent.collType = k_XENT_COLLTYPE_UNK_0x80;
     ent.chkby = k_XENT_COLLTYPE_NPC;
@@ -375,7 +375,7 @@ bool activate_entity(zEntSimpleObj& ent, zReactiveGenre& genre)
     react.sound_idle_handle = XSNDMGR_INVALID_SND_HANDLE;
 
     if (!genre.anim_idle)
-        react.kill_flags |= 0x2;
+        react.kill_flags |= k_ZREACTIVE_KILL_NO_IDLE;
 
     ent.reactiveAnimationData = &react;
     return true;
@@ -393,11 +393,11 @@ void set_static_model(zEntSimpleObj& ent, zReactiveGenre& genre)
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = 1.0f;
     ent.model->Flags &= (U16)~ModelInstance_ExternalColor;
 
-    zSimpleMgr* temp = ent.smgr; U32 visible = ent.smgr->flags & 0x1;
+    zSimpleMgr* temp = ent.smgr; U32 visible = ent.smgr->flags & k_ZSIMPLEMGR_VISIBLE;
     ent.smgr = ent.smgrExtra;
     ent.smgrExtra = temp;
     ent.smgr->flags |= visible;
-    ent.smgrExtra->flags &= ~0x1;
+    ent.smgrExtra->flags &= ~k_ZSIMPLEMGR_VISIBLE;
     xASSERT_L(516, ent.smgr->lodAtomic[0] == genre.model_static);
 }
 
@@ -410,11 +410,11 @@ void set_burnt_model(zEntSimpleObj& ent)
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = tweak::fire::burnt_color;
     ent.model->Flags |= (U16)ModelInstance_ExternalColor;
 
-    zSimpleMgr* temp = ent.smgr; U32 visible = ent.smgr->flags & 0x1;
+    zSimpleMgr* temp = ent.smgr; U32 visible = ent.smgr->flags & k_ZSIMPLEMGR_VISIBLE;
     ent.smgr = ent.smgrExtra;
     ent.smgrExtra = temp;
     ent.smgr->flags |= visible;
-    ent.smgrExtra->flags &= ~0x1;
+    ent.smgrExtra->flags &= ~k_ZSIMPLEMGR_VISIBLE;
     xASSERT_L(533, ent.smgr->lodAtomic[0] == genre.model_burnt);
 }
 
@@ -490,7 +490,7 @@ struct check_bound
         if (hit == end_hit)
             return false;
         zEntSimpleObj& simp = (zEntSimpleObj&)ent;
-        if (ent.baseType == eBaseTypeStatic && (simp.sflags & 0x200) && xBoundHitsBound(bound, ent.bound)) {
+        if (ent.baseType == eBaseTypeStatic && (simp.sflags & k_ZENTSIMPLEOBJ_REACTIVE) && xBoundHitsBound(bound, ent.bound)) {
             *hit = &simp;
             hit++;
         }
@@ -572,7 +572,7 @@ void apply_fire_damage(zEntSimpleObj& ent, F32)
         return;
 
     zReactiveAnimationData& react = *ent.reactiveAnimationData;
-    react.kill_flags |= 0x4;
+    react.kill_flags |= k_ZREACTIVE_KILL_BURNT;
     ent.model->Flags |= ModelInstance_ExternalColor;
     ent.model->RedMultiplier = ent.model->GreenMultiplier = ent.model->BlueMultiplier = 1.0f;
     play_anim(ent, genre.anim_burn, 1.0f, false);
@@ -744,7 +744,7 @@ void zReactiveDeactivate(zEntSimpleObj& ent, bool immediate)
     if (immediate && state != genre.anim_burn)
         deactivate_entity(ent);
     else
-        react.kill_flags |= 0x8;
+        react.kill_flags |= k_ZREACTIVE_KILL_DEACTIVATED;
 }
 
 bool zReactiveSelectLOD(zEntSimpleObj& ent, F32 dist2)
@@ -758,7 +758,7 @@ bool zReactiveSelectLOD(zEntSimpleObj& ent, F32 dist2)
         return false;
 
     if (!active) {
-        ent.reactiveAnimationData->kill_flags |= 0x1;
+        ent.reactiveAnimationData->kill_flags |= k_ZREACTIVE_KILL_LOD;
         return true;
     }
 
@@ -768,7 +768,7 @@ bool zReactiveSelectLOD(zEntSimpleObj& ent, F32 dist2)
     }
 
     zReactiveAnimationData& react = *ent.reactiveAnimationData;
-    react.kill_flags &= ~(0x1 | 0x8);
+    react.kill_flags &= ~(k_ZREACTIVE_KILL_LOD | k_ZREACTIVE_KILL_DEACTIVATED);
     return true;
 }
 
@@ -829,12 +829,12 @@ void zReactiveAddExtraSimpleMgr(zEntSimpleObj& ent, zSimpleMgr* smgr)
         xASSERT_L(1093, smgr_static->lodAtomic[0] == genre.model_static);
     }
 
-    U32 visible = ent.smgr->flags & 0x1;
+    U32 visible = ent.smgr->flags & k_ZSIMPLEMGR_VISIBLE;
 
     ent.smgr = smgr_static;
     ent.smgrExtra = smgr_burnt;
-    ent.smgr->flags = (ent.smgr->flags & ~0x1) | visible;
-    ent.smgrExtra->flags &= ~0x1;
+    ent.smgr->flags = (ent.smgr->flags & ~k_ZSIMPLEMGR_VISIBLE) | visible;
+    ent.smgrExtra->flags &= ~k_ZSIMPLEMGR_VISIBLE;
     ent.smgr->model = ent.smgrExtra->model = ent.model;
     ent.smgr->mat = ent.smgrExtra->mat = (RwMatrix*)ent.model->Mat;
 }

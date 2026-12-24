@@ -1075,7 +1075,7 @@ void zThrowableSystemUpdate(F32 dt)
 #endif
 
         S32 result;
-        U32 old_filter_flags = xClumpColl_SetFilterFlags(0, 0xc, 0xc);
+        U32 old_filter_flags = xClumpColl_SetFilterFlags(0, k_XCLUMPCOLL_COLLIDABLE | k_XCLUMPCOLL_VISIBLE, k_XCLUMPCOLL_COLLIDABLE | k_XCLUMPCOLL_VISIBLE);
         result = xSweptSphereToScene(&sws, globals.sceneCur, thr.object, k_XENT_COLLTYPE_PC, 0);
         if (sws.optr && xBaseIsEntity((xBase*)sws.optr) &&
             !xEntIsVisible((xEnt*)sws.optr) && !zDestructibleGetFromEntity((xEnt*)sws.optr)) {

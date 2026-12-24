@@ -144,7 +144,7 @@ void zEntTriggerInit(zEntTrigger* ent, xEntAsset* asset)
 
     if (!(tasset->flags & (eSpecialVolumesMask | eInteractionVolume))) {
         xEntDriveInit(&ent->drive, ent);
-        ent->drive.flags = 1;
+        ent->drive.flags = k_XENTDRIVE_TURN_WITH_DRIVER;
     }
     if (tasset->flags & eCameraTransitionVolume) {
         xCamTransition::AddTriggerTransition(*ent);

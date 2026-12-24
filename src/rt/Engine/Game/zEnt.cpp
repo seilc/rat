@@ -50,7 +50,7 @@ inline void checkpoint_collision_hack(zEnt* ent)
     upper.x += xupper; upper.y += yupper; upper.z += xupper;
     xEntDefaultBoundUpdate(ent, &xEntGetFrame(ent)->pos);
 
-    ent->miscflags |= (U8)0x8;
+    ent->miscflags |= (U8)k_MISC_FLAGS_CHECKPOINT;
 
     xEntAnimateCollision(*ent, false);
     xModelAnimCollStop(*(ent->collModel ? ent->collModel : ent->model));
@@ -267,9 +267,9 @@ void zEntReset(zEnt* ent)
         }
     }
 
-    if (!(ent->miscflags & 0x1) && ent->asset->modelInfoID && ent->model && ent->model->Anim && ent->model->Anim->Table && strcmp("xEntAutoEventSimple", ent->model->Anim->Table->Name) == 0) {
+    if (!(ent->miscflags & k_MISC_FLAGS_AUTO_ANIM) && ent->asset->modelInfoID && ent->model && ent->model->Anim && ent->model->Anim->Table && strcmp("xEntAutoEventSimple", ent->model->Anim->Table->Name) == 0) {
         xAnimPlaySetState(ent->model->Anim->Single, ent->model->Anim->Table->StateList);
-        ent->miscflags |= (U8)0x1;
+        ent->miscflags |= (U8)k_MISC_FLAGS_AUTO_ANIM;
     }
 
     checkpoint_collision_hack(ent);
@@ -527,7 +527,7 @@ void zEntAnimEventCore(xModelInstance* model, xAnimTable* atbl, U32 animEvent, c
 
 void zEntAnimEvent(zEnt* ent, U32 animEvent, const F32* animParam)
 {
-    if (ent->miscflags & 0x1) {
+    if (ent->miscflags & k_MISC_FLAGS_AUTO_ANIM) {
         zEntAnimEvent_AutoAnim(ent, animEvent, animParam);
     } else
         zEntAnimEventCore(ent->model, ent->atbl, animEvent, animParam, ent);

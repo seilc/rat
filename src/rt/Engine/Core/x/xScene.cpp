@@ -560,7 +560,7 @@ namespace {
             if (!(tempColl.flags & k_HIT_IT))
                 return true;
 
-            if (tempColl.dist > coll->dist && !(tempColl.flags & 0x10) && ent.collLev == k_XENT_COLLLEV_MODEL)
+            if (tempColl.dist > coll->dist && !(tempColl.flags & k_HIT_INSIDE) && ent.collLev == k_XENT_COLLLEV_MODEL)
                 return true;
 
             xModelInstance* collModel = ent.collModel ? ent.collModel : ent.model;
@@ -811,7 +811,7 @@ static RpCollisionTriangle* nearestFloorCB(RpIntersection*, RpCollisionTriangle*
     F32 numer, denom, t, testdist2, neardx, neardz, nearmag;
 
     if (sUseJSP) {
-        if (((xClumpCollBSPTriangle*)collTriangle->index)->flags & 0x10)
+        if (((xClumpCollBSPTriangle*)collTriangle->index)->flags & k_XCLUMPCOLL_NOT_FLOOR)
             return collTriangle;
         potentialOID = ((xClumpCollBSPTriangle*)collTriangle->index)->matIndex;
     } else {

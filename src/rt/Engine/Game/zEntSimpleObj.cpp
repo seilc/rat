@@ -41,7 +41,7 @@ static void zEntSimpleObj_Move(xEnt*, xScene*, F32, xEntFrame*);
 namespace {
 void CollisionReset(zEntSimpleObj* ent)
 {
-    if ((ent->sasset->flags & 0x20) && ent->sasset->collType != k_XENT_COLLTYPE_NONE) {
+    if ((ent->sasset->flags & k_XSIMPLEOBJASSET_INHIBIT) && ent->sasset->collType != k_XENT_COLLTYPE_NONE) {
         ent->collType = k_XENT_COLLTYPE_INHIBIT;
         ent->chkby = k_XENT_COLLTYPE_INHIBIT;
         ent->penby = k_XENT_COLLTYPE_INHIBIT;
@@ -54,7 +54,7 @@ void CollisionReset(zEntSimpleObj* ent)
 
 void CollisionOn(zEntSimpleObj* ent)
 {
-    if (ent->sasset->flags & 0x20) {
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_INHIBIT) {
         ent->collType = k_XENT_COLLTYPE_INHIBIT;
         ent->chkby = k_XENT_COLLTYPE_INHIBIT;
         return;
@@ -83,9 +83,9 @@ static void VisUpdateSimpleMgr(xEnt* ent)
     zEntSimpleObj* simpent = (zEntSimpleObj*)ent;
     if (simpent->smgr) {
         if (xEntIsVisible(ent) && (ent->model->Flags & ModelInstance_Render)) {
-            simpent->smgr->flags |= 0x1;
+            simpent->smgr->flags |= k_ZSIMPLEMGR_VISIBLE;
         } else {
-            simpent->smgr->flags &= ~0x1;
+            simpent->smgr->flags &= ~k_ZSIMPLEMGR_VISIBLE;
         }
     }
 }
@@ -112,10 +112,10 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
     for (i = 0; i < entCount; i++) {
         zEntSimpleObj_ReReset(entList[i], globals.sceneCur);
 
-        if (!(entList[i]->sflags & 0x10)) {
+        if (!(entList[i]->sflags & k_ZENTSIMPLEOBJ_UNMANAGED)) {
             if ((entList[i]->destructible || entList[i]->move || entList[i]->moreFlags & k_MORE_FLAGS_THROWABLE ||
-                 entList[i]->moreFlags & k_MORE_FLAGS_ANIM_COLL || entList[i]->moreFlags & k_MORE_FLAGS_LEDGE_GRAB || entList[i]->miscflags & 0x1 ||
-                 entList[i]->atbl || entList[i]->sflags & 0x4 || entList[i]->sflags & 0x8 || !entList[i]->model ||
+                 entList[i]->moreFlags & k_MORE_FLAGS_ANIM_COLL || entList[i]->moreFlags & k_MORE_FLAGS_LEDGE_GRAB || entList[i]->miscflags & k_MISC_FLAGS_AUTO_ANIM ||
+                 entList[i]->atbl || entList[i]->sflags & k_ZENTSIMPLEOBJ_TURRET || entList[i]->sflags & k_ZENTSIMPLEOBJ_CUSTOM || !entList[i]->model ||
                  entList[i]->model->Next || entList[i]->model->Anim || entList[i]->anim ||
                  entList[i]->baseType == eBaseTypeTrackPhysics || entList[i]->driver) &&
                 !zReactiveIsReactive(*entList[i])) {
@@ -142,7 +142,7 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
 
         if (!zReactiveIsReactive(*entList[i])) {
             zEntSimpleObj* ent = entList[i];
-            if (entList[i]->sasset->flags & 0x1) {
+            if (entList[i]->sasset->flags & k_XSIMPLEOBJASSET_FAST_ANIM) {
                 xASSERT_FMT_L(256, ent->anim,
                               "Simple objects with fast animation must not use anim tables");
                 xASSERT_L(257, !zReactiveIsReactive(*entList[i]) && "Reactive objects cannot have fast animation.");
@@ -237,10 +237,10 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
         modelFlags = (smgr->flags & (eSRCBLEND_MASK | eDESTBLEND_MASK)) ? true : false;
 
         if (modelFlags || uvAnimated) {
-            smgr->flags |= 0x2;
+            smgr->flags |= k_ZSIMPLEMGR_USE_BUCKET;
         } else if (((*smgr->lodBucket[0])->Pipe.Flags & ePIPELINE_MASK) == ePIPELINE_CLONE &&
                    (!smgr->lodBucket[1] || ((*smgr->lodBucket[1])->Pipe.Flags & ePIPELINE_MASK) == ePIPELINE_CLONE)) {
-            smgr->flags |= 0x4;
+            smgr->flags |= k_ZSIMPLEMGR_CLONE_PIPE;
         }
 
         if (entList[i]->model->FadeStart < 1e19f) {
@@ -291,7 +291,7 @@ void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
 #if DEBUG || RELEASE
         if (!sRenderModels)
             continue;
-        if ((smgr->flags & 0x1) && zReactiveIsReactive(*smgr->ent) &&
+        if ((smgr->flags & k_ZSIMPLEMGR_VISIBLE) && zReactiveIsReactive(*smgr->ent) &&
             smgr->lodAtomic[0] == ((RpAtomic**)smgr->ent->reactGenre)[2]) {
             S32 asdf = 1234;
         }
@@ -306,7 +306,7 @@ void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
         xModelUpdate(smgr->ent->model, dt);
 
         U32 smgrFlags = smgr->flags;
-        if (!(smgrFlags & 0x1)) {
+        if (!(smgrFlags & k_ZSIMPLEMGR_VISIBLE)) {
             if (smgr->ent->smgr == smgr && zReactiveIsReactive(*smgr->ent))
                 zReactiveDeactivate(*smgr->ent);
             continue;
@@ -359,7 +359,7 @@ void zEntSimpleObj_MgrUpdateRender(RpWorld*, F32 dt)
         }
 
         S32 picklod = camdist2 > smgr->lodDist0;
-        if ((smgrFlags & 0x2) || camdist2 >= smgr->fadeDist) {
+        if ((smgrFlags & k_ZSIMPLEMGR_USE_BUCKET) || camdist2 >= smgr->fadeDist) {
             xModelInstance* minst = smgr->model;
             minst->Bucket = smgr->lodBucket[picklod];
             minst->Data = smgr->lodAtomic[picklod];
@@ -459,12 +459,12 @@ void zEntSimpleObj_Init(zEntSimpleObj* ent, xEntAsset* asset, bool physparams, b
 
     if (ent->sasset->flags & 0x8)
         ent->sflags |= 0x80;
-    if (ent->sasset->flags & 0x2)
-        ent->sflags |= 0x20;
-    if (ent->sasset->flags & 0x4)
-        ent->sflags |= 0x40;
-    if (ent->sasset->flags & 0x10)
-        ent->sflags |= 0x100;
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_FACE_CAMERA)
+        ent->sflags |= k_ZENTSIMPLEOBJ_FACE_CAMERA;
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_FACE_PLAYER)
+        ent->sflags |= k_ZENTSIMPLEOBJ_FACE_PLAYER;
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_WORLD_UP)
+        ent->sflags |= k_ZENTSIMPLEOBJ_WORLD_UP;
 
     ent->pflags = 0;
 
@@ -495,10 +495,10 @@ void zEntSimpleObj_Init(zEntSimpleObj* ent, xEntAsset* asset, bool physparams, b
         modelData = NULL;
 
     void* animData = NULL;
-    if (!(ent->miscflags & 0x1) && ent->asset->modelInfoID && ent->model && ent->model->Anim &&
+    if (!(ent->miscflags & k_MISC_FLAGS_AUTO_ANIM) && ent->asset->modelInfoID && ent->model && ent->model->Anim &&
         ent->model->Anim->Table && !strcmp("xEntAutoEventSimple", ent->model->Anim->Table->Name)) {
         xAnimPlaySetState(ent->model->Anim->Single, ent->model->Anim->Table->StateList);
-        ent->miscflags |= 0x1;
+        ent->miscflags |= k_MISC_FLAGS_AUTO_ANIM;
     }
     else if (asset->animListID && !ent->atbl) {
         animData = xSTFindAsset(asset->animListID, &tmpsize);
@@ -565,18 +565,18 @@ void zEntSimpleObj_Update(zEntSimpleObj* ent, xScene* sc, F32 dt)
 {
     xEntUpdate(ent, sc, dt);
 
-    bool use_world_up = ent->sflags & 0x100 ? true : false;
+    bool use_world_up = ent->sflags & k_ZENTSIMPLEOBJ_WORLD_UP ? true : false;
 
-    if (ent->sflags & 0x20)
+    if (ent->sflags & k_ZENTSIMPLEOBJ_FACE_CAMERA)
         zEntSetOrientation(globals.cam->mat, ent->model->Mat, use_world_up);
 
-    if (ent->sflags & 0x40)
+    if (ent->sflags & k_ZENTSIMPLEOBJ_FACE_PLAYER)
         zEntSetOrientation(CURPLAYERS[0]->frame->mat, ent->model->Mat, use_world_up);
 
     if (ent->destructible)
         zDestructibleAsset_Update(ent, ent->destructible, sc, dt);
 
-    if (ent->anim && !(ent->sflags & 0x200)) {
+    if (ent->anim && !(ent->sflags & k_ZENTSIMPLEOBJ_REACTIVE)) {
         if (ent->model && !(ent->model->Flags & ModelInstance_NoRender)) {
             F32 duration = iAnimDuration(ent->anim);
             ent->animTime += dt;
@@ -717,12 +717,12 @@ void zEntSimpleObj_Reset(zEntSimpleObj* ent, xScene*)
 
     if (ent->sasset->flags & 0x8)
         ent->sflags |= 0x80;
-    if (ent->sasset->flags & 0x2)
-        ent->sflags |= 0x20;
-    if (ent->sasset->flags & 0x4)
-        ent->sflags |= 0x40;
-    if (ent->sasset->flags & 0x10)
-        ent->sflags |= 0x100;
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_FACE_CAMERA)
+        ent->sflags |= k_ZENTSIMPLEOBJ_FACE_CAMERA;
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_FACE_PLAYER)
+        ent->sflags |= k_ZENTSIMPLEOBJ_FACE_PLAYER;
+    if (ent->sasset->flags & k_XSIMPLEOBJASSET_WORLD_UP)
+        ent->sflags |= k_ZENTSIMPLEOBJ_WORLD_UP;
     CollisionReset(ent);
 
     ent->move = NULL;
@@ -933,11 +933,11 @@ void zEntSimpleObjEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toPara
     }
 
     case eEventSmashMePleaseOn:
-        s->miscflags |= 0x80;
+        s->miscflags |= k_MISC_FLAGS_SMASH_ME_PLEASE;
         break;
 
     case eEventSmashMePleaseOff:
-        s->miscflags &= (U8)~0x80;
+        s->miscflags &= (U8)~k_MISC_FLAGS_SMASH_ME_PLEASE;
         break;
 
     case eEventObjectNPCCollisionOn: {

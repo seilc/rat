@@ -318,7 +318,7 @@ namespace {
         fakeAsset.modelInfoID = asset->modelID;
 
         xEntInit(ent, &fakeAsset);
-        ent->miscflags |= 0x40;
+        ent->miscflags |= k_MISC_FLAGS_NO_NAV_AVOID;
         zEntParseModelInfo(ent, asset->modelID);
         xEntSetup(ent);
         ent->collType = k_XENT_COLLTYPE_STAT;
@@ -714,7 +714,7 @@ void zLaunch::SceneInit()
     xASSERT_FMT_L(901, ent != NULL, "Interaction %08X (%s) does not have a valid object", id, xSceneID2Name(xglobals->sceneCur, id));
     if (ent->baseType == eBaseTypeStatic) {
         zEntSimpleObj* simp = (zEntSimpleObj*)ent;
-        simp->sflags |= 0x8;
+        simp->sflags |= k_ZENTSIMPLEOBJ_CUSTOM;
         simp->move = zEntSimpleObj_CustomMove;
     }
 

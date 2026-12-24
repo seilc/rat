@@ -706,7 +706,7 @@ void xEntDrivenBySetup(xEnt* ent)
 
                     xMat3x3RMulVec(&ent->driveInfo->centerOffset, &invMat, xEntGetCenter(ent));
                     xVec3AddTo(&ent->driveInfo->centerOffset, &invMat.pos);
-                    ent->driveInfo->flags = 1;
+                    ent->driveInfo->flags = k_XENTDRIVEINFO_ON;
                 } else {
                     ent->driveInfo = NULL;
                 }
@@ -728,7 +728,7 @@ void xEntDrivenByReset(xEnt* ent)
                     dent->driving_count++;
                 ent->driver = dent;
                 if (ent->driveInfo)
-                    ent->driveInfo->flags = 1;
+                    ent->driveInfo->flags = k_XENTDRIVEINFO_ON;
             }
         }
     }
@@ -800,7 +800,7 @@ void xEntReset(xEnt* ent, const xVec3& pos, const xVec3& ang)
     } else {
         xMat4x3Mul(&frame, &ent->driveInfo->driveMat, &ent->driver->frame->mat);
         if (ent->driver->driving_reset)
-            ent->driveInfo->flags |= 0x4;
+            ent->driveInfo->flags |= k_XENTDRIVEINFO_DRIVER_RESET;
     }
 
     frame.flags = 0;
@@ -1106,7 +1106,7 @@ static void xEntRender_DebugInfo(xEnt* ent)
         xBoundDraw(&ent->bound);
     }
 
-    if (xDebugModeGet() == 6 && (ent->miscflags & 0x4)) {
+    if (xDebugModeGet() == 6 && (ent->miscflags & k_MISC_FLAGS_DEBUG_SELECTED)) {
         xDrawSetColor(g_PIMP_GOLD);
         xBoundDraw(&ent->bound);
         xDrawSetColor(g_ORANGE);
@@ -1325,7 +1325,7 @@ void xEntMove(xEnt* ent, xScene* sc, F32 dt)
 
     xEntMotionToMatrix(ent, ent->frame);
 
-    if (ent->driver && ent->driver->frame && (!ent->driveInfo || (ent->driveInfo->flags & 0x1))) {
+    if (ent->driver && ent->driver->frame && (!ent->driveInfo || (ent->driveInfo->flags & k_XENTDRIVEINFO_ON))) {
         xEntFrame* dframe = ent->driver->frame;
         if (!ent->driveInfo) {
             xVec3 dpos;
@@ -1336,14 +1336,14 @@ void xEntMove(xEnt* ent, xScene* sc, F32 dt)
                 xMat4x3 newMat;
                 xMat4x3Mul(&newMat, &ent->driveInfo->driveMat, &dframe->mat);
                 if (ent->model) {
-                    if (ent->driveInfo->flags & 0x2) {
+                    if (ent->driveInfo->flags & k_XENTDRIVEINFO_TRANSLATION_ONLY) {
                         xVec3Copy(&((xMat4x3*)ent->model->Mat)->pos, &newMat.pos);
                     } else {
                         xMat4x3Copy((xMat4x3*)ent->model->Mat, &newMat);
                     }
                 }
                 if (ent->frame) {
-                    if (ent->driveInfo->flags & 0x2) {
+                    if (ent->driveInfo->flags & k_XENTDRIVEINFO_TRANSLATION_ONLY) {
                         xVec3Copy(&ent->frame->mat.pos, &newMat.pos);
                     } else {
                         xMat4x3Copy(&ent->frame->mat, &newMat);
@@ -1352,12 +1352,12 @@ void xEntMove(xEnt* ent, xScene* sc, F32 dt)
                 xMat3x3RMulVec(xEntGetCenter(ent), &dframe->mat, &ent->driveInfo->centerOffset);
                 xVec3AddTo(xEntGetCenter(ent), &dframe->mat.pos);
             } else {
-                if (!(ent->driveInfo->flags & 0x4)) {
+                if (!(ent->driveInfo->flags & k_XENTDRIVEINFO_DRIVER_RESET)) {
                     xMat4x3 invOldmat, deltaMat;
                     RwMatrixUpdate((RwMatrix*)&dframe->oldmat);
                     RwMatrixInvert((RwMatrix*)&invOldmat, (RwMatrix*)&dframe->oldmat);
                     xMat4x3Mul(&deltaMat, &invOldmat, &dframe->mat);
-                    if (ent->driveInfo->flags & 0x2) {
+                    if (ent->driveInfo->flags & k_XENTDRIVEINFO_TRANSLATION_ONLY) {
                         xVec3 startPos, dpos;
                         if (ent->frame)
                             xVec3Copy(&startPos, &ent->frame->mat.pos);
@@ -1373,7 +1373,7 @@ void xEntMove(xEnt* ent, xScene* sc, F32 dt)
                         ent->transl(ent, NULL, &deltaMat);
                     }
                 }
-                ent->driveInfo->flags &= ~0x4;
+                ent->driveInfo->flags &= ~k_XENTDRIVEINFO_DRIVER_RESET;
             }
         }
     }
@@ -1547,7 +1547,7 @@ void xEntEndCollide(xEnt* ent, xScene* sc, F32 dt)
         ent->collis->post(ent, sc, dt, ent->collis);
 
 #if DEBUG || RELEASE
-    if (xDebugModeGet() == 6 && (ent->miscflags & 0x4)) {
+    if (xDebugModeGet() == 6 && (ent->miscflags & k_MISC_FLAGS_DEBUG_SELECTED)) {
         F32 sbr = (ent->bound.type == k_XBOUNDTYPE_SPHERE) ? ent->bound.sph.r : 0.7f;
         xVec3 start, end;
         xCollis* coll;
@@ -1860,7 +1860,7 @@ void xEntCollideFloor(xEnt* p, xScene* sc, F32 dt)
         *coll = *ml;
 
         if (flr_dist < sbr) {
-            ml->flags |= 0x6;
+            ml->flags |= k_HIT_NO_DEPEN | 0x4;
 
             if (stepping) {
                 p->frame->mat.pos.y += 1.5f * dt;
@@ -1908,7 +1908,7 @@ void xEntCollideCeiling(xEnt* p, xScene* sc, F32 dt)
         DBprintf(DBML_VDBG, "xEntCollideCeiling: hit it.\n");
 
         *coll = *ml;
-        ml->flags |= 0xa;
+        ml->flags |= k_HIT_NO_DEPEN | 0x8;
 
         if (ceil_dist < sbr) {
             p->frame->mat.pos.y -= sbr - ceil_dist;
@@ -1935,7 +1935,7 @@ void xEntCollideWalls(xEnt* p, xScene* sc, F32 dt)
             coll = &p->collis->colls[idx];
             cent = (xEnt*)coll->optr;
             xASSERT_L(3726, cent);
-            if (!(coll->flags & 0x2) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
+            if (!(coll->flags & k_HIT_NO_DEPEN) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
                 if (0.0f != coll->depen.x || 0.0f != coll->depen.z)
                     coll->depen.y = 0.0f;
                 xEntAddToPos(p, &coll->depen);
@@ -1949,7 +1949,7 @@ void xEntCollideWalls(xEnt* p, xScene* sc, F32 dt)
             coll = &p->collis->colls[idx];
             cent = (xEnt*)coll->optr;
             xASSERT_L(3769, cent);
-            if (!(coll->flags & 0x2) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
+            if (!(coll->flags & k_HIT_NO_DEPEN) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
                 coll->depen.y = 0.0f;
                 xEntAddToPos(p, &coll->depen);
             }
@@ -1962,7 +1962,7 @@ void xEntCollideWalls(xEnt* p, xScene* sc, F32 dt)
             coll = &p->collis->colls[idx];
             cent = (xEnt*)coll->optr;
             xASSERT_L(3805, cent);
-            if (!(coll->flags & 0x2) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
+            if (!(coll->flags & k_HIT_NO_DEPEN) && coll->dist < sbr && (p->collis->depenq ? p->collis->depenq(p, cent, sc, dt, coll) : cent->penby & p->collType)) {
                 coll->depen.y = 0.0f;
                 xEntAddToPos(p, &coll->depen);
             }
@@ -1973,7 +1973,7 @@ void xEntCollideWalls(xEnt* p, xScene* sc, F32 dt)
         eidx = p->collis->env_eidx;
         for (idx = sidx; idx < eidx; idx++) {
             coll = &p->collis->colls[idx];
-            if (!(coll->flags & 0x2) && coll->dist < sbr) {
+            if (!(coll->flags & k_HIT_NO_DEPEN) && coll->dist < sbr) {
                 coll->depen.y = 0.0f;
                 xEntAddToPos(p, &coll->depen);
             }
@@ -2340,12 +2340,12 @@ static void xEntDebugIPad(xEnt* xent)
     if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
         if (dbg_mode == 1) {
             dbg_mode = 2;
-            dbg_xents[dbg_idx]->miscflags |= 0x4;
+            dbg_xents[dbg_idx]->miscflags |= k_MISC_FLAGS_DEBUG_SELECTED;
         } else if (dbg_mode == 2) {
             dbg_mode = DM_XENT_COLLB;
         } else {
             dbg_mode = 1;
-            dbg_xents[dbg_idx]->miscflags &= (U8)~0x4;
+            dbg_xents[dbg_idx]->miscflags &= (U8)~k_MISC_FLAGS_DEBUG_SELECTED;
         }
     }
 }

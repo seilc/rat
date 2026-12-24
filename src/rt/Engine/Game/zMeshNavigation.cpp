@@ -291,7 +291,7 @@ zMeshCircle* zMeshNavigationCommon::AvoidCircles(xEnt* entity, const zMeshPositi
 #endif
 
         if (entity->baseType == eBaseTypeNPC) {
-            if (threatCircle->ownerEntity->miscflags & 0x80) {
+            if (threatCircle->ownerEntity->miscflags & k_MISC_FLAGS_SMASH_ME_PLEASE) {
                 if (threatCircle->center.Distance2(my_circle.GetCenter()) <= xsqr(5.0f))
                     zEntEvent(NULL, 0, entity, eEventNPCAttackWidgetSmashMe, NULL, threatCircle->ownerEntity, threatCircle->ownerEntity->id);
 

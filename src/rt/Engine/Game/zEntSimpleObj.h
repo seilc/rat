@@ -7,6 +7,12 @@
 struct zDestructible;
 struct zEntSimpleObj;
 
+// zSimpleMgr::flags
+// GUESSED NAMES
+#define k_ZSIMPLEMGR_VISIBLE 0x1
+#define k_ZSIMPLEMGR_USE_BUCKET 0x2
+#define k_ZSIMPLEMGR_CLONE_PIPE 0x4
+
 struct zSimpleMgr
 {
     xSphere worldBound;
@@ -20,6 +26,17 @@ struct zSimpleMgr
     xModelInstance* model;
     zEntSimpleObj* ent;
 };
+
+// zEntSimpleObj::sflags
+// GUESSED NAMES
+#define k_ZENTSIMPLEOBJ_TURRET 0x4
+#define k_ZENTSIMPLEOBJ_CUSTOM 0x8
+#define k_ZENTSIMPLEOBJ_UNMANAGED 0x10
+#define k_ZENTSIMPLEOBJ_FACE_CAMERA 0x20
+#define k_ZENTSIMPLEOBJ_FACE_PLAYER 0x40
+#define k_ZENTSIMPLEOBJ_WORLD_UP 0x100
+#define k_ZENTSIMPLEOBJ_REACTIVE 0x200
+#define k_ZENTSIMPLEOBJ_RUBBLE 0x800
 
 struct zEntSimpleObj : zEnt, zEntAnimData
 {

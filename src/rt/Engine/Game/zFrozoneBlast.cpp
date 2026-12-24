@@ -237,8 +237,8 @@ S32 zFrozoneBlast::updateBlastParticles(U8* mem, S32 count, ptank_pool& apool, F
             *pool.pos = p->loc;
             pool.size->assign(p->scaleX, p->scaleY);
 
-            S32 level = p->flags & 0x3;
-            F32 fadeTime = (p->flags & 0x4) ? alphaCollideFade : alphaMissFade;
+            S32 level = p->flags & k_ZFROZONEBLAST_LEVEL_MASK;
+            F32 fadeTime = (p->flags & k_ZFROZONEBLAST_COLLIDING) ? alphaCollideFade : alphaMissFade;
             U32 alpha = blastConfig[level].alpha;
             if (p->lifetime < fadeTime) {
                 alpha = alpha * p->lifetime / fadeTime;
@@ -289,7 +289,7 @@ void zFrozoneBlast::emitBlastParticles(blastStream& stream, F32 dt)
         while (part != endp) {
             part->flags = powerupLevel;
             if (stream.colliding) {
-                part->flags |= 0x4;
+                part->flags |= k_ZFROZONEBLAST_COLLIDING;
             }
 
             F32 vel = stream.velMultiplier * (blastConfig[powerupLevel].velocityRange * xrand_RandomBipolarUnitFloat() +
@@ -364,9 +364,9 @@ void zFrozoneBlast::emitSingleBlastParticles(blastStream& stream, F32 dt)
         blastParticle* part = (blastParticle*)mem;
         blastParticle* endp = part + have;
         while (part != endp) {
-            part->flags = 0x8;
+            part->flags = k_ZFROZONEBLAST_SINGLE;
             if (stream.colliding) {
-                part->flags |= 0x4;
+                part->flags |= k_ZFROZONEBLAST_COLLIDING;
             }
 
             part->lifetime = stream.direction.max_t / stream.velocity;

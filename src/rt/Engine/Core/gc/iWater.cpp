@@ -669,7 +669,7 @@ void iWaterReset()
         iprintf("Setting water light kit on object %08X (%s) model %08X (%s)\n", ent->id, xSTAssetName(ent->id), ent->model->modelID, xSTAssetName(ent->model->modelID));
 
         xModelSetLightKit(ent->model, waterLightKit, 0.0f);
-        ent->sflags |= 0x8;
+        ent->sflags |= k_ZENTSIMPLEOBJ_CUSTOM;
         ent->render = iWaterObjectRender;
 
         if (!defaultRenderCB)

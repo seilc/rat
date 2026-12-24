@@ -34,7 +34,7 @@ void xEntBoulder_FitToModel(xEntBoulder* ent)
         ent->bound.sph.r = 0.5f;
     }
     ent->fOOSphRadius = 1.0f / ent->bound.sph.r;
-    if (ent->basset->flags & 0x400) {
+    if (ent->basset->flags & k_XENTBOULDERASSET_FORCED_AXIS) {
         if (ent->basset->fSphereRadius > 0.0f) {
             ent->fOOSphRadius = 1.0f / ent->basset->fSphereRadius;
             ent->bound.sph.r = ent->basset->fSphereRadius;
@@ -153,7 +153,7 @@ void xEntBoulder_ApplyForces(zPlayer* player, xEntCollis* collis)
                     f.z = -f.z;
                 }
                 xEntBoulder_AddForce(boul, &f);
-                if (boul->basset->flags & 0x2)
+                if (boul->basset->flags & k_XENTBOULDERASSET_DAMAGE_PLAYER)
                     player->Damage(zCombatDamageInfo(boul, 1, zHS_PROJECTILE, zHT_GENERAL, f, xVec3::m_Null, xVec3::m_Null));
             }
     }
@@ -200,7 +200,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
     if (ent->initNonCollideTime > 0.0f) {
         ent->initNonCollideTime -= dt;
         if (ent->initNonCollideTime <= 0.0f)
-            ent->collis_chk = 0x4e;
+            ent->collis_chk = k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV;
     }
 
     if (!ent->collis)
@@ -266,7 +266,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
     xVec3Init(&depen, 0.0f, 0.0f, 0.0f);
     if (ent->collis->env_eidx > ent->collis->env_sidx || ent->collis->dyn_eidx > ent->collis->dyn_sidx || ent->collis->npc_eidx > ent->collis->npc_sidx || ent->collis->stat_eidx > ent->collis->stat_sidx) {
         for (i = ent->collis->env_sidx; i < ent->collis->env_eidx; i++) {
-            if (ent->basset->flags & 0x1) {
+            if (ent->basset->flags & k_XENTBOULDERASSET_NO_BOUNCE) {
                 xVec3AddTo(&depen, &ent->collis->colls[i].depen);
             } else {
                 F32 penComp = xVec3Dot(&ent->collis->colls[i].norm, &ent->collis->colls[i].depen);
@@ -280,7 +280,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
             if (optr && optr->model && optr->model->Surf && ((zSurfaceProps*)optr->model->Surf->moprops)->asset->swimmable_surface) {
                 continue;
             }
-            else if (ent->basset->flags & 0x1) {
+            else if (ent->basset->flags & k_XENTBOULDERASSET_NO_BOUNCE) {
                 xVec3AddTo(&depen, &ent->collis->colls[i].depen);
             } else {
                 F32 penComp = xVec3Dot(&ent->collis->colls[i].norm, &ent->collis->colls[i].depen);
@@ -314,16 +314,16 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
             if (optr && optr->model && optr->model->Surf && ((zSurfaceProps*)optr->model->Surf->moprops)->asset->swimmable_surface) {
                 continue;
             }
-            else if (ent->basset->flags & 0x1) {
+            else if (ent->basset->flags & k_XENTBOULDERASSET_NO_BOUNCE) {
                 xVec3AddTo(&depen, &ent->collis->colls[i].depen);
             } else {
                 F32 penComp = xVec3Dot(&ent->collis->colls[i].norm, &ent->collis->colls[i].depen);
                 depen.AddScale(ent->collis->colls[i].norm, penComp);
             }
             xEnt* xb = (xEnt*)ent->collis->colls[i].optr;
-            if (!(ent->basset->flags & 0x4) || xb->baseType != eBaseTypeDestructObj)
+            if (!(ent->basset->flags & k_XENTBOULDERASSET_IGNORE_DESTRUCTIBLES) || xb->baseType != eBaseTypeDestructObj)
                 if (xb->moreFlags & k_MORE_FLAGS_HITTABLE) {
-                    if (xb->baseType != eBaseTypeBoulder || (((xEntBoulder*)xb)->basset->flags & 0x100)) {
+                    if (xb->baseType != eBaseTypeBoulder || (((xEntBoulder*)xb)->basset->flags & k_XENTBOULDERASSET_HIT_BY_PLAYER)) {
                         F32 hitParams[6] = { 25.0f, 12.0f, 0.0f, ent->vel.x, ent->vel.y, ent->vel.z };
                         zEntEvent(ent, xb, eEventHit, hitParams);
                     }
@@ -333,13 +333,13 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
 
         for (i = ent->collis->npc_sidx; i < ent->collis->npc_eidx; i++) {
             zNPC::zNPCBaseIN2* npc = (zNPC::zNPCBaseIN2*)ent->collis->colls[i].optr;
-            if (ent->basset->flags & 0x1) {
+            if (ent->basset->flags & k_XENTBOULDERASSET_NO_BOUNCE) {
                 xVec3AddTo(&depen, &ent->collis->colls[i].depen);
             } else {
                 F32 penComp = xVec3Dot(&ent->collis->colls[i].norm, &ent->collis->colls[i].depen);
                 depen.AddScale(ent->collis->colls[i].norm, penComp);
             }
-            if (ent->basset->flags & 0x8) {
+            if (ent->basset->flags & k_XENTBOULDERASSET_DAMAGE_NPCS) {
                 ((zNPC::zNPCCommon*)ent->collis->colls[i].optr)->damage(zCombatDamageInfo(boulder, boulder->basset->hitpoints, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
                 F32 hitParams[6] = { 25.0f, 12.0f, 0.0f, ent->vel.x, ent->vel.y, ent->vel.z };
                 zEntEvent(ent, npc, eEventHit, hitParams);
@@ -351,14 +351,14 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
     zPlayer* player;
     sws.radius *= 0.95f;
     if (xSweptSphereToPlayer(&sws, globals.sceneCur, ent, &player, k_XENT_COLLTYPE_DYN, k_XENT_COLLTYPE_DYN)) {
-        if (boulder->basset->flags & 0x2) {
+        if (boulder->basset->flags & k_XENTBOULDERASSET_DAMAGE_PLAYER) {
             player->Damage(zCombatDamageInfo(boulder, boulder->basset->hitpoints, zHS_PROJECTILE, zHT_GENERAL, xVec3::m_Null, xVec3::m_Null, xVec3::m_Null));
         } else {
             xSweptSphereGetResults(&sws);
             xVec3 playerDepen;
             playerDepen.Sub(sws.worldPos, sws.end);
 
-            if (ent->basset->flags & 0x1) {
+            if (ent->basset->flags & k_XENTBOULDERASSET_NO_BOUNCE) {
                 xVec3AddTo(&depen, &playerDepen);
             } else {
                 F32 penComp = xVec3Dot(&sws.worldNormal, &playerDepen);
@@ -391,7 +391,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
         depenComp = xVec3Dot(&ent->vel, &depenNorm);
     }
 
-    if (!(ent->basset->flags & 0x1)) {
+    if (!(ent->basset->flags & k_XENTBOULDERASSET_NO_BOUNCE)) {
         if (numDepens) {
             if (ent->basset->bounce && (depenComp / oldMag < -1.0f + ent->basset->bounce || definitelyBounce)) {
                 F32 afterBounce = xVec3Dot(&newVel, &depenNorm);
@@ -411,7 +411,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
     xVec3Copy(&ent->vel, &newVel);
 
     if (numDepens) {
-        if (ent->basset->flags & 0x400) {
+        if (ent->basset->flags & k_XENTBOULDERASSET_FORCED_AXIS) {
             xMat4x3 baseMatrix;
             if (ent->basset->uBoneIndex)
                 xMat4x3Mul(&baseMatrix, (xMat4x3*)&ent->model->Mat[ent->basset->uBoneIndex], (xMat4x3*)ent->model->Mat);
@@ -419,10 +419,10 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
                 baseMatrix = *(xMat4x3*)ent->model->Mat;
 
             xVec3 vForcedRotationAxis;
-            if (ent->basset->flags & 0x800) {
+            if (ent->basset->flags & k_XENTBOULDERASSET_AXIS_RIGHT) {
                 vForcedRotationAxis = baseMatrix.right;
             }
-            else if (ent->basset->flags & 0x1000) {
+            else if (ent->basset->flags & k_XENTBOULDERASSET_AXIS_UP) {
                 vForcedRotationAxis = baseMatrix.up;
             } else {
                 vForcedRotationAxis = baseMatrix.at;
@@ -494,7 +494,7 @@ void xEntBoulder_Update(xEntBoulder* ent, xScene* sc, F32 dt)
 
 S32 xEntBoulder_KilledBySurface(xEntBoulder* ent, xScene*, F32)
 {
-    if (!(ent->basset->flags & 0x70))
+    if (!(ent->basset->flags & k_XENTBOULDERASSET_SURFACE_MASK))
         return FALSE;
 
     xCollis* coll = ent->collis->colls;
@@ -506,7 +506,7 @@ S32 xEntBoulder_KilledBySurface(xEntBoulder* ent, xScene*, F32)
             if (surf && surf->state == 0) {
                 zSurfaceProps* prop = (zSurfaceProps*)surf->moprops;
                 if (prop && prop->asset) {
-                    if (ent->basset->flags & 0x10) {
+                    if (ent->basset->flags & k_XENTBOULDERASSET_HURT_BY_SURFACE) {
                         switch (prop->asset->game_damage_type) {
                         case 0:
                             break;
@@ -526,7 +526,7 @@ S32 xEntBoulder_KilledBySurface(xEntBoulder* ent, xScene*, F32)
                             return TRUE;
                         }
                     }
-                    if (ent->basset->flags & 0x20) {
+                    if (ent->basset->flags & k_XENTBOULDERASSET_KILLED_BY_OOB) {
                         if (prop->asset->phys_flags & k_ZSURFASSETBASE_OOB) {
                             zEntEvent(ent, eEventKill);
                             return TRUE;
@@ -579,9 +579,9 @@ void xEntBoulder_Reset(xEntBoulder* ent, xScene*)
     ent->penby = k_XENT_COLLTYPE_PC;
     ent->collis_pen = 0;
     if (0.0f == ent->initNonCollideTime) {
-        ent->collis_chk = 0x4e;
+        ent->collis_chk = k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV;
     } else {
-        ent->collis_chk = 0x48;
+        ent->collis_chk = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_ENV;
     }
 
     xEntReset(ent);
@@ -590,7 +590,7 @@ void xEntBoulder_Reset(xEntBoulder* ent, xScene*)
     xVec3Init(&ent->vel, 0.0f, 0.0f, 0.0f);
     xVec3Init(&ent->rotVec, 1.0f, 0.0f, 0.0f);
     ent->angVel = 0.0f;
-    if (ent->basset->flags & 0x200)
+    if (ent->basset->flags & k_XENTBOULDERASSET_KILL_TIMER)
         ent->timeToLive = ent->basset->killtimer;
     else
         ent->timeToLive = -1.0f;
@@ -644,10 +644,10 @@ void xEntBoulderEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam,
         break;
     case eEventHit:
         if (s->update) {
-            if (from->baseType == eBaseTypePlayer && !(s->basset->flags & 0x100)) {
+            if (from->baseType == eBaseTypePlayer && !(s->basset->flags & k_XENTBOULDERASSET_HIT_BY_PLAYER)) {
                 break;
             }
-            else if (from && from->baseType == eBaseTypeNPC && !(s->basset->flags & 0x80)) {
+            else if (from && from->baseType == eBaseTypeNPC && !(s->basset->flags & k_XENTBOULDERASSET_HIT_BY_NPC)) {
                 break;
             } else {
                 s->hitpoints--;
@@ -855,7 +855,7 @@ void xBoulderGenerator_Launch(xBoulderGenerator* bg, xVec3* pnt, F32 t)
                 xMat3x3Copy((xMat3x3*)b->model->Mat, (xMat3x3*)genEnt->model->Mat);
             }
         }
-        if ((bg->bgasset->flags & 0x1) && !bg->isMarker) {
+        if ((bg->bgasset->flags & k_XBOULDERGENERATORASSET_LOCAL_SPACE) && !bg->isMarker) {
             xVec3 worldOffset;
             xMat3x3RMulVec(&worldOffset, (xMat3x3*)genEnt->model->Mat, &bg->bgasset->offset);
             xVec3AddTo(&b->frame->mat.pos, &worldOffset);
@@ -864,7 +864,7 @@ void xBoulderGenerator_Launch(xBoulderGenerator* bg, xVec3* pnt, F32 t)
         }
 
         xVec3Copy(&b->rotVec, &bg->initaxis);
-        if ((bg->bgasset->flags & 0x1) && !bg->isMarker) {
+        if ((bg->bgasset->flags & k_XBOULDERGENERATORASSET_LOCAL_SPACE) && !bg->isMarker) {
             xMat3x3RMulVec(&b->rotVec, (xMat3x3*)genEnt->model->Mat, &b->rotVec);
             xVec3Normalize(&b->rotVec, &b->rotVec);
         }
@@ -977,7 +977,7 @@ void xBoulderGenerator_GenBoulder(xBoulderGenerator* bg)
                 xMat3x3Copy((xMat3x3*)b->model->Mat, (xMat3x3*)genEnt->model->Mat);
             }
         }
-        if ((bg->bgasset->flags & 0x1) && !bg->isMarker) {
+        if ((bg->bgasset->flags & k_XBOULDERGENERATORASSET_LOCAL_SPACE) && !bg->isMarker) {
             xVec3 worldOffset;
             xMat3x3RMulVec(&worldOffset, (xMat3x3*)genEnt->model->Mat, &bg->bgasset->offset);
             xVec3AddTo(&b->frame->mat.pos, &worldOffset);
@@ -992,7 +992,7 @@ void xBoulderGenerator_GenBoulder(xBoulderGenerator* bg)
         }
 
         xVec3Copy(&b->rotVec, &bg->initaxis);
-        if ((bg->bgasset->flags & 0x1) && !bg->isMarker) {
+        if ((bg->bgasset->flags & k_XBOULDERGENERATORASSET_LOCAL_SPACE) && !bg->isMarker) {
             xMat3x3RMulVec(&b->rotVec, (xMat3x3*)genEnt->model->Mat, &b->rotVec);
             xVec3Normalize(&b->rotVec, &b->rotVec);
         }
@@ -1035,7 +1035,7 @@ void xBoulderGenerator_GenBoulder(xBoulderGenerator* bg)
         }
     }
 
-    if ((bg->bgasset->flags & 0x1) && !bg->isMarker)
+    if ((bg->bgasset->flags & k_XBOULDERGENERATORASSET_LOCAL_SPACE) && !bg->isMarker)
         xMat3x3RMulVec(&b->vel, (xMat3x3*)genEnt->model->Mat, &b->vel);
 
     BoulderGen_GiveBirth(bg, i);
@@ -1150,7 +1150,7 @@ void xEntBoulderDebugModeCB()
                     xVec3SMulBy(&boul->vel, 0.5f);
                 xDrawSetColor(0, 0, 0xff);
                 if (drawWire) {
-                    if (!(boul->basset->flags & 0x400)) {
+                    if (!(boul->basset->flags & k_XENTBOULDERASSET_FORCED_AXIS)) {
                         xBoundDraw(&boul->bound);
 
                         xVec3 tmp;
@@ -1173,10 +1173,10 @@ void xEntBoulderDebugModeCB()
                             baseMatrix = boul->frame->mat;
 
                         xVec3 vForcedRotationAxis;
-                        if (boul->basset->flags & 0x800) {
+                        if (boul->basset->flags & k_XENTBOULDERASSET_AXIS_RIGHT) {
                             vForcedRotationAxis = baseMatrix.right;
                         }
-                        else if (boul->basset->flags & 0x1000) {
+                        else if (boul->basset->flags & k_XENTBOULDERASSET_AXIS_UP) {
                             vForcedRotationAxis = baseMatrix.up;
                         } else {
                             vForcedRotationAxis = baseMatrix.at;

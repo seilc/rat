@@ -187,7 +187,7 @@ inline bool TestSingleEnvTri(xSweptSphere* sws, xClumpCollBSPTriangle* triangle,
 
     xVec3* p0, *p1, *p2;
 
-    if (triangle->flags & 0x2) {
+    if (triangle->flags & k_XCLUMPCOLL_FLIPPED) {
         p0 = (xVec3*)triangle->v.p;
         p1 = (xVec3*)(triangle->v.p + 1);
         p2 = (xVec3*)(triangle->v.p + 2);
@@ -225,7 +225,7 @@ static S32 SweptSphereLeafNodeCB(xClumpCollBSPTriangle* triangles, void* data)
             sSwsGlobal.hitFound = TRUE;
         }
 
-        if (!(triangles->flags & 0x1))
+        if (!(triangles->flags & k_XCLUMPCOLL_MORE))
             break;
     }
 

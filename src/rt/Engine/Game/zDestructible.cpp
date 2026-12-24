@@ -153,7 +153,7 @@ void zDestructible_SendEvent(xEnt* ent, xBase* dest)
 
 void zDestructible_AffectAll(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
 {
-    if (!(dest->behaviour & 0x8)) {
+    if (!(dest->behaviour & k_DESTRUCT_BEHAVIOUR_PLAYER_GRACE)) {
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             xVec3 dist;
             dist.Sub(ent->frame->mat.pos, CURPLAYERS[i]->frame->mat.pos);
@@ -819,12 +819,12 @@ void zDestructibleAsset_EventCB(xBase* from, xBase* root_base, zDestructible* to
 
 void zDestructibleAsset_Update(xEnt* ent, zDestructible* dest, xScene* sc, F32 dt)
 {
-    if (((dest->behaviour & 0x1) || (dest->behaviour & 0x8)) && dest->hit_to_destroy_timer) {
-        if ((dest->behaviour & 0x8) && dest->hit_to_destroy_timer > 0.3f)
-            dest->behaviour = dest->behaviour & ~0x8;
+    if (((dest->behaviour & k_DESTRUCT_BEHAVIOUR_TIMER) || (dest->behaviour & k_DESTRUCT_BEHAVIOUR_PLAYER_GRACE)) && dest->hit_to_destroy_timer) {
+        if ((dest->behaviour & k_DESTRUCT_BEHAVIOUR_PLAYER_GRACE) && dest->hit_to_destroy_timer > 0.3f)
+            dest->behaviour = dest->behaviour & ~k_DESTRUCT_BEHAVIOUR_PLAYER_GRACE;
         dest->hit_to_destroy_timer += dt;
 
-        if (dest->behaviour & 0x2) {
+        if (dest->behaviour & k_DESTRUCT_BEHAVIOUR_AFFECT_ALL) {
             zDestructible_AffectAll(ent, dest, sc, dt);
         } else {
             if (dest->hit_to_destroy_timer > HIT_TO_DESTROY_TIME) {

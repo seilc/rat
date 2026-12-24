@@ -74,6 +74,8 @@ typedef enum _xCollsIdx
 // xCollis::flags
 // GUESSED NAMES, except k_HIT_IT, k_HIT_CALC_HDNG, k_HIT_CALC_TRI
 #define k_HIT_IT ((U32)(1 << 0))
+#define k_HIT_NO_DEPEN ((U32)(1 << 1))
+#define k_HIT_INSIDE ((U32)(1 << 4))
 #define k_HIT_CALC_DIST ((U32)(1 << 8))
 #define k_HIT_CALC_NORM ((U32)(1 << 9))
 #define k_HIT_CALC_TOHIT ((U32)(1 << 10))
@@ -81,6 +83,7 @@ typedef enum _xCollsIdx
 #define k_HIT_CALC_HDNG ((U32)(1 << 12))
 #define k_HIT_CALC_TRI ((U32)(1 << 13))
 #define k_HIT_IGNORE_INVISIBLE ((U32)(1 << 14))
+#define k_HIT_NOT_FLOOR ((U32)(1 << 17))
 #define k_HIT_CALC_ALL ((U32)0x1F00)
 
 xCollsIdx xCollideGetCollsIdx(const xCollis* coll, const xVec3* tohit, const xMat3x3* mat);

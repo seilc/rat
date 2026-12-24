@@ -271,7 +271,7 @@ void zRubble::Init(U32 index, U32 randomModelID)
 {
     active = false;
     motionState = MS_INFLIGHT;
-    sflags |= 0x800;
+    sflags |= k_ZENTSIMPLEOBJ_RUBBLE;
 
     xMemorySetV32A32(&fakeAsset, 0, sizeof(fakeAsset));
 
@@ -554,9 +554,9 @@ void zRubble::SetupMeshCircle()
 void zRubble::SetSmashMePlease(bool smashMe)
 {
     if (smashMe) {
-        miscflags |= 0x80;
+        miscflags |= k_MISC_FLAGS_SMASH_ME_PLEASE;
     } else {
-        miscflags &= (U8)~0x80;
+        miscflags &= (U8)~k_MISC_FLAGS_SMASH_ME_PLEASE;
     }
 }
 

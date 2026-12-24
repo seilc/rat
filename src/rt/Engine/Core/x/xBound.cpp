@@ -278,7 +278,7 @@ void xRayHitsBound(const xRay3* r, const xBound* b, xCollis* c)
     if (isect.penned <= 0.0f) {
         c->flags |= k_HIT_IT;
         if (isect.contained <= 0.0f) {
-            c->flags |= 0x10;
+            c->flags |= k_HIT_INSIDE;
         }
         c->dist = isect.dist;
     } else {

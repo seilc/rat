@@ -3,6 +3,12 @@
 
 #include "xParticleBatch.h"
 
+// zFrozoneBlast::blastParticle::flags
+// GUESSED NAMES
+#define k_ZFROZONEBLAST_LEVEL_MASK 0x3
+#define k_ZFROZONEBLAST_COLLIDING 0x4
+#define k_ZFROZONEBLAST_SINGLE 0x8
+
 // UNUSED (code from RotU GC)
 class zFrozoneBlast
 {

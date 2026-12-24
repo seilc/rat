@@ -131,7 +131,7 @@ zSpringboard::zSpringboard(zSpringboardAsset* theAsset) : asset(theAsset)
     fakeAsset.modelInfoID = asset->modelID;
 
     xEntInit(this, &fakeAsset);
-    miscflags |= 0x40;
+    miscflags |= k_MISC_FLAGS_NO_NAV_AVOID;
     U32 assetID = xStrHashCat(asset->modelID, ".MINF");
     zEntParseModelInfo(this, assetID);
     xEntSetup(this);

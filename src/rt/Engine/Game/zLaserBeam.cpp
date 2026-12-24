@@ -204,7 +204,7 @@ bool entity_moves(xEnt& ent)
         return true;
     if (simp.anim_coll)
         return true;
-    if (simp.sflags & 0x1C)
+    if (simp.sflags & (k_ZENTSIMPLEOBJ_TURRET | k_ZENTSIMPLEOBJ_CUSTOM | k_ZENTSIMPLEOBJ_UNMANAGED))
         return true;
     if (simp.destructible)
         return true;

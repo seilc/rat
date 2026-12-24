@@ -8,7 +8,7 @@
 #define xCLUMPCOLL_MAGIC ((((RwUInt32)'C') << 0) | (((RwUInt32)'C') << 8) | (((RwUInt32)'O') << 16) | (((RwUInt32)'L') << 24))
 #define xCLUMPCOLL_MAGICSWAP ((((RwUInt32)'C') << 24) | (((RwUInt32)'C') << 16) | (((RwUInt32)'O') << 8) | (((RwUInt32)'L') << 0))
 
-U8 xClumpColl_FilterFlags = 0x4;
+U8 xClumpColl_FilterFlags = k_XCLUMPCOLL_COLLIDABLE;
 U8 xClumpColl_FilterFlagsAllMask = 0;
 U8 xClumpColl_FilterFlagsAllEqual = 0xFF;
 
@@ -555,7 +555,7 @@ static S32 LeafNodeLinePolyIntersect(xClumpCollBSPTriangle* triangles, void* dat
 
         if (xClumpColl_IsCollidableTriangle(triangles->flags)) {
             v0 = triangles->v.p;
-            if (triangles->flags & 0x2) {
+            if (triangles->flags & k_XCLUMPCOLL_FLIPPED) {
                 v1 = triangles->v.p + 2;
                 v2 = triangles->v.p + 1;
             } else {
@@ -583,7 +583,7 @@ static S32 LeafNodeLinePolyIntersect(xClumpCollBSPTriangle* triangles, void* dat
                 }
             }
         }
-    } while (triangles++->flags & 0x1);
+    } while (triangles++->flags & k_XCLUMPCOLL_MORE);
 
     return TRUE;
 }
@@ -603,7 +603,7 @@ static S32 LeafNodeSpherePolyIntersect(xClumpCollBSPTriangle* triangles, void* d
 
         if (xClumpColl_IsCollidableTriangle(triangles->flags)) {
             v0 = triangles->v.p;
-            if (triangles->flags & 0x2) {
+            if (triangles->flags & k_XCLUMPCOLL_FLIPPED) {
                 v1 = triangles->v.p + 2;
                 v2 = triangles->v.p + 1;
             } else {
@@ -625,7 +625,7 @@ static S32 LeafNodeSpherePolyIntersect(xClumpCollBSPTriangle* triangles, void* d
                 }
             }
         }
-    } while (triangles++->flags & 0x1);
+    } while (triangles++->flags & k_XCLUMPCOLL_MORE);
 
     return TRUE;
 }
@@ -642,7 +642,7 @@ static S32 LeafNodeBoxPolyIntersect(xClumpCollBSPTriangle* triangles, void* data
 
         if (xClumpColl_IsCollidableTriangle(triangles->flags)) {
             v0 = triangles->v.p;
-            if (triangles->flags & 0x2) {
+            if (triangles->flags & k_XCLUMPCOLL_FLIPPED) {
                 v1 = triangles->v.p + 2;
                 v2 = triangles->v.p + 1;
             } else {
@@ -665,7 +665,7 @@ static S32 LeafNodeBoxPolyIntersect(xClumpCollBSPTriangle* triangles, void* data
                 }
             }
         }
-    } while (triangles++->flags & 0x1);
+    } while (triangles++->flags & k_XCLUMPCOLL_MORE);
 
     return TRUE;
 }

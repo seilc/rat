@@ -43,6 +43,14 @@ struct zPlatFMRunTime
     xQuat destQuat;
 };
 
+// zPlatform::plat_flags
+// GUESSED NAMES
+#define k_ZPLATFORM_ON 0x1
+#define k_ZPLATFORM_FM_STOPPED 0x2
+#define k_ZPLATFORM_FACE_CAMERA 0x4
+#define k_ZPLATFORM_FACE_PLAYER 0x8
+#define k_ZPLATFORM_WORLD_UP 0x20
+
 struct zPlatform : zEnt, zEntAnimData
 {
     xPlatformAsset* plat_asset;

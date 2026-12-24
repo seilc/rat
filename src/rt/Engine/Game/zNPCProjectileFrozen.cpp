@@ -193,7 +193,7 @@ namespace
             assets[i].boulderAsset.maxAngVel = 1080.0f;
             assets[i].boulderAsset.stickiness = 0.15f;
             assets[i].boulderAsset.bounceDamp = 0.0f;
-            assets[i].boulderAsset.flags = 0x1F0;
+            assets[i].boulderAsset.flags = k_XENTBOULDERASSET_SURFACE_MASK | k_XENTBOULDERASSET_HIT_BY_NPC | k_XENTBOULDERASSET_HIT_BY_PLAYER;
             assets[i].boulderAsset.killtimer = 0.0f;
             assets[i].boulderAsset.hitpoints = 0;
             assets[i].boulderAsset.uSoundGroupHash = 0;

@@ -956,7 +956,7 @@ bool zCommonPlayer::DefaultCollisionResponse(const xVec3& currentDir, const Sphe
 
         if (base->baseType == eBaseTypeBoulder || base->baseType == eBaseTypeFrozenProjectile) {
             xEntBoulder* boulder = (xEntBoulder*)base;
-            if (!(boulder->basset->flags & 0x2)) {
+            if (!(boulder->basset->flags & k_XENTBOULDERASSET_DAMAGE_PLAYER)) {
                 xVec3 force;
                 xVec3 normResponse = responseDpos;
                 normResponse.safe_normalize(xVec3::m_Null);
@@ -2973,7 +2973,7 @@ void zCommonPlayer::Update_Ledge(F32 dt)
     }
 #endif
 
-    if (xSceneNearestFloorPoly(sc, &nfpoly, 0x10, 0x46)) {
+    if (xSceneNearestFloorPoly(sc, &nfpoly, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV)) {
         if (!Update_LedgeHandleDetect(nfpoly, centerPos, horizontalDirection)) {
             nfpoly.box.upper.x += 0.2f * frame->mat.at.x - 0.2f;
             nfpoly.box.upper.z += 0.2f * frame->mat.at.z - 0.2f;
@@ -2990,7 +2990,7 @@ void zCommonPlayer::Update_Ledge(F32 dt)
             }
 #endif
 
-            if (xSceneNearestFloorPoly(sc, &nfpoly, 0x10, 0x46))
+            if (xSceneNearestFloorPoly(sc, &nfpoly, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV))
                 Update_LedgeHandleDetect(nfpoly, centerPos, horizontalDirection);
         }
     }
@@ -3097,7 +3097,7 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
         }
 #endif
 
-        xRayHitsSceneFlags(sc, &groundray, &groundcoll, 0x10, 0x46);
+        xRayHitsSceneFlags(sc, &groundray, &groundcoll, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV);
 
         if (groundcoll.dist < HUGE)
             failed = true;
@@ -3133,7 +3133,7 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
     }
 #endif
 
-    if (!xSceneNearestFloorPoly(sc, &nfpoly, 0x10, 0x46))
+    if (!xSceneNearestFloorPoly(sc, &nfpoly, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV))
         return true;
 
     if (!IsLedgeGrabbable(nfpoly))
@@ -3158,7 +3158,7 @@ bool zCommonPlayer::Update_LedgeHandleDetect(xNearFloorPoly& nfpoly, xVec3& cent
     }
 #endif
 
-    if (!xSceneNearestFloorPoly(sc, &nfpoly, 0x10, 0x46))
+    if (!xSceneNearestFloorPoly(sc, &nfpoly, k_XENT_COLLTYPE_PC, k_XENT_COLLTYPE_STAT | k_XENT_COLLTYPE_DYN | k_XENT_COLLTYPE_ENV))
         return true;
 
     if (!IsLedgeGrabbable(nfpoly))

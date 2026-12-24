@@ -58,7 +58,7 @@ S32 zHangable_Recurse(U32 id, zHangableObject* gpList, zHangable* hangable)
         } else {
             if (gpList) {
                 zEntSimpleObj* simp = (zEntSimpleObj*)base;
-                simp->sflags |= 0x8;
+                simp->sflags |= k_ZENTSIMPLEOBJ_CUSTOM;
                 gpList[result].object = simp;
                 gpList[result].hangable = hangable;
             }
@@ -141,7 +141,7 @@ void zHangable_Reset()
         hangable->flags = hangable->hangableAsset->hangFlags;
 
         if (hangObj->object->driveInfo) {
-            hangObj->object->driveInfo->flags |= 0x2;
+            hangObj->object->driveInfo->flags |= k_XENTDRIVEINFO_TRANSLATION_ONLY;
         }
     }
 }

@@ -96,6 +96,14 @@ struct xPlatformFMData
     S32 nothingyet;
 };
 
+// xPlatformAsset::flags
+// GUESSED NAMES
+#define k_XPLATFORMASSET_SHAKE 0x1
+#define k_XPLATFORMASSET_COLLISION 0x4
+#define k_XPLATFORMASSET_FACE_CAMERA 0x8
+#define k_XPLATFORMASSET_FACE_PLAYER 0x10
+#define k_XPLATFORMASSET_WORLD_UP 0x40
+
 struct xPlatformAsset
 {
     U8 type;

@@ -1657,14 +1657,14 @@ namespace
     {
         intersect_env_params& arg = *(intersect_env_params*)data;
 
-        S32 pflags = 1;
-        for (; pflags & 0x1; pflags = tri->flags, tri++) {
-            if (!(tri->flags & 0x8)) continue;
+        S32 pflags = k_XCLUMPCOLL_MORE;
+        for (; pflags & k_XCLUMPCOLL_MORE; pflags = tri->flags, tri++) {
+            if (!(tri->flags & k_XCLUMPCOLL_VISIBLE)) continue;
             if (arg.v >= arg.endv)
                 return 0;
 
             arg.v[0] = (const xVec3&)tri->v.p[0];
-            if (tri->flags & 0x2) {
+            if (tri->flags & k_XCLUMPCOLL_FLIPPED) {
                 arg.v[1] = (const xVec3&)tri->v.p[2];
                 arg.v[2] = (const xVec3&)tri->v.p[1];
             } else {

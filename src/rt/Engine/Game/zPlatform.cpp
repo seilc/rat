@@ -112,14 +112,14 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
     if (plat->plat_asset->flags & 0x20) {
         plat->plat_flags |= 0x10;
     }
-    if (plat->plat_asset->flags & 0x8) {
-        plat->plat_flags |= 0x4;
+    if (plat->plat_asset->flags & k_XPLATFORMASSET_FACE_CAMERA) {
+        plat->plat_flags |= k_ZPLATFORM_FACE_CAMERA;
     }
-    if (plat->plat_asset->flags & 0x10) {
-        plat->plat_flags |= 0x8;
+    if (plat->plat_asset->flags & k_XPLATFORMASSET_FACE_PLAYER) {
+        plat->plat_flags |= k_ZPLATFORM_FACE_PLAYER;
     }
-    if (plat->plat_asset->flags & 0x40) {
-        plat->plat_flags |= 0x20;
+    if (plat->plat_asset->flags & k_XPLATFORMASSET_WORLD_UP) {
+        plat->plat_flags |= k_ZPLATFORM_WORLD_UP;
     }
 
     plat->elapsedTime = 0.0f;
@@ -176,7 +176,7 @@ void zPlatform_Init(zPlatform* plat, xEntAsset* asset)
     xEntMotionInit(&plat->motion, plat, ent_motion_asset);
 
     xEntDriveInit(&plat->drv, plat);
-    plat->drv.flags = 1;
+    plat->drv.flags = k_XENTDRIVE_TURN_WITH_DRIVER;
     xEntOpacityInit(&plat->opacity, plat);
 
     plat->destructible = NULL;
@@ -334,7 +334,7 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
 
     xEntMotionReset(&plat->motion, sc);
 
-    plat->plat_flags = 1;
+    plat->plat_flags = k_ZPLATFORM_ON;
 
     switch (plat->subType) {
     case ePlatformTypeER:
@@ -390,7 +390,7 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
     }
 
     xASSERT_L(535, plat->plat_asset);
-    if (!(plat->plat_asset->flags & 0x4)) {
+    if (!(plat->plat_asset->flags & k_XPLATFORMASSET_COLLISION)) {
         plat->chkby = k_XENT_COLLTYPE_NONE;
     } else {
         plat->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
@@ -406,14 +406,14 @@ void zPlatform_Reset(zPlatform* plat, xScene* sc)
     if (plat->plat_asset->flags & 0x20) {
         plat->plat_flags |= 0x10;
     }
-    if (plat->plat_asset->flags & 0x8) {
-        plat->plat_flags |= 0x4;
+    if (plat->plat_asset->flags & k_XPLATFORMASSET_FACE_CAMERA) {
+        plat->plat_flags |= k_ZPLATFORM_FACE_CAMERA;
     }
-    if (plat->plat_asset->flags & 0x10) {
-        plat->plat_flags |= 0x8;
+    if (plat->plat_asset->flags & k_XPLATFORMASSET_FACE_PLAYER) {
+        plat->plat_flags |= k_ZPLATFORM_FACE_PLAYER;
     }
-    if (plat->plat_asset->flags & 0x40) {
-        plat->plat_flags |= 0x20;
+    if (plat->plat_asset->flags & k_XPLATFORMASSET_WORLD_UP) {
+        plat->plat_flags |= k_ZPLATFORM_WORLD_UP;
     }
 
     zEnv* zen = globals.sceneCur->zen;
@@ -1025,11 +1025,11 @@ void zPlatform_Update(xEnt* entplat, xScene* sc, F32 dt)
     xEntUpdate(plat, sc, dt);
 
     // BUG: reads xEnt::flags, not plat_flags
-    bool use_world_up = plat->flags & 0x20 ? true : false;
-    if (plat->plat_flags & 0x4) {
+    bool use_world_up = plat->flags & k_ZPLATFORM_WORLD_UP ? true : false;
+    if (plat->plat_flags & k_ZPLATFORM_FACE_CAMERA) {
         zEntSetOrientation(globals.cam->mat, plat->model->Mat, use_world_up);
     }
-    if (plat->plat_flags & 0x8) {
+    if (plat->plat_flags & k_ZPLATFORM_FACE_PLAYER) {
         zEntSetOrientation(CURPLAYERS[0]->frame->mat, plat->model->Mat, use_world_up);
     }
 
@@ -1200,7 +1200,7 @@ void zPlatform_Update(xEnt* entplat, xScene* sc, F32 dt)
         }
         break;
     case ePlatformTypeFM:
-        if (!(plat->plat_flags & 0x2)) {
+        if (!(plat->plat_flags & k_ZPLATFORM_FM_STOPPED)) {
             zPlatFM_Update(plat, sc, dt);
         }
         break;
@@ -1220,7 +1220,7 @@ void zPlatform_Update(xEnt* entplat, xScene* sc, F32 dt)
         }
     }
 
-    if (plat->driveInfo && (plat->driveInfo->flags & 0x8)) {
+    if (plat->driveInfo && (plat->driveInfo->flags & k_XENTDRIVEINFO_NORMALIZE)) {
         F32 vecLen = xVec3Length((xVec3*)&plat->model->Mat->right);
         if (vecLen > EPSILON) {
             xVec3SMulBy((xVec3*)&plat->model->Mat->right, 1.0f / vecLen);
@@ -1466,22 +1466,22 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
 
     switch (toEvent) {
     case eEventOn:
-        if (!(plat->plat_flags & 0x1)) {
-            plat->plat_flags |= 0x1;
+        if (!(plat->plat_flags & k_ZPLATFORM_ON)) {
+            plat->plat_flags |= k_ZPLATFORM_ON;
         }
         break;
 
     case eEventOff:
-        if (plat->plat_flags & 0x1) {
-            plat->plat_flags &= (U16)~0x1;
+        if (plat->plat_flags & k_ZPLATFORM_ON) {
+            plat->plat_flags &= (U16)~k_ZPLATFORM_ON;
         }
         break;
 
     case eEventToggle:
-        if (plat->plat_flags & 0x1) {
-            plat->plat_flags &= (U16)~0x1;
+        if (plat->plat_flags & k_ZPLATFORM_ON) {
+            plat->plat_flags &= (U16)~k_ZPLATFORM_ON;
         } else {
-            plat->plat_flags |= 0x1;
+            plat->plat_flags |= k_ZPLATFORM_ON;
         }
         break;
 
@@ -1490,7 +1490,7 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
 
     case eEventRun:
         if (plat->subType == ePlatformTypeFM) {
-            plat->plat_flags &= (U16)~0x2;
+            plat->plat_flags &= (U16)~k_ZPLATFORM_FM_STOPPED;
             break;
         }
         if (plat->subType == ePlatformTypePaddle) {
@@ -1521,7 +1521,7 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
 
     case eEventStop:
         if (plat->subType == ePlatformTypeFM) {
-            plat->plat_flags |= 0x2;
+            plat->plat_flags |= k_ZPLATFORM_FM_STOPPED;
             break;
         }
         xEntMotionStop(&plat->motion);
@@ -1800,7 +1800,7 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
         break;
 
     case eEventCollisionReset:
-        if (!(plat->plat_asset->flags & 0x4)) {
+        if (!(plat->plat_asset->flags & k_XPLATFORMASSET_COLLISION)) {
             plat->chkby = k_XENT_COLLTYPE_NONE;
         } else {
             plat->chkby = k_XENT_COLLTYPE_NPC | k_XENT_COLLTYPE_PC;
@@ -1916,12 +1916,12 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
 
     case eEventDrivenbyOn:
         if (plat->driveInfo) {
-            plat->driveInfo->flags |= 0x1;
+            plat->driveInfo->flags |= k_XENTDRIVEINFO_ON;
         }
         break;
     case eEventDrivenbyOff:
         if (plat->driveInfo) {
-            plat->driveInfo->flags &= ~0x1;
+            plat->driveInfo->flags &= ~k_XENTDRIVEINFO_ON;
         }
         break;
 
@@ -1936,11 +1936,11 @@ void zPlatformEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, x
     }
 
     case eEventSmashMePleaseOn:
-        plat->miscflags |= 0x80;
+        plat->miscflags |= k_MISC_FLAGS_SMASH_ME_PLEASE;
         break;
 
     case eEventSmashMePleaseOff:
-        plat->miscflags &= (U8)~0x80;
+        plat->miscflags &= (U8)~k_MISC_FLAGS_SMASH_ME_PLEASE;
         break;
 
     case eEventObjectNPCCollisionOn: {

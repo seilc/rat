@@ -819,7 +819,7 @@ static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
             xVec3 pp;
 
             v0 = (xVec3*)&triangles->v.p[0];
-            if (triangles->flags & 0x2) {
+            if (triangles->flags & k_XCLUMPCOLL_FLIPPED) {
                 v1 = (xVec3*)&triangles->v.p[2];
                 v2 = (xVec3*)&triangles->v.p[1];
             } else {
@@ -908,7 +908,7 @@ static S32 parabolaEnvFunc(xClumpCollBSPTriangle* triangles, void* data)
                 }
             }
         }
-    } while (triangles++->flags & 0x1);
+    } while (triangles++->flags & k_XCLUMPCOLL_MORE);
 
     return TRUE;
 }
@@ -1910,7 +1910,7 @@ static void zFrag_GooManager(F32 dt)
             xSweptSphere sws;
             memset(&sws, 0, sizeof(sws));
 
-            U32 previousFlags = xClumpColl_SetFilterFlags(0, 8, 8);
+            U32 previousFlags = xClumpColl_SetFilterFlags(0, k_XCLUMPCOLL_VISIBLE, k_XCLUMPCOLL_VISIBLE);
             xSweptSpherePrepare(&sws, &start, &end, model->Data->boundingSphere.radius * goo->scale,
                                 0);
 
@@ -2020,7 +2020,7 @@ static void zFrag_GooManager(F32 dt)
                     collision.flags = k_HIT_CALC_NORM | k_HIT_CALC_TOHIT;
                     collision.dist = HUGE;
 
-                    U32 previousFlags = xClumpColl_SetFilterFlags(0, 8, 8);
+                    U32 previousFlags = xClumpColl_SetFilterFlags(0, k_XCLUMPCOLL_VISIBLE, k_XCLUMPCOLL_VISIBLE);
                     if (xSphereHitsEnv(&collSphere, xglobals->sceneCur->env, &collision)) {
                         if (std::fabsf(collision.norm.y) <= GOO_SLIDE_Y_THRESHOLD) {
                             xVec3Copy(&goo->N, &collision.norm);

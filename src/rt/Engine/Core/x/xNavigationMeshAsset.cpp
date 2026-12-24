@@ -87,7 +87,7 @@ zMeshCircle* xNavigationMeshAsset::GetNearbyCircles(const xVec3& position, F32 r
                 continue;
             }
         }
-        if ((flags & 0x1) && circle->ownerEntity != NULL && (circle->ownerEntity->miscflags & 0x40)) {
+        if ((flags & 0x1) && circle->ownerEntity != NULL && (circle->ownerEntity->miscflags & k_MISC_FLAGS_NO_NAV_AVOID)) {
             continue;
         }
         if ((flags & 0x2) && circle->ownerEntity->baseType == eBaseTypePlayer) {
