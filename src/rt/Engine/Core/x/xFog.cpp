@@ -97,8 +97,8 @@ void xFogUpdate(xBase* to, xScene* sc, F32)
     xASSERT_L(172, to);
     xASSERT_L(173, sc);
 
-#if DEBUG
     xFog* t = (xFog*)to;
+#if DEBUG
     xASSERT_L(178, t->baseType == eBaseTypeFog);
 #endif
 }
