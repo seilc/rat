@@ -259,7 +259,7 @@ namespace {
         context.uv[0].assign(0.0f, 0.0f);
         context.uv[1].assign(1.0f, 1.0f);
         context.curve = &curve;
-        RwTexture* target_texture = (RwTexture*)xSTFindAsset(xStrHash("target"), NULL);
+        RwTexture* target_texture = (RwTexture*)xSTFindAsset(xStrHash("target"));
         context.texture = target_texture;
         xASSERT(target_texture);
         context.owner = IDTAG('D','M','O','D');
