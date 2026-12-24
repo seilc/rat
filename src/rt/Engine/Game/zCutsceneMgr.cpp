@@ -246,7 +246,8 @@ void zCutsceneMgrEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBa
 
     switch (toEvent) {
     case eEventPlay:
-        return;
+    case eEventDone:
+        break;
 
     case eEventStop:
         t->stop = TRUE;
