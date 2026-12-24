@@ -181,7 +181,7 @@ S32 xStricmp(const char* string1, const char* string2)
     S32 result = 0;
 
     while (xToUpper(*string1) == xToUpper(*string2) && result == 0) {
-        if (*string1 == '\0' || *string2 == '\0') {
+        if (!*string1 || !*string2) {
             result = 1;
         } else {
             ++string1;
@@ -330,8 +330,8 @@ U32 atox(const substr& s, size_t& read_size)
         char c = *p;
         U32 v;
         if (c >= '0' && c <= '9') v = c - '0';
-        else if (c >= 'a' && c <= 'f') v = c - ('a' - 10);
-        else if (c >= 'A' && c <= 'F') v = c - ('A' - 10);
+        else if (c >= 'a' && c <= 'f') v = (U32)(c - 'a') + 10;
+        else if (c >= 'A' && c <= 'F') v = (U32)(c - 'A') + 10;
         else break;
         total = (total << 4) + v;
     }
