@@ -284,7 +284,7 @@ bool xDebugLink::IsConnected() const
 DECOMP_FORCEACTIVE("\n", "%.2X ")
 #endif
 
-#define MAX_ARGS 10
+#define MAX_ARGS 10 // GUESSED NAME
 
 void xDebugLink::Update(F32)
 {
