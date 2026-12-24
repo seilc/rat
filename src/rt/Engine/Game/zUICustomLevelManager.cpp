@@ -8,8 +8,6 @@
 #include "zPlayer.h"
 #include "zScene.h"
 
-#include "decomp.h"
-
 #include <string.h>
 
 namespace {
@@ -113,9 +111,16 @@ bool zUIIncrediblesSceneIsUnlocked(U32 level)
     return scenes[level].flags & SCENEFLAGS_UNLOCKED ? true : false;
 }
 
-#if DEBUG || RELEASE
-DECOMP_FORCEACTIVE("0")
-#endif
+// UNUSED (reconstruction)
+bool zUIIncrediblesSceneIsCompleted(const char* level)
+{
+    for (S32 i = 1; i < numScenes; i++) {
+        if (strcmp(scenes[i].levelCode, level) == 0)
+            return scenes[i].flags & SCENEFLAGS_COMPLETED ? true : false;
+    }
+    xASSERT(0);
+    return false;
+}
 
 struct Group
 {
