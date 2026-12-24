@@ -583,7 +583,7 @@ void apply_fire_damage(zEntSimpleObj& ent, F32)
 #endif
 
     zFire::spawn_data fire_spawn;
-    fire_spawn.flags = 0x221;
+    fire_spawn.flags = k_ZFIRE_GROUND | k_ZFIRE_SPAWN_BLAST | k_ZFIRE_PLAY_SOUND;
     fire_spawn.up.assign(0.0f, 1.0f, 0.0f);
     fire_spawn.radius = genre.burn_flame_size;
     fire_spawn.fuel = genre.burn_fuel;

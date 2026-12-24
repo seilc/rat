@@ -17,6 +17,23 @@ enum
     MAX_NEARBY = 6
 };
 
+// zFire::spawn_data::flags, zFlame::flags
+// GUESSED NAMES
+#define k_ZFIRE_GROUND 0x1
+#define k_ZFIRE_ALLOW_OVERLAP 0x2
+#define k_ZFIRE_PERSISTENT 0x4
+#define k_ZFIRE_INFINITE_FUEL 0x8
+#define k_ZFIRE_DRIVEN 0x10
+#define k_ZFIRE_SPAWN_BLAST 0x20
+#define k_ZFIRE_REFUEL_NEARBY 0x40
+#define k_ZFIRE_NO_WARP 0x80
+#define k_ZFIRE_CHECK_DESTRUCTIBLES 0x100
+#define k_ZFIRE_PLAY_SOUND 0x200
+#define k_ZFIRE_OVERLAP_CIRCLE 0x400
+#define k_ZFIRE_NO_DRAW_GROUND 0x800
+#define k_ZFIRE_NO_DRAW_SHORT 0x1000
+#define k_ZFIRE_DYING 0x2000
+
 namespace zFire {
 
 struct property_set
@@ -117,7 +134,7 @@ struct zFlame
     void refresh_nearby();
     bool ready_to_die() const
     {
-        return (flags & 0x2004) == 0x2000 && effects_heat <= 0.0f;
+        return (flags & (k_ZFIRE_DYING | k_ZFIRE_PERSISTENT)) == k_ZFIRE_DYING && effects_heat <= 0.0f;
     }
 };
 

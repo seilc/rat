@@ -551,9 +551,9 @@ namespace {
     {
         if (tweak::flaming_feet::active) {
             static zFire::property_set debug_props = { 0.0f, 0.0f, 1.0f, 10.0f };
-            zFire::spawn_data sd = { 0x160, xEntGetFrame(CURPLAYERS[0])->pos, { 0.0f, 1.0f, 0.0f }, tweak::flaming_feet::radius, tweak::flaming_feet::fuel, 0.0f, 0.0f, &debug_props };
+            zFire::spawn_data sd = { k_ZFIRE_SPAWN_BLAST | k_ZFIRE_REFUEL_NEARBY | k_ZFIRE_CHECK_DESTRUCTIBLES, xEntGetFrame(CURPLAYERS[0])->pos, { 0.0f, 1.0f, 0.0f }, tweak::flaming_feet::radius, tweak::flaming_feet::fuel, 0.0f, 0.0f, &debug_props };
             if (tweak::flaming_feet::grounded)
-                sd.flags |= 0x1;
+                sd.flags |= k_ZFIRE_GROUND;
             zFire::emit(sd);
         }
     }
@@ -621,7 +621,7 @@ namespace zFire {
 
         if (gCheats.flamingFeet) {
             static property_set debug_props = { 0.0f, 0.0f, 1.0f, 10.0f };
-            spawn_data sd = { 0x161, xEntGetFrame(CURPLAYERS[0])->pos, { 0.0f, 1.0f, 0.0f }, tweak::flaming_feet::radius, tweak::flaming_feet::fuel, 0.0f, 0.0f, &debug_props };
+            spawn_data sd = { k_ZFIRE_GROUND | k_ZFIRE_SPAWN_BLAST | k_ZFIRE_REFUEL_NEARBY | k_ZFIRE_CHECK_DESTRUCTIBLES, xEntGetFrame(CURPLAYERS[0])->pos, { 0.0f, 1.0f, 0.0f }, tweak::flaming_feet::radius, tweak::flaming_feet::fuel, 0.0f, 0.0f, &debug_props };
             emit(sd);
         }
         anim_frame_time += tweak::card_frame_rate * dt;
@@ -708,7 +708,7 @@ namespace zFire {
 
                     F32 floor_width = flame->floor_flip * width * (tweak::flame_short_width / tweak::flame_tall_width);
                     F32 floor_height = width * (tweak::flame_short_height / tweak::flame_tall_width);
-                    if (~flame->flags & 0x1000) {
+                    if (~flame->flags & k_ZFIRE_NO_DRAW_SHORT) {
                         floor_pool.next();
                         if (floor_pool.valid()) {
                             *(U32*)floor_pool.color = color;
@@ -730,7 +730,7 @@ namespace zFire {
                         }
                     }
 
-                    if (~flame->flags & 0x800) {
+                    if (~flame->flags & k_ZFIRE_NO_DRAW_GROUND) {
                         floor_pool.next();
                         if (floor_pool.valid()) {
                             *(U32*)floor_pool.color = color;
@@ -777,9 +777,9 @@ namespace zFire {
         S32 i = 0;
         do {
             zFlame* flame = im_flames[i];
-            if (!(~flame->flags & 0x1800))
+            if (!(~flame->flags & (k_ZFIRE_NO_DRAW_GROUND | k_ZFIRE_NO_DRAW_SHORT)))
                 floor_verts += 0;
-            else if ((flame->flags & 0x1000) || (flame->flags & 0x800))
+            else if ((flame->flags & k_ZFIRE_NO_DRAW_SHORT) || (flame->flags & k_ZFIRE_NO_DRAW_GROUND))
                 floor_verts += 6;
             else
                 floor_verts += 8;
@@ -825,7 +825,7 @@ namespace zFire {
             face_pos->assign(Px - Ex, h + (Py - Ey), Pz - Ez);
             face_pos++;
             F32 Vx, Vy, Vz, Vscale;
-            if (~flame->flags & 0x1800) {
+            if (~flame->flags & (k_ZFIRE_NO_DRAW_GROUND | k_ZFIRE_NO_DRAW_SHORT)) {
                 s = flame->scale.x * (0.5f * tweak::flame_short_width / tweak::flame_tall_width);
                 xASSERT_L(1160, s >= 0.0f);
                 s = std::fabsf(s);
@@ -834,7 +834,7 @@ namespace zFire {
                 Ex = Escale * Rx;
                 Ey = Escale * Ry;
                 Ez = Escale * Rz;
-                if (~flame->flags & 0x1000) {
+                if (~flame->flags & k_ZFIRE_NO_DRAW_SHORT) {
                     Vx = CPy * Rz - Ry * CPz; Vy = CPz * Rx - Rz * CPx; Vz = CPx * Ry - Rx * CPy;
                     Vscale = xsqr(Vx) + xsqr(Vy) + xsqr(Vz);
 
@@ -863,7 +863,7 @@ namespace zFire {
                 floor_pos->assign(Px + Ex, Py + Ey, Pz + Ez); floor_pos++;
                 floor_pos->assign(Px - Ex, Py - Ey, Pz - Ez);
                 floor_pos++;
-                if (~flame->flags & 0x800) {
+                if (~flame->flags & k_ZFIRE_NO_DRAW_GROUND) {
                     Vx = Uy * Rz - Ry * Uz;
                     Vy = Uz * Rx - Rz * Ux;
                     Vz = Ux * Ry - Rx * Uy;
@@ -882,7 +882,7 @@ namespace zFire {
             i++;
             if (i >= im_flames_size) break;
 
-            if (~flame->flags & 0x800)
+            if (~flame->flags & k_ZFIRE_NO_DRAW_GROUND)
                 lastPos.assign(Px - Ex + Vx, Py - Ey + Vy, Pz - Ez + Vz);
             else
                 lastPos.assign(Px - Ex, Py - Ey, Pz - Ez);
@@ -905,7 +905,7 @@ namespace zFire {
             face_uv->assign(u1, v1); face_uv++;
             face_uv->assign(u1, v0);
             face_uv++;
-            if (~flame->flags & 0x1800) {
+            if (~flame->flags & (k_ZFIRE_NO_DRAW_GROUND | k_ZFIRE_NO_DRAW_SHORT)) {
                 if (firstVert)
                     firstVert = false;
                 else
@@ -917,14 +917,14 @@ namespace zFire {
                 u1 = 0.25f + u0;
                 v1 = 0.125f - 1.0f / 512.0f + v0;
                 v0 += 1.0f / 128.0f;
-                if (~flame->flags & 0x1000) {
+                if (~flame->flags & k_ZFIRE_NO_DRAW_SHORT) {
                     floor_uv->assign(u0, v0); floor_uv++;
                     floor_uv->assign(u1, v0); floor_uv++;
                 }
                 floor_uv->assign(u0, v1); floor_uv++;
                 floor_uv->assign(u1, v1);
                 floor_uv++;
-                if (~flame->flags & 0x800) {
+                if (~flame->flags & k_ZFIRE_NO_DRAW_GROUND) {
                     floor_uv->assign(u0, v0); floor_uv++;
                     floor_uv->assign(u1, v0); floor_uv++;
                 }
@@ -950,13 +950,13 @@ namespace zFire {
             *face_color = color; face_color++;
             *face_color = color;
             face_color++;
-            if (~flame->flags & 0x1800) {
+            if (~flame->flags & (k_ZFIRE_NO_DRAW_GROUND | k_ZFIRE_NO_DRAW_SHORT)) {
                 if (firstVert)
                     firstVert = false;
                 else
                     floor_color += 2;
 
-                if (~flame->flags & 0x1000) {
+                if (~flame->flags & k_ZFIRE_NO_DRAW_SHORT) {
                     *floor_color = color; floor_color++;
                     *floor_color = color; floor_color++;
                 }
@@ -964,7 +964,7 @@ namespace zFire {
                 *floor_color = color; floor_color++;
                 *floor_color = color;
                 floor_color++;
-                if (~flame->flags & 0x800) {
+                if (~flame->flags & k_ZFIRE_NO_DRAW_GROUND) {
                     *floor_color = color; floor_color++;
                     *floor_color = color; floor_color++;
                 }
@@ -1089,9 +1089,9 @@ namespace zFire {
 
         spawn_data d = params;
 
-        if ((d.flags & 0x402) == 0x400) {
+        if ((d.flags & (k_ZFIRE_ALLOW_OVERLAP | k_ZFIRE_OVERLAP_CIRCLE)) == k_ZFIRE_OVERLAP_CIRCLE) {
             F32 overlap_radius = d.radius * tweak::overlap_max;
-            if (d.flags & 0x40) {
+            if (d.flags & k_ZFIRE_REFUEL_NEARBY) {
                 zFlame* nearbies[6];
                 S32 nearbies_size = find_in_circle(nearbies, 6, d.loc.x, d.loc.z, overlap_radius);
 
@@ -1107,14 +1107,14 @@ namespace zFire {
                     return h;
             }
         }
-        if (d.flags & 0x1) {
+        if (d.flags & k_ZFIRE_GROUND) {
             xVec3 start = d.loc;
             start.y += d.radius;
             xVec3 end = start;
             end.y -= tweak::ground_dist_max;
             xSweptSphere sws;
             xSweptSpherePrepare(&sws, &start, &end, d.radius, 0);
-            collide_swept_sphere_statics(sws, params.flags & 0x100);
+            collide_swept_sphere_statics(sws, params.flags & k_ZFIRE_CHECK_DESTRUCTIBLES);
             if (sws.curdist >= sws.dist)
                 return h;
             xSweptSphereGetResults(&sws);
@@ -1130,9 +1130,9 @@ namespace zFire {
                 xASSERT_L(1553, xeq(d.up.length2(), 1.0f, 0.001f));
             }
         }
-        if (!(d.flags & 0x402)) {
+        if (!(d.flags & (k_ZFIRE_ALLOW_OVERLAP | k_ZFIRE_OVERLAP_CIRCLE))) {
             F32 overlap_radius = d.radius * tweak::overlap_max;
-            if (d.flags & 0x40) {
+            if (d.flags & k_ZFIRE_REFUEL_NEARBY) {
                 zFlame* nearbies[6];
                 S32 nearbies_size = find_in_sphere(nearbies, 6, d.loc, overlap_radius);
 
@@ -1167,12 +1167,12 @@ namespace zFire {
         xSpacePartitionTree2D::entry_data* node = xTransient::space_tree.insert(flame, k_ZTRANSIENT_TYPE_FLAME, flame->mat.pos.x, flame->mat.pos.z, flame->radius);
         flame->h.node = node;
 
-        if (d.flags & 0x20)
+        if (d.flags & k_ZFIRE_SPAWN_BLAST)
             emit_spawn_blast(flame->mat.pos, flame->radius);
         if (success)
             *success = true;
 
-        return (d.flags & 0xc) ? flame->h : h;
+        return (d.flags & (k_ZFIRE_PERSISTENT | k_ZFIRE_INFINITE_FUEL)) ? flame->h : h;
     }
 
     void emit_sphere(const spawn_data& params, const xVec3& center, F32 radius)
@@ -1272,7 +1272,7 @@ namespace zFire {
 
 F32 zFlame::get_damage() const
 {
-    if (flags & 0x2000) {
+    if (flags & k_ZFIRE_DYING) {
         F32 end_heat = heat + heat_nearby;
         if (end_heat < tweak::hot)
             return 0.0f;
@@ -1377,10 +1377,10 @@ void zFlame::get_bound(xBound& bound) const
 
 void zFlame::refuel(F32 fuel, S32 flags)
 {
-    if (this->flags & 0x8) return;
+    if (this->flags & k_ZFIRE_INFINITE_FUEL) return;
     if (this->fuel > fuel) return;
-    this->flags &= ~0x2000;
-    if (flags & 0x20) {
+    this->flags &= ~k_ZFIRE_DYING;
+    if (flags & k_ZFIRE_SPAWN_BLAST) {
         F32 dfuel = fuel - this->fuel;
         if (dfuel >= tweak::reblast_delay)
             emit_spawn_blast(mat.pos, radius);
@@ -1393,15 +1393,15 @@ void zFlame::update(F32 dt, F32 heat_decay)
     F32 add_heat = heat_nearby;
     heat_nearby = 0.0f;
 
-    if (!(flags & 0x8)) {
+    if (!(flags & k_ZFIRE_INFINITE_FUEL)) {
         fuel -= dt;
         if (fuel <= 0.0f) {
             fuel = 0.0f;
-            flags |= 0x2000;
+            flags |= k_ZFIRE_DYING;
         }
     }
 
-    if (flags & 0x2000) {
+    if (flags & k_ZFIRE_DYING) {
         F32 dh = dt * tweak::heat_rate_death;
         heat_nearby -= dh;
         if (heat_nearby <= 0.0f) {
@@ -1413,7 +1413,7 @@ void zFlame::update(F32 dt, F32 heat_decay)
         return;
     }
 
-    if (flags & 0x10) {
+    if (flags & k_ZFIRE_DRIVEN) {
         xASSERT_L(1969, props);
         xASSERT_L(1970, props->driver);
         xASSERT_L(1971, props->driver->frame);
@@ -1506,7 +1506,7 @@ bool zFlame::create(const zFire::spawn_data& info)
     if (tweak::wisp::texture)
         wisps_emitted = (1.0f / 0xFFF0) * (rval & 0xFFF0);
 
-    if (info.flags & 0x80) {
+    if (info.flags & k_ZFIRE_NO_WARP) {
         warp = NULL;
     } else {
         xVec3 warp_loc = { mat.pos.x, mat.pos.y + radius, mat.pos.z };
@@ -1515,7 +1515,7 @@ bool zFlame::create(const zFire::spawn_data& info)
                                  warp_intensity, tweak::warp::freq, xScreenWarp::FLAG_INFINITE);
     }
 
-    if (info.flags & 0x10) {
+    if (info.flags & k_ZFIRE_DRIVEN) {
         xASSERT_L(2104, info.props);
         xASSERT_L(2105, info.props->driver);
         xASSERT_L(2106, info.props->driver->frame);

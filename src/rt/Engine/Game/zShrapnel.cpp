@@ -1739,7 +1739,7 @@ static void zFrag_DefaultFireUpdate(zFrag* frag, F32)
     spawn.heat = a->heat;
     spawn.heat_absorb = 0.0f;
     spawn.props = &a->props;
-    if (a->flags & 0x1) spawn.flags |= 0x1;
+    if (a->flags & 0x1) spawn.flags |= k_ZFIRE_GROUND;
     spawn.up.assign(0.0f, 1.0f, 0.0f);
     zFragLoc_Setup(&a->loc, frag->parent[0]);
     zFragLoc_InitVec(&a->loc, &spawn.loc, frag->parent[0]);
