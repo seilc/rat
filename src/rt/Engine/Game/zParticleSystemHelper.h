@@ -12,7 +12,7 @@ public:
     union padded_particle
     {
         P p;
-        char padding[64];
+        char padding[(sizeof(P) + 15) & ~15];
     };
 
     static void Emit(F32&, typename P::EmitState&, S32);
