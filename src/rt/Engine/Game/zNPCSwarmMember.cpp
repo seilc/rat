@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCSwarmMember.h"
 
-#include "xRand.h"
 #include "zComponentPool.h"
 #include "zCompLogicSwarmMember.h"
 #include "zCompSteeringFlocking.h"

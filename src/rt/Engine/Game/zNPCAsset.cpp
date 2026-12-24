@@ -2,7 +2,6 @@
 #include "zNPCAsset.h"
 
 #include "xPad.h"
-#include "xutil.h"
 #include "zNPCAssetChef.h"
 #include "zNPCAssetThiefOld.h"
 #include "zNPCBaseIN2.h"

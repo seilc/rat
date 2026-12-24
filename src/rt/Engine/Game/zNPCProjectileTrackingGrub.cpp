@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCProjectileTrackingGrub.h"
 
-#include "xClumpColl.h"
 #include "xCollideSweptSphere.h"
 #include "xScene.h"
 #include "xSpacePartitionTree.h"

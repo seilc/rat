@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zSaveLoad.h"
 
-#include "iCamera.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xHudText.h"

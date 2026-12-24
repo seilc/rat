@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zNPCProjectileGrubFX.h"
 
-#include "iModel.h"
-#include "xDebugTweak.h"
 #include "xModel.h"
 #include "xParticleBatch.h"
 #include "xstransvc.h"

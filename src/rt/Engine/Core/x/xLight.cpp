@@ -2,12 +2,6 @@
 #include "xLight.h"
 
 #include "xLightEffect.h"
-#include "xDebugTweak.h"
-#include "xModel.h"
-#include "xScene.h"
-#include "xGrid.h"
-#include "xBound.h"
-#include "xEnt.h"
 #include "xDraw.h"
 #include "zHashes.h"
 #include "zGlobals.h"

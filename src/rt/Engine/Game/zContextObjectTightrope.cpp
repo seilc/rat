@@ -5,7 +5,6 @@
 #include "xEntMotion.h"
 #include "xFX.h"
 #include "xHud.h"
-#include "xScene.h"
 #include "xSplineAsset.h"
 #include "zCommonPlayer.h"
 #include "zCutsceneMgr.h"

@@ -2,8 +2,6 @@
 #include "xShadow.h"
 
 #include "containers.h"
-#include "xClumpColl.h"
-#include "xCollide.h"
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
 #include "xEnt.h"

@@ -2,12 +2,9 @@
 #include "zVent.h"
 
 #include "containers.h"
-#include "xBound.h"
-#include "xCollide.h"
 #include "xDraw.h"
 #include "xEntBoulder.h"
 #include "xFont.h"
-#include "xGrid.h"
 #include "zAutoTweak.h"
 #include "zCombat.h"
 #include "zEvent.h"

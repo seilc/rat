@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zSpotlight.h"
 
-#include "xCollide.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFXHighDynamicRange.h"

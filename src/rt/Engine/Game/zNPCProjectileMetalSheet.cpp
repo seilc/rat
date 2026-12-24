@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCProjectileMetalSheet.h"
 
-#include "xClumpColl.h"
 #include "xCollide.h"
 #include "xCollideSweptSphere.h"
 #include "xSpacePartitionTree.h"

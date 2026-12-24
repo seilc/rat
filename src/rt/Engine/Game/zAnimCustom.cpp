@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zAnimCustom.h"
 
-#include "xAnim.h"
 #include "xModel.h"
 
 struct zAnimCustomFile

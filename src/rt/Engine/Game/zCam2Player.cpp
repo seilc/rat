@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCam2Player.h"
 
-#include "xClumpColl.h"
 #include "xDebugGraph.h"
 #include "xDraw.h"
 #include "xEnt.h"

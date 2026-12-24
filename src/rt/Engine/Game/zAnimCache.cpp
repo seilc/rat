@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zAnimCache.h"
 
-#include "xAnim.h"
 #include "xModel.h"
 #include "xPtankPool.h"
 #include "iAnim.h"

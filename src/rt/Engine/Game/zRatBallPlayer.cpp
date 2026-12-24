@@ -2,7 +2,6 @@
 #include "zRatBallPlayer.h"
 
 #include "zRatBallPlayerActions.h"
-#include "zGlobals.h"
 #include "zEvent.h"
 #include "zCommonPlayer.h"
 #include "zCutsceneMgr.h"

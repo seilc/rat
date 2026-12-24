@@ -1,12 +1,9 @@
 #include "xCommon.h"
 #include "zDestructible.h"
 
-#include "xBound.h"
-#include "xCollide.h"
 #include "xEvent.h"
 #include "xFont.h"
 #include "xRumbleEmitter.h"
-#include "xScene.h"
 #include "xSoundFX.h"
 #include "zAutoTweak.h"
 #include "zCombo.h"

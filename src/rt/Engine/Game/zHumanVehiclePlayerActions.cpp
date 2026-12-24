@@ -4,7 +4,6 @@
 #include "xDraw.h"
 #include "xFile.h"
 #include "xFX.h"
-#include "xGrid.h"
 #include "xSurface.h"
 #include "zCam.h"
 #include "zCompLogicWaiter.h"

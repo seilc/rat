@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "xShadowSimple.h"
 
-#include "xClumpColl.h"
 #include "xGlobals.h"
 #include "xIM.h"
 #include "xPad.h"

@@ -3,7 +3,6 @@
 
 #include "xCM.h"
 #include "xCounter.h"
-#include "xFXHighDynamicRange.h"
 #include "xHud.h"
 #include "xIni.h"
 #include "xNavigationMeshAsset.h"

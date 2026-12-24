@@ -1,13 +1,10 @@
 #include "xCommon.h"
 #include "xDecal.h"
 
-#include "xBound.h"
-#include "xClumpColl.h"
 #include "xCollide.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFXHighDynamicRange.h"
-#include "xGrid.h"
 #include "xIM.h"
 #include "xPlatformAsset.h"
 #include "xPTankPool.h"

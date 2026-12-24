@@ -2,7 +2,6 @@
 #include "zSurface.h"
 
 #include "xBase.h"
-#include "xCollide.h"
 #include "xCollideSweptSphere.h"
 #include "xstransvc.h"
 #include "xSurface.h"

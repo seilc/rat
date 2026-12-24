@@ -4,7 +4,6 @@
 #include "iAnim.h"
 #include "xFFX.h"
 #include "xFX.h"
-#include "xGrid.h"
 #include "xHud.h"
 #include "xLight.h"
 #include "xMovePoint.h"

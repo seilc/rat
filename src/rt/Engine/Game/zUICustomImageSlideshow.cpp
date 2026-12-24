@@ -2,7 +2,6 @@
 #include "zUICustomImageSlideshow.h"
 
 #include "xGroup.h"
-#include "xString.h"
 #include "zEvent.h"
 #include "zScene.h"
 #include "zUIImage.h"

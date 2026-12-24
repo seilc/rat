@@ -5,7 +5,6 @@
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
 #include "xEntBoulder.h"
-#include "xGrid.h"
 #include "zCam.h"
 #include "zCarryableObject.h"
 #include "zCarryableProperty.h"

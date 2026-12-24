@@ -2,12 +2,10 @@
 #include "xCamSupport.h"
 
 #include "xBound.h"
-#include "xCollide.h"
 #include "xCollideFast.h"
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xGrid.h"
 #include "xPtankPool.h"
 #include "zGrid.h"
 

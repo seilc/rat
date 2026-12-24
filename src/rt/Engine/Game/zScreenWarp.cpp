@@ -6,7 +6,6 @@
 #include "xDraw.h"
 #include "xDynAsset.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xScreenWarp.h"
 #include "zEvent.h"
 #include "zGlobals.h"

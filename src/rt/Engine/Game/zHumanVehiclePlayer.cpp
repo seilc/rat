@@ -2,7 +2,6 @@
 #include "zHumanVehiclePlayer.h"
 
 #include "zHumanVehiclePlayerActions.h"
-#include "zGlobals.h"
 #include "zEvent.h"
 #include "zCommonPlayer.h"
 #include "zCutsceneMgr.h"

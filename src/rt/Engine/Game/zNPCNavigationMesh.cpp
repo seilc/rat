@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCNavigationMesh.h"
 
-#include "xColor.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xNavigationMeshAsset.h"

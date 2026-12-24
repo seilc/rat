@@ -1,8 +1,6 @@
 #include "xCommon.h"
 #include "zUICustomJoinScreenManager.h"
 
-#include "xEvent.h"
-#include "xString.h"
 #include "xTextAsset.h"
 #include "xTRC.h"
 #include "zEvent.h"

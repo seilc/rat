@@ -3,7 +3,6 @@
 
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
-#include "xGrid.h"
 #include "xMovePoint.h"
 #include "zCombat.h"
 #include "zEntSimpleObj.h"

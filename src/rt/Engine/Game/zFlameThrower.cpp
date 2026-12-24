@@ -1,12 +1,10 @@
 #include "xCommon.h"
 #include "zFlameThrower.h"
 
-#include "xBound.h"
 #include "xCollide.h"
 #include "xDraw.h"
 #include "xEntMotion.h"
 #include "xHud.h"
-#include "xPtankPool.h"
 #include "zBomb.h"
 #include "zCam.h"
 #include "zEvent.h"

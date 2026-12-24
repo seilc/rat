@@ -1,9 +1,7 @@
 #include "xCommon.h"
 #include "zCompSteeringBasic.h"
 
-#include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xGrid.h"
 #include "zEvent.h"
 #include "zGlobals.h"
 #include "zGrid.h"

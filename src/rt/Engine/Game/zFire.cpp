@@ -3,7 +3,6 @@
 
 #include "xCollideSweptSphere.h"
 #include "xFXHighDynamicRange.h"
-#include "xGrid.h"
 #include "xIM.h"
 #include "xParticleBatch.h"
 #include "xRenderState.h"

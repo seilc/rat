@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCManager.h"
 
-#include "xAnim.h"
 #include "xEnt.h"
 #include "xstransvc.h"
 #include "zAssetTypes.h"

@@ -6,7 +6,6 @@
 #include "xAnim.h"
 #include "xAnimAsset.h"
 #include "xFX.h"
-#include "xJSP.h"
 #include "xMorph.h"
 #include "xMovePoint.h"
 #include "xNavigationMeshAsset.h"

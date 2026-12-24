@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCompSteeringGeneric.h"
 
-#include "xDebugTweak.h"
 #include "xDraw.h"
 #include "zEvent.h"
 #include "zICompNPCEntity.h"

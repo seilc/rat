@@ -6,7 +6,6 @@
 #include "xFont.h"
 #include "xIni.h"
 #include "xPad.h"
-#include "xScene.h"
 #include "xTextAsset.h"
 #include "xTRC.h"
 #include "zEvent.h"

@@ -4,7 +4,6 @@
 #include "iCamera.h"
 #include "xCamTransition.h"
 #include "xDraw.h"
-#include "xGlobals.h"
 #include "zAutoTweak.h"
 #include "zGlobals.h"
 #include "zMain.h"
