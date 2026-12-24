@@ -1047,7 +1047,7 @@ void xDebugModeService()
         if (xDebugModeGet() == 17)
             xModelDebugPrintPoolUsage();
 
-        if (xDebugModeGet() == 14 && gGameState == 1 && xprintf_display == 1) {
+        if (xDebugModeGet() == 14 && gGameState == eGameState_Play && xprintf_display == 1) {
             RpWorld* world;
             RpMaterial* mat;
             static F32 coeff = 1.0f;
@@ -1909,7 +1909,7 @@ static S32 texcmp(const void* A, const void* B)
 void xDebugTextureReport()
 {
     S32 i;
-    if (gGameState != 1)
+    if (gGameState != eGameState_Play)
         return;
 
     S32 ntex = xSTAssetCountByType('RWTX');

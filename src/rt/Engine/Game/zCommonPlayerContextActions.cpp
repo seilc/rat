@@ -712,7 +712,7 @@ U32 zPlayerTrampoline::SuccessCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zPlayerTrampoline::StartCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->springboard && GetCommonPlayer()->springboard->GetType() == 1;
+    return GetCommonPlayer()->springboard && GetCommonPlayer()->springboard->GetType() == zSpringboardAsset::Trampoline;
 }
 
 U32 zPlayerTrampoline::LaunchEarlyCheck(xAnimTransition*, xAnimSingle* anim)
@@ -812,7 +812,7 @@ void zPlayerBoardLaunch::AddInternalTransitions(xAnimTable* table)
 U32 zPlayerBoardLaunch::StartBounceCheck(xAnimTransition*, xAnimSingle*)
 {
     bool springBoardNPC = GetCommonPlayer()->interactingNPC && zINPC::IsSpringboardNPC(GetCommonPlayer()->interactingNPC);
-    bool realSpringBoard = GetCommonPlayer()->springboard && GetCommonPlayer()->springboard->GetType() == 0;
+    bool realSpringBoard = GetCommonPlayer()->springboard && GetCommonPlayer()->springboard->GetType() == zSpringboardAsset::BouncePad;
 
     return realSpringBoard || springBoardNPC;
 }
@@ -848,9 +848,9 @@ void zPlayerBoardLaunch::Begin()
 {
     faceVel = false;
     if (GetCommonPlayer()->springboard) {
-        if (GetCommonPlayer()->springboard->GetType() != 2)
+        if (GetCommonPlayer()->springboard->GetType() != zSpringboardAsset::Chargeboard)
             GetCommonPlayer()->springboard->GetLaunchVelocity(player->frame->vel);
-        if (GetCommonPlayer()->springboard->GetType() == 0) {
+        if (GetCommonPlayer()->springboard->GetType() == zSpringboardAsset::BouncePad) {
             // BUG: tests vel.x twice, not vel.x and vel.z
             faceVel = !xfeq0(player->frame->vel.x) || !xfeq0(player->frame->vel.x);
             GetCommonPlayer()->springboard->Launch();
@@ -906,7 +906,7 @@ U32 zPlayerChargeboard::StartCheck(xAnimTransition*, xAnimSingle*)
     if (!player->GetPlayerInput().pressed.jump || !player->GetFloorEntity() || player->GetFloorEntity()->baseType != eBaseTypeSpringboard)
         return 0;
     zSpringboard* groundBoard = (zSpringboard*)player->GetFloorEntity();
-    if (groundBoard->GetType() == 2) {
+    if (groundBoard->GetType() == zSpringboardAsset::Chargeboard) {
         springboard = groundBoard;
         return 1;
     }

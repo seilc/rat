@@ -883,7 +883,7 @@ static void zMainLoop()
             globals.firstStartPressed = true;
 
             zGameModeSwitch(eGameMode_Game);
-            zGameStateSwitch(0);
+            zGameStateSwitch(eGameState_FirstTime);
         }
 
         if (newGameSceneID == 0) {
