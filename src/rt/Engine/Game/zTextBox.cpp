@@ -131,10 +131,10 @@ void init_textbox(ztextbox& e)
     else
         e.tb.bounds.y = a.bounds.y + a.inset.top;
 
-    static const U32 xjlookup[3] = { 0, 2, 1 };
+    static const U32 xjlookup[3] = { k_XTEXTBOX_XJUSTIFY_LEFT, k_XTEXTBOX_XJUSTIFY_CENTER, k_XTEXTBOX_XJUSTIFY_RIGHT };
     e.tb.flags |= a.xjustify >= (S32)ARRAY_LENGTH(xjlookup) ? xjlookup[0] : xjlookup[a.xjustify];
 
-    static const U32 yjlookup[3] = { 0, 8, 4 };
+    static const U32 yjlookup[3] = { k_XTEXTBOX_YJUSTIFY_TOP, k_XTEXTBOX_YJUSTIFY_CENTER, k_XTEXTBOX_YJUSTIFY_BOTTOM };
     e.tb.flags |= a.yjustify >= (S32)ARRAY_LENGTH(yjlookup) ? yjlookup[0] : yjlookup[a.yjustify];
 
     e.tb.set_text((const char**)e.segments, e.segments_size);

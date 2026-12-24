@@ -1239,6 +1239,13 @@ F32 XDG_XSCALE;
 #define XDG_MAX_GRAPHS 6
 #define XDG_MAX_VALUES 101
 
+// DGstate::flags
+// GUESSED NAMES
+#define k_DGSTATE_ALWAYS_DRAW 0x1
+#define k_DGSTATE_ADDITIVE 0x2
+#define k_DGSTATE_LEGEND 0x4
+#define k_DGSTATE_SELECT 0x8
+
 struct DGstate
 {
     U32 flags;
@@ -1356,7 +1363,7 @@ void xDebugGraphInit()
                          dg_color[i], 0.0f, 3.1f * (OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC)), OS_TIMER_CLOCK * (1.0f / VBLANKS_PER_SEC), gray);
     }
 
-    gDG.flags = 0x4;
+    gDG.flags = k_DGSTATE_LEGEND;
     gDG.pick = 0;
     gDG.field[0] = 5;
     gDG.field[1] = 12;
@@ -1413,7 +1420,7 @@ void xDebugGraphUsageMsg()
     if (g_xgdb_usage) {
         DBprintf(DBML_DISP, "#        L2 - Toggle Select Mode\n");
 
-        if (gDG.flags & 0x8) {
+        if (gDG.flags & k_DGSTATE_SELECT) {
             DBprintf(DBML_DISP, "#-----Select:\n");
             DBprintf(DBML_DISP, "#        Up - select above\n");
             DBprintf(DBML_DISP, "#      Down - select below\n");
@@ -1448,11 +1455,11 @@ void xDebugGraphService()
         if (zPad::GetDebugPad()->Pressed(k_XPAD_R2)) g_xgdb_usage = !g_xgdb_usage;
 
         if (zPad::GetDebugPad()->Pressed(k_XPAD_L2)) {
-            if (gDG.flags & 0x8) gDG.flags &= ~0x8;
-            else gDG.flags |= 0x8;
+            if (gDG.flags & k_DGSTATE_SELECT) gDG.flags &= ~k_DGSTATE_SELECT;
+            else gDG.flags |= k_DGSTATE_SELECT;
         }
 
-        if (gDG.flags & 0x8) {
+        if (gDG.flags & k_DGSTATE_SELECT) {
             if (zPad::GetDebugPad()->Pressed(k_XPAD_UP))
                 gDG.pick = (gDG.pick == 0) ? 3 : gDG.pick - 1;
             if (zPad::GetDebugPad()->Pressed(k_XPAD_DOWN))
@@ -1483,14 +1490,14 @@ void xDebugGraphService()
                 }
             }
 
-            if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) gDG.flags ^= 0x4;
-            if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) gDG.flags ^= 0x2;
-            if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) gDG.flags ^= 0x1;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) gDG.flags ^= k_DGSTATE_LEGEND;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) gDG.flags ^= k_DGSTATE_ADDITIVE;
+            if (zPad::GetDebugPad()->Pressed(k_XPAD_D)) gDG.flags ^= k_DGSTATE_ALWAYS_DRAW;
         }
 
-        if (gDG.flags & 0x2)
+        if (gDG.flags & k_DGSTATE_ADDITIVE)
             xprintf("additive\n");
-        if (gDG.flags & 0x1)
+        if (gDG.flags & k_DGSTATE_ALWAYS_DRAW)
             xprintf("always draw\n");
 
         xDebugGraphUsageMsg();
@@ -1502,7 +1509,7 @@ void xDebugGraphService()
         if (gDG.field[i] != -1) {
             ptr = (S64*)((U32)&gStats + gDG.field[i] * sizeof(S64));
             val = *ptr;
-            stack_it = (gDG.flags & 0x2) && (gDG.draw & (1 << i));
+            stack_it = (gDG.flags & k_DGSTATE_ADDITIVE) && (gDG.draw & (1 << i));
             if (gDG.field[i] == 0)
                 stack_it = 0;
             if (stack_it) {
@@ -1515,13 +1522,13 @@ void xDebugGraphService()
 
     xDebugGraphUpdate(&dg[4], (U32)gStats.cpu);
 
-    if (xDebugModeGet() == 9 || (gDG.flags & 0x1)) {
+    if (xDebugModeGet() == 9 || (gDG.flags & k_DGSTATE_ALWAYS_DRAW)) {
         for (i = 0; i < XDG_MAX_GRAPHS; i++)
             if (gDG.draw & (1 << i)) {
-                if (xDebugModeGet() == 9 && (gDG.flags & 0x4)) {
+                if (xDebugModeGet() == 9 && (gDG.flags & k_DGSTATE_LEGEND)) {
                     if (i < 4) {
                         val = gDG.field[i];
-                        if ((gDG.flags & 0x8) && i == gDG.pick && (gFrameCount & 0x1F) < 16) {
+                        if ((gDG.flags & k_DGSTATE_SELECT) && i == gDG.pick && (gFrameCount & 0x1F) < 16) {
                             xprintf("%-6s -\n", dg_color_str[i]);
                         } else {
                             ptr = (S64*)((U32)&gStats + gDG.field[i] * sizeof(S64));
@@ -1616,7 +1623,7 @@ void xDebugTimestampScreen()
 
     xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(21.0f), NSCREENY(22.0f), 0.0f), screen_bounds, 0);
     xColorInit(tb.font.color, 0xC0, 0xC0, 0xC0, 0xFF);
-    tb.flags |= 0x2;
+    tb.flags |= k_XTEXTBOX_XJUSTIFY_CENTER;
     tb.bounds.assign(0.0f, 0.4125f, 1.0f, 0.25f);
     tb.bounds.contract(0.01f);
 
@@ -1712,7 +1719,7 @@ void xDebugAssertScreen(const char* str1, const char* str2, const char* pretty_s
 
     xtextbox tb = xtextbox::create(xfont::create(1, NSCREENX(19.0f), NSCREENY(22.0f), 0.0f), screen_bounds, 0);
     xColorInit(tb.font.color, 0xC0, 0xC0, 0xC0, 0xFF);
-    tb.flags |= 0x2;
+    tb.flags |= k_XTEXTBOX_XJUSTIFY_CENTER;
     tb.bounds.assign(0.0f, 0.4125f, 1.0f, 0.25f);
     tb.bounds.contract(0.025f);
     tb.set_text(str);

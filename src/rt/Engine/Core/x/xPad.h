@@ -30,6 +30,14 @@
 #define k_XPAD_LEFT 0x80
 #define k_XPAD_ANY 0x3f77f3 // GUESSED NAME
 
+// xPad::flags
+// GUESSED NAMES
+#define k_XPAD_FLAG_ANALOG1 0x1
+#define k_XPAD_FLAG_ANALOG2 0x2
+#define k_XPAD_FLAG_CAN_RUMBLE 0x4
+#define k_XPAD_FLAG_RUMBLE_ENABLED 0x8
+#define k_XPAD_FLAG_ANALOG_IS_DIGITAL 0x10
+
 typedef struct _tagPadAnalog
 {
     S8 x;

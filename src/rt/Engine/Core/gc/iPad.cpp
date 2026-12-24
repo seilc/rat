@@ -99,8 +99,8 @@ xPad* iPadEnable(xPad* pad, S16 port)
 {
     pad->port = port;
     pad->slot = 0;
-    pad->flags |= 0x3;
-    pad->flags |= 0x4;
+    pad->flags |= k_XPAD_FLAG_ANALOG1 | k_XPAD_FLAG_ANALOG2;
+    pad->flags |= k_XPAD_FLAG_CAN_RUMBLE;
 
     U32 new_on;
     iPadUpdate(pad, &new_on);
@@ -403,7 +403,7 @@ void iPadStopRumble()
 
 void iPadStartRumble(xPad* pad, F32 intensity)
 {
-    if (pad->flags & 0x8) {
+    if (pad->flags & k_XPAD_FLAG_RUMBLE_ENABLED) {
         if (intensity < g_rumblingThreshold) {
             sPadCurrLevel[pad->port] = 0;
             sPadDeltaLevel[pad->port] = 0;
@@ -419,7 +419,7 @@ void iPadStartRumble(xPad* pad, F32 intensity)
 
 void iPadUpdateRumble(xPad* pad)
 {
-    if (pad->flags & 0x8) {
+    if (pad->flags & k_XPAD_FLAG_RUMBLE_ENABLED) {
         sPadCurrLevel[pad->port] += sPadDeltaLevel[pad->port];
         if (sPadCurrLevel[pad->port] > 3600) {
             sPadCurrLevel[pad->port] = 0;

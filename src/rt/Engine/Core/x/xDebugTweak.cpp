@@ -1157,7 +1157,7 @@ namespace {
             help_box.font.id = 1;
             help_box.font.width = 18.0f / SCREEN_WIDTH;
             help_box.font.height = 22.0f / 448.0f;
-            help_box.flags = 0x2;
+            help_box.flags = k_XTEXTBOX_XJUSTIFY_CENTER;
             help_box.font.color = tweak_box_help_color;
             help_box.bounds = help_box.font.clip.set_bounds(0.11f, box_top(), 0.93f, 0.2f);
         }
@@ -1166,7 +1166,7 @@ namespace {
         {
             value_box = xtextbox::create();
             value_box.font.id = 1;
-            value_box.flags = 0x20;
+            value_box.flags = k_XTEXTBOX_WRAP_NONE;
         }
 
         void refresh_help_box()

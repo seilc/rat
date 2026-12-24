@@ -17,7 +17,7 @@ S32 xPadInit()
     memset(mPad, 0, sizeof(mPad));
     for (S32 i = 0; i < k_XPAD_MAX; i++) {
         mPad[i].port = i;
-        mPad[i].flags |= 0x3;
+        mPad[i].flags |= k_XPAD_FLAG_ANALOG1 | k_XPAD_FLAG_ANALOG2;
     }
 
     xTRCInit();
@@ -50,11 +50,11 @@ void xPadRumbleEnable(S32 idx, S32 enable)
     if (p->state != ePad_Enabled)
         enable = FALSE;
     if (enable) {
-        if (p->flags & 0x4)
-            p->flags |= 0x8;
+        if (p->flags & k_XPAD_FLAG_CAN_RUMBLE)
+            p->flags |= k_XPAD_FLAG_RUMBLE_ENABLED;
     } else {
-        if (p->flags & 0x8)
-            p->flags ^= 0x8;
+        if (p->flags & k_XPAD_FLAG_RUMBLE_ENABLED)
+            p->flags ^= k_XPAD_FLAG_RUMBLE_ENABLED;
     }
 }
 
@@ -93,8 +93,8 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
         return 1;
     }
 
-    if (p->flags & 0x10) {
-        if (p->flags & 0x1) {
+    if (p->flags & k_XPAD_FLAG_ANALOG_IS_DIGITAL) {
+        if (p->flags & k_XPAD_FLAG_ANALOG1) {
             U32 fake_dpad = 0;
             if (p->analog1.x >= 50) {
                 fake_dpad |= k_XPAD_RIGHT;
@@ -142,7 +142,7 @@ S32 xPadUpdate(S32 idx, F32 time_passed)
         }
     }
 
-    if (p->flags & 0x10) {
+    if (p->flags & k_XPAD_FLAG_ANALOG_IS_DIGITAL) {
         if (!(p->on & k_XPAD_UP) && !(p->on & k_XPAD_DOWN) && !(p->on & k_XPAD_LEFT) && !(p->on & k_XPAD_RIGHT)) {
             p->d_timer = 0.0f;
         } else {
@@ -240,9 +240,9 @@ void xPadAnalogIsDigital(S32 idx, S32 enable)
 {
     xPad* pad = &mPad[idx];
     if (enable)
-        pad->flags |= 0x10;
+        pad->flags |= k_XPAD_FLAG_ANALOG_IS_DIGITAL;
     else
-        pad->flags &= ~0x10;
+        pad->flags &= ~k_XPAD_FLAG_ANALOG_IS_DIGITAL;
 
     if (pad->al2d_timer >= 0.35f)
         pad->al2d_timer = 0.35f;

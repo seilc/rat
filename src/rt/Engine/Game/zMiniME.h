@@ -32,6 +32,13 @@ struct zMinigameEvent : zMinigameActionBase
     F32 params[4];
 };
 
+// zMinigameInput::flags
+// GUESSED NAMES
+#define k_ZMINIGAMEINPUT_GROUP_AND 0x1
+#define k_ZMINIGAMEINPUT_GROUP_OR 0x2
+#define k_ZMINIGAMEINPUT_GROUP_MASK 0x3
+#define k_ZMINIGAMEINPUT_GROUP_STOP 0x4
+
 struct zMinigameInput : zMinigameActionBase
 {
     U32 input;

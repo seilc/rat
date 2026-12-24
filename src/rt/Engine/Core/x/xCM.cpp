@@ -42,6 +42,11 @@ struct xCreditsData
     U32 dummy;
 };
 
+// xCMheader::state
+// GUESSED NAMES
+#define k_XCMHEADER_RELATIVE 0x1
+#define k_XCMHEADER_ENCRYPTED 0x2
+
 struct xCMheader
 {
     U32 magic;
@@ -152,7 +157,7 @@ static void xCMprep(xCreditsData* data)
             case CM_ALIGN_LEFT:
             case CM_ALIGN_RIGHT:
             case CM_ALIGN_INNER:
-                if ((hdr->state & 0x1) == 0) {
+                if ((hdr->state & k_XCMHEADER_RELATIVE) == 0) {
                     if (hp->text1)
                         hp->text1 = (const char*)((uintptr_t)hp->text1 - (uintptr_t)data);
                     if (hp->text2)
@@ -179,8 +184,8 @@ static void xCMprep(xCreditsData* data)
         }
         dp = (char*)hp;
     }
-    U32 newState = ((hdr->state & 0x1) == 0) ? 1 : 0;
-    hdr->state &= ~0x1;
+    U32 newState = ((hdr->state & k_XCMHEADER_RELATIVE) == 0) ? k_XCMHEADER_RELATIVE : 0;
+    hdr->state &= ~k_XCMHEADER_RELATIVE;
     hdr->state |= newState;
 }
 
@@ -307,7 +312,7 @@ static U32 xCMrender(F32 time, xCreditsData* data)
     char* dp;
     xCMcredits* cp;
     xCMpreset* pp;
-    if ((hdr->state & 0x1) == 1)
+    if ((hdr->state & k_XCMHEADER_RELATIVE) == k_XCMHEADER_RELATIVE)
         xCMprep(data);
     xprintf("credits time %6.2f\n", time);
 #if DEBUG || RELEASE
@@ -439,12 +444,12 @@ static U32 xCMrender(F32 time, xCreditsData* data)
 
                     U32 alignL = 0, alignR = 0;
                     if (preset->align == CM_ALIGN_LEFT) {
-                        alignL = alignR = 0x0;
+                        alignL = alignR = k_XTEXTBOX_XJUSTIFY_LEFT;
                     } else if (preset->align == CM_ALIGN_RIGHT) {
-                        alignL = alignR = 0x1;
+                        alignL = alignR = k_XTEXTBOX_XJUSTIFY_RIGHT;
                     } else {
-                        alignL = 0x1;
-                        alignR = 0x0;
+                        alignL = k_XTEXTBOX_XJUSTIFY_RIGHT;
+                        alignR = k_XTEXTBOX_XJUSTIFY_LEFT;
                     }
                     {
                         xColor colorL = xCMcolor_scale(preset->box[0].color, ca);
@@ -539,9 +544,9 @@ void xCMstart(xCreditsData* data, F32, xBase* parent)
         return;
 
     xCMheader* hdr = (xCMheader*)credits_data;
-    if (hdr->state & 0x2) {
+    if (hdr->state & k_XCMHEADER_ENCRYPTED) {
         Decrypt(hdr + 1, hdr->total_size - sizeof(xCMheader), KEY, 12);
-        hdr->state &= ~0x2;
+        hdr->state &= ~k_XCMHEADER_ENCRYPTED;
     }
 
     credits_time = 0.0f;

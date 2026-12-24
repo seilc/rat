@@ -21,6 +21,14 @@
 #define PKR_LDLAY_INPROG 0x1000000
 #define PKR_LDLAY_ISDONE 0x2000000
 
+// PKR_r_rpt_timetrak's flg_opts
+// GUESSED NAMES
+#define PKR_TIMETRAK_DISPLAY 0x1
+#define PKR_TIMETRAK_ASSETS 0x2
+#define PKR_TIMETRAK_TYPES 0x4
+#define PKR_TIMETRAK_CONDENSE 0x8
+#define PKR_TIMETRAK_RESET 0x10
+
 enum en_PKR_LAYER_LOAD_DEST
 {
     PKR_LDDEST_SKIP,
@@ -3036,7 +3044,7 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
 
     xVALIDATE_L(6079, PKR_typeHdlr_cnt ( pr ) < PKR_MAX_TYPES);
 
-    if (flg_opts & 0x10) {
+    if (flg_opts & PKR_TIMETRAK_RESET) {
         for (i = 0; i < PKR_MAX_TYPES+1; i++) {
             pr->dbg_typlodtym[i] = 0.0f;
             pr->dbg_typxformtym[i] = 0.0f;
@@ -3076,10 +3084,10 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
     }
     xVALIDATE_L(6136, pr->dbg_typlodtym_done);
 
-    if (flg_opts & 0x1) {
+    if (flg_opts & PKR_TIMETRAK_DISPLAY) {
         mlvl = DBML_DISP;
         nice = FALSE;
-        if (flg_opts & 0x2)
+        if (flg_opts & PKR_TIMETRAK_ASSETS)
             xOutWarn("PACKER", "PKR: LoadTime - show asset == LOTS!\n");
     }
 
@@ -3105,7 +3113,7 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
         DBprintf(mlvl, "Load time: %.4f seconds\n", pr->dbg_typlodtym[PKR_MAX_TYPES+1]);
     }
 
-    if (flg_opts & 0x2) {
+    if (flg_opts & PKR_TIMETRAK_ASSETS) {
         if (nice) DBprintf(mlvl, "Asset Load Times:\n");
         for (i = 0; i < pr->asstoc.cnt; i++) {
             if (!(i % 100)) xDebugVSync();
@@ -3120,8 +3128,8 @@ static void PKR_r_rpt_timetrak(st_PACKER_READ_DATA* pr, S32 flg_opts)
         }
     }
 
-    condense = (flg_opts & 0x8) ? TRUE : FALSE;
-    if (flg_opts & 0x4) {
+    condense = (flg_opts & PKR_TIMETRAK_CONDENSE) ? TRUE : FALSE;
+    if (flg_opts & PKR_TIMETRAK_TYPES) {
         if (nice) {
             DBprintf(mlvl, "Load Times By Type:\n");
             DBprintf(mlvl, "() indicates portion spent in transform\n");

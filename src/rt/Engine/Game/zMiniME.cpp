@@ -1240,10 +1240,10 @@ static S32 get_group_type(char* in, char** out)
     if (out)
         xStrTok(in, " \t", out);
     if (strnicmp(in, "and", 3) == 0)
-        return 1;
+        return k_ZMINIGAMEINPUT_GROUP_AND;
     if (strnicmp(in, "or", 2) == 0)
-        return 2;
-    return 1;
+        return k_ZMINIGAMEINPUT_GROUP_OR;
+    return k_ZMINIGAMEINPUT_GROUP_AND;
 }
 
 void zMiniME::ParseMGD(U32* buffer, U32 size)
@@ -1401,7 +1401,7 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                     groupType = get_group_type(s, NULL);
                 } else if (xStristr(s, "stop")) {
                     if (lastInput)
-                        lastInput->flags |= 4;
+                        lastInput->flags |= k_ZMINIGAMEINPUT_GROUP_STOP;
                     cmd_ok = true;
                 }
             }
@@ -1455,9 +1455,9 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                 zMinigameInput* input = &mg->actions[j].input;
                 char flags[32];
                 flags[0] = '\0';
-                if (input->flags & 3)
+                if (input->flags & k_ZMINIGAMEINPUT_GROUP_MASK)
                     strcat(flags, "GroupStart ");
-                if (input->flags & 4)
+                if (input->flags & k_ZMINIGAMEINPUT_GROUP_STOP)
                     strcat(flags, "GroupStop ");
                 iprintf("action %d:  %6.2f input %08X %6.2f %6.2f %08X  %s\n", j, input->time,
                         input->input, input->frequency, input->duration, input->curveID, flags);
@@ -1776,10 +1776,10 @@ void zMinigame::Update(F32 dt)
             if (action->event.type == 1) {
                 zMinigameInput* input = &action->input;
                 if (t <= input->time && t + dt > input->time) {
-                    if (input->flags & 3) {
+                    if (input->flags & k_ZMINIGAMEINPUT_GROUP_MASK) {
                         groupAnd = true;
                         groupOr = false;
-                        groupType = input->flags & 3;
+                        groupType = input->flags & k_ZMINIGAMEINPUT_GROUP_MASK;
                         zMINIME_PRINT("group start (type %d)\n", groupType);
                     }
                 }
@@ -1831,10 +1831,10 @@ void zMinigame::Update(F32 dt)
                     }
                 }
                 if (t - 0.15f <= input->time && t + dt - 0.15f > input->time) {
-                    if (input->flags & 4) {
+                    if (input->flags & k_ZMINIGAMEINPUT_GROUP_STOP) {
                         zMINIME_PRINT("group stop (type %d)\n", groupType);
 
-                        if (((groupType & 1) && groupAnd) || ((groupType & 2) && groupOr)) {
+                        if (((groupType & k_ZMINIGAMEINPUT_GROUP_AND) && groupAnd) || ((groupType & k_ZMINIGAMEINPUT_GROUP_OR) && groupOr)) {
                             zEntEvent(replyToID, eEventCMG_DDRGroupSuccess, 0.0f);
                             zMINIME_PRINT("group success\n");
                         } else {

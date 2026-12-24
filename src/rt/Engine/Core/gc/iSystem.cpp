@@ -24,6 +24,9 @@
 
 #define MAX_ARAM_BLOCKS 32 // GUESSED NAME
 
+// AramAllocNode::uFlags
+#define k_ARAMALLOCNODE_USED 0x1 // GUESSED NAME
+
 struct AramAllocNode
 {
     U32 pAramAddress;
@@ -582,10 +585,10 @@ void* iSystemARAMAlloc(U32 numbytes_to_use)
 {
     U32 uNumBytes = (numbytes_to_use + 31) & ~31;
     for (U32 blockIndex = 0; blockIndex < MAX_ARAM_BLOCKS - 1; blockIndex++) {
-        if (!(AramMgr[blockIndex].uFlags & 1)) {
+        if (!(AramMgr[blockIndex].uFlags & k_ARAMALLOCNODE_USED)) {
             U32 segIndex = blockIndex + 1;
             while (uNumBytes > AramMgr[blockIndex].uAllocByteCount) {
-                if (AramMgr[segIndex].uFlags & 1)
+                if (AramMgr[segIndex].uFlags & k_ARAMALLOCNODE_USED)
                     break;
                 AramMgr[blockIndex].uAllocByteCount += AramMgr[segIndex].uAllocByteCount;
                 AramMgr[segIndex].uAllocByteCount = 0;
@@ -593,9 +596,9 @@ void* iSystemARAMAlloc(U32 numbytes_to_use)
                 segIndex++;
             }
             if (uNumBytes <= AramMgr[blockIndex].uAllocByteCount) {
-                AramMgr[blockIndex].uFlags |= 1;
+                AramMgr[blockIndex].uFlags |= k_ARAMALLOCNODE_USED;
                 AramMgr[blockIndex].uAllocByteCount = uNumBytes;
-                if (!(AramMgr[blockIndex + 1].uFlags & 1)) {
+                if (!(AramMgr[blockIndex + 1].uFlags & k_ARAMALLOCNODE_USED)) {
                     U32 pOldEndAddress = AramMgr[blockIndex + 1].pAramAddress + AramMgr[blockIndex + 1].uAllocByteCount;
                     AramMgr[blockIndex + 1].pAramAddress = AramMgr[blockIndex].pAramAddress + uNumBytes;
                     AramMgr[blockIndex + 1].uAllocByteCount = pOldEndAddress - AramMgr[blockIndex + 1].pAramAddress;
@@ -612,7 +615,7 @@ void iSystemARAMFree(void* ptr)
 {
     for (U32 blockIndex = 0; blockIndex < MAX_ARAM_BLOCKS - 1; blockIndex++) {
         if ((U32)ptr == AramMgr[blockIndex].pAramAddress) {
-            AramMgr[blockIndex].uFlags &= ~1;
+            AramMgr[blockIndex].uFlags &= ~k_ARAMALLOCNODE_USED;
             return;
         }
     }

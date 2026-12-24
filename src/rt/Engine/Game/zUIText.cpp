@@ -62,27 +62,27 @@ void zUIText::setup_textbox(xtextbox& tb, const zUITextAsset* asset) const
 
     switch (asset->justifyX) {
     case 0:
-        tb.flags |= 0x0;
+        tb.flags |= k_XTEXTBOX_XJUSTIFY_LEFT;
         break;
     case 2:
-        tb.flags |= 0x1;
+        tb.flags |= k_XTEXTBOX_XJUSTIFY_RIGHT;
         break;
     case 1:
     default:
-        tb.flags |= 0x2;
+        tb.flags |= k_XTEXTBOX_XJUSTIFY_CENTER;
         break;
     }
 
     switch (asset->justifyY) {
     case 0:
-        tb.flags |= 0x0;
+        tb.flags |= k_XTEXTBOX_YJUSTIFY_TOP;
         break;
     case 2:
-        tb.flags |= 0x4;
+        tb.flags |= k_XTEXTBOX_YJUSTIFY_BOTTOM;
         break;
     case 1:
     default:
-        tb.flags |= 0x8;
+        tb.flags |= k_XTEXTBOX_YJUSTIFY_CENTER;
         break;
     }
 }

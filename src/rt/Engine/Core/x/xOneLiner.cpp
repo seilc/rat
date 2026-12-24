@@ -112,7 +112,7 @@ void xOneLiner::TweaksInit()
 inline bool xOneLiner::NoInhibitions() const
 {
     return (HasValidHandle()
-         && !(mFlags & 0x4000)
+         && !(mFlags & k_XONELINER_PLAYED)
          && !xSndMgrIsDialogPlaying()
          && !zConversationIsConversing());
 }
@@ -123,7 +123,7 @@ inline bool xOneLiner::IsProbable() const
     if (sDebugIgnoreProb)
         return true;
 #endif
-    U32 probBits = mFlags & 0x3F80;
+    U32 probBits = mFlags & k_XONELINER_PROB_MASK;
     if (probBits == 0)
         return true;
     F32 prob = 0.01f * (probBits >> 7);
@@ -135,7 +135,7 @@ bool xOneLiner::PlaySoundCore()
     if (NoInhibitions()) {
         F32 timeNow = iTimeGetGame();
         F32 timeToPlay;
-        if (mFlags & 0x40)
+        if (mFlags & k_XONELINER_IGNORE_PROGRESS)
             timeToPlay = mSoonestTimeToPlay;
         else
             timeToPlay = mSoonestTimeToPlay + 45.0f * zUIIncrediblesGetGameProgress();
@@ -147,11 +147,11 @@ bool xOneLiner::PlaySoundCore()
             if (!sDelayedSound && IsProbable()) {
                 zConversationPlay(mSoundGroupHdl, NULL);
                 mSoonestTimeToPlay = timeNow + CalcTimeToWait();
-                if (mFlags & 0x10)
-                    mFlags |= 0x4000;
+                if (mFlags & k_XONELINER_PLAY_ONCE)
+                    mFlags |= k_XONELINER_PLAYED;
                 return true;
             }
-        } else if (mFlags & 0x20) {
+        } else if (mFlags & k_XONELINER_RESTART_WAIT) {
             mSoonestTimeToPlay = timeNow + CalcTimeToWait();
         }
     }
@@ -195,5 +195,5 @@ void xOneLinerList::Reset()
 // UNUSED (code from RotU GC)
 inline void xOneLiner::Reset()
 {
-    mFlags &= ~0x4000;
+    mFlags &= ~k_XONELINER_PLAYED;
 }

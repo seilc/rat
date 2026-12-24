@@ -49,6 +49,17 @@ struct EGGItemFuncs
     void (*fun_done)(EGGItem*);
 };
 
+// g_gameExtraFlags
+// GUESSED NAMES
+#define GE_FLAG_NEW_YEAR 0x1
+#define GE_FLAG_JULY_4TH 0x2
+#define GE_FLAG_ST_PATRICK 0x4
+#define GE_FLAG_IDES_OF_MARCH 0x8
+#define GE_FLAG_HALLOWEEN 0x20
+#define GE_FLAG_JUNE_6TH 0x40
+#define GE_FLAG_APRIL_FOOLS 0x80
+#define GE_FLAG_BDAY 0x100
+
 static S32 g_enableGameExtras;
 static S32 g_currDay;
 static S32 g_currMonth;
@@ -204,43 +215,43 @@ static S32 EGG_check_ExtrasFlags(EGGItem*)
 {
     switch (g_currMonth) {
     case 1:
-        if (g_currDay == 1) g_gameExtraFlags |= 0x1;
+        if (g_currDay == 1) g_gameExtraFlags |= GE_FLAG_NEW_YEAR;
         break;
     case 2:
-        if (g_currDay == 2) g_gameExtraFlags |= 0x100;
+        if (g_currDay == 2) g_gameExtraFlags |= GE_FLAG_BDAY;
         break;
     case 3:
-        if (g_currDay == 15) g_gameExtraFlags |= 0x8;
-        if (g_currDay == 17) g_gameExtraFlags |= 0x4;
-        if (g_currDay == 18) g_gameExtraFlags |= 0x100;
-        if (g_currDay == 21) g_gameExtraFlags |= 0x100;
-        if (g_currDay == 22) g_gameExtraFlags |= 0x100;
+        if (g_currDay == 15) g_gameExtraFlags |= GE_FLAG_IDES_OF_MARCH;
+        if (g_currDay == 17) g_gameExtraFlags |= GE_FLAG_ST_PATRICK;
+        if (g_currDay == 18) g_gameExtraFlags |= GE_FLAG_BDAY;
+        if (g_currDay == 21) g_gameExtraFlags |= GE_FLAG_BDAY;
+        if (g_currDay == 22) g_gameExtraFlags |= GE_FLAG_BDAY;
         break;
     case 4:
-        if (g_currDay == 1) g_gameExtraFlags |= 0x80;
+        if (g_currDay == 1) g_gameExtraFlags |= GE_FLAG_APRIL_FOOLS;
         break;
     case 5:
         break;
     case 6:
-        if (g_currDay == 6) g_gameExtraFlags |= 0x40;
+        if (g_currDay == 6) g_gameExtraFlags |= GE_FLAG_JUNE_6TH;
         break;
     case 7:
-        if (g_currDay == 4) g_gameExtraFlags |= 0x2;
+        if (g_currDay == 4) g_gameExtraFlags |= GE_FLAG_JULY_4TH;
         break;
     case 8:
-        if (g_currDay == 8) g_gameExtraFlags |= 0x100;
+        if (g_currDay == 8) g_gameExtraFlags |= GE_FLAG_BDAY;
         break;
     case 9:
-        if (g_currDay == 8) g_gameExtraFlags |= 0x2;
+        if (g_currDay == 8) g_gameExtraFlags |= GE_FLAG_JULY_4TH;
         break;
     case 10:
-        if (g_currDay == 5) g_gameExtraFlags |= 0x100;
-        if (g_currDay == 14) g_gameExtraFlags |= 0x100;
-        if (g_currDay == 22) g_gameExtraFlags |= 0x100;
-        if (g_currDay == 31) g_gameExtraFlags |= 0x20;
+        if (g_currDay == 5) g_gameExtraFlags |= GE_FLAG_BDAY;
+        if (g_currDay == 14) g_gameExtraFlags |= GE_FLAG_BDAY;
+        if (g_currDay == 22) g_gameExtraFlags |= GE_FLAG_BDAY;
+        if (g_currDay == 31) g_gameExtraFlags |= GE_FLAG_HALLOWEEN;
         break;
     case 11:
-        if (g_currDay == 5) g_gameExtraFlags |= 0x100;
+        if (g_currDay == 5) g_gameExtraFlags |= GE_FLAG_BDAY;
         break;
     case 12:
         break;

@@ -189,15 +189,15 @@ S32 xSGTgtIsFormat(st_XSAVEGAME_DATA* xsgdata, S32 tidx, S32* badEncode)
     S32 rc = TRUE;
 
     rc = iSGTgtState(xsgdata->isgsess, tidx);
-    if (rc & 0x4000000) {
+    if (rc & ISG_TGTSTATE_BADENCODE) {
         if (badEncode)
             *badEncode = TRUE;
     }
-    else if (rc & 0x2) {
+    else if (rc & ISG_TGTSTATE_FORMATTED) {
         result = TRUE;
     }
 
-    if (rc & 0x1000000)
+    if (rc & ISG_TGTSTATE_ILL)
         return -1;
     return result;
 }

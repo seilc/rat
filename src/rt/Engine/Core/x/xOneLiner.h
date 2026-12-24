@@ -3,6 +3,14 @@
 
 #include "xSnd.h"
 
+// xOneLiner::mFlags
+// GUESSED NAMES
+#define k_XONELINER_PLAY_ONCE 0x10
+#define k_XONELINER_RESTART_WAIT 0x20
+#define k_XONELINER_IGNORE_PROGRESS 0x40
+#define k_XONELINER_PROB_MASK 0x3F80
+#define k_XONELINER_PLAYED 0x4000
+
 class xOneLiner
 {
 public:

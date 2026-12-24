@@ -136,6 +136,13 @@ inline xtextbox::jot_line_block* allocate_jot_line_block()
     return NULL;
 }
 
+// font_asset::flags
+// GUESSED NAMES
+#define k_FONT_ASSET_UPPER_ONLY 0x1
+#define k_FONT_ASSET_LOWER_ONLY 0x2
+#define k_FONT_ASSET_COLUMN_MAJOR 0x4
+#define k_FONT_ASSET_FIXED_WIDTH 0x8
+
 struct font_asset
 {
     enum
@@ -183,10 +190,10 @@ struct font_data
 char* default_font_texture[2] = { "font_in", "Font_IN_Futura" };
 
 font_asset default_font_assets[] = {
-    { 1, 0, 0, 18, 22, 14, 0, { 0, 0 }, 0x1, 0.0f, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890?!.,:;'\"+\xFF=/\\_()*&^%#@[]<>-\xDC\xDB\xD9\xC2\xC4\xC0\xCA\xC8\xC9\xCE\xD6\xD4\xC7\xDF\xA9\xAE\xD1\xC5\xC6\xD8\x9C\xBF\xCD\xCC\xA1\xB7\xC3\xD5\xB0\xC1\xD3\xDA\x01\xCF\xCB\xD2" },
+    { 1, 0, 0, 18, 22, 14, 0, { 0, 0 }, k_FONT_ASSET_UPPER_ONLY, 0.0f, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890?!.,:;'\"+\xFF=/\\_()*&^%#@[]<>-\xDC\xDB\xD9\xC2\xC4\xC0\xCA\xC8\xC9\xCE\xD6\xD4\xC7\xDF\xA9\xAE\xD1\xC5\xC6\xD8\x9C\xBF\xCD\xCC\xA1\xB7\xC3\xD5\xB0\xC1\xD3\xDA\x01\xCF\xCB\xD2" },
     { 0, 0, 0, 18, 22, 14, 0, { 1, 0 }, 0x0, 0.0f, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789?!.,;:+-=/&()%\"'_<>*[]@#{}\xDC\xDB\xD9\xC2\xC4\xC0\xCA\xC8\xC9\xCE\xD6\xD4\xC7\xDF\xFC\xFB\xF9\xE2\xE4\xE0\xEA\xE8\xE9\xEE\xF6\xF4\xE7\xF1\xA9\xAE\xD1\xC5\xC6\xE5\xE6\xD8\xF8\xED" },
-    { 1, 148, 232, 6, 8, 18, 0, { 0, 0 }, 0x9, 0.0f, "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ,./*+-=:;%<>[]|()_" },
-    { 1, 0, 0, 18, 22, 14, 0, { 0, 0 }, 0x1, 3.0f, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890?!.,:;'\"+\xFF=/\\_()*&^%#@[]<>-\xDC\xDB\xD9\xC2\xC4\xC0\xCA\xC8\xC9\xCE\xD6\xD4\xC7\xDF\xA9\xAE\xD1\xC5\xC6\xD8\x9C\xBF\xCD\xCC\xA1\xB7\xC3\xD5\xB0\xC1\xD3\xDA\x01\xCF\xCB\xD2" }
+    { 1, 148, 232, 6, 8, 18, 0, { 0, 0 }, k_FONT_ASSET_UPPER_ONLY | k_FONT_ASSET_FIXED_WIDTH, 0.0f, "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ,./*+-=:;%<>[]|()_" },
+    { 1, 0, 0, 18, 22, 14, 0, { 0, 0 }, k_FONT_ASSET_UPPER_ONLY, 3.0f, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890?!.,:;'\"+\xFF=/\\_()*&^%#@[]<>-\xDC\xDB\xD9\xC2\xC4\xC0\xCA\xC8\xC9\xCE\xD6\xD4\xC7\xDF\xA9\xAE\xD1\xC5\xC6\xD8\x9C\xBF\xCD\xCC\xA1\xB7\xC3\xD5\xB0\xC1\xD3\xDA\x01\xCF\xCB\xD2" }
 };
 
 font_data active_fonts[MAX_FONTS];
@@ -271,7 +278,7 @@ bool reset_font_spacing(font_asset& a)
     const xColor* bits = (const xColor*)RwImageGetPixels(image);
 
     for (S32 i = 0; a.char_set[i] != 0; i++) {
-        if (a.flags & 0x4) {
+        if (a.flags & k_FONT_ASSET_COLUMN_MAJOR) {
             char_bounds.x = a.u + char_bounds.w * (i / a.line_size);
             char_bounds.y = a.v + char_bounds.h * (i % a.line_size);
         } else {
@@ -286,7 +293,7 @@ bool reset_font_spacing(font_asset& a)
         const xColor* p = bits + width * char_bounds.y + char_bounds.x;
         basic_rect<S32> r = find_bounds(p, char_bounds, width);
 
-        if (a.flags & 0x8) {
+        if (a.flags & k_FONT_ASSET_FIXED_WIDTH) {
             a.char_pos[i].offset = 0;
             a.char_pos[i].size = char_bounds.w;
         } else {
@@ -359,7 +366,7 @@ basic_rect<F32> get_tex_bounds(const font_data& fd, U8 i)
     const font_asset& a = *fd.asset;
 
     basic_rect<F32> r;
-    if (a.flags & 0x4)
+    if (a.flags & k_FONT_ASSET_COLUMN_MAJOR)
         { r.x = i / a.line_size; r.y = i % a.line_size; }
     else
         { r.x = i % a.line_size; r.y = i / a.line_size; }
@@ -407,12 +414,12 @@ bool init_font_data(font_data& fd)
         xASSERT_L(705, i < font_asset::MAX_SET_SIZE);
         U8 c = a.char_set[i];
         fd.char_index[c] = i;
-        if (a.flags & 0x1) {
+        if (a.flags & k_FONT_ASSET_UPPER_ONLY) {
             if (c >= 'A' && c <= 'Z')
                 fd.char_index[c - 'A' + 'a'] = i;
             else if (c >= 0xC0 && c <= 0xDF)
                 fd.char_index[c + 0x20] = i;
-        } else if (a.flags & 0x2) {
+        } else if (a.flags & k_FONT_ASSET_LOWER_ONLY) {
             if (c >= 'a' && c <= 'z')
                 fd.char_index[c - 'a' + 'A'] = i;
             else if (c >= 0xE0 && c <= 0xFE)
@@ -431,7 +438,7 @@ bool init_font_data(font_data& fd)
         xASSERT_L(736, tail_index < 255);
         fd.char_index[' '] = tail_index;
         fd.tex_bounds[tail_index].assign(0, 0, 0, 0);
-        fd.bounds[tail_index].assign(0, -a.baseline / (F32)a.dv, (a.flags & 0x8) ? 1.0f : 0.5f, 1);
+        fd.bounds[tail_index].assign(0, -a.baseline / (F32)a.dv, (a.flags & k_FONT_ASSET_FIXED_WIDTH) ? 1.0f : 0.5f, 1);
         tail_index++;
     }
 
@@ -439,7 +446,7 @@ bool init_font_data(font_data& fd)
         xASSERT_L(746, tail_index < 255);
         fd.char_index[0xA0] = tail_index;
         fd.tex_bounds[tail_index].assign(0, 0, 0, 0);
-        fd.bounds[tail_index].assign(0, -a.baseline / (F32)a.dv, (a.flags & 0x8) ? 1.0f : 0.5f, 1);
+        fd.bounds[tail_index].assign(0, -a.baseline / (F32)a.dv, (a.flags & k_FONT_ASSET_FIXED_WIDTH) ? 1.0f : 0.5f, 1);
         tail_index++;
     }
 
@@ -1084,7 +1091,7 @@ const char* parse_next_jot(xtextbox::jot& a, const xtextbox& tb, const xtextbox&
     const char* next;
     if (*text != '{' || !(next = parse_next_tag_jot(a, tb, ctb, text, text_size)))
         next = parse_next_text_jot(a, tb, ctb, text, text_size);
-    a.flag.merge = a.flag.merge && !(tb.flags & 0x80);
+    a.flag.merge = a.flag.merge && !(tb.flags & k_XTEXTBOX_NO_MERGE);
     return next;
 }
 
@@ -1798,11 +1805,11 @@ bool xtextbox::layout::fit_line(bool isLastLine)
     jot_line& line = get_jot_line(_lines_size);
     xASSERT_L(2518, line.last > line.first);
     if (line.bounds.w > tb.bounds.w) {
-        switch (tb.flags & 0x30) {
-        case 0x10:
+        switch (tb.flags & k_XTEXTBOX_WRAP_MASK) {
+        case k_XTEXTBOX_WRAP_CHAR:
             if (line.last > line.first + 1) line.last--;
             break;
-        case 0x20:
+        case k_XTEXTBOX_WRAP_NONE:
             merge_line(line);
             bound_line(line);
             return false;
@@ -2002,15 +2009,15 @@ void xtextbox::layout::render(const xtextbox& ctb, S32 begin_jot, S32 end_jot)
             line_last = line.last;
             y = tb.bounds.y + line.bounds.y + line.baseline - top;
             y += li * tb.line_space;
-            U32 xj = tb.flags & 0x3;
-            if (xj == 0x2)
+            U32 xj = tb.flags & k_XTEXTBOX_XJUSTIFY_MASK;
+            if (xj == k_XTEXTBOX_XJUSTIFY_CENTER)
                 x += 0.5f * (tb.bounds.w - line.bounds.w);
-            else if (xj == 0x1)
+            else if (xj == k_XTEXTBOX_XJUSTIFY_RIGHT)
                 x += tb.bounds.w - line.bounds.w;
-            U32 yj = tb.flags & 0xC;
-            if (yj == 0x8)
+            U32 yj = tb.flags & k_XTEXTBOX_YJUSTIFY_MASK;
+            if (yj == k_XTEXTBOX_YJUSTIFY_CENTER)
                 y += 0.5f * (tb.bounds.h - _lines_size * line.bounds.h - (_lines_size - 1) * tb.line_space);
-            else if (yj == 0x4)
+            else if (yj == k_XTEXTBOX_YJUSTIFY_BOTTOM)
                 y += tb.bounds.h - _lines_size * line.bounds.h - (_lines_size - 1) * tb.line_space;
             if (line.page_break && end_jot > line_last) end_jot = line_last;
         }
@@ -2061,8 +2068,8 @@ F32 xtextbox::layout::yextent(F32 max, S32& size, S32 begin_jot, S32 end_jot) co
 
 bool xtextbox::layout::changed(const xtextbox& ctb)
 {
-    U32 flags1 = tb.flags & 0x70;
-    U32 flags2 = ctb.flags & 0x70;
+    U32 flags1 = tb.flags & (k_XTEXTBOX_WRAP_MASK | 0x40);
+    U32 flags2 = ctb.flags & (k_XTEXTBOX_WRAP_MASK | 0x40);
     if (tb.text_hash != ctb.text_hash || tb.font.id != ctb.font.id || tb.font.width != ctb.font.width ||
         tb.font.height != ctb.font.height || tb.font.space != ctb.font.space || tb.bounds.w != ctb.bounds.w ||
         flags1 != flags2 || tb.line_space != ctb.line_space)
@@ -2251,18 +2258,18 @@ void reset_tag_font(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xt
     a.cb = &cb;
 }
 
-void update_tag_wrap(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~0x30) | ((U32)j.context & 0x30); }
+void update_tag_wrap(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~k_XTEXTBOX_WRAP_MASK) | ((U32)j.context & k_XTEXTBOX_WRAP_MASK); }
 
-void update_tag_reset_wrap(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~0x30) | (ctb.flags & 0x30); }
+void update_tag_reset_wrap(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~k_XTEXTBOX_WRAP_MASK) | (ctb.flags & k_XTEXTBOX_WRAP_MASK); }
 void parse_tag_wrap(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, update_tag_wrap, NULL };
     if (ti.action.size < 1 || ti.action.text[0] != '=' || ti.value.size != 4)
         return;
     U32& flags = *(U32*)&a.context;
-    if (imemcmp(ti.value.text, "word", 4) == 0) flags = 0x0;
-    else if (imemcmp(ti.value.text, "char", 4) == 0) flags = 0x10;
-    else if (imemcmp(ti.value.text, "none", 4) == 0) flags = 0x20;
+    if (imemcmp(ti.value.text, "word", 4) == 0) flags = k_XTEXTBOX_WRAP_WORD;
+    else if (imemcmp(ti.value.text, "char", 4) == 0) flags = k_XTEXTBOX_WRAP_CHAR;
+    else if (imemcmp(ti.value.text, "none", 4) == 0) flags = k_XTEXTBOX_WRAP_NONE;
     else return;
     a.cb = &cb;
 }
@@ -2272,20 +2279,20 @@ void reset_tag_wrap(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xt
     a.cb = &cb;
 }
 
-void update_tag_xjustify(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~0x3) | ((U32)j.context & 0x3); }
+void update_tag_xjustify(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~k_XTEXTBOX_XJUSTIFY_MASK) | ((U32)j.context & k_XTEXTBOX_XJUSTIFY_MASK); }
 
-void update_tag_reset_xjustify(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~0x3) | (ctb.flags & 0x3); }
+void update_tag_reset_xjustify(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~k_XTEXTBOX_XJUSTIFY_MASK) | (ctb.flags & k_XTEXTBOX_XJUSTIFY_MASK); }
 void parse_tag_xjustify(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, NULL, update_tag_xjustify };
     if (ti.action.size < 1 || ti.action.text[0] != '=') return;
     U32& flags = *(U32*)&a.context;
     if (icompare(ti.value, substr::create("left", 4)) == 0)
-        flags = 0x0;
+        flags = k_XTEXTBOX_XJUSTIFY_LEFT;
     else if (icompare(ti.value, substr::create("center", 6)) == 0)
-        flags = 0x2;
+        flags = k_XTEXTBOX_XJUSTIFY_CENTER;
     else if (icompare(ti.value, substr::create("right", 5)) == 0)
-        flags = 0x1;
+        flags = k_XTEXTBOX_XJUSTIFY_RIGHT;
     else return;
     a.cb = &cb;
 }
@@ -2295,20 +2302,20 @@ void reset_tag_xjustify(xtextbox::jot& a, const xtextbox&, const xtextbox&, cons
     a.cb = &cb;
 }
 
-void update_tag_yjustify(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~0xC) | ((U32)j.context & 0xC); }
+void update_tag_yjustify(const xtextbox::jot& j, xtextbox& tb, const xtextbox&) { tb.flags = (tb.flags & ~k_XTEXTBOX_YJUSTIFY_MASK) | ((U32)j.context & k_XTEXTBOX_YJUSTIFY_MASK); }
 
-void update_tag_reset_yjustify(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~0xC) | (ctb.flags & 0xC); }
+void update_tag_reset_yjustify(const xtextbox::jot&, xtextbox& tb, const xtextbox& ctb) { tb.flags = (tb.flags & ~k_XTEXTBOX_YJUSTIFY_MASK) | (ctb.flags & k_XTEXTBOX_YJUSTIFY_MASK); }
 void parse_tag_yjustify(xtextbox::jot& a, const xtextbox&, const xtextbox&, const xtextbox::split_tag& ti)
 {
     static const xtextbox::callback cb = { NULL, NULL, update_tag_yjustify };
     if (ti.action.size < 1 || ti.action.text[0] != '=') return;
     U32& flags = *(U32*)&a.context;
     if (icompare(ti.value, substr::create("top", 4)) == 0)
-        flags = 0x0;
+        flags = k_XTEXTBOX_YJUSTIFY_TOP;
     else if (icompare(ti.value, substr::create("center", 4)) == 0)
-        flags = 0x8;
+        flags = k_XTEXTBOX_YJUSTIFY_CENTER;
     else if (icompare(ti.value, substr::create("bottom", 4)) == 0)
-        flags = 0x4;
+        flags = k_XTEXTBOX_YJUSTIFY_BOTTOM;
     else return;
     a.cb = &cb;
 }
@@ -2808,7 +2815,7 @@ static void PrintWIPText()
         dropcolor.a = dropcolor.a * fadePer;
 
         basic_rect<F32> bounds = { 0, 1.0f - 2.0f * NSCREENY(30), 1.0f - NSCREENX(30), NSCREENY(30) };
-        static xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(20), NSCREENY(20), 0), bounds, 0x1);
+        static xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(20), NSCREENY(20), 0), bounds, k_XTEXTBOX_XJUSTIFY_RIGHT);
 
         tb.set_text(TXT_WIP);
         tb.font.shadowColor = dropcolor;
@@ -2823,7 +2830,7 @@ static void PrintWIPText()
 static void PrintWatermark()
 {
     basic_rect<F32> bounds = { 0, 0.05f, 0.95f, 1.5f * NSCREENY(xglobals->watermarkSize) };
-    xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(xglobals->watermarkSize), NSCREENY(xglobals->watermarkSize), 0), bounds, 0x1);
+    xtextbox tb = xtextbox::create(xfont::create(0, NSCREENX(xglobals->watermarkSize), NSCREENY(xglobals->watermarkSize), 0), bounds, k_XTEXTBOX_XJUSTIFY_RIGHT);
 
     tb.set_text(xglobals->watermark);
 

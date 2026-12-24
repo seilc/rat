@@ -429,7 +429,7 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
     }
 
     if (isgdata->idx_actvcard < 0) {
-        state |= 0x1000000;
+        state |= ISG_TGTSTATE_ILL;
         return state;
     }
 
@@ -440,21 +440,21 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
     }
 
     rc = iSG_mc_exists(isgdata->idx_actvcard);
-    if (rc) state |= 0x1;
+    if (rc) state |= ISG_TGTSTATE_EXISTS;
     else return state;
 
     if (mcdata->cardIsIll) {
-        state |= 0x1000000;
+        state |= ISG_TGTSTATE_ILL;
         return state;
     }
 
     rc = iSG_mc_isGCcard(mcdata, &prob_encode, &prob_wornout);
     if (prob_encode)
-        state |= 0x4000000;
+        state |= ISG_TGTSTATE_BADENCODE;
     if (prob_wornout)
-        state |= 0x2000000;
+        state |= ISG_TGTSTATE_WORNOUT;
     if (rc) {
-        state |= 0x4;
+        state |= ISG_TGTSTATE_GCCARD;
     } else {
         return state;
     }
@@ -469,14 +469,14 @@ U32 iSGTgtState(st_ISGSESSION* isgdata, S32 tgtidx, const char*)
             i++;
         }
         if (!isok) {
-            state |= 0x8000000;
-            state &= ~0x4;
+            state |= ISG_TGTSTATE_BADSECTSIZE;
+            state &= ~ISG_TGTSTATE_GCCARD;
             return state;
         }
     }
 
     rc = iSG_mc_isformatted(mcdata);
-    if (rc) state |= 0xA;
+    if (rc) state |= ISG_TGTSTATE_FORMATTED | 0x8;
     else return state;
 
     return state;
@@ -2462,7 +2462,7 @@ S32 iSGAutoSave_Monitor(st_ISGSESSION* isg, S32 idx_target)
     if (!isg) return 0;
 
     U32 stat = iSGTgtState(isg, idx_target);
-    if (!stat || !(stat & 0x1)) {
+    if (!stat || !(stat & ISG_TGTSTATE_EXISTS)) {
         globals.autoSaveFeature = false;
         return 0;
     }
@@ -2671,7 +2671,7 @@ static void FilaDaCarda()
             continue;
 
         ts = iSGTgtState(session, i);
-        if (!(ts & 0x2)) continue;
+        if (!(ts & ISG_TGTSTATE_FORMATTED)) continue;
 
         availbyte = iSGTgtFreeSpace(session, i, &clustsize, &availHandle);
         if (availHandle < 1) continue;

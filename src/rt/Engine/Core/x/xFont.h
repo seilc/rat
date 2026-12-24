@@ -74,6 +74,22 @@ public:
     void render(const char* text, F32 x, F32 y) const { start_render(); irender(text, x, y); stop_render(); }
 };
 
+// xtextbox::flags
+// GUESSED NAMES
+#define k_XTEXTBOX_XJUSTIFY_LEFT 0x0
+#define k_XTEXTBOX_XJUSTIFY_RIGHT 0x1
+#define k_XTEXTBOX_XJUSTIFY_CENTER 0x2
+#define k_XTEXTBOX_XJUSTIFY_MASK 0x3
+#define k_XTEXTBOX_YJUSTIFY_TOP 0x0
+#define k_XTEXTBOX_YJUSTIFY_BOTTOM 0x4
+#define k_XTEXTBOX_YJUSTIFY_CENTER 0x8
+#define k_XTEXTBOX_YJUSTIFY_MASK 0xC
+#define k_XTEXTBOX_WRAP_WORD 0x0
+#define k_XTEXTBOX_WRAP_CHAR 0x10
+#define k_XTEXTBOX_WRAP_NONE 0x20
+#define k_XTEXTBOX_WRAP_MASK 0x30
+#define k_XTEXTBOX_NO_MERGE 0x80
+
 class xtextbox
 {
 public:
@@ -134,7 +150,7 @@ public:
     static xtextbox create(
         const xfont& font,
         const basic_rect<F32>& bounds = screen_bounds,
-        U32 flags = 0x2,
+        U32 flags = k_XTEXTBOX_XJUSTIFY_CENTER,
         F32 line_space = 0.0f,
         F32 tab_stop = 0.0f,
         F32 left_indent = 0.0f,
