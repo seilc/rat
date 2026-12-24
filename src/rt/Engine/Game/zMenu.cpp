@@ -100,6 +100,13 @@ S32 zMenuRunning()
     return sInMenu;
 }
 
+// UNUSED (reconstruction)
+void zMenuInit(U32 theSceneID)
+{
+    zMenuInitLoad(theSceneID);
+    zMenuInitSetMode(theSceneID);
+}
+
 void zMenuInitLoad(U32 theSceneID)
 {
     xTRACE_FUNCTION_TIME_L(161, __FILE__);
