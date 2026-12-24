@@ -4,7 +4,6 @@
 #include "containers.h"
 #include "xDebugTweak.h"
 #include "xColor.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xPad.h"
 #include "xPtankPool.h"

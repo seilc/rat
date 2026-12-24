@@ -1,10 +1,6 @@
 #include "xCommon.h"
 #include "zNPCThiefOld.h"
 
-#include "containers.h"
-#include "xCam.h"
-#include "xEntMotion.h"
-#include "xHud.h"
 #include "zPlayerContainer.h"
 
 namespace {

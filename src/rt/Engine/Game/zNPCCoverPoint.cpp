@@ -1,11 +1,8 @@
 #include "xCommon.h"
 #include "zNPCCoverPoint.h"
 
-#include "xEntMotion.h"
 #include "xEvent.h"
 #include "xFont.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "zBase.h"
 #include "zBehavior.h"
 #include "zDestructible.h"

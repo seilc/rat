@@ -52,7 +52,6 @@
 #include "zEconomics.h"
 #include "zNPCLevelSpecific.h"
 #include "xNavigationMeshAsset.h"
-#include "xHud.h"
 #include "xMovePoint.h"
 #include "zPickup.h"
 

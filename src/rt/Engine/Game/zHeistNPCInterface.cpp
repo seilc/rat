@@ -5,7 +5,6 @@
 #include "xColor.h"
 #include "xDraw.h"
 #include "xEvent.h"
-#include "xGlobals.h"
 #include "xMath2.h"
 #include "xMovePoint.h"
 #include "xScene.h"

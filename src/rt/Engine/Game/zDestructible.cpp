@@ -5,7 +5,6 @@
 #include "xCollide.h"
 #include "xEvent.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xModel.h"
 #include "xModelPipe.h"
 #include "xQuickCull.h"

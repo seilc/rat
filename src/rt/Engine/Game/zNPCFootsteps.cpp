@@ -1,10 +1,6 @@
 #include "xCommon.h"
 #include "zNPCFootsteps.h"
 
-#include "containers.h"
-#include "xCam.h"
-#include "xEntMotion.h"
-#include "xHud.h"
 #include "xPtankPool.h"
 #include "zNPCCommon.h"
 #include "zPlayerContainer.h"

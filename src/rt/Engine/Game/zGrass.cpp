@@ -2,7 +2,6 @@
 #include "zGrass.h"
 
 #include "xDebugTweak.h"
-#include "xCam.h"
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xModel.h"

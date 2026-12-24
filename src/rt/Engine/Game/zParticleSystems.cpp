@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zParticleSystems.h"
 
-#include "xCam.h"
 #include "xSpacePartitionTree.h"
 #include "zParticleSystemBurrowKickup.h"
 #include "zParticleSystemEarthDust.h"

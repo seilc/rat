@@ -2,10 +2,8 @@
 #include "zFXPunchStars.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"

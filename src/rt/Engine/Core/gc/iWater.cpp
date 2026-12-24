@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "iWater.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"

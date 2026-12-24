@@ -2,7 +2,6 @@
 #include "zFX.h"
 
 #include "xBase.h"
-#include "xCam.h"
 #include "xEnt.h"
 #include "xPtankPool.h"
 #include "zFXShockwave.h"

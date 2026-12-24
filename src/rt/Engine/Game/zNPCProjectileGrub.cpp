@@ -3,9 +3,6 @@
 
 #include "xClumpColl.h"
 #include "xCollideSweptSphere.h"
-#include "xEntMotion.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xModel.h"
 #include "xScene.h"
 #include "xSndMgr.h"

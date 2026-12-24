@@ -2,7 +2,6 @@
 #include "zFrozoneIce.h"
 
 #include "iFile.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xFX.h"

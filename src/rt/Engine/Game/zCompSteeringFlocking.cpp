@@ -2,7 +2,6 @@
 #include "zCompSteeringFlocking.h"
 
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "zCompSteeringFlockingBrain.h"
 #include "zICompNPCEntity.h"
 #include "zPlayer.h"

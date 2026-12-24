@@ -3,9 +3,6 @@
 
 #include "xAnim.h"
 #include "xEnt.h"
-#include "xEntMotion.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xstransvc.h"
 #include "xString.h"
 #include "zAssetTypes.h"

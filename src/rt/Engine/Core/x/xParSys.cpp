@@ -3,10 +3,8 @@
 
 #include "i2dQuadBuffer.h"
 #include "iParMgr.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"
-#include "xGlobals.h"
 #include "xPTankPool.h"
 #include "xSpacePartitionTree.h"
 #include "xutil.h"

@@ -12,7 +12,6 @@
 #include "zGlobals.h"
 #include "zLOD.h"
 #include "zNPCBaseIN2.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xRand.h"
 #include "xRumbleEmitter.h"

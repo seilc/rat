@@ -2,10 +2,8 @@
 #include "zPlayerBase.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xCutscene.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xPtankPool.h"
 #include "xSndMgr.h"
 #include "xstransvc.h"

@@ -1,11 +1,7 @@
 #include "xCommon.h"
 #include "zNPCBehavior.h"
 
-#include "xCam.h"
-#include "xEntMotion.h"
 #include "xFX.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xMovePoint.h"
 #include "xSpacePartitionTree.h"
 #include "xSpline.h"

@@ -8,7 +8,6 @@
 #include "xCollideSpherePolygon.h"
 #include "xCollideSpherePolygonUnprocessed.h"
 #include "xEnv.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xScene.h"
 #include "zEntSimpleObj.h"

@@ -1,6 +1,8 @@
 #ifndef ZNPCCOMMON_H
 #define ZNPCCOMMON_H
 
+#include "xEntMotion.h"
+#include "xHud.h"
 #include "zNPCBaseIN2.h"
 #include "xEntDrive.h"
 #include "iTime.h"

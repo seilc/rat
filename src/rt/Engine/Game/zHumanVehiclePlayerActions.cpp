@@ -8,7 +8,6 @@
 #include "xFile.h"
 #include "xFX.h"
 #include "xGrid.h"
-#include "xHud.h"
 #include "xQuickCull.h"
 #include "xSndMgr.h"
 #include "xSurface.h"

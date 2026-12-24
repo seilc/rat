@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCheat.h"
 
-#include "xCam.h"
 #include "xEntMotion.h"
 #include "xFXHighDynamicRange.h"
 #include "xHud.h"

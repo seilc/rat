@@ -1,9 +1,6 @@
 #include "xCommon.h"
 #include "zNPCPerception.h"
 
-#include "xEntMotion.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xstransvc.h"
 #include "zBase.h"
 #include "zCommonPlayer.h"

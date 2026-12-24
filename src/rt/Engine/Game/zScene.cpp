@@ -21,7 +21,6 @@
 #include "xFog.h"
 #include "xFunctionGenerator.h"
 #include "xFXHighDynamicRange.h"
-#include "xGlobals.h"
 #include "xGroup.h"
 #include "xHudFontMeter.h"
 #include "xHudImage.h"

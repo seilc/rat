@@ -2,7 +2,6 @@
 #include "zCameraRBand.h"
 
 #include "xEnt.h"
-#include "xGlobals.h"
 #include "zCam.h"
 #include "zEvent.h"
 #include "zPlayer.h"

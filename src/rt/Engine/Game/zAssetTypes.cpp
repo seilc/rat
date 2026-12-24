@@ -6,8 +6,6 @@
 #include "xAnim.h"
 #include "xAnimAsset.h"
 #include "xFX.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xJSP.h"
 #include "xLightKit.h"
 #include "xMorph.h"

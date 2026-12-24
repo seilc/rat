@@ -5,7 +5,6 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEvent.h"
-#include "xGlobals.h"
 #include "xModelAsset.h"
 #include "xMovePoint.h"
 #include "xPlatformAsset.h"

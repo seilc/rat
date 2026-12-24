@@ -2,9 +2,7 @@
 #include "zNPCProjectileGrubFX.h"
 
 #include "iModel.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xModel.h"
 #include "xParticleBatch.h"

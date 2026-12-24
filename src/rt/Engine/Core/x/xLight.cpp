@@ -6,8 +6,6 @@
 #include "xstransvc.h"
 #include "xModel.h"
 #include "xScene.h"
-#include "xGlobals.h"
-#include "xCam.h"
 #include "xGrid.h"
 #include "xBound.h"
 #include "xCollide.h"

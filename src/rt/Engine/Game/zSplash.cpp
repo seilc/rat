@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zSplash.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xFile.h"
 #include "xIM.h"

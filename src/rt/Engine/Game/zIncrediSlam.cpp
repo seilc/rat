@@ -2,8 +2,6 @@
 #include "zIncrediSlam.h"
 
 #include "xDebugTweak.h"
-#include "xEntMotion.h"
-#include "xHud.h"
 #include "xIM.h"
 #include "xPad.h"
 #include "xPtankPool.h"

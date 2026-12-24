@@ -2,10 +2,8 @@
 #include "zParticleSystemRain.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xColor.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xPtankPool.h"
 #include "xRand.h"
 #include "xSpacePartitionTree.h"

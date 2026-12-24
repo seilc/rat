@@ -1,11 +1,7 @@
 #include "xCommon.h"
 #include "zNPCCommonBehavior.h"
 
-#include "containers.h"
-#include "xCam.h"
-#include "xEntMotion.h"
 #include "xGroup.h"
-#include "xHud.h"
 #include "xMovePoint.h"
 #include "xRand.h"
 #include "zBase.h"

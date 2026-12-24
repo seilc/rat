@@ -1,12 +1,10 @@
 #include "xCommon.h"
 #include "zHeistInteractionObject.h"
 
-#include "xCam.h"
 #include "xEntMotion.h"
 #include "xEvent.h"
 #include "xFile.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xHud.h"
 #include "xMovePoint.h"
 #include "xPtankPool.h"

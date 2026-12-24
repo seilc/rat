@@ -1,11 +1,6 @@
 #include "xCommon.h"
 #include "zNPC.h"
 
-#include "containers.h"
-#include "xCam.h"
-#include "xEntMotion.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xPtankPool.h"
 #include "zMeshPosition.h"
 #include "zNPCBaseIN2.h"

@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zShowerSystem.h"
 
-#include "xCam.h"
 #include "xCollideSweptSphere.h"
 #include "xDebugTweak.h"
 #include "xFX.h"

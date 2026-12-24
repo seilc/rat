@@ -2,7 +2,6 @@
 #include "zReticle.h"
 
 #include "iMath.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xDynAsset.h"
 #include "xFile.h"

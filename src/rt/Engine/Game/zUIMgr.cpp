@@ -6,7 +6,6 @@
 #include "xDraw.h"
 #include "xFXHighDynamicRange.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xMemory.h"
 #include "xRenderState.h"
 #include "xScene.h"

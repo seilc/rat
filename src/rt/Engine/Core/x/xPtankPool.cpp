@@ -6,7 +6,6 @@
 #include "xDebugGraph.h"
 #include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"
-#include "xGlobals.h"
 #include "xMemory.h"
 #include "xPad.h"
 #include "xRenderState.h"

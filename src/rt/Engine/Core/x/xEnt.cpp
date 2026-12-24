@@ -8,7 +8,6 @@
 #include "zEvent.h"
 #include "zDestructible.h"
 #include "zPlayer.h"
-#include "xGlobals.h"
 #include "xSurface.h"
 #include "zSurface.h"
 #include "zGlobals.h"

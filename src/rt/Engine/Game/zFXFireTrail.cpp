@@ -1,9 +1,7 @@
 #include "xCommon.h"
 #include "zFXFireTrail.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"

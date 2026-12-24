@@ -2,7 +2,6 @@
 #include "zTrainCar.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xCollide.h"
 #include "xFont.h"
 #include "xPtankPool.h"

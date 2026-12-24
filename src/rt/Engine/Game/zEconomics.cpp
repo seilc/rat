@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zEconomics.h"
 
-#include "xGlobals.h"
 #include "xutil.h"
 #include "zCommonPlayer.h"
 #include "zGlobals.h"

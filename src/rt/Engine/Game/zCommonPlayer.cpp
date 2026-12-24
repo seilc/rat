@@ -39,7 +39,6 @@
 #include "xDraw.h"
 #include "xEntBoulder.h"
 #include "xFile.h"
-#include "xHud.h"
 #include "xLight.h"
 #include "xMath.h"
 #include "xMovePoint.h"

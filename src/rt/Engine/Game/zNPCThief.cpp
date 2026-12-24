@@ -3,7 +3,6 @@
 
 #include "xDebugTweak.h"
 #include "xEntMotion.h"
-#include "xGlobals.h"
 #include "xGroup.h"
 #include "xHud.h"
 #include "xMovePoint.h"

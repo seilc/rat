@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCompLogicSwarmOwl.h"
 
-#include "xGlobals.h"
 #include "xRand.h"
 #include "xSndMgr.h"
 #include "zCompSound.h"

@@ -1,12 +1,8 @@
 #include "xCommon.h"
 #include "zRocket.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
-#include "xEntMotion.h"
 #include "xFont.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xMath.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"

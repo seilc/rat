@@ -6,7 +6,6 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEvent.h"
-#include "xGlobals.h"
 #include "xGrid.h"
 #include "xMovePoint.h"
 #include "xQuickCull.h"

@@ -2,7 +2,6 @@
 #include "zNavigationMesh.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xEnt.h"
 #include "xNavigationMeshAsset.h"
 #include "xPtankPool.h"

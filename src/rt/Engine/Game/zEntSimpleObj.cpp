@@ -6,7 +6,6 @@
 #include "iCamera.h"
 #include "iDebug.h"
 #include "iModel.h"
-#include "xCam.h"
 #include "xCollide.h"
 #include "xEntMotion.h"
 #include "xFX.h"

@@ -2,10 +2,7 @@
 #include "zNPCMove.h"
 
 #include "xDraw.h"
-#include "xEntMotion.h"
 #include "xEvent.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xNavigationMeshAsset.h"
 #include "xutil.h"
 #include "zCombat.h"

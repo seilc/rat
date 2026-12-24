@@ -1,10 +1,8 @@
 #include "xCommon.h"
 #include "zPlayerConstrainer.h"
 
-#include "xCam.h"
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
-#include "xGlobals.h"
 #include "zAutoTweak.h"
 #include "zGlobals.h"
 #include "zPlayer.h"

@@ -2,7 +2,6 @@
 #include "zCompLogicSpringBoard.h"
 
 #include "xCollideSweptSphere.h"
-#include "xGlobals.h"
 #include "xMovePoint.h"
 #include "zCompSteeringBasic.h"
 #include "zICompNPCEntity.h"

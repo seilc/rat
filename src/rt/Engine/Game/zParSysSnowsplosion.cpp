@@ -2,10 +2,8 @@
 #include "zParSysSnowsplosion.h"
 
 #include "iMath.h"
-#include "xCam.h"
 #include "xColor.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xPTankPool.h"
 #include "xParticleBatch.h"
 #include "xRand.h"

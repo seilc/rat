@@ -2,7 +2,6 @@
 #include "zCombatSystem.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xPtankPool.h"
 #include "zCombat.h"
 #include "zGlobals.h"

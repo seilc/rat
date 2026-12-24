@@ -1,13 +1,9 @@
 #include "xCommon.h"
 #include "zCombatEffects.h"
 
-#include "containers.h"
 #include "xDebugTweak.h"
 #include "xDecal.h"
-#include "xEntMotion.h"
 #include "xFX.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xMath.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"

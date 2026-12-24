@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zParticleCustom.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xFont.h"
 #include "xMath.h"

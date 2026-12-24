@@ -4,7 +4,6 @@
 #include "iFile.h"
 #include "iSnd.h"
 #include "xDebugTweak.h"
-#include "xCam.h"
 #include "xDecal.h"
 #include "xDraw.h"
 #include "xFile.h"

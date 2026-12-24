@@ -7,7 +7,6 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xEntDrive.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xRand.h"
 #include "zCameraTweak.h"

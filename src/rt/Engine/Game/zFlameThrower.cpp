@@ -6,7 +6,6 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEntMotion.h"
-#include "xGlobals.h"
 #include "xHud.h"
 #include "xMath.h"
 #include "xPtankPool.h"

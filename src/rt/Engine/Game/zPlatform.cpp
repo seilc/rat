@@ -3,7 +3,6 @@
 
 #include "iAnim.h"
 #include "xAnim.h"
-#include "xCam.h"
 #include "xEnt.h"
 #include "xFFX.h"
 #include "xFX.h"

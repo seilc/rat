@@ -4,7 +4,6 @@
 #include "xColor.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xGlobals.h"
 #include "xSplineAsset.h"
 #include "zCam.h"
 #include "zCamPlayer.h"

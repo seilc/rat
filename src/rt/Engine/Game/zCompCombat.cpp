@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCompCombat.h"
 
-#include "xCam.h"
 #include "xModel.h"
 #include "zAnimCache.h"
 #include "zCombatSystem.h"

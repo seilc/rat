@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCameraFly.h"
 
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xScrFx.h"
 #include "xstransvc.h"

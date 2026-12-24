@@ -2,8 +2,6 @@
 #include "zFXPunchSnow.h"
 
 #include "containers.h"
-#include "xCam.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"

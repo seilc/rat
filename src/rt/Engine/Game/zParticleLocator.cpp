@@ -5,7 +5,6 @@
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xModel.h"
 #include "xRand.h"

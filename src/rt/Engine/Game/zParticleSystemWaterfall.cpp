@@ -2,12 +2,10 @@
 #include "zParticleSystemWaterfall.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xColor.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xPtankPool.h"
 #include "xRand.h"

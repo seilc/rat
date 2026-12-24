@@ -2,7 +2,6 @@
 #include "zCompLogicSwarmBug.h"
 
 #include "xEntMotion.h"
-#include "xGlobals.h"
 #include "xHud.h"
 #include "xRand.h"
 #include "xSndMgr.h"

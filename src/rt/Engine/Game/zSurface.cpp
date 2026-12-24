@@ -4,7 +4,6 @@
 #include "xBase.h"
 #include "xCollide.h"
 #include "xCollideSweptSphere.h"
-#include "xGlobals.h"
 #include "xGroup.h"
 #include "xMath.h"
 #include "xModel.h"

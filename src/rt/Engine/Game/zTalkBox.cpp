@@ -6,7 +6,6 @@
 #include "xDynAsset.h"
 #include "xEvent.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xGroup.h"
 #include "xIni.h"
 #include "xPad.h"

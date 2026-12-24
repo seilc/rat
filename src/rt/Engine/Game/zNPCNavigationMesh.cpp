@@ -1,13 +1,9 @@
 #include "xCommon.h"
 #include "zNPCNavigationMesh.h"
 
-#include "containers.h"
 #include "xColor.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xEntMotion.h"
-#include "xGlobals.h"
-#include "xHud.h"
 #include "xNavigationMeshAsset.h"
 #include "xPtankPool.h"
 #include "xScene.h"

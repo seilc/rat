@@ -2,7 +2,6 @@
 #include "zButtonMasherWidget.h"
 
 #include "xEvent.h"
-#include "xGlobals.h"
 #include "zEvent.h"
 #include "zPad.h"
 #include "zPlayer.h"

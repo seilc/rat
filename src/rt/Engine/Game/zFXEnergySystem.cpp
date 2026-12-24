@@ -2,9 +2,7 @@
 #include "zFXEnergySystem.h"
 
 #include "iCamera.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"
 #include "xRand.h"

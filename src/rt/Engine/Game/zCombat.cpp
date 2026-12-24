@@ -7,7 +7,6 @@
 #include "xEnt.h"
 #include "xFX.h"
 #include "xGrid.h"
-#include "xHud.h"
 #include "xRumbleEmitter.h"
 #include "xRumbleManager.h"
 #include "xSndMgr.h"

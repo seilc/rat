@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zNPCProjectileFrozen.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xDecal.h"
 #include "xEntBoulder.h"
@@ -9,7 +8,6 @@
 #include "xEntMotion.h"
 #include "xEvent.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xGrid.h"
 #include "xHud.h"
 #include "xLightKit.h"

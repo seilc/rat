@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zSmoke.h"
 
-#include "xCam.h"
 #include "xDebugGraph.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"

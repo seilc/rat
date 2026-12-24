@@ -1,11 +1,9 @@
 #include "xCommon.h"
 #include "zCameraCurve.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xGlobals.h"
 #include "xSplineAsset.h"
 #include "xstransvc.h"
 #include "zAutoTweak.h"

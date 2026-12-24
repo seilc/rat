@@ -9,7 +9,6 @@
 #include "zCompPerceptionParams.h"
 #include "zCompSteeringGeneric.h"
 #else
-#include "xGlobals.h"
 #include "zPlayer.h"
 #endif
 

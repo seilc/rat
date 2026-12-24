@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCompLogicContextSensitive.h"
 
-#include "xGlobals.h"
 #include "xMovePoint.h"
 #include "xPad.h"
 #include "zCombat.h"

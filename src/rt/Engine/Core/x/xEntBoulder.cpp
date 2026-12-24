@@ -1,13 +1,10 @@
 #include "xCommon.h"
 #include "xEntBoulder.h"
 
-#include "xEntMotion.h"
 #include "xFX.h"
 #include "zMovePoint.h"
-#include "xCam.h"
 #include "xCollideSweptSphere.h"
 #include "xDraw.h"
-#include "xHud.h"
 #include "xGroup.h"
 #include "xRand.h"
 #include "xShadow.h"

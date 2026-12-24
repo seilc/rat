@@ -2,10 +2,8 @@
 #include "zParticleSystemPuffer.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xColor.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xMath.h"
 #include "xModel.h"
 #include "xPtankPool.h"

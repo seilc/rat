@@ -1,15 +1,11 @@
 #include "xCommon.h"
 #include "xNavigationMeshAsset.h"
 
-#include "containers.h"
 #include "xEnt.h"
-#include "xEntMotion.h"
-#include "xHud.h"
 #include "xPad.h"
 #include "xPtankPool.h"
 #include "zMeshCircle.h"
 #include "zScene.h"
-#include "xGlobals.h"
 #include "zNPCCommon.h"
 
 #include "decomp.h"

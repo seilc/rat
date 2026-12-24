@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zParticleGenerator.h"
 
-#include "xCam.h"
 #include "xPtankPool.h"
 #include "xRand.h"
 #include "xString.h"

@@ -1,6 +1,7 @@
 #ifndef XENTMOTION_H
 #define XENTMOTION_H
 
+#include "containers.h"
 #include "xBound.h"
 #include "xDebug.h"
 #include "xEntMotionAsset.h"

@@ -2,9 +2,7 @@
 #include "zCompLogicAnimViewer.h"
 
 #include "iFile.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xIni.h"
 #include "xString.h"
 #include "xTRC.h"

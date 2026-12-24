@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zFire.h"
 
-#include "xCam.h"
 #include "xCollideSweptSphere.h"
 #include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"

@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zDust.h"
 
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xFont.h"

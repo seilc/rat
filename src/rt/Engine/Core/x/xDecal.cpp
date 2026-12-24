@@ -2,7 +2,6 @@
 #include "xDecal.h"
 
 #include "xBound.h"
-#include "xCam.h"
 #include "xClumpColl.h"
 #include "xCollide.h"
 #include "xDebugTweak.h"
@@ -10,7 +9,6 @@
 #include "xEnt.h"
 #include "xEnv.h"
 #include "xFXHighDynamicRange.h"
-#include "xGlobals.h"
 #include "xGrid.h"
 #include "xIM.h"
 #include "xJSP.h"

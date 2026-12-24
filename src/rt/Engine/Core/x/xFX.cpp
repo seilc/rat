@@ -3,8 +3,6 @@
 
 #include "xDebugTweak.h"
 #include "xFXHighDynamicRange.h"
-#include "xCam.h"
-#include "xGlobals.h"
 #include "xIM.h"
 #include "xMath.h"
 #include "xRand.h"

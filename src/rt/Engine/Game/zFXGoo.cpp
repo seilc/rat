@@ -5,7 +5,6 @@
 #include "xDraw.h"
 #include "xEnt.h"
 #include "xFX.h"
-#include "xGlobals.h"
 #include "xModel.h"
 #include "xRenderBuffer.h"
 #include "xRenderState.h"

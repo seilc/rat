@@ -6,7 +6,6 @@
 #include "xDraw.h"
 #include "xEntMotion.h"
 #include "xFX.h"
-#include "xGlobals.h"
 #include "xHud.h"
 #include "xScene.h"
 #include "xSplineAsset.h"

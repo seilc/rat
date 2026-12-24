@@ -3,10 +3,8 @@
 
 #include "containers.h"
 #include "iMath.h"
-#include "xCam.h"
 #include "xColor.h"
 #include "xDebugTweak.h"
-#include "xGlobals.h"
 #include "xLight.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"

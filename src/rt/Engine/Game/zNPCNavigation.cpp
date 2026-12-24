@@ -1,10 +1,7 @@
 #include "xCommon.h"
 #include "zNPCNavigation.h"
 
-#include "containers.h"
 #include "xDebugTweak.h"
-#include "xEntMotion.h"
-#include "xHud.h"
 #include "xMovePoint.h"
 #include "xNavigationMeshAsset.h"
 #include "xPtankPool.h"

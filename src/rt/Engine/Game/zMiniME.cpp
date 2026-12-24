@@ -3,12 +3,10 @@
 
 #include "iFile.h"
 #include "iTime.h"
-#include "xCam.h"
 #include "xColor.h"
 #include "xDraw.h"
 #include "xEvent.h"
 #include "xFile.h"
-#include "xGlobals.h"
 #include "xIni.h"
 #include "xMath.h"
 #include "xPtankPool.h"

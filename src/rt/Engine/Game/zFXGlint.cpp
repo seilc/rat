@@ -2,9 +2,7 @@
 #include "zFXGlint.h"
 
 #include "containers.h"
-#include "xCam.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xParticleBatch.h"
 #include "xPtankPool.h"
 #include "xRand.h"

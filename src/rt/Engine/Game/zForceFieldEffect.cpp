@@ -4,7 +4,6 @@
 #include "xDebugGraph.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
-#include "xCam.h"
 #include "xEnt.h"
 #include "xIM.h"
 #include "xModel.h"

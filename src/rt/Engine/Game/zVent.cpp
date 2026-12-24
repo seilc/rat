@@ -9,7 +9,6 @@
 #include "xEntBoulder.h"
 #include "xEvent.h"
 #include "xFont.h"
-#include "xGlobals.h"
 #include "xGrid.h"
 #include "xSndMgr.h"
 #include "xstransvc.h"

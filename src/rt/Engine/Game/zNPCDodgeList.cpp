@@ -1,9 +1,7 @@
 #include "xCommon.h"
 #include "zNPCDodgeList.h"
 
-#include "containers.h"
 #include "iMath.h"
-#include "xCam.h"
 #include "xDebugTweak.h"
 #include "xEnt.h"
 #include "xEntMotion.h"

@@ -1,6 +1,8 @@
 #ifndef XPTANKPOOL_H
 #define XPTANKPOOL_H
 
+#include "xCam.h"
+#include "xGlobals.h"
 #include "xMath2.h"
 #include "xMath3.h"
 #include "xColor.h"

@@ -1,9 +1,7 @@
 #include "xCommon.h"
 #include "zCamSplineCommonMix.h"
 
-#include "xCam.h"
 #include "xEnt.h"
-#include "xGlobals.h"
 #include "zAutoTweak.h"
 #include "zGlobals.h"
 #include "zPlayer.h"

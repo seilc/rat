@@ -2,7 +2,6 @@
 #include "zCompLogicInstaKill.h"
 
 #include "xEntMotion.h"
-#include "xGlobals.h"
 #include "xHud.h"
 #include "xMovePoint.h"
 #include "zCommonPlayer.h"

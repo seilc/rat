@@ -4,7 +4,6 @@
 #include "xBound.h"
 #include "xDebugTweak.h"
 #include "xEntMotion.h"
-#include "xGlobals.h"
 #include "xHud.h"
 #include "xMath.h"
 #include "xPtankPool.h"

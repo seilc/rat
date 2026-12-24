@@ -1,12 +1,10 @@
 #include "xCommon.h"
 #include "xParEmitter.h"
 
-#include "xCam.h"
 #include "xColor.h"
 #include "xDebugTweak.h"
 #include "xDraw.h"
 #include "xEnt.h"
-#include "xGlobals.h"
 #include "xGroup.h"
 #include "xMath.h"
 #include "xMovePoint.h"

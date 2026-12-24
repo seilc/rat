@@ -1,7 +1,6 @@
 #include "xCommon.h"
 #include "zCompPerception.h"
 
-#include "xGlobals.h"
 #include "zCommonPlayer.h"
 #include "zCompPerceptionParams.h"
 #include "zICompNPCEntity.h"
