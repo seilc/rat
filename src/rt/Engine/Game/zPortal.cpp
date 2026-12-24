@@ -67,4 +67,5 @@ void zPortalEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, 
         }
         break;
     }
+    return;
 }

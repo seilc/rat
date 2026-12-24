@@ -425,4 +425,5 @@ void zEntButtonEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase
         DBprintf(DBML_VDBG, "zEntButton: Unknown event %d\n", toEvent);
         break;
     }
+    return;
 }

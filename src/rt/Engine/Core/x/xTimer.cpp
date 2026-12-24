@@ -140,6 +140,7 @@ void xTimerEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, xBase*, U
         t->secondsLeft += toParam[0];
         break;
     }
+    return;
 }
 
 void xTimerUpdate(xBase* to, xScene* sc, F32 dt)

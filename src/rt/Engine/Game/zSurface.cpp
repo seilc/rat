@@ -507,6 +507,7 @@ static void zSurfaceEventCB(xBase*, xBase* to, U32 toEvent, const F32* toParam, 
         }
         break;
     }
+    return;
 }
 
 // UNUSED (code from TSSM GC, BFBB GC)

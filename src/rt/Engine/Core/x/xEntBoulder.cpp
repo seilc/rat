@@ -684,6 +684,7 @@ void xEntBoulderEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam,
         DBprintf(DBML_VDBG, "xEntBoulder: Unknown event %d\n", toEvent);
         break;
     }
+    return;
 }
 
 static void RecurseChild(xBase* child, xEntBoulder** boulList, S32& currBoul);

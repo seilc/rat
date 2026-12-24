@@ -165,6 +165,7 @@ void xGroupEventCB(xBase* from, xBase* to, U32 toEvent, const F32* toParam, xBas
             }
         }
     }
+    return;
 }
 
 U32 xGroupGetCount(xGroup* g)
