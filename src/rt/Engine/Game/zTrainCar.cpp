@@ -69,9 +69,9 @@ public:
     F32 acceleration_time_remain;
 };
 
-zPathWalker* zTrainCar::walker;
-zTrainCar* zTrainCar::first_train_car;
-S32 zTrainCar::spark_particle_batch_id = -1;
+zPathWalker* zTrainCar::walker; // UNUSED (code from Incredibles GC, Incredibles PS2)
+zTrainCar* zTrainCar::first_train_car; // UNUSED (code from Incredibles GC, Incredibles PS2)
+S32 zTrainCar::spark_particle_batch_id = -1; // UNUSED (code from Incredibles GC, Incredibles PS2)
 
 // UNUSED (code from Incredibles GC)
 zFollowPath::segment* zFollowPath::segment::Alloc(segment*& free_segments)

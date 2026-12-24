@@ -43,7 +43,7 @@ struct xEnt::anim_coll_data
 
 #define ANIM_COLL_SETUP() ANIM_COLL_SETUP_L(__LINE__) // GUESSED NAME
 
-char* g_xEnt_FMT = "";
+char* g_xEnt_FMT = ""; // UNUSED (reconstruction)
 static F32 nsn_angle = M_PI / 6.0f;
 static xBox all_ents_box;
 static S32 all_ents_box_init;

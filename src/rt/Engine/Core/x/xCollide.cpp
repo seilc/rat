@@ -13,6 +13,7 @@
 #include "decomp.h"
 
 #if DEBUG || RELEASE
+// UNUSED (reconstruction)
 char* g_xCollis_FMT = "\thit=%s ave=%s cdist=%s ctohit=%s cdepen=%s\n"
                       "\ttohit=<%.8f %.8f %.8f> depen=<%.8f %.8f %.8f>\n"
                       "\tnum_hits=%04d oidx=%d\n"
@@ -934,7 +935,7 @@ S32 xCapsuleIsectsEnvClosestToLine(const xCapsule* c, const xEnv* env, xCollis* 
     return FALSE;
 }
 
-S32 xcollide_docam;
+S32 xcollide_docam; // UNUSED
 
 #if DEBUG || RELEASE
 DECOMP_FORCEACTIVE("ent")

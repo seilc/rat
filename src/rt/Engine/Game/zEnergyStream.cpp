@@ -13,6 +13,7 @@
 
 namespace
 {
+    // UNUSED (code from Incredibles GC, Incredibles PS2)
     const xFXRibbon::curve_node ribbon_curve[2] = {
         { 0.0f, { 0xFF, 0xFF, 0xFF, 0xFF }, 1.0f },
         { 1.0f, { 0xFF, 0xFF, 0xFF, 0xFF }, 1.0f }
@@ -39,9 +40,9 @@ namespace
     }
 } // namespace
 
-EnergyStream::config EnergyStream::default_config;
+EnergyStream::config EnergyStream::default_config; // UNUSED (code from Incredibles GC, Incredibles PS2)
 #if DEBUG || RELEASE
-bool draw_controls;
+bool draw_controls; // UNUSED (reconstruction)
 #endif
 
 // UNUSED (code from Incredibles GC)

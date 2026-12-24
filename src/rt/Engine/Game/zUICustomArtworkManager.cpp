@@ -18,14 +18,14 @@ enum
     TOTAL_BONUS_GROUPS = 8
 };
 
-const char* STR_BONUS_PICKUP_GROUP_PREFIX = "GALLERY_ITEMS_FOR_";
+const char* STR_BONUS_PICKUP_GROUP_PREFIX = "GALLERY_ITEMS_FOR_"; // UNUSED (code from RotU GC)
 
 zUICustomArtworkManager* pUICustomArtworkManager;
 
 namespace {
 xTWEAKABLE F32 ARTWORK_SCROLL_TIMER = 0.5f;
 bool unlockedBonus[TOTAL_BONUS];
-U32 unlockBonusGroups[TOTAL_BONUS_GROUPS];
+U32 unlockBonusGroups[TOTAL_BONUS_GROUPS]; // UNUSED
 }
 
 // UNUSED (code from RotU GC)

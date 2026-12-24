@@ -69,7 +69,7 @@ void zCameraFly_Load(zCameraFly* fly, xSerial* s)
 
 zCamFlyThrough sFlyCam;
 F32 zCamFlyThrough::skipTimeFlythrough = 2.0f;
-const F32 zCamFlyThrough::FLY_FRAMERATE = 30.0f;
+const F32 zCamFlyThrough::FLY_FRAMERATE = 30.0f; // UNUSED (reconstruction)
 
 inline F32 zCamFlyThrough::TranSpeed(zFlyKey* keys)
 {

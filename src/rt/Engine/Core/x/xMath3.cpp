@@ -16,10 +16,10 @@ const xVec3 g_O3 = { 0, 0, 0 };
 const xVec3 g_X3 = { 1, 0, 0 };
 const xVec3 g_Y3 = { 0, 1, 0 };
 const xVec3 g_Z3 = { 0, 0, 1 };
-const xVec3 g_NX3 = { -1, 0, 0 };
+const xVec3 g_NX3 = { -1, 0, 0 }; // UNUSED (code from Incredibles GC, Incredibles PS2, TSSM GC, TSSM PS2, BFBB GC, BFBB PS2)
 const xVec3 g_NY3 = { 0, -1, 0 };
 const xVec3 g_NZ3 = { 0, 0, -1 };
-const xVec3 g_Onez = { 1, 1, 1 };
+const xVec3 g_Onez = { 1, 1, 1 }; // UNUSED (code from TSSM GC, BFBB GC, BFBB PS2)
 xMat4x3 g_I3;
 const xQuat g_IQ = { { 0, 0, 0 }, 1 };
 

@@ -557,8 +557,8 @@ void zShrapnel_DefaultInit(zShrapnelAsset* shrap, xModelInstance* parent, xVec3*
 }
 
 static zFragProjectileAsset sCinProj;
-static zShrapnelFragCallback sCinCB;
-static zFrag* sCinFrag;
+static zShrapnelFragCallback sCinCB; // UNUSED
+static zFrag* sCinFrag; // UNUSED
 static RpAtomic* sCinModel;
 
 inline void zShrapnel_GameInit_Cinematic()
