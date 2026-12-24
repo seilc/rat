@@ -22,7 +22,7 @@ public:
     bool is_stuck() const;
     bool stopped_on_edge() const; // UNUSED
     bool PickRandomPos(const xVec3& centerPos, F32 minRadius, F32 maxRadius, xVec3& pointOnMesh) const; // UNUSED
-    inline bool PickRandomPos(const xVec3& center, F32 radius, xVec3& pos) const; // UNUSED
+    inline bool PickRandomPos(const xVec3& centerPos, F32 radius, xVec3& pointOnMesh) const; // UNUSED
 
 private:
     xVec3 last_destination;
