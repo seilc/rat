@@ -177,7 +177,7 @@ void zCameraTweak_Init(zCameraTweak* tweak, CameraTweak_asset* asset)
     tweak->casset = casset;
     tweak->eventFunc = zCameraTweak_EventCB;
 
-    if (tweak->linkCount)
+    if (tweak->linkCount > 0)
         tweak->link = (xLinkAsset*)(casset + 1);
     else
         tweak->link = NULL;

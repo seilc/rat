@@ -286,7 +286,7 @@ void zParticleGenerator::create(zParticleSystem&, zParticleAsset& asset)
     baseType = eBaseTypeParticleGenerator;
     flags = 0;
     eventFunc = event_handler;
-    if (linkCount) link = (xLinkAsset*)((U8*)(&asset + 1) + max_system_asset_size);
+    if (linkCount > 0) link = (xLinkAsset*)((U8*)(&asset + 1) + max_system_asset_size);
     zSceneObjHashtableAdd(id, this);
 }
 

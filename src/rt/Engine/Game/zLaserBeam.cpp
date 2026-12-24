@@ -316,7 +316,7 @@ void zLaserBeam::load(const asset_type& a, bool use_tag)
     xBaseInit(this, asset);
     baseType = eBaseTypeLaserBeam;
     eventFunc = cb_dispatch;
-    if (linkCount) link = (xLinkAsset*)(asset + 1);
+    if (linkCount > 0) link = (xLinkAsset*)(asset + 1);
     flag.use_tag = use_tag;
     debug_init();
     reload_asset();

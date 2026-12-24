@@ -224,7 +224,7 @@ void ztextbox::load(const asset_type& a)
     baseType = eBaseTypeTextBox;
     asset = &a;
     eventFunc = cb_dispatch;
-    if (linkCount) link = (const xLinkAsset*)(&a + 1);
+    if (linkCount > 0) link = (const xLinkAsset*)(&a + 1);
     tb.context = this;
     next = prev = NULL;
     flag.active = false;

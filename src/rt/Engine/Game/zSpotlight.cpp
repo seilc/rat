@@ -664,7 +664,7 @@ void zSpotlight::load(const asset_type& a, bool)
     xBaseInit(this, asset);
     baseType = eBaseTypeSpotlight;
     eventFunc = cb_dispatch;
-    if (linkCount) link = (xLinkAsset*)(asset + 1);
+    if (linkCount > 0) link = (xLinkAsset*)(asset + 1);
     debug_init();
 }
 

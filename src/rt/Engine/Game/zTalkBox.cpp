@@ -1162,7 +1162,7 @@ void ztalkbox::load(const asset_type& a)
     baseType = eBaseTypeTalkBox;
     asset = &a;
     eventFunc = cb_dispatch;
-    if (linkCount) link = (const xLinkAsset*)(&a + 1);
+    if (linkCount > 0) link = (const xLinkAsset*)(&a + 1);
     dialog_box = (ztextbox*)zSceneFindObject(a.dialog_box);
     xASSERT_FMT_L(1609, dialog_box != 0, "Talk Box %s - Cannot find dialog_box widget: %s",
                   xSTAssetName((void*)&a), xSTAssetName(a.dialog_box));

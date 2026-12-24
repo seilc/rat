@@ -157,7 +157,7 @@ void widget::init_base(xBase& data, const xBaseAsset& asset, size_t chunk_size)
     widget_chunk& wc = (widget_chunk&)data;
     xBaseInit(&wc, &asset);
     wc.eventFunc = cb_dispatch;
-    if (wc.linkCount) wc.link = (const xLinkAsset*)((U8*)&asset + chunk_size);
+    if (wc.linkCount > 0) wc.link = (const xLinkAsset*)((U8*)&asset + chunk_size);
 }
 
 void widget::destruct() { disable(); }

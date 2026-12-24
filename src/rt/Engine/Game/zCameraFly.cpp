@@ -25,7 +25,7 @@ void zCameraFly_Init(zCameraFly* fly, CameraFly_asset* asset)
     fly->casset = casset;
     fly->eventFunc = zCameraFlyEventCB;
 
-    if (fly->linkCount)
+    if (fly->linkCount > 0)
         fly->link = (xLinkAsset*)(casset + 1);
     else
         fly->link = NULL;

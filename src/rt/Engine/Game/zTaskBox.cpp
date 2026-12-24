@@ -67,7 +67,7 @@ void ztaskbox::load(const asset_type& a)
     baseType = eBaseTypeTaskBox;
     asset = &a;
     eventFunc = cb_dispatch;
-    if (linkCount) link = (const xLinkAsset*)(&a + 1);
+    if (linkCount > 0) link = (const xLinkAsset*)(&a + 1);
     state = STATE_INVALID;
     if (a.enable) {
         flag.enabled = 1;

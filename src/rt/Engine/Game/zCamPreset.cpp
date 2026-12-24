@@ -107,7 +107,7 @@ void zCamPreset::load(const asset_type& a)
     xBaseInit(this, asset);
     baseType = eBaseTypeCamPreset;
     eventFunc = event_handler_callback;
-    if (linkCount) link = (xLinkAsset*)(asset + 1);
+    if (linkCount > 0) link = (xLinkAsset*)(asset + 1);
     flags = asset->flags;
     debug_init();
 }

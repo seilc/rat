@@ -21,7 +21,7 @@ void xScreenFade::load(asset_type& a)
     baseType = eBaseTypeScreenFade;
     asset = &a;
     eventFunc = cb_dispatch;
-    if (linkCount) link = (xLinkAsset*)(&a + 1);
+    if (linkCount > 0) link = (xLinkAsset*)(&a + 1);
 
     state = eScreenFadeStateOff;
     src = g_CLEAR;
