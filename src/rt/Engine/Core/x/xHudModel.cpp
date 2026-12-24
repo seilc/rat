@@ -4,15 +4,17 @@
 #include "xEnt.h"
 #include "xHudAsset.h"
 
-#include "decomp.h"
+// UNUSED (code from TSSM GC)
+xAnimTable* xHUDCreateAnimTable()
+{
+    xAnimTable* table = xAnimTableNew("xHUD");
+    F32 anspd = 1.0f;
 
-DECOMP_FORCEACTIVE(
-    "xHUD",
-    DEBUG || RELEASE ? "xHudModel.cpp" : 0,
-    DEBUG || RELEASE ? "table" : 0,
-    DEBUG || RELEASE ? "%s" : 0,
-    "Idle01"
-)
+    xASSERT(table);
+    xAnimTableNewState(table, "Idle01", AnimState_EndLoop, 1, anspd, NULL, NULL, 0.0f, NULL, NULL, xAnimDefaultBeforeEnter);
+
+    return table;
+}
 
 namespace xhud {
 
