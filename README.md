@@ -182,7 +182,7 @@ Please don't run an auto-formatter over the C/C++ source. New code that has no l
 
 ## Source markers
 
-The disc's map files list every function the linker deadstripped as `UNUSED`, and the `DEBUG` build's debug info still describes most of them. The source declares each one, but gives it a body only where the body changes the built game, like a string kept in its original place.
+The disc's map files list every function the linker deadstripped as `UNUSED`, and the `DEBUG` build's debug info still describes most of them. The game's source declares each one, but gives it a body only where the body changes the built game, like a string kept in its original place. The RenderWare and Dolphin files in `src/rwsdk` and `src/dolphin` keep the code of most of their deadstripped functions, with no marker.
 
 Comments in the source mark what the original binaries don't fully show:
 
