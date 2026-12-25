@@ -327,6 +327,7 @@ cflags_rwcore_base = [
     "-sym on",
     "-gccinc",
     "-i src/dolphin/include",
+    "-i src/rwsdk/include",
     "-i src/rwsdk/include/gcn",
     "-i src/rwsdk/driver/common",
     "-i src/rwsdk/driver/gcn",
@@ -336,13 +337,13 @@ cflags_rwcore_base = [
     "-i src/rwsdk/src/pipe/p2/gcn",
     "-i src/rwsdk/src/plcore",
     "-DDOLPHIN",
-    "-DRW_USE_SPF",
     "-DRWNOVECMULTFUNCS",
 ]
 cflags_rwcore_debug = [
     *cflags_rwcore_base,
     "-inline off",
     "-DRWDEBUG",
+    "-DRW_USE_SPF",
 ]
 cflags_rwcore_release = [
     *cflags_rwcore_base,
