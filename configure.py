@@ -1577,7 +1577,7 @@ config.libs = [
         "rtanim",
         cflags_rtanim,
         [
-            Object(NonMatching, "rwsdk/tool/anim/rtanim.c"),
+            Object(Matching, "rwsdk/tool/anim/rtanim.c"),
             Object(NonMatching, "rwsdk/include/gcn/rpdbgerr_5.c"),
         ],
     ),
