@@ -6,10 +6,10 @@
 #include "xFX.h"
 #include "xSurface.h"
 #include "zCam.h"
+#include "zCommonPlayer.h"
 #include "zCompLogicWaiter.h"
 #include "zEntSimpleObj.h"
 #include "zEvent.h"
-#include "zGlobals.h"
 #include "zGrid.h"
 #include "zICompNPCEntity.h"
 #include "zNPCCommon.h"
@@ -742,13 +742,13 @@ void zHumanVehiclePlayerDrive::CollisionFX(eCollisionType type, F32)
 
     switch (type) {
     case eCollisionTypeHeadOn:
-        hvPlayer->Rumble(1);
+        hvPlayer->Rumble(ezCommonPlayerRumbleType_Medium);
         break;
     case eCollisionTypeSideKnock:
-        hvPlayer->Rumble(0);
+        hvPlayer->Rumble(ezCommonPlayerRumbleType_Small);
         break;
     case eCollisionTypeDamage:
-        hvPlayer->Rumble(2);
+        hvPlayer->Rumble(ezCommonPlayerRumbleType_Large);
         break;
     default:
         xFAIL_L(1194);
