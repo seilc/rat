@@ -908,7 +908,7 @@ void xDebugModeService()
 {
 #if DEBUG || RELEASE
     if ((xglobals->dumpCutscene && globals.cmgr) ||
-        (xglobals->PlaybackMode == 3 && gSceneFrameCount >= xglobals->PlaybackStartFrame &&
+        (xglobals->PlaybackMode == k_XGLOBALS_PLAYBACK_DUMP && gSceneFrameCount >= xglobals->PlaybackStartFrame &&
          gSceneFrameCount <= xglobals->PlaybackEndFrame)) {
         U32 num;
 
@@ -968,13 +968,13 @@ void xDebugModeService()
         gScreenDump = exSD_NONE;
     }
     if (zPad::GetDebugPad()->Active()) {
-        if (xglobals->PlaybackMode <= 2) {
+        if (xglobals->PlaybackMode <= k_XGLOBALS_PLAYBACK_PLAY) {
             if (zPad::GetDebugPad()->Pressed(k_XPAD_START))
                 xprintf_display = (xprintf_display + 1) % xprintf_display_modes;
         } else {
             xprintf_display = 0;
         }
-        if (xglobals->PlaybackMode == 2)
+        if (xglobals->PlaybackMode == k_XGLOBALS_PLAYBACK_PLAY)
             xprintf("frame %d\n", gSceneFrameCount);
 
         if (xprintf_display == 1)

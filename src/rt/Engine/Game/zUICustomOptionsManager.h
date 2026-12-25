@@ -6,6 +6,12 @@
 class zUIBox;
 class zUIText;
 
+// sysMsgType (zUICustomOptionsManager.cpp)
+// GUESSED NAMES
+#define k_ZUIOPTIONS_MSG_EXIT 0
+#define k_ZUIOPTIONS_MSG_SCREEN_ADJUST 1
+#define k_ZUIOPTIONS_MSG_CONTROLS 2
+
 class zUICustomOptionsManager : public zUICustom
 {
 public:

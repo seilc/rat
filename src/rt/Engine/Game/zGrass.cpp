@@ -1076,7 +1076,7 @@ void zGrass::create_white_light()
     total = 1;
     white_light.kit.tagID = IDTAG('T','I','K','L');
     white_light.kit.lightList = white_light.light;
-    white_light.light[0].type = 1;
+    white_light.light[0].type = k_XLIGHTKITLIGHT_AMBIENT;
     white_light.light[0].color.red = 1.0f;
     white_light.light[0].color.green = 1.0f;
     white_light.light[0].color.blue = 1.0f;

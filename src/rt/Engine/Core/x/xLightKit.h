@@ -5,6 +5,13 @@
 
 #include <rpworld.h>
 
+// xLightKitLight::type
+// GUESSED NAMES
+#define k_XLIGHTKITLIGHT_AMBIENT 1
+#define k_XLIGHTKITLIGHT_DIRECTIONAL 2
+#define k_XLIGHTKITLIGHT_POINT 3
+#define k_XLIGHTKITLIGHT_SPOT 4
+
 struct xLightKitLight
 {
     RwUInt32 type;

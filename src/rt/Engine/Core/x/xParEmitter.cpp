@@ -351,16 +351,16 @@ xPar* xParEmitterEmitSetTexIdxs(xPar* p, const xParSys* ps)
     if (!tex)
         return NULL;
     switch (tex->birthMode) {
-    case 1:
+    case k_XPARCMDTEX_BIRTH_RANDOM:
         p->m_texIdx[0] = (xrand_RandomInt32() >> 17) % tex->cols;
         p->m_texIdx[1] = (xrand_RandomInt32() >> 17) % tex->rows;
         break;
-    case 0:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case k_XPARCMDTEX_BIRTH_DEFAULT:
+    case k_XPARCMDTEX_BIRTH_PREVIOUS:
+    case k_XPARCMDTEX_BIRTH_PREVIOUS_LEFT:
+    case k_XPARCMDTEX_BIRTH_PREVIOUS_RIGHT:
+    case k_XPARCMDTEX_BIRTH_PREVIOUS_UP:
+    case k_XPARCMDTEX_BIRTH_PREVIOUS_DOWN:
         p->m_texIdx[0] = 0;
         p->m_texIdx[1] = 0;
         break;

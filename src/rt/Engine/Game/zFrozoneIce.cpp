@@ -302,6 +302,12 @@ void add_tweaks()
 
 } // namespace tweak
 
+// frobridge_spike::animating
+// GUESSED NAMES
+#define k_FROBRIDGE_SPIKE_NONE -1
+#define k_FROBRIDGE_SPIKE_APPEAR 0
+#define k_FROBRIDGE_SPIKE_DISAPPEAR 1
+
 frozone_data* frodata;
 
 const frobridge_spike_curve_node spike_appear_curve[] = {
@@ -459,7 +465,7 @@ inline void refresh_spike(frobridge_spike& spike)
     F32 t = spike.age * spike.age_rate;
     if (t >= 1.0f) {
         t = 1.0f;
-        spike.animating = -1;
+        spike.animating = k_FROBRIDGE_SPIKE_NONE;
     }
 
     frobridge_spike_anim value;
@@ -548,7 +554,7 @@ void emit_spikes(const xVec3& A, const xVec3& B, F32 dt)
         spike->mat.pos -= spike->mat.up;
         spike->mat.pos += offset;
 
-        spike->animating = 0;
+        spike->animating = k_FROBRIDGE_SPIKE_APPEAR;
         spike->age = (emit == 1) ? 0.0f : age;
         spike->lower_scale = tweak::spike::test_lower_scale;
         spike->age_rate = 1.0f / tweak::spike::spawn_time;
@@ -770,7 +776,7 @@ void start_spike_spawn(frobridge_spike& spike); // UNUSED
 
 void start_spike_decay(frobridge_spike& spike)
 {
-    spike.animating = 1;
+    spike.animating = k_FROBRIDGE_SPIKE_DISAPPEAR;
     spike.age = 0.0f;
     spike.age_rate = 1.0f / tweak::spike::decay_time;
     spike.emitted = (0.99f / 4294967296.0f) * xrand_RandomInt32();
@@ -1134,7 +1140,7 @@ void zFrozoneIceUpdate(F32 dt)
             continue;
         }
 
-        if (spike->animating == -1) {
+        if (spike->animating == k_FROBRIDGE_SPIKE_NONE) {
             if (frodata->config->melt_type == MeltType_INSTANT ||
                 (frodata->config->melt_type == MeltType_DISTANCE && dist2 >= decay_dist2)) {
                 start_spike_decay(*spike);
@@ -1147,9 +1153,9 @@ void zFrozoneIceUpdate(F32 dt)
         S32 was_animating = spike->animating;
         refresh_spike(*spike);
 
-        if (spike->animating == 1)
+        if (spike->animating == k_FROBRIDGE_SPIKE_DISAPPEAR)
             emit_decay_particles(*spike, dt);
-        if (spike->animating == -1 && was_animating == 1) {
+        if (spike->animating == k_FROBRIDGE_SPIKE_NONE && was_animating == k_FROBRIDGE_SPIKE_DISAPPEAR) {
             free_spike(spike);
             end_spike--;
             continue;

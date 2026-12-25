@@ -411,7 +411,7 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
                 effectAsset.time = 0.25f;
             effectAsset.intensity = 1.0f;
             effectAsset.id = xStrHash("VibrationSet");
-            effectAsset.type = 0;
+            effectAsset.type = k_XRUMBLE_EFFECT_CONSTANT;
             effectAsset.rumbleInPause = 1;
             static xRumble::effect effect(&effectAsset);
             xRumble::Manager::Get().Add(&mPad[padPort], &effect);
@@ -446,7 +446,7 @@ static S32 ZDSP_doCommand(st_ZDISPATCH_DATA*, st_ZDISPATCH_CONTEXT* cmdCtxt)
                 effectAsset.time = 0.25f;
             effectAsset.intensity = 1.0f;
             effectAsset.id = xStrHash("VibrationSet");
-            effectAsset.type = 0;
+            effectAsset.type = k_XRUMBLE_EFFECT_CONSTANT;
             effectAsset.rumbleInPause = 1;
             static xRumble::effect effect(&effectAsset);
             xRumble::Manager::Get().Add(&mPad[padPort], &effect);

@@ -5,6 +5,14 @@
 #include "xDynAsset.h"
 #include "xVec3.h"
 
+// xRumble::effectAsset::type
+// GUESSED NAMES
+#define k_XRUMBLE_EFFECT_CONSTANT 0
+#define k_XRUMBLE_EFFECT_PULSE 1
+#define k_XRUMBLE_EFFECT_SINE 2
+#define k_XRUMBLE_EFFECT_FADE_OUT 3
+#define k_XRUMBLE_EFFECT_FADE_IN 4
+
 namespace xRumble {
 
 struct effectAsset : xDynAsset

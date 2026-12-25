@@ -12,7 +12,7 @@ namespace xRumble {
 void effectInternal::updateCameraShake(F32 intensity)
 {
     const effectAsset* pAsset = pEmitter->pEffectAsset;
-    if (pAsset->type != 1 || !xfeq0(intensity)) {
+    if (pAsset->type != k_XRUMBLE_EFFECT_PULSE || !xfeq0(intensity)) {
         cameraEffect->shake.magnitude = intensity * pAsset->shakeMagnitude;
         cameraEffect->shake.rotate_magnitude = intensity * pAsset->shakeRotationalMagnitude;
     } else if (!xfeq0(prevMagFraction)) {

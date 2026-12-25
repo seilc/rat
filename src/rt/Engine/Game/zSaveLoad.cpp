@@ -406,9 +406,9 @@ void zSaveLoad_UIEvent(S32 ui, U32 event)
 st_XSAVEGAME_DATA* zSaveLoadSGInit(en_SAVEGAME_MODE mode)
 {
     if (mode == XSG_MODE_LOAD)
-        zUI_SysMessage(1, SL_UI_LOAD_DONTREMOVE, false);
+        zUI_SysMessage(k_ZUISAVELOAD_MSG_INFO, SL_UI_LOAD_DONTREMOVE, false);
     else
-        zUI_SysMessage(1, SL_UI_SAVE_DONTREMOVE, false);
+        zUI_SysMessage(k_ZUISAVELOAD_MSG_INFO, SL_UI_SAVE_DONTREMOVE, false);
     WaitAndSpin(1.0f);
     return xSGInit(mode);
 }
@@ -548,13 +548,13 @@ S32 zSaveLoad_Loop(bool freeInv, S32 returnEvent, S32 pollEvent)
 
 S32 zSaveLoad_CardPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, SL_UI_SAVE_MCMISSING, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, SL_UI_SAVE_MCMISSING, false);
     return zSaveLoad_Loop(false);
 }
 
 S32 zSaveLoad_CardPromptFormat(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 5 : 6, SL_UI_SAVE_FORMATPROMPT, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_FORMAT : k_ZUISAVELOAD_MSG_FORMAT_NO_SAVE, SL_UI_SAVE_FORMATPROMPT, false);
     saveLoadPromptSel = -1;
     while (saveLoadPromptSel == -1) {
         zSaveLoad_Tick();
@@ -564,31 +564,31 @@ S32 zSaveLoad_CardPromptFormat(S32 mode)
 
 S32 zSaveLoad_CardPromptSpace(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, SL_UI_SAVE_NOSPACE, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, SL_UI_SAVE_NOSPACE, false);
     return zSaveLoad_Loop(false);
 }
 
 S32 zSaveLoad_CardPromptGames(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, SL_UI_LOAD_NOGAMES, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, SL_UI_LOAD_NOGAMES, false);
     return zSaveLoad_Loop(false);
 }
 
 S32 zSaveLoad_CardPromptGameSlotEmpty(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, SL_UI_LOAD_NOGAME, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, SL_UI_LOAD_NOGAME, false);
     return zSaveLoad_Loop(false, -1, 5);
 }
 
 S32 zSaveLoad_CardPromptOverwrite()
 {
-    zUI_SysMessage(0, SL_UI_SAVE_OVERWRITE, false);
+    zUI_SysMessage(k_ZUISAVELOAD_MSG_RESPONSE, SL_UI_SAVE_OVERWRITE, false);
     return zSaveLoad_Loop(false, -1, 5);
 }
 
 S32 zSaveLoad_ErrorPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, mode == 1 ? SL_UI_LOAD_BADLOAD : SL_UI_SAVE_BADSAVE, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, mode == 1 ? SL_UI_LOAD_BADLOAD : SL_UI_SAVE_BADSAVE, false);
     if (mode == 0)
         zSaveLoad_UIEvent(SL_UI_SAVE_DISKFREE_2, eEventInvisible);
     saveLoadPromptSel = -1;
@@ -599,43 +599,43 @@ S32 zSaveLoad_ErrorPrompt(S32 mode)
 
 S32 zSaveLoad_DamagedSaveGameErrorPrompt(S32)
 {
-    zUI_SysMessage(2, SL_UI_LOAD_DAMAGEDSAVE, false);
+    zUI_SysMessage(k_ZUISAVELOAD_MSG_CONFIRM, SL_UI_LOAD_DAMAGEDSAVE, false);
     return zSaveLoad_Loop(true);
 }
 
 S32 zSaveLoad_CardWrongDeviceErrorPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, mode == 1 ? SL_UI_SAVE_CARDWRONGDEVICE : SL_UI_SAVE_CARDWRONGDEVICE_2, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, mode == 1 ? SL_UI_SAVE_CARDWRONGDEVICE : SL_UI_SAVE_CARDWRONGDEVICE_2, false);
     return zSaveLoad_Loop(true);
 }
 
 S32 zSaveLoad_CardDamagedErrorPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, mode == 1 ? SL_UI_LOAD_MCDAMAGED : SL_UI_SAVE_MCDAMAGED_2, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, mode == 1 ? SL_UI_LOAD_MCDAMAGED : SL_UI_SAVE_MCDAMAGED_2, false);
     return zSaveLoad_Loop(true);
 }
 
 S32 zSaveLoad_SaveDamagedErrorPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, SL_UI_SAVE_DAMAGEDMC, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, SL_UI_SAVE_DAMAGEDMC, false);
     return zSaveLoad_Loop(true);
 }
 
 S32 zSaveLoad_CardYankedErrorPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, SL_UI_SAVE_CARDYANKED, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, SL_UI_SAVE_CARDYANKED, false);
     return zSaveLoad_Loop(true);
 }
 
 S32 zSaveLoad_ErrorFormatPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, mode == 1 ? SL_UI_LOAD_BADFORMAT : SL_UI_SAVE_BADFORMAT, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, mode == 1 ? SL_UI_LOAD_BADFORMAT : SL_UI_SAVE_BADFORMAT, false);
     return zSaveLoad_Loop(true, 6);
 }
 
 S32 zSaveLoad_ErrorFormatCardYankedPrompt(S32 mode)
 {
-    zUI_SysMessage(mode == 1 ? 3 : 4, mode == 1 ? SL_UI_LOAD_BADFORMATNOMC : SL_UI_SAVE_BADFORMATNOMC, false);
+    zUI_SysMessage(mode == 1 ? k_ZUISAVELOAD_MSG_CONTINUE : k_ZUISAVELOAD_MSG_CONTINUE_NO_SAVE, mode == 1 ? SL_UI_LOAD_BADFORMATNOMC : SL_UI_SAVE_BADFORMATNOMC, false);
     return zSaveLoad_Loop(true, 6);
 }
 
@@ -1510,7 +1510,7 @@ void zSaveLoadAutoSaveUpdate()
                     return;
                 default:
                     autosaveErrorHack = true;
-                    zUI_SysMessageID(7, xStrHash("AUTO SAVE FAILED TXT"), false);
+                    zUI_SysMessageID(k_ZUISAVELOAD_MSG_CONFIRM_TRIANGLE, xStrHash("AUTO SAVE FAILED TXT"), false);
                     globals.autoSaveFeature = false;
                     zSaveLoadPreAutoSave(false);
                 }
@@ -1991,7 +1991,7 @@ U32 zSaveLoad_LoadLoop()
             S32 result = zSaveLoad_LoadGame();
             switch (result) {
             case 1:
-                zUI_SysMessage(1, SL_UI_LOAD_COMPLETED, true);
+                zUI_SysMessage(k_ZUISAVELOAD_MSG_INFO, SL_UI_LOAD_COMPLETED, true);
 
                 zGameModeSwitch(eGameMode_Game);
                 zGameStateSwitch(eGameState_FirstTime);
@@ -2108,7 +2108,7 @@ U32 zSaveLoad_SaveLoop()
                 }
                 break;
             case 11:
-                zUI_SysMessageID(1, xStrHash("UI TXT FORMAT COMPLETED"), true);
+                zUI_SysMessageID(k_ZUISAVELOAD_MSG_INFO, xStrHash("UI TXT FORMAT COMPLETED"), true);
                 saveState = 10;
                 currentGame = 0;
                 break;
@@ -2217,7 +2217,7 @@ U32 zSaveLoad_SaveLoop()
 
                 gGameMode = eGameMode_Pause;
                 zSaveLoad_UIEvent(SL_UI_SAVE_DISKFREE_2, eEventInvisible);
-                zUI_SysMessage(1, SL_UI_SAVE_COMPLETED, true);
+                zUI_SysMessage(k_ZUISAVELOAD_MSG_INFO, SL_UI_SAVE_COMPLETED, true);
 
                 saveSuccess = TRUE;
                 saveLoadPromptSel = -1;
@@ -2487,7 +2487,7 @@ void zSaveLoad_TriggerAutoSave()
         return;
     S32 result = zSaveLoad_DoAutoSave();
     if (result < 0)
-        zUI_SysMessageID(7, xStrHash("AUTO SAVE FAILED TXT"), false);
+        zUI_SysMessageID(k_ZUISAVELOAD_MSG_CONFIRM_TRIANGLE, xStrHash("AUTO SAVE FAILED TXT"), false);
     zSaveLoadPreAutoSave(false);
 }
 

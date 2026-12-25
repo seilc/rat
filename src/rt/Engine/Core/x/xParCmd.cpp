@@ -500,26 +500,26 @@ void xParCmdTexAnim_Update(xParCmd* c, xParGroup* ps, F32 dt)
 
     p = ps->m_root;
 
-    if (cmd->anim_mode == 0) {
+    if (cmd->anim_mode == k_XPARCMDTEXANIM_RANDOM) {
         while (p) {
             p->m_texIdx[0] = xrand_RandomChoice(tex->cols);
             p->m_texIdx[1] = xrand_RandomChoice(tex->rows);
             p = p->m_next;
         }
     }
-    else if (cmd->anim_mode == 1) {
+    else if (cmd->anim_mode == k_XPARCMDTEXANIM_CYCLE_RIGHT) {
         if (tex->cols > 1) {
             while (p) {
                 p->m_texIdx[0]++;
                 if (p->m_texIdx[0] >= tex->cols) {
                     p->m_texIdx[0] = 0;
-                    if (cmd->anim_wrap_mode == 1) {
+                    if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_NEXT) {
                         TEXIDX_NEXT(p->m_texIdx[1], tex->rows);
                     }
-                    else if (cmd->anim_wrap_mode == 2) {
+                    else if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_PREVIOUS) {
                         TEXIDX_PREV(p->m_texIdx[1], tex->rows);
                     }
-                    else if (cmd->anim_wrap_mode == 3) {
+                    else if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_NEXT_HOLD) {
                         p->m_texIdx[1]++;
                         if (p->m_texIdx[1] >= tex->rows) {
                             p->m_texIdx[1] = tex->rows - 1;
@@ -531,15 +531,15 @@ void xParCmdTexAnim_Update(xParCmd* c, xParGroup* ps, F32 dt)
             }
         }
     }
-    else if (cmd->anim_mode == 2) {
+    else if (cmd->anim_mode == k_XPARCMDTEXANIM_CYCLE_LEFT) {
         if (tex->cols > 1) {
             while (p) {
                 if (p->m_texIdx[0] == 0) {
                     p->m_texIdx[0] = tex->cols - 1;
-                    if (cmd->anim_wrap_mode == 1) {
+                    if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_NEXT) {
                         TEXIDX_NEXT(p->m_texIdx[1], tex->rows);
                     }
-                    else if (cmd->anim_wrap_mode == 2) {
+                    else if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_PREVIOUS) {
                         TEXIDX_PREV(p->m_texIdx[1], tex->rows);
                     }
                 } else {
@@ -549,15 +549,15 @@ void xParCmdTexAnim_Update(xParCmd* c, xParGroup* ps, F32 dt)
             }
         }
     }
-    else if (cmd->anim_mode == 3) {
+    else if (cmd->anim_mode == k_XPARCMDTEXANIM_CYCLE_UP) {
         if (tex->rows > 1) {
             while (p) {
                 if (p->m_texIdx[1] == 0) {
                     p->m_texIdx[1] = tex->rows - 1;
-                    if (cmd->anim_wrap_mode == 1) {
+                    if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_NEXT) {
                         TEXIDX_NEXT(p->m_texIdx[0], tex->cols);
                     }
-                    else if (cmd->anim_wrap_mode == 2) {
+                    else if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_PREVIOUS) {
                         TEXIDX_PREV(p->m_texIdx[0], tex->cols);
                     }
                 } else {
@@ -567,16 +567,16 @@ void xParCmdTexAnim_Update(xParCmd* c, xParGroup* ps, F32 dt)
             }
         }
     }
-    else if (cmd->anim_mode == 4) {
+    else if (cmd->anim_mode == k_XPARCMDTEXANIM_CYCLE_DOWN) {
         if (tex->rows > 1) {
             while (p) {
                 p->m_texIdx[1]++;
                 if (p->m_texIdx[1] >= tex->rows) {
                     p->m_texIdx[1] = 0;
-                    if (cmd->anim_wrap_mode == 1) {
+                    if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_NEXT) {
                         TEXIDX_NEXT(p->m_texIdx[0], tex->cols);
                     }
-                    else if (cmd->anim_wrap_mode == 2) {
+                    else if (cmd->anim_wrap_mode == k_XPARCMDTEXANIM_WRAP_PREVIOUS) {
                         TEXIDX_PREV(p->m_texIdx[0], tex->cols);
                     }
                 }
@@ -584,7 +584,7 @@ void xParCmdTexAnim_Update(xParCmd* c, xParGroup* ps, F32 dt)
             }
         }
     }
-    else if (cmd->anim_mode == 5) {
+    else if (cmd->anim_mode == k_XPARCMDTEXANIM_SCROLL_UV_RIGHT) {
         xFAIL_L(1288);
     }
 }
@@ -1174,7 +1174,7 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
         xParCmdTex& ccmd = (xParCmdTex&)cmd;
         ccmd.x1 = ccmd.y1 = 0.0f;
         ccmd.x2 = ccmd.y2 = 1.0f;
-        ccmd.birthMode = 0;
+        ccmd.birthMode = k_XPARCMDTEX_BIRTH_DEFAULT;
         ccmd.rows = ccmd.cols = 1;
         ccmd.unit_count = 1;
         ccmd.unit_width = 1.0f;
@@ -1184,8 +1184,8 @@ void reset_command(xParEmitter& emit, xParCmdAsset& cmd)
     case eParCmdTexAnim:
     {
         xParCmdTexAnim& ccmd = (xParCmdTexAnim&)cmd;
-        ccmd.anim_mode = 0;
-        ccmd.anim_wrap_mode = 0;
+        ccmd.anim_mode = k_XPARCMDTEXANIM_RANDOM;
+        ccmd.anim_wrap_mode = k_XPARCMDTEXANIM_WRAP_SAME;
         ccmd.throttle_spd_less_than = 1;
         ccmd.throttle_spd_sqr = 0.0f;
         ccmd.throttle_time = 0.5f;

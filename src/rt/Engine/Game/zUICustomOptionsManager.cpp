@@ -91,7 +91,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
         globals.option_vibration_p1_menu = vibrationOnP1;
         globals.option_vibration_p2_menu = vibrationOnP2;
 
-        sysMsgType = 0;
+        sysMsgType = k_ZUIOPTIONS_MSG_EXIT;
         doupdate = true;
         break;
 
@@ -99,9 +99,9 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
     case eEventUISysMessageActionCanceled:
         screenIsInSystemMessage = false;
         switch (sysMsgType) {
-        case 1:
+        case k_ZUIOPTIONS_MSG_SCREEN_ADJUST:
             AdjustScreenOnOff();
-            sysMsgType = 0;
+            sysMsgType = k_ZUIOPTIONS_MSG_EXIT;
             if (!zScene_ScreenAdjustMode_WasAdjusted())
                 screenAdjusted = false;
             break;
@@ -122,7 +122,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
             bool isBreak = false;
             xASSERT_L(129, sysMsgType != -1);
             switch (sysMsgType) {
-            case 0:
+            case k_ZUIOPTIONS_MSG_EXIT:
             {
                 F32 curMusicVolume = pUICustomMusicVolumeManager->GetVolume();
                 F32 curSfxVolume = pUICustomSFXVolumeManager->GetVolume();
@@ -138,8 +138,8 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
                 }
                 break;
             }
-            case 1:
-            case 2:
+            case k_ZUIOPTIONS_MSG_SCREEN_ADJUST:
+            case k_ZUIOPTIONS_MSG_CONTROLS:
                 break;
             default:
                 xASSERT_L(157, 0);
@@ -154,7 +154,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
         bool isBreak = false;
         xASSERT_L(167, sysMsgType != -1);
         switch (sysMsgType) {
-        case 0:
+        case k_ZUIOPTIONS_MSG_EXIT:
         {
             pUICustomMusicVolumeManager->SetVolume(musicVolume);
             pUICustomSFXVolumeManager->SetVolume(sfxVolume);
@@ -178,12 +178,12 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
             screenIsInSystemMessage = false;
             break;
         }
-        case 1:
+        case k_ZUIOPTIONS_MSG_SCREEN_ADJUST:
             break;
-        case 2:
+        case k_ZUIOPTIONS_MSG_CONTROLS:
         {
             if (toEvent != eEventUISysMessageActionDeclined) {
-                sysMsgType = 0;
+                sysMsgType = k_ZUIOPTIONS_MSG_EXIT;
                 isBreak = true;
                 break;
             }
@@ -222,14 +222,14 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
         screenIsInSystemMessage = false;
         xASSERT_L(247, sysMsgType != -1);
         switch (sysMsgType) {
-        case 2:
+        case k_ZUIOPTIONS_MSG_CONTROLS:
             zSendUIEvent("UI OPTIONS CONTROLS TEXT", eEventUIEnterControlsScreen);
             doupdate = false;
             inOverlayScreenExitTimer = 0.0f;
             if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
                 globals.option_vibration_p2 = globals.option_vibration_p1;
             break;
-        case 0:
+        case k_ZUIOPTIONS_MSG_EXIT:
             zSendUIEvent("UI PREV SCREEN HANDLER", eEventUIFocusOn_Select);
             zSendUIEvent("UI SCREEN MANAGER FADE HELPER", eEventUIFocusOn_Select);
             zSendUIEvent("UI PREV SCREEN HANDLER", eEventPadPressTriangle);
@@ -238,9 +238,9 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
             if (globals.sceneCur->sceneID == IDTAG('M','N','U','S'))
                 globals.option_vibration_p2 = globals.option_vibration_p1;
             break;
-        case 1:
+        case k_ZUIOPTIONS_MSG_SCREEN_ADJUST:
             AdjustScreenOnOff();
-            sysMsgType = 0;
+            sysMsgType = k_ZUIOPTIONS_MSG_EXIT;
             break;
         default:
             xASSERT_L(283, 0);
@@ -254,7 +254,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
             xASSERT_L(293, adjustText);
             if (adjustText->focus) {
                 AdjustScreenOnOff();
-                sysMsgType = 1;
+                sysMsgType = k_ZUIOPTIONS_MSG_SCREEN_ADJUST;
                 screenIsInSystemMessage = true;
                 pSysMessageManager->Signal(ui, eEventUISysMessageWaitConfirm);
                 ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->enablePrevScreenHandler = false;
@@ -265,7 +265,7 @@ bool zUICustomOptionsManager::HandleEvent(xBase* from, U32 toEvent, const F32* t
             zUIText* controlsText = (zUIText*)zSceneFindObject(xStrHash("UI OPTIONS CONTROLS TEXT"));
             xASSERT_L(306, controlsText);
             if (controlsText->focus) {
-                sysMsgType = 2;
+                sysMsgType = k_ZUIOPTIONS_MSG_CONTROLS;
                 F32 curMusicVolume = pUICustomMusicVolumeManager->GetVolume();
                 F32 curSfxVolume = pUICustomSFXVolumeManager->GetVolume();
                 S32 curSoundMode = xSndGetMode();

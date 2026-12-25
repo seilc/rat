@@ -52,19 +52,19 @@ void zHumanVehiclePlayer::SetupRumbles()
     rumbleEffects[0].asset.time = 0.2f;
     rumbleEffects[0].asset.intensity = 0.3f;
     rumbleEffects[0].asset.id = IDTAG('P','L','Y','R');
-    rumbleEffects[0].asset.type = 3;
+    rumbleEffects[0].asset.type = k_XRUMBLE_EFFECT_FADE_OUT;
     rumbleEffects[0].asset.param1 = 0.1f;
 
     rumbleEffects[1].asset.time = 0.2f;
     rumbleEffects[1].asset.intensity = 0.5f;
     rumbleEffects[1].asset.id = IDTAG('P','L','Y','R');
-    rumbleEffects[1].asset.type = 3;
+    rumbleEffects[1].asset.type = k_XRUMBLE_EFFECT_FADE_OUT;
     rumbleEffects[1].asset.param1 = 0.1f;
 
     rumbleEffects[2].asset.time = 0.2f;
     rumbleEffects[2].asset.intensity = 0.7f;
     rumbleEffects[2].asset.id = IDTAG('P','L','Y','R');
-    rumbleEffects[2].asset.type = 3;
+    rumbleEffects[2].asset.type = k_XRUMBLE_EFFECT_FADE_OUT;
     rumbleEffects[2].asset.param1 = 0.1f;
 }
 

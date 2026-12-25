@@ -58,18 +58,18 @@ xLightKit* xLightKit_Prepare(void* data)
         }
 
         switch (currlight->type) {
-        case 1:
+        case k_XLIGHTKITLIGHT_AMBIENT:
             currlight->platLight = RpLightCreate(rpLIGHTAMBIENT);
             numamb++;
             break;
-        case 2:
+        case k_XLIGHTKITLIGHT_DIRECTIONAL:
             currlight->platLight = RpLightCreate(rpLIGHTDIRECTIONAL);
             numdir++;
             break;
-        case 3:
+        case k_XLIGHTKITLIGHT_POINT:
             currlight->platLight = RpLightCreate(rpLIGHTPOINT);
             break;
-        case 4:
+        case k_XLIGHTKITLIGHT_SPOT:
             currlight->platLight = RpLightCreate(rpLIGHTSPOTSOFT);
             break;
         }
@@ -77,7 +77,7 @@ xLightKit* xLightKit_Prepare(void* data)
         xASSERT_L(296, currlight->platLight);
         RpLightSetColor(currlight->platLight, &currlight->color);
 
-        if (currlight->type >= 2) {
+        if (currlight->type >= k_XLIGHTKITLIGHT_DIRECTIONAL) {
             RwFrame* frame = RwFrameCreate();
             RwMatrix tmpmat;
             memset(&tmpmat, 0, sizeof(tmpmat));
@@ -100,11 +100,11 @@ xLightKit* xLightKit_Prepare(void* data)
             RpLightSetFrame(currlight->platLight, frame);
         }
 
-        if (currlight->type >= 3) {
+        if (currlight->type >= k_XLIGHTKITLIGHT_POINT) {
             RpLightSetRadius(currlight->platLight, currlight->radius);
         }
 
-        if (currlight->type >= 4) {
+        if (currlight->type >= k_XLIGHTKITLIGHT_SPOT) {
             RpLightSetConeAngle(currlight->platLight, currlight->angle);
         }
 

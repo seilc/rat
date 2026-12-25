@@ -55,6 +55,9 @@ static xEnt** dbg_xents;
 static U16 dbg_num;
 static S16 dbg_idx = -1;
 static S32 dbg_mode;
+#define DM_XENT_STATE 1 // GUESSED NAME
+#define DM_XENT_COLL 2 // GUESSED NAME
+#define DM_XENT_COLLB 3
 static S32 dbg_holding_inc;
 static S32 dbg_holding_dec;
 static F32 dbg_tmr;
@@ -1996,7 +1999,7 @@ void xEntDebugInit()
     dbg_num = 0;
     dbg_xents = (xEnt**)xMEMALLOC_L(num_xents * sizeof(xEnt*), 0, eMemMgrTag_Debug, 0, 3903);
     dbg_idx = 0;
-    dbg_mode = 1;
+    dbg_mode = DM_XENT_STATE;
 
     dbg_holding_inc = FALSE;
     dbg_holding_dec = FALSE;
@@ -2010,7 +2013,7 @@ void xEntDebugExit()
 
     dbg_xents = NULL;
     dbg_idx = -1;
-    dbg_mode = 1;
+    dbg_mode = DM_XENT_STATE;
 
     xModCollExit();
 }
@@ -2125,7 +2128,7 @@ static char* xEntBoundTypeStr(U8 type)
     }
     return "???";
 }
-#define DM_XENT_COLLB 3
+
 static char* xEntBoundValStr(char* str, const xBound* b)
 {
     xASSERT_L(4050, str);
@@ -2159,7 +2162,7 @@ static void xEntDebugWrite(const xEnt* xent)
 
     xprintf("name:         %s", xSceneID2Name(globals.sceneCur, xent->id));
     xprintf("   id: 0x%08x\n", xent->id);
-    if (dbg_mode == 1) {
+    if (dbg_mode == DM_XENT_STATE) {
         xprintf("is enabled:   %s\n", xbtoa(xent->baseFlags & k_XBASE_IS_ENABLED));
         xprintf("is visible:   %s\n", xbtoa(xent->flags & k_XENT_IS_VISIBLE));
         xprintf("is moving:    %s\n", xbtoa(xent->pflags & k_XENT_IS_MOVING));
@@ -2200,7 +2203,7 @@ static void xEntDebugWrite(const xEnt* xent)
         }
     }
 
-    if (dbg_mode == 2 || dbg_mode == DM_XENT_COLLB) {
+    if (dbg_mode == DM_XENT_COLL || dbg_mode == DM_XENT_COLLB) {
         xprintf("colltype:     %s\n", xEntCollTypeStrSingle(xent->collType));
         xprintf("coll-lev:     %s\n", xEntCollLevStr(xent->collLev));
         xprintf("chkby:        %s\n", xEntCollTypeStrAll(str, xent->chkby));
@@ -2208,7 +2211,7 @@ static void xEntDebugWrite(const xEnt* xent)
         xprintf("bound: %s", xEntBoundTypeStr(xent->bound.type));
         xprintf("   %s\n", xEntBoundValStr(str, &xent->bound));
         if (xent->collis) {
-            if (dbg_mode == 2) {
+            if (dbg_mode == DM_XENT_COLL) {
                 xprintf("chk:        %s\n", xEntCollTypeStrAll(str, xent->collis->chk));
                 xprintf("pen:        %s\n", xEntCollTypeStrAll(str, xent->collis->pen));
                 xprintf("hits:       stat:%d", xent->collis->stat_eidx - xent->collis->stat_sidx);
@@ -2338,13 +2341,13 @@ static void xEntDebugIPad(xEnt* xent)
     }
 
     if (zPad::GetDebugPad()->Pressed(k_XPAD_C)) {
-        if (dbg_mode == 1) {
-            dbg_mode = 2;
+        if (dbg_mode == DM_XENT_STATE) {
+            dbg_mode = DM_XENT_COLL;
             dbg_xents[dbg_idx]->miscflags |= k_MISC_FLAGS_DEBUG_SELECTED;
-        } else if (dbg_mode == 2) {
+        } else if (dbg_mode == DM_XENT_COLL) {
             dbg_mode = DM_XENT_COLLB;
         } else {
-            dbg_mode = 1;
+            dbg_mode = DM_XENT_STATE;
             dbg_xents[dbg_idx]->miscflags &= (U8)~k_MISC_FLAGS_DEBUG_SELECTED;
         }
     }

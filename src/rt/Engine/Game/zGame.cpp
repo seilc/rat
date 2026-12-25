@@ -771,10 +771,10 @@ void zGameLoop()
         iTRC_CHECK_L(1513);
 
 #if DEBUG || RELEASE
-        if (globals.PlaybackMode == 3) {
+        if (globals.PlaybackMode == k_XGLOBALS_PLAYBACK_DUMP) {
             xprintf_display = 0;
         }
-        if (globals.PlaybackMode == 1) {
+        if (globals.PlaybackMode == k_XGLOBALS_PLAYBACK_RECORD) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 PlaybackStruct* cur = globals.PlaybackFrames[i].PlaybackCur;
                 cur->on = CURPLAYERS[i]->GetPad()->GetXPad()->on;
@@ -785,12 +785,12 @@ void zGameLoop()
 
                 if (globals.PlaybackFrames[i].PlaybackCur >= globals.PlaybackFrames[i].PlaybackEnd) {
                     iprintf("### ERROR:  playback buffer overflow!  Autosaving playback data!\n");
-                    globals.PlaybackMode = 0;
+                    globals.PlaybackMode = k_XGLOBALS_PLAYBACK_OFF;
                     sPlaybackForceDump = TRUE;
                 }
             }
         }
-        else if (globals.PlaybackMode >= 2) {
+        else if (globals.PlaybackMode >= k_XGLOBALS_PLAYBACK_PLAY) {
             for (S32 j = 0; j < CURPLAYERS.size(); j++) {
                 PlaybackStruct* cur = globals.PlaybackFrames[j].PlaybackCur;
                 sTimeElapsed = 1.0f / sForceUpdateRate;
@@ -804,7 +804,7 @@ void zGameLoop()
                 globals.PlaybackFrames[j].PlaybackCur++;
 
                 if (globals.PlaybackFrames[j].PlaybackCur >= globals.PlaybackFrames[j].PlaybackEnd) {
-                    globals.PlaybackMode = 0;
+                    globals.PlaybackMode = k_XGLOBALS_PLAYBACK_OFF;
                 }
             }
         }
@@ -861,7 +861,7 @@ void zGameLoop()
         }
 
         if (sPlaybackForceDump ||
-            (zPad::GetDebugPad()->Active() && globals.PlaybackMode == 1 && zPad::GetDebugPad()->Pressed(k_XPAD_C))) {
+            (zPad::GetDebugPad()->Active() && globals.PlaybackMode == k_XGLOBALS_PLAYBACK_RECORD && zPad::GetDebugPad()->Pressed(k_XPAD_C))) {
             for (S32 k = 0; k < CURPLAYERS.size(); k++) {
                 xFile file;
                 char filename[128];
@@ -899,12 +899,12 @@ void zGameLoop()
         S32 isPaused = zGameIsPaused();
 
 #if DEBUG || RELEASE
-        if (globals.PlaybackMode == 1) {
+        if (globals.PlaybackMode == k_XGLOBALS_PLAYBACK_RECORD) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 globals.PlaybackFrames[i].PlaybackCur->randseed1 = xrand_RandomInt32();
             }
         }
-        else if (globals.PlaybackMode >= 2) {
+        else if (globals.PlaybackMode >= k_XGLOBALS_PLAYBACK_PLAY) {
             xrand_RandomInit();
         }
 #endif
@@ -914,12 +914,12 @@ void zGameLoop()
         zSceneUpdate(sTimeElapsed);
 
 #if DEBUG || RELEASE
-        if (globals.PlaybackMode == 1) {
+        if (globals.PlaybackMode == k_XGLOBALS_PLAYBACK_RECORD) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 globals.PlaybackFrames[i].PlaybackCur->randseed2 = xrand_RandomInt32();
             }
         }
-        else if (globals.PlaybackMode >= 2) {
+        else if (globals.PlaybackMode >= k_XGLOBALS_PLAYBACK_PLAY) {
             xrand_RandomInit();
         }
 #endif

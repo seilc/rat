@@ -204,6 +204,16 @@ struct xParCmdRotateAround : xParCmdAsset
     F32 yaw;
 };
 
+// xParCmdTex::birthMode
+// GUESSED NAMES
+#define k_XPARCMDTEX_BIRTH_DEFAULT 0
+#define k_XPARCMDTEX_BIRTH_RANDOM 1
+#define k_XPARCMDTEX_BIRTH_PREVIOUS 2
+#define k_XPARCMDTEX_BIRTH_PREVIOUS_LEFT 3
+#define k_XPARCMDTEX_BIRTH_PREVIOUS_RIGHT 4
+#define k_XPARCMDTEX_BIRTH_PREVIOUS_UP 5
+#define k_XPARCMDTEX_BIRTH_PREVIOUS_DOWN 6
+
 struct xParCmdTex : xParCmdAsset
 {
     F32 x1;
@@ -217,6 +227,22 @@ struct xParCmdTex : xParCmdAsset
     F32 unit_width;
     F32 unit_height;
 };
+
+// xParCmdTexAnim::anim_mode
+// GUESSED NAMES
+#define k_XPARCMDTEXANIM_RANDOM 0
+#define k_XPARCMDTEXANIM_CYCLE_RIGHT 1
+#define k_XPARCMDTEXANIM_CYCLE_LEFT 2
+#define k_XPARCMDTEXANIM_CYCLE_UP 3
+#define k_XPARCMDTEXANIM_CYCLE_DOWN 4
+#define k_XPARCMDTEXANIM_SCROLL_UV_RIGHT 5
+
+// xParCmdTexAnim::anim_wrap_mode
+// GUESSED NAMES
+#define k_XPARCMDTEXANIM_WRAP_SAME 0
+#define k_XPARCMDTEXANIM_WRAP_NEXT 1
+#define k_XPARCMDTEXANIM_WRAP_PREVIOUS 2
+#define k_XPARCMDTEXANIM_WRAP_NEXT_HOLD 3
 
 struct xParCmdTexAnim : xParCmdAsset
 {

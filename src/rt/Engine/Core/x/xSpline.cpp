@@ -257,17 +257,17 @@ static xCoef3* CoefSeg3(xSpline3* spl, U32 seg, xCoef3* tempCoef)
     F32 N[7][4];
 
     switch (spl->type) {
-    case 1:
+    case k_XSPLINE3_TYPE_COEF:
         return spl->coef + seg;
-    case 2:
+    case k_XSPLINE3_TYPE_HERMITE:
         BasisToCoef3(tempCoef, sBasisHermite, spl->points + seg, spl->p12 + seg * 2,
                      spl->p12 + seg * 2 + 1, spl->points + seg + 1);
         break;
-    case 3:
+    case k_XSPLINE3_TYPE_BEZIER:
         BasisToCoef3(tempCoef, sBasisBezier, spl->points + seg, spl->p12 + seg * 2,
                      spl->p12 + seg * 2 + 1, spl->points + seg + 1);
         break;
-    case 4:
+    case k_XSPLINE3_TYPE_BSPLINE:
         BasisBspline(N, spl->knot + seg);
         BasisToCoef3(tempCoef, N, spl->bctrl + seg, spl->bctrl + seg + 1, spl->bctrl + seg + 2,
                      spl->bctrl + seg + 3);
@@ -283,7 +283,7 @@ void xSpline3_EvalSeg(xSpline3* spl, F32 u, U32 deriv, xVec3* o)
     F32 flr;
     U32 seg;
 
-    if (spl->type == 4) {
+    if (spl->type == k_XSPLINE3_TYPE_BSPLINE) {
         EvalBspline3(spl, u, deriv, o);
         return;
     }
@@ -298,15 +298,15 @@ void xSpline3_EvalSeg(xSpline3* spl, F32 u, U32 deriv, xVec3* o)
     }
 
     switch (spl->type) {
-    case 1:
+    case k_XSPLINE3_TYPE_COEF:
         EvalCoef3(spl->coef + seg, u, deriv, o);
         break;
-    case 2:
+    case k_XSPLINE3_TYPE_HERMITE:
         BasisToCoef3(&tempCoef, sBasisHermite, spl->points + seg, spl->p12 + seg * 2,
                      spl->p12 + seg * 2 + 1, spl->points + seg + 1);
         EvalCoef3(&tempCoef, u, deriv, o);
         break;
-    case 3:
+    case k_XSPLINE3_TYPE_BEZIER:
         BasisToCoef3(&tempCoef, sBasisBezier, spl->points + seg, spl->p12 + seg * 2,
                      spl->p12 + seg * 2 + 1, spl->points + seg + 1);
         EvalCoef3(&tempCoef, u, deriv, o);
@@ -442,7 +442,7 @@ xSpline3* xSpline3_Bezier(xVec3* points, F32* time, U32 numpoints, U32 numalloc,
 {
     xSpline3* spl;
 
-    spl = AllocSpline3(points, time, numpoints, numalloc, 0, 3);
+    spl = AllocSpline3(points, time, numpoints, numalloc, 0, k_XSPLINE3_TYPE_BEZIER);
     spl->p12 = (xVec3*)xMEMALLOC_L(spl->allocN * 2 * sizeof(xVec3), 0, eMemMgrTag_Spline, 0, 1013);
 
     if (!p1 || !p2) {
@@ -459,7 +459,7 @@ xSpline3* xSpline3_Bezier(xVec3* points, F32* time, U32 numpoints, U32 numalloc,
 
 void xSpline3_Update(xSpline3* spl)
 {
-    if (spl->type == 4)
+    if (spl->type == k_XSPLINE3_TYPE_BSPLINE)
         Interpolate_Bspline(spl->points, spl->bctrl, spl->knot, spl->N + 1);
     if (spl->arcLength)
         xSpline3_ArcInit(spl, spl->arcSample);

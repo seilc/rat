@@ -10,6 +10,11 @@
 #include "zUICustomSysMessage.h"
 #include "zUIIncredibles.h"
 
+// sysMsgType
+// GUESSED NAMES
+#define k_ZUICONTROLLER_MSG_JOIN_DROP 0
+#define k_ZUICONTROLLER_MSG_MAIN_MENU 1
+
 namespace {
 bool mriIsOnTheLeft = true;
 S32 secondPlayerPort = -1;
@@ -65,7 +70,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
     case eEventPadPressStart:
         xASSERT_L(296, portPressedStart > -1);
         totalPlayers = xTRCPadCountWereActiveTotal();
-        sysMsgType = 0;
+        sysMsgType = k_ZUICONTROLLER_MSG_JOIN_DROP;
         if (totalPlayers == 2)
             ShowSystemMessage(from, xStrHash("UI TXT JOIN DROP MSG"));
         else {
@@ -108,7 +113,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
     case eEventUISysMessageActionCanceled:
         xASSERT_L(358, sysMsgType != -1);
         switch (sysMsgType) {
-        case 0:
+        case k_ZUICONTROLLER_MSG_JOIN_DROP:
             if (totalPlayers == 1) {
                 acceptText->visible = false;
                 characterSelectText->visible = false;
@@ -117,7 +122,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
             }
             zUIAutoScreenManagerFocusOffUnselect();
             break;
-        case 1:
+        case k_ZUICONTROLLER_MSG_MAIN_MENU:
             break;
         default:
             xASSERT_L(377, 0);
@@ -127,7 +132,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
     case eEventUISysMessageActionConfirmed:
         xASSERT_L(384, sysMsgType != -1);
         switch (sysMsgType) {
-        case 0:
+        case k_ZUICONTROLLER_MSG_JOIN_DROP:
             if (totalPlayers == 1) {
                 acceptText->visible = true;
                 characterSelectText->visible = true;
@@ -148,7 +153,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
             }
             zUIAutoScreenManagerFocusOffUnselect();
             break;
-        case 1:
+        case k_ZUICONTROLLER_MSG_MAIN_MENU:
             totalPlayers = 2;
             zSystemEventCB(NULL, NULL, eEventSys_Nope, NULL, NULL, 1);
             ResetMriOnLeft();
@@ -162,7 +167,7 @@ bool zUICustomControllerManager::HandleEvent(xBase* from, U32 toEvent, const F32
         break;
     case eEventPadPressTriangle:
         if (xTRCPadCountWereActiveTotal() == 2) {
-            sysMsgType = 1;
+            sysMsgType = k_ZUICONTROLLER_MSG_MAIN_MENU;
             pSysMessageManager->Signal(ui, eEventUISysMessageWaitResponse);
             ((zUICustomSysMessageManager*)pSysMessageManager_Custom)->ShowSystemMessage(NULL, eEventUISysMessageWaitResponse, 0, NULL, from, NULL, 0, xTextFindString(xStrHash("UIS TXT RETURN TO MAIN MENU TXT")));
         } else {

@@ -904,7 +904,7 @@ static void zMainLoop()
         zGameInit(gameSceneID);
 
 #if DEBUG || RELEASE
-        if (globals.PlaybackMode >= 2) {
+        if (globals.PlaybackMode >= k_XGLOBALS_PLAYBACK_PLAY) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {
                 U32 pbacksize;
                 char pbfilename[128];
@@ -914,7 +914,7 @@ static void zMainLoop()
                     globals.PlaybackFrames[i].PlaybackEnd =
                         (PlaybackStruct*)((U8*)globals.PlaybackFrames[i].PlaybackBuf + pbacksize);
                 } else {
-                    globals.PlaybackMode = 0;
+                    globals.PlaybackMode = k_XGLOBALS_PLAYBACK_OFF;
                     xASSERT_FMT_L(2054, 0, "Playbackfile %s failed to load.", pbfilename);
                 }
             }
@@ -998,7 +998,7 @@ static void zMainReadINI(const char* iniName)
         globals.MemTrackingLvl = xIniGetInt(ini, "MemTrackingLvl", 0);
 
         globals.dumpCutscene = xIniGetInt(ini, "dumpCutscene", 0);
-        globals.PlaybackMode = xIniGetInt(ini, "PlaybackMode", 0);
+        globals.PlaybackMode = xIniGetInt(ini, "PlaybackMode", k_XGLOBALS_PLAYBACK_OFF);
         const char* pbackfile = xIniGetString(ini, "PlaybackFile", "default.pbk");
         strcpy(globals.PlaybackFile, pbackfile);
         const char* screendumppath = xIniGetString(ini, "ScreenDumpPath", "");

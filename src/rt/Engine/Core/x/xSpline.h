@@ -15,6 +15,13 @@ struct xCoef3
     xCoef z;
 };
 
+// xSpline3::type
+// GUESSED NAMES
+#define k_XSPLINE3_TYPE_COEF 1
+#define k_XSPLINE3_TYPE_HERMITE 2
+#define k_XSPLINE3_TYPE_BEZIER 3
+#define k_XSPLINE3_TYPE_BSPLINE 4
+
 struct xSpline3
 {
     U16 type;

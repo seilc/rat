@@ -63,9 +63,9 @@ void effectAsset::AddTweaks(const char* prefix)
 F32 effectAsset::GetIntensity(F32 currentTime, F32 totalTime) const
 {
     switch (type) {
-    case 0:
+    case k_XRUMBLE_EFFECT_CONSTANT:
         return 1.0f;
-    case 1:
+    case k_XRUMBLE_EFFECT_PULSE:
     {
         F32 pulsePeriod = param1 + param2;
         if (currentTime - pulsePeriod * (U32)(currentTime / pulsePeriod) < param1) {
@@ -74,16 +74,16 @@ F32 effectAsset::GetIntensity(F32 currentTime, F32 totalTime) const
             return 0.0f;
         }
     }
-    case 2:
+    case k_XRUMBLE_EFFECT_SINE:
         return (1.0f - icos(2.0f * M_PI * param1 * currentTime)) / 2.0f;
-    case 3:
+    case k_XRUMBLE_EFFECT_FADE_OUT:
         xASSERT_FMT_L(119, totalTime >= 0.0f, "You cannot use fade in/out with infinite length effects");
         if (totalTime - currentTime <= param1) {
             return (totalTime - currentTime) / param1;
         } else {
             return 1.0f;
         }
-    case 4:
+    case k_XRUMBLE_EFFECT_FADE_IN:
         xASSERT_FMT_L(130, totalTime >= 0.0f, "You cannot use fade in/out with infinite length effects");
         if (currentTime < param1) {
             return currentTime / param1;

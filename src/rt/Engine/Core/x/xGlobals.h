@@ -123,6 +123,13 @@ extern xGlobals* xglobals;
 
 inline bool IsPS2Demo() { return false; }
 
+// xGlobals::PlaybackMode
+// GUESSED NAMES
+#define k_XGLOBALS_PLAYBACK_OFF 0
+#define k_XGLOBALS_PLAYBACK_RECORD 1
+#define k_XGLOBALS_PLAYBACK_PLAY 2
+#define k_XGLOBALS_PLAYBACK_DUMP 3
+
 extern U32 FB_XRES;
 extern U32 FB_YRES;
 
