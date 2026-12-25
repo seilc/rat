@@ -1586,7 +1586,7 @@ config.libs = [
         cflags_rtcharse,
         [
             Object(Matching, "rwsdk/tool/charse/chrprint.c"),
-            Object(NonMatching, "rwsdk/tool/charse/rtcharse.c"),
+            Object(Matching, "rwsdk/tool/charse/rtcharse.c"),
             Object(NonMatching, "rwsdk/include/gcn/rpdbgerr_6.c"),
         ],
     ),
