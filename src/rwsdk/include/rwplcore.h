@@ -722,12 +722,13 @@ struct RwObject
 #ifdef RWDEBUG
 #define RwDebugSendMessage(type, funcName, message) \
     _rwDebugSendMessage(type, RWSTRING(__FILE__), __LINE__, funcName, message)
+// GUESSED NAME
 #define RwDebugSendMessage_L(type, funcName, message, line) \
     _rwDebugSendMessage(type, RWSTRING(__FILE__), line, funcName, message)
 #else
 #define RwDebugSetHandler(handler)
 #define RwDebugSendMessage(type, funcName, message)
-#define RwDebugSendMessage_L(type, funcName, message, line)
+#define RwDebugSendMessage_L(type, funcName, message, line) // GUESSED NAME
 #endif
 
 #define GETCOORD(vect,y) (*(RwReal *)(((RwUInt8 *)(&((vect).x)))+(RwInt32)(y)))
