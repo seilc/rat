@@ -1,6 +1,6 @@
 # Ratatouille (Jan 18, 2006 prototype)
 
-[![Build Status]][actions] [![DEBUG Progress]][treemap] [![RELEASE Progress]][treemap] [![MASTERDEBUG Progress]][treemap] [![MASTER Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![DEBUG Progress]][treemap] [![RELEASE Progress]][treemap] [![MASTERDEBUG Progress]][treemap] [![MASTER Progress]][treemap] [![RenderWare Progress]][treemap] [![Dolphin Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/rat/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/rat/actions/workflows/build.yml
@@ -8,6 +8,8 @@
 [RELEASE Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frat%2FRELEASE.json
 [MASTERDEBUG Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frat%2FMASTERDEBUG.json
 [MASTER Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frat%2FMASTER.json
+[RenderWare Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frat%2FRenderWare.json
+[Dolphin Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Frat%2FDolphin.json
 [treemap]: https://seilc.github.io/rat/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
