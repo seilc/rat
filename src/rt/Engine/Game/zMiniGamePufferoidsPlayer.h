@@ -5,6 +5,21 @@
 
 class zMiniGamePufferoidsShot;
 
+// zMiniGamePlayer::activePickupType (zMiniGamePufferoidsPlayer); zMiniGamePickupType::id
+// GUESSED NAMES
+#define k_ZPUFFEROIDS_PICKUP_LIFE 0
+#define k_ZPUFFEROIDS_PICKUP_LONG_RANGE 1
+#define k_ZPUFFEROIDS_PICKUP_TRIPLE_SHOT 2
+#define k_ZPUFFEROIDS_PICKUP_POWER_SHOT 3
+#define k_ZPUFFEROIDS_PICKUP_SHIELD 4
+
+// zMiniGamePufferoidsPlayer::state
+// GUESSED NAMES
+#define k_ZPUFFEROIDS_PLAYER_ACTIVE 0
+#define k_ZPUFFEROIDS_PLAYER_FELL 1
+#define k_ZPUFFEROIDS_PLAYER_INVINCIBLE 2
+#define k_ZPUFFEROIDS_PLAYER_DEAD 3
+
 class zMiniGamePufferoidsPlayer : public zMiniGamePlayer
 {
 public:

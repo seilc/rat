@@ -29,15 +29,15 @@ namespace {
         char* string;
         U32 value;
     } inputData[9] = {
-        { "pressA", 1 },
-        { "pressB", 2 },
-        { "pressC", 3 },
-        { "pressD", 4 },
-        { "pressL1", 5 },
-        { "pressR1", 6 },
-        { "pressL2", 7 },
-        { "pressR2", 8 },
-        { "stir", 9 }
+        { "pressA", k_ZMINIGAMEINPUT_PRESS_A },
+        { "pressB", k_ZMINIGAMEINPUT_PRESS_B },
+        { "pressC", k_ZMINIGAMEINPUT_PRESS_C },
+        { "pressD", k_ZMINIGAMEINPUT_PRESS_D },
+        { "pressL1", k_ZMINIGAMEINPUT_PRESS_L1 },
+        { "pressR1", k_ZMINIGAMEINPUT_PRESS_R1 },
+        { "pressL2", k_ZMINIGAMEINPUT_PRESS_L2 },
+        { "pressR2", k_ZMINIGAMEINPUT_PRESS_R2 },
+        { "stir", k_ZMINIGAMEINPUT_STIR }
     };
 
     inline void U8_COLOR_CLAMP(U8& destu8, F32 srcf32)
@@ -1333,7 +1333,7 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                     F32 time = 0.0f;
                     if (t != ini->Values[i].tok)
                         time = get_F32((char*)ini->Values[i].tok, NULL);
-                    if (j == 0) {
+                    if (j == k_ZMINIGAMEACTION_TYPE_EVENT) {
                         zMinigameEvent* event = &mgr.actions[numActions].event;
                         event->type = j;
                         event->time = time;
@@ -1345,7 +1345,7 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                         event->params[3] = get_F32(s, NULL);
                         zMINIME_PRINT("event = %d %08X %6.4f %6.4f %6.4f %6.4f\n", event->event,
                                       event->toWidgetID, event->params[0], event->params[1], event->params[2], event->params[3]);
-                    } else if (j == 1) {
+                    } else if (j == k_ZMINIGAMEACTION_TYPE_INPUT) {
                         zMinigameInput* input = &mgr.actions[numActions].input;
                         input->type = j;
                         input->time = time;
@@ -1360,7 +1360,7 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                             groupStart = false;
                         }
                         lastInput = input;
-                    } else if (j == 2) {
+                    } else if (j == k_ZMINIGAMEACTION_TYPE_TEXT) {
                         zMinigameText* text = &mgr.actions[numActions].text;
                         text->type = j;
                         text->time = time;
@@ -1446,12 +1446,12 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
         for (U32 j = 0; j < mg->action_count; j++) {
             iprintf("action event %d type: %d\n", j, mg->actions[j].event.type);
             switch (mg->actions[j].event.type) {
-            case 0:
+            case k_ZMINIGAMEACTION_TYPE_EVENT:
                 zMinigameEvent* event = &mg->actions[j].event;
                 iprintf("action %d:  %6.2f event %08X %08X %6.2f %6.2f %6.2f %6.2f\n", j,
                         event->time, event->event, event->toWidgetID, event->params[0], event->params[1], event->params[2], event->params[3]);
                 break;
-            case 1:
+            case k_ZMINIGAMEACTION_TYPE_INPUT:
                 zMinigameInput* input = &mg->actions[j].input;
                 char flags[32];
                 flags[0] = '\0';
@@ -1462,7 +1462,7 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
                 iprintf("action %d:  %6.2f input %08X %6.2f %6.2f %08X  %s\n", j, input->time,
                         input->input, input->frequency, input->duration, input->curveID, flags);
                 break;
-            case 2:
+            case k_ZMINIGAMEACTION_TYPE_TEXT:
                 zMinigameText* text = &mg->actions[j].text;
                 iprintf("action %d:  %6.2f text  %08X %08X\n", j, text->time, text->hintTextID,
                         text->textBoxID);
@@ -1763,9 +1763,9 @@ void zMinigame::Update(F32 dt)
     zMinigameActions* end_action = action + action_count;
     F32 t = time - 0.15f;
 
-    if (type == 0) {
+    if (type == k_ZMINIGAME_TYPE_DDR) {
         while (action != end_action) {
-            if (action->event.type == 0) {
+            if (action->event.type == k_ZMINIGAMEACTION_TYPE_EVENT) {
                 zMinigameEvent* event = &action->event;
                 if (t >= event->time && t - event->time < dt) {
                     zEntEvent(event->toWidgetID, event->event, event->params[0], event->params[1],
@@ -1773,7 +1773,7 @@ void zMinigame::Update(F32 dt)
                 }
             }
 
-            if (action->event.type == 1) {
+            if (action->event.type == k_ZMINIGAMEACTION_TYPE_INPUT) {
                 zMinigameInput* input = &action->input;
                 if (t <= input->time && t + dt > input->time) {
                     if (input->flags & k_ZMINIGAMEINPUT_GROUP_MASK) {
@@ -1783,15 +1783,15 @@ void zMinigame::Update(F32 dt)
                         zMINIME_PRINT("group start (type %d)\n", groupType);
                     }
                 }
-                bool hit = (input->input == 1 && (pad->pressed & k_XPAD_A)) ||
-                           (input->input == 2 && (pad->pressed & k_XPAD_B)) ||
-                           (input->input == 3 && (pad->pressed & k_XPAD_C)) ||
-                           (input->input == 4 && (pad->pressed & k_XPAD_D)) ||
-                           (input->input == 5 && (pad->pressed & k_XPAD_L1)) ||
-                           (input->input == 6 && (pad->pressed & k_XPAD_R1)) ||
-                           (input->input == 7 && (pad->pressed & k_XPAD_L2)) ||
-                           (input->input == 8 && (pad->pressed & k_XPAD_R2)) ||
-                           (input->input == 9 && isStirring);
+                bool hit = (input->input == k_ZMINIGAMEINPUT_PRESS_A && (pad->pressed & k_XPAD_A)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_B && (pad->pressed & k_XPAD_B)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_C && (pad->pressed & k_XPAD_C)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_D && (pad->pressed & k_XPAD_D)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_L1 && (pad->pressed & k_XPAD_L1)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_R1 && (pad->pressed & k_XPAD_R1)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_L2 && (pad->pressed & k_XPAD_L2)) ||
+                           (input->input == k_ZMINIGAMEINPUT_PRESS_R2 && (pad->pressed & k_XPAD_R2)) ||
+                           (input->input == k_ZMINIGAMEINPUT_STIR && isStirring);
                 static F32 last_hit[10];
                 F32 delta = xabs(t - input->time);
                 if (hit) {
@@ -1853,17 +1853,17 @@ void zMinigame::Update(F32 dt)
         bool done = false;
         while (!done && current_action != end_action) {
             switch (current_action->event.type) {
-            case 0:
+            case k_ZMINIGAMEACTION_TYPE_EVENT:
                 zMinigameEvent* event = &current_action->event;
                 zEntEvent(event->toWidgetID, event->event, event->params[0], event->params[1],
                           event->params[2], event->params[3]);
                 current_action++;
                 break;
-            case 1:
+            case k_ZMINIGAMEACTION_TYPE_INPUT:
                 zMinigameActions* stall_action = current_action;
                 zMinigameInput* input = &current_action->input;
-                if ((input->input == 1 && (pad->pressed & k_XPAD_A)) || (input->input == 2 && (pad->pressed & k_XPAD_B)) ||
-                    (input->input == 3 && (pad->pressed & k_XPAD_C)) || (input->input == 4 && (pad->pressed & k_XPAD_D))) {
+                if ((input->input == k_ZMINIGAMEINPUT_PRESS_A && (pad->pressed & k_XPAD_A)) || (input->input == k_ZMINIGAMEINPUT_PRESS_B && (pad->pressed & k_XPAD_B)) ||
+                    (input->input == k_ZMINIGAMEINPUT_PRESS_C && (pad->pressed & k_XPAD_C)) || (input->input == k_ZMINIGAMEINPUT_PRESS_D && (pad->pressed & k_XPAD_D))) {
                     current_action++;
                 }
                 if (stall_action == current_action) {
@@ -1874,7 +1874,7 @@ void zMinigame::Update(F32 dt)
                     stalled = 0;
                 }
                 break;
-            case 2:
+            case k_ZMINIGAMEACTION_TYPE_TEXT:
                 current_action++;
                 break;
             }
@@ -1939,11 +1939,11 @@ void zMinigame::Render()
         return;
     zMinigameActions* action = actions;
     zMinigameActions* end_action = action + action_count;
-    if (type == 0) {
+    if (type == k_ZMINIGAME_TYPE_DDR) {
         F32 total = 3.0f;
 
         while (action != end_action) {
-            if (action->event.type == 1) {
+            if (action->event.type == k_ZMINIGAMEACTION_TYPE_INPUT) {
                 F32 start = action->input.time - 2.725f;
                 F32 end = action->input.time + (1.0f - 0.725f);
                 if (time >= start && time <= end) {
@@ -2292,28 +2292,28 @@ void zAnalogInputTwiddler::Update(F32)
     val = val * (asset->outputMax - asset->outputMin) + asset->outputMin;
 
     switch (asset->type) {
-    case 0:
+    case k_ZANALOGINPUTTWIDDLER_TYPE_ROTATE:
         switch (asset->axis) {
-        case 0:
+        case k_ZANALOGINPUTTWIDDLER_AXIS_X:
             zEntEvent(twiddlee, eEventRotToAbsoluteX, val, 0.015f);
             break;
-        case 1:
+        case k_ZANALOGINPUTTWIDDLER_AXIS_Y:
             zEntEvent(twiddlee, eEventRotToAbsoluteY, val, 0.015f);
             break;
-        case 2:
+        case k_ZANALOGINPUTTWIDDLER_AXIS_Z:
             zEntEvent(twiddlee, eEventRotToAbsoluteZ, val, 0.015f);
             break;
         }
         break;
-    case 1:
+    case k_ZANALOGINPUTTWIDDLER_TYPE_TRANSLATE:
         switch (asset->axis) {
-        case 0:
+        case k_ZANALOGINPUTTWIDDLER_AXIS_X:
             zEntEvent(twiddlee, eEventTransToAbsoluteX, val, 0.015f);
             break;
-        case 1:
+        case k_ZANALOGINPUTTWIDDLER_AXIS_Y:
             zEntEvent(twiddlee, eEventTransToAbsoluteY, val, 0.015f);
             break;
-        case 2:
+        case k_ZANALOGINPUTTWIDDLER_AXIS_Z:
             zEntEvent(twiddlee, eEventTransToAbsoluteZ, val, 0.015f);
             break;
         }

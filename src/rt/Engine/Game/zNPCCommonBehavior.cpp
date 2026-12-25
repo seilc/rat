@@ -121,13 +121,13 @@ void zNPCCommonMoveToTransient::enterBehavior(const zNPCCommonBehavior*)
         setAnimState(animHandle, 0.3f, NULL);
         owner->SetRandomAnimTime();
     }
-    movingState = 0;
+    movingState = k_ZNPCMOVETO_STATE_MOVING;
 }
 
 void zNPCCommonMoveToTransient::exitBehavior()
 {
-    if (movingState == 2) {
-        movingState = 3;
+    if (movingState == k_ZNPCMOVETO_STATE_ARRIVED) {
+        movingState = k_ZNPCMOVETO_STATE_DONE;
         if (HasPointer())
             zEntEvent(GetMoveToEnt(), owner, eEventNPCArrivedAtPointer);
         else
@@ -218,20 +218,20 @@ void zNPCCommonMoveToTransient::updateBehavior(F32 dt)
     xASSERT_FMT_L(284, pos, "NPC %s", xSTAssetName(owner));
 
     switch (movingState) {
-    case 0:
+    case k_ZNPCMOVETO_STATE_MOVING:
         move_to(*pos, dt, false, true, true, xsqr(0.4f));
         if (HasReachedTarget()) {
             if (HasPointer())
-                movingState = 1;
+                movingState = k_ZNPCMOVETO_STATE_FACING;
             else
-                movingState = 2;
+                movingState = k_ZNPCMOVETO_STATE_ARRIVED;
         }
         break;
-    case 1:
+    case k_ZNPCMOVETO_STATE_FACING:
         if (UpdateFacedDirection(dt))
-            movingState = 2;
+            movingState = k_ZNPCMOVETO_STATE_ARRIVED;
         break;
-    case 2:
+    case k_ZNPCMOVETO_STATE_ARRIVED:
         break;
     default:
         xASSERT_FMT_L(312, !"How did we get here?", "NPC %s", xSTAssetName(owner));
@@ -240,7 +240,7 @@ void zNPCCommonMoveToTransient::updateBehavior(F32 dt)
 
 bool zNPCCommonMoveToTransient::isTransientComplete()
 {
-    if (movingState == 2)
+    if (movingState == k_ZNPCMOVETO_STATE_ARRIVED)
         return true;
     return false;
 }

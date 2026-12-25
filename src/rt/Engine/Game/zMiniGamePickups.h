@@ -27,6 +27,11 @@ struct zMiniGamePickupAvailable
     xMat4x3 position;
 };
 
+// zMiniGamePickupController::state
+// GUESSED NAMES
+#define k_ZMINIGAMEPICKUP_STATE_WAITING 0
+#define k_ZMINIGAMEPICKUP_STATE_SHOWING 1
+
 class zMiniGamePickupController
 {
 protected:

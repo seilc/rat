@@ -5,6 +5,12 @@
 
 class InputChecker;
 
+// zMiniGameGrapeStomperPlayer::curStomp, prevStomp, whichModel
+// GUESSED NAMES
+#define k_ZGRAPESTOMPER_STOMP_NONE 0
+#define k_ZGRAPESTOMPER_STOMP_LEFT 1
+#define k_ZGRAPESTOMPER_STOMP_RIGHT 2
+
 class zMiniGameGrapeStomperPlayer : public zMiniGamePlayer
 {
 public:

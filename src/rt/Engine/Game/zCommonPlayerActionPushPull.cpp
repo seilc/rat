@@ -57,7 +57,7 @@ void zCommonPlayerActionPushPull::AddInternalTransitions(xAnimTable* table)
 
 U32 zCommonPlayerActionPushPull::PushCheck(xAnimTransition*, xAnimSingle*)
 {
-    return state == 1 && PushCanSucceed(0.0f);
+    return state == k_ZPUSHPULL_STATE_PUSH && PushCanSucceed(0.0f);
 }
 
 U32 zCommonPlayerActionPushPull::StartCheck(xAnimTransition*, xAnimSingle*)
@@ -67,17 +67,17 @@ U32 zCommonPlayerActionPushPull::StartCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zCommonPlayerActionPushPull::PullCheck(xAnimTransition*, xAnimSingle*)
 {
-    return state == 2 && PullCanSucceed(0.0f);
+    return state == k_ZPUSHPULL_STATE_PULL && PullCanSucceed(0.0f);
 }
 
 U32 zCommonPlayerActionPushPull::MoveStopCheck(xAnimTransition*, xAnimSingle*)
 {
-    return state == 0 && held;
+    return state == k_ZPUSHPULL_STATE_IDLE && held;
 }
 
 U32 zCommonPlayerActionPushPull::MoveReleaseCheck(xAnimTransition*, xAnimSingle*)
 {
-    return state == 0 && !held;
+    return state == k_ZPUSHPULL_STATE_IDLE && !held;
 }
 
 U32 zCommonPlayerActionPushPull::ReleaseCheck(xAnimTransition*, xAnimSingle*)
@@ -114,7 +114,7 @@ U8 zCommonPlayerActionPushPull::GetDesiredState()
 {
     const zPlayerInput::AnalogStick& controlStick = player->GetPlayerInput().stick1;
     if (!held || (xfeq0(controlStick.x) && xfeq0(controlStick.y))) {
-        return 0;
+        return k_ZPUSHPULL_STATE_IDLE;
     }
     xVec3 stickDir;
     stickDir.Scale(zCamGetMatrix().at, controlStick.y);
@@ -125,12 +125,12 @@ U8 zCommonPlayerActionPushPull::GetDesiredState()
     xMat3x3LMulVec(&stickDir, &player->frame->mat, &stickDir);
 
     if (stickDir.z > STICK_MAGNITUDE) {
-        return 1;
+        return k_ZPUSHPULL_STATE_PUSH;
     }
     else if (stickDir.z < -STICK_MAGNITUDE) {
-        return 2;
+        return k_ZPUSHPULL_STATE_PULL;
     } else {
-        return 0;
+        return k_ZPUSHPULL_STATE_IDLE;
     }
 }
 
@@ -181,7 +181,7 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
         }
 
         F32 oldSpeed = speed;
-        if (state == 1) {
+        if (state == k_ZPUSHPULL_STATE_PUSH) {
             speed = MIN(SPEED_MAX, speed + ACCELERATION * dt);
             if (oldSpeed < 0.0f && speed >= 0.0f) {
                 distance -= gridCellSize;
@@ -229,12 +229,12 @@ void zCommonPlayerActionPushPull::Move(xScene* s, F32 dt, xEntFrame* frame)
         F32 actualTranslation = frame->dpos.length();
         distance += speed > 0.0f ? actualTranslation : -actualTranslation;
         if (toIdle && xfeq0(xabs(translation) - actualTranslation)) {
-            state = 0;
+            state = k_ZPUSHPULL_STATE_IDLE;
         }
 
         xVec3& objectPos = object->frame->mat.pos;
         objectPos.Add(frame->dpos);
-        if (state == 0) {
+        if (state == k_ZPUSHPULL_STATE_IDLE) {
             objectPos.x = zPushableObject::RoundToGrid(objectPos.x);
             objectPos.z = zPushableObject::RoundToGrid(objectPos.z);
         }

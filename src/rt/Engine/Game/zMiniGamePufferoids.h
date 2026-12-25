@@ -9,6 +9,13 @@ struct pointer_asset;
 struct ztextbox;
 class zUIImage;
 
+// zMiniGamePufferoidsPuff::state
+// GUESSED NAMES
+#define k_ZPUFFEROIDS_PUFF_DRIFTING 0
+#define k_ZPUFFEROIDS_PUFF_LAUNCHED 1
+#define k_ZPUFFEROIDS_PUFF_BOUNCING 2
+#define k_ZPUFFEROIDS_PUFF_DEAD 3
+
 class zMiniGamePufferoidsPuff
 {
 public:
@@ -25,7 +32,7 @@ public:
     void ProjectileHit(S32 owner, S32 value);
     void Kill();
 
-    bool IsActive() { return state != 3; }
+    bool IsActive() { return state != k_ZPUFFEROIDS_PUFF_DEAD; }
 
     void GetSphere(xSphere& sph)
     {

@@ -98,21 +98,21 @@ void zRatOnBallForces::Update(zMiniGameRatOnBallPlayer* player, xMat4x3* directi
         colT = 1.0f;
     accel *= 1.0f - colT;
 
-    if (player->GetActivePickup() == 1)
+    if (player->GetActivePickup() == k_ZRATONBALL_PICKUP_ACCELERATE)
         accel *= 2.5f;
-    else if (player->GetActivePickup() == 4)
+    else if (player->GetActivePickup() == k_ZRATONBALL_PICKUP_DECELERATE)
         accel *= 0.33f;
 
     stickVec.x = directionMat->at.x * accel;
     stickVec.y = directionMat->at.y * accel;
     stickVec.z = directionMat->at.z * accel;
 
-    if (ourPlayer->GetActivePickup() == 5)
+    if (ourPlayer->GetActivePickup() == k_ZRATONBALL_PICKUP_FREEZE_TRAP)
         stickVec.assign(0.0f, 0.0f, 0.0f);
 
     velocity = stickVec;
 
-    if (ourPlayer->GetActivePickup() == 5)
+    if (ourPlayer->GetActivePickup() == k_ZRATONBALL_PICKUP_FREEZE_TRAP)
         turboVec.assign(0.0f, 0.0f, 0.0f);
     velocity += turboVec;
 
@@ -165,12 +165,12 @@ void zMiniGameRatOnBallPlayer::DebugHacks()
         turboTimer = 9999.0f;
         if (lives > 0)
             lives = 1;
-        activePickupType = 5;
+        activePickupType = k_ZRATONBALL_PICKUP_FREEZE_TRAP;
         activePickupTimer = 9999.0f;
     } else {
         turboTimer = 0.0f;
         lives = 4;
-        activePickupType = 3;
+        activePickupType = k_ZRATONBALL_PICKUP_TURBO;
         activePickupTimer = 9999.0f;
     }
 #endif
@@ -195,7 +195,7 @@ void zMiniGameRatOnBallPlayer::Init(xEntAsset* asset)
     ai.Init(this);
     forces.Reset(this);
     lives = 2;
-    lifeState = 0;
+    lifeState = k_ZRATONBALL_LIFE_ACTIVE;
     ballModel = NULL;
     deathPGenTimer = 0.0f;
     deathPGenOn = false;
@@ -274,10 +274,10 @@ void zMiniGameRatOnBallPlayer::UpdateTurbo(F32 dt)
 
 void zMiniGameRatOnBallPlayer::UseTurbo()
 {
-    if (GetActivePickup() == 6)
+    if (GetActivePickup() == k_ZRATONBALL_PICKUP_NO_TURBO)
         return;
 
-    if (GetActivePickup() == 3)
+    if (GetActivePickup() == k_ZRATONBALL_PICKUP_TURBO)
         turboTimer = 0.0f;
     else
         turboTimer = PLAYER_TURBO_TIMER;
@@ -289,9 +289,9 @@ void zMiniGameRatOnBallPlayer::UseTurbo()
 
 void zMiniGameRatOnBallPlayer::UseAITurbo()
 {
-    if (GetActivePickup() == 6)
+    if (GetActivePickup() == k_ZRATONBALL_PICKUP_NO_TURBO)
         return;
-    if (GetActivePickup() == 3) {
+    if (GetActivePickup() == k_ZRATONBALL_PICKUP_TURBO) {
         turboTimer = 0.0f;
 
         xVec3 turboVec = frame->mat.at;
@@ -352,19 +352,19 @@ void zMiniGameRatOnBallPlayer::UpdateUI(F32)
     S32 active = GetActivePickup();
     S32 uiImageIdx = -1;
     switch (active) {
-    case 1:
+    case k_ZRATONBALL_PICKUP_ACCELERATE:
         uiImageIdx = 5;
         break;
-    case 3:
+    case k_ZRATONBALL_PICKUP_TURBO:
         uiImageIdx = 8;
         break;
-    case 4:
+    case k_ZRATONBALL_PICKUP_DECELERATE:
         uiImageIdx = 4;
         break;
-    case 5:
+    case k_ZRATONBALL_PICKUP_FREEZE_TRAP:
         uiImageIdx = 7;
         break;
-    case 6:
+    case k_ZRATONBALL_PICKUP_NO_TURBO:
         uiImageIdx = 6;
         break;
     }
@@ -389,7 +389,7 @@ void zMiniGameRatOnBallPlayer::UpdateRespawningPause(F32 dt)
         zMiniGameBase::GetGame()->SetRespawnPosition(&frame->mat);
     if (respawnTimer <= 0.0f) {
         forces.Reset(this);
-        lifeState = 0;
+        lifeState = k_ZRATONBALL_LIFE_ACTIVE;
 
         xSndGroupHandle soundGroupHandle = xSndMgrGetSoundGroup(xStrHash("SND_RESPAWN"));
         if (soundGroupHandle)
@@ -443,11 +443,11 @@ void zMiniGameRatOnBallPlayer::UpdateActive(F32 dt)
             deathPGenOn = true;
         }
         if (lives <= 0) {
-            lifeState = 2;
+            lifeState = k_ZRATONBALL_LIFE_DEAD;
             forces.Dead();
             UpdateMarkerTimer(10000.0f);
         } else {
-            lifeState = 1;
+            lifeState = k_ZRATONBALL_LIFE_RESPAWNING;
             respawnTimer = 3.0f;
         }
     }
@@ -478,13 +478,13 @@ void zMiniGameRatOnBallPlayer::Update(F32 dt)
     }
 
     switch (lifeState) {
-    case 1:
+    case k_ZRATONBALL_LIFE_RESPAWNING:
         UpdateRespawningPause(dt);
         break;
-    case 2:
+    case k_ZRATONBALL_LIFE_DEAD:
         UpdateDead(dt);
         break;
-    case 0:
+    case k_ZRATONBALL_LIFE_ACTIVE:
         UpdateMarkerTimer(dt);
         UpdateActive(dt);
         break;
@@ -506,7 +506,7 @@ void zMiniGameRatOnBallPlayer::Render()
         return;
     }
 
-    if (lifeState == 0) {
+    if (lifeState == k_ZRATONBALL_LIFE_ACTIVE) {
         xModelSetScale(model, 1.0f);
         frame->mat.pos.y += 2.0f;
         model->Mat->pos.y += 2.0f;
@@ -521,7 +521,7 @@ void zMiniGameRatOnBallPlayer::Render()
             xModelRender(ballModel);
         }
     }
-    else if (lifeState == 1) {
+    else if (lifeState == k_ZRATONBALL_LIFE_RESPAWNING) {
         F32 scale;
         if (respawnTimer < 3.0f * PLAYER_FADE_PERCENT)
             scale = 1.0f - respawnTimer / (3.0f * PLAYER_FADE_PERCENT);
@@ -630,7 +630,7 @@ void zMiniGameRatOnBallPlayer::Reset()
     forces.Reset(this);
     turboTimer = 0.0f;
     lives = 2;
-    lifeState = 0;
+    lifeState = k_ZRATONBALL_LIFE_ACTIVE;
     ai.Reset();
     flags |= k_XENT_NO_SHADOW;
     simpShadow->alpha = 127;
@@ -675,37 +675,37 @@ void zMiniGameRatOnBallPlayer::ApplyPickup(S32 applyPickup, F32 activeTime)
         return;
 
     switch (applyPickup) {
-    case 0:
+    case k_ZRATONBALL_PICKUP_LIFE:
         xASSERT_L(950, activeTime <= 0.f);
         lives++;
         if (lives > 4)
             lives = 4;
         break;
-    case 3:
+    case k_ZRATONBALL_PICKUP_TURBO:
         xASSERT_L(958, activeTime > 0.f);
         activePickupType = applyPickup;
         activePickupTimer = activeTime;
         turboTimer = 0.0f;
         break;
-    case 6:
+    case k_ZRATONBALL_PICKUP_NO_TURBO:
         xASSERT_L(965, activeTime > 0.f);
         activePickupType = applyPickup;
         activePickupTimer = activeTime;
         turboTimer = 0.0f;
         break;
-    case 1:
-    case 4:
-    case 5:
+    case k_ZRATONBALL_PICKUP_ACCELERATE:
+    case k_ZRATONBALL_PICKUP_DECELERATE:
+    case k_ZRATONBALL_PICKUP_FREEZE_TRAP:
         xASSERT_L(974, activeTime > 0.f);
         activePickupType = applyPickup;
         activePickupTimer = activeTime;
         break;
-    case 2:
+    case k_ZRATONBALL_PICKUP_FREEZE:
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
             if (CURPLAYERS[i] != this) {
                 zMiniGameRatOnBallPlayer* otherPlayer = (zMiniGameRatOnBallPlayer*)CURPLAYERS[i];
                 if (otherPlayer->IsActive()) {
-                    otherPlayer->activePickupType = 5;
+                    otherPlayer->activePickupType = k_ZRATONBALL_PICKUP_FREEZE_TRAP;
                     otherPlayer->activePickupTimer = activeTime;
                 }
             }

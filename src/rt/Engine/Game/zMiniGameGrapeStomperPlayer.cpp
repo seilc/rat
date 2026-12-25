@@ -177,13 +177,13 @@ void zMiniGameGrapeStomperPlayer::Init(xEntAsset* asset)
     zMiniGamePlayer::Init(asset);
     U32 control = ((zMiniGameGrapeStomper*)globals.mgManager->GetCurrentGame())->GetAsset()->controlType;
     switch (control) {
-    case 0:
+    case k_ZGRAPESTOMPER_CONTROL_MASH:
         inputChecker = new (xMEMALLOC_L(sizeof(ActionMashChecker), 0, eMemMgrTag_MiniGame, 0, 265)) ActionMashChecker;
         break;
-    case 1:
+    case k_ZGRAPESTOMPER_CONTROL_WAGGLE:
         inputChecker = new (xMEMALLOC_L(sizeof(StickWaggleChecker), 0, eMemMgrTag_MiniGame, 0, 268)) StickWaggleChecker;
         break;
-    case 2:
+    case k_ZGRAPESTOMPER_CONTROL_ROTATE:
         inputChecker = new (xMEMALLOC_L(sizeof(StickRotateChecker), 0, eMemMgrTag_MiniGame, 0, 271)) StickRotateChecker;
         break;
     }
@@ -225,20 +225,20 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
         return;
     Update_Control();
     inputChecker->Update(dt);
-    curStomp = 0;
+    curStomp = k_ZGRAPESTOMPER_STOMP_NONE;
 
     if (inputChecker->CycleDone()) {
         score++;
-        if (prevStomp == 1)
-            curStomp = 2;
+        if (prevStomp == k_ZGRAPESTOMPER_STOMP_LEFT)
+            curStomp = k_ZGRAPESTOMPER_STOMP_RIGHT;
         else
-            curStomp = 1;
+            curStomp = k_ZGRAPESTOMPER_STOMP_LEFT;
         prevStomp = curStomp;
         frameCount = 4;
         whichModel = curStomp;
     }
 
-    if (curStomp == 1) {
+    if (curStomp == k_ZGRAPESTOMPER_STOMP_LEFT) {
         xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "StompL01"));
         xVec3 vel = { 0.0f, 0.0f, 0.0f };
         // BUG: 0..3 inclusive, reads past the 3 splashes
@@ -246,7 +246,7 @@ void zMiniGameGrapeStomperPlayer::Update(F32 dt)
         if (leftSplash[randomIndex])
             leftSplash[randomIndex]->initCB(leftSplash[randomIndex], model, NULL, &vel, NULL);
     }
-    else if (curStomp == 2) {
+    else if (curStomp == k_ZGRAPESTOMPER_STOMP_RIGHT) {
         xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "StompR01"));
         xVec3 vel = { 0.0f, 0.0f, 0.0f };
         // BUG: 0..3 inclusive, reads past the 3 splashes
@@ -287,9 +287,9 @@ void zMiniGameGrapeStomperPlayer::Reset()
 {
     zMiniGamePlayer::Reset();
     score = 0;
-    prevStomp = 0;
+    prevStomp = k_ZGRAPESTOMPER_STOMP_NONE;
     frameCount = 0;
-    whichModel = 0;
+    whichModel = k_ZGRAPESTOMPER_STOMP_NONE;
     xAnimPlaySetState(model->Anim->Single, xAnimTableGetState(model->Anim->Table, "Idle01"));
 }
 

@@ -8,6 +8,22 @@ class zMiniGameRatOnBallPlayer;
 class zUIImage;
 struct zParticleGeneratorEarthDust;
 
+// zMiniGamePlayer::activePickupType (zMiniGameRatOnBallPlayer); zMiniGamePickupType::id
+// GUESSED NAMES
+#define k_ZRATONBALL_PICKUP_LIFE 0
+#define k_ZRATONBALL_PICKUP_ACCELERATE 1
+#define k_ZRATONBALL_PICKUP_FREEZE 2
+#define k_ZRATONBALL_PICKUP_TURBO 3
+#define k_ZRATONBALL_PICKUP_DECELERATE 4
+#define k_ZRATONBALL_PICKUP_FREEZE_TRAP 5
+#define k_ZRATONBALL_PICKUP_NO_TURBO 6
+
+// zMiniGameRatOnBallPlayer::lifeState
+// GUESSED NAMES
+#define k_ZRATONBALL_LIFE_ACTIVE 0
+#define k_ZRATONBALL_LIFE_RESPAWNING 1
+#define k_ZRATONBALL_LIFE_DEAD 2
+
 class zRatOnBallForces
 {
 public:
@@ -93,8 +109,8 @@ public:
     virtual void InitActions() {}
 
     virtual bool IsJumping() const { return false; }
-    bool IsActive() { return lifeState == 0; }
-    bool IsStageDead() { return lifeState == 2; }
+    bool IsActive() { return lifeState == k_ZRATONBALL_LIFE_ACTIVE; }
+    bool IsStageDead() { return lifeState == k_ZRATONBALL_LIFE_DEAD; }
     zRatOnBallForces* GetForces() { return &forces; }
 
     void GameStartReset() { stagesWon = 0; }

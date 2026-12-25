@@ -50,11 +50,11 @@ void zHeistNPCInterfaceManager::Update(F32 dt)
                 xVec3 playerCenter;
                 xBoundGetCenter(&player->bound, &playerCenter);
                 U32 hasBeenDetected = detector->Detect(&playerCenter);
-                if (hasBeenDetected == 0) {
+                if (hasBeenDetected == k_ZHEISTNPC_DETECT_DETECTED) {
                     zEntEvent(player, detector, eEventDetected);
                     zEntEvent(player, eEventDetected);
                 }
-                else if (hasBeenDetected == 1) {
+                else if (hasBeenDetected == k_ZHEISTNPC_DETECT_ALERTED) {
                     zEntEvent(player, detector, eEventAlerted);
                     zEntEvent(player, eEventAlerted);
                 } else {
@@ -66,14 +66,14 @@ void zHeistNPCInterfaceManager::Update(F32 dt)
                         if (gangMember->GetOn()) {
                             hasBeenDetected = detector->Detect(&gangMemberLoc);
                         } else {
-                            hasBeenDetected = 2;
+                            hasBeenDetected = k_ZHEISTNPC_DETECT_NONE;
                         }
 
-                        if (hasBeenDetected == 0) {
+                        if (hasBeenDetected == k_ZHEISTNPC_DETECT_DETECTED) {
                             zEntEvent(gangMember, eEventDetected, NULL, detector, detector->id);
                             break;
                         }
-                        else if (hasBeenDetected == 1) {
+                        else if (hasBeenDetected == k_ZHEISTNPC_DETECT_ALERTED) {
                             zEntEvent(gangMember, detector, eEventAlerted);
                             zEntEvent(gangMember, eEventAlerted);
                             break;
@@ -365,27 +365,27 @@ void zHeistNPCDetectorEnemyInterface::BuildPatrolRoute()
 S32 zHeistNPCDetectorEnemyInterface::NextPatrolPoint()
 {
     switch (detectionState) {
-    case 1:
+    case k_ZHEISTNPC_STATE_PATROL_FORWARD:
         if (currentPoint == numPatrolPoints - 1) {
             if (patrolRoute[currentPoint]->asset->numPoints && patrolRoute[currentPoint]->nodes[0] == patrolRoute[0]) {
                 currentPoint = 0;
                 return currentPoint;
             }
 
-            detectionState = 2;
+            detectionState = k_ZHEISTNPC_STATE_PATROL_BACKWARD;
             return --currentPoint;
         }
 
         return ++currentPoint;
 
-    case 2:
+    case k_ZHEISTNPC_STATE_PATROL_BACKWARD:
         if (currentPoint == 0) {
             if (patrolRoute[numPatrolPoints - 1]->asset->numPoints && patrolRoute[numPatrolPoints - 1]->nodes[0] == patrolRoute[0]) {
                 currentPoint = numPatrolPoints - 1;
                 return currentPoint;
             }
 
-            detectionState = 1;
+            detectionState = k_ZHEISTNPC_STATE_PATROL_FORWARD;
             return ++currentPoint;
         }
 
@@ -424,10 +424,10 @@ zHeistNPCDetectorEnemyInterface::zHeistNPCDetectorEnemyInterface(zHeistNPCDetect
     alertFOV = DEG2RAD(npcAsset->alertFOV);
 
     if (npcAsset->startingMovePointId) {
-        detectionState = 1;
+        detectionState = k_ZHEISTNPC_STATE_PATROL_FORWARD;
         privateFlags.hasPatrolRoute = 1;
     } else {
-        detectionState = 0;
+        detectionState = k_ZHEISTNPC_STATE_IDLE;
         privateFlags.hasPatrolRoute = 0;
     }
 
@@ -460,7 +460,7 @@ void zHeistNPCDetectorEnemyInterface::EventCB(xBase* from, U32 toEvent, const F3
 
     case eEventDetected:
         if (from && from->baseType == eBaseTypeHeistGangMemberInterface) {
-            detectionState = 5;
+            detectionState = k_ZHEISTNPC_STATE_GOTO_GANG_MEMBER;
             xASSERT_L(592, toParamWidget);
             xASSERT_L(593, toParamWidget->baseType == eBaseTypeMovePoint);
             destinationPoint = (xMovePoint*)toParamWidget;
@@ -478,7 +478,7 @@ void zHeistNPCDetectorEnemyInterface::EventCB(xBase* from, U32 toEvent, const F3
         xASSERT_L(607, from && from->baseType == eBaseTypePlayer);
 
         detectedObj = (xEnt*)from;
-        detectionState = 4;
+        detectionState = k_ZHEISTNPC_STATE_DETECTED_PLAYER;
         if (GetNPCBase() && privateFlags.hasPatrolRoute) {
             zEntEvent(GetNPCBase(), eEventStop);
         }
@@ -489,12 +489,12 @@ void zHeistNPCDetectorEnemyInterface::EventCB(xBase* from, U32 toEvent, const F3
         if (privateFlags.hasPatrolRoute && GetNPCBase()) {
             zEntEvent(GetNPCBase(), eEventStop);
         }
-        detectionState = 3;
+        detectionState = k_ZHEISTNPC_STATE_ALERTED;
         detectedObj = (xEnt*)from;
         break;
 
     case eEventAlertedFromDetected:
-        detectionState = 3;
+        detectionState = k_ZHEISTNPC_STATE_ALERTED;
         detectedObj = (xEnt*)from;
         break;
 
@@ -506,14 +506,14 @@ void zHeistNPCDetectorEnemyInterface::EventCB(xBase* from, U32 toEvent, const F3
                 params[0] = npcAsset->speed;
                 zEntEvent(GetNPCBase(), eEventNPCPatrol, params, patrolRoute[0], patrolRoute[0]->id);
             }
-            detectionState = 1;
+            detectionState = k_ZHEISTNPC_STATE_PATROL_FORWARD;
         } else {
-            detectionState = 0;
+            detectionState = k_ZHEISTNPC_STATE_IDLE;
         }
         break;
 
     case eEventDistracted:
-        if (detectionState != 7 && detectionState != 8) {
+        if (detectionState != k_ZHEISTNPC_STATE_GOTO_DISTRACTION && detectionState != k_ZHEISTNPC_STATE_DISTRACTED) {
             xASSERT_L(662, from);
             if (from->baseType == eBaseTypeDistractionPoint) {
                 distractor = (zHeistDistractionObject*)from;
@@ -530,7 +530,7 @@ void zHeistNPCDetectorEnemyInterface::EventCB(xBase* from, U32 toEvent, const F3
                 zEntEvent(GetEnt(), eEventStop);
             }
 
-            detectionState = 7;
+            detectionState = k_ZHEISTNPC_STATE_GOTO_DISTRACTION;
             xASSERT_L(683, toParamWidget);
             xASSERT_L(684, toParamWidget->baseType == eBaseTypeMovePoint);
             destinationPoint = (xMovePoint*)toParamWidget;
@@ -635,8 +635,8 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
     }
 
     switch (detectionState) {
-    case 1:
-    case 2:
+    case k_ZHEISTNPC_STATE_PATROL_FORWARD:
+    case k_ZHEISTNPC_STATE_PATROL_BACKWARD:
         if (!GetNPCBase()) {
             if (xVec3Dist2(patrolRoute[currentPoint]->pos, xEntGetPos(GetEnt())) < xsqr(0.2f)) {
                 zEntEvent(GetEnt(), patrolRoute[currentPoint], eEventArrive);
@@ -661,11 +661,11 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
 
         return;
 
-    case 5:
+    case k_ZHEISTNPC_STATE_GOTO_GANG_MEMBER:
         if (!GetNPCBase()) {
             if (xVec3Dist2(destinationPoint->pos, xEntGetPos(GetEnt())) < xsqr(0.2f)) {
                 zEntEvent(GetEnt(), destinationPoint, eEventArrive);
-                detectionState = 6;
+                detectionState = k_ZHEISTNPC_STATE_AT_GANG_MEMBER;
                 break;
             }
 
@@ -685,19 +685,19 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
         }
         else if (GetEnt()) {
             if (xVec3Dist2(destinationPoint->pos, xEntGetPos(GetEnt())) < xsqr(GetEnt()->bound.sph.r)) {
-                detectionState = 6;
+                detectionState = k_ZHEISTNPC_STATE_AT_GANG_MEMBER;
             }
             break;
         }
 
-    case 6:
+    case k_ZHEISTNPC_STATE_AT_GANG_MEMBER:
         return;
 
-    case 7:
+    case k_ZHEISTNPC_STATE_GOTO_DISTRACTION:
         if (!GetNPCBase()) {
             if (xVec3Dist2(destinationPoint->pos, xEntGetPos(GetEnt())) < xsqr(0.2f)) {
                 zEntEvent(GetEnt(), destinationPoint, eEventArrive);
-                detectionState = 8;
+                detectionState = k_ZHEISTNPC_STATE_DISTRACTED;
                 break;
             }
 
@@ -717,12 +717,12 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
         }
         else if (GetEnt()) {
             if (xVec3Dist2(destinationPoint->pos, xEntGetPos(GetEnt())) < xsqr(GetEnt()->bound.sph.r)) {
-                detectionState = 8;
+                detectionState = k_ZHEISTNPC_STATE_DISTRACTED;
             }
             break;
         }
 
-    case 8:
+    case k_ZHEISTNPC_STATE_DISTRACTED:
         distractTimer -= dt;
         if (distractTimer < 0.0f) {
             if (distractor) {
@@ -733,11 +733,11 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
 
             if (!GetNPCBase()) {
                 if (privateFlags.hasPatrolRoute) {
-                    detectionState = 1;
+                    detectionState = k_ZHEISTNPC_STATE_PATROL_FORWARD;
                     break;
                 }
 
-                detectionState = 0;
+                detectionState = k_ZHEISTNPC_STATE_IDLE;
                 break;
             }
 
@@ -745,17 +745,17 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
                 F32 params[4];
                 params[0] = npcAsset->speed;
                 zEntEvent(GetNPCBase(), eEventNPCPatrol, params, patrolRoute[0], patrolRoute[0]->id);
-                detectionState = 1;
+                detectionState = k_ZHEISTNPC_STATE_PATROL_FORWARD;
             } else {
-                detectionState = 0;
+                detectionState = k_ZHEISTNPC_STATE_IDLE;
             }
         }
         break;
 
-    case 0:
+    case k_ZHEISTNPC_STATE_IDLE:
         return;
 
-    case 4: {
+    case k_ZHEISTNPC_STATE_DETECTED_PLAYER: {
         xASSERT_L(957, detectedObj && detectedObj->baseType == eBaseTypePlayer);
 
         if (!privateFlags.detectionEnabled) {
@@ -767,19 +767,19 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
 
         U32 hasBeenDetected = Detect(&detectedObjCenter);
 
-        if (hasBeenDetected == 2) {
+        if (hasBeenDetected == k_ZHEISTNPC_DETECT_NONE) {
             zEntEvent(detectedObj, eEventPacified);
             zEntEvent(this, eEventPacified);
             detectedObj = NULL;
         }
-        else if (hasBeenDetected == 1) {
+        else if (hasBeenDetected == k_ZHEISTNPC_DETECT_ALERTED) {
             zEntEvent(detectedObj, this, eEventAlertedFromDetected);
             zEntEvent(detectedObj, eEventAlertedFromDetected);
         }
         break;
     }
 
-    case 3: {
+    case k_ZHEISTNPC_STATE_ALERTED: {
         xASSERT_L(988, detectedObj);
 
         if (!privateFlags.detectionEnabled) {
@@ -799,12 +799,12 @@ void zHeistNPCDetectorEnemyInterface::Update(F32 dt)
             gangMember->GetLocation(&gangMemberLoc);
             hasBeenDetected = Detect(&gangMemberLoc);
         }
-        if (hasBeenDetected == 2) {
+        if (hasBeenDetected == k_ZHEISTNPC_DETECT_NONE) {
             zEntEvent(detectedObj, eEventPacified);
             zEntEvent(this, eEventPacified);
             detectedObj = NULL;
         }
-        else if (hasBeenDetected == 0) {
+        else if (hasBeenDetected == k_ZHEISTNPC_DETECT_DETECTED) {
             if (detectedObj->baseType == eBaseTypePlayer) {
                 zEntEvent(detectedObj, this, eEventDetected);
                 zEntEvent(detectedObj, eEventDetected);
@@ -832,7 +832,7 @@ U32 zHeistNPCDetectorEnemyInterface::Detect(xVec3* location)
         xVec3 npcEntLoc;
         xVec3Copy(&npcEntLoc, xEntGetPos(GetEnt()));
         if (npcEntLoc.y - npcAsset->detectBelowDist > location->y || npcEntLoc.y + npcAsset->detectionHeight < location->y) {
-            return 2;
+            return k_ZHEISTNPC_DETECT_NONE;
         }
         testLoc.y = npcEntLoc.y;
         if (xVec3Dist2(&testLoc, &npcEntLoc) < xsqr(npcAsset->alertRadius)) {
@@ -843,19 +843,19 @@ U32 zHeistNPCDetectorEnemyInterface::Detect(xVec3* location)
 
             if (xEntGetFacingDirection(GetEnt())->dot(toLoc) > icos(alertFOV / 2.0f)) {
                 if (detectorEnemyInterfaceManager->IsBlocked(&npcEntLoc, location)) {
-                    return 2;
+                    return k_ZHEISTNPC_DETECT_NONE;
                 }
 
                 if (xVec3Dist2(&testLoc, &npcEntLoc) < xsqr(npcAsset->detectionRadius)) {
                     if (xEntGetFacingDirection(GetEnt())->dot(toLoc) >= icos(detectionFOV / 2.0f)) {
-                        return 0;
+                        return k_ZHEISTNPC_DETECT_DETECTED;
                     }
                 }
-                return 1;
+                return k_ZHEISTNPC_DETECT_ALERTED;
             }
         }
     }
-    return 2;
+    return k_ZHEISTNPC_DETECT_NONE;
 }
 
 void zHeistNPCDetectorEnemyInterface::ShowViewBlockerSafeAreas(zHeistNPCDetectorViewBlocker* blocker)
@@ -1127,7 +1127,7 @@ void zHeistGangMemberInterfaceManager::PlayerSelectPrevPath()
 
 void zHeistGangMemberInterfaceManager::ExecuteCommand()
 {
-    if (interfaceArray[selectedGangMemberIdx]->GetOn() && interfaceArray[selectedGangMemberIdx]->GetCurrentAction() == 6) {
+    if (interfaceArray[selectedGangMemberIdx]->GetOn() && interfaceArray[selectedGangMemberIdx]->GetCurrentAction() == k_ZHEISTGANG_ACTION_WAITING) {
         zHeistMovementPath* selectedPath = heistMovementPathManager->GetPath(heistMovementPathManager->GetSelectedPathIdx());
         zHeistMovementPath* currentPath = heistMovementPathManager->GetPath(interfaceArray[selectedGangMemberIdx]->GetCurrentPathIdx());
         xASSERT_L(1443, selectedPath);
@@ -1152,7 +1152,7 @@ void zHeistGangMemberInterfaceManager::ExecuteCommand()
 
         zEntEvent(interfaceArray[selectedGangMemberIdx], eEventHeistExecute, params, selectedPath, selectedPath->id);
     }
-    else if (interfaceArray[selectedGangMemberIdx]->GetOn() && (interfaceArray[selectedGangMemberIdx]->GetCurrentAction() == 0 || interfaceArray[selectedGangMemberIdx]->GetCurrentAction() == 2)) {
+    else if (interfaceArray[selectedGangMemberIdx]->GetOn() && (interfaceArray[selectedGangMemberIdx]->GetCurrentAction() == k_ZHEISTGANG_ACTION_MOVING || interfaceArray[selectedGangMemberIdx]->GetCurrentAction() == k_ZHEISTGANG_ACTION_STOPPED)) {
         zEntEvent(interfaceArray[selectedGangMemberIdx], eEventHeistExecute);
     }
 }
@@ -1191,22 +1191,22 @@ void zHeistGangMemberInterfaceManager::CheckSelectedPath()
 void zHeistGangMemberPrototypeNavData::Reset()
 {
     currentMovePointIdx = 0;
-    direction = 2;
+    direction = k_ZHEISTGANG_DIRECTION_NONE;
 }
 
 S32 zHeistGangMemberPrototypeNavData::GetNextIdx()
 {
     S32 retVal = direction;
     switch (direction) {
-    case 0:
+    case k_ZHEISTGANG_DIRECTION_FORWARD:
         currentMovePointIdx++;
         break;
 
-    case 1:
+    case k_ZHEISTGANG_DIRECTION_BACKWARD:
         currentMovePointIdx--;
         break;
 
-    case 2:
+    case k_ZHEISTGANG_DIRECTION_NONE:
         xASSERT_L(1542, 0 &&"Uninitialized zHeistGangMemberPrototypeNavData structure");
         break;
     }
@@ -1252,7 +1252,7 @@ zHeistGangMemberInterface::zHeistGangMemberInterface(zHeistGangMemberInterfaceAs
 
     privateFlags.atStart = 1;
     privateFlags.on = 1;
-    actionType = 6;
+    actionType = k_ZHEISTGANG_ACTION_WAITING;
     navData.Reset();
 }
 
@@ -1281,35 +1281,35 @@ void zHeistGangMemberInterface::EventCB(xBase*, U32 toEvent, const F32* toParam,
             break;
 
         case eEventPause:
-            if (actionType == 0) {
-                actionType = 1;
+            if (actionType == k_ZHEISTGANG_ACTION_MOVING) {
+                actionType = k_ZHEISTGANG_ACTION_PAUSED;
             }
             break;
 
         case eEventUnpause:
-            if (actionType == 1) {
-                actionType = 0;
+            if (actionType == k_ZHEISTGANG_ACTION_PAUSED) {
+                actionType = k_ZHEISTGANG_ACTION_MOVING;
             }
             break;
 
         case eEventHeistExecute:
             switch (actionType) {
-            case 6: {
+            case k_ZHEISTGANG_ACTION_WAITING: {
                 xASSERT_L(1650, gangMemberAsset->startingPathId);
                 xASSERT_L(1651, toParamWidget->baseType == eBaseTypeHeistMovementPath);
                 actionObject = toParamWidget;
                 lastPath = (zHeistMovementPath*)toParamWidget;
-                actionType = 0;
+                actionType = k_ZHEISTGANG_ACTION_MOVING;
 
                 S32 startingPoint = toParam[0];
 
                 if (startingPoint == 0) {
-                    navData.SetDirection(0);
+                    navData.SetDirection(k_ZHEISTGANG_DIRECTION_FORWARD);
                     navData.SetStartingPointIdx(0);
                     currPathIdx = ((zHeistMovementPath*)actionObject)->GetPathArrayIdx();
                     privateFlags.atStart = 0;
                 } else {
-                    navData.SetDirection(1);
+                    navData.SetDirection(k_ZHEISTGANG_DIRECTION_BACKWARD);
                     navData.SetStartingPointIdx(startingPoint);
                     currPathIdx = ((zHeistMovementPath*)actionObject)->GetPathArrayIdx();
                     privateFlags.atStart = 1;
@@ -1317,12 +1317,12 @@ void zHeistGangMemberInterface::EventCB(xBase*, U32 toEvent, const F32* toParam,
                 break;
             }
 
-            case 0:
-                actionType = 2;
+            case k_ZHEISTGANG_ACTION_MOVING:
+                actionType = k_ZHEISTGANG_ACTION_STOPPED;
                 break;
 
-            case 2:
-                actionType = 0;
+            case k_ZHEISTGANG_ACTION_STOPPED:
+                actionType = k_ZHEISTGANG_ACTION_MOVING;
                 break;
             }
             break;
@@ -1331,13 +1331,13 @@ void zHeistGangMemberInterface::EventCB(xBase*, U32 toEvent, const F32* toParam,
             xASSERT_L(1689, toParamWidget);
             if (lastPath) {
                 zEntEvent(this, toParamWidget, eEventDetected, NULL, lastPath->GetEnemyDetectionPoint(), lastPath->GetEnemyDetectionPoint()->id);
-                actionType = 3;
+                actionType = k_ZHEISTGANG_ACTION_DETECTED;
                 break;
             }
             break;
         case eEventDistracted:
-            if (actionType == 4 || actionType == 3) {
-                actionType = 5;
+            if (actionType == k_ZHEISTGANG_ACTION_CAUGHT || actionType == k_ZHEISTGANG_ACTION_DETECTED) {
+                actionType = k_ZHEISTGANG_ACTION_RETREATING;
                 privateFlags.atStart = !privateFlags.atStart;
                 if (gangMemberAsset->startingPathId)
                     currPathIdx = lastPath->GetPathArrayIdx();
@@ -1398,11 +1398,11 @@ void zHeistGangMemberInterface::Update(F32 dt)
 {
     if (privateFlags.on) {
         switch (actionType) {
-        case 0: {
+        case k_ZHEISTGANG_ACTION_MOVING: {
             zHeistMovementPath* movePath = (zHeistMovementPath*)actionObject;
             xMovePoint* curMovePoint = movePath->GetMovePoint(navData.GetCurrentIdx());
             if (!curMovePoint) {
-                actionType = 6;
+                actionType = k_ZHEISTGANG_ACTION_WAITING;
                 navData.Reset();
                 break;
             }
@@ -1411,7 +1411,7 @@ void zHeistGangMemberInterface::Update(F32 dt)
                 navData.GetNextIdx();
                 curMovePoint = movePath->GetMovePoint(navData.GetCurrentIdx());
                 if (!curMovePoint) {
-                    actionType = 6;
+                    actionType = k_ZHEISTGANG_ACTION_WAITING;
                     navData.Reset();
                     break;
                 }
@@ -1439,14 +1439,14 @@ void zHeistGangMemberInterface::Update(F32 dt)
             }
             break;
         }
-        case 3: {
+        case k_ZHEISTGANG_ACTION_DETECTED: {
             if (!gangMemberAsset->startingPathId) {
-                actionType = 4;
+                actionType = k_ZHEISTGANG_ACTION_CAUGHT;
                 break;
             }
             if (xVec3Dist2(lastPath->GetGangMemberDetectionPoint()->pos, xEntGetPos(gangMember)) < xsqr(0.2f)) {
                 zEntEvent(gangMember, lastPath->GetGangMemberDetectionPoint(), eEventArrive);
-                actionType = 4;
+                actionType = k_ZHEISTGANG_ACTION_CAUGHT;
                 break;
             }
 
@@ -1465,10 +1465,10 @@ void zHeistGangMemberInterface::Update(F32 dt)
             break;
         }
 
-        case 4:
+        case k_ZHEISTGANG_ACTION_CAUGHT:
             return;
 
-        case 5:
+        case k_ZHEISTGANG_ACTION_RETREATING:
             xMovePoint* targetPoint;
             if (privateFlags.atStart) {
                 targetPoint = lastPath->GetMovePoint(0);
@@ -1478,7 +1478,7 @@ void zHeistGangMemberInterface::Update(F32 dt)
 
             if (xVec3Dist2(targetPoint->pos, xEntGetPos(gangMember)) < xsqr(0.2f)) {
                 zEntEvent(gangMember, targetPoint, eEventArrive);
-                actionType = 6;
+                actionType = k_ZHEISTGANG_ACTION_WAITING;
                 navData.Reset();
                 break;
             }

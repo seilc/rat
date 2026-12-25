@@ -3,6 +3,17 @@
 
 #include "xDynAsset.h"
 
+// zAnalogInputTwiddlerAsset::type
+// GUESSED NAMES
+#define k_ZANALOGINPUTTWIDDLER_TYPE_ROTATE 0
+#define k_ZANALOGINPUTTWIDDLER_TYPE_TRANSLATE 1
+
+// zAnalogInputTwiddlerAsset::axis
+// GUESSED NAMES
+#define k_ZANALOGINPUTTWIDDLER_AXIS_X 0
+#define k_ZANALOGINPUTTWIDDLER_AXIS_Y 1
+#define k_ZANALOGINPUTTWIDDLER_AXIS_Z 2
+
 struct zAnalogInputTwiddlerAsset : xDynAsset
 {
     enum { VERSION = 2 };

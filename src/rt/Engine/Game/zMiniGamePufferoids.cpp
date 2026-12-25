@@ -55,7 +55,7 @@ void zMiniGamePufferoidsPuff::Init(PuffInitData* data)
     ownerIndex = -1;
     currentSize = 0.0f;
     speed = initData->speed;
-    state = 0;
+    state = k_ZPUFFEROIDS_PUFF_DRIFTING;
 }
 
 void zMiniGamePufferoidsPuff::Update(F32 dt)
@@ -64,7 +64,7 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
         return;
     xVec3 moveVec;
     switch (state) {
-    case 0:
+    case k_ZPUFFEROIDS_PUFF_DRIFTING:
     {
         F32 moveMag = speed * dt;
         moveVec.Scale(mat.at, moveMag);
@@ -110,7 +110,7 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
         }
         break;
     }
-    case 1:
+    case k_ZPUFFEROIDS_PUFF_LAUNCHED:
     {
         F32 moveMag = speed * dt;
         moveVec.Scale(mat.at, moveMag);
@@ -125,13 +125,13 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
         if (result) {
             bounceTime = 0.0f;
             ((zMiniGamePufferoidsPlayer*)CURPLAYERS[ownerIndex])->AddScore();
-            state = 2;
+            state = k_ZPUFFEROIDS_PUFF_BOUNCING;
             break;
         }
         mat.pos.Add(moveVec);
         break;
     }
-    case 2:
+    case k_ZPUFFEROIDS_PUFF_BOUNCING:
     {
         F32 moveMag = 2.0f * speed * dt;
         moveVec.Scale(mat.at, moveMag);
@@ -148,7 +148,7 @@ void zMiniGamePufferoidsPuff::Update(F32 dt)
         mat.pos.y += vY * dt;
         break;
     }
-    case 3:
+    case k_ZPUFFEROIDS_PUFF_DEAD:
     default:
         break;
     }
@@ -189,12 +189,12 @@ void zMiniGamePufferoidsPuff::ProjectileHit(S32 owner, S32 value)
     if (currentSize > 30.0f)
         currentSize = 30.0f;
     if (currentSize == 30.0f)
-        state = 1;
+        state = k_ZPUFFEROIDS_PUFF_LAUNCHED;
 }
 
 void zMiniGamePufferoidsPuff::Kill()
 {
-    state = 3;
+    state = k_ZPUFFEROIDS_PUFF_DEAD;
 }
 
 zMiniGamePufferoids::zMiniGamePufferoids(zMiniGameAsset* a) : zMiniGameBase(a)
@@ -269,11 +269,11 @@ void zMiniGamePufferoids::SceneSetup()
     SetupStage(GetAsset()->firstStageID, true);
 
     U32 goodPickup = 0;
-    pickups.AddType(0, 0.2f, 0.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
-    pickups.AddType(1, 1.0f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
-    pickups.AddType(2, 0.7f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
-    pickups.AddType(3, 0.7f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
-    pickups.AddType(4, 0.4f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
+    pickups.AddType(k_ZPUFFEROIDS_PICKUP_LIFE, 0.2f, 0.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
+    pickups.AddType(k_ZPUFFEROIDS_PICKUP_LONG_RANGE, 1.0f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
+    pickups.AddType(k_ZPUFFEROIDS_PICKUP_TRIPLE_SHOT, 0.7f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
+    pickups.AddType(k_ZPUFFEROIDS_PICKUP_POWER_SHOT, 0.7f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
+    pickups.AddType(k_ZPUFFEROIDS_PICKUP_SHIELD, 0.4f, 10.0f, xStrHash("cube_1x1x1.dff"), goodPickup);
 }
 
 void zMiniGamePufferoids::CheckWinLoseConditions()

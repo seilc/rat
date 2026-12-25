@@ -11,6 +11,12 @@ class zPushableObject;
 #define PLAYERANIM_PUSHPULL_PULL 0x8000
 #define PLAYERANIM_PUSHPULL_GRAB 0x10000
 
+// zCommonPlayerActionPushPull::state
+// GUESSED NAMES
+#define k_ZPUSHPULL_STATE_IDLE 0
+#define k_ZPUSHPULL_STATE_PUSH 1
+#define k_ZPUSHPULL_STATE_PULL 2
+
 class zCommonPlayerActionPushPull : public zCommonPlayerAction
 {
 public:

@@ -9,6 +9,14 @@
 class zHeistManager;
 class zPad;
 
+// zHeistLookoutPoint::xInputState, yInputState
+// GUESSED NAMES
+#define k_ZHEISTLOOKOUT_INPUT_CENTERED 0
+#define k_ZHEISTLOOKOUT_INPUT_RIGHT 1
+#define k_ZHEISTLOOKOUT_INPUT_LEFT 2
+#define k_ZHEISTLOOKOUT_INPUT_UP 3
+#define k_ZHEISTLOOKOUT_INPUT_DOWN 4
+
 class zHeistLookoutPoint : public zTriggerInteraction
 {
 public:

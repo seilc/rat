@@ -17,7 +17,7 @@ void zMiniGamePickupController::Setup(xGroup* inGroup, F32 spawnTime, F32 showTi
 
     if (resetTypes)
         typeCount = 0;
-    state = 0;
+    state = k_ZMINIGAMEPICKUP_STATE_WAITING;
 }
 
 void zMiniGamePickupController::SetAvailablePickup(S32 idx)
@@ -46,18 +46,18 @@ void zMiniGamePickupController::SetAvailablePickup(S32 idx)
 void zMiniGamePickupController::Update(F32 dt)
 {
     switch (state) {
-    case 0:
+    case k_ZMINIGAMEPICKUP_STATE_WAITING:
         currentSpawnTime -= dt;
         if (currentSpawnTime <= 0.0f) {
             currentShowTime = initialShowTime;
-            state = 1;
+            state = k_ZMINIGAMEPICKUP_STATE_SHOWING;
             SetAvailablePickup(GetRandomType());
         }
         break;
-    case 1:
+    case k_ZMINIGAMEPICKUP_STATE_SHOWING:
         currentShowTime -= dt;
         if (currentShowTime <= 0.0f) {
-            state = 0;
+            state = k_ZMINIGAMEPICKUP_STATE_WAITING;
             currentSpawnTime = initialSpawnTime;
         }
         break;
@@ -78,12 +78,12 @@ void zMiniGamePickupController::AddType(S32 id, F32 likelyhood, F32 activeTime, 
 void zMiniGamePickupController::Reset()
 {
     currentSpawnTime = initialSpawnTime;
-    state = 0;
+    state = k_ZMINIGAMEPICKUP_STATE_WAITING;
 }
 
 void zMiniGamePickupController::Render()
 {
-    if (state == 1) {
+    if (state == k_ZMINIGAMEPICKUP_STATE_SHOWING) {
         if (available.modelInstance) {
             xMat4x3Copy((xMat4x3*)available.modelInstance->Mat, &available.position);
             xModelBucket_Add(available.modelInstance, true);
@@ -114,12 +114,12 @@ S32 zMiniGamePickupController::GetRandomType()
 
 bool zMiniGamePickupController::Test(xVec3* pos, F32 radius, S32* availableIdx)
 {
-    if (state == 1) {
+    if (state == k_ZMINIGAMEPICKUP_STATE_SHOWING) {
         F32 dist = pos->Distance(available.position.pos);
         if (dist <= radius) {
             zMiniGamePickupType* testType = &type[available.idx];
             *availableIdx = testType->id;
-            state = 0;
+            state = k_ZMINIGAMEPICKUP_STATE_WAITING;
             currentSpawnTime = initialSpawnTime;
 
             if (testType->soundID) {

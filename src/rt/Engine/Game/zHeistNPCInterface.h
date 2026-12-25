@@ -56,6 +56,24 @@ protected:
     S32 viewBlockerArrayIdx;
 };
 
+// zHeistNPCDetectorEnemyInterface::detectionState
+// GUESSED NAMES
+#define k_ZHEISTNPC_STATE_IDLE 0
+#define k_ZHEISTNPC_STATE_PATROL_FORWARD 1
+#define k_ZHEISTNPC_STATE_PATROL_BACKWARD 2
+#define k_ZHEISTNPC_STATE_ALERTED 3
+#define k_ZHEISTNPC_STATE_DETECTED_PLAYER 4
+#define k_ZHEISTNPC_STATE_GOTO_GANG_MEMBER 5
+#define k_ZHEISTNPC_STATE_AT_GANG_MEMBER 6
+#define k_ZHEISTNPC_STATE_GOTO_DISTRACTION 7
+#define k_ZHEISTNPC_STATE_DISTRACTED 8
+
+// zHeistNPCDetectorEnemyInterface::Detect
+// GUESSED NAMES
+#define k_ZHEISTNPC_DETECT_DETECTED 0
+#define k_ZHEISTNPC_DETECT_ALERTED 1
+#define k_ZHEISTNPC_DETECT_NONE 2
+
 class zHeistNPCDetectorEnemyInterface : public xBase
 {
 public:
@@ -77,7 +95,7 @@ public:
     static void SetDetectorEnemyInterfaceManager(zHeistNPCDetectorEnemyInterfaceManager* inMgr) { detectorEnemyInterfaceManager = inMgr; }
     S32 GetInterfaceArrayIdx() { return interfaceArrayIdx; }
     bool DetectionEnabled() { return privateFlags.detectionEnabled; }
-    bool CanDetect() { return detectionState <= 2 && privateFlags.detectionEnabled; }
+    bool CanDetect() { return detectionState <= k_ZHEISTNPC_STATE_PATROL_BACKWARD && privateFlags.detectionEnabled; }
 
 protected:
     static zHeistNPCDetectorEnemyInterfaceManager* detectorEnemyInterfaceManager;
@@ -125,6 +143,12 @@ protected:
     zHeistNPCDetectorViewBlocker** viewBlockerArray;
 };
 
+// zHeistGangMemberPrototypeNavData::direction
+// GUESSED NAMES
+#define k_ZHEISTGANG_DIRECTION_FORWARD 0
+#define k_ZHEISTGANG_DIRECTION_BACKWARD 1
+#define k_ZHEISTGANG_DIRECTION_NONE 2
+
 struct zHeistGangMemberPrototypeNavData
 {
     void Reset();
@@ -138,6 +162,16 @@ private:
     S32 currentMovePointIdx;
     S32 direction;
 };
+
+// zHeistGangMemberInterface::actionType
+// GUESSED NAMES
+#define k_ZHEISTGANG_ACTION_MOVING 0
+#define k_ZHEISTGANG_ACTION_PAUSED 1
+#define k_ZHEISTGANG_ACTION_STOPPED 2
+#define k_ZHEISTGANG_ACTION_DETECTED 3
+#define k_ZHEISTGANG_ACTION_CAUGHT 4
+#define k_ZHEISTGANG_ACTION_RETREATING 5
+#define k_ZHEISTGANG_ACTION_WAITING 6
 
 class zHeistGangMemberInterface : public xBase
 {

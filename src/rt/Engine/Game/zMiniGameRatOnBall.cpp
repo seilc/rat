@@ -67,9 +67,9 @@ void zMiniGameRatOnBall::StageSetup(U32 stageID, bool resetTypes)
     stageTimer = currentStage->timeLimit;
 
     if (xrand_RandomInt32() & 1)
-        tiltState = 0;
+        tiltState = k_ZRATONBALL_TILT_NEGATIVE;
     else
-        tiltState = 2;
+        tiltState = k_ZRATONBALL_TILT_POSITIVE;
     tiltTimer = 7.0f;
     zT = 0.0f;
     activeSlices = NUM_ONION_SLICES;
@@ -105,13 +105,13 @@ void zMiniGameRatOnBall::SceneSetup()
     uiYouLose = (zUIImage*)zSceneFindObject(xStrHash("UI_LOST"));
     StageSetup(gameConfig->firstStageID, true);
 
-    pickups.AddType(0, 0.5f, 0.0f, xStrHash("PU_life_mg"), xStrHash("SND_CHEESE"));
-    pickups.AddType(1, 0.5f, 5.0f, xStrHash("PU_accelerate_mg"), xStrHash("SND_CHILI"));
-    pickups.AddType(2, 0.5f, 5.0f, xStrHash("PU_freeze_mg"), xStrHash("SND_ICE"));
-    pickups.AddType(3, 0.5f, 5.0f, xStrHash("PU_turbo_mg"), xStrHash("SND_TURBO"));
-    pickups.AddType(4, 0.5f, 5.0f, xStrHash("PU_decelerate_mg"), xStrHash("SND_BANANA"));
-    pickups.AddType(5, 0.5f, 5.0f, xStrHash("PU_freeze_trap_mg"), xStrHash("SND_TRAP"));
-    pickups.AddType(6, 0.5f, 5.0f, xStrHash("PU_noturbo_mg"), xStrHash("SND_ROCKET"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_LIFE, 0.5f, 0.0f, xStrHash("PU_life_mg"), xStrHash("SND_CHEESE"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_ACCELERATE, 0.5f, 5.0f, xStrHash("PU_accelerate_mg"), xStrHash("SND_CHILI"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_FREEZE, 0.5f, 5.0f, xStrHash("PU_freeze_mg"), xStrHash("SND_ICE"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_TURBO, 0.5f, 5.0f, xStrHash("PU_turbo_mg"), xStrHash("SND_TURBO"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_DECELERATE, 0.5f, 5.0f, xStrHash("PU_decelerate_mg"), xStrHash("SND_BANANA"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_FREEZE_TRAP, 0.5f, 5.0f, xStrHash("PU_freeze_trap_mg"), xStrHash("SND_TRAP"));
+    pickups.AddType(k_ZRATONBALL_PICKUP_NO_TURBO, 0.5f, 5.0f, xStrHash("PU_noturbo_mg"), xStrHash("SND_ROCKET"));
 
     xASSERT_L(132, CURPLAYERS.size() == 4);
     ((zMiniGameRatOnBallPlayer*)CURPLAYERS[0])->SceneSetupUI("UI_P1_");
@@ -319,17 +319,17 @@ void zMiniGameRatOnBall::TiltStageUpdate(F32 dt)
 
     F32 accel = dt * ZTACCEL;
     switch (tiltState) {
-    case 0:
+    case k_ZRATONBALL_TILT_NEGATIVE:
         zT -= accel;
         if (zT < -1.0f)
             zT = -1.0f;
         break;
 
-    case 1:
+    case k_ZRATONBALL_TILT_LEVEL:
         zT += -(accel * zT);
         break;
 
-    case 2:
+    case k_ZRATONBALL_TILT_POSITIVE:
         zT += accel;
         if (zT > 1.0f)
             zT = 1.0f;
@@ -564,16 +564,16 @@ void zMiniGameRatOnBall::GamePlayUpdate(F32 dt)
 #endif
 
     switch (currentStage->stageType) {
-    case 0:
+    case k_ZRATONBALL_STAGE_PLAIN:
         break;
 
-    case 1:
+    case k_ZRATONBALL_STAGE_TILT:
         TiltStageUpdate(dt);
         break;
-    case 2:
+    case k_ZRATONBALL_STAGE_DROP:
         DropStageUpdate(dt);
         break;
-    case 3:
+    case k_ZRATONBALL_STAGE_TILT_DROP:
         TiltStageUpdate(dt);
         DropStageUpdate(dt);
         break;
@@ -622,7 +622,7 @@ void zMiniGameRatOnBall::GamePlayUpdate(F32 dt)
         xASSERT_L(814, stageWinner);
         stageWinner->StageWon();
         if (TestGameWinConditions(dt)) {
-            stageEndState = 1;
+            stageEndState = k_ZRATONBALL_END_GAME_WON;
             SwitchGameState(GAMESTATE_STAGE_END);
         } else {
             if (currentStage->nextStageID)
@@ -630,13 +630,13 @@ void zMiniGameRatOnBall::GamePlayUpdate(F32 dt)
             else
                 stageEndSetupStage = currentStage->id;
 
-            stageEndState = 0;
+            stageEndState = k_ZRATONBALL_END_STAGE_WON;
             SwitchGameState(GAMESTATE_STAGE_END);
         }
     }
     else if (TestStageLoseConditions(dt)) {
         stageEndSetupStage = gameConfig->firstStageID;
-        stageEndState = 2;
+        stageEndState = k_ZRATONBALL_END_STAGE_LOST;
         SwitchGameState(GAMESTATE_STAGE_END);
 
         for (S32 i = 0; i < CURPLAYERS.size(); i++) {
@@ -650,15 +650,15 @@ void zMiniGameRatOnBall::StageEndEnter()
     stageEndTimer = 5.0f;
 
     switch (stageEndState) {
-    case 0:
+    case k_ZRATONBALL_END_STAGE_WON:
         stageWinner->DisplayWinnerIcon(true);
         break;
 
-    case 1:
+    case k_ZRATONBALL_END_GAME_WON:
         stageWinner->DisplayWinnerIcon(true);
         break;
 
-    case 2:
+    case k_ZRATONBALL_END_STAGE_LOST:
         xASSERT_L(866, uiYouLose);
         zEntEvent(uiYouLose, eEventVisible);
         break;
@@ -693,15 +693,15 @@ void zMiniGameRatOnBall::StageEndUpdate(F32 dt)
     stageEndTimer -= dt;
     if (stageEndTimer <= 0.0f) {
         switch (stageEndState) {
-        case 0:
+        case k_ZRATONBALL_END_STAGE_WON:
             SwitchGameState(GAMESTATE_STAGE_START);
             break;
 
-        case 1:
+        case k_ZRATONBALL_END_GAME_WON:
             SwitchGameState(GAMESTATE_GAME_END);
             break;
 
-        case 2:
+        case k_ZRATONBALL_END_STAGE_LOST:
             SwitchGameState(GAMESTATE_GAME_END);
             break;
 

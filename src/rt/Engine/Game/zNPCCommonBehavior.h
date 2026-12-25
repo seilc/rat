@@ -62,6 +62,13 @@ public:
     virtual bool EscapeNoEnterTransitionAllowable() { return false; }
 };
 
+// zNPCCommonMoveToTransient::movingState
+// GUESSED NAMES
+#define k_ZNPCMOVETO_STATE_MOVING 0
+#define k_ZNPCMOVETO_STATE_FACING 1
+#define k_ZNPCMOVETO_STATE_ARRIVED 2
+#define k_ZNPCMOVETO_STATE_DONE 3
+
 class zNPCCommonMoveToTransient : public zNPCMove
 {
 public:

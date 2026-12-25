@@ -165,35 +165,35 @@ void zHeistLookoutPoint::HandleInput(zPad* currPad, F32 dt)
     }
 
     switch (xInputState) {
-    case 0:
+    case k_ZHEISTLOOKOUT_INPUT_CENTERED:
         if (rotAngle < 0.0f) {
-            xInputState = 1;
+            xInputState = k_ZHEISTLOOKOUT_INPUT_RIGHT;
             zEntEvent(eventReciever, eEventHeistLookoutRight);
         }
         else if (rotAngle > 0.0f) {
-            xInputState = 2;
+            xInputState = k_ZHEISTLOOKOUT_INPUT_LEFT;
             zEntEvent(eventReciever, eEventHeistLookoutLeft);
         }
         break;
 
-    case 1:
+    case k_ZHEISTLOOKOUT_INPUT_RIGHT:
         if (rotAngle == 0.0f) {
-            xInputState = 0;
+            xInputState = k_ZHEISTLOOKOUT_INPUT_CENTERED;
             zEntEvent(eventReciever, eEventHeistLookoutXCentered);
         }
         else if (rotAngle > 0.0f) {
-            xInputState = 2;
+            xInputState = k_ZHEISTLOOKOUT_INPUT_LEFT;
             zEntEvent(eventReciever, eEventHeistLookoutLeft);
         }
         break;
 
-    case 2:
+    case k_ZHEISTLOOKOUT_INPUT_LEFT:
         if (rotAngle == 0.0f) {
-            xInputState = 0;
+            xInputState = k_ZHEISTLOOKOUT_INPUT_CENTERED;
             zEntEvent(eventReciever, eEventHeistLookoutXCentered);
         }
         else if (rotAngle < 0.0f) {
-            xInputState = 1;
+            xInputState = k_ZHEISTLOOKOUT_INPUT_RIGHT;
             zEntEvent(eventReciever, eEventHeistLookoutRight);
         }
         break;
@@ -220,35 +220,35 @@ void zHeistLookoutPoint::HandleInput(zPad* currPad, F32 dt)
     }
 
     switch (yInputState) {
-    case 0:
+    case k_ZHEISTLOOKOUT_INPUT_CENTERED:
         if (rotAngle > 0.0f) {
-            yInputState = 4;
+            yInputState = k_ZHEISTLOOKOUT_INPUT_DOWN;
             zEntEvent(eventReciever, eEventHeistLookoutDown);
         }
         else if (rotAngle < 0.0f) {
-            yInputState = 3;
+            yInputState = k_ZHEISTLOOKOUT_INPUT_UP;
             zEntEvent(eventReciever, eEventHeistLookoutUp);
         }
         break;
 
-    case 4:
+    case k_ZHEISTLOOKOUT_INPUT_DOWN:
         if (rotAngle == 0.0f) {
-            yInputState = 0;
+            yInputState = k_ZHEISTLOOKOUT_INPUT_CENTERED;
             zEntEvent(eventReciever, eEventHeistLookoutYCentered);
         }
         else if (rotAngle < 0.0f) {
-            yInputState = 3;
+            yInputState = k_ZHEISTLOOKOUT_INPUT_UP;
             zEntEvent(eventReciever, eEventHeistLookoutUp);
         }
         break;
 
-    case 3:
+    case k_ZHEISTLOOKOUT_INPUT_UP:
         if (rotAngle == 0.0f) {
-            yInputState = 0;
+            yInputState = k_ZHEISTLOOKOUT_INPUT_CENTERED;
             zEntEvent(eventReciever, eEventHeistLookoutYCentered);
         }
         else if (rotAngle > 0.0f) {
-            yInputState = 4;
+            yInputState = k_ZHEISTLOOKOUT_INPUT_DOWN;
             zEntEvent(eventReciever, eEventHeistLookoutDown);
         }
         break;
@@ -282,8 +282,8 @@ void zHeistLookoutPoint::Start(zCommonPlayer* player)
         heistManager->BeginInteraction(this);
 
         timeInInteraction = 0.0f;
-        xInputState = 0;
-        yInputState = 0;
+        xInputState = k_ZHEISTLOOKOUT_INPUT_CENTERED;
+        yInputState = k_ZHEISTLOOKOUT_INPUT_CENTERED;
 
         zEntEvent(eventReciever, eEventHeistLookoutStart);
         zEntEvent(this, eEventHeistLookoutStart);

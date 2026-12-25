@@ -254,14 +254,14 @@ void zMiniGamePufferoidsPlayer::ApplyPickup(S32 applyPickup, F32 activeTime)
         return;
 
     switch (applyPickup) {
-    case 0:
+    case k_ZPUFFEROIDS_PICKUP_LIFE:
         xASSERT_L(308, activeTime <= 0.f);
         lives++;
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case k_ZPUFFEROIDS_PICKUP_LONG_RANGE:
+    case k_ZPUFFEROIDS_PICKUP_TRIPLE_SHOT:
+    case k_ZPUFFEROIDS_PICKUP_POWER_SHOT:
+    case k_ZPUFFEROIDS_PICKUP_SHIELD:
         xASSERT_L(317, activeTime > 0.f);
         activePickupType = applyPickup;
         activePickupTimer = activeTime;
@@ -273,18 +273,18 @@ void zMiniGamePufferoidsPlayer::ApplyPickup(S32 applyPickup, F32 activeTime)
 
 void zMiniGamePufferoidsPlayer::HitByPuff()
 {
-    if (GetActivePickup() == 4)
+    if (GetActivePickup() == k_ZPUFFEROIDS_PICKUP_SHIELD)
         return;
-    if (state != 0)
+    if (state != k_ZPUFFEROIDS_PLAYER_ACTIVE)
         return;
     lives--;
     if (lives > 0) {
         fellTimer = 3.0f;
-        state = 1;
+        state = k_ZPUFFEROIDS_PLAYER_FELL;
         xMat3x3Copy(&restoreMat, &frame->mat);
         trip = true;
     } else
-        state = 3;
+        state = k_ZPUFFEROIDS_PLAYER_DEAD;
 }
 
 zMiniGamePufferoidsShot* zMiniGamePufferoidsPlayer::GetFreeShot()
@@ -304,18 +304,18 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
     zMiniGamePlayer::Update(dt);
 
     switch (state) {
-    case 2:
+    case k_ZPUFFEROIDS_PLAYER_INVINCIBLE:
         invincibleTimer -= dt;
         if (invincibleTimer <= 0.0f)
-            state = 0;
-    case 0:
+            state = k_ZPUFFEROIDS_PLAYER_ACTIVE;
+    case k_ZPUFFEROIDS_PLAYER_ACTIVE:
         Update_Control();
         UpdateOrientation(dt);
         UpdatePosition(dt);
         if (IsActionButtonPressed()) {
-            S32 power = GetActivePickup() == 3 ? 2 : 1;
-            bool longRange = GetActivePickup() == 1;
-            S32 numShots = GetActivePickup() == 2 ? 3 : 1;
+            S32 power = GetActivePickup() == k_ZPUFFEROIDS_PICKUP_POWER_SHOT ? 2 : 1;
+            bool longRange = GetActivePickup() == k_ZPUFFEROIDS_PICKUP_LONG_RANGE;
+            S32 numShots = GetActivePickup() == k_ZPUFFEROIDS_PICKUP_TRIPLE_SHOT ? 3 : 1;
 
             for (S32 j = 0; j < numShots; j++) {
                 zMiniGamePufferoidsShot* freeShot = GetFreeShot();
@@ -329,7 +329,7 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
                 shots[i].Update(dt);
         }
         break;
-    case 1:
+    case k_ZPUFFEROIDS_PLAYER_FELL:
         if (trip) {
             xMat3x3LMulRotX(&frame->mat, &frame->mat, M_PI_2);
             trip = false;
@@ -337,14 +337,14 @@ void zMiniGamePufferoidsPlayer::Update(F32 dt)
 
         fellTimer -= dt;
         if (fellTimer <= 0.0f) {
-            state = 2;
+            state = k_ZPUFFEROIDS_PLAYER_INVINCIBLE;
             invincibleTimer = 2.0f;
             skipRender = false;
             skipCounter = 0;
             xMat3x3Copy(&frame->mat, &restoreMat);
         }
         break;
-    case 3:
+    case k_ZPUFFEROIDS_PLAYER_DEAD:
         return;
     default: break;
     }
@@ -361,7 +361,7 @@ void zMiniGamePufferoidsPlayer::Render()
         return;
 
     switch (state) {
-    case 2:
+    case k_ZPUFFEROIDS_PLAYER_INVINCIBLE:
         skipCounter++;
         if (skipCounter >= 3) {
             skipCounter = 0;
@@ -370,11 +370,11 @@ void zMiniGamePufferoidsPlayer::Render()
 
         if (skipRender)
             break;
-    case 0:
-    case 1:
+    case k_ZPUFFEROIDS_PLAYER_ACTIVE:
+    case k_ZPUFFEROIDS_PLAYER_FELL:
         xEntRender(this);
         break;
-    case 3:
+    case k_ZPUFFEROIDS_PLAYER_DEAD:
         return;
     }
 
@@ -395,7 +395,7 @@ void zMiniGamePufferoidsPlayer::Reset()
     zMiniGamePlayer::Reset();
     invincibleTimer = 0.0f;
     score = 0;
-    state = 0;
+    state = k_ZPUFFEROIDS_PLAYER_ACTIVE;
 }
 
 void zMiniGamePufferoidsPlayer::Exit()

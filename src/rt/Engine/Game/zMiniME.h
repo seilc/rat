@@ -18,6 +18,12 @@ struct curve_node
     F32 val;
 };
 
+// zMinigameActionBase::type
+// GUESSED NAMES
+#define k_ZMINIGAMEACTION_TYPE_EVENT 0
+#define k_ZMINIGAMEACTION_TYPE_INPUT 1
+#define k_ZMINIGAMEACTION_TYPE_TEXT 2
+
 struct zMinigameActionBase
 {
     S32 type;
@@ -31,6 +37,18 @@ struct zMinigameEvent : zMinigameActionBase
     U32 event;
     F32 params[4];
 };
+
+// zMinigameInput::input
+// GUESSED NAMES
+#define k_ZMINIGAMEINPUT_PRESS_A 1
+#define k_ZMINIGAMEINPUT_PRESS_B 2
+#define k_ZMINIGAMEINPUT_PRESS_C 3
+#define k_ZMINIGAMEINPUT_PRESS_D 4
+#define k_ZMINIGAMEINPUT_PRESS_L1 5
+#define k_ZMINIGAMEINPUT_PRESS_R1 6
+#define k_ZMINIGAMEINPUT_PRESS_L2 7
+#define k_ZMINIGAMEINPUT_PRESS_R2 8
+#define k_ZMINIGAMEINPUT_STIR 9
 
 // zMinigameInput::flags
 // GUESSED NAMES
@@ -59,6 +77,10 @@ typedef union _zMinigameActions
     zMinigameInput input;
     zMinigameText text;
 } zMinigameActions; // GUESSED NAME
+
+// zMinigame::type
+// GUESSED NAMES
+#define k_ZMINIGAME_TYPE_DDR 0
 
 class zMinigame
 {

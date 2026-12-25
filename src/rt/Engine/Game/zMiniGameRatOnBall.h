@@ -10,6 +10,13 @@ struct xEnt;
 class zUIImage;
 class zMiniGameRatOnBallPlayer;
 
+// zMiniGameAssetRatOnBallStage::stageType
+// GUESSED NAMES
+#define k_ZRATONBALL_STAGE_PLAIN 0
+#define k_ZRATONBALL_STAGE_TILT 1
+#define k_ZRATONBALL_STAGE_DROP 2
+#define k_ZRATONBALL_STAGE_TILT_DROP 3
+
 struct zMiniGameAssetRatOnBallStage : zMiniGameAsset
 {
     F32 timeLimit;
@@ -41,6 +48,18 @@ struct zMiniGameOnion
     F32 stateTimer;
     xEnt* ent;
 };
+
+// zMiniGameRatOnBall::tiltState
+// GUESSED NAMES
+#define k_ZRATONBALL_TILT_NEGATIVE 0
+#define k_ZRATONBALL_TILT_LEVEL 1
+#define k_ZRATONBALL_TILT_POSITIVE 2
+
+// zMiniGameRatOnBall::stageEndState
+// GUESSED NAMES
+#define k_ZRATONBALL_END_STAGE_WON 0
+#define k_ZRATONBALL_END_GAME_WON 1
+#define k_ZRATONBALL_END_STAGE_LOST 2
 
 class zMiniGameRatOnBall : public zMiniGameBase
 {

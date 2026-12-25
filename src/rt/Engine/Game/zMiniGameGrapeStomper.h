@@ -11,6 +11,12 @@ struct ztextbox;
 class zUIImage;
 class ResultScreen;
 
+// zMiniGameAssetGrapeStomper::controlType
+// GUESSED NAMES
+#define k_ZGRAPESTOMPER_CONTROL_MASH 0
+#define k_ZGRAPESTOMPER_CONTROL_WAGGLE 1
+#define k_ZGRAPESTOMPER_CONTROL_ROTATE 2
+
 struct zMiniGameAssetGrapeStomper : zMiniGameAsset
 {
     enum { VERSION = 1 };
