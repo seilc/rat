@@ -57,24 +57,24 @@ void zLoadingScreen::Init()
         zUI* element = NULL;
         switch (asset->type) {
         case HASH_ui_image:
-            test = RwMallocL(sizeof(zUIImage), rwMEMHINTDUR_NADURATION, 85);
+            test = RwMalloc_L(sizeof(zUIImage), rwMEMHINTDUR_NADURATION, 85);
             element = (zUIImage*)test;
             xASSERT_L(87, reinterpret_cast<U32>( test ) == reinterpret_cast<U32>( element ));
             memset(element, 0, sizeof(zUIImage));
             zUIImage_Init(*element, *asset, size);
             break;
         case HASH_ui_box:
-            element = (zUI*)RwMallocL(sizeof(zUIBox), rwMEMHINTDUR_NADURATION, 94);
+            element = (zUI*)RwMalloc_L(sizeof(zUIBox), rwMEMHINTDUR_NADURATION, 94);
             memset(element, 0, sizeof(zUIBox));
             zUIBox_Init(*element, *asset, size);
             break;
         case HASH_ui_text:
-            element = (zUI*)RwMallocL(sizeof(zUIText), rwMEMHINTDUR_NADURATION, 100);
+            element = (zUI*)RwMalloc_L(sizeof(zUIText), rwMEMHINTDUR_NADURATION, 100);
             memset(element, 0, sizeof(zUIText));
             zUIText_Init(*element, *asset, size);
             break;
         case HASH_ui_controller:
-            element = (zUI*)RwMallocL(sizeof(zUIController), rwMEMHINTDUR_NADURATION, 106);
+            element = (zUI*)RwMalloc_L(sizeof(zUIController), rwMEMHINTDUR_NADURATION, 106);
             memset(element, 0, sizeof(zUIController));
             zUIController_Init(*element, *asset, size);
             break;
@@ -138,7 +138,7 @@ void zLoadingScreen::Exit()
 void* zLoadingScreen::CustomAllocate(U32 size)
 {
     xASSERT_L(214, allocationCount < MAX_ALLOCATION);
-    allocations[allocationCount] = RwMallocL(size, rwMEMHINTDUR_NADURATION, 215);
+    allocations[allocationCount] = RwMalloc_L(size, rwMEMHINTDUR_NADURATION, 215);
     return allocations[allocationCount++];
 }
 

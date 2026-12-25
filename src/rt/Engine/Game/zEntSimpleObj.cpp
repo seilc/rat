@@ -105,7 +105,7 @@ void zEntSimpleObj_MgrInit(zEntSimpleObj** entList, U32 entCount)
     U32 reactiveExtras = zReactiveCountExtraModels(entList, entCount);
 
     U32 modelsRequired = entCount + reactiveExtras;
-    zEntSimpleObj** tempEntList = (zEntSimpleObj**)RwMallocL(modelsRequired * sizeof(zEntSimpleObj*), rwMEMHINTDUR_NADURATION, 172);
+    zEntSimpleObj** tempEntList = (zEntSimpleObj**)RwMalloc_L(modelsRequired * sizeof(zEntSimpleObj*), rwMEMHINTDUR_NADURATION, 172);
     xASSERT_L(174, entCount == 0 || tempEntList);
     U32 tempEntCount = 0, custEntCount = 0;
 

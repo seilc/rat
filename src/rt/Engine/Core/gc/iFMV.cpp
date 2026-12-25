@@ -38,13 +38,13 @@ static void* BigMovieAlloc(U32 uNumBytes)
         if (uNumBytes <= amt) {
             addr = iARAMTmpMalloc('ANIM', uNumBytes);
             if ((U32)addr == 0xBEEEEEEF)
-                addr = RwMallocL(uNumBytes, rwMEMHINTDUR_NADURATION, 85);
+                addr = RwMalloc_L(uNumBytes, rwMEMHINTDUR_NADURATION, 85);
             else
                 amt -= uNumBytes;
         } else
-            addr = RwMallocL(uNumBytes, rwMEMHINTDUR_NADURATION, 93);
+            addr = RwMalloc_L(uNumBytes, rwMEMHINTDUR_NADURATION, 93);
     } else {
-        addr = RwMallocL(uNumBytes, rwMEMHINTDUR_NADURATION, 95);
+        addr = RwMalloc_L(uNumBytes, rwMEMHINTDUR_NADURATION, 95);
     }
 
     return addr;

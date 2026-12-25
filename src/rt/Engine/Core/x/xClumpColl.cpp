@@ -171,7 +171,7 @@ xClumpCollBSPTree* xClumpColl_StaticBufferInit(void* data, U32)
     xASSERT_L(368, magicTag == xCLUMPCOLL_MAGIC || magicTag == xCLUMPCOLL_MAGICSWAP);
 #endif
 
-    tree = (xClumpCollBSPTree*)RwMallocL(sizeof(xClumpCollBSPTree), rwMEMHINTDUR_NADURATION, 372);
+    tree = (xClumpCollBSPTree*)RwMalloc_L(sizeof(xClumpCollBSPTree), rwMEMHINTDUR_NADURATION, 372);
 
     if (numBranchNodes) {
         tree->branchNodes = (xClumpCollBSPBranchNode*)(header + 3);

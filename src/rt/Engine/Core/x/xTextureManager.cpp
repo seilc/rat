@@ -286,7 +286,7 @@ void xTextureManager::reload(xTextureHandle* pHandle)
     }
 
     pNode->state = xInternalTextureNode::LOADING;
-    pNode->pAssetMemory = RwMallocL(size, rwMEMHINTDUR_NADURATION, 450);
+    pNode->pAssetMemory = RwMalloc_L(size, rwMEMHINTDUR_NADURATION, 450);
     xASSERT_L(452, pNode->pAssetMemory);
     if (!pNode->pAssetMemory) {
         return;

@@ -103,7 +103,7 @@ void xSndMgr_ParseINI(xIniFile* ini)
             xASSERT_L(197, ctl->count == 0);
             xASSERT_L(198, ctl->ids == NULL);
             ctl->count = xStrTokCount(str, " ,", NULL);
-            ctl->ids = (U32*)RwMallocL(ctl->count * sizeof(U32), rwMEMHINTDUR_NADURATION, 200);
+            ctl->ids = (U32*)RwMalloc_L(ctl->count * sizeof(U32), rwMEMHINTDUR_NADURATION, 200);
             char local_str[1024];
             strcpy(local_str, str);
             char* tok = strtok(local_str, " ,");

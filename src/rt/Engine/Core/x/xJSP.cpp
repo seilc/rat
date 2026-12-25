@@ -135,7 +135,7 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
     iAsyncLockRW();
 
     if (!*jsp) {
-        hdr = (xJSPHeaderEx*)RwMallocL(sizeof(xJSPHeaderEx), rwMEMHINTDUR_NADURATION, 371);
+        hdr = (xJSPHeaderEx*)RwMalloc_L(sizeof(xJSPHeaderEx), rwMEMHINTDUR_NADURATION, 371);
         *jsp = hdr;
         xASSERT_L(373, *jsp);
         memset(hdr, 0, sizeof(xJSPHeaderEx));
@@ -189,7 +189,7 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
                     data = (U32*)data + 1;
                     hdr->stripVecList = (RwV3d*)data;
                     sAtomicStartCount = RpClumpGetNumAtomics(hdr->clump);
-                    sAtomicStartVert = (RwV3d**)RwMallocL(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION, 446);
+                    sAtomicStartVert = (RwV3d**)RwMalloc_L(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION, 446);
                     RwV3d* currVec = hdr->stripVecList;
                     RpClumpForAllAtomics(hdr->clump, AddAtomicPrecalcedVertCB, &currVec);
                 }
@@ -200,8 +200,8 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
                 sAtomicStartCount = 0;
                 RpClumpForAllAtomics(hdr->clump, CountAtomicCB, &hdr->stripVecCount);
 
-                hdr->stripVecList = (RwV3d*)RwMallocL(hdr->stripVecCount * sizeof(RwV3d), rwMEMHINTDUR_NADURATION, 459);
-                sAtomicStartVert = (RwV3d**)RwMallocL(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION, 460);
+                hdr->stripVecList = (RwV3d*)RwMalloc_L(hdr->stripVecCount * sizeof(RwV3d), rwMEMHINTDUR_NADURATION, 459);
+                sAtomicStartVert = (RwV3d**)RwMalloc_L(sAtomicStartCount * sizeof(RwV3d*), rwMEMHINTDUR_NADURATION, 460);
                 RwV3d* currVec = hdr->stripVecList;
                 RpClumpForAllAtomics(hdr->clump, AddAtomicCB, &currVec);
             }
@@ -221,7 +221,7 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
             hdr->jspNodeList = (xJSPNodeInfo*)(tmphdr + 1);
 
             xJSPNodeTree* tmpNodeTree = (xJSPNodeTree*)(hdr->jspNodeList + hdr->jspNodeCount);
-            hdr->nodetree = (xJSPNodeTree*)RwMallocL(sizeof(xJSPNodeTree), rwMEMHINTDUR_NADURATION, 490);
+            hdr->nodetree = (xJSPNodeTree*)RwMalloc_L(sizeof(xJSPNodeTree), rwMEMHINTDUR_NADURATION, 490);
             *hdr->nodetree = *tmpNodeTree;
             hdr->nodetree->branchNodes = (xJSPNodeTreeBranch*)(tmpNodeTree + 1);
             hdr->nodetree->leafNodes = (xJSPNodeTreeLeaf*)(hdr->nodetree->branchNodes + hdr->nodetree->numBranchNodes);
@@ -282,7 +282,7 @@ void xJSP_MultiStreamRead(void* data, U32 size, xJSPHeader** jsp, U32 assetID)
         } else {
             S32 i, atomCount = RpClumpGetNumAtomics(clump);
             if (atomCount) {
-                RpAtomic** atomList = (RpAtomic**)RwMallocL(atomCount * sizeof(RpAtomic*), rwMEMHINTDUR_NADURATION, 568);
+                RpAtomic** atomList = (RpAtomic**)RwMalloc_L(atomCount * sizeof(RpAtomic*), rwMEMHINTDUR_NADURATION, 568);
                 RpAtomic** atomCurr = atomList;
                 xASSERT_L(570, atomList);
                 RpClumpForAllAtomics(clump, ListAtomicCB, &atomCurr);
@@ -340,7 +340,7 @@ void xJSP_Destroy(xJSPHeader* jsp)
 
 static void xJSPNodeLightBuild(xJSPHeader* jsp)
 {
-    jsp->nodelight = (xJSPNodeLight*)RwMallocL(jsp->jspNodeCount * sizeof(xJSPNodeLight), rwMEMHINTDUR_NADURATION, 651);
+    jsp->nodelight = (xJSPNodeLight*)RwMalloc_L(jsp->jspNodeCount * sizeof(xJSPNodeLight), rwMEMHINTDUR_NADURATION, 651);
     memset(jsp->nodelight, 0, jsp->jspNodeCount * sizeof(xJSPNodeLight));
     xJSPNodeLight* nlight;
     RwLLLink* cur;
@@ -511,12 +511,12 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
     if (!atomCount) {
         return NULL;
     }
-    RpAtomic** atomList = (RpAtomic**)RwMallocL(atomCount * sizeof(RpAtomic*), rwMEMHINTDUR_NADURATION, 914);
+    RpAtomic** atomList = (RpAtomic**)RwMalloc_L(atomCount * sizeof(RpAtomic*), rwMEMHINTDUR_NADURATION, 914);
     RpAtomic** atomCurr = atomList;
     xASSERT_L(916, atomList);
     RpClumpForAllAtomics(clump, ListAtomicCB, &atomCurr);
 
-    xJSPNodeTreeLeaf* tleaf = (xJSPNodeTreeLeaf*)RwMallocL(atomCount * sizeof(xJSPNodeTreeLeaf), rwMEMHINTDUR_NADURATION, 920);
+    xJSPNodeTreeLeaf* tleaf = (xJSPNodeTreeLeaf*)RwMalloc_L(atomCount * sizeof(xJSPNodeTreeLeaf), rwMEMHINTDUR_NADURATION, 920);
     atomCurr = atomList;
     for (i = 0; i < atomCount; i++) {
         RpGeometry* geom = (*atomCurr)->geometry;
@@ -540,12 +540,12 @@ xJSPNodeTree* xJSPNodeTreeBuild(xJSPHeader* jsp)
         atomCurr++;
     }
 
-    sSplitList = (TempSplit*)RwMallocL(atomCount * sizeof(TempSplit), rwMEMHINTDUR_NADURATION, 946);
+    sSplitList = (TempSplit*)RwMalloc_L(atomCount * sizeof(TempSplit), rwMEMHINTDUR_NADURATION, 946);
     sSplitLeaf = tleaf;
     sSplitCurr = sSplitList;
     RecurseSplitJSPNode(tleaf, atomCount, NULL);
 
-    xJSPNodeTree* jntree = (xJSPNodeTree*)RwMallocL(
+    xJSPNodeTree* jntree = (xJSPNodeTree*)RwMalloc_L(
         sizeof(xJSPNodeTree) + atomCount * sizeof(xJSPNodeTreeLeaf) + (sSplitCurr - sSplitList) * sizeof(xJSPNodeTreeBranch), rwMEMHINTDUR_NADURATION, 959);
     jntree->numBranchNodes = sSplitCurr - sSplitList;
     jntree->branchNodes = (xJSPNodeTreeBranch*)(jntree + 1);

@@ -276,7 +276,7 @@ void zFlameEmitter::create_flames(S32 flags)
     if (flames)
         RwFree(flames);
     flames_allocated = flames_size;
-    flames = (zFire::handle*)RwMallocL(flames_allocated * sizeof(zFire::handle), rwMEMHINTDUR_NADURATION, 342);
+    flames = (zFire::handle*)RwMalloc_L(flames_allocated * sizeof(zFire::handle), rwMEMHINTDUR_NADURATION, 342);
 #else
     if (flames_allocated >= 0) {
         if (flames_size > flames_allocated)

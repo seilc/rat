@@ -86,7 +86,7 @@ xUpdateCullMgr* xUpdateCull_Init(void** ent, U32 entCount, xGroup** group, U32 g
     void** tempEnt = NULL;
     U32 tempCount = 0;
     if (entCount > 0) {
-        tempEnt = (void**)RwMallocL(sizeof(void*) * entCount, rwMEMHINTDUR_NADURATION, 124);
+        tempEnt = (void**)RwMalloc_L(sizeof(void*) * entCount, rwMEMHINTDUR_NADURATION, 124);
         for (U32 idx = 0; idx < entCount; idx++) {
             if (!(((xEnt*)ent[idx])->baseFlags & k_XBASE_NO_UPDATE_CULL)) {
                 tempEnt[tempCount++] = ent[idx];
@@ -101,7 +101,7 @@ xUpdateCullMgr* xUpdateCull_Init(void** ent, U32 entCount, xGroup** group, U32 g
     entsInGroups = 0;
     nonEmptyGroups = 0;
 
-    bool* inGroupArray = (bool*)RwMallocL(sizeof(bool) * entCount, rwMEMHINTDUR_NADURATION, 141);
+    bool* inGroupArray = (bool*)RwMalloc_L(sizeof(bool) * entCount, rwMEMHINTDUR_NADURATION, 141);
     memset(inGroupArray, 0, sizeof(bool) * entCount);
 
     for (i = 0; i < groupCount; i++) {

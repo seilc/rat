@@ -126,7 +126,7 @@ void iSndInit()
 
     FSOUND_SetMixer(FSOUND_MIXER_QUALITY_AUTODETECT);
 
-    sSndStaticBuffer = RwMallocL(ISND_STATIC_BUFFER_SIZE, rwMEMHINTDUR_NADURATION, 196);
+    sSndStaticBuffer = RwMalloc_L(ISND_STATIC_BUFFER_SIZE, rwMEMHINTDUR_NADURATION, 196);
     xASSERT_L(197, sSndStaticBuffer != NULL);
     xASSERT_L(201, ((U32)sSndStaticBuffer & 0x0000001F) == 0);
     FSOUND_SetMemorySystem(sSndStaticBuffer, ISND_STATIC_BUFFER_SIZE, NULL, NULL, NULL);

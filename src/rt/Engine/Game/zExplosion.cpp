@@ -1683,7 +1683,7 @@ namespace {
         if (mem) {
             ini = xIniParse((char*)mem, memsize);
             U32 max_sections = ini->NumSections + ARRAY_LENGTH(default_types);
-            sections = (xIniSection*)RwMallocL(max_sections * sizeof(xIniSection), rwMEMHINTDUR_NADURATION, 2130);
+            sections = (xIniSection*)RwMalloc_L(max_sections * sizeof(xIniSection), rwMEMHINTDUR_NADURATION, 2130);
             memset(sections, 0, ARRAY_LENGTH(default_types) * sizeof(xIniSection));
 
             qsort(ini->Sections, ini->NumSections, sizeof(xIniSection), compare_ini_sections);

@@ -388,13 +388,13 @@ void zForceFieldEffect::create_sphere_mesh()
 
 #if DEBUG || RELEASE
     if (debug_malloc) {
-        mesh.verts = (xVec3*)RwMallocL(mesh.verts_size * sizeof(xVec3), rwMEMHINTDUR_NADURATION, 656);
-        mesh.strip_indices = (U16*)RwMallocL(mesh.strip_indices_size * sizeof(U16), rwMEMHINTDUR_NADURATION, 657);
-        mesh.full_heightmap[0] = (F32*)RwMallocL((heightmap_size + 2) * sizeof(F32), rwMEMHINTDUR_NADURATION, 658);
-        mesh.full_heightmap[1] = (F32*)RwMallocL((heightmap_size + 2) * sizeof(F32), rwMEMHINTDUR_NADURATION, 659);
-        mesh.energy_uv = (xVec2*)RwMallocL(mesh.strip_indices_size * sizeof(xVec2), rwMEMHINTDUR_NADURATION, 660);
-        mesh.refract_color = (xColor*)RwMallocL(mesh.strip_indices_size * sizeof(xColor), rwMEMHINTDUR_NADURATION, 661);
-        mesh.cell_width_scale = (F32*)RwMallocL((mesh_rows - 1) * sizeof(F32), rwMEMHINTDUR_NADURATION, 662);
+        mesh.verts = (xVec3*)RwMalloc_L(mesh.verts_size * sizeof(xVec3), rwMEMHINTDUR_NADURATION, 656);
+        mesh.strip_indices = (U16*)RwMalloc_L(mesh.strip_indices_size * sizeof(U16), rwMEMHINTDUR_NADURATION, 657);
+        mesh.full_heightmap[0] = (F32*)RwMalloc_L((heightmap_size + 2) * sizeof(F32), rwMEMHINTDUR_NADURATION, 658);
+        mesh.full_heightmap[1] = (F32*)RwMalloc_L((heightmap_size + 2) * sizeof(F32), rwMEMHINTDUR_NADURATION, 659);
+        mesh.energy_uv = (xVec2*)RwMalloc_L(mesh.strip_indices_size * sizeof(xVec2), rwMEMHINTDUR_NADURATION, 660);
+        mesh.refract_color = (xColor*)RwMalloc_L(mesh.strip_indices_size * sizeof(xColor), rwMEMHINTDUR_NADURATION, 661);
+        mesh.cell_width_scale = (F32*)RwMalloc_L((mesh_rows - 1) * sizeof(F32), rwMEMHINTDUR_NADURATION, 662);
         mesh.malloced = true;
     } else
 #endif

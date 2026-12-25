@@ -1297,7 +1297,7 @@ void zMiniME::ParseMGD(U32* buffer, U32 size)
     S32 groupType = 0;
     zMinigameInput* lastInput = NULL;
 
-    char* idxs = (char*)RwMallocL((numCurves + numActions) * sizeof(S32), rwMEMHINTDUR_NADURATION, 1393);
+    char* idxs = (char*)RwMalloc_L((numCurves + numActions) * sizeof(S32), rwMEMHINTDUR_NADURATION, 1393);
     S32* curveIdx = (S32*)idxs;
     S32* actionIdx = curveIdx + numCurves;
 

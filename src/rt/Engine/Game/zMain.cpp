@@ -533,7 +533,7 @@ void main(S32 argc, char** argv)
                 PLAYBACK_BUFFER_KB, secs / 60, secs % 60);
 
         for (S32 i = 0; i < MAX_PLAYERS_PER_SCENE; i++) {
-            globals.PlaybackFrames[i].PlaybackBuf = (PlaybackStruct*)RwMallocL(
+            globals.PlaybackFrames[i].PlaybackBuf = (PlaybackStruct*)RwMalloc_L(
                 PLAYBACK_BUFFER_KB * 1024, rwMEMHINTDUR_NADURATION, 1117);
             xASSERT_FMT_L(1121, ( globals.PlaybackFrames[i].PlaybackBuf != NULL ),
                           "Can't allocate %d KB for playback buffer", PLAYBACK_BUFFER_KB);
@@ -969,13 +969,13 @@ static void zMainReadINI(const char* iniName)
             } else {
                 U32 num_levels = xStrTokCount(str, " ,", NULL);
 
-                soaklevels = (char**)RwMallocL((num_levels + 1) * sizeof(char*), rwMEMHINTDUR_NADURATION, 2156);
+                soaklevels = (char**)RwMalloc_L((num_levels + 1) * sizeof(char*), rwMEMHINTDUR_NADURATION, 2156);
 
                 char* tok = strtok((char*)str, " ,");
                 S32 level_count = 0;
                 while (tok) {
                     if (strlen(tok) == 4) {
-                        soaklevels[level_count] = (char*)RwMallocL(strlen(tok) + 1, rwMEMHINTDUR_NADURATION, 2163);
+                        soaklevels[level_count] = (char*)RwMalloc_L(strlen(tok) + 1, rwMEMHINTDUR_NADURATION, 2163);
                         strcpy(soaklevels[level_count], tok);
                         level_count++;
                     } else {

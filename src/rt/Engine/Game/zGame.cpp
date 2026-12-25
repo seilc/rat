@@ -101,7 +101,7 @@ static bool switchScene;
 #if DEBUG || RELEASE
 static void* ssMalloc(size_t size)
 {
-    return RwMallocL(size, rwMEMHINTDUR_NADURATION, 272);
+    return RwMalloc_L(size, rwMEMHINTDUR_NADURATION, 272);
 }
 
 static void ssFree(void* block)

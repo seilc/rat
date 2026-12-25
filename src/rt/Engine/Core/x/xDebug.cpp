@@ -176,7 +176,7 @@ void xSBCreate(xSB* sb, U32 size)
 {
     xASSERT_L(353, sb != 0);
     xASSERT_L(356, sb->buf == 0);
-    sb->buf = (char*)RwMallocL(size, rwMEMHINTDUR_NADURATION, 357);
+    sb->buf = (char*)RwMalloc_L(size, rwMEMHINTDUR_NADURATION, 357);
     sb->buf[0] = '\0';
     sb->max = size;
     sb->cur = sb->disp = sb->buf;
@@ -848,7 +848,7 @@ static void xDebugTakeMassiveDump(RwCamera* camera)
 
     sMassiveBufferMax = gMassiveDump.width * gMassiveDump.tile_height * 3;
     iprintf("Massive buffer:  %d KB\n", (sMassiveBufferMax + 512) >> 10);
-    sMassiveBuffer = (U8*)RwMallocL(sMassiveBufferMax, rwMEMHINTDUR_NADURATION, 1646);
+    sMassiveBuffer = (U8*)RwMalloc_L(sMassiveBufferMax, rwMEMHINTDUR_NADURATION, 1646);
 
     const char* file;
     xFile fileObject;
@@ -2061,7 +2061,7 @@ void xDrawTextInit(U32 uBufferSize, U32 uNumLinesMax)
 
     _nDrawTextInfoMaxLines = uNumLinesMax;
     xSBCreate(&_xDrawTextSB, uBufferSize);
-    _pInfo = (xDrawTextInfo*)RwMallocL(_nDrawTextInfoMaxLines * sizeof(xDrawTextInfo), rwMEMHINTDUR_NADURATION, 3679);
+    _pInfo = (xDrawTextInfo*)RwMalloc_L(_nDrawTextInfoMaxLines * sizeof(xDrawTextInfo), rwMEMHINTDUR_NADURATION, 3679);
     _nDrawTextInfo = 0;
 }
 void xDrawTextExit()

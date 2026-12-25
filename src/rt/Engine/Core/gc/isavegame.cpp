@@ -2372,7 +2372,7 @@ DECOMP_FORCEACTIVE("Operation '%s' Queued Successfully\n", "Operation '%s' Faile
 
 S32 iSGCheckForWrongDevice()
 {
-    char* workArea = (char*)RwMallocL(CARD_WORKAREA_SIZE, rwMEMHINTDUR_NADURATION, 4503);
+    char* workArea = (char*)RwMalloc_L(CARD_WORKAREA_SIZE, rwMEMHINTDUR_NADURATION, 4503);
     S32 resultCode;
 
     S32 badCard = -1;

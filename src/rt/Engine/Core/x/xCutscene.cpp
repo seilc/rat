@@ -109,7 +109,7 @@ xCutscene* xCutscene_Create(U32 csnID, U32 subtitlesID)
                 if (cnfo->MaxModel > maxload)
                     maxload = cnfo->MaxModel;
 
-                csn->RawBuf = RwMallocL(maxload + 60, rwMEMHINTDUR_NADURATION, 280);
+                csn->RawBuf = RwMalloc_L(maxload + 60, rwMEMHINTDUR_NADURATION, 280);
 
                 csn->AlignBuf = csn->RawBuf;
                 xASSERT_L(285, csn->RawBuf);
