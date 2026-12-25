@@ -407,7 +407,7 @@ void xDebugReportAssertion(const char* sfile, S32 line, const char* func, const 
         iprintf("cannot open assert.log!\n");
         return;
     }
-    iFileSeek(&file, 0, 2);
+    iFileSeek(&file, 0, SEEK_END);
 
     platform = "GCN";
 
@@ -681,7 +681,7 @@ static void xDebugBufferedWriteFlush(xFile* file)
 {
     xASSERT_L(1337, sSeekMax > sSeekMin && sSeekMin > 0);
 
-    iFileSeek(file, sSeekMin, 0);
+    iFileSeek(file, sSeekMin, SEEK_SET);
     S32 n = iFileWrite(file, sMassiveBuffer, sMassiveBufferMax);
     xASSERT_L(1342, n == sMassiveBufferMax);
 }
@@ -732,7 +732,7 @@ static bool xDebugCreateBMP(const char* fname, S32 width, S32 height, xFile* fil
     n = iFileWrite(file, mhdr.bfType, sizeofBmpHeader);
     xASSERT_L(1416, n == sizeofBmpHeader);
 
-    iFileSeek(file, mhdr.bmFile.bfSize - 1, 0);
+    iFileSeek(file, mhdr.bmFile.bfSize - 1, SEEK_SET);
     zero = 0;
     iFileWrite(file, &zero, 1);
     return true;

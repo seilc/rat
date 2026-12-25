@@ -298,7 +298,7 @@ void xTextureManager::reload(xTextureHandle* pHandle)
     xASSERT_L(464, pHipFilename);
     U32 res = iFileOpen(pHipFilename, IFILE_READ | 0x40, pFile);
     xASSERT_L(469, !res &&"error opening file");
-    iFileSeek(pFile, pNode->info.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD), 0);
+    iFileSeek(pFile, pNode->info.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD), SEEK_SET);
 
     S32 result = iFileReadAsync(pFile, pNode->pAssetMemory, size, fileCallback);
     if (result == -1) {

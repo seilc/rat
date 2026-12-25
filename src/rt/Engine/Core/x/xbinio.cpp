@@ -158,7 +158,7 @@ static S32 SkipBytes(st_FILELOADINFO* fli, S32 fwd)
     if (fwd == 0) return TRUE;
     if (fwd < 0) fwd = 0;
 
-    rc = BFD_seek(file, fli->position + fwd, 0, fli->xtradata);
+    rc = BFD_seek(file, fli->position + fwd, SEEK_SET, fli->xtradata);
     xVALIDATE_L(591, !rc);
     if (rc) fli->error = FIOERR_SEEKFAIL;
     else {
@@ -183,7 +183,7 @@ static S32 ReadSeek(st_FILELOADINFO* fli, S32 pos)
     xVALIDATE_L(619, pos<=fli->filesize);
     pos = (pos < fli->filesize) ? pos : fli->filesize;
 
-    rc = BFD_seek(file, pos, 0, fli->xtradata);
+    rc = BFD_seek(file, pos, SEEK_SET, fli->xtradata);
     xVALIDATE_L(623, !rc);
     if (rc) fli->error = FIOERR_SEEKFAIL;
     else {
@@ -471,7 +471,7 @@ static S32 BFD_read(void* data, S32 elesize, S32 elecnt, xFile* bffp, void* xtra
 
         DBprintf(DBML_VDBG, "BINIO:read - direct passthru (code: %d)\n", numBytes);
 
-        iFileSeek(bffp, xtra->fpos, 0);
+        iFileSeek(bffp, xtra->fpos, SEEK_SET);
         actual = iFileRead(bffp, dest, numBytes);
         xVALIDATE_L(1739, actual==(S32)numBytes);
 
@@ -498,7 +498,7 @@ static S32 BFD_read(void* data, S32 elesize, S32 elecnt, xFile* bffp, void* xtra
 
             if (refill) {
                 holdpos = xtra->fpos;
-                iFileSeek(bffp, xtra->dbl_beg, 0);
+                iFileSeek(bffp, xtra->dbl_beg, SEEK_SET);
                 xtra->fpos = holdpos;
 
                 xtra->dbl_amt = iFileRead(bffp, xtra->dbl_buf, xtra->dblbuf_size);
@@ -609,7 +609,7 @@ static S32 BFD_AsyncRead(st_FILELOADINFO* fli, S32 pos, void* data, S32 size, S3
     xtra->asyn_amt = n;
     xtra->asyn_ismot = TRUE;
 
-    rc = iFileSeek(file, pos, 0);
+    rc = iFileSeek(file, pos, SEEK_SET);
     xVALIDATE_L(2015, rc==pos);
 
     xFileSetUserData(file, fli);

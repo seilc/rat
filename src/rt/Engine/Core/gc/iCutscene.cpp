@@ -136,7 +136,7 @@ static void iCSAsyncReadCB(xFile* txf)
     key = txf->ps.akey;
     cdstat = iFileReadAsyncStatus(key, &bytes);
     if (cdstat == IFILE_RDSTAT_DONE) {
-        iFileSeek(txf, bytes, 1);
+        iFileSeek(txf, bytes, SEEK_CUR);
     } else {
         xASSERT_L(177, 0);
     }
@@ -161,7 +161,7 @@ U32 iCSFileOpen(xCutscene* csn)
     if (iFileOpen(filename, IFILE_READ, &csn->File) == 0) {
         S32 uOffsetBytes = ainfo.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD);
         uOffsetBytes += headerskip;
-        iFileSeek(&csn->File, uOffsetBytes, 0);
+        iFileSeek(&csn->File, uOffsetBytes, SEEK_SET);
         csn->File.ps.akey = -1;
     } else {
         return FALSE;
@@ -188,7 +188,7 @@ void iCSFileAsyncRead(xCutscene* csn, void* dest, U32 size)
 void iCSFileAsyncSkip(xCutscene* csn, U32 size)
 {
     csn->Waiting = TRUE;
-    iFileSeek(&csn->File, size, 1);
+    iFileSeek(&csn->File, size, SEEK_CUR);
 }
 void iCSFileClose(xCutscene* csn)
 {

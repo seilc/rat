@@ -52,7 +52,7 @@ void zUICustomWireframe::Init()
         xFile hipFile;
         S32 err = iFileOpen(hipFilename, IFILE_READ, &hipFile);
         if (err == 0) {
-            err = iFileSeek(&hipFile, info.plus_offset + info.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD), 0);
+            err = iFileSeek(&hipFile, info.plus_offset + info.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD), SEEK_SET);
             if (err > -1) {
                 err = iFileRead(&hipFile, wireframeAsset, size);
                 if (err) {

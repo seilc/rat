@@ -179,7 +179,7 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
 
     S32 uSoundInfoOffsetBytes = rAssetInfo.plus_offset + rAssetInfo.sector * iFileGetSectorSize(XFILE_DRIVE_CDVD);
 
-    iFileSeek(&hopFile, uSoundInfoOffsetBytes, 0);
+    iFileSeek(&hopFile, uSoundInfoOffsetBytes, SEEK_SET);
     iFileRead(&hopFile, &rSoundAsset, sizeof(gcSoundInfoAsset));
 
     xASSERT_L(275, rSoundAsset.uSoundInfoID);
@@ -190,7 +190,7 @@ static bool loadSoundInfoAsset(U32 uInfoArrayIndex, PKRAssetTOCInfo& rAssetInfo)
     dataBufferSize = (dataBufferSize + 31) & ~31;
     U8* dataBuffer = (U8*)xMEMALLOC_L(dataBufferSize, 32, eMemMgrTag_Audio, 0, 282);
 
-    iFileSeek(&hopFile, rSoundAsset.uSumFSBSize, 1);
+    iFileSeek(&hopFile, rSoundAsset.uSumFSBSize, SEEK_CUR);
     if (dataBufferSize)
         iFileRead(&hopFile, dataBuffer, dataBufferSize);
     iFileClose(&hopFile);
