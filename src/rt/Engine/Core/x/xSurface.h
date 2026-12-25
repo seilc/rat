@@ -5,6 +5,12 @@
 
 struct xEnt;
 
+// xSurface::type
+// GUESSED NAMES
+#define k_XSURFACE_TYPE_ENT 1
+#define k_XSURFACE_TYPE_OBJ 2
+#define k_XSURFACE_TYPE_UI 3
+
 // xSurface::state
 // GUESSED NAMES
 #define k_XSURFACE_STATE_ON 0

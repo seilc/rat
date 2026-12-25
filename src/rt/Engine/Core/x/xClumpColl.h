@@ -50,6 +50,11 @@ struct xClumpCollBSPTree
     xClumpCollBSPTriangle* triangles;
 };
 
+// nodeInfo::type
+// GUESSED NAMES
+#define k_XCLUMPCOLL_NODE_LEAF 1
+#define k_XCLUMPCOLL_NODE_BRANCH 2
+
 struct nodeInfo
 {
     U32 type;

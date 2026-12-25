@@ -95,11 +95,11 @@ void zNPCProjectileTrackingGrub::StaticSetup()
 
     tgrubScrollingSurf = (xSurface*)xSceneResolvID(globals.sceneCur, TGRUB_BUG_SURFACE_ID);
     xASSERT_FMT_L(123, tgrubScrollingSurf, "Missing surface.  Get boot and repack.");
-    tgrubScrollingSurf->type = 2;
+    tgrubScrollingSurf->type = k_XSURFACE_TYPE_OBJ;
 
     tgrubWingScrollingSurf = (xSurface*)xSceneResolvID(globals.sceneCur, TGRUB_WING_SURFACE_ID);
     xASSERT_FMT_L(127, tgrubWingScrollingSurf, "Missing surface.  Get boot and repack.");
-    tgrubWingScrollingSurf->type = 2;
+    tgrubWingScrollingSurf->type = k_XSURFACE_TYPE_OBJ;
 
     zNPCProjectileTGrubTrail::SceneSetup();
 }

@@ -77,7 +77,7 @@ void zNPCProjectileGrub::StaticSetup()
 
     grubScrollingSurf = (xSurface*)xSceneResolvID(globals.sceneCur, GRUB_BUG_SURFACE_ID);
     xASSERT_FMT_L(142, grubScrollingSurf, "Missing surface.  Get boot and repack.");
-    grubScrollingSurf->type = 2;
+    grubScrollingSurf->type = k_XSURFACE_TYPE_OBJ;
 
     zNPCProjectileGrubTrail::SceneSetup();
 }

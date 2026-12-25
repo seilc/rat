@@ -58,7 +58,7 @@ void zUIModel::InitModel()
         if (asset->surface) {
             xSurface* surf = (xSurface*)xSceneResolvID(globals.sceneCur, asset->surface);
             if (surf) {
-                surf->type = 3;
+                surf->type = k_XSURFACE_TYPE_UI;
 
                 xModelInstance* minst = model;
                 while (minst) {

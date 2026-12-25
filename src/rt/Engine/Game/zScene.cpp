@@ -3269,7 +3269,7 @@ void zSceneUpdate(F32 elapsedSec)
                 ((zSparkEmitter*)bob)->Update(elapsedSec);
             break;
         case eBaseTypeSurface:
-            if (!isPaused || ((xSurface*)bob)->type == 3)
+            if (!isPaused || ((xSurface*)bob)->type == k_XSURFACE_TYPE_UI)
                 zSurfaceUpdate(bob, pScene, elapsedSec);
             break;
         case eBaseTypeCameraFly:

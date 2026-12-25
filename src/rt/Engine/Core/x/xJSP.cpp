@@ -469,7 +469,7 @@ static void RecurseSplitJSPNode(xJSPNodeTreeLeaf* tleaf, S32 count, TempSplitChi
         if (lastright == count || lastright == 0) {
             if (childptr) {
                 childptr->node = tleaf - sSplitLeaf;
-                childptr->type = 1;
+                childptr->type = k_XCLUMPCOLL_NODE_LEAF;
             }
             tleaf->leafCount = count;
         } else {
@@ -488,7 +488,7 @@ static void RecurseSplitJSPNode(xJSPNodeTreeLeaf* tleaf, S32 count, TempSplitChi
 
             if (childptr) {
                 childptr->node = sSplitCurr - sSplitList;
-                childptr->type = 2;
+                childptr->type = k_XCLUMPCOLL_NODE_BRANCH;
             }
             TempSplit* thisSplit = sSplitCurr;
             sSplitCurr++;
@@ -498,7 +498,7 @@ static void RecurseSplitJSPNode(xJSPNodeTreeLeaf* tleaf, S32 count, TempSplitChi
     } else {
         if (childptr) {
             childptr->node = tleaf - sSplitLeaf;
-            childptr->type = 1;
+            childptr->type = k_XCLUMPCOLL_NODE_LEAF;
         }
         tleaf->leafCount = count;
     }
@@ -582,11 +582,11 @@ xJSPHeader* xJSP_ForAllBoxLeafNodeIntersections(xJSPHeader* hdr, RwBBox* box, xJ
     xASSERT_L(1005, callBack);
     xJSPNodeTreeLeaf* leafy;
     xJSPNodeTreeBranch* branch;
-    node.type = tree->numBranchNodes ? 2 : 1;
+    node.type = tree->numBranchNodes ? k_XCLUMPCOLL_NODE_BRANCH : k_XCLUMPCOLL_NODE_LEAF;
     node.index = 0;
     nStack = 0;
     while (nStack >= 0) {
-        if (node.type == 1) {
+        if (node.type == k_XCLUMPCOLL_NODE_LEAF) {
             leafy = &tree->leafNodes[node.index];
             if (!callBack(hdr, leafy, box, data)) {
                 return NULL;

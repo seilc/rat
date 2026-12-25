@@ -611,7 +611,7 @@ void xEntSetup(xEnt* ent)
     if (ent->asset->surfaceID) {
         xSurface* surf = (xSurface*)xSceneResolvID(globals.sceneCur, ent->asset->surfaceID);
         if (surf) {
-            surf->type = 1;
+            surf->type = k_XSURFACE_TYPE_ENT;
             surf->ent = ent;
 
             zSurfaceProps* pp = (zSurfaceProps*)surf->moprops;

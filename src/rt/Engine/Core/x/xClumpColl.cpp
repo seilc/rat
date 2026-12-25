@@ -199,12 +199,12 @@ xClumpCollBSPTree* xClumpColl_ForAllLeafNodes(xClumpCollBSPTree* tree, xClumpCol
     xASSERT(tree);
     xASSERT(callBack);
 
-    node.type = tree->branchNodes ? 2 : 1;
+    node.type = tree->branchNodes ? k_XCLUMPCOLL_NODE_BRANCH : k_XCLUMPCOLL_NODE_LEAF;
     node.index = 0;
     nStack = 0;
 
     while (nStack >= 0) {
-        if (node.type == 1) {
+        if (node.type == k_XCLUMPCOLL_NODE_LEAF) {
             xClumpCollBSPTriangle* tris = tree->triangles + node.index;
             if (!callBack(tris, data)) {
                 return NULL;
@@ -236,11 +236,11 @@ xClumpCollBSPTree* xClumpColl_ForAllBoxLeafNodeIntersections(xClumpCollBSPTree* 
     xASSERT_L(642, box);
     xASSERT_L(643, callBack);
 
-    node.type = tree->branchNodes ? 2 : 1;
+    node.type = tree->branchNodes ? k_XCLUMPCOLL_NODE_BRANCH : k_XCLUMPCOLL_NODE_LEAF;
     node.index = 0;
     nStack = 0;
     while (nStack >= 0) {
-        if (node.type == 1) {
+        if (node.type == k_XCLUMPCOLL_NODE_LEAF) {
             xClumpCollBSPTriangle* tris = tree->triangles + node.index;
             if (!callBack(tris, data)) {
                 return NULL;
@@ -281,13 +281,13 @@ xClumpCollBSPTree* xClumpColl_ForAllLineLeafNodeIntersections(xClumpCollBSPTree*
     xASSERT_L(721, grad);
     xASSERT_L(722, callBack);
 
-    node.type = tree->branchNodes ? 2 : 1;
+    node.type = tree->branchNodes ? k_XCLUMPCOLL_NODE_BRANCH : k_XCLUMPCOLL_NODE_LEAF;
     node.index = 0;
     currLine = *line;
     nStack = 0;
 
     while (nStack >= 0) {
-        if (node.type == 1) {
+        if (node.type == k_XCLUMPCOLL_NODE_LEAF) {
             xClumpCollBSPTriangle* tris = tree->triangles + node.index;
             if (!callBack(tris, data)) {
                 return NULL;
@@ -417,13 +417,13 @@ xClumpCollBSPTree* xClumpColl_ForAllCapsuleLeafNodeIntersections(xClumpCollBSPTr
     xASSERT_L(956, grad);
     xASSERT_L(957, callBack);
 
-    node.type = tree->branchNodes ? 2 : 1;
+    node.type = tree->branchNodes ? k_XCLUMPCOLL_NODE_BRANCH : k_XCLUMPCOLL_NODE_LEAF;
     node.index = 0;
     currLine = *line;
     nStack = 0;
 
     while (nStack >= 0) {
-        if (node.type == 1) {
+        if (node.type == k_XCLUMPCOLL_NODE_LEAF) {
             xClumpCollBSPTriangle* tris = tree->triangles + node.index;
             if (!callBack(tris, data)) {
                 return NULL;
