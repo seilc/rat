@@ -12,6 +12,25 @@ struct zSaveLoadGame
     char thumbIconIndex;
 };
 
+// zSaveLoad_*'s mode
+// GUESSED NAMES
+#define k_ZSAVELOAD_MODE_SAVE 0
+#define k_ZSAVELOAD_MODE_LOAD 1
+
+// sAccessType (zSaveLoad_getMCAccessType)
+// GUESSED NAMES
+#define k_ZSAVELOAD_ACCESS_CARD 0
+#define k_ZSAVELOAD_ACCESS_LOAD 1
+#define k_ZSAVELOAD_ACCESS_SAVE 2
+#define k_ZSAVELOAD_ACCESS_FORMAT 3
+
+// g_promptUserSelection
+// GUESSED NAMES
+#define k_ZSAVELOAD_PROMPT_NONE -1
+#define k_ZSAVELOAD_PROMPT_YES 0
+#define k_ZSAVELOAD_PROMPT_NO 1
+#define k_ZSAVELOAD_PROMPT_BACK 2
+
 struct zSaveLoadUI;
 
 extern S32 g_promptUserSelection;

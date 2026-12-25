@@ -724,25 +724,25 @@ U32 zVarEntryCB_IsMNUS(void*)
 
 U32 zVarEntryCB_UserSelectsYes(void*)
 {
-    U32 result = g_promptUserSelection == 0 ? 1U : 0U;
+    U32 result = g_promptUserSelection == k_ZSAVELOAD_PROMPT_YES ? 1U : 0U;
     if (result)
-        g_promptUserSelection = -1;
+        g_promptUserSelection = k_ZSAVELOAD_PROMPT_NONE;
     return result;
 }
 
 U32 zVarEntryCB_UserSelectsNo(void*)
 {
-    U32 result = g_promptUserSelection == 1 ? 1U : 0U;
+    U32 result = g_promptUserSelection == k_ZSAVELOAD_PROMPT_NO ? 1U : 0U;
     if (result)
-        g_promptUserSelection = -1;
+        g_promptUserSelection = k_ZSAVELOAD_PROMPT_NONE;
     return result;
 }
 
 U32 zVarEntryCB_UserSelectsBack(void*)
 {
-    U32 result = g_promptUserSelection == 2 ? 1U : 0U;
+    U32 result = g_promptUserSelection == k_ZSAVELOAD_PROMPT_BACK ? 1U : 0U;
     if (result)
-        g_promptUserSelection = -1;
+        g_promptUserSelection = k_ZSAVELOAD_PROMPT_NONE;
     return result;
 }
 
