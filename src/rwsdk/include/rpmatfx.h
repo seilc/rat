@@ -76,6 +76,16 @@ enum RpGameCubeTexMtxFlag
 };
 typedef enum RpGameCubeTexMtxFlag RpGameCubeTexMtxFlag;
 
+enum RpMatFXGameCubePipeline
+{
+    rpNAMATFXGAMECUBEPIPELINE = 0,
+    rpMATFXGAMECUBEATOMICPIPELINE = 1,
+    rpMATFXGAMECUBEWORLDSECTORPIPELINE = 2,
+    rpMATFXGAMECUBEPIPELINEMAX,
+    rpMATFXGAMECUBEPIPELINEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT,
+};
+typedef enum RpMatFXGameCubePipeline RpMatFXGameCubePipeline;
+
 enum RpMatFXMaterialFlags
 {
     rpMATFXEFFECTNULL,
@@ -555,11 +565,13 @@ RpMTEffect* RpMTEffectSetName(RpMTEffect* effect, RwChar* name);
 RpAtomic* RpMatFXAtomicEnableEffects(RpAtomic* atomic);
 RwBool RpMatFXAtomicQueryEffects(RpAtomic* atomic);
 RwTexture* RpMatFXMaterialGetDualTexture(const RpMaterial* material);
+RxPipeline* RpMatFXGetGameCubePipeline(RpMatFXGameCubePipeline gamecubePipeline);
 RpMatFXMaterialFlags RpMatFXMaterialGetEffects(const RpMaterial* material);
 RwReal RpMatFXMaterialGetEnvMapCoefficient(const RpMaterial* material);
 RpMaterial* RpMatFXMaterialSetBumpMapCoefficient(RpMaterial* material, RwReal coef);
 RpMaterial* RpMatFXMaterialSetEffects(RpMaterial* material, RpMatFXMaterialFlags flags);
 RpMaterial* RpMatFXMaterialSetEnvMapCoefficient(RpMaterial* material, RwReal coef);
+RpMaterial* RpMatFXMaterialSetEnvMapFrame(RpMaterial* material, RwFrame* frame);
 RpMaterial* RpMatFXMaterialSetUVTransformMatrices(RpMaterial* material, RwMatrix* baseTransform, RwMatrix* dualTransform);
 RpMaterial* RpMatFXMaterialSetupBumpMap(RpMaterial* material, RwTexture* texture, RwFrame* frame, RwReal coef);
 RpMaterial* RpMatFXMaterialSetupDualTexture(RpMaterial* material, RwTexture* texture, RwBlendFunction srcBlendMode, RwBlendFunction dstBlendMode);
