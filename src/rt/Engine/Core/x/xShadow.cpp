@@ -353,7 +353,7 @@ void xShadowReceiveShadow(xEnt* ent, F32 shadowFactor, S32 shadowMode, RwMatrix*
         RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)FALSE);
 
         switch (shadowMode) {
-        case 1:
+        case k_XSHADOW_MODE_BLEND:
             if (shadowFactor < 0.0f) {
                 shadowFactor = -shadowFactor;
                 xRenderStateBlendModesSet(rwBLENDINVSRCALPHA, rwBLENDSRCALPHA);
@@ -361,7 +361,7 @@ void xShadowReceiveShadow(xEnt* ent, F32 shadowFactor, S32 shadowMode, RwMatrix*
                 xRenderStateBlendModesSet((RwBlendFunction)sCacheSrcBlend, (RwBlendFunction)sCacheDestBlend);
             }
             break;
-        case 0:
+        case k_XSHADOW_MODE_DARKEN:
         default:
             if (shadowFactor < 0.0f) {
                 shadowFactor = -shadowFactor;
@@ -1539,7 +1539,7 @@ void xShadowVertical_DrawCache(xShadowCache* cache, F32 shadowFactor, F32 fadeDi
     xRenderStateZModesSet(FALSE, TRUE);
 
     switch (shadowMode) {
-    case 1:
+    case k_XSHADOW_MODE_BLEND:
         if (shadowFactor < 0.0f) {
             shadowFactor = -shadowFactor;
             xRenderStateBlendModesSet(rwBLENDINVSRCALPHA, rwBLENDSRCALPHA);
@@ -1547,7 +1547,7 @@ void xShadowVertical_DrawCache(xShadowCache* cache, F32 shadowFactor, F32 fadeDi
             xRenderStateBlendModesSet((RwBlendFunction)sCacheSrcBlend, (RwBlendFunction)sCacheDestBlend);
         }
         break;
-    case 0:
+    case k_XSHADOW_MODE_DARKEN:
     default:
         if (shadowFactor < 0.0f) {
             shadowFactor = -shadowFactor;
@@ -1898,7 +1898,7 @@ void xShadowManager_PreRender()
                 xLightKit_Enable(NULL, xglobals->currWorld);
 
                 xShadowCameraUpdatePreRendered(ent->model, (void (*)(void*))xShadowModelRender,
-                                               &center, &radius, sMgrList[i].preRenderedSlot, 0);
+                                               &center, &radius, sMgrList[i].preRenderedSlot, k_XSHADOW_MODE_DARKEN);
 
                 if (old_model) {
                     ent->model->Data = old_model;
@@ -2054,7 +2054,7 @@ void xShadowManager_Render()
                     xLightKit_Enable(NULL, xglobals->currWorld);
 
                     xShadowCameraUpdate(ent->model, (void (*)(void*))xShadowModelRender, &center,
-                                        &radius, 0);
+                                        &radius, k_XSHADOW_MODE_DARKEN);
 
                     if (old_model) {
                         ent->model->Data = old_model;
@@ -2062,10 +2062,10 @@ void xShadowManager_Render()
                     }
                 } else {
                     xShadowCameraFlushPreRendered(ent->model, (void (*)(void*))xShadowModelRender,
-                                                  &center, &radius, sMgrList[i].preRenderedSlot, 0);
+                                                  &center, &radius, sMgrList[i].preRenderedSlot, k_XSHADOW_MODE_DARKEN);
                 }
 
-                xShadowVertical_DrawCache(sMgrList[i].cache, shadow_strength, 0.0f, 0, NULL, NULL);
+                xShadowVertical_DrawCache(sMgrList[i].cache, shadow_strength, 0.0f, k_XSHADOW_MODE_DARKEN, NULL, NULL);
 
                 if (sDrawCameraRaster)
                     xDrawCard(ShadowCameraRaster, 5.0f, 200.0f, 150.0f, 100.0f, true);
@@ -2074,7 +2074,7 @@ void xShadowManager_Render()
                     for (j = 0; j < sMgrList[i].cache->entCount; j++) {
                         xEnt* ep = sMgrList[i].cache->ent[j];
                         if (xShadowReceiveShadowSetup(ep))
-                            xShadowReceiveShadow(ep, 0.3f, 0, NULL, NULL);
+                            xShadowReceiveShadow(ep, 0.3f, k_XSHADOW_MODE_DARKEN, NULL, NULL);
                     }
                 }
                 else if (enableNPCShadowOneEnt || enableNPCShadowAllEnt) {
@@ -2098,7 +2098,7 @@ void xShadowManager_Render()
                                 for (S32 a = 0; a < num; a++) {
                                     xEnt* ep = mgr->cache->ent[a];
                                     if (xShadowReceiveShadowSetup(ep))
-                                        xShadowReceiveShadow(ep, 0.3f, 0, NULL, NULL);
+                                        xShadowReceiveShadow(ep, 0.3f, k_XSHADOW_MODE_DARKEN, NULL, NULL);
                                 }
                             }
                         }
@@ -2127,6 +2127,13 @@ void xShadowManager_Render()
 
     xClumpColl_FilterFlags = old_xClumpColl_FilterFlags;
 }
+
+// useSelectionType
+// GUESSED NAMES
+#define k_XSHADOW_PICK_FIRST 0
+#define k_XSHADOW_PICK_BASETYPE 1
+#define k_XSHADOW_PICK_BOUNDS 2
+#define k_XSHADOW_PICK_RAYCAST 3
 
 static void xShadow_PickByBaseType(xShadowMgr* mgr)
 {
@@ -2303,17 +2310,17 @@ static void xShadow_PickEntForNPC(xShadowMgr* mgr)
         }
     }
 
-    static xTWEAKABLE S32 useSelectionType = 3;
+    static xTWEAKABLE S32 useSelectionType = k_XSHADOW_PICK_RAYCAST;
     switch (useSelectionType) {
-    case 0:
+    case k_XSHADOW_PICK_FIRST:
         break;
-    case 1:
+    case k_XSHADOW_PICK_BASETYPE:
         xShadow_PickByBaseType(mgr);
         break;
-    case 2:
+    case k_XSHADOW_PICK_BOUNDS:
         xShadow_PickByBounds(mgr);
         break;
-    case 3:
+    case k_XSHADOW_PICK_RAYCAST:
         xShadow_PickByRayCast(mgr);
         break;
     default:

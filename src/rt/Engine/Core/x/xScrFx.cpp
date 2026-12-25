@@ -842,6 +842,14 @@ static S32 sNumFlares;
 RwTexture* gxFlareTexture;
 RwFrame* gxFlareFrame;
 
+// ObjRecurse's callback type
+// GUESSED NAMES
+#define k_XSCRFX_OBJ_ENT 0
+#define k_XSCRFX_OBJ_POINT 1
+#define k_XSCRFX_OBJ_LOCATION 2
+#define k_XSCRFX_OBJ_POINTER 3
+#define k_XSCRFX_OBJ_FLARE_ELEMENT 4
+
 static S32 ObjRecurse(U32 assetID, void (*callback)(void*, U32, void*), void* data)
 {
     if (!assetID)
@@ -859,7 +867,7 @@ static S32 ObjRecurse(U32 assetID, void (*callback)(void*, U32, void*), void* da
         }
         else if (base->baseFlags & k_XBASE_IS_ENTITY) {
             if (callback)
-                callback(base, 0, data);
+                callback(base, k_XSCRFX_OBJ_ENT, data);
             count++;
         }
     } else {
@@ -868,22 +876,22 @@ static S32 ObjRecurse(U32 assetID, void (*callback)(void*, U32, void*), void* da
         if (obj) {
             if (size == sizeof(xVec3)) {
                 if (callback)
-                    callback(obj, 1, data);
+                    callback(obj, k_XSCRFX_OBJ_POINT, data);
                 count++;
             }
             xDynAsset* da = (xDynAsset*)obj;
             if (da->type == xStrHash(location_asset::type_name())) {
                 if (callback)
-                    callback(obj, 2, data);
+                    callback(obj, k_XSCRFX_OBJ_LOCATION, data);
                 count++;
             }
             else if (da->type == xStrHash(pointer_asset::type_name())) {
                 if (callback)
-                    callback(obj, 3, data);
+                    callback(obj, k_XSCRFX_OBJ_POINTER, data);
                 count++;
             } else if (da->type == xStrHash("effect:Lens Flare Element")) {
                 if (callback)
-                    callback(obj, 4, data);
+                    callback(obj, k_XSCRFX_OBJ_FLARE_ELEMENT, data);
                 count++;
             }
         }
@@ -910,17 +918,17 @@ static void LensFlareSourceCB(void* obj, U32 type, void* data)
     source->asset = (xScrFxLensFlareSourceAsset*)data;
 
     switch (type) {
-    case 2:
+    case k_XSCRFX_OBJ_LOCATION:
         source->pos = &((location_asset*)obj)->loc;
         break;
-    case 3:
+    case k_XSCRFX_OBJ_POINTER:
         source->pos = &((pointer_asset*)obj)->loc;
         source->at = &((pointer_asset*)obj)->loc;
         break;
-    case 1:
+    case k_XSCRFX_OBJ_POINT:
         source->pos = (xVec3*)obj;
         break;
-    case 0:
+    case k_XSCRFX_OBJ_ENT:
         source->pos = (xVec3*)&((xEnt*)obj)->model->Mat->pos;
         source->at = (xVec3*)&((xEnt*)obj)->model->Mat->at;
         break;

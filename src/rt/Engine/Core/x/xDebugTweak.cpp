@@ -2717,13 +2717,13 @@ namespace {
 
 void debug_mode_tweak_begin()
 {
-    if (xprintf_display) xprintf_display = 2;
+    if (xprintf_display) xprintf_display = k_XPRINTF_DISPLAY_TWEAK;
     debug_tweak::autoload();
 }
 
 void debug_mode_tweak_end()
 {
-    if (xprintf_display == 2) xprintf_display = 1;
+    if (xprintf_display == k_XPRINTF_DISPLAY_TWEAK) xprintf_display = k_XPRINTF_DISPLAY_ON;
     debug_tweak::autosave();
 }
 
@@ -2735,15 +2735,15 @@ void debug_mode_tweak()
 
     xprintf_display_modes = 3;
     switch (xprintf_display) {
-    case 1:
+    case k_XPRINTF_DISPLAY_ON:
         hide = false;
         debug_tweak::whole_screen = false;
         break;
-    case 2:
+    case k_XPRINTF_DISPLAY_TWEAK:
         hide = false;
         debug_tweak::whole_screen = true;
         break;
-    case 0:
+    case k_XPRINTF_DISPLAY_OFF:
     default:
         hide = true;
         debug_tweak::whole_screen = false;

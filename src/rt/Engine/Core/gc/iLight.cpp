@@ -18,13 +18,13 @@ void iLightDeinit()
 iLight* iLightCreate(iLight* light, U32 type)
 {
     switch (type) {
-    case 1:
+    case k_ILIGHT_TYPE_POINT:
         light->hw = RpLightCreate(rpLIGHTPOINT);
         break;
-    case 2:
+    case k_ILIGHT_TYPE_SPOT:
         light->hw = RpLightCreate(rpLIGHTSPOT);
         break;
-    case 3:
+    case k_ILIGHT_TYPE_SPOTSOFT:
         light->hw = RpLightCreate(rpLIGHTSPOTSOFT);
         break;
     default:
@@ -114,7 +114,7 @@ void iLightDestroy(iLight* light)
     xASSERT_L(158, light->type);
     xASSERT_L(159, light->hw);
 
-    light->type = 0;
+    light->type = k_ILIGHT_TYPE_NONE;
 
     _rwFrameSyncDirty();
 

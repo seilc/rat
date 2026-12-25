@@ -489,7 +489,7 @@ void zCommonPlayer::Reset()
     hitTimer = 0.0f;
     hitJuggleCount = 0;
 
-    speed = 0;
+    speed = k_ZPLAYER_SPEED_IDLE;
     Set_nearEnemy(false);
     extraIdleTimer = 0.0f;
     walkLerp = 0.0f;
@@ -990,7 +990,7 @@ void zCommonPlayer::HandleControl(F32 dt)
     if (!IsDead() && !OnLedge() && !(xEntGetAnimFlags(this) & PLAYERANIM_LEDGE)) {
         AbsControl(playerInput.stick1.x, playerInput.stick1.y, dt);
     } else {
-        speed = 0;
+        speed = k_ZPLAYER_SPEED_IDLE;
     }
 }
 
@@ -2288,7 +2288,7 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
     S32 lastSpeed = speed;
     bool largeTurn = false;
     dir_dp = 0.0f;
-    speed = 0;
+    speed = k_ZPLAYER_SPEED_IDLE;
     Clear_turning();
 
     if (absmag < 0.2f) {
@@ -2409,7 +2409,7 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
 
             frame->drot.angle = absmag * (dt * (diffAngle * turnfactor));
 
-            if (lastSpeed == 0 && largeTurn && allowFastTurn)
+            if (lastSpeed == k_ZPLAYER_SPEED_IDLE && largeTurn && allowFastTurn)
                 frame->drot.angle *= stoppedTurnSpeedUp;
             frame->mode |= k_XENT_SET_DROT;
 
@@ -2438,17 +2438,17 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
         }
 
         if (singleSpeedParams) {
-            if (mag > singleSpeedParams->stickMagMin && (!largeTurn || lastSpeed != 0)) {
+            if (mag > singleSpeedParams->stickMagMin && (!largeTurn || lastSpeed != k_ZPLAYER_SPEED_IDLE)) {
                 maxVelmag = singleSpeedParams->moveSpeedMax;
                 scalemag = mag * singleSpeedParams->moveSpeedMax / singleSpeedParams->stickMagMax;
-                speed = 1;
+                speed = k_ZPLAYER_SPEED_WALK;
             }
-        } else if (mag > moveSpeed[3] && (!largeTurn || lastSpeed != 0)) {
+        } else if (mag > moveSpeed[3] && (!largeTurn || lastSpeed != k_ZPLAYER_SPEED_IDLE)) {
             F32 desiredWalkLerp;
 
             if (mag <= moveSpeed[4]) {
                 extraIdleTimer = 0.0f;
-                speed = 1;
+                speed = k_ZPLAYER_SPEED_WALK;
                 xASSERT_L(4054, moveSpeed[4]);
                 xASSERT_L(4055, (moveSpeed[ 4 ] - moveSpeed[3]));
 
@@ -2457,7 +2457,7 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
                 desiredWalkLerp = 0.5f * (mag - moveSpeed[3]) / (moveSpeed[4] - moveSpeed[3]);
             } else {
                 extraIdleTimer = 0.0f;
-                speed = 2;
+                speed = k_ZPLAYER_SPEED_RUN;
                 maxVelmag = moveSpeed[2];
                 xASSERT_L(4067, (1.0f - moveSpeed[4]));
                 xASSERT_L(4068, (moveSpeed[5] - moveSpeed[4]));
@@ -2494,14 +2494,14 @@ void zCommonPlayer::AbsControl(F32 x, F32 z, F32 dt)
     if (!largeTurn)
         turnInPlaceTimer = 0.0f;
 
-    if (speed >= 2)
+    if (speed >= k_ZPLAYER_SPEED_RUN)
         runTimer += dt;
     else if (!Get_stopping())
         runTimer = 0.0f;
     if ((animUserFlag & PLAYERANIM_MOVE_MASK) == PLAYERANIM_MOVE_DODGE)
         runTimer = 0.0f;
     if (Get_stopping()) {
-        speed = 0;
+        speed = k_ZPLAYER_SPEED_IDLE;
         dir_dp = 1.0f;
     }
 

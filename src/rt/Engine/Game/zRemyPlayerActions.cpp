@@ -209,7 +209,7 @@ U32 zRemyPlayerCarry::ControlOffCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zRemyPlayerCarry::AnyMoveCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->GetSpeed() != 0;
+    return GetCommonPlayer()->GetSpeed() != k_ZPLAYER_SPEED_IDLE;
 }
 
 U32 zRemyPlayerCarry::AnyMoveNotUsingCheck(xAnimTransition*, xAnimSingle*)
@@ -229,7 +229,7 @@ U32 zRemyPlayerCarry::LandingCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zRemyPlayerCarry::AnyStopCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->GetSpeed() == 0;
+    return GetCommonPlayer()->GetSpeed() == k_ZPLAYER_SPEED_IDLE;
 }
 
 U32 zRemyPlayerCarry::GrabCheck(xAnimTransition*, xAnimSingle*)

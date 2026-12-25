@@ -34,6 +34,11 @@ struct xShadowCache
     xShadowPoly* poly;
 };
 
+// shadowMode
+// GUESSED NAMES
+#define k_XSHADOW_MODE_DARKEN 0
+#define k_XSHADOW_MODE_BLEND 1
+
 extern RwCamera* ShadowCamera;
 extern S32 SHADOW_CACHE_POLY_MAX;
 extern xVec3 gShadowObjectRadius;

@@ -772,7 +772,7 @@ void zGameLoop()
 
 #if DEBUG || RELEASE
         if (globals.PlaybackMode == k_XGLOBALS_PLAYBACK_DUMP) {
-            xprintf_display = 0;
+            xprintf_display = k_XPRINTF_DISPLAY_OFF;
         }
         if (globals.PlaybackMode == k_XGLOBALS_PLAYBACK_RECORD) {
             for (S32 i = 0; i < CURPLAYERS.size(); i++) {

@@ -518,6 +518,12 @@ public:
     void ClearNukes() { nukes = 0; }
 };
 
+// zCommonPlayer::speed
+// GUESSED NAMES
+#define k_ZPLAYER_SPEED_IDLE 0
+#define k_ZPLAYER_SPEED_WALK 1
+#define k_ZPLAYER_SPEED_RUN 2
+
 inline void zCommonPlayer::zPlayerCarryInfo::Reset()
 {
     grabbed = NULL;

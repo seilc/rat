@@ -143,7 +143,7 @@ U32 gSceneFrameCount;
 #if DEBUG || RELEASE
 static S32 sDebugMode;
 S32 last_debug_mode;
-U32 xprintf_display = 1;
+U32 xprintf_display = k_XPRINTF_DISPLAY_ON;
 U32 xprintf_display_modes = 2;
 DebugModeData sDebugModeData[MAX_DEBUG_MODES];
 S32 sDebugModeLimit;
@@ -972,12 +972,12 @@ void xDebugModeService()
             if (zPad::GetDebugPad()->Pressed(k_XPAD_START))
                 xprintf_display = (xprintf_display + 1) % xprintf_display_modes;
         } else {
-            xprintf_display = 0;
+            xprintf_display = k_XPRINTF_DISPLAY_OFF;
         }
         if (xglobals->PlaybackMode == k_XGLOBALS_PLAYBACK_PLAY)
             xprintf("frame %d\n", gSceneFrameCount);
 
-        if (xprintf_display == 1)
+        if (xprintf_display == k_XPRINTF_DISPLAY_ON)
             xSBRender(&screenSB);
         xSBReset(&screenSB);
 
@@ -1034,7 +1034,7 @@ void xDebugModeService()
             iprintf("maximum stack usage:  %d bytes (%6.2f KB)\n", usage, usage / 1024.0f);
         }
 
-        if (xDebugModeGet() == DM_SND && xprintf_display == 1)
+        if (xDebugModeGet() == DM_SND && xprintf_display == k_XPRINTF_DISPLAY_ON)
             xSndMgrDebugRender();
 
         if (xDebugModeGet() == DM_LENSFLARE) {
@@ -1047,7 +1047,7 @@ void xDebugModeService()
         if (xDebugModeGet() == DM_MODEL)
             xModelDebugPrintPoolUsage();
 
-        if (xDebugModeGet() == DM_VRAM && gGameState == eGameState_Play && xprintf_display == 1) {
+        if (xDebugModeGet() == DM_VRAM && gGameState == eGameState_Play && xprintf_display == k_XPRINTF_DISPLAY_ON) {
             RpWorld* world;
             RpMaterial* mat;
             static F32 coeff = 1.0f;
@@ -1128,7 +1128,7 @@ void xDebugModeService()
                         }
                     }
 
-                    if (mat->texture && xprintf_display == 1) {
+                    if (mat->texture && xprintf_display == k_XPRINTF_DISPLAY_ON) {
                         xprintf("material %3d of %3d:  %8s  %3dx%3d, %2d bpp\n", matno, nmat,
                                 mat->texture->name, mat->texture->raster->width, mat->texture->raster->height, mat->texture->raster->depth);
 

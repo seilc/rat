@@ -394,6 +394,12 @@ enum xScreenDump
     exSD_MASSIVE_RESET
 };
 
+// xprintf_display
+// GUESSED NAMES
+#define k_XPRINTF_DISPLAY_OFF 0
+#define k_XPRINTF_DISPLAY_ON 1
+#define k_XPRINTF_DISPLAY_TWEAK 2
+
 extern xScreenDump gScreenDump;
 extern U32 xprintf_display;
 extern U32 xprintf_display_modes;

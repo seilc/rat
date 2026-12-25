@@ -155,7 +155,7 @@ void xLightEffectStrobe::StartEffect(xLight& light, bool resetEffect)
     if (resetEffect) {
         xLightGetColor(&light, light.strobeData.maxColor);
         light.strobeData.time = 0.0f;
-        light.strobeData.stage = 1;
+        light.strobeData.stage = k_XLIGHTSTROBE_STAGE_BRIGHT;
     }
     light.lightEffectRunning = true;
 }
@@ -175,13 +175,13 @@ void xLightEffectStrobe::UpdateEffect(xLight& light, F32 dt)
     strobeData.time -= dt;
     if (strobeData.time <= 0.0f)
         switch (strobeData.stage) {
-        case 0:
-            strobeData.stage = 1;
+        case k_XLIGHTSTROBE_STAGE_DIM:
+            strobeData.stage = k_XLIGHTSTROBE_STAGE_BRIGHT;
             strobeData.time = tasset->fadeUpTime + tasset->timeMax + tasset->randomTimeMax * xrand_GenRandFloat();
             xLightSetColor(&light, strobeData.maxColor, tasset->fadeUpTime);
             break;
-        case 1:
-            strobeData.stage = 0;
+        case k_XLIGHTSTROBE_STAGE_BRIGHT:
+            strobeData.stage = k_XLIGHTSTROBE_STAGE_DIM;
             strobeData.time = tasset->fadeDownTime + tasset->timeMin + tasset->randomTimeMin * xrand_GenRandFloat();
             xLightSetColor(&light, tasset->minColor, tasset->fadeDownTime);
             break;

@@ -50,12 +50,12 @@ U32 zCommonPlayerAction::FallCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zCommonPlayerAction::WalkCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->GetSpeed() == 1;
+    return GetCommonPlayer()->GetSpeed() == k_ZPLAYER_SPEED_WALK;
 }
 
 U32 zCommonPlayerAction::RunCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->GetSpeed() == 2 && GetCommonPlayer()->GetSurfSlickRatio() == 0.0f;
+    return GetCommonPlayer()->GetSpeed() == k_ZPLAYER_SPEED_RUN && GetCommonPlayer()->GetSurfSlickRatio() == 0.0f;
 }
 
 xTWEAKABLE F32 PLAYER_WALK_MIN_TIME = 0.2f;
@@ -173,7 +173,7 @@ U32 zPlayerIdle::BackPlayerHitCheck(xAnimTransition*, xAnimSingle*)
 
 U32 zPlayerIdle::IdleAnyCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->GetSpeed() == 0;
+    return GetCommonPlayer()->GetSpeed() == k_ZPLAYER_SPEED_IDLE;
 }
 
 U32 zPlayerIdle::IdleNormalCheck(xAnimTransition* tran, xAnimSingle* anim)
@@ -515,7 +515,7 @@ void zPlayerSlip::AddTransitionsFrom(xAnimTable* table, const char* fromStates, 
 
 U32 zPlayerSlip::SlipCheck(xAnimTransition*, xAnimSingle*)
 {
-    return GetCommonPlayer()->GetSpeed() > 0 && GetCommonPlayer()->GetSurfSlickRatio() != 0.0f;
+    return GetCommonPlayer()->GetSpeed() > k_ZPLAYER_SPEED_IDLE && GetCommonPlayer()->GetSurfSlickRatio() != 0.0f;
 }
 
 namespace
@@ -856,12 +856,12 @@ void zPlayerLand::Begin()
 
 U32 zPlayerLand::LandWalkCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    return LandCheck(tran, anim) && GetCommonPlayer()->GetSpeed() < 2;
+    return LandCheck(tran, anim) && GetCommonPlayer()->GetSpeed() < k_ZPLAYER_SPEED_RUN;
 }
 
 U32 zPlayerLand::LandRunCheck(xAnimTransition* tran, xAnimSingle* anim)
 {
-    return LandCheck(tran, anim) && GetCommonPlayer()->GetSpeed() >= 2;
+    return LandCheck(tran, anim) && GetCommonPlayer()->GetSpeed() >= k_ZPLAYER_SPEED_RUN;
 }
 
 void zPlayerLand::LandBeforeEnter(xAnimPlay*, xAnimState* state)
@@ -1592,11 +1592,11 @@ void zPlayerPunch::Update(F32 dt)
 {
     F32 lerp = 0.0f;
     switch (GetCommonPlayer()->GetSpeed()) {
-    case 0:
+    case k_ZPLAYER_SPEED_IDLE:
         lerp = 0.0f;
         break;
-    case 1:
-    case 2:
+    case k_ZPLAYER_SPEED_WALK:
+    case k_ZPLAYER_SPEED_RUN:
         lerp = (2.0f - zPlayerPunchStartLerp) * GetCommonPlayer()->walkLerp + zPlayerPunchStartLerp;
         break;
     default:

@@ -87,6 +87,12 @@ enum query_enum
     Q_YESNO
 };
 
+// sound_context::speaker
+// GUESSED NAMES
+#define k_ZTALKBOX_SPEAKER_NONE 0
+#define k_ZTALKBOX_SPEAKER_PC 1
+#define k_ZTALKBOX_SPEAKER_NPC 2
+
 struct wait_context
 {
     struct
@@ -473,14 +479,14 @@ void parse_tag_sound(xtextbox::jot& j, const xtextbox&, const xtextbox& ctb, con
     if (c.soundgroup != (xSndGroupHandle)-1 && c.action != sound_context::ACTION_POP)
         load_sound_type(c, el);
 
-    c.speaker = 2;
+    c.speaker = k_ZTALKBOX_SPEAKER_NPC;
     e = xtextbox::find_entry(el, substr::create("speaker", 7));
     if (e && e->args_size) {
         const substr& action = *e->args;
         if (icompare(action, substr::create("pc", 2)) == 0)
-            c.speaker = 1;
+            c.speaker = k_ZTALKBOX_SPEAKER_PC;
         else if (icompare(action, substr::create("none", 4)) == 0)
-            c.speaker = 0;
+            c.speaker = k_ZTALKBOX_SPEAKER_NONE;
         else if (action.size)
             c.speaker = xStrHash(action.text, action.size);
     }
@@ -532,12 +538,12 @@ bool trigger_sound(const xtextbox::jot& j)
         zNPC::zNPCBaseIN2* npc = NULL;
         xEnt* player = NULL;
         switch (c.speaker) {
-        case 0:
+        case k_ZTALKBOX_SPEAKER_NONE:
             break;
-        case 1:
+        case k_ZTALKBOX_SPEAKER_PC:
             player = CURPLAYERS[0];
             break;
-        case 2:
+        case k_ZTALKBOX_SPEAKER_NPC:
             npc = talk.npc;
             break;
         default:

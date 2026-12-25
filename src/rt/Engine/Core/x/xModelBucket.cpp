@@ -366,27 +366,27 @@ void xModelBucket_InsertBucket(RpAtomic* data, xModelPipe& pipe, U32 subObjects)
     switch (pipeFlags & ePIPELINE_MASK) {
     case ePIPELINE_CULL:
         numbuckets = 1;
-        pipeSetting[0] = 1;
+        pipeSetting[0] = k_XMODELBUCKET_CULL;
         break;
     case ePIPELINE_CLIP:
         numbuckets = 1;
-        pipeSetting[0] = 2;
+        pipeSetting[0] = k_XMODELBUCKET_CLIP;
         break;
     case ePIPELINE_BOTH:
     case ePIPELINE_CLONE:
         numbuckets = 2;
-        pipeSetting[0] = 2;
-        pipeSetting[1] = 1;
+        pipeSetting[0] = k_XMODELBUCKET_CLIP;
+        pipeSetting[1] = k_XMODELBUCKET_CULL;
         break;
     case ePIPELINE_DEFAULT:
     default:
         if (iModelNumBones(data)) {
             numbuckets = 1;
-            pipeSetting[0] = 1;
+            pipeSetting[0] = k_XMODELBUCKET_CULL;
         } else {
             numbuckets = 2;
-            pipeSetting[0] = 2;
-            pipeSetting[1] = 1;
+            pipeSetting[0] = k_XMODELBUCKET_CLIP;
+            pipeSetting[1] = k_XMODELBUCKET_CULL;
         }
     }
 

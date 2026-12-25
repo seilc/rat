@@ -7,6 +7,11 @@
 
 struct xModelInstance;
 
+// xModelBucket::ClipFlags
+// GUESSED NAMES
+#define k_XMODELBUCKET_CULL 1
+#define k_XMODELBUCKET_CLIP 2
+
 struct xModelBucket
 {
     RpAtomic* Data;

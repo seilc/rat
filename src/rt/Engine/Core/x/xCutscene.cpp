@@ -958,9 +958,9 @@ void xCutscene_Render(xCutscene* csn, xEnt**, S32*, F32*)
                     xShadowVertical_FillCache(&scache, &center, fillCacheRadius, 6.0f, 0.0871557f, true, true);
 
                     xShadowCameraUpdate(&smod, (void (*)(void*))CutsceneShadowRender, &center,
-                                        &radius, 0);
+                                        &radius, k_XSHADOW_MODE_DARKEN);
 
-                    xShadowVertical_DrawCache(&scache, 0.3f, 0.0f, 0, NULL, NULL);
+                    xShadowVertical_DrawCache(&scache, 0.3f, 0.0f, k_XSHADOW_MODE_DARKEN, NULL, NULL);
 
                     xLightKit_Enable(disabledLightKit, xglobals->currWorld);
 

@@ -98,19 +98,19 @@ void xLightInit(xBase* b, xLightAsset* tasset)
     else
         light->link = NULL;
 
-    U32 itype = 1;
+    U32 itype = k_ILIGHT_TYPE_POINT;
     switch (tasset->lightType) {
     case eLightType_Ambient:
-        itype = 1;
+        itype = k_ILIGHT_TYPE_POINT;
         break;
     case eLightType_Spotlight:
-        itype = 1;
+        itype = k_ILIGHT_TYPE_POINT;
         break;
     case eLightType_Directional:
-        itype = 1;
+        itype = k_ILIGHT_TYPE_POINT;
         break;
     case eLightType_Point:
-        itype = 1;
+        itype = k_ILIGHT_TYPE_POINT;
         break;
     default:
         iprintf("xLightInit::unknown light type %d\n", tasset->lightType);
@@ -196,7 +196,7 @@ void xLightInitTempLights()
         sTempLights[i].lightEffect = NULL;
         sTempLights[i].eventFunc = xLightEventCB;
         sTempLights[i].lightEffectSpeed = sTempLightAssets[i].lightEffectSpeed;
-        iLightCreate(&sTempLights[i].light, 1);
+        iLightCreate(&sTempLights[i].light, k_ILIGHT_TYPE_POINT);
 
         if (lightCardModel) {
             sTempLights[i].lightCardScale = 1.0f;

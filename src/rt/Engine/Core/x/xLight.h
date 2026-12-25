@@ -17,6 +17,11 @@ struct xLightEffectFlickerData
     F32 time;
 };
 
+// xLightEffectStrobeData::stage
+// GUESSED NAMES
+#define k_XLIGHTSTROBE_STAGE_DIM 0
+#define k_XLIGHTSTROBE_STAGE_BRIGHT 1
+
 struct xLightEffectStrobeData
 {
     xFColor maxColor;

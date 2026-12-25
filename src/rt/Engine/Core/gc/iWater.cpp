@@ -51,7 +51,13 @@ xEnt* water4;
 xEnt* water5;
 xEnt* water7;
 xTWEAKABLE F32 frameCountScale = 0.2f;
-xTWEAKABLE S32 bump_mode = 1;
+
+// bump_mode
+// GUESSED NAMES
+#define k_IWATER_BUMP_STATIC 0
+#define k_IWATER_BUMP_GENERATED 1
+
+xTWEAKABLE S32 bump_mode = k_IWATER_BUMP_GENERATED;
 xTWEAKABLE U8 dff_alpha = 128;
 xTWEAKABLE S32 env_clamp = FALSE;
 xTWEAKABLE S32 override_width = TRUE;
@@ -226,7 +232,7 @@ static RwTexture* iWaterBumpGen(RwTexture* bump, RwTexture* src)
 
 void iWaterBumpGen()
 {
-    if (bump_mode == 1)
+    if (bump_mode == k_IWATER_BUMP_GENERATED)
         iWaterBumpGen(bumpTex, iWaterBumpTex);
 }
 
@@ -450,12 +456,12 @@ static S32 iWaterUpdateEMBM(F32, S32 check)
         RwTexture* bump = NULL;
 #if DEBUG || RELEASE
         if (!bumpTex)
-            bump_mode = 0;
+            bump_mode = k_IWATER_BUMP_STATIC;
 #endif
         RwTexture* env = iWaterEnvTex;
-        if (bump_mode == 0) {
+        if (bump_mode == k_IWATER_BUMP_STATIC) {
             bump = iWaterBumpTex;
-        } else if (bump_mode == 1) {
+        } else if (bump_mode == k_IWATER_BUMP_GENERATED) {
             bump = bumpTex;
         }
 

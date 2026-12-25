@@ -6,6 +6,13 @@
 
 #include <rpworld.h>
 
+// iLight::type
+// GUESSED NAMES
+#define k_ILIGHT_TYPE_NONE 0
+#define k_ILIGHT_TYPE_POINT 1
+#define k_ILIGHT_TYPE_SPOT 2
+#define k_ILIGHT_TYPE_SPOTSOFT 3
+
 struct iLight
 {
     U32 type;
